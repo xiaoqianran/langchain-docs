@@ -7954,10 +7954,10 @@
       "translatedAt": "2026-11-26T18:44:11.413Z"
     }
   },
-  "updatedAt": "2026-11-27T18:35:03.130Z",
+  "updatedAt": "2026-11-28T17:14:50.898Z",
   "stats": {
-    "translated": 13,
-    "skipped": 1805,
+    "translated": 0,
+    "skipped": 1818,
     "failed": 0,
     "total": 1818
   }
