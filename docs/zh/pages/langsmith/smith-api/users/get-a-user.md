@@ -5,4 +5,4 @@
 # 获取一个用户
 
 /langsmith/langsmith-platform-openapi.json 获取 /api/v1/platform/sessions/{session_id}/users/{user_id}
-返回应用程序的一名用户及其在跟踪项目中的特征。对路径中的`user_id`进行URL编码，以便其中的`/`作为`%2F`发送。
+返回应用程序的一名用户及其在跟踪项目中的特征。对路径中的 `user_id` 进行 URL 编码，但按原样在其中发送 `/`，而不是 `%2F`。带有 `.` 或 `..` 部分、`//` 或前导 `/` 的用户 ID 不能在路径中使用：代理将其重写到不同的路径。

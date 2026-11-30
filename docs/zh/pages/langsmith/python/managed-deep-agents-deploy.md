@@ -52,7 +52,7 @@ LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
 
 > [!注意]
 >
-> LangSmith 托管工具仅在 GCP US 中可用。
+> [Tool Gateway](/langsmith/tool-gateway) 工具，包括内置 [web search](/langsmith/python/managed-deep-agents-search)，仅在工具网关支持的区域中可用。
 
 ## 选择 BYOC 数据平面对于 BYOC，请使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本。将 `LANGSMITH_ENDPOINT` 设置为数据平面的 API URL，而不是 SaaS 区域端点。在 **设置 > 数据平面** 中找到端点。参见[BYOC usage](/langsmith/byoc-usage)。
 
@@ -101,7 +101,7 @@ uv run mda deploy --no-wait
 
 设置 `--no-wait` 时，将跳过该部署调用的计划协调，因为 CLI 在部署到达 `DEPLOYED` 之前退出。
 
-成功后，CLI 将打印LangSmith 部署仪表板 URL。有关完整的部署步骤列表，请参阅[CLI reference](/langsmith/python/managed-deep-agents-cli#deploy-projects)。
+成功后，CLI 将打印 LangSmith 部署仪表板 URL。有关完整的部署步骤列表，请参阅[CLI reference](/langsmith/python/managed-deep-agents-cli#deploy-projects)。
 
 ## 设置Python版本
 
@@ -119,7 +119,7 @@ requires-python = ">=3.11"
 python-version = "3.14"
 ```
 
-设置后，`python-version`采用带引号的`major.minor`字符串，没有补丁版本。 MDA 将解析后的版本写入生成的`langgraph.json` 中的`python_version`，并选择匹配的[Agent Server](/langsmith/agent-server) 图像。 `requires-python` 仍然是项目自身的兼容性要求。
+设置后，`python-version`采用带引号的`major.minor`字符串，没有补丁版本。 MDA 将解析后的版本写入生成的 `langgraph.json` 中的 `python_version` 并选择匹配的 [Agent Server](/langsmith/agent-server) 图像。 `requires-python` 仍然是项目自身的兼容性要求。
 
 当 MDA 添加对较新 Python 的支持时，将其固定在相同的次要版本上。要在单个构建中覆盖它，请设置 `MDA_PYTHON_VERSION`：
 
@@ -151,7 +151,7 @@ MDA_INGRESS_SECRET=<MDA_INGRESS_SECRET>
 
 ## 从 GitHub 部署
 
-从 LangSmith 云中的 GitHub 存储库构建和部署代理，并可选择在分支推送时自动重建。首先为您的存储库授权 GitHub 应用程序。参见[Manage GitHub repository access](/langsmith/deploy-to-cloud#manage-github-repository-access)。
+从LangSmith云中的 GitHub 存储库构建和部署代理，并可选择在分支推送时自动重建。首先为您的存储库授权 GitHub 应用程序。参见[Manage GitHub repository access](/langsmith/deploy-to-cloud#manage-github-repository-access)。
 
 从 GitHub 部署：1. 将您的 [Managed Deep Agent project](/langsmith/python/managed-deep-agents-project-structure) 推送到 GitHub。不要提交 `.env` 或 `.mda/build/`。
 2. 在[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-deep-agents-deploy)中，打开**代理服务器**并选择**+代理服务器**。选择您的存储库，命名部署，然后设置分支或标签。
@@ -195,4 +195,4 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-deploy.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-deploy.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

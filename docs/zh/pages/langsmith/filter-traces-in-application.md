@@ -12,12 +12,12 @@
 
 > [!注意]
 >
-> 追踪项目有两种过滤体验。检查项目的顶部，看看哪一个适合您：
+> LangSmith 有两种过滤体验，您看到的过滤体验可能因页面而异。检查您正在使用的页面上的过滤器控件，看看哪一个适用：
 >
-> * **左侧带有范围选择器的单个搜索栏**：请参阅[Filter traces](/langsmith/filter-traces)。
+> * **您可以在其中键入查询的搜索栏，通常左侧有范围选择器**：请参阅[Filter traces](/langsmith/filter-traces)。
 > * **构建滤波器芯片的添加滤波器按钮**：参考[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。
 
-此页面涵盖：
+This page covers:
 
 * [Applying filters from the filter bar](#create-and-apply-filters) 和 **过滤器快捷方式** 面板
 * [Filtering by attributes, full-text content, and key-value pairs](#specific-filtering-techniques)
@@ -29,9 +29,9 @@
 
 ## 创建并应用过滤器
 
-### 按运行属性过滤
+### 按运行属性过滤有两种方法可以过滤跟踪项目中的数据：
 
-有两种方法可以过滤跟踪项目中的数据：1. **过滤器**：位于**追踪**项目页面的左上角。您可以在此处构建和管理过滤条件。
+1. **过滤器**：位于**追踪**项目页面的左上角。您可以在此处构建和管理过滤条件。
    * 第一个下拉菜单过滤默认值和[saved views](#save-a-filter)。
    * 按 **线程**、**跟踪** 或 **运行** 快速过滤。
    * **在属性或全文搜索上向 [configure a filter based](#specific-filtering-techniques) 添加过滤器**。
@@ -65,7 +65,7 @@
 
 > [!注意]
 >
-> 为了提高性能，LangSmith 为最多 250 个字符的数据建立索引以进行全文搜索。如果您的搜索查询超出此限制，我们建议改用[Input/Output key-value search](/langsmith/filter-traces-in-application#filter-based-on-input-%2F-output-key-value-pairs)。
+> 为了提高性能，LangSmith 为全文搜索索引最多 250 个字符的数据。如果您的搜索查询超出此限制，我们建议改用[Input/Output key-value search](/langsmith/filter-traces-in-application#filter-based-on-input-%2F-output-key-value-pairs)。
 
 您还可以指定多个以匹配提供的所有术语，方法是：* 通过 **全文搜索** 包括由空格分隔的多个术语。
 * 添加第一个过滤器后，使用 按钮添加多个过滤器。
@@ -228,7 +228,7 @@ LangSmith 会将其分解为以下一组可搜索的键值对：
 
 1. 在 UI 中创建它。
 2. 单击过滤栏中的图标。如果您构建了树或跟踪过滤器，您也可以复制它们。
-3. 这将为您提供一个表示 LangSmith 查询语言中的过滤器的字符串。例如：`and(eq(is_root, true), and(eq(feedback_key, "user_score"), eq(feedback_score, 1)))`。
+3. 这将为您提供一个以 LangSmith 查询语言表示过滤器的字符串。例如：`and(eq(is_root, true), and(eq(feedback_key, "user_score"), eq(feedback_score, 1)))`。
 
 有关查询语言语法的更多信息，请参阅[Trace query syntax](/langsmith/trace-query-syntax#filter-query-language)。
 
@@ -258,7 +258,7 @@ LangSmith 会将其分解为以下一组可搜索的键值对：
 2. 添加另一个过滤规则。然后，您可以单击过滤器下拉列表底部的**高级**过滤器链接。
 3. 将打开一个模式，您可以在其中添加 **Trace** 过滤器。这些过滤器将应用于您已过滤的各个运行的所有父运行的跟踪。
 
-### 筛选其子运行具有某些属性的运行（跨度）您可能想要搜索具有特定类型子运行的运行。例如，搜索具有名称为 `Foo` 的子运行的所有跟踪。当 `Foo` 并不总是被调用，但您想要分析它被调用的情况时，这很有用。
+### 过滤其子运行具有某些属性的运行（跨度）您可能想要搜索具有特定类型子运行的运行。例如，搜索具有名称为 `Foo` 的子运行的所有跟踪。当 `Foo` 并不总是被调用，但您想要分析它被调用的情况时，这很有用。
 
 1. 单击线程/跟踪/运行切换中的 **运行**。
 2. 添加另一个过滤规则。然后，您可以单击过滤器下拉列表底部的**高级**过滤器链接。

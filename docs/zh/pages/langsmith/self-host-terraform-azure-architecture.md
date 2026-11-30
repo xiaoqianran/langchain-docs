@@ -14,7 +14,7 @@
 
 Azure 上的LangSmith 分阶段部署。每个阶段都会在前一个阶段的基础上添加一个功能层。所有层共享相同的 AKS 集群和 `langsmith` 命名空间。
 
-![LangSmith on Azure service layout](https://mintcdn.com/langchain-5e9cc07a/D6uoP5M0BV8YGC-1/images/self-hosted-terraform/azure-architecture.png?fit=max\&auto=format\&n=D6uoP5M0BV8YGC-1\&q=85\&s=5ee76baf8bca85d865a4e75e2ab7d4b6)|舞台|层|添加了什么 |
+![LangSmith on Azure service layout](https://mintcdn.com/langchain-5e9cc07a/D6uoP5M0BV8YGC-1/images/self-hosted-terraform/azure-architecture.png?fit=max\&auto=format\&n=D6uoP5M0BV8YGC-1\&q=85\&s=5ee76baf8bca85d865a4e75e2ab7d4b6)|舞台|层 |添加了什么 |
 | - | - | - |
 |基础设施| Azure 基础设施 | VNet、AKS、Postgres、Redis、Blob、Key Vault、证书管理器、KEDA、入口控制器、可选的 SmithDB 元存储 |
 |应用 | LangSmith底座|前端、后端、平台后端、队列、摄取队列、ace 后端、clickhouse、游乐场 |
@@ -112,7 +112,7 @@ Terraform 还会在 `enable_smithdb = true` 时创建 `subnet-postgres`，在 `c
 >
 > 集群内 ClickHouse 仅用于 dev/POC（单个 pod，无复制，无备份）。对于生产使用[LangChain Managed ClickHouse](/langsmith/langsmith-managed-clickhouse)或自我管理的外部集群。> [!注意]
 >
-> [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs) 是 LangSmith 专门构建的可观测性后端，从版本 0.16.0 开始可用于自托管 LangSmith（请参阅 [self-hosted support](/langsmith/smithdb-sdk-migration#about-self-hosted)）。这些 Terraform 模块默认配置 ClickHouse，因此前面部分中的指南适用于大多数部署。设置 `enable_smithdb = true` 以添加 SmithDB 基础设施：专用 PostgreSQL 18 元存储、存储帐户和 Blob 容器、工作负载身份和高级 SSD v2 缓存卷。在 Azure 上，SmithDB 需要 LangSmith Helm 图表 0.17 系列上的稳定版本，`v0.17.*` 模块标签部署该版本。在`v0.16.*`线上，SmithDB需要模块标签v0.16.56或更高版本以及`langsmith_helm_chart_version = "~0.17.0"`。
+> [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs) 是 LangSmith 专门构建的可观测性后端，从版本 0.17 开始可用于在 Azure 上自托管 LangSmith（请参阅[SmithDB version requirements](/langsmith/self-host-smithdb#cloud-support)）。这些 Terraform 模块默认配置 ClickHouse，因此前面部分中的指南适用于大多数部署。设置 `enable_smithdb = true` 以添加 SmithDB 基础设施：专用 PostgreSQL 18 元存储、存储帐户和 Blob 容器、工作负载身份和高级 SSD v2 缓存卷。在 Azure 上，SmithDB 需要 LangSmith Helm 图表 0.17 系列上的稳定版本，`v0.17.*` 模块标签部署该版本。在`v0.16.*`线上，SmithDB需要模块标签v0.16.56或更高版本以及`langsmith_helm_chart_version = "~0.17.0"`。
 
 ### 一次性工作
 
@@ -304,7 +304,7 @@ graph TB
 
 ### AKS 节点池
 
-|泳池|虚拟机大小 | vCPU |内存|最小 |最大|目的|
+|泳池|虚拟机大小 | vCPU |内存 |最小|最大|目的|
 | - | - | - | - | - | - | - |
 |默认 | `Standard_D8s_v5` | 8 | 32GB| 1 | 10 | 10核心 LangSmith，系统 Pod（生产时至少设置 3 个）|
 |大| `Standard_D16s_v5` | 16 | 16 64GB| 0 | 2 | ClickHouse（集群内）、代理服务器 Pod |> [!注意]

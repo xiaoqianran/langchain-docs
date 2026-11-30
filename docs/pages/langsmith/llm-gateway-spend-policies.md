@@ -84,7 +84,7 @@ Policies take effect immediately. The gateway evaluates them on every incoming r
 
 On the **Policies** tab of **LLM Gateway**, the **Usage** column shows how much each spend limit has spent, in dollars and as a percentage of its cap. To list only spend limits, filter the table by type.
 
-To analyze spend over time by user, API key, model, or request header, use the **Usage** tab. For more information, see [Monitor LLM Gateway spend](/langsmith/llm-gateway-monitoring).
+To analyze spend over time by user, API key, model, or request header, use the **Usage** tab. For more information, see [Monitor LLM Gateway activity](/langsmith/llm-gateway-monitoring).
 
 ## See also
 

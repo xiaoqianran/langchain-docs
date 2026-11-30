@@ -5,4 +5,4 @@
 # 统计运行情况
 
 /langsmith/langsmith-platform-openapi.json 发布 /api/v1/runs/stats
-通过正文有效负载中的查询获取所有运行。
+使用正文有效负载进行 GET — 未创建资源。返回与作为请求负载传递的查询匹配的运行统计信息。

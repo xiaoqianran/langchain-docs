@@ -210,7 +210,7 @@ Must match the `id` of a prior `assistant` message’s `tool_calls[i]` entry. On
 Use this field to send token counts and/or costs with your model's output. See [Provide token and cost information](/langsmith/log-llm-trace#provide-token-and-cost-information) for more details.
 
 ```python Text and reasoning theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
- inputs = {
+inputs = {
   "messages": [
     {
       "role": "user",

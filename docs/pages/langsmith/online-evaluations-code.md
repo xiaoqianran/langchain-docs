@@ -35,9 +35,16 @@ For example, you may want to apply specific evaluators based on:
 * Runs that invoke a specific tool call. See [filtering for tool calls](/langsmith/filter-traces-in-application#example-filtering-for-tool-calls) for more information.
 * Runs that match a particular piece of metadata (e.g. if you log traces with a `plan_type` and only want to run evaluations on traces from your enterprise customers). See [adding metadata to your traces](/langsmith/add-metadata-tags) for more information.
 
-Evaluators use the filter builder, with the same fields and operators described in [Filter traces (ClickHouse)](/langsmith/filter-traces-in-application).
+> [!NOTE]
+>
+> LangSmith has two filtering experiences, and the one you see can differ between pages. Check the filter controls on the page you are using to see which one applies:
+>
+> * **A search bar where you type a query, usually with a scope selector to its left**: Refer to [Filter traces](/langsmith/filter-traces).
+> * **An Add filter button that builds filter chips**: Refer to [Filter traces (ClickHouse)](/langsmith/filter-traces-in-application).
 
-To process feedback from an earlier evaluator, filter this evaluator for the feedback key, then read the score from `run["feedback"]`, or [include extended stats](/langsmith/evaluators#include-extended-stats) to read it from `run["feedback_stats"]`. For example, use `eq(feedback_key, "answer_usefulness")` to run when the `answer_usefulness` feedback exists. The filter is based on the feedback key, not the evaluator that produced it, so feedback from any source with that key triggers the code evaluator. For more information, see [Chain evaluators](/langsmith/evaluators#chain-evaluators).
+In the evaluator panel, the search bar sits under **Trigger On**: select **Traces** or **Runs**, click **+ Filter**, and write a query. **Threads** appears only for [advanced code evaluators](/langsmith/advanced-code-evaluators#evaluate-threads). For the steps, refer to [Filter with the search bar](/langsmith/online-evaluations-llm-as-judge#filter-with-the-search-bar). The filter builder sits under **Filters**.
+
+To process feedback from an earlier evaluator, filter this evaluator for the feedback key, then read the score from `run["feedback"]`, or [include extended stats](/langsmith/evaluators#include-extended-stats) to read it from `run["feedback_stats"]`. For example, to run when the `answer_usefulness` feedback exists, use `feedback.answer_usefulness:*` in the search bar or `eq(feedback_key, "answer_usefulness")` in the filter builder. The filter is based on the feedback key, not the evaluator that produced it, so feedback from any source with that key triggers the code evaluator. For more information, see [Chain evaluators](/langsmith/evaluators#chain-evaluators).
 
 > [!TIP]
 >
@@ -49,7 +56,7 @@ Configure a sampling rate to control the percentage of filtered runs that trigge
 
 ### 5. (Optional) Apply rule to past runs
 
-Apply rule to past runs by toggling the **Apply to past runs** and entering a "Backfill from" date. This is only possible upon rule creation. Note: the backfill is processed as a background job, so you will not see the results immediately.
+To apply the rule to past runs, expand **Advanced**, select **Apply to past runs from date...** under **Backfill**, then enter a date. This is only possible upon rule creation. Note: the backfill is processed as a background job, so you will not see the results immediately.
 
 To track the backfill's progress, open the agent environment's **Online Evaluators** tab on the **Tracing** page and click **Logs** in your evaluator's row. Online evaluator logs are similar to [automation rule logs](/langsmith/rules#view-logs-for-your-automations).
 
@@ -63,14 +70,15 @@ To track the backfill's progress, open the agent environment's **Online Evaluato
 >
 > **Code evaluators restrictions.**
 >
-> **Allowed Libraries**: You can import all standard library functions, as well as the following public packages:
+> **Allowed Libraries**: You can import all standard library functions, as well as the following public packages (versions are provided by the bundled Pyodide release):
 >
 > ```
-> numpy (v2.2.2): "numpy"
-> pandas (v1.5.2): "pandas"
-> jsonschema (v4.21.1): "jsonschema"
-> scipy (v1.14.1): "scipy"
-> sklearn (v1.26.4): "scikit-learn"
+> numpy
+> pandas
+> jsonschema
+> scipy
+> scikit-learn
+> pyyaml (import as yaml)
 > ```
 >
 > **Network Access**: You cannot access the internet from a code evaluator.

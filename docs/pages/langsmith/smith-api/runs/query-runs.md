@@ -3,6 +3,8 @@
 # Query runs
 
 /langsmith/langsmith-platform-openapi.json post /api/v2/runs/query
+GET with body payload — no resources created. Returns the runs matching the query passed as the request payload.
+
 Returns a paginated list of runs for the given projects within min/max start_time. Supports filters, cursor pagination, and `selects` to select fields to return.
 
 `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.

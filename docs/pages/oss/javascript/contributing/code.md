@@ -8,7 +8,7 @@ Code contributions are welcome! Whether you're fixing bugs, adding features, or 
 
 If you are looking for something to work on, check out the issue labeled "help wanted" in our repos:
 
-> [card] [LangChain](https://github.com/langchain-ai/deepagents/labels?q=help+wanted)
+> [card] [LangChain](https://github.com/langchain-ai/langchainjs/labels?q=help+wanted)
 >
 > Labels
 

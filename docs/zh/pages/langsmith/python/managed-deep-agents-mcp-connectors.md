@@ -8,7 +8,7 @@
 
 将托管深度代理连接到远程 [Model Context Protocol (MCP)](/oss/python/deepagents/mcp) 服务器，以将其工具添加到代理中。 Managed Deep Agents 创建 MCP 客户端并加载工具。
 
-大多数远程 MCP 服务器需要身份验证。 [connection](/langsmith/python/managed-deep-agents-connections) 提供它，并将连接声明为用户拥有，使每个调用者授权自己的帐户。
+大多数远程 MCP 服务器需要身份验证。 [connection](/langsmith/python/managed-deep-agents-connections) 提供它，并将连接声明为用户拥有，使每个调用者授权自己的帐户。对于您的工作区已在 [Tool Gateway](/langsmith/tool-gateway) 中管理的工具，请参阅 [Use Tool Gateway tools](#use-tool-gateway-tools)。
 
 > [!注意]
 >
@@ -77,6 +77,32 @@ mcp = define_mcp(
 
 有关创建模式、所有者和运行时授权，请参阅[Manage connections](/langsmith/python/managed-deep-agents-connections)。
 
+对于工具网关服务器或工具包，设置 `auth` 而不是连接。参见[Use Tool Gateway tools](#use-tool-gateway-tools)。
+
+## 使用工具网关工具
+
+[Tool Gateway](/langsmith/tool-gateway) 为您的 LangSmith 工作区管理的工具和连接帐户提供服务。使用 `"auth": "langsmith"` 声明工具网关套件或服务器，代理使用运行代理的人员的凭据或代理拥有的计划中的代理的凭据调用其工具，无需创建连接。
+
+> [!注意]
+>
+> 将工具网关与托管 Deep Agents 一起使用需要 `managed-deepagents` 版本 0.10.5 或更高版本（在 Python 和 TypeScript 包中）。
+
+例如，要为代理提供调用者可以使用的所有工具，请在 [search mode](/langsmith/tool-gateway-clients#use-search-mode-for-large-kits) 中声明 [me kit](/langsmith/tool-gateway-tool-kits#use-the-me-kit)：
+
+```python tools/mcp.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from managed_deepagents import define_mcp
+
+mcp = define_mcp(
+    servers={
+        "tool_gateway": {
+            "transport": "http",
+            "url": "https://api.smith.langchain.com/v1/managed-tools/kits/me/mcp?mode=search",
+            "auth": "langsmith",
+        },
+    },
+)
+```URL 必须位于部署的 LangSmith API 源上。有关已保存的套件、配置文件、版本要求和本地开发，请参阅[Connect Managed Deep Agents to Tool Gateway](/langsmith/tool-gateway-clients#managed-deep-agents)。
+
 ## 配置 MCP 服务器
 
 每个服务器都支持以下核心选项：
@@ -86,28 +112,29 @@ mcp = define_mcp(
 | `transport` |必需的。对可流式 HTTP 使用 `http`，对旧版 SSE 使用 `sse`。 |
 | `url` |必需的。远程 MCP 端点 URL。 |
 | `headers` |发送到服务器的静态标头。 |
+| `auth` |对于 [Tool Gateway](#use-tool-gateway-tools) 服务器或套件，设置为 `"langsmith"`。不能与`connection`组合使用。需要 `managed-deepagents` 0.10.5 或更高版本。 |
 | `include_tools` / `includeTools` |要公开的原始 MCP 工具名称。 |
 | `exclude_tools` / `excludeTools` |要隐藏的原始 MCP 工具名称。 |
 | `default_tool_timeout` / `defaultToolTimeout` |每个工具调用的超时时间，对于 Python 以秒为单位，对于 TypeScript 以毫秒为单位。 |
 | `automatic_sse_fallback` / `automaticSSEFallback` |对于 HTTP，允许客户端回退到 SSE。 |
 | `reconnect` |对于 SSE，配置重新连接行为。 |
 
-MCP 定义还接受以下选项：|选项 |默认 |描述 |
+MCP 定义还接受以下选项：
+
+|选项 |默认|描述 |
 | - | - | - |
 | `throw_on_load_error` | `True` |加载失败而不是从部分工具集开始。 |
-| `jit_auth` | `False` |仅适用于 LangSmith 托管工具 URL。当`True`时，模型还会获取调用者尚未连接的提供者的工具。第一次调用其中一个工具时会要求用户进行连接。当`False`时，运行在开始之前会询问每个丢失的连接。需要 `managed-deepagents` 0.10.2 或更高版本。 |
 
-## 部署
-
-`mda dev`和`mda deploy`发现`tools/`下的MCP声明并将其包含在托管配置中。该声明未同步到 Context Hub。
+## 部署`mda dev`和`mda deploy`发现`tools/`下的MCP声明并将其包含在托管配置中。该声明未同步到 Context Hub。
 
 ## 何时使用 MCP 连接器
 
 |概念 |亲切 |它如何到达代理|
 | - | - | - |
-| **MCP 服务器** |托管配置|在MCP模块中`tools/`下声明；没有导入到代理条目|
+| **MCP 服务器** |托管配置|在MCP模块中的`tools/`下声明；没有导入到代理条目|
+| **[Tool Gateway](/langsmith/tool-gateway)** |工作区工具 |声明为具有 `auth: "langsmith"` 的 MCP 服务器 |
 | **[MCP endpoint](/langsmith/python/managed-deep-agents-mcp-endpoint)** |部署API |将代理作为工具公开给 MCP 客户端 |
-| **[Authored tools](/langsmith/python/managed-deep-agents-tools)** |申请代码|导入并传入代理定义 |
+| **[Authored tools](/langsmith/python/managed-deep-agents-tools)** |申请代码 |导入并传入代理定义 |
 | **[Channels](/langsmith/python/managed-deep-agents-channels)** |托管配置|接收启动代理运行并传递响应的外部消息 |
 
 欲了解更多信息，请参阅[Project structure](/langsmith/python/managed-deep-agents-project-structure)。

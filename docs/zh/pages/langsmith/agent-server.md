@@ -8,10 +8,6 @@
 
 **LangSmith 代理服务器** 是代理工作负载的工作流编排运行时。它提供了用于创建和管理基于代理的应用程序的 API。它建立在[assistants](/langsmith/assistants)的概念之上，[assistants](/langsmith/assistants)是为特定任务配置的代理，并包括内置的[persistence](/oss/python/langgraph/persistence#memory-store)和[task queue](#task-queue)。这种多功能 API 支持广泛的代理应用程序用例，从后台处理到实时交互。
 
-> [!注意]
->
-> LangSmith 部署现在为 **LangSmith 代理服务器**。
-
 > [!提示]
 >
 > 要选择代理服务器运行的位置，例如LangSmith 云、混合或您自己的基础架构，请参阅[Deploy agents](/langsmith/deploy-overview)。
@@ -32,9 +28,9 @@
 >
 > **API 参考**\
 > 
-有关助手、线程、运行、crons、存储、A2A、MCP 和系统操作的端点和数据模型，请参阅[Agent Server API reference](/langsmith/server-api-ref)。## 应用程序结构
+有关助手、线程、运行、crons、存储、A2A、MCP 和系统操作的端点和数据模型，请参阅[Agent Server API reference](/langsmith/server-api-ref)。
 
-要部署代理服务器应用程序，您需要指定要部署的图，以及任何相关的配置设置，例如依赖项和环境变量。
+## 应用程序结构要部署代理服务器应用程序，您需要指定要部署的图，以及任何相关的配置设置，例如依赖项和环境变量。
 
 阅读 [application structure](/langsmith/application-structure) 指南，了解如何构建 LangGraph 应用程序以进行部署。要声明依赖项，请使用 [⟦T1⟧](/langsmith/setup-app-requirements-txt)、[⟦T2⟧](/langsmith/setup-pyproject) 或 [⟦T3⟧](/langsmith/setup-javascript)。对于更复杂的构建，[customize the Dockerfile](/langsmith/custom-docker)或[deploy from a monorepo](/langsmith/monorepo-support)。
 
@@ -46,9 +42,9 @@
 
 当您使用 Agent Server 部署图形时，您正在部署 [Assistant](/langsmith/assistants) 的“蓝图”。
 
-图最常实现 [agent](/oss/python/langgraph/workflows-agents)，但并非必须如此。例如，图可以实现一个简单的聊天机器人，仅支持来回对话，而无法影响任何应用程序控制流。实际上，随着应用程序变得越来越复杂，图通常会实现更复杂的流程，可能会使用 [multiple agents](/oss/python/langchain/multi-agent) 协同工作。图表不一定要用LangGraph来写。要部署使用其他框架构建的代理，请使用 LangGraph 功能 API 或 `deployments-wrap-sdk` 包对其进行包装。例如，请参阅 [Deploy Google ADK agents](/langsmith/deploy-google-adk) 和 [Deploy other frameworks](/langsmith/deploy-other-frameworks)，其中涵盖了 Strands、Claude Agent SDK、CrewAI 和 AutoGen。
+图最常实现 [agent](/oss/python/langgraph/workflows-agents)，但并非必须如此。例如，图可以实现一个简单的聊天机器人，仅支持来回对话，而无法影响任何应用程序控制流。实际上，随着应用程序变得越来越复杂，图通常会实现更复杂的流程，可能会使用 [multiple agents](/oss/python/langchain/multi-agent) 协同工作。Graphs do not have to be written with LangGraph.要部署使用其他框架构建的代理，请使用 LangGraph 功能 API 或 `deployments-wrap-sdk` 包对其进行包装。例如，请参阅 [Deploy Google ADK agents](/langsmith/deploy-google-adk) 和 [Deploy other frameworks](/langsmith/deploy-other-frameworks)，其中涵盖了 Strands、Claude Agent SDK、CrewAI 和 AutoGen。
 
-#### 图形加载和编译
+#### Graph loading and compilation
 
 图表的编译方式和时间取决于您在 [application structure](/langsmith/application-structure) 中的注册方式：
 
@@ -77,14 +73,14 @@ Agent Server 保存三种类型的数据，默认情况下均由 [PostgreSQL](ht
 
 控制平面与数据库一起创建一个 Redis 实例，并且自托管设置可以使用 [use their own Redis instance](/langsmith/self-hosted-platform-features#custom-redis) 来代替。使用独立的代理服务器，您可以提供 Redis 并在 `REDIS_URI` 中传递其连接字符串。有关 Agent Server 如何使用 PostgreSQL 和 Redis 的更多信息，请参阅[Data plane](/langsmith/data-plane)。
 
-## 运行时架构代理服务器作为共享 PostgreSQL 和 Redis 的 API 服务器和队列工作线程运行。部署模式决定这些进程如何跨主机拆分。本节介绍部署模式、它们运行的​​容器以及运行如何在它们之间移动。
+## 运行时架构代理服务器作为共享 PostgreSQL 和 Redis 的 API 服务器和队列工作线程运行。部署模式决定了这些进程如何跨主机拆分。本节介绍部署模式、它们运行的​​容器以及运行如何在它们之间移动。
 
 ### 部署模式
 
 Agent Server 支持三种运行时配置：
 
 * **单主机**：API 服务器直接管理任务队列，没有单独的队列工作人员。这是自托管部署的默认设置，适用于开发和低流量用例。
-* **拆分 API 和队列**：专用队列工作程序在与 API 服务器不同的主机上处理运行执行。对于自托管部署，请通过在配置中设置 `queue.enabled: true` 来启用此功能。每个层都可以独立扩展 - API 服务器根据请求量进行扩展，队列工作线程根据挂起的运行计数进行扩展。
+* **拆分 API 和队列**：专用队列工作程序在与 API 服务器不同的主机上处理运行执行。对于自托管部署，请通过在配置中设置 `queue.enabled: true` 来启用此功能。每个层都可以独立扩展——API 服务器根据请求量进行扩展，队列工作线程根据挂起的运行计数进行扩展。
 * **分布式运行时**：API 和队列进程再次单独运行，但分布式运行时使用一个进程进行编排，一个进程用于执行，而不是使用单个队列进程来处理图形的编排和执行。将此用于具有高并发要求的大规模部署。下面描述的容器架构和运行生命周期适用于单主机和拆分 API 和队列配置。
 
 ### 容器架构

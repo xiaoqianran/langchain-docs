@@ -12,7 +12,7 @@ For each issue, Engine surfaces the contributing traces, proposes a fix, keeps t
 
 > [card] [Build: Open a pull request](/langsmith/engine-issues#open-a-pull-request)
 >
-> Apply the proposed fix by opening a pull request in your connected repository. Engine can propose code changes to agents built with Deep Agents, LangChain, and LangGraph.
+> Apply the proposed fix by opening a pull request in your connected repository. Engine can propose code changes to any agent, whichever framework or SDK it is built with.
 
 > [card] [Test: Generate datasets](/langsmith/engine-issues#add-offline-examples)
 >

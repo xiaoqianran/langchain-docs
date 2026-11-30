@@ -12,11 +12,15 @@ LangSmith manages the search infrastructure, so you can add search without hosti
 >
 > Built-in search is available only on LangSmith Plus and Startup plans. Usage is free during private beta.
 >
-> Built-in search runs on LangSmith managed tools, which are available in GCP US only. [BYOC](/langsmith/byoc) data planes cannot use it.
+> Built-in search uses [Tool Gateway](/langsmith/tool-gateway) endpoints, so it is available only in the regions Tool Gateway supports. [BYOC](/langsmith/byoc) data planes cannot use it.
 
 ## Before you begin
 
 You need an existing [Managed Deep Agents project](/langsmith/python/managed-deep-agents-quickstart), your LangSmith workspace ID, and a personal LangSmith API key for use in Studio.
+
+> [!NOTE]
+>
+> Built-in search with `"auth": "langsmith"` requires `managed-deepagents` version 0.10.5 or later.
 
 ## Add Parallel search
 
@@ -56,6 +60,7 @@ If the file already defines `mcp`, add `Parallel` to the existing `servers` map.
 >         "Parallel": {
 >             "transport": "http",
 >             "url": "https://api.smith.langchain.com/v1/managed-tools/servers/parallel/mcp",
+>             "auth": "langsmith",
 >         },
 >     },
 > )
@@ -73,6 +78,7 @@ If the file already defines `mcp`, add `Parallel` to the existing `servers` map.
 >     "Parallel": {
 >       transport: "http",
 >       url: "https://api.smith.langchain.com/v1/managed-tools/servers/parallel/mcp",
+>       auth: "langsmith",
 >     },
 >   },
 > });
@@ -87,6 +93,7 @@ Your use of this integration must comply with Parallel's terms of service, inclu
 ## See also
 
 * [Connect to MCP servers](/langsmith/python/managed-deep-agents-mcp-connectors)
+* [Use Tool Gateway tools](/langsmith/python/managed-deep-agents-mcp-connectors#use-tool-gateway-tools)
 * [Add custom tools](/langsmith/python/managed-deep-agents-tools)
 
 ***

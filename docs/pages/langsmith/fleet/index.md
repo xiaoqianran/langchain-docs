@@ -4,8 +4,6 @@
 
 Create helpful AI agents without code. Start from a template, connect your accounts, and let the agent handle routine work while you stay in control.
 
-**Agent Builder is now LangSmith Fleet.** All existing agents, configurations, and integrations continue to work. No action is required.
-
 LangSmith Fleet is a no-code platform for creating and managing AI agents. It allows you to create agents from templates, connect your accounts, and let the agent handle routine work while you stay in control.
 
 Use Fleet to:

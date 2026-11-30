@@ -22,14 +22,15 @@
 >
 > **自定义代码评估器限制。**
 >
-> **允许的库**：您可以导入所有标准库函数，以及以下公共包：
+> **允许的库**：您可以导入所有标准库函数，以及以下公共包（版本由捆绑的 Pyodide 版本提供）：
 >
 > ```
-> numpy (v2.2.2): "numpy"
-> pandas (v1.5.2): "pandas"
-> jsonschema (v4.21.1): "jsonschema"
-> scipy (v1.14.1): "scipy"
-> sklearn (v1.26.4): "scikit-learn"
+> numpy
+> pandas
+> jsonschema
+> scipy
+> scikit-learn
+> pyyaml (import as yaml)
 > ```
 >
 > **网络访问**：您无法从自定义代码评估器访问互联网。
@@ -38,7 +39,7 @@
 
 在 **配置评估器** 窗格中，使用 Python 或 TypeScript 定义评估逻辑。
 
-您的评估器函数必须命名为 `perform_eval` 并且应该：
+您的求值函数必须命名为 `perform_eval` 并且应该：
 
 1. 接受`run`和`example`参数。
 2. 通过`run['inputs']`、`run['outputs']`、`example['outputs']` 访问数据。

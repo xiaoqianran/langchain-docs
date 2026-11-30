@@ -58,7 +58,7 @@ Register each MCP server once for the whole workspace, along with the kind of cr
 > 5. Select **OAuth**, and click **Add server**.
 > 6. Repeat for Notion, with the URL `https://mcp.notion.com/mcp`.
 >
-> Both servers appear with the status **Not connected**.
+> Both servers appear with a **Connect** button in the Status column.
 
 > [tab] API
 >
@@ -157,7 +157,7 @@ A tool kit is a curated set of tools, from any number of servers, that Tool Gate
 >
 > If you added personal servers in Step 1, change `"scope"` to `"personal"`. If the command prints `null`, run it without the `| jq` line to see the error.
 
-All users in the workspace can see and use a workspace kit. A user with a [custom role](/langsmith/rbac) also needs permission to view and invoke MCP servers. Kit names must be unique in the workspace. If `Quickstart kit` is taken, choose another name.
+All users in the workspace can see and use a workspace kit. A user with a [custom role](/langsmith/rbac) also needs permission to view and invoke MCP servers. Workspace kit names must be unique in the workspace. If `Quickstart kit` is taken, choose another name.
 
 > [!TIP]
 >
@@ -174,7 +174,8 @@ A tool kit is a standard Streamable HTTP MCP endpoint. Your agent or coding assi
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > claude mcp add --transport http quickstart-kit \
 >   "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/$KIT_ID/mcp" \
->   --header "X-Api-Key: $LANGSMITH_API_KEY"
+>   --header "X-Api-Key: $LANGSMITH_API_KEY" \
+>   --header "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID"
 > ```
 >
 > Run `claude mcp list` and confirm that `quickstart-kit` shows as connected. Then start Claude Code, and ask it to search Notion for a topic, or to list your Linear issues. Each call runs on the service with your account.
@@ -183,7 +184,7 @@ A tool kit is a standard Streamable HTTP MCP endpoint. Your agent or coding assi
 
 > [tab] HTTP
 >
-> Send a JSON-RPC request to the kit's MCP endpoint. On protocol `2026-07-28`, as in this example, send the `Mcp-Method` header, and for `tools/call` also send `Mcp-Name` with the tool's name. A request missing either header returns `400`. Requests on `2025-06-18` leave both out; see [Call tools](/langsmith/tool-gateway-call-tools#send-an-mcp-request).
+> Send a JSON-RPC request to the kit's MCP endpoint. On protocol `2026-07-28`, as in this example, send the `Mcp-Method` header, and for `tools/call` also send `Mcp-Name` with the tool's name. Also put `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities` in `params._meta`. A request missing any of these returns `400`. Requests on `2025-06-18` leave all of these out; see [Call tools](/langsmith/tool-gateway-call-tools#send-an-mcp-request).
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/$KIT_ID/mcp" \
@@ -215,7 +216,7 @@ A tool kit is a standard Streamable HTTP MCP endpoint. Your agent or coding assi
 
 You should now have one MCP URL that serves tools from two services, each called with your own account, without any authentication code in your client.
 
-After you finish testing, delete the kit and the servers you added to avoid future testers from hitting errors.
+After you finish testing, delete the kit and the servers you added so that future testers do not hit errors.
 
 > [!WARNING]
 >

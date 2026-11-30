@@ -10,7 +10,7 @@
 >
 > LLM 网关位于[beta](/langsmith/release-stages)。
 
-LLM 网关（`agent-gateway` 服务）代理从代理和编码代理到上游 LLM 提供商的模型调用。网关在精细范围内应用策略，以确保可靠性、支出限制以及 PII 和机密的编辑。您还可以通过网关路由 LangSmith 部署的模型调用。
+LLM 网关（`agent-gateway` 服务）代理从代理和编码代理到上游 LLM 提供商的模型调用。网关在细粒度范围内应用策略，以实现可靠性、支出限制以及 PII 和机密的编辑。您还可以通过网关路由 LangSmith 部署的模型调用。
 
 本指南使用 Helm 图表在自托管 Kubernetes 安装上启用它。对于 SaaS 等效项，请参阅 [LLM Gateway](/langsmith/llm-gateway)。
 
@@ -20,7 +20,7 @@ LLM 网关（`agent-gateway` 服务）代理从代理和编码代理到上游 LL
 
 > [!注意]
 >
-> [Spend Monitoring dashboard](/langsmith/llm-gateway-monitoring) 适用于 SmithDB，但不适用于 ClickHouse。
+> LLM Gateway [**Usage** tab](/langsmith/llm-gateway-monitoring#track-llm-spend) 适用于 SmithDB，但不适用于 ClickHouse。
 
 ## 启用网关
 

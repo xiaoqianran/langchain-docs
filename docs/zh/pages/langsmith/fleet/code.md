@@ -11,6 +11,8 @@
 * **[Call from code](#call-from-code)**：通过LangGraph SDK 或 REST API 远程调用您的代理，无需下载任何内容。
 * **[Export to code](#export-to-code)**：下载代理的配置并使用 `fleet-deepagents-export` 包将其作为独立的 Python 项目在本地运行。
 
+要从 MCP 客户端（例如 Claude Code）或通过 A2A 从另一个代理呼叫代理，请参阅[Call Fleet agents over MCP and A2A](/langsmith/fleet/mcp-a2a-endpoints)。
+
 ## 从代码中调用
 
 您可以使用 [LangGraph SDK](/langsmith/reference) 或 REST API 从应用程序调用 LangSmith 队列代理。队列代理在 [Agent Server](/langsmith/agent-server) 上运行，因此您可以使用与任何其他代理服务器相同的 API 方法。
@@ -21,7 +23,7 @@ REST API 允许您从支持 HTTP 请求的任何语言或平台调用代理。
 
 * 舰队代理的LangSmith账户
 * 用于身份验证的[Personal Access Token (PAT)](/langsmith/create-account-api-key)
-*（仅限 SDK）已安装的[LangGraph SDK](/langsmith/reference)：
+*（仅限 SDK）安装的[LangGraph SDK](/langsmith/reference)：
 
 ```bash Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 pip install langgraph-sdk python-dotenv
@@ -31,11 +33,11 @@ pip install langgraph-sdk python-dotenv
 yarn add @langchain/langgraph-sdk
 ```
 
-### 身份验证
+### 身份验证要对代理的队列部署进行身份验证，请在实例化 LangGraph SDK 客户端时或通过 `X-API-Key` 标头向 `api_key` 参数提供 LangSmith [Personal Access Token (PAT)](/langsmith/create-account-api-key)。如果使用 `X-API-Key`，还必须将 `X-Auth-Scheme` 标头设置为 `langsmith-api-key`。
 
-要对代理的队列部署进行身份验证，请在实例化 LangGraph SDK 客户端时或通过 `X-API-Key` 标头向 `api_key` 参数提供 LangSmith [Personal Access Token (PAT)](/langsmith/create-account-api-key)。如果使用 `X-API-Key`，您还必须将 `X-Auth-Scheme` 标头设置为 `langsmith-api-key`。如果您传递的 PAT 与代理所有者无关，您的请求将被拒绝，并出现 `404 Not Found` 错误。
+如果您传递的 PAT 与代理所有者无关，您的请求将被拒绝，并出现 `404 Not Found` 错误。
 
-如果您尝试调用的代理是工作区代理（与 LangSmith 工作区的所有成员共享的代理。私有代理仅对创建者可见。）并且您不是所有者，则可以执行与在 UI 中执行的所有相同操作（只读）。
+如果您尝试调用的代理是工作区代理（与LangSmith工作区的所有成员共享的代理。私有代理仅对创建者可见。）并且您不是所有者，则可以执行与在 UI 中执行的所有相同操作（只读）。
 
 ### 1.获取代理ID和URL
 
@@ -113,9 +115,7 @@ LANGGRAPH_API_KEY=your-personal-access-token
 > }
 >
 > main(agentId).catch(console.error);
-> ```
-
-> [选项卡] 卷曲
+> ```> [选项卡] 卷曲
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > curl --request GET \
@@ -127,7 +127,9 @@ LANGGRAPH_API_KEY=your-personal-access-token
 
 使用与您的 LangSmith 帐户绑定的 [Personal Access Token (PAT)](/langsmith/create-account-api-key)。将 `X-Auth-Scheme` 标头设置为 `langsmith-api-key` 进行身份验证。
 
-### 3.调用代理下面的示例展示了如何向您的代理发送消息并接收响应。您可以使用**无状态**运行（无线程，无对话历史记录）或**有状态**运行（使用线程来维护多个回合的对话历史记录）。
+### 3.调用代理
+
+下面的示例展示了如何向您的代理发送消息并接收响应。您可以使用**无状态**运行（无线程，无对话历史记录）或**有状态**运行（使用线程来维护多个回合的对话历史记录）。
 
 #### 无状态运行
 
@@ -464,7 +466,7 @@ LANGGRAPH_API_KEY=your-personal-access-token
 
 下表总结了关键终点。将 `<API_URL>` 替换为代理的部署 URL。
 
-|运营|方法|端点 |
+|运营|方法|端点|
 | - | - | - |
 | [Get agent info](/langsmith/agent-server-api/assistants/get-assistant) | `GET` | `<API_URL>/assistants/<AGENT_ID>` |
 | [Create a thread](/langsmith/agent-server-api/threads/create-thread) | `POST` | `<API_URL>/threads` |
@@ -519,7 +521,7 @@ curl --request POST \
 
 以下队列 API 端点转发标头。将 `<FLEET_API_URL>` 替换为您的舰队 API 基本 URL。
 
-|运营|方法|端点 |
+|运营|方法|端点|
 | - | - | - |
 |创建一个线程并运行它 | `POST` | `<FLEET_API_URL>/threads/runs` |
 |在现有线程上运行 | `POST` | `<FLEET_API_URL>/threads/<THREAD_ID>/runs` |
@@ -544,7 +546,7 @@ curl --request POST \
 
 * Python 3.11+
 * [⟦T82⟧](https://docs.astral.sh/uv/getting-started/installation/)（推荐）用于依赖管理
-* 一支LangSmith车队代理出口
+* 代理出口LangSmith车队
 
 ### 1.复制起始项目
 

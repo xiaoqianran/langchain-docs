@@ -402,8 +402,8 @@ Fetch every trace (root run) in a project, replacing `list_runs(is_root=True)`.
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
@@ -702,8 +702,8 @@ Read a trace's token and cost totals from `trace_aggregates` instead of the root
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
@@ -1049,8 +1049,8 @@ Filter traces by status (for example, errored) with `trace_filter`, or skip filt
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
@@ -1443,8 +1443,8 @@ Fetch all the runs that belong to one trace, given its trace ID.
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > > TRACE_ID="<trace-id>"
 > >
 > > curl -G "https://api.smith.langchain.com/api/v2/traces/$TRACE_ID/runs" \
@@ -1693,8 +1693,8 @@ Narrow a trace's runs down to a specific run type, for example just the LLM call
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > > TRACE_ID="<trace-id>"
 > >
 > > curl -G "https://api.smith.langchain.com/api/v2/traces/$TRACE_ID/runs" \

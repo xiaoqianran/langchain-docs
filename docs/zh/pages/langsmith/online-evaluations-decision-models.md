@@ -10,7 +10,7 @@
 
 > [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估将继续，无需新的保留升级，无论保存的环境默认值如何。
 
 ## 决策模型
 
@@ -18,7 +18,7 @@
 
 ### 支持的型号LangSmith 在跟踪项目和数据集上支持评估者的 OpenAI 和 TypeSafe 决策模型。要通过其他提供程序或在您自己的服务器上调用决策模型，请使用 OpenAI-Decisions 兼容或 TypeSafe 兼容端点。参见[Connect to a compatible decision model provider](/langsmith/compatible-decision-model-provider)。
 
-|型号|供应商|设置 |
+|型号|供应商|设置|
 | - | - | - |
 | [⟦T0⟧](/langsmith/llm-gateway-decision-models#use-openai-decision-models) | **OpenAI** |需要存储为工作区机密的 OpenAI API 密钥。默认为`OPENAI_API_KEY`。 |
 | [Jev](/langsmith/llm-gateway-decision-models#use-typesafe-jev) | **类型安全** |需要存储为工作区机密的 TypeSafe API 密钥。默认为`TYPESAFE_API_KEY`。 |
@@ -56,12 +56,14 @@ LangSmith 对决策模型问题强制执行以下限制：
 
 决策模型评估器需要 LangSmith Plus 或 Enterprise [plan](/langsmith/pricing-plans)。它们在 [BYOC](/langsmith/byoc) 部署中不可用。
 
-要添加决策模型在线评估器：1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-online-evaluations-decision-models)中，选择您的代理，转到**跟踪**，然后选择环境。
+添加决策模型在线评估器：1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-online-evaluations-decision-models)中，选择您的代理，转到**跟踪**，然后选择环境。
 2. 单击**在线评估器**选项卡。
 3. 单击**+ 评估器** 打开**配置评估器** 面板。
 4. 在 **从头开始创建** 下，选择 **决策模型评估器**，然后命名您的评估器。
 5. 选择决策模型，将运行或线程变量映射到 **状态**，然后添加问题。对于每个设置，请参阅[How to define a decision model evaluator](/langsmith/decision-model-evaluator)。
 6. （可选）应用 [filter](/langsmith/online-evaluations-llm-as-judge#apply-a-filter-to-runs-that-trigger-the-evaluator)、设置 [sampling rate](/langsmith/online-evaluations-llm-as-judge#configure-a-sampling-rate) 或 [apply the rule to past runs or threads](/langsmith/online-evaluations-llm-as-judge#apply-a-rule-to-past-runs-or-threads)。这些设置的工作方式与 LLM 法官在线评估员的工作方式相同。
+
+   如果 **Trigger On** 设置为 **Threads**，则不要添加 [search bar](/langsmith/online-evaluations-llm-as-judge#filter-with-the-search-bar) 过滤器。在线程上运行的决策模型评估器无法使用搜索栏过滤器保存。
 7. 要保存评估器，请单击“**创建**”或“**保存**”。
 
 评估器检查与其过滤器匹配的每个新运行或线程。每个问题的答案都显示在其自己的反馈键下。

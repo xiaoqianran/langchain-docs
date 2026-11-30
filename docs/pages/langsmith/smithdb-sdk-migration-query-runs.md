@@ -749,8 +749,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -981,8 +981,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -1198,8 +1198,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -1380,8 +1380,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -1583,8 +1583,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > RUN_ID_1="<run-id-1>"
 > > RUN_ID_2="<run-id-2>"
@@ -1801,8 +1801,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > # Fetch pages, passing the cursor from each response's next_cursor field
 > > # to fetch the next page, until 150 runs are collected or pages run out.
@@ -1994,8 +1994,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -2186,8 +2186,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > FILTER='and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))'
 > >
@@ -2384,8 +2384,8 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > FILTER='and(gt(start_time, "2023-07-15T12:34:56Z"), or(eq(status, "error"), eq(run_type, "llm")))'
 > >
@@ -2608,8 +2608,8 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > FILTER='eq(name, "RetrieveDocs")'
 > > TRACE_FILTER='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))'

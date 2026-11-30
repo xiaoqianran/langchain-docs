@@ -88,9 +88,9 @@ Click a user ID to copy the full value. For more information on these views, see
 
 > [!NOTE]
 >
-> Tracing projects have two filtering experiences. Check the top of your project to see which one applies to you:
+> LangSmith has two filtering experiences, and the one you see can differ between pages. Check the filter controls on the page you are using to see which one applies:
 >
-> * **A single search bar with a scope selector to its left**: Refer to [Filter traces](/langsmith/filter-traces).
+> * **A search bar where you type a query, usually with a scope selector to its left**: Refer to [Filter traces](/langsmith/filter-traces).
 > * **An Add filter button that builds filter chips**: Refer to [Filter traces (ClickHouse)](/langsmith/filter-traces-in-application).
 
 The `user_id` shorthand works in the search bar experience. In the **Add filter** experience, filter on the `user_id` metadata key.

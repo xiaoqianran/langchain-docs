@@ -1841,7 +1841,7 @@
       ],
       "llm-gateway-monitoring": [
         {
-          "title": "Monitor LLM Gateway spend",
+          "title": "Monitor LLM Gateway activity",
           "rel": "langsmith/llm-gateway-monitoring.md"
         }
       ],
@@ -3109,12 +3109,24 @@
           "rel": "langsmith/tool-gateway-api/adding-tools/list-mcp-servers.md"
         },
         {
+          "title": "Preview an OpenAPI document as tools",
+          "rel": "langsmith/tool-gateway-api/adding-tools/preview-an-openapi-document-as-tools.md"
+        },
+        {
           "title": "Remove an MCP server",
           "rel": "langsmith/tool-gateway-api/adding-tools/remove-an-mcp-server.md"
         },
         {
-          "title": "Turn an MCP server on or off",
-          "rel": "langsmith/tool-gateway-api/adding-tools/turn-an-mcp-server-on-or-off.md"
+          "title": "Remove an MCP server's uploaded logo",
+          "rel": "langsmith/tool-gateway-api/adding-tools/remove-an-mcp-servers-uploaded-logo.md"
+        },
+        {
+          "title": "Update an MCP server",
+          "rel": "langsmith/tool-gateway-api/adding-tools/update-an-mcp-server.md"
+        },
+        {
+          "title": "Upload a logo for an MCP server",
+          "rel": "langsmith/tool-gateway-api/adding-tools/upload-a-logo-for-an-mcp-server.md"
         }
       ],
       "calling-tools": [
@@ -4077,6 +4089,12 @@
           "rel": "langsmith/fleet/manage-agent-settings.md"
         }
       ],
+      "mcp-a2a-endpoints": [
+        {
+          "title": "Call Fleet agents over MCP and A2A",
+          "rel": "langsmith/fleet/mcp-a2a-endpoints.md"
+        }
+      ],
       "mcp-framework": [
         {
           "title": "LangSmith Tool Server",
@@ -4781,6 +4799,10 @@
           "rel": "langsmith/smith-api/annotation_queues/add-annotation-queue-items.md"
         },
         {
+          "title": "Clear a final answer on a completed annotation queue item",
+          "rel": "langsmith/smith-api/annotation_queues/clear-a-final-answer-on-a-completed-annotation-queue-item.md"
+        },
+        {
           "title": "Create annotation queue item status",
           "rel": "langsmith/smith-api/annotation_queues/create-annotation-queue-item-status.md"
         },
@@ -4789,12 +4811,24 @@
           "rel": "langsmith/smith-api/annotation_queues/delete-annotation-queue-items.md"
         },
         {
+          "title": "Edit your answer on a completed annotation queue item",
+          "rel": "langsmith/smith-api/annotation_queues/edit-your-answer-on-a-completed-annotation-queue-item.md"
+        },
+        {
           "title": "Get annotation queue item placement",
           "rel": "langsmith/smith-api/annotation_queues/get-annotation-queue-item-placement.md"
         },
         {
+          "title": "Get reviewers' answers on a completed annotation queue item",
+          "rel": "langsmith/smith-api/annotation_queues/get-reviewers-answers-on-a-completed-annotation-queue-item.md"
+        },
+        {
           "title": "Get the annotation queue item count",
           "rel": "langsmith/smith-api/annotation_queues/get-the-annotation-queue-item-count.md"
+        },
+        {
+          "title": "List an annotation queue's reviewers and their progress",
+          "rel": "langsmith/smith-api/annotation_queues/list-an-annotation-queues-reviewers-and-their-progress.md"
         },
         {
           "title": "List annotation queue items",
@@ -4803,6 +4837,10 @@
         {
           "title": "Remove a reviewer from an annotation queue",
           "rel": "langsmith/smith-api/annotation_queues/remove-a-reviewer-from-an-annotation-queue.md"
+        },
+        {
+          "title": "Set a final answer on a completed annotation queue item",
+          "rel": "langsmith/smith-api/annotation_queues/set-a-final-answer-on-a-completed-annotation-queue-item.md"
         },
         {
           "title": "Update an annotation queue item",
@@ -5069,6 +5107,28 @@
         {
           "title": "List commits",
           "rel": "langsmith/smith-api/commits/list-commits.md"
+        }
+      ],
+      "custom-apps": [
+        {
+          "title": "Create a custom app",
+          "rel": "langsmith/smith-api/custom-apps/create-a-custom-app.md"
+        },
+        {
+          "title": "Delete a custom app",
+          "rel": "langsmith/smith-api/custom-apps/delete-a-custom-app.md"
+        },
+        {
+          "title": "Get a custom app",
+          "rel": "langsmith/smith-api/custom-apps/get-a-custom-app.md"
+        },
+        {
+          "title": "List custom apps",
+          "rel": "langsmith/smith-api/custom-apps/list-custom-apps.md"
+        },
+        {
+          "title": "Update a custom app",
+          "rel": "langsmith/smith-api/custom-apps/update-a-custom-app.md"
         }
       ],
       "data_planes": [
@@ -7039,8 +7099,8 @@
       ],
       "users": [
         {
-          "title": "Create a user",
-          "rel": "langsmith/smith-api/users/create-a-user.md"
+          "title": "Create user traits",
+          "rel": "langsmith/smith-api/users/create-user-traits.md"
         },
         {
           "title": "Get a user",
@@ -7051,8 +7111,8 @@
           "rel": "langsmith/smith-api/users/list-users.md"
         },
         {
-          "title": "Update a user's traits",
-          "rel": "langsmith/smith-api/users/update-a-users-traits.md"
+          "title": "Update user traits",
+          "rel": "langsmith/smith-api/users/update-user-traits.md"
         }
       ],
       "workspaces": [
@@ -7191,6 +7251,10 @@
         {
           "title": "List tags for resources",
           "rel": "langsmith/smith-api/workspaces/list-tags-for-resources.md"
+        },
+        {
+          "title": "List workspace secrets",
+          "rel": "langsmith/smith-api/workspaces/list-workspace-secrets.md"
         },
         {
           "title": "List workspaces",

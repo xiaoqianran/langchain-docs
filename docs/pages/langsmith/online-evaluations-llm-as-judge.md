@@ -34,7 +34,14 @@ You can apply a filter to the runs that trigger the evaluator. You may want to a
 * Runs that match a particular piece of metadata (e.g. if you log traces with a `plan_type` and only want to run evaluations on traces from your enterprise customers). See [adding metadata to your traces](/langsmith/add-metadata-tags) for more information.
 * Runs where another evaluator's score meets a condition, such as a `correctness` score below `0.5`. See [Chain evaluators](/langsmith/evaluators#chain-evaluators) for more information.
 
-Evaluators use the filter builder, with the same fields and operators described in [Filter traces (ClickHouse)](/langsmith/filter-traces-in-application).
+> [!NOTE]
+>
+> LangSmith has two filtering experiences, and the one you see can differ between pages. Check the filter controls on the page you are using to see which one applies:
+>
+> * **A search bar where you type a query, usually with a scope selector to its left**: Refer to [Filter traces](/langsmith/filter-traces).
+> * **An Add filter button that builds filter chips**: Refer to [Filter traces (ClickHouse)](/langsmith/filter-traces-in-application).
+
+In the evaluator panel, the search bar sits under **Trigger On**. For the steps, refer to [Filter with the search bar](#filter-with-the-search-bar). The filter builder sits under **Filters**.
 
 > [!TIP]
 >
@@ -42,7 +49,29 @@ Evaluators use the filter builder, with the same fields and operators described 
 
 > [!TIP]
 >
-> If you also have a webhook automation rule on this project and want the webhook payload to include this evaluator's scores, add a feedback filter to the webhook rule rather than relying on rule ordering. For example, filter on `eq(feedback_key, "answer_usefulness")` so the webhook only fires after the score exists. See [Ensuring evaluations complete before the webhook fires](/langsmith/webhooks#ensuring-evaluations-complete-before-the-webhook-fires) for details.
+> To include this evaluator's scores in a webhook payload, add a feedback filter to the webhook rule on this agent environment. Do not rely on rule order. The filter makes the webhook fire only after the score exists, for example `feedback.answer_usefulness:*` in the search bar or `eq(feedback_key, "answer_usefulness")` in the filter builder. For more information, see [Ensuring evaluations complete before the webhook fires](/langsmith/webhooks#ensuring-evaluations-complete-before-the-webhook-fires).
+
+### Filter with the search bar
+
+**Trigger On** sets what the evaluator runs on, and it determines which [scopes](/langsmith/filter-traces#choose-what-a-filter-matches) the search bar offers:
+
+* **Threads**: Matches completed threads. The evaluator becomes a [multi-turn evaluator](/langsmith/online-evaluations-multi-turn).
+* **Traces**: Matches root runs only.
+* **Runs**: Matches any run, including child runs.
+
+To filter the runs that trigger the evaluator:
+
+1. Under **Trigger On**, select **Traces** or **Runs**.
+2. Click **+ Filter** to open the search bar.
+3. Choose a scope from the scope selector to the left of the search bar.
+4. Write a query. For example, `metadata.plan_type:enterprise` matches runs whose `plan_type` metadata is `enterprise`. For the syntax and fields, refer to [Query syntax](/langsmith/filter-traces#query-syntax) and [Fields](/langsmith/filter-traces#fields).
+5. (Optional) To add a condition in another scope, click the  **Add filter scope** icon at the right of the search bar. Rows combine with `AND`.
+
+To reuse a filter saved as a view in the agent environment, click **Saved filters** and select the view. To save a filter as a view, refer to [Save a filter](/langsmith/filter-traces#save-a-filter). To remove every condition, click **Clear**.
+
+When you open an evaluator whose filter uses the [filter builder syntax](/langsmith/trace-query-syntax#filter-query-language), such as `eq(feedback_key, "answer_usefulness")`, LangSmith converts the filter to search bar syntax. If part of the filter cannot be converted, an **Update legacy filters** warning appears. Rewrite those conditions in the search bar before saving.
+
+**Sample data** shows a recent successful run that matches the filter. Map prompt variables against this run.
 
 ## Configure a sampling rate
 
@@ -52,11 +81,11 @@ Configure a sampling rate to control the percentage of filtered runs that trigge
 
 To apply the rule to past runs or threads, in the **Configure Evaluator** panel:
 
-1. Under **Trigger On**, select **Runs** or **Threads**.
+1. Under **Trigger On**, select **Traces**, **Runs**, or **Threads**. If the panel shows the filter builder, select **Runs** or **Threads** in **Source** instead.
 2. Expand **Advanced**.
-3. Toggle on **Apply to past runs from date** or **Apply to past threads from date**, then enter a date.
+3. Under **Backfill**, select **Apply to past runs from date...** or **Apply to past threads from date...**, then enter a date.
 
-You can only backfill when you create the rule.
+You can backfill only when you create the rule. Backfill is not available for an evaluator that uses the `trajectory` variable, or for a thread-level rule with a filter in the [**Thread** scope](/langsmith/online-evaluations-multi-turn#filter-threads-with-the-search-bar). For more information, refer to [Settings and constraints](/langsmith/online-evaluations-multi-turn#settings-and-constraints).
 
 When you backfill a [thread-level evaluation rule](/langsmith/online-evaluations-multi-turn), LangSmith finds threads with matching trace activity between the start date you selected and the time you created the rule, then applies the rule's filters. Once each selected thread is idle, LangSmith evaluates its root-run history and attaches the feedback to a representative trace in the thread. After the backfill finishes, the rule stays active and keeps evaluating new matching threads through the normal live flow.
 

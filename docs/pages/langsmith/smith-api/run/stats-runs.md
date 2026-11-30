@@ -3,4 +3,4 @@
 # Stats runs
 
 /langsmith/langsmith-platform-openapi.json post /api/v1/runs/stats
-Get all runs by query in body payload.
+GET with body payload — no resources created. Returns the run statistics matching the query passed as the request payload.

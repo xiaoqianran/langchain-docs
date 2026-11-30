@@ -66,8 +66,8 @@ To add Perceived Error (Tuned) to an agent environment:
 1. Open an agent environment's **Online Evaluators** tab on the **Tracing** page.
 2. Select **+ Evaluator**.
 3. Under **LangChain Tuned**, select **Perceived Error (Tuned)**.
-4. (Optional) Configure filters and the sampling rate.
-5. Click **Save**.
+4. (Optional) Configure filters and the sampling rate. If the panel shows a search bar, its first row is locked to the **Thread** scope and starts with `turn_count:>=2`, which you cannot remove. You can add conditions to that row, or click the  **Add filter scope** icon at the right of the search bar to add a row in the **Root run** or **Any run** scope. For the syntax, refer to [Filter traces](/langsmith/filter-traces).
+5. Click **Create**.
 
 Before creating the evaluator, LangSmith checks the recent threads in the agent environment for the supported message list with a complete user-to-assistant exchange.
 

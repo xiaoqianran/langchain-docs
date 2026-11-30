@@ -24,7 +24,7 @@
 | **主要用例** |团队构建专用代理以在整个组织中共享，无需创建代码并导出代码以进行自定义部署；使用通用聊天代理来完成任何任务的个人 |个人桌面知识工作|企业人工智能与 AWS 数据集成 | Google Workspace 的无代码代理 | Microsoft 365 的低代码代理 |
 | **模型支持** |与模型无关：任何具有OpenAI兼容或Anthropic兼容API的LLM |仅克劳德| ❓ |双子座3 |精选OpenAI + Anthropic 型号；通过 Azure AI Foundry 自带 |
 | **界面** | Web 应用程序、Slack 应用程序、Teams 应用程序、API |桌面、移动、Slack、M365 连接器 | Web、桌面、浏览器扩展、Slack、Teams | Web 应用程序、Gmail 和聊天侧边栏 | Teams、M365 应用程序、网络、移动、Windows、Copilot Studio |
-| **部署** |云 (LangSmith) 或自托管 |默认本地； Anthropic云端远程 |云 (AWS) |云（谷歌）|云（微软）|
+| **部署** |云 (LangSmith) 或自托管 |默认本地； Anthropic云远程 |云 (AWS) |云（谷歌）|云（微软）|
 | **自托管** | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详细信息 | ❌ | ❌ | ❌ | ❌ || **代码导出** | ✅ [Export to Deep Agents](/langsmith/fleet/code) | ❌ | ❌ | ❌ | ❌ |
 | **可观察性** | LangSmith 大规模追踪和评估 | OpenTelemetry 到 SIEM | CloudTrail + 运行日志 |活动选项卡+审核日志|应用程序洞察 + 权限 |
 | **平台许可证** |专有|专有|专有|专有|专有|
@@ -32,19 +32,20 @@
 
 ### 目标用户
 
-**舰队**涵盖组织范围和个人用例。团队可以构建专门构建的代理以在整个组织中共享（例如，为整个运营组织提供服务的供应商接收代理，或为每个客户经理在周一早上节省三十分钟的每周报告代理），并且任何用户都可以通过 Fleet 的通用默认聊天使用任何工具获得任何任务的帮助。其他平台专注于个人生产力、特定于生态系统的自动化或两者，但没有一个平台将无代码代理构建与组织范围的共享和代码导出结合起来。**Fleet** 还允许您设置工具级审批要求，以便代理在执行敏感步骤之前与您进行核对，并使用 [centralized inbox](https://smith.langchain.com/agents/inbox) 来审核、编辑和批准操作。在此比较中，没有其他平台提供涵盖所有代理的单一集中审批收件箱。
+**舰队**涵盖组织范围和个人用例。团队可以构建专门构建的代理以在整个组织中共享（例如，为整个运营组织提供服务的供应商接收代理，或为每个客户经理在周一早上节省三十分钟的每周报告代理），并且任何用户都可以通过 Fleet 的通用默认聊天使用任何工具获得任何任务的帮助。其他平台专注于个人生产力、特定于生态系统的自动化或两者兼而有之，但没有一个平台将无代码代理构建与组织范围的共享和代码导出结合起来。**Fleet** 还允许您设置工具级审批要求，以便代理在执行敏感步骤之前与您进行核对，并使用 [centralized inbox](https://smith.langchain.com/agents/inbox) 来审核、编辑和批准操作。在此比较中，没有其他平台提供涵盖所有代理的单一集中审批收件箱。
 
 |特色 | **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
-|通用聊天代理| ✅ [Fleet chat](https://smith.langchain.com/agents?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-fleet-comparison) | ✅ | ✅ | ❌ | ✅ |
+|通用聊天代理 | ✅ [Fleet chat](https://smith.langchain.com/agents?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-fleet-comparison) | ✅ | ✅ | ❌ | ✅ |
 |无代码代理构建器 | ✅ | ❌ | ✅ | ✅ | ✅ |
 | Slack 原生集成 | ✅ [Native Slack app](/langsmith/fleet/slack-app) | ✅ | ✅ | ⚠️ | ⚠️（通过 Azure 机器人服务）|
 |微软团队集成 | ✅ [Teams app](/langsmith/fleet/teams-app) | ✅ | ✅ | ❌ | ✅ |
 |预定运行 | ✅ [Schedules](/langsmith/fleet/schedules) | ✅ | ✅ | ✅ | ✅ |
-|分代理| ✅ [Sub-agents](/langsmith/fleet/essentials#sub-agents) | ✅ | ✅ | ❌ | ✅ |
+|分代理 | ✅ [Sub-agents](/langsmith/fleet/essentials#sub-agents) | ✅ | ✅ | ❌ | ✅ |
 |技能系统| ✅ [Skills](/langsmith/fleet/skills) | ✅ | ❌ | ❌ | — |
 |人机交互 | ✅ [Central approvals inbox](/langsmith/fleet/essentials#human-in-the-loop) | ✅ | ✅ | ⚠️ | ⚠️ |
 | MCP 客户端 | ✅ [Remote MCP servers](/langsmith/fleet/remote-mcp-servers) | ✅ | ✅ | ❌ | ✅ |
+|通过 MCP 和 A2A 呼叫代理 | ✅ [Call over MCP and A2A](/langsmith/fleet/mcp-a2a-endpoints) | ❓ | ❓ | ❓ | ❓ |
 |网络搜索| ✅（通过 Exa、Tavily）| ✅ | ✅ | ✅ | ✅ |
 
 ### 企业控制和访问**Fleet** 提供 RBAC、基于属性的访问控制和每个代理共享权限（克隆、运行和编辑）。在此处比较的平台中，只有 Fleet 记录了基于每个 MCP 服务器属性的访问控制。所有平台都提供某种形式的 RBAC，但粒度各不相同。

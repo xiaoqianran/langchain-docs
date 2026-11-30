@@ -6,10 +6,6 @@ Add a control plane and data plane to deploy and manage agents on self-hosted La
 
 [LangSmith Agent Server hosting](/langsmith/deploy-to-self-hosted-overview) adds a [control plane](/langsmith/control-plane) and [data plane](/langsmith/data-plane) to your self-hosted LangSmith installation. It lets you deploy and manage Agent Servers through the LangSmith UI.
 
-> [!NOTE]
->
-> LangSmith Deployment is now **LangSmith Agent Server**.
-
 Agent Server hosting is optional for observability and evaluation. Complete the [Kubernetes installation](/langsmith/kubernetes) first. For other optional features, see [Configure additional features](/langsmith/self-host-additional-features). For Agent Servers without a control plane, see [Standalone servers](/langsmith/deploy-standalone-server).
 
 > [!NOTE]

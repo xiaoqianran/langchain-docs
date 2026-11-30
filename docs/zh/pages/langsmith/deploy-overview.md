@@ -8,10 +8,6 @@
 
 将代理部署到[LangSmith Agent Server](/langsmith/agent-server)（代理工作负载的运行时）上的生产环境，并具有持久执行、实时流和水平扩展功能。代理服务器托管提供围绕其的基础架构和部署管理。部署到云、BYOC 或您自己的基础设施，或在没有控制平面的情况下运行独立的代理服务器。
 
-> [!注意]
->
-> LangSmith 部署现在是 **LangSmith 代理服务器**。
-
 > [!提示]
 >
 > 此页面涵盖您的代理运行的位置。在哪里运行 LangSmith 本身（用于可观察性、评估和即时工程）是一个单独的选择。有关更多信息，请参阅[Platform setup](/langsmith/platform-setup)。
@@ -30,17 +26,17 @@
 
 > [卡片][Other frameworks](/langsmith/deploy-other-frameworks)
 >
-> 使用功能 API 或 `deployments-wrap-sdk` 部署 Claude Agent SDK、Strands、CrewAI、AutoGen 和其他代理框架。> [卡][Looking to deploy Deep Agents?](/langsmith/python/managed-deep-agents-overview)
->
-> 使用托管Deep Agents：用于部署代码优先Deep Agents的托管运行时。
+> 使用功能 API 或 `deployments-wrap-sdk` 部署 Claude Agent SDK、Strands、CrewAI、AutoGen 和其他代理框架。
 
-## 选择托管环境
+> [卡][Looking to deploy Deep Agents?](/langsmith/python/managed-deep-agents-overview)
+>
+> 使用托管Deep Agents：用于部署代码优先Deep Agents的托管运行时。## 选择托管环境
 
 根据您希望运行 [control plane](/langsmith/control-plane) 和 [data plane](/langsmith/data-plane)（代理服务器及其数据库）的位置选择环境。所有基础设施类型都使用相同的[Agent Server](/langsmith/agent-server)运行时。
 
 > [卡][Cloud](/langsmith/deploy-to-cloud-overview)
 >
-> 由 AWS、Azure 和 GCP 上的LangChain 完全管理。在 LangSmith UI 中或使用 [⟦T2⟧](/langsmith/cli#deploy) 从 GitHub 创建部署。需要[Plus plan or above](https://www.langchain.com/pricing)。
+> 在 AWS、Azure 和 GCP 上由 LangChain 完全管理。在 LangSmith UI 中或使用 [⟦T2⟧](/langsmith/cli#deploy) 从 GitHub 创建部署。需要[Plus plan or above](https://www.langchain.com/pricing)。
 
 > [卡][Self-hosted with control plane](/langsmith/deploy-with-control-plane)
 >
@@ -48,14 +44,14 @@
 
 > [卡][Hybrid](/langsmith/hybrid)
 >
-> LangChain 托管控制平面，具有代理服务器及其基础设施中的数据平面。跟踪流向LangSmith云或自托管LangSmith。
+> LangChain-托管控制平面，具有代理服务器及其基础设施中的数据平面。跟踪流向LangSmith云或自托管LangSmith。
 
 > [卡][Standalone server](/langsmith/deploy-standalone-server)
 >
 > 使用 Docker、Compose 或 Kubernetes 部署代理服务器。带上您自己的 PostgreSQL、Redis 和 LangSmith 许可证；没有控制平面。可选[LangSmith tracing](/langsmith/observability)到云或自托管实例。
 
 ## 常用设置* **为您的代理托管托管。** LangSmith [Cloud](/langsmith/deploy-to-cloud-overview) 上的代理服务器。 LangChain 托管控制平面、数据平面和数据库。与LangSmith云配对。
-* **VPC 中的代理，由控制平面管理。** LangSmith 代理服务器通过 [Hybrid](/langsmith/hybrid)。 LangChain 托管控制平面；您托管代理服务器及其数据平面。与 LangSmith 云或自托管 LangSmith 配对。
+* **VPC 中的代理，由控制平面管理。** LangSmith 代理服务器通过 [Hybrid](/langsmith/hybrid)。 LangChain 承载控制平面；您托管代理服务器及其数据平面。与 LangSmith 云或自托管 LangSmith 配对。
 * **完整数据驻留或气隙。** [Self-hosted Agent Server hosting](/langsmith/deploy-with-control-plane)。您可以在自己的基础设施中托管控制平面和代理服务器以及自托管 LangSmith。
 * **仅代理运行时，无控制平面。** [Standalone Agent Server](/langsmith/deploy-standalone-server)。在没有控制平面的情况下使用 Docker 或 Kubernetes 运行代理服务器容器，可选择将跟踪发送到 LangSmith 云或自托管。
 
@@ -83,7 +79,7 @@ LangSmith 云上的代理服务器根据每个代理服务器请求的计算和�
 
 > [卡][Find and fix failures with Engine](/langsmith/engine)
 >
-> 一旦代理投入生产，使用 LangSmith 引擎来检测其跟踪中重复出现的故障，诊断根本原因并解决它们。
+> 一旦代理投入生产，使用LangSmith引擎来检测其跟踪中重复出现的故障，诊断根本原因并解决它们。
 
 ## 全栈网络应用程序
 

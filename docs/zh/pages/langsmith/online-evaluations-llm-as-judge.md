@@ -4,13 +4,13 @@
 
 # 设置 LLM 法官在线评估员
 
-[Online evaluations](/langsmith/evaluation-concepts#online-evaluations) 提供您生产轨迹的实时反馈。这对于持续监控应用程序的性能非常有用，以识别问题、衡量改进并确保长期稳定的质量。
+[Online evaluations](/langsmith/evaluation-concepts#online-evaluations) 提供您的生产轨迹的实时反馈。这对于持续监控应用程序的性能非常有用，以识别问题、衡量改进并确保长期稳定的质量。
 
 **[LLM-as-a-judge](/langsmith/evaluation-concepts#llm-as-judge)** 评估者使用法学硕士来评估痕迹，作为类人判断的可扩展替代品。本指南涵盖了评估单次运行的**运行级别**评估器。要评估整个对话线程，请参阅[multi-turn online evaluators](/langsmith/online-evaluations-multi-turn)。
 
 > [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估将继续，无需新的保留升级，无论保存的环境默认值如何。
 
 ## 查看在线评估器
 
@@ -29,18 +29,43 @@
 
 您可以将过滤器应用于触发评估器的运行。您可能希望根据以下条件应用评估器：
 
-* 运行时，[user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意。
+* 在 [user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意的情况下运行。
 * 调用特定工具的运行。请参阅[filtering for tool calls](/langsmith/filter-traces-in-application#example-filtering-for-tool-calls)了解更多信息。
 * 与特定元数据片段匹配的运行（例如，如果您使用 `plan_type` 记录跟踪并且只想对来自企业客户的跟踪运行评估）。请参阅[adding metadata to your traces](/langsmith/add-metadata-tags)了解更多信息。
-* 在其他评估者的分数满足条件（例如 `correctness` 分数低于 `0.5`）时运行。请参阅[Chain evaluators](/langsmith/evaluators#chain-evaluators)了解更多信息。
+* 在其他评估者的分数满足条件（例如 `correctness` 分数低于 `0.5`）时运行。请参阅[Chain evaluators](/langsmith/evaluators#chain-evaluators)了解更多信息。> [!注意]
+>
+> LangSmith 有两种过滤体验，您看到的过滤体验可能因页面而异。检查您正在使用的页面上的过滤器控件，看看哪一个适用：
+>
+> * **您可以在其中键入查询的搜索栏，通常左侧有范围选择器**：请参阅[Filter traces](/langsmith/filter-traces)。
+> * **构建滤波器芯片的添加滤波器按钮**：参考[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。
 
-评估器使用过滤器构建器，其字段和运算符与[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)中描述的相同。> [!提示]
+在评估器面板中，搜索栏位于**触发**下方。步骤请参考[Filter with the search bar](#filter-with-the-search-bar)。过滤器构建器位于**过滤器**下。
+
+> [!提示]
 >
 > 当您为评估器创建过滤器时，检查运行通常很有帮助。打开评估器配置面板后，您可以检查运行并向其应用过滤器。您应用于运行表的任何过滤器都将自动反映在评估器的过滤器中。
 
 > [!提示]
 >
-> 如果您在此项目上还有一个 Webhook 自动化规则，并且希望 Webhook 有效负载包含此评估者的分数，请向 Webhook 规则添加反馈过滤器，而不是依赖规则排序。例如，对 `eq(feedback_key, "answer_usefulness")` 进行过滤，以便仅在分数存在后才触发 Webhook。详情请参阅[Ensuring evaluations complete before the webhook fires](/langsmith/webhooks#ensuring-evaluations-complete-before-the-webhook-fires)。
+> 要将此评估者的分数包含在 Webhook 负载中，请向此代理环境上的 Webhook 规则添加反馈过滤器。不要依赖规则顺序。过滤器仅在分数存在后才触发 Webhook，例如搜索栏中的 `feedback.answer_usefulness:*` 或过滤器构建器中的 `eq(feedback_key, "answer_usefulness")`。有关更多信息，请参阅[Ensuring evaluations complete before the webhook fires](/langsmith/webhooks#ensuring-evaluations-complete-before-the-webhook-fires)。
+
+### 使用搜索栏过滤**触发**设置评估器运行的内容，并确定搜索栏提供的[scopes](/langsmith/filter-traces#choose-what-a-filter-matches)：
+
+* **线程**：匹配已完成的线程。评估者成为[multi-turn evaluator](/langsmith/online-evaluations-multi-turn)。
+* **Traces**：仅匹配根运行。
+* **运行**：匹配任何运行，包括子运行。
+
+要过滤触发评估器的运行：
+
+1. 在**触发**下，选择**跟踪**或**运行**。
+2. 单击 **+ 过滤器** 打开搜索栏。
+3. 从搜索栏左侧的范围选择器中选择一个范围。
+4. 编写查询。例如，`metadata.plan_type:enterprise` 匹配`plan_type` 元数据为`enterprise` 的运行。语法和字段请参考[Query syntax](/langsmith/filter-traces#query-syntax)和[Fields](/langsmith/filter-traces#fields)。
+5. （可选）要在其他范围中添加条件，请单击搜索栏右侧的“**添加过滤器范围**”图标。行与`AND`结合。
+
+要在代理环境中重复使用保存为视图的过滤器，请单击 **保存的过滤器** 并选择视图。要将过滤器保存为视图，请参阅[Save a filter](/langsmith/filter-traces#save-a-filter)。要删除每个条件，请单击 **清除**。当您打开过滤器使用 [filter builder syntax](/langsmith/trace-query-syntax#filter-query-language) 的计算器（例如 `eq(feedback_key, "answer_usefulness")`）时，LangSmith 会将过滤器转换为搜索栏语法。如果无法转换部分过滤器，则会出现 **更新旧过滤器** 警告。保存之前在搜索栏中重写这些条件。
+
+**示例数据**显示最近与过滤器匹配的成功运行。针对此运行映射提示变量。
 
 ## 配置采样率
 
@@ -48,13 +73,13 @@
 
 ## 将规则应用于过去的运行或线程
 
-要将规则应用于过去的运行或线程，请在 **配置评估器** 面板中：1. 在**触发**下，选择**运行**或**线程**。
+要将规则应用于过去的运行或线程，请在 **配置评估器** 面板中：
+
+1. 在**触发**下，选择**跟踪**、**运行**或**线程**。如果面板显示过滤器构建器，请在 **Source** 中选择 **Runs** 或 **Threads**。
 2. 展开**高级**。
-3. 切换到 **应用到从日期开始的过去运行** 或 **应用到从日期开始的过去线程**，然后输入日期。
+3. 在“**回填**”下，选择“**应用到从日期...开始的过去运行**或**应用到从日期...开始的过去线程**，然后输入日期。仅当您创建规则时才可以回填。回填不适用于使用 `trajectory` 变量的赋值器，或具有 [**Thread** scope](/langsmith/online-evaluations-multi-turn#filter-threads-with-the-search-bar) 中的筛选器的线程级规则。欲了解更多信息，请参阅[Settings and constraints](/langsmith/online-evaluations-multi-turn#settings-and-constraints)。
 
-您只能在创建规则时回填。
-
-当您回填 [thread-level evaluation rule](/langsmith/online-evaluations-multi-turn) 时，LangSmith 会查找在您选择的开始日期和创建规则的时间之间具有匹配跟踪活动的线程，然后应用规则的过滤器。一旦每个选定的线程空闲，LangSmith 就会评估其根运行历史记录并将反馈附加到线程中的代表性跟踪。回填完成后，规则保持活动状态，并通过正常的实时流程继续评估新的匹配线程。
+当您回填 [thread-level evaluation rule](/langsmith/online-evaluations-multi-turn) 时，LangSmith 会查找在您选择的开始日期和创建规则的时间之间具有匹配跟踪活动的线程，然后应用规则的过滤器。一旦每个选定的线程空闲，LangSmith 评估其根运行历史并将反馈附加到线程中的代表性跟踪。回填完成后，规则保持活动状态，并通过正常的实时流程继续评估新的匹配线程。
 
 > [!注意]
 >
@@ -89,7 +114,7 @@
 
   1. 从数据集页面选择 **+ Evaluator**。
   2. 在 **模板变量** 编辑器中，为附件添加一个变量以包括：
-     * 如果要包含特定附件，可以使用建议的变量名称，例如`{{attachment.file_name}}`，这会将附件列表中带有`file_name`的文件映射到将其传递给评估器。
+     * 如果要包含特定附件，可以使用建议的变量名称，例如`{{attachment.file_name}}`，这将在附件列表中映射带有`file_name`的文件，以将其传递给评估器。
      * 如果要包含所有附件，请使用 `{{attachments}`}\` 变量。
 
   ![Edit evaluator modal with an image attachment selected for the input.](https://mintcdn.com/langchain-5e9cc07a/PCte2XqN2om94BaK/langsmith/images/variable-multimodal-content-light.png?fit=max\&auto=format\&n=PCte2XqN2om94BaK\&q=85\&s=4f96e959ec461208c43add7c5c02b8b0)

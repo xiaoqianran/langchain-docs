@@ -202,6 +202,12 @@ For example, suppose you have an online evaluator that produces an `answer_usefu
    eq(feedback_key, "answer_usefulness")
    ```
 
+   If the rule form shows a search bar instead of the filter builder, enter this query:
+
+   ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   feedback.answer_usefulness:*
+   ```
+
 3. Save the rule.
 
 Now the webhook rule will skip any run that does not yet have an `answer_usefulness` score. When the evaluator rule runs and attaches the score, the webhook rule's next polling cycle will pick up those runs and send them to your endpoint.
@@ -214,7 +220,9 @@ Now the webhook rule will skip any run that does not yet have an `answer_usefuln
 > and(eq(feedback_key, "answer_usefulness"), lt(feedback_score, 0.5))
 > ```
 >
-> For the full filter syntax, refer to [Filter traces (ClickHouse)](/langsmith/filter-traces-in-application).
+> In the search bar, the equivalent query is `feedback.answer_usefulness.score:<0.5`.
+>
+> For the full filter syntax, refer to [Filter traces (ClickHouse)](/langsmith/filter-traces-in-application) for the filter builder, or [Filter on feedback](/langsmith/filter-traces#filter-on-feedback) for the search bar.
 
 > [!NOTE]
 >

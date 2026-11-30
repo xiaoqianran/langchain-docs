@@ -14,6 +14,7 @@ The following table shows tools that execute online searches in some shape or fo
 
 | Tool/Toolkit | Free/Paid | Return Data |
 | - | - | - |
+| [Dealport](https://github.com/Dealport-HQ/dealport) | $5.00 free starting balance; $0.00 market sizing (`preview_companies`), pay-as-you-go Records (\$0.01) | Cited US private company Records, NYC commercial and multifamily building Records, primary public-filing citations, and verified owner contacts (`https://app.dealport.com/api/mcp`) |
 | [Diffbot](https://github.com/diffbot/langchain-diffbot) | Free | URL, Snippet, Title, Date, Knowledge Graph (Organizations, News, People, Places, Deals) |
 | [Exa Search](/oss/javascript/integrations/tools/exa_search) | 1000 free searches/month | URL, Author, Title, Published Date |
 | [Nia Toolkit](/oss/javascript/integrations/tools/nia) | Free tier available | Code, Docs, Metadata, Sources |
@@ -81,6 +82,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`pipe0Tools`](https://www.pipe0.com/docs/sdks/integrations/langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/@pipe0/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@pipe0/langchain) |
 | [`InstantExpertToolkit`](https://github.com/Instant-Expert/integrations/tree/main/js/langchain-instant-expert#readme) | [  ![Downloads per month](https://img.shields.io/npm/dm/langchain-instant-expert?style=flat-square\&label=%20&)](https://www.npmjs.com/package/langchain-instant-expert) |
 | [`AgentForge`](https://github.com/acarchidi/agentforge-tools#langchain-js) | [  ![Downloads per month](https://img.shields.io/npm/dm/agentforge-tools?style=flat-square\&label=%20&)](https://www.npmjs.com/package/agentforge-tools) |
+| [`EdgeSignalsTokenVerdict`](https://github.com/konstantinbozukov/edge-signals-kits/tree/main/langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/@konstantinbozukov/edge-signals-langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@konstantinbozukov/edge-signals-langchain) |
 | [`Respan`](https://www.respan.ai/docs/documentation/overview) | [  ![Downloads per month](https://img.shields.io/npm/dm/@respan/instrumentation-langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@respan/instrumentation-langchain) |
 | [`AgentReader`](https://github.com/grokbot1233/agentreader/tree/master/packages/agentreader-langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/@axiomworks/agentreader-langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@axiomworks/agentreader-langchain) |
 | [`WebExtract`](https://webextract.dev/docs/langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/@webextract/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@webextract/langchain) |
@@ -119,6 +121,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`KtemiaToolkit`](https://www.ktemia.com/docs/langchain/) | N/A |
 | [`NotteBrowserToolkit`](https://docs.notte.cc/integrations/langchain) | N/A |
 | [`SideQuest`](https://sidequestpays.com/docs#langchain) | N/A |
+| [`SliceSandbox`](https://slicevm.com/docs/integrations/langchain/) | N/A |
 | [`SQLToolkit`](/oss/javascript/integrations/tools/sql) | N/A |
 | [`VectorStoreToolkit`](/oss/javascript/integrations/tools/vectorstore) | N/A |
 | [`Web browser`](/oss/javascript/integrations/tools/webbrowser) | N/A |

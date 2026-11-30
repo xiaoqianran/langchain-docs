@@ -315,7 +315,7 @@ curl -X POST "https://api.smith.langchain.com/v1/platform/gateway-policies" \
 ## 另请参阅* [Spend policies](/langsmith/llm-gateway-spend-policies)：为组织、用户组、工作区、用户和 API 密钥设置成本上限。
 * [Rate limit policies](/langsmith/llm-gateway-rate-limit-policies)：在滚动窗口中限制请求和令牌。
 * [Model access policies](/langsmith/llm-gateway-model-access-policies)：控制每个主体可以调用哪些模型。
-* [Monitor LLM Gateway spend](/langsmith/llm-gateway-monitoring)：按标题值细分支出并将其归因于退款。
+* [Monitor LLM Gateway activity](/langsmith/llm-gateway-monitoring)：按标题值细分支出并将其归因于退款。
 * [View LLM Gateway traces](/langsmith/llm-gateway-traces)：了解网关追踪到的地点以及谁可以配置策略。
 
 ***

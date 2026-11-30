@@ -59,7 +59,7 @@ Catch exceptions raised during tool execution and convert them into error `ToolM
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
-from langchain.agents.middleware import ToolErrorMiddleware
+from langchain.agents.middleware import ToolErrorMiddleware, ToolCallRequest
 
 
 def on_error(exc: Exception, request: ToolCallRequest) -> str | None:
@@ -95,7 +95,7 @@ agent = create_agent(
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.agents import create_agent
-> from langchain.agents.middleware import ToolErrorMiddleware, ToolRetryMiddleware
+> from langchain.agents.middleware import ToolErrorMiddleware, ToolRetryMiddleware, ToolCallRequest
 >
 >
 > def on_error(exc: Exception, request: ToolCallRequest) -> str | None:

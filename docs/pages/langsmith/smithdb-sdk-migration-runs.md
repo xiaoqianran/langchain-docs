@@ -665,8 +665,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > RUN_ID="<run-id>"
 > > START_TIME="2025-01-01T12:00:00Z" # Optional, but speeds up retrieval
@@ -868,8 +868,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > RUN_ID="<run-id>"
 > > START_TIME="2026-06-01T12:00:00Z"
@@ -1113,8 +1113,8 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > RUN_ID="<run-id>"
 > > START_TIME="2025-01-01T12:00:00Z"

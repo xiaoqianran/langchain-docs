@@ -63,6 +63,7 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | Before | After |
 > | - | - |
 > | `POST /api/v1/runs/query` (`is_root=true`, grouped client-side) | `POST /api/v2/threads/query` |
+> | `POST /api/v1/runs/group` (`group_by: "conversation"`) | `POST /api/v2/threads/query` |
 >
 > See the [API doc](/langsmith/smith-api/threads/query-threads) for the full parameter and field list.
 
@@ -97,6 +98,19 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > [tab] cURL
 >
 > `POST /api/v2/threads/query` body fields: `project_id`, `min_start_time` (optional), `max_start_time` (optional), `filter`, `page_size`, `cursor` (all `snake_case`). `min_start_time`/`max_start_time` default to a 1-day window ending now when omitted.
+>
+> If you called `POST /api/v1/runs/group`, map its body fields like this:
+>
+> | Before (`POST /api/v1/runs/group`) | After (`POST /api/v2/threads/query`) | Notes |
+> | - | - | - |
+> | `session_id` | `project_id` | Same project UUID |
+> | `group_by: "conversation"` | *(removed)* | The endpoint always groups by thread |
+> | `start_time` + `end_time` | `min_start_time` + `max_start_time` | Optional; default to a 1-day window ending now |
+> | `offset` + `limit` | `cursor` + `page_size` | Offset pagination replaced by cursor pagination |
+> | `filter` (run fields, such as `eq(status, "error")`) | `tree_filter` | Same syntax. Keeps a thread if any run in it matches, like v1. `filter` only matches each thread's root run |
+> | `filter` (thread fields, such as run count) | `thread_filter` | Evaluated against the thread summary |
+>
+> `tree_filter` and `thread_filter` need LangSmith v0.17 or later on self-hosted; older deployments return 501.
 
 #### Response fields
 
@@ -451,8 +465,8 @@ Fetch every thread with activity in a project during a time range.
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
@@ -715,8 +729,8 @@ Find threads that had a turn end in an error.
 > > [tab] After
 > >
 > > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)

@@ -30,6 +30,7 @@ The following table shows tools that execute online searches in some shape or fo
 | [ContextSearch](https://docs.context.dev) | Free tier available | URL, Title, Description, Page Content |
 | [Crawleo](https://crawleo.dev/integrations/langchain) | Paid | URL, Snippet, Copilot Answer, Sidebar, Title, Published Date, Site Links, Page Content |
 | [CrustAPI](https://crustapi.com/docs) | 3,000 free credits/month, no card | URL, Title, Snippet, Maps, News, Shopping, Images, Videos, Places, Scholar, Patents, LinkedIn |
+| [Dealport](https://github.com/Dealport-HQ/dealport) | $5.00 free starting balance; $0.00 market sizing (`preview_companies`), pay-as-you-go Records (\$0.01) | Cited US private company Records, NYC commercial and multifamily building Records, primary public-filing citations, and verified owner contacts (`dealport.tools.langchain_tools` or `https://app.dealport.com/api/mcp`) |
 | [Diffbot](https://github.com/diffbot/langchain-diffbot) | Free | URL, Snippet, Title, Date, Knowledge Graph (Organizations, News, People, Places, Deals) |
 | [Exa Search](/oss/python/integrations/tools/exa_search) | 1000 free searches/month | URL, Author, Title, Published Date |
 | [Firecrawl Search](https://docs.firecrawl.dev/integrations/langchain) | 1,000 free credits/month | URL, Title, Description, Date, News, Images |
@@ -81,7 +82,6 @@ The following table shows tools that can be used to automate tasks in productivi
 | [AgenticEmail Toolkit](https://agenticemail.dev/docs) | Free tier available, with [paid plans](https://agenticemail.dev/pricing) after |
 | [AgentPhone Toolkit](https://docs.agentphone.to) | Free tier available, with [pay-as-you-go pricing](https://agentphone.to) after |
 | [e2a](https://e2a.dev) | Free tier available, with [flat-rate paid plans](https://e2a.dev) after |
-| [Pidgeon Toolkit](https://pidgeon.ai/docs/langchain) | Free tier (3 inboxes, 3,000 sent emails a month), with [paid plans](https://pidgeon.ai/pricing) after |
 | [ReplyLayer Toolkit](https://replylayer.ai/docs/guides/langchain) | Public beta: free sandbox trial, with [paid tiers](https://replylayer.ai/pricing) after |
 | [Verifly](https://verifly.email/docs) | Free tier available |
 | [Simplepages Toolkit](https://simplepages.ai/mcp) | Free tier available (draft pages), with [paid plans](https://simplepages.ai/pricing) to publish |
@@ -173,7 +173,7 @@ The following platforms provide access to multiple tools and services through a 
 | Tool/Toolkit | Number of Integrations | Pricing | Key Features |
 | - | - | - | - |
 | [Composio](/oss/python/integrations/tools/composio) | 500+ | Free tier available | OAuth handling, event-driven workflows, multi-user support |
-| [Scalekit](https://docs.scalekit.com/agentkit/quickstart/) | 500+ | Free tier available | Delegated OAuth, token vault, multi-user support, LangSmith tracing |
+| [Scalekit](https://docs.scalekit.com/agentkit/quickstart/) | 1,100+ | Free tier available | Delegated OAuth, token vault, multi-user support, LangSmith tracing |
 
 ## Security
 
@@ -235,6 +235,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Scalekit`](https://docs.scalekit.com/agentkit/quickstart/) | [  ![Downloads per month](https://static.pepy.tech/badge/scalekit-sdk-python/month)](https://pypi.org/project/scalekit-sdk-python/) |
 | [`Upstage groundedness check`](/oss/python/integrations/tools/upstage_groundedness_check) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-upstage/month)](https://pypi.org/project/langchain-upstage/) |
 | [`ApifyActorsTool`](https://docs.apify.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-apify/month)](https://pypi.org/project/langchain-apify/) |
+| [`WebRouter`](https://docs.webrouter.net/integrations#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/webrouter/month)](https://pypi.org/project/webrouter/) |
 | [`Memory`](https://github.com/skynetcmd/m3-memory/blob/main/docs/integrations/LANGCHAIN.md) | [  ![Downloads per month](https://static.pepy.tech/badge/m3-memory/month)](https://pypi.org/project/m3-memory/) |
 | [`SemanticaDecisionTool`](https://docs.getsemantica.ai/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/semantica/month)](https://pypi.org/project/semantica/) |
 | [`SemanticaKGTool`](https://docs.getsemantica.ai/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/semantica/month)](https://pypi.org/project/semantica/) |
@@ -254,7 +255,6 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Firecrawl`](https://docs.firecrawl.dev) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-firecrawl/month)](https://pypi.org/project/langchain-firecrawl/) |
 | [`LinkupSearchTool`](https://github.com/LinkupPlatform/langchain-linkup) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-linkup/month)](https://pypi.org/project/langchain-linkup/) |
 | [`PexafyToolkit`](https://docs.pexafy.com/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pexafy/month)](https://pypi.org/project/langchain-pexafy/) |
-| [`Pidgeon Toolkit`](https://pidgeon.ai/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pidgeon/month)](https://pypi.org/project/langchain-pidgeon/) |
 | [`Scavio`](https://scavio.dev/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-scavio/month)](https://pypi.org/project/langchain-scavio/) |
 | [`SmartScraperTool`](https://github.com/ScrapeGraphAI/langchain-scrapegraph) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-scrapegraph/month)](https://pypi.org/project/langchain-scrapegraph/) |
 | [`Taiga`](https://github.com/Shikenso-Analytics/langchain-taiga) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-taiga/month)](https://pypi.org/project/langchain-taiga/) |
@@ -331,6 +331,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Manifest`](https://omfang.io/manifest-docs) | [  ![Downloads per month](https://static.pepy.tech/badge/manifest-api/month)](https://pypi.org/project/manifest-api/) |
 | [`SnapRender`](https://github.com/User0856/snaprender-integrations/tree/main/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-snaprender/month)](https://pypi.org/project/langchain-snaprender/) |
 | [`WebExtract`](https://webextract.dev/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-webextract/month)](https://pypi.org/project/langchain-webextract/) |
+| [`FeraTerraToolkit`](https://github.com/FeraTerra/feraterra-sdk#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/feraterra-sdk/month)](https://pypi.org/project/feraterra-sdk/) |
 | [`GPTImageToolkit`](https://github.com/AceDataCloud/LangChain/tree/main/packages/gpt-image) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-gpt-image-acedatacloud/month)](https://pypi.org/project/langchain-gpt-image-acedatacloud/) |
 | [`Lians`](https://www.lians.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/lians-sdk/month)](https://pypi.org/project/lians-sdk/) |
 | [`FreeImageToVideoGenerator`](https://github.com/hanshs474/langchain-freeimagetovideo) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-freeimagetovideo/month)](https://pypi.org/project/langchain-freeimagetovideo/) |
@@ -339,6 +340,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`SpecStreamFindList`](https://specstream.ai/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-specstream/month)](https://pypi.org/project/langchain-specstream/) |
 | [`ZeroGPUToolkit`](https://docs.zerogpu.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-zerogpu/month)](https://pypi.org/project/langchain-zerogpu/) |
 | [`Hydrafetch`](https://docs.hydrafetch.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-hydrafetch/month)](https://pypi.org/project/langchain-hydrafetch/) |
+| [`Provenza`](https://github.com/kironovlaziz-del/provenza/blob/main/docs/integrations.md#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/provenza/month)](https://pypi.org/project/provenza/) |
 | [`GetYouTubeTranscriptTool`](https://github.com/tubeagentkit/langchain-getyoutubetranscript#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-getyoutubetranscript/month)](https://pypi.org/project/langchain-getyoutubetranscript/) |
 | [`OpenAlexSearch`](https://github.com/ourresearch/langchain-openalex#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-openalex/month)](https://pypi.org/project/langchain-openalex/) |
 | [`Search1API Toolkit`](https://www.search1api.com/docs/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/search1api-langchain/month)](https://pypi.org/project/search1api-langchain/) |
@@ -359,6 +361,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`FoddaContextRetriever`](https://github.com/fodda-ai/langchain-fodda#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-fodda/month)](https://pypi.org/project/langchain-fodda/) |
 | [`FlowSpeechTextToSpeechTool`](https://flowspeech.io/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-flowspeech/month)](https://pypi.org/project/langchain-flowspeech/) |
 | [`MnkiGuardedTool`](https://mnki.com/docs/integrations#frameworks) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mnki/month)](https://pypi.org/project/langchain-mnki/) |
+| [`LobstrToolkit`](https://docs.lobstr.io/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/lobstrio/month)](https://pypi.org/project/lobstrio/) |
 | [`TanvoToolkit`](https://github.com/tanvoai/langchain-tanvo#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-tanvo/month)](https://pypi.org/project/langchain-tanvo/) |
 | [`SkillLiteTool`](https://github.com/EXboys/langchain-skilllite) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-skilllite/month)](https://pypi.org/project/langchain-skilllite/) |
 | [`UniswapV2Toolkit`](https://github.com/Conrad-sudo/langchain-uniswap-v2) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-uniswap-v2/month)](https://pypi.org/project/langchain-uniswap-v2/) |
@@ -472,6 +475,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`OpenGradientToolkit`](https://docs.opengradient.ai/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-opengradient/month)](https://pypi.org/project/langchain-opengradient/) |
 | [`TruthBearPreview`](https://github.com/CHANGCHINFU/langchain-truthbear) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-truthbear/month)](https://pypi.org/project/langchain-truthbear/) |
 | [`AsyntaiToolkit`](https://asyntai.com/documentation/integrations/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-asyntai/month)](https://pypi.org/project/langchain-asyntai/) |
+| [`AceMusicToolkit`](https://github.com/AceDataCloud/LangChain/tree/main/packages/acemusic) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-acemusic-acedatacloud/month)](https://pypi.org/project/langchain-acemusic-acedatacloud/) |
 | [`LyrenthReadTool`](https://lyrenth.com/docs/integrations) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lyrenth/month)](https://pypi.org/project/langchain-lyrenth/) |
 | [`CrustAPISearch`](https://crustapi.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crustapi/month)](https://pypi.org/project/langchain-crustapi/) |
 | [`ApprovalRequiredTool`](https://useagentgate.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agentgate/month)](https://pypi.org/project/langchain-agentgate/) |
@@ -497,6 +501,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`SearchApiSearch`](https://www.searchapi.io/docs/google) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-searchapi/month)](https://pypi.org/project/langchain-searchapi/) |
 | [`CrawleoCrawler`](https://crawleo.dev/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crawleo/month)](https://pypi.org/project/langchain-crawleo/) |
 | [`CrawleoSearch`](https://crawleo.dev/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crawleo/month)](https://pypi.org/project/langchain-crawleo/) |
+| [`FidemCheckShop`](https://fidemcheck.com/langchain-check-online-shop.html) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-fidem/month)](https://pypi.org/project/langchain-fidem/) |
 | [`ProxyClaw`](https://proxyclaw.ai/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxyclaw/month)](https://pypi.org/project/langchain-proxyclaw/) |
 | [`QuanticData`](https://quanticdata.io/docs/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-quanticdata/month)](https://pypi.org/project/langchain-quanticdata/) |
 | [`OctenSearchResults`](https://docs.octen.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-octen/month)](https://pypi.org/project/langchain-octen/) |
@@ -546,6 +551,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`NextmailToolkit`](https://nextmail.sh/docs/python/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nextmail/month)](https://pypi.org/project/langchain-nextmail/) |
 | [`EU Nordic Open Data tools`](https://github.com/itulo/eu-nordic-open-data-mcp/tree/main/packages/langchain-eu-nordic-open-data) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-eu-nordic-open-data/month)](https://pypi.org/project/langchain-eu-nordic-open-data/) |
 | [`SurgemeshToolkit`](https://pypi.org/project/langchain-surgemesh/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-surgemesh/month)](https://pypi.org/project/langchain-surgemesh/) |
+| [`HelmSwap`](https://github.com/gambrelcolby63/langchain-helmswap#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-helmswap/month)](https://pypi.org/project/langchain-helmswap/) |
 | [`AgentCommerceToolkit`](https://acg.devlab.group/docs/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agent-commerce/month)](https://pypi.org/project/langchain-agent-commerce/) |
 | [`Arche`](https://pypi.org/project/langchain-arche/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-arche/month)](https://pypi.org/project/langchain-arche/) |
 | [`AgentRAMTools`](https://github.com/seanmarkwei/langgraph-agentram) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-agentram/month)](https://pypi.org/project/langgraph-agentram/) |
@@ -554,6 +560,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`scoutwyze_rank`](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/scoutwyze-compute/month)](https://pypi.org/project/scoutwyze-compute/) |
 | [`LiquidVisionToolkit`](https://github.com/lv-analytics/liquidvision-mcp/tree/main/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-liquidvision/month)](https://pypi.org/project/langchain-liquidvision/) |
 | [`Reach Dog`](https://github.com/reachdog/langchain-reachdog/tree/main/libs/reachdog) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-reachdog/month)](https://pypi.org/project/langchain-reachdog/) |
+| [`EdgeSignalsTokenVerdict`](https://github.com/konstantinbozukov/edge-signals-kits/tree/main/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/edge-signals-langchain/month)](https://pypi.org/project/edge-signals-langchain/) |
 | [`PoliasSearch`](https://github.com/Polias-Team/langchain-polias) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-polias/month)](https://pypi.org/project/langchain-polias/) |
 | [`TokenUsageToolkit`](https://tokenusage.dev/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-tokenusage-dev/month)](https://pypi.org/project/langchain-tokenusage-dev/) |
 | [`MAQPNA`](https://docs.maqpna.com/sdk/framework-adapters/#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/kosa8-maqpna/month)](https://pypi.org/project/kosa8-maqpna/) |
@@ -565,19 +572,23 @@ The following table shows tools that generate video, image, or audio assets:
 | [`BhivedToolkit`](https://bhived.ai/docs/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-bhived/month)](https://pypi.org/project/langchain-bhived/) |
 | [`OnlineCompilerToolkit`](https://onlinecompiler.io/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-onlinecompiler/month)](https://pypi.org/project/langchain-onlinecompiler/) |
 | [`EasyTranscriber YouTube transcript tools`](https://www.easytranscriber.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-easytranscriber/month)](https://pypi.org/project/langchain-easytranscriber/) |
+| [`SarjToolkit`](https://github.com/sarj-ai/agent-tools/blob/main/docs/langchain.md) | [  ![Downloads per month](https://static.pepy.tech/badge/sarj-agent-tools/month)](https://pypi.org/project/sarj-agent-tools/) |
 | [`TempGuru`](https://tempguru.co/ai-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/tempguru/month)](https://pypi.org/project/tempguru/) |
 | [`TickerLayerToolkit`](https://tickerlayer.com/docs/agent-frameworks#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-tickerlayer/month)](https://pypi.org/project/langchain-tickerlayer/) |
 | [`viaSocket`](https://github.com/Walkover-Web-Solution/viasocket-apps/tree/main/python#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/viasocket/month)](https://pypi.org/project/viasocket/) |
 | [`AdsCrawlReadTool`](https://github.com/AdsCrawl/langchain-adscrawl) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-adscrawl/month)](https://pypi.org/project/langchain-adscrawl/) |
+| [`AICheckerHumanizerToolkit`](https://aicheckerhumanizer.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-aicheckerhumanizer/month)](https://pypi.org/project/langchain-aicheckerhumanizer/) |
 | [`PlimsollCodeTool`](https://plimsollmark.github.io/plimsoll/integrations/langchain/index.html) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-plimsoll/month)](https://pypi.org/project/langchain-plimsoll/) |
 | [`PaySafely`](https://github.com/screwtapeai/pay-safely) | [  ![Downloads per month](https://static.pepy.tech/badge/screwtape-pay-safely/month)](https://pypi.org/project/screwtape-pay-safely/) |
 | [`DataXAPIToolkit`](https://github.com/data-x-api/langchain-dataxapi#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-dataxapi/month)](https://pypi.org/project/langchain-dataxapi/) |
+| [`Suprsonic`](https://github.com/founden-bot/langchain-suprsonic#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-suprsonic/month)](https://pypi.org/project/langchain-suprsonic/) |
 | [`CyberWareX`](https://github.com/cyberwareX/langchain-cyberwarex#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cyberwarex/month)](https://pypi.org/project/langchain-cyberwarex/) |
 | [`HyperresearchAnswerTool`](https://hyperresearch.ai/docs/answers/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-hyperresearch/month)](https://pypi.org/project/langchain-hyperresearch/) |
 | [`CleanedWebToolkit`](https://github.com/cleanedweb/langchain-cleanedweb#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cleanedweb/month)](https://pypi.org/project/langchain-cleanedweb/) |
 | [`SofyaSearch`](https://sofya.co/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-sofya/month)](https://pypi.org/project/langchain-sofya/) |
 | [`JoboSearchTool`](https://jobo.world/docs/connectors/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-jobo/month)](https://pypi.org/project/langchain-jobo/) |
 | [`AdapterSpotLabelReader`](https://adapterspot.com/en/api/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-adapterspot/month)](https://pypi.org/project/langchain-adapterspot/) |
+| [`SerpToolkit`](https://github.com/AceDataCloud/LangChain/tree/main/packages/serp) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-serp-acedatacloud/month)](https://pypi.org/project/langchain-serp-acedatacloud/) |
 | [`LaneRouterToolkit`](https://lanerouter.com/docs#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lanerouter/month)](https://pypi.org/project/langchain-lanerouter/) |
 | [`ChainAnalyzerToolkit`](https://github.com/rascal-3/chainanalyzer-mcp/tree/main/packages/langchain-chainanalyzer) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-chainanalyzer/month)](https://pypi.org/project/langchain-chainanalyzer/) |
 | [`AskJapanToolkit`](https://github.com/ihouse-corp/langchain-askjapan#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-askjapan/month)](https://pypi.org/project/langchain-askjapan/) |
@@ -585,6 +596,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Agent Data Hub`](https://github.com/Jona1245/agentdatahub-python#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/agentdatahub/month)](https://pypi.org/project/agentdatahub/) |
 | [`AlionToolkit`](https://github.com/alion-io/alion-sdk/tree/main/langchain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-alion/month)](https://pypi.org/project/langchain-alion/) |
 | [`EtfiqToolkit`](https://github.com/etfiq/etfiq-connectors/tree/main/langchain-etfiq) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-etfiq/month)](https://pypi.org/project/langchain-etfiq/) |
+| [`NodeRingsToolkit`](https://docs.noderings.com/docs/client-guides/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-noderings/month)](https://pypi.org/project/langchain-noderings/) |
 | [`WebciteToolkit`](https://github.com/strategyconnect/langchain-webcite#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-webcite/month)](https://pypi.org/project/langchain-webcite/) |
 | [`Channel3Toolkit`](https://channel3.ai/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-channel3/month)](https://pypi.org/project/langchain-channel3/) |
 | [`StoreRouterToolkit`](https://github.com/octogen-ai/octogen-dev/tree/main/integrations/langchain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-storerouter/month)](https://pypi.org/project/langchain-storerouter/) |

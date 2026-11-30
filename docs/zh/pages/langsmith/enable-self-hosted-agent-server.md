@@ -8,10 +8,6 @@
 
 [LangSmith Agent Server hosting](/langsmith/deploy-to-self-hosted-overview) 将 [control plane](/langsmith/control-plane) 和 [data plane](/langsmith/data-plane) 添加到您的自托管 LangSmith 安装中。它允许您通过LangSmith UI 部署和管理代理服务器。
 
-> [!注意]
->
-> LangSmith 部署现在为 **LangSmith 代理服务器**。
-
 对于可观察性和评估而言，代理服务器托管是可选的。首先完成[Kubernetes installation](/langsmith/kubernetes)。其他可选功能请参见[Configure additional features](/langsmith/self-host-additional-features)。对于没有控制平面的代理服务器，请参阅[Standalone servers](/langsmith/deploy-standalone-server)。
 
 > [!注意]
@@ -41,11 +37,11 @@ helm upgrade --install keda kedacore/keda --namespace keda --create-namespace
 
 为您的 LangSmith 实例配置入口、网关或 Istio。所有代理都将部署为该入口后面的 Kubernetes 服务。参见[Set up an ingress](/langsmith/self-host-ingress)。您必须在 [⟦T16⟧](/langsmith/kubernetes#configure-your-helm-charts) 中提供 `hostname`。
 
-**4.验证集群容量**确保您的集群具有可用于多个部署的可用容量。建议使用集群自动缩放程序。
+**4.验证集群容量**
 
-**5.验证存储**
+确保您的集群具有可用于多个部署的可用容量。建议使用集群自动缩放程序。
 
-确保集群上有有效的动态 PV 配置程序或 PV。
+**5.验证存储**确保集群上有有效的动态 PV 配置程序或 PV。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl get storageclass
@@ -86,7 +82,9 @@ config:
 >
 > 从 v0.12.0 开始，`langgraphPlatform` 选项已弃用。 v0.12.0 之后的任何版本都使用 `config.deployment`。
 
-**2. （可选）配置镜像**如果您需要将映像镜像到私有注册表，请在 [⟦T32⟧](/langsmith/kubernetes#configure-your-helm-charts) 中配置 `hostBackendImage` 和 `operatorImage` 选项。使用[latest LangSmith Helm chart release](https://github.com/langchain-ai/helm/releases)中指定的图像标签。
+**2. （可选）配置镜像**
+
+如果您需要将映像镜像到私有注册表，请在 [⟦T32⟧](/langsmith/kubernetes#configure-your-helm-charts) 中配置 `hostBackendImage` 和 `operatorImage` 选项。使用[latest LangSmith Helm chart release](https://github.com/langchain-ai/helm/releases)中指定的图像标签。
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 hostBackendImage:
@@ -97,9 +95,7 @@ operatorImage:
   pullPolicy: IfNotPresent
 ```
 
-**3. （可选）配置基本代理模板**
-
-如果您需要自定义 Operator 创建代理 Kubernetes 资源的方式，请覆盖 [base agent templates in ⟦T33⟧](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/values.yaml#L1428)。最常见的用例是添加 `imagePullSecrets` 以使用私有容器注册表进行身份验证。详情请参阅[Configure authentication for private registries](#configure-authentication-for-private-registries)。要将卷（例如 Amazon EFS）装载到代理 Pod 中，请参阅 [Volumes](/langsmith/self-hosted-platform-features#volumes)。
+**3. （可选）配置基本代理模板**如果您需要自定义 Operator 创建代理 Kubernetes 资源的方式，请覆盖 [base agent templates in ⟦T33⟧](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/values.yaml#L1428)。最常见的用例是添加 `imagePullSecrets` 以使用私有容器注册表进行身份验证。详情请参阅[Configure authentication for private registries](#configure-authentication-for-private-registries)。要将卷（例如 Amazon EFS）装载到代理 Pod 中，请参阅 [Volumes](/langsmith/self-hosted-platform-features#volumes)。
 
 **4.应用更改**
 
@@ -177,7 +173,7 @@ helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --v
 
 ### 配置私有注册表的身份验证
 
-如果您的 [Agent Server deployments](/langsmith/agent-server) 将使用私有容器注册表（例如 AWS ECR、Azure ACR 或 GCP Artifact Registry）中的映像，请配置映像拉取密钥。此配置自动应用于所有部署，允许它们通过您的私有注册表进行身份验证。
+如果您的 [Agent Server deployments](/langsmith/agent-server) 将使用私有容器注册表（例如，AWS ECR、Azure ACR 或 GCP Artifact Registry）中的映像，请配置映像拉取密钥。此配置自动应用于所有部署，允许它们通过您的私有注册表进行身份验证。
 
 **1.创建 Kubernetes 镜像拉取机密**
 
@@ -322,7 +318,7 @@ EOF
 
 ## 后续步骤
 
-启用代理服务器托管后，请参阅 [Deploy with control plane](/langsmith/deploy-with-control-plane) 通过 LangSmith UI 构建和部署应用程序。
+启用代理服务器托管后，请参阅[Deploy with control plane](/langsmith/deploy-with-control-plane)通过LangSmith UI 构建和部署应用程序。
 
 ***
 

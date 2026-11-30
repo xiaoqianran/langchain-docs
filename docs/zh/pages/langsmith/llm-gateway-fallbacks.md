@@ -27,7 +27,7 @@
 > 两种状态在回退方面表现不同：
 >
 > * **`429`来自速率限制策略**：[rate limit policy](/langsmith/llm-gateway-rate-limit-policies)在网关调用主模型之前阻塞请求，因此其`429`不会触发链。只有来自提供商的 `429` 才可以。
-> * **`424` 对于缺少的提供者密钥**：默认触发器不包括 `424`。添加它可以让链跳过工作区中没有 [provider key](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors) 的回退。没有密钥的主模型会返回`424`，而无需尝试链。
+> * **`424` 缺少提供商密钥**：默认触发器不包括 `424`。添加它可以让链跳过工作区中没有 [provider key](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors) 的回退。没有密钥的主模型会返回`424`，而无需尝试链。
 
 ### 模型冷却时间
 
@@ -135,7 +135,7 @@ curl "$LANGSMITH_GATEWAY_BASE_URL/chat/completions" \
 ## 另请参阅
 
 * [Add a provider key](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)：为链中的每个模型提供一个提供者密钥。
-* [Monitor LLM Gateway spend](/langsmith/llm-gateway-monitoring)：按模型查看主要尝试和后备尝试的成本。
+* [Monitor LLM Gateway activity](/langsmith/llm-gateway-monitoring)：按模型查看主要尝试和后备尝试的成本。
 * [Spend policies](/langsmith/llm-gateway-spend-policies)：在后备路由的同时应用成本限制。
 
 ***

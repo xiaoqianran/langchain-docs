@@ -52,7 +52,7 @@ LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
 
 > [!注意]
 >
-> LangSmith 托管工具仅在 GCP US 中可用。
+> [Tool Gateway](/langsmith/tool-gateway) 工具，包括内置 [web search](/langsmith/javascript/managed-deep-agents-search)，仅在工具网关支持的区域中可用。
 
 ## 选择 BYOC 数据平面对于 BYOC，请使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本。将 `LANGSMITH_ENDPOINT` 设置为数据平面的 API URL，而不是 SaaS 区域端点。在 **设置 > 数据平面** 中找到端点。参见[BYOC usage](/langsmith/byoc-usage)。
 
@@ -153,7 +153,7 @@ MDA_INGRESS_SECRET=<MDA_INGRESS_SECRET>
 
 保留的平台变量、空值、`.env`和`.env.*`文件不会复制到已编译的构建存档中。
 
-有关身份验证密钥顺序和保留变量，请参阅[CLI reference](/langsmith/javascript/managed-deep-agents-cli#authentication)。
+认证密钥顺序和保留变量请参见[CLI reference](/langsmith/javascript/managed-deep-agents-cli#authentication)。
 
 ## 从 GitHub 部署
 
@@ -161,7 +161,7 @@ MDA_INGRESS_SECRET=<MDA_INGRESS_SECRET>
 
 从 GitHub 部署：1. 将您的 [Managed Deep Agent project](/langsmith/javascript/managed-deep-agents-project-structure) 推送到 GitHub。不要提交 `.env` 或 `.mda/build/`。
 2. 在[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-deep-agents-deploy)中，打开**代理服务器**并选择**+代理服务器**。选择您的存储库，命名部署，然后设置分支或标签。
-3. 选择 **这是一个托管 Deep Agent 项目**，并将 **项目目录** 设置为包含 `agent.py` 或 `agent.ts` 的路径（`.` 表示存储库根目录）。
+3. 选择 **这是托管 Deep Agent 项目**，并将 **项目目录** 设置为包含 `agent.py` 或 `agent.ts` 的路径（`.` 表示存储库根目录）。
 4. 为 [Agent Server type](/langsmith/cloud-platform-features#deployment-types) 选择 **无服务器** 或 **专用**，并可选择启用推送自动更新。
 5. 在 **环境变量** 下添加模型提供程序密钥和其他机密，然后选择 **提交**。
 
@@ -175,7 +175,7 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 ## 后续步骤
 
-> [卡片][Agent Server](/langsmith/agent-server)
+> [卡][Agent Server](/langsmith/agent-server)
 >
 > 探索托管部署的运行时。
 

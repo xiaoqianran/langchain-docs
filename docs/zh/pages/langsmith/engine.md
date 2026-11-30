@@ -14,7 +14,7 @@ LangSmith引擎是代理工程的LangSmith代理。根据您的生产跟踪，�
 
 > [卡][Build: Open a pull request](/langsmith/engine-issues#open-a-pull-request)
 >
-> 通过在连接的存储库中打开拉取请求来应用建议的修复。引擎可以对使用Deep Agents、LangChain和LangGraph构建的代理提出代码更改建议。
+> 通过在连接的存储库中打开拉取请求来应用建议的修复。引擎可以向任何代理提出代码更改建议，无论它是使用哪个框架或 SDK 构建的。
 
 > [卡][Test: Generate datasets](/langsmith/engine-issues#add-offline-examples)
 >
@@ -145,7 +145,7 @@ flowchart LR
 * [Validate fixes automatically](/langsmith/engine-fix-validation)：重播问题的痕迹以确认问题重现并且引擎的修复解决了问题（测试版，仅限LangSmith 云）。
 * [Proactively identify issues with Red Teaming](/langsmith/engine-red-teaming)：在故障到达生产环境之前使用合成请求探测已部署的代理（测试版，仅限LangSmith 云）。
 * [Engine security](/langsmith/engine-security)：引擎如何处理您的数据，及其 GitHub 和模型子处理器控件。
-* [Engine on self-hosted and BYOC](/langsmith/engine-self-hosted)：在自托管LangSmith实例或BYOC数据平面上安装并运行引擎。
+* [Engine on self-hosted and BYOC](/langsmith/engine-self-hosted)：在自托管 LangSmith 实例或 BYOC 数据平面上安装并运行 Engine。
 
 ***
 

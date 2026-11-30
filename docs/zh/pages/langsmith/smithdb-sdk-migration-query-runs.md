@@ -70,7 +70,7 @@
 >>
 >> `min_start_time` 省略时默认为 **1 天前**。 `list_runs` 没有 `start_time` 返回所有历史运行；没有 `min_start_time` 的 `runs.query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `min_start_time`。
 >
-> |之前 (`list_runs`) |之后(`runs.query`)|笔记|
+> |之前 (`list_runs`) |之后(`runs.query`) |笔记|
 > | - | - | - |
 > | `project_name` | *（已删除）* |将 `project_ids` 与 UUID 一起使用 - 请参阅上面的警告 |
 > | `project_id` | `project_ids` |现在拿出一个清单；与 `reference_dataset_id` 互斥 |
@@ -116,7 +116,7 @@
 > | `error` | `has_error` |更名|
 > | `id` | `ids` |更名|
 > | `select` | `selects` |字段名称现在为大写（`"NAME"`、`"STATUS"` 等）|
-> | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 运行后的 `break` 可以保持“最新的 N”代码正常工作 |
+> | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 次运行后的 `break` 可以保持“最新 N”代码正常工作 |
 > | `order` | *（已删除）* |没有同等的|
 > | `executionOrder` | *（已删除）* |没有同等的|
 > | *（不可用）* | `max_start_time` | `start_time` 的上限；默认为现在 |
@@ -155,7 +155,7 @@
 >
 >> [!警告]
 >>
->> `MinStartTime` 省略时默认为 **1 天前**。没有 `StartTime` 的 `Query()` 返回所有历史运行；不带 `MinStartTime` 的 `QueryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `MinStartTime`。
+>> `MinStartTime` 省略时默认为 **1 天前**。没有 `StartTime` 的`Query()` 返回所有历史运行；不带 `MinStartTime` 的 `QueryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `MinStartTime`。
 >
 > |之前 (`RunQueryParams`) |之后（`RunQueryV2Params`）|笔记|
 > | - | - | - |
@@ -219,7 +219,7 @@
 > | - | - | - |
 > | `run.id` | `run.id` |不变；省略 `selects` 时默认返回 |
 > | `run.name` | `run.name` |不变 |
-> | `run.run_type` | `run.run_type` |值现在为大写文字：`"LLM"`、`"CHAIN"` 等。
+> | `run.run_type` | `run.run_type` |值现在为大写文字：`"LLM"`、`"CHAIN"` 等 |
 > | `run.status` | `run.status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.start_time` | `run.start_time` |不变 |
 > | `run.end_time` | `run.end_time` |不变 |
@@ -258,7 +258,7 @@
 > | *（不可用）* | `run.thread_id` |新：对话线程 UUID |
 > | *（不可用）* | `run.reference_dataset_id` |新：参考示例的数据集 UUID |
 > | *（不可用）* | `run.share_url` |新功能：公共共享 URL（仅在共享运行时设置）|
-> | `run.prompt_token_details` | `run.prompt_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变）|
+> | `run.prompt_token_details` | `run.prompt_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变） |
 > | `run.completion_token_details` | `run.completion_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变） |
 > | `run.prompt_cost_details` | `run.prompt_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|
 > | `run.completion_cost_details` | `run.completion_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|> [选项卡] TypeScript
@@ -295,7 +295,7 @@
 > | `run.promptCost` | `run.prompt_cost` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
 > | `run.completionCost` | `run.completion_cost` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
 > | `run.firstTokenTime` | `run.first_token_time` |更名为`snake_case` |
-> | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒）|
+> | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒） |
 > | `run.inDataset` | `run.is_in_dataset` |更名|
 > | `run.childRunIds` | *（已删除）* |没有同等的|
 > | `run.childRuns` | *（已删除）* |没有同等的|
@@ -401,7 +401,7 @@
 > | `run.ParentRunIDs` | `run.ParentRunIDs` |不变 |
 > | `run.PriceModelID` | `run.PriceModelID` |不变 |> | `run.PromptCost` | `run.PromptCost` |仅供自己使用；不再从子运行中求和|
 > | `run.PromptCostDetails` | `run.PromptCostDetails.Raw` |字段现在包裹了地图；访问`.Raw`以获得`map[string]float64`（原为`map[string]string`）|
-> | `run.PromptTokenDetails` | `run.PromptTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变） |
+> | `run.PromptTokenDetails` | `run.PromptTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变）|
 > | `run.PromptTokens` | `run.PromptTokens` |仅供自己使用；不再从子运行中求和|
 > | `run.CompletionCost` | `run.CompletionCost` |仅供自己使用；不再从子运行中求和|
 > | `run.CompletionCostDetails` | `run.CompletionCostDetails.Raw` |字段现在包裹了地图；访问`.Raw`以获得`map[string]float64`（原为`map[string]string`）|
@@ -469,11 +469,11 @@
 > | `parent_run_ids` | `parent_run_ids` |不变 |
 > | `price_model_id` | `price_model_id` |不变 |
 > | `prompt_cost` | `prompt_cost` |仅供自己使用；不再从子运行中求和|
-> | `prompt_cost_details` | `prompt_cost_details.raw` | Field 现在包裹了对象；阅读 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数字值（是字符串） |
+> | `prompt_cost_details` | `prompt_cost_details.raw` | Field 现在包裹了对象；阅读 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数值（是字符串）|
 > | `prompt_token_details` | `prompt_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
 > | `prompt_tokens` | `prompt_tokens` |仅供自己使用；不再从子运行中求和|
 > | `completion_cost` | `completion_cost` |仅供自己使用；不再从子运行中求和|
-> | `completion_cost_details` | `completion_cost_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数字值（是字符串）|
+> | `completion_cost_details` | `completion_cost_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数值（是字符串）|
 > | `completion_token_details` | `completion_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
 > | `completion_tokens` | `completion_tokens` |仅供自己使用；不再从子运行中求和|
 > | `total_cost` | `total_cost` |仅供自己使用；不再从子运行中求和|
@@ -494,7 +494,7 @@
 > | `outputs_s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `parent_run_id` | *（已删除）* |使用`parent_run_ids` |
 > | `s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `serialized` | *（已删除）* |使用`manifest`|
+> | `serialized` | *（已删除）* | Use `manifest` |
 > | `share_token` | *（已删除）* |使用`share_url`|
 > | `trace_first_received_at` | *（已删除）* |没有同等的|
 > | `trace_max_start_time` | *（已删除）* |没有同等的|
@@ -714,8 +714,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -944,8 +944,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -998,7 +998,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> `startTime` (camelCase) 变为 `min_start_time`（snake_case，匹配 v2 请求正文），`runType` 值现在为大写 (`"llm"` → `"LLM"`)。
+> `startTime` (camelCase) 变为 `min_start_time` (snake_case，匹配 v2 请求正文)，`runType` 值现在为大写 (`"llm"` → `"LLM"`)。
 >
 >> [选项卡] 之前
 >>
@@ -1159,8 +1159,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -1341,8 +1341,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -1540,8 +1540,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > RUN_ID_1="<run-id-1>"
 > > RUN_ID_2="<run-id-2>"
@@ -1756,8 +1756,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > # Fetch pages, passing the cursor from each response's next_cursor field
 > > # to fetch the next page, until 150 runs are collected or pages run out.
@@ -1947,8 +1947,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -2137,8 +2137,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > FILTER='and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))'
 > >
@@ -2335,8 +2335,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > FILTER='and(gt(start_time, "2023-07-15T12:34:56Z"), or(eq(status, "error"), eq(run_type, "llm")))'
 > >
@@ -2557,8 +2557,8 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > FILTER='eq(name, "RetrieveDocs")'
 > > TRACE_FILTER='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))'

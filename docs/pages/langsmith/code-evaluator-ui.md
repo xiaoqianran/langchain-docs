@@ -22,14 +22,15 @@ Code evaluators in the [LangSmith UI](https://smith.langchain.com?utm_source=doc
 >
 > **Custom code evaluators restrictions.**
 >
-> **Allowed Libraries**: You can import all standard library functions, as well as the following public packages:
+> **Allowed Libraries**: You can import all standard library functions, as well as the following public packages (versions are provided by the bundled Pyodide release):
 >
 > ```
-> numpy (v2.2.2): "numpy"
-> pandas (v1.5.2): "pandas"
-> jsonschema (v4.21.1): "jsonschema"
-> scipy (v1.14.1): "scipy"
-> sklearn (v1.26.4): "scikit-learn"
+> numpy
+> pandas
+> jsonschema
+> scipy
+> scikit-learn
+> pyyaml (import as yaml)
 > ```
 >
 > **Network Access**: You cannot access the internet from a custom code evaluator.

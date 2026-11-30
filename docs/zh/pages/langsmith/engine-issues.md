@@ -20,7 +20,7 @@
 
 欲了解更多信息，请参阅[Manage a trace](/langsmith/manage-trace)。
 
-当跟踪反馈出现或确认问题时，该问题会在诊断下方的**引擎引用的反馈**下列出该反馈。每个条目都会显示一个反馈键，例如由在线评估者编写的反馈键或用户的否定评级，以及有多少证据痕迹引用它。单击某个键可打开带有该反馈的最新跟踪。在 **证据** 部分中，引用反馈的每个跟踪还会在 **打开跟踪** 旁边显示引用的反馈值。有关引擎如何使用反馈，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。引擎在提交问题后会持续跟踪问题。在以后的扫描中，任何与问题的故障模式匹配的新跟踪都会自动添加到 **证据**，因此问题反映了在您不重新运行任何内容的情况下故障仍然发生的频率。
+当跟踪反馈出现或确认问题时，该问题会在诊断下方的**引擎引用的反馈**下列出该反馈。每个条目都会显示一个反馈键，例如由在线评估者编写的反馈键或用户的否定评级，以及有多少证据痕迹引用它。单击某个键可打开带有该反馈的最新跟踪。在 **证据** 部分中，引用反馈的每个跟踪还会在 **打开跟踪** 旁边显示引用的反馈值。有关引擎如何使用反馈，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。引擎在提交问题后会持续跟踪问题。在以后的扫描中，与问题的故障模式匹配的任何新跟踪都会自动添加到 **证据**，因此问题反映了在您不重新运行任何内容的情况下故障仍然发生的频率。
 
 **建议的修复**部分描述了该问题并建议如何解决它，其中可能包括特定代码或提示更改（如果连接了存储库）。
 
@@ -39,7 +39,7 @@
 
 ## 打开拉取请求要打开包含建议的代码更改的拉取请求，请首先[connect a repository](/langsmith/engine-repositories)，然后单击 **Open PR**。在 GitLab 上，引擎打开合并请求，但按钮保留其名称，**打开 PR** 和 **查看 PR**。一旦存在拉取请求，引擎就会用 **View PR** 替换 **Open PR**。单击 **查看 PR** 以在 GitHub 中打开拉取请求或在 GitLab 中打开合并请求。引擎反映了 PR 在整个问题中的状态（开放、合并或关闭）。
 
-您还可以将问题的修复上下文复制到剪贴板，以便与法学硕士或编码助理一起使用。引擎可以对任何连接的存储库提出代码更改建议，包括使用[Deep Agents](/oss/python/deepagents/overview)、[LangChain](/oss/python/langchain/overview)和[LangGraph](/oss/python/langgraph/overview)构建的代理。
+您还可以将问题的修复上下文复制到剪贴板，以便与法学硕士或编码助理一起使用。引擎可以建议对任何连接的存储库进行代码更改，无论您的代理是使用哪个框架或 SDK 构建的。
 
 ## 创建一个线性问题
 
@@ -47,10 +47,10 @@
 
 ## 添加离线示例
 
-此步骤捕获出现问题的痕迹作为真实情况[dataset examples](/langsmith/manage-datasets)，因此您可以在修复进入生产之前离线评估修复。1. 单击 **证据** 列表右上角的 **引擎建议的 N 个示例**，打开 **添加为离线示例** 对话框。 N 是引擎针对该问题提出的示例数量。仅当引擎提出示例时才会出现该按钮。
+此步骤捕获使问题浮出水面的痕迹作为真实情况[dataset examples](/langsmith/manage-datasets)，因此您可以在修复进入生产之前离线评估修复。1. 单击 **证据** 列表右上角的 **引擎建议的 N 个示例**，打开 **添加为离线示例** 对话框。 N 是引擎针对该问题提出的示例数量。仅当引擎提出示例时才会出现该按钮。
 2. 检查每条迹线。该对话框显示输入、代理生成的错误输出以及作为自定义地面实况示例的建议预期输出。
 3. 单击“**添加到数据集**”直接添加它们，或单击“**在注释队列中编辑**”先查看它们。
-4. 在注释队列中，每个示例显示运行输入以及引擎建议的参考输出，其结构为从跟踪分析生成的名为[assertions](/langsmith/assertions)。每个断言都是一个简短的断言，描述了正确答案应该或不应该包括的内容。根据需要编辑断言，使用 **+ Add** 添加新断言，然后单击 **Add to Dataset & Next** 以完成每个示例。
+4. 在注释队列中，每个示例显示运行输入以及引擎提出的参考输出，其结构为从跟踪分析生成的名为[assertions](/langsmith/assertions)。每个断言都是一个简短的断言，描述了正确答案应该或不应该包括的内容。根据需要编辑断言，使用 **+ Add** 添加新断言，然后单击 **Add to Dataset & Next** 以完成每个示例。
 
 欲了解更多信息，请参阅[Manage datasets](/langsmith/manage-datasets)、[Use annotation queues](/langsmith/annotation-queues)和[Use assertions](/langsmith/assertions)。
 
@@ -68,7 +68,7 @@
 
 标记的跟踪是您要求引擎直接检查的跟踪，例如您的代理出错但没有引发错误或收到低分的跟踪。引擎在下次扫描时检查标记的痕迹。有关标志如何适合跟踪选择，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。
 
-标记跟踪需要为您的组织启用引擎和 `feedback:create` 权限，其中工作区管理员和工作区编辑器角色包含该权限。欲了解更多信息，请参阅[Feedback permissions](/langsmith/organization-workspace-operations#feedback)。
+标记跟踪需要为您的组织启用引擎和 `feedback:create` 权限，其中工作区管理员和工作区编辑器角色包含该权限。有关更多信息，请参阅[Feedback permissions](/langsmith/organization-workspace-operations#feedback)。
 
 标记跟踪：1. 打开跟踪并单击 **Flag for Engine**。
 2.（可选）添加注释，描述出现的问题或引擎应查找的内容。
@@ -80,7 +80,7 @@
 
 ### 在用户界面中
 
-**引擎**页面在左侧面板中列出了检测到的问题。每个条目都会显示标题、简短描述、贡献痕迹的数量以及最近观察到该问题的时间。每个问题都标有故障类别，例如**无声工具错误**或**幻觉**。
+**引擎**页面在左侧面板中列出了检测到的问题。每个条目都会显示标题、简短描述、贡献痕迹的数量以及最近观察到问题的时间。每个问题都标有故障类别，例如**无声工具错误**或**幻觉**。
 
 在列表顶部，您可以单击：* **过滤问题**图标可按**优先级**、**状态**和**标签**进行过滤。
 * **对问题进行排序** 图标可按 **严重性**、**上次更新** 和 **创建** 进行排序。
@@ -102,12 +102,12 @@ langsmith project issues list --project <project-name> --status open --priority 
 ## 另请参阅
 
 * [LangSmith Engine](/langsmith/engine)：引擎如何检测问题并从您对问题的操作中学习。
-* [Set up Engine](/langsmith/engine-setup)：开启追踪项目的Engine，并配置其关注的内容。
+* [Set up Engine](/langsmith/engine-setup)：为跟踪项目打开引擎并配置其关注的内容。
 * [Validate fixes automatically](/langsmith/engine-fix-validation)：确认问题重现并且引擎的修复解决了该问题。
 * [Engine notifications](/langsmith/engine-notifications)：当引擎发现问题时，在 Slack、Jira 或 Webhook 中收到警报。
 * [Manage datasets](/langsmith/manage-datasets)、[Use annotation queues](/langsmith/annotation-queues) 和 [Use assertions](/langsmith/assertions)：使用引擎生成的离线示例。
 * [LangSmith CLI](/langsmith/cli)：以编程方式列出和管理问题。
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/engine-issues.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

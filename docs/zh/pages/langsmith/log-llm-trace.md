@@ -8,7 +8,7 @@
 
 功能齐全的 LLM 跟踪有四个要求：
 
-|要求|该怎么办 |启用|
+|要求 |该怎么办 |启用|
 | - | - | - |
 | 1. 设置[⟦T10⟧](/langsmith/run-data-format#run-types) |通过 `run_type="llm"` 至 `@traceable` | LLM 特定渲染、代币/成本显示 |
 | 2. 格式化输入/输出|使用OpenAI、Anthropic或LangChain消息格式 |结构化消息渲染、Playground 支持 |
@@ -206,7 +206,7 @@ Base64 编码的视频数据。
 使用此字段可以随模型的输出一起发送令牌计数和/或成本。更多详情请参见[Provide token and cost information](/langsmith/log-llm-trace#provide-token-and-cost-information)。
 
 ```python Text and reasoning theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
- inputs = {
+inputs = {
   "messages": [
     {
       "role": "user",
@@ -538,7 +538,7 @@ list(
 
 ### 支持的 `usage_metadata` 字段
 
-|领域 |类型 |描述 |
+|领域|类型 |描述 |
 | - | - | - |
 | `input_tokens` | `int` |输入/提示令牌总数 |
 | `output_tokens` | `int` |总输出/完成代币 |
@@ -600,10 +600,10 @@ await runTree.patchRun();
 * [Access the current run (span) within a traced function](/langsmith/access-current-span)：使用`get_current_run_tree()`在运行时设置`usage_metadata`等字段。
 * [Trace OpenAI applications](/langsmith/trace-openai)：使用OpenAI包装器时自动跟踪令牌和成本。
 * [Trace Anthropic applications](/langsmith/trace-anthropic)：使用Anthropic包装器时自动跟踪代币和成本。
-* [Integrations overview](/langsmith/integrations)：具有内置 LangSmith 支持的提供商和框架的完整列表。
+* [Integrations overview](/langsmith/integrations)：具有内置 LangSmith 支持的提供程序和框架的完整列表。
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/log-llm-trace.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
