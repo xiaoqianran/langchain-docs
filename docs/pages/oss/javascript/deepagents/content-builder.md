@@ -653,7 +653,7 @@ Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overv
 >
 > export const agent = defineDeepAgent({
 >   name: "content-builder",
->   model: "anthropic:claude-sonnet-4-5-20250929",
+>   model: "anthropic:claude-sonnet-5-5",
 >   tools: [generateCover, generateSocialImage],
 >   subagents: [researcher],
 > });

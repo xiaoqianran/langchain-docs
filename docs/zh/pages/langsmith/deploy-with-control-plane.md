@@ -51,9 +51,9 @@ langgraph dev
 langgraph build -t my-image
 ```
 
-构建命令选项包括：|选项 |默认 |描述 |
+构建命令选项包括：|选项|默认 |描述 |
 | - | - | - |
-| `-t, --tag TEXT` |必填| Docker 镜像的标签 |
+| `-t, --tag TEXT` |必填 | Docker 镜像的标签 |
 | `--platform TEXT` | |要构建的目标平台（例如，`linux/amd64,linux/arm64`）|
 | `--pull / --no-pull` | `--pull` |使用最新的远程 Docker 镜像构建 |
 | `-c, --config FILE` | `langgraph.json` |配置文件路径 |
@@ -86,23 +86,23 @@ langgraph build --platform linux/amd64 -t my-image:v1.0.0
    * 根据需要进行其他代理服务器设置。
 4. 选择**提交**。
 
-控制平面将与您的 [data plane](/langsmith/data-plane) 监听器协调来部署您的应用程序。
+控制平面将与您的 [data plane](/langsmith/data-plane) 侦听器协调来部署您的应用程序。
 
 创建代理服务器后，基础架构为[provisioned asynchronously](/langsmith/control-plane#asynchronous-deployment)。部署可能需要长达几分钟的时间，由于数据库创建，初始部署需要更长的时间。
 
-从控制平面 UI 中，您可以查看构建日志、服务器日志和代理服务器指标，包括 CPU/内存使用情况、副本和 API 性能。更多详情请参阅[control plane monitoring documentation](/langsmith/control-plane#monitoring)。
-
-> [!注意]
+从控制平面 UI 中，您可以查看构建日志、服务器日志和代理服务器指标，包括 CPU/内存使用情况、副本和 API 性能。更多详情请参阅[control plane monitoring documentation](/langsmith/control-plane#monitoring)。> [!注意]
 >
-> 为每个代理服务器自动创建一个与代理服务器同名的[LangSmith Observability tracing project](/langsmith/observability)。跟踪环境变量由控制平面自动设置。
+> 每个代理服务器将其跟踪发送到[agent environment](/langsmith/agent-environments)。如果您不这样做 [deploy to an agent environment](/langsmith/deploy-to-agent-environment)，LangSmith 将为代理服务器创建一个代理，并使用从其名称派生的 ID。跟踪环境变量由控制平面自动设置。
 
-## 更新代理服务器要部署应用程序的新版本，请创建一个 [new revision](/langsmith/control-plane#revisions)：
+## 更新代理服务器
+
+要部署应用程序的新版本，请创建一个 [new revision](/langsmith/control-plane#revisions)：
 
 从LangSmith UI开始：
 
 1. 在左侧导航面板中，选择“**代理服务器**”。
 2. 选择现有的代理服务器。
-3. 在代理服务器视图中，选择右上角的 **+ 新修订版**。
+3. 在“代理服务器”视图中，选择右上角的“**+ 新修订版**”。
 4.更新配置：
    * 将**图像 URL** 更新为您的新图像版本。
    * 如果需要更新环境变量。
@@ -115,13 +115,13 @@ langgraph build --platform linux/amd64 -t my-image:v1.0.0
 
 > [!注意]
 >
-> **此配置是在基础架构级别完成的，而不是针对每个代理服务器。** 配置完成后，所有代理服务器都会自动继承注册表凭据。
-
-在 LangSmith Helm 图表的 `values.yaml` 文件中配置 `imagePullSecrets`。详细步骤请参见[Enable Agent Server hosting guide](/langsmith/enable-self-hosted-agent-server#enable-langsmith-deployment)。
+> **此配置是在基础架构级别完成的，而不是针对每个代理服务器。** 配置完成后，所有代理服务器都会自动继承注册表凭据。在 LangSmith Helm 图表的 `values.yaml` 文件中配置 `imagePullSecrets`。详细步骤请参见[Enable Agent Server hosting guide](/langsmith/enable-self-hosted-agent-server#enable-langsmith-deployment)。
 
 有关为不同注册表提供商创建镜像拉取机密的详细步骤，请参阅[Kubernetes documentation on pulling images from private registries](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/)。
 
-## 后续步骤* **[Control plane](/langsmith/control-plane)**：了解有关控制平面功能的更多信息。
+## 后续步骤
+
+* **[Control plane](/langsmith/control-plane)**：了解有关控制平面功能的更多信息。
 * **[Data plane](/langsmith/data-plane)**：了解数据平面架构。
 * **[Observability](/langsmith/observability)**：通过自动跟踪监控您的代理服务器。
 * **[Studio](/langsmith/studio)**：测试和调试已部署的应用程序。

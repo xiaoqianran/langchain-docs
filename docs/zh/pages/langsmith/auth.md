@@ -253,7 +253,7 @@ async def reject_unhandled_requests(ctx: Auth.types.AuthContext, value: Any) -> 
 @auth.on.threads
 async def on_thread(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.create.value
+    value: Auth.types.on.threads.value
 ):
     # Setting metadata on the thread being created
     # will ensure that the resource contains an "owner" field
@@ -270,7 +270,7 @@ async def on_thread(
 @auth.on.threads.create
 async def on_thread_create(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.create.value
+    value: Auth.types.on.threads.create.value
 ):
     # Reject if the user does not have write access
     if "write" not in ctx.permissions:
@@ -291,7 +291,7 @@ async def on_thread_create(
 @auth.on.threads.read
 async def on_thread_read(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.read.value
+    value: Auth.types.on.threads.read.value
 ):
     # Since we are reading (and not creating) a thread,
     # we don't need to set metadata. We just need to
@@ -303,7 +303,7 @@ async def on_thread_read(
 @auth.on.threads.create_run
 async def on_run_create(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.create_run.value
+    value: Auth.types.on.threads.create_run.value
 ):
     metadata = value.setdefault("metadata", {})
     metadata["owner"] = ctx.user.identity
@@ -314,7 +314,7 @@ async def on_run_create(
 @auth.on.assistants.create
 async def on_assistant_create(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.assistants.create.value
+    value: Auth.types.on.assistants.create.value
 ):
     if "assistants:create" not in ctx.permissions:
         raise Auth.exceptions.HTTPException(
@@ -446,14 +446,14 @@ LangGraph 提供三个级别的授权处理程序，从最通用到最具体：
 | | `@auth.on.threads.search` |列出主题 | [⟦T71⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/ThreadsSearch) |
 | | `@auth.on.threads.create_run` |创建或更新运行 | [⟦T73⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/RunsCreate) |
 | **助理** | `@auth.on.assistants.create` |助理创作| [⟦T75⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/AssistantsCreate) |
-| | `@auth.on.assistants.read` |助理检索 | [⟦T77⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/AssistantsRead) |
+| | `@auth.on.assistants.read` |助理检索| [⟦T77⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/AssistantsRead) |
 | | `@auth.on.assistants.update` |助理更新 | [⟦T79⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/AssistantsUpdate) |
 | | `@auth.on.assistants.delete` |助理删除| [⟦T81⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/AssistantsDelete) |
 | | `@auth.on.assistants.search` |上市助理| [⟦T83⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/AssistantsSearch) |
 | **克朗** | `@auth.on.crons.create` | Cron 工作创造 | [⟦T85⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/CronsCreate) |
 | | `@auth.on.crons.read` | Cron 作业检索 | [⟦T87⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/CronsRead) |
 | | `@auth.on.crons.update` | Cron 作业更新 | [⟦T89⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/CronsUpdate) |
-| | `@auth.on.crons.delete` | Cron 作业删除 | [⟦T91⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/CronsDelete) |
+| | `@auth.on.crons.delete` |删除 Cron 作业 | [⟦T91⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/CronsDelete) |
 | | `@auth.on.crons.search` |列出 cron 作业 | [⟦T93⟧](https://reference.langchain.com/python/langgraph-sdk/auth/types/CronsSearch) |
 | **商店** | `@auth.on.store` |所有店铺运营| `Auth.types.on.store.value` |
 | | `@auth.on.store.put` |储存物品 | `Auth.types.on.store.put.value` |

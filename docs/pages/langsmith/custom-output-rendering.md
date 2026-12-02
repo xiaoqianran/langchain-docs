@@ -20,15 +20,15 @@ Configure custom rendering at two levels:
 * **For datasets**: Apply custom rendering to all runs associated with that dataset, wherever they appear—in experiments, run detail panes, or annotation queues.
 * **For annotation queues**: Apply custom rendering to all runs within a specific annotation queue, regardless of which dataset they come from. This takes precedence over dataset-level configuration.
 
-### For tracing projects
+### For agent environments
 
-To configure custom output rendering for a tracing project:
+To configure custom output rendering for an [agent environment](/langsmith/agent-environments):
 
-![Tracing project settings showing custom output rendering configuration](https://mintcdn.com/langchain-5e9cc07a/oyRHf9tRXOU-EPbv/langsmith/images/tracing-project-custom-output-rendering-settings.png?fit=max\&auto=format\&n=oyRHf9tRXOU-EPbv\&q=85\&s=034f982fa3174c1649e5188bbb11ca03)
+![Tracing settings showing custom output rendering configuration](https://mintcdn.com/langchain-5e9cc07a/oyRHf9tRXOU-EPbv/langsmith/images/tracing-project-custom-output-rendering-settings.png?fit=max\&auto=format\&n=oyRHf9tRXOU-EPbv\&q=85\&s=034f982fa3174c1649e5188bbb11ca03)
 
-1. Navigate to the **Tracing Projects** page.
-2. Click on an existing tracing project or create a new one.
-3. In the edit tracing project pane, scroll to the **Custom Output Rendering** section.
+1. Select your agent, go to **Tracing**, and select the environment.
+2. Click the **Edit tracing settings**  icon.
+3. In the **Edit tracing settings** pane, scroll to the **Custom Output Rendering** section.
 4. Toggle **Enable custom output rendering**.
 5. Enter the webpage URL in the **URL** field.
 6. Click **Save**.
@@ -67,7 +67,7 @@ To configure custom output rendering for an annotation queue:
 
 > [!NOTE]
 >
-> When custom rendering settings are applied at multiple levels, the precedence is as follows: annotation queue > dataset > tracing project.
+> When custom rendering settings are applied at multiple levels, the precedence is as follows: annotation queue > dataset > agent environment.
 
 ## Build a custom renderer
 

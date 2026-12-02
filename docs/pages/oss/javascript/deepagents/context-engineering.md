@@ -317,7 +317,7 @@ order status. Always filter by the provided status.`,
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2d0ed807-f897-48ec-8756-32d608e1697e/r)
+> [card] [View example trace](https://smith.langchain.com/public/87c7fe2e-32d1-4fbd-8c81-a040d923ff8d/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -711,7 +711,7 @@ Subagents solve the **context bloat problem**. When the main agent uses tools wi
    };
    ```
 
-   > [card] [View example trace](https://smith.langchain.com/public/dba5570e-02bc-4dda-8260-4ccc7c0dbb9d/r)
+   > [card] [View example trace](https://smith.langchain.com/public/36e07bad-8a27-4129-a085-ae93b6bf2a06/r)
    >
    > Open a public LangSmith run for this example.
 
@@ -875,7 +875,7 @@ const agent = await createDeepAgent({
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/630dedcd-2105-4663-8e19-7397b0a7860e/r)
+> [card] [View example trace](https://smith.langchain.com/public/a68730ca-9cf4-4a75-889d-ecc8f125f508/r)
 >
 > Open a public LangSmith run for this example.
 

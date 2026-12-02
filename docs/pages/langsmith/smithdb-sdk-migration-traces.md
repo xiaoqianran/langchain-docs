@@ -26,7 +26,7 @@ Supports filters (`trace_filter`, `tree_filter`) and field projection (`selects`
 >
 > > [!NOTE]
 > >
-> > `client.traces.query()` is now async. Call it with `await`.
+> > `client.traces.query()` is async and returns a paginator. Iterate it with `async for` to get individual traces across all pages, or `await` it to get the first page.
 >
 > See the [reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/traces/TracesResource/query) for the full parameter and field list.
 

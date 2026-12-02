@@ -35,7 +35,7 @@ LLM 运行收集模式旨在从 LangChain [⟦T15⟧](https://reference.langchai
 
 如果您想将转换应用于其他类型的运行（例如，用消息历史记录表示LangGraph状态），请直接定义您的模式并手动添加相关转换。
 
-### 启用将跟踪项目或注释队列中的运行添加到数据集时，如果它具有 LLM 运行类型，我们将默认应用聊天模型架构。
+### 启用当您将具有 LLM 运行类型的运行从代理环境或注释队列添加到数据集时，LangSmith 默认情况下应用聊天模型架构。
 
 有关新数据集的启用，请参阅我们的[dataset management how-to guide](/langsmith/manage-datasets-in-application)。
 

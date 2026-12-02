@@ -51,7 +51,7 @@ To add a Slack destination:
 
 **1. Connect a Slack workspace**
 
-Connecting a Slack workspace is an organization-level action you perform once, not per project. Connecting or disconnecting a workspace requires the `organization:manage` permission. In your LangSmith instance, open **Settings**, go to your organization's **General** settings, and under **Slack** click **Connect Slack**. Authorize the configured app in Slack. You can connect more than one Slack workspace to an organization.
+Connecting a Slack workspace is an organization-level action you perform once, not per agent environment. Connecting or disconnecting a workspace requires the `organization:manage` permission. In your LangSmith instance, open **Settings**, go to your organization's **General** settings, and under **Slack** click **Connect Slack**. Authorize the configured app in Slack. You can connect more than one Slack workspace to an organization.
 
 **2. Add a Slack destination**
 
@@ -295,8 +295,8 @@ For [`issue.created`](#issue-created) and [`issue.trace.added`](#issue-trace-add
 | `severity` | integer | `0` (urgent) through `3` (low). See [Severity filtering](#severity-filtering). |
 | `tenant_id` | UUID | Workspace the issue belongs to. |
 | `tenant_name` | string | Workspace display name. |
-| `session_id` | UUID | Tracing project the issue belongs to. |
-| `session_name` | string | Tracing project name. |
+| `session_id` | UUID | The `tracer_session_id` of the agent environment the issue belongs to. |
+| `session_name` | string | The agent environment's `tracer_session_name`. |
 | `url` | string | Deep link to the issue in the LangSmith UI. |
 
 ### Run failure `data.object`
@@ -307,9 +307,9 @@ For [`issue.agent_run.failed`](#issue-agent_run-failed), `data.object` describes
 | - | - | - |
 | `tenant_id` | UUID | Workspace the run belongs to. |
 | `tenant_name` | string | Workspace display name. |
-| `session_id` | UUID | Tracing project the run belongs to. |
-| `session_name` | string | Tracing project name. |
-| `url` | string | Deep link to the LangSmith project in the UI. |
+| `session_id` | UUID | The `tracer_session_id` of the agent environment the run belongs to. |
+| `session_name` | string | The agent environment's `tracer_session_name`. |
+| `url` | string | Deep link to the agent environment in the UI. |
 | `thread_id` | string | Engine thread ID. |
 | `run_id` | string | Engine run ID. Omitted when unavailable. |
 | `status` | string | Final run status. |

@@ -1356,7 +1356,7 @@ The agent correctly wrote a query, checked the query, and ran it to inform its f
 > });
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/4c402950-3011-41b5-9f3d-3979dccca9d3/r)
+> > [card] [View example trace](https://smith.langchain.com/public/73887dab-95ec-498a-bf01-c0009e8d0b00/r)
 > >
 > > Open a public LangSmith run for this example.
 

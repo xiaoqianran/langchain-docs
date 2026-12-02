@@ -55,7 +55,7 @@ Open the LangSmith UI, and check the hostname in your browser's address bar. Eac
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         Host

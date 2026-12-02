@@ -18,9 +18,9 @@ Deployments use the newest `stable` version by default and are automatically upd
 
 ## v0.20
 
-Latest version: `0.20.0rc1`
+Latest version: `0.20.0rc2`
 
-This minor line is still a release candidate. The last stable release is `0.19.1`.
+This minor line is still a release candidate. The last stable release is `0.19.2`.
 
 ### Changes
 
@@ -38,6 +38,7 @@ This minor line is still a release candidate. The last stable release is `0.19.1
 * Allows multi-process dispatch (`DISPATCH_MODE=multi-process`) to share Python executor processes across concurrent runs. `N_JOBS_PER_WORKER` (default 10) sets total concurrent runs per worker replica; `N_PROCESSES` (default 1) distributes that capacity across executor processes.
 * Adds `refused_resume` to runs, set when strict resume refuses a run's answer.
 * Crons accept the `tools` and `lifecycle` stream modes, and `GET /info` reports `flags.cron_stream_lifecycle`.
+* Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 
 #### Fixes
 
@@ -76,6 +77,14 @@ This minor line is still a release candidate. The last stable release is `0.19.1
 * Drops support for langgraph versions older than 1.2.6, which fixes nested subgraph checkpoints being saved under the parent's namespace.
 
 > [accordion] v0.20 releases
+>
+> **2026-11-30**
+>
+> ## v0.20.0rc2
+>
+> ### New Features
+>
+> * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 >
 > **2026-11-25**
 >
@@ -135,7 +144,7 @@ This minor line is still a release candidate. The last stable release is `0.19.1
 
 ## v0.19
 
-Latest version: `0.19.1`
+Latest version: `0.19.2`
 
 ### Changes
 
@@ -148,6 +157,7 @@ Latest version: `0.19.1`
 * The Agent Server sets `run_agent_identifier` in a run's metadata from a verified agent identity token when the deployment has one, and removes any `run_agent_identifier` a caller sends in metadata, configurable or context.
 * Crons accept the `tools` and `lifecycle` stream modes, and `GET /info` reports `flags.cron_stream_lifecycle`.
 * Adds the `A2A_ALLOWED_DATA_MIME_TYPES` setting, which lets agent data content blocks with the listed MIME types pass through A2A responses as DataParts with their metadata kept.
+* Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 
 #### Fixes
 
@@ -170,6 +180,14 @@ Latest version: `0.19.1`
 * The Agent Server OpenAPI spec is now titled "LangSmith Agent Server".
 
 > [accordion] v0.19 releases
+>
+> **2026-12-01**
+>
+> ## v0.19.2
+>
+> ### New Features
+>
+> * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 >
 > **2026-11-26**
 >
@@ -608,7 +626,7 @@ Latest version: `0.18.6`
 
 ## v0.17
 
-Latest version: `0.17.8`
+Latest version: `0.17.9`
 
 ### Changes
 
@@ -622,6 +640,7 @@ Latest version: `0.17.8`
 * Supports OpenTelemetry SDK 1.45 and Prometheus exporter 0.66. Prometheus metrics now include `otel_scope_*` labels, and resource attributes include `service.instance.id`.
 * Defaults to the Go checkpointer on langgraph >= 0.5; set `PREFER_GRPC_CHECKPOINTER=false` to temporarily restore the Python checkpointer.
 * Add lazy AES key rotation with versioned ciphertext envelopes and legacy-key migration.
+* Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 
 #### Fixes
 
@@ -672,6 +691,14 @@ Latest version: `0.17.8`
 * Removes the built-in Python Postgres store; the Go store is now always used and `LANGGRAPH_STORE_BACKEND` is ignored. Custom stores and the in-memory runtime are unaffected.
 
 > [accordion] v0.17 releases
+>
+> **2026-11-30**
+>
+> ## v0.17.9
+>
+> ### New Features
+>
+> * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 >
 > **2026-11-24**
 >

@@ -18,7 +18,7 @@
 
 ## 配置复合在线评估器
 
-您可以在 [agent environment](/langsmith/agent-environments) 上为 [online evaluations](/langsmith/evaluation-concepts#online-evaluations) 创建复合赋值器。通过 UI 中的复合评估器，您可以计算多个评估器分数的加权平均值或加权总和，并具有可配置的权重。### 1. 导航到跟踪项目
+您可以在 [agent environment](/langsmith/agent-environments) 上为 [online evaluations](/langsmith/evaluation-concepts#online-evaluations) 创建复合赋值器。通过 UI 中的复合评估器，您可以计算多个评估器分数的加权平均值或加权总和，并具有可配置的权重。### 1. 导航到代理环境
 
 要开始配置复合评估器，请选择您的代理，转到 **跟踪**，然后选择环境。
 
@@ -27,7 +27,7 @@
 ### 2. 配置复合求值器
 
 1. 指定您的评估员。
-2. 选择一种聚合方法，**平均** 或 **求和**。
+2. 选择聚合方法：**平均** 或 **求和**。
    * **平均**： Σ(体重\*分数) / Σ(体重)。
    * **总和**：Σ(体重\*分数)。
 3. 添加您想要包含在综合乐谱中的反馈键。

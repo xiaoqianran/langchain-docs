@@ -293,7 +293,7 @@ await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/52df2606-bdc7-4290-ac88-00dd1a3cce2a/r)
+> [card] [View example trace](https://smith.langchain.com/public/59216afa-ab83-4699-8ddd-b2a46fea4be5/r)
 >
 > Open a public LangSmith run for this example.
 

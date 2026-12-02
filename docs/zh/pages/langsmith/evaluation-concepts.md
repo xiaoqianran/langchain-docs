@@ -10,7 +10,7 @@ LLM 输出是不确定的，这使得响应质量难以评估。评估 (evals) �
 
 在进行评估之前，请确定对您的应用程序重要的内容。将您的系统分解为其关键组件——LLM 调用、检索步骤、工具调用、输出格式——并确定每个组件的质量标准。
 
-**从手动策划的示例开始。** 为每个关键组件创建 5-10 个“好”的示例。这些示例可以作为您的基本事实，并告诉您使用哪些评估方法。例如：
+**从手动策划的示例开始。** 创建 5-10 个示例，说明每个关键组件的“良好”外观。这些示例可以作为您的基本事实，并告诉您使用哪些评估方法。例如：
 
 * **RAG系统**：良好检索（相关文档）和良好答案（准确、完整）的示例。
 * **代理**：正确的工具选择和正确的参数格式或代理所采取的轨迹的示例。
@@ -29,7 +29,7 @@ LangSmith 支持两种类型的评估，它们在开发工作流程中具有不�
 * **单元测试**：验证各个组件的正确性。
 * **回测**：根据历史数据测试新版本。
 
-离线评估目标是[*datasets*](#datasets)的[*examples*](#examples)：精心策划的测试用例，带有定义“好”的参考输出。
+离线评估目标为[*datasets*](#datasets)的[*examples*](#examples)：精心策划的测试用例，其中包含定义“好”外观的参考输出。
 
 ### 在线评价
 
@@ -39,7 +39,7 @@ LangSmith 支持两种类型的评估，它们在开发工作流程中具有不�
 * **异常检测**：标记异常模式或边缘情况。
 * **生产反馈**：确定要添加到离线数据集的问题。
 
-在线评估目标为[tracing](/langsmith/observability-quickstart)的[*runs*](#runs)和[*threads*](#threads)：没有参考输出的真实生产轨迹。目标的这种差异决定了您可以评估的内容：离线评估可以根据预期答案检查正确性，而在线评估则侧重于质量模式、安全性和现实世界的行为。
+在线评估目标是[tracing](/langsmith/observability-quickstart)的[*runs*](#runs)和[*threads*](#threads)：没有参考输出的真实生产轨迹。目标的这种差异决定了您可以评估的内容：离线评估可以根据预期答案检查正确性，而在线评估则侧重于质量模式、安全性和现实世界的行为。
 
 ## 评估生命周期
 
@@ -111,7 +111,7 @@ graph LR
 
 ![Experiment view](https://mintcdn.com/langchain-5e9cc07a/0B2PFrFBMRWNccee/langsmith/images/experiment-view.png?fit=max\&auto=format\&n=0B2PFrFBMRWNccee\&q=85\&s=89c78822157136d0e28e9a110dbdbfd5)
 
-通常在给定的数据集上运行多个实验来测试不同的应用程序配置（例如，不同的提示或 LLM）。 LangSmith 显示与数据集关联的所有实验，并支持并排[comparing multiple experiments](/langsmith/compare-experiment-results)。
+通常在给定的数据集上运行多个实验来测试不同的应用程序配置（例如，不同的提示或 LLM）。 LangSmith 显示与数据集相关的所有实验，并支持并排[comparing multiple experiments](/langsmith/compare-experiment-results)。
 
 学习[how to analyze experiment results](/langsmith/analyze-an-experiment)。
 
@@ -136,14 +136,14 @@ graph LR
 
 ## 评估者
 
-*评估器*是对应用程序性能进行评分的工作区级资源。他们为离线和在线评估提供测量层，根据可用数据调整输入。由于评估器的范围仅限于工作区，因此您可以将单个评估器附加到多个跟踪项目和数据集，而无需每次都重新创建它。
+*评估器*是对应用程序性能进行评分的工作区级资源。他们为离线和在线评估提供测量层，根据可用数据调整输入。由于评估器的范围仅限于工作区，因此您可以将单个评估器附加到多个代理环境和数据集，而无需每次都重新创建它。
 
 使用以下任一方式运行评估器：* [Evaluators](/langsmith/evaluators) 页面，将它们附加到代理环境或数据集
 * [Playground](/langsmith/prompt-engineering-concepts#playground)
 * LangSmith SDK（[Python](https://reference.langchain.com/python/langsmith) 和 [TypeScript](https://reference.langchain.com/javascript/langsmith)）
 * [Rules](/langsmith/rules)，在代理环境或数据集上自动运行它们
 
-### 将评估器附加到跟踪项目或数据集
+### 将评估器附加到代理环境或数据集
 
 单个评估器可以附加到许多代理环境和数据集。采样率、过滤器和[spend limits](/langsmith/evaluator-spend)等配置是根据附加环境或数据集设置的，而不是根据评估器设置的。在其**环境和数据集**选项卡下查看评估者的附件。
 
@@ -182,11 +182,11 @@ LangSmith支持多种评估方法：
 
 **注释队列**
 
-[Annotation queues](/langsmith/annotation-queues) 简化人类跑步反馈的结构化收集。它们通过提供有规定的规则、团队协作功能和进度跟踪的有组织的工作流程来补充[inline annotation](/langsmith/annotate-traces-inline)。
+[Annotation queues](/langsmith/annotation-queues) 简化人类跑步反馈的结构化收集。它们通过提供具有规定的规则、团队协作功能和进度跟踪的有组织的工作流程来补充[inline annotation](/langsmith/annotate-traces-inline)。
 
 LangSmith支持两种队列类型：
 
-* **单次运行队列**：根据自定义评分标准项目一次检查一次运行。对于分类问题或从生产跟踪构建数据集很有用。单次运行队列还支持[assertions](/langsmith/assertions)，这是一种自由形式的验收标准，离线评估者可以根据该标准对未来的运行进行评分。
+* **单次运行队列**：根据自定义评分标准项目一次检查一次运行。对于分类问题或从生产跟踪构建数据集很有用。单次运行队列还支持[assertions](/langsmith/assertions)，这是一种自由形式的接受标准，离线评估者可以根据该标准对未来的运行进行评分。
 * **成对队列**：并排比较两次运行以确定哪个更好。专为实验之间的快速 A/B 比较而设计。主要功能包括每次运行配置多个审阅者、启用预留以防止冲突以及将带注释的运行直接导出到数据集以供将来评估。
 
 #### 代码
@@ -275,7 +275,7 @@ LangSmith支持针对不同开发和部署阶段的多种评估方法。了解�
 
 拆分与元数据不同：使用拆分进行高级组织分组以进行评估，使用元数据来获取每个示例的信息，例如标签和出处。
 
-在机器学习中，最佳实践是每个示例恰好属于一个分割。 LangSmith 允许示例属于多个分割，这在示例适合多个评估类别时非常有用。
+在机器学习中，最佳实践是每个示例恰好属于一个分割。 LangSmith 允许示例属于多个拆分，这在示例适合多个评估类别时非常有用。
 
 了解如何[create and manage dataset splits](/langsmith/manage-datasets-in-application#create-and-manage-dataset-splits)。
 
@@ -307,9 +307,9 @@ LangSmith支持针对不同开发和部署阶段的多种评估方法。了解�
 
 下表总结了离线和在线评估之间的主要区别：| | **线下评测** | **在线评估** |
 | - | - | - |
-| **运行于** |数据集（示例）|跟踪项目（运行/线程）|
+| **运行于** |数据集（示例）|代理环境（运行/线程）|
 | **数据访问** |输入、输出、参考输出 |仅输入、输出 |
-| **何时使用** |部署前、开发期间|生产、部署后|
+| **何时使用** |部署前、开发期间 |生产、部署后|
 | **主要用例** |基准测试、单元测试、回归测试、回溯测试 |实时监控、生产反馈、异常检测 |
 | **评估时间** |对策划的测试集进行批处理 |实时或近乎实时的实时交通状况 |
 | **安装位置** |评估选项卡（SDK、UI、Playground）| [Observability tab](/langsmith/online-evaluations-llm-as-judge)（自动规则）|

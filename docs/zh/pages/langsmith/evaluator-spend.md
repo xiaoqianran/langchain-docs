@@ -6,7 +6,7 @@
 
 每周限制法学硕士在评估员上的支出，并在组织范围内默认或按评估员覆盖，以保持评估员成本可预测。
 
-限制每位评估员每周的 LLM 支出，以防止单个评估员超出您的预算。 LangSmith 跟踪本周至今的评估者支出，并于周一上午 12 点（世界标准时间）重置。它让 [organization admins](/langsmith/rbac#organization-admin) 为每个评估者的 [attached agent environments and datasets](/langsmith/evaluation-concepts#attaching-an-evaluator-to-a-tracing-project-or-dataset) 设置每周上限。该上限可以是单个组织范围内的默认值，也可以是特定附加代理环境或数据集上的自定义覆盖。
+限制每位评估员每周的 LLM 支出，以防止单个评估员超出您的预算。 LangSmith 跟踪本周至今的评估者支出，并于周一上午 12 点（世界标准时间）重置。它让 [organization admins](/langsmith/rbac#organization-admin) 为每个评估者的 [attached agent environments and datasets](/langsmith/evaluation-concepts#attach-an-evaluator-to-an-agent-environment-or-dataset) 设置每周上限。该上限可以是单个组织范围内的默认值，也可以是特定附加代理环境或数据集上的自定义覆盖。
 
 本指南向您展示如何查看和配置每周评估者支出上限。
 
@@ -22,7 +22,7 @@
 >
 > 用户界面将本周至今的窗口标记为**本周**。
 
-## 执法如何运作LangSmith 记录每次评估器运行完成后的支出，然后对从周一上午 12 点（世界标准时间）到当前时刻的支出进行求和。当总数达到有效限制时，LangSmith 暂停附加代理环境或数据集上的评估器。在最终确定之前，运行中的运行可能会使总数略高于上限，因此支出可能会短暂超出一小部分。
+## 执法如何运作LangSmith 记录每次评估器运行完成后的支出，然后汇总从世界标准时间周一上午 12 点到当前时刻的支出。当总数达到有效限制时，LangSmith 暂停附加代理环境或数据集上的评估器。在最终确定之前，运行中的运行可能会使总数略高于上限，因此支出可能会短暂超出一小部分。
 
 代理和跟踪不受影响。只有评估者才会停止生成分数，直到支出限额重置或限额为[manually increased](#override-the-default-for-an-attached-environment-or-dataset)。
 
@@ -33,7 +33,7 @@
 | [Evaluators page dashboard](#evaluators-page-dashboard) | **左侧边栏中的评估者** |所有工作区成员 |
 | [Evaluators table](#evaluators-table)（消费、消费状态）| **左侧边栏中的评估者** |所有工作区成员 |
 | [Environments & Datasets tab](#environments-%26-datasets-tab-on-an-evaluator) |打开评估器，**环境和数据集** |所有工作区成员 |
-| [Organization default spend limit](#set-an-organization-default-spend-limit) |组织 **设置** > **使用配置** |需要`organization:manage`查看和编辑 |
+| [Organization default spend limit](#set-an-organization-default-spend-limit) |组织 **设置** > **使用配置** |需要`organization:manage`查看和编辑|
 | [Per-evaluator override](#override-the-default-for-an-attached-environment-or-dataset) |编辑评估器 > **高级** > **支出限额** |所有会员均可查看，需要`organization:manage`编辑 |> [卡][Set your first limit](#set-an-organization-default-spend-limit)
 >
 > 打开组织 **设置** 并定义一个每周上限，该上限适用于组织中所有工作区中每个代理环境和数据集的所有评估器附件。
@@ -123,7 +123,7 @@
 
 ## 故障排除
 
-**创建评估器时遇到问题**：设置限制后，评估器必须使用受支持的模型（OpenAI、Anthropic 或 Gemini），并在 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 中输入定价。**LangSmith 支出与我的 LLM 提供商发票不匹配**：LangSmith 根据 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 中配置的每个模型费率计算支出，而不是根据提供商的账单。如果您的提供商应用您未添加到 LangSmith 的折扣、定制合同或型号变体，则预计会出现差异。
+**创建评估器时遇到问题**：设置限制后，评估器必须使用受支持的模型（OpenAI、Anthropic 或 Gemini），并在 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 中输入定价。**LangSmith spend does not match my LLM provider invoice**: LangSmith computes spend from the per-model rates configured in [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry), not from your provider's billing.如果您的提供商应用您未添加到 LangSmith 的折扣、定制合同或型号变体，则预计会出现差异。
 
 ## 相关资源
 

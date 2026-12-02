@@ -167,7 +167,7 @@ You may also need the following additional environment variables:
   <table>
     <thead>
       <tr>
-        <th>Region</th>
+        <th>LangSmith region</th>
 
         <th>
           URL

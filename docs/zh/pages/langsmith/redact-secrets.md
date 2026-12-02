@@ -53,7 +53,7 @@ call_vendor(api_key=api_key, prompt="hi")
 
 ## 使用内置秘密预设
 
-SDK 提供了针对常见凭证格式的精选规则集。将 `create_secret_anonymizer` 传递给 [Client](https://reference.langchain.com/python/langsmith/client/Client) 构造函数，它会在上传之前编辑从运行输入、输出、错误和元数据中检测到的机密。当您想要覆盖众所周知的关键格式而不需要自己编写模式时，请使用它。
+SDK 提供了针对常见凭证格式的精选规则集。将 `create_secret_anonymizer` 传递给 [Client](https://reference.langchain.com/python/langsmith/client/Client) 构造函数，它会在上传之前编辑从运行输入、输出、错误和元数据中检测到的机密。当您想要覆盖众所周知的关键格式而无需自己编写模式时，请使用它。
 
 > [!注意]
 >
@@ -140,7 +140,7 @@ const client = new Client({ anonymizer });
 
 预设更注重精确性而不是详尽的覆盖范围，这会产生值得规划的后果：* **无法识别的格式达到LangSmith**：不匹配任何规则的凭证（包括没有周围上下文的随机高熵字符串）按原样上传。
 * **仅编辑了四个字段**：匿名器涵盖`inputs`、`outputs`、`error` 和 `extra.metadata`。运行名称、标签和附件未经修改即可上传。
-* **编辑不是访问控制**：编辑的跟踪仍然保留其构建的提示、文件内容和工具结果。限制谁可以读取跟踪项目。要省略内容而不是擦除内容，请参阅[Prevent logging of sensitive data in traces](/langsmith/mask-inputs-outputs)。
+* **编辑不是访问控制**：编辑的跟踪仍然保留其构建的提示、文件内容和工具结果。限制谁可以读取代理环境。要省略内容而不是擦除内容，请参阅[Prevent logging of sensitive data in traces](/langsmith/mask-inputs-outputs)。
 
 ## 编写自定义模式
 

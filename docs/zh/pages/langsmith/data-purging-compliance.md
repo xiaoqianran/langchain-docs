@@ -4,7 +4,7 @@
 
 # 数据清除以确保合规性
 
-本指南涵盖LangSmith中存储的数据的保留和删除控制。
+本指南涵盖了LangSmith中存储的数据的保留和删除控制。
 
 ## 数据保留
 
@@ -76,9 +76,9 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 >   -d '{"resource_type": "run", "ttl_days": 90}'
 > ```
 
-### 自托管的工作区级别延长保留
+### 自托管的工作区级延长保留
 
-自托管 [Enterprise](/langsmith/pricing-plans) 客户还可以使用工作区级别的扩展保留配置，而不是系统范围的 TTL 设置。这可以更精细地控制不同工作区的数据保留，而无需更改环境变量。
+自托管 [Enterprise](/langsmith/pricing-plans) 客户还可以使用工作区级别的扩展保留配置，而不是系统范围的 TTL 设置。这可以对不同工作区的数据保留进行更精细的控制，而无需更改环境变量。
 
 > [!警告]
 >
@@ -90,17 +90,17 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 
 > [!注意]
 >
-> 每个项目的延长保留需要 LangSmith v0.18.0 或更高版本，并且默认情况下处于禁用状态。要启用它，请参阅[Requirements](/langsmith/self-host-ttl#requirements)。
+> 每个环境的延长保留需要 LangSmith v0.18.0 或更高版本，并且默认情况下处于禁用状态。要启用它，请参阅[Requirements](/langsmith/self-host-ttl#requirements)。
 
-自托管客户还可以为每个跟踪项目设置与工作区相同时期的延长保留期。没有自己的周期的项目使用工作空间周期。
+自托管客户还可以为每个代理环境设置延长保留时间，与工作区的时间相同。没有自己的周期的环境使用工作空间周期。
 
-当工作区[disables extended trace retention](#disable-extended-trace-retention)时，其项目中的新跟踪使用基本保留，即使项目有自己的延长周期。
+当工作区[disables extended trace retention](#disable-extended-trace-retention)时，其代理环境中的新跟踪使用基本保留，即使环境有自己的延长周期也是如此。
 
-要设置它，请打开项目的数据保留设置，选择“**扩展**”，然后选择一个时间段，或“**工作空间默认**”以遵循工作空间。通过 API 设置 `longlived_ttl_days` 和 `PATCH /api/v1/sessions/<project-id>` 或 `null` 即可再次跟随工作区。
+要设置它，请选择您的代理，转到 **跟踪**，然后选择环境。单击顶部栏中的“**保留**”，选择“**扩展**”，然后选择一个时间段，或“**工作空间默认**”以遵循工作空间。通过 API，将 `longlived_ttl_days` 设置为 `PATCH /api/v1/sessions/<tracer-session-id>`，使用环境的 `tracer_session_id`，或将其设置为 `null` 以再次跟随工作区。
 
-延长项目周期需要`projects:increase-trace-tier`许可。缩短它需要`projects:decrease-trace-tier`。将项目重置为工作区默认值可能需要其中之一，具体取决于工作区期限是更长还是更短。参见[RBAC permissions](/langsmith/rbac)。
+延长环境的期限需要`projects:increase-trace-tier`许可。缩短它需要`projects:decrease-trace-tier`。将环境重置为工作区默认值可能需要其中之一，具体取决于工作区期限是更长还是更短。参见[RBAC permissions](/langsmith/rbac)。
 
-新的期限仅适用于更改后摄入的痕迹。现有的痕迹保留了它们被书写的时期。在基础项目中，跟踪升级为延长保留期，例如在反馈后，使用工作区期限。 UI 不会为 Base 项目设置期限，但 API 可以。具有自己的 `longlived_ttl_days` 的 Base 项目会将该周期应用于其升级的跟踪。
+新的期限仅适用于更改后摄入的痕迹。现有的痕迹保留了它们被书写的时期。在基础项目中，跟踪升级为延长保留时间，例如在反馈后，使用工作空间期限。 UI 不会为 Base 项目设置期限，但 API 可以。具有自己的 `longlived_ttl_days` 的 Base 项目会将该周期应用于其升级的跟踪。
 
 如果管理员在项目保存自己的期间后关闭每个项目的保留，则这些项目将再次使用工作区期间。
 
@@ -154,7 +154,7 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 
 > [!注意]
 >
-> `session_id` 是您尝试删除的跟踪的项目 ID。您可以在LangSmith UI 的跟踪项目页面上找到它。
+> `session_id` 是保存您尝试删除的跟踪的代理环境的 `tracer_session_id`。选择您的代理，转到**跟踪**，然后选择环境。单击环境名称旁边的 **ID** 徽章，然后复制 **跟踪项目 ID**。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X POST "https://api.smith.langchain.com/api/v1/runs/delete" \
@@ -182,9 +182,7 @@ curl -X POST "https://api.smith.langchain.com/api/v1/runs/delete" \
 
 查找工作区中所有数据集具有匹配元数据的所有示例。
 
-[GET /examples](/langsmith/smith-api/examples/read-examples)
-
-* `as_of` 必须明确指定为时间戳。仅返回 `as_of` 日期之前创建的示例
+[GET /examples](/langsmith/smith-api/examples/read-examples)* `as_of` 必须明确指定为时间戳。仅返回 `as_of` 日期之前创建的示例
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X GET "https://api.smith.langchain.com/api/v1/examples?as_of=2024-01-01T00:00:00Z" \
@@ -196,7 +194,9 @@ curl -X GET "https://api.smith.langchain.com/api/v1/examples?as_of=2024-01-01T00
       "environment": "staging"
     }
   }'
-```这将返回工作区中所有数据集的元数据中具有 `user_id: "user123"` **或** `environment: "staging"` 的示例。
+```
+
+这将返回工作区中所有数据集的元数据中具有 `user_id: "user123"` **或** `environment: "staging"` 的示例。
 
 #### 2. 硬删除示例
 

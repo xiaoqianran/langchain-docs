@@ -88,7 +88,7 @@ LangSmith Agent Server 控制平面：
 <table>
   <thead>
     <tr>
-      <th>地区</th>
+      <th>LangSmith地区</th>
 
       <th>
         网址
@@ -137,7 +137,7 @@ LangSmith API：
 <table>
   <thead>
     <tr>
-      <th>地区</th>
+      <th>LangSmith地区</th>
 
       <th>
         网址
@@ -258,8 +258,8 @@ LangSmith API：
 * 集群所有者负责规划侦听器布局和代理服务器部署。### LangSmith 工作区组织
 
 * 一个工作区可以与一个或多个监听器关联。
-* 一个监听器只能与一个工作区关联。 LangSmith 工作空间到监听者是一对多的关系。
-* 工作区只能部署到部署了所有监听器的 Kubernetes 集群。
+* 一个监听器只能与一个工作区关联。 LangSmith 工作空间到监听器是一对多的关系。
+* 工作区只能部署到部署了其所有侦听器的 Kubernetes 集群。
 
 ## 用例
 

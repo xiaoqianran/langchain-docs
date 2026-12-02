@@ -16,7 +16,7 @@
 
 每个地区的 [LangSmith Cloud](/langsmith/cloud) 均可使用中继。它们不可用于自托管或混合部署。
 
-## 继电器的工作原理1. 组织管理员在LangSmith中创建中继。
+## 继电器的工作原理1. 组织管理员在 LangSmith 中创建中继。
 2. 您使用中继的 ID 和 API 密钥在网络内运行连接器。连接器通过 HTTPS（端口 443）将出站连接到LangSmith。没有任何东西连接到您的网络，并且连接器不公开任何端口。
 3. 将中继规则添加到沙箱的`proxy_config`。该规则列出要通过中继发送的主机名、IP 地址或 CIDR 块。
 4. 当沙箱打开到匹配目标的连接时，LangSmith 将其传送到连接器，然后连接器打开来自您网络的连接。
@@ -44,7 +44,7 @@
 
 **3.运行连接器**
 
-以中继模式在网络内部运行连接器。 **设置** > **中继** 中的中继页面显示用于 CLI、Docker 和 Kubernetes (Helm) 的命令，其中填写了中继 ID 和您所在区域的端点。复制一个并替换 `<your-api-key>`。
+在网络内部以中继模式运行连接器。 **设置** > **中继** 中的中继页面显示用于 CLI、Docker 和 Kubernetes (Helm) 的命令，其中填写了中继 ID 和您所在区域的端点。复制一个并替换 `<your-api-key>`。
 
 ![Relay details showing Waiting for connector, the relay ID, and the CLI command to run the connector](https://mintcdn.com/langchain-5e9cc07a/ysonGzQhi7dfTPaz/langsmith/images/relays-connector-setup.png?fit=max\&auto=format\&n=ysonGzQhi7dfTPaz\&q=85\&s=6895d15fca191d90d6a1780261ef4023)
 
@@ -53,13 +53,13 @@
 <table>
   <thead>
     <tr>
-      <th>地区</th>
-
-      <th>
+      <th>LangSmith地区</th><th>
         网址
       </th>
     </tr>
-  </thead><tbody>
+  </thead>
+
+  <tbody>
     <tr>
       <td>GCP 美国</td>
 
@@ -199,7 +199,7 @@ langsmith sandboxes exec my-sandbox -- curl -sS http://<host>:<port>/
 * 中继规则可以匹配沙箱否则会拒绝连接的私有地址。连接器的策略决定它是否到达它们。
 * 沙箱只能使用其自己组织中的中继。
 
-## 连接器策略
+## 连接器政策
 
 连接器决定中继可以到达哪些目的地，无论沙箱的规则匹配什么：
 
@@ -215,7 +215,7 @@ langsmith sandboxes exec my-sandbox -- curl -sS http://<host>:<port>/
 
 ### 仅出站连接
 
-连接器通过 TLS 与您所在区域的 LangSmith API 端点在端口 443 上建立出站 WebSocket 连接。您不会打开入站端口或更改 LangSmith 的防火墙规则，并且连接器不会公开任何端口。
+连接器通过 TLS 与您所在区域的 LangSmith API 端点在端口 443 上建立出站 WebSocket 连接。您不打开入站端口或更改 LangSmith 的防火墙规则，并且连接器不公开任何端口。
 
 ### 身份验证和授权
 

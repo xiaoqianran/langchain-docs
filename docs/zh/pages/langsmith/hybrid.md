@@ -40,7 +40,7 @@ LangSmith代理服务器设置，您可以在基础架构中自行托管代理�
   <table>
     <thead>
       <tr>
-        <th>地区</th>
+        <th>LangSmith地区</th>
 
         <th>
           网址
@@ -90,6 +90,6 @@ LangSmith代理服务器设置，您可以在基础架构中自行托管代理�
 
 在这两种情况下，请使用您要跟踪的 LangSmith 实例颁发的 [LangSmith API key](/langsmith/create-account-api-key) 进行身份验证。
 
-***
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/hybrid.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/hybrid.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -88,7 +88,7 @@ try {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/03e69e44-9e7b-4561-93cd-eb94f95f05af/r)
+> [card] [View example trace](https://smith.langchain.com/public/b6d78ad3-6742-4840-ba4c-21d2863da079/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -566,7 +566,7 @@ try {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/c57d7b8e-be63-408b-bbab-b41d910feefe/r)
+> [card] [View example trace](https://smith.langchain.com/public/34adc19c-1e09-4590-88e4-1d0db5e76e2e/r)
 >
 > Open a public LangSmith run for this example.
 

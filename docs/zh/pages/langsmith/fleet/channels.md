@@ -43,13 +43,13 @@ Slack 频道可让您的团队直接在 Slack 中与代理聊天。使用 Slack 
 
 ### 添加 Microsoft Teams 频道
 
-当在 Microsoft Teams 对话中发送消息时，Teams 通道会激活您的代理。
+Teams 渠道为您的代理提供了自己的 Microsoft Teams 机器人。向机器人发送消息或在频道中**@提及**它以开始运行。在 LangSmith Cloud 上，Fleet 可以一键在您的 Microsoft 组织中创建机器人。您还可以连接自己的 Azure Bot。
 
-有关完整的设置说明，包括 Azure Bot 创建、凭据注册和工具配置，请参阅 [Integrate Microsoft Teams with an agent](/langsmith/fleet/teams-app)。
+有关设置说明、Teams 管理员批准以及代理运行身份，请参阅 [Integrate Microsoft Teams with an agent](/langsmith/fleet/teams-app)。
 
-## 暂停和恢复频道
+## 暂停和恢复频道您可以暂停和恢复频道，而无需删除它们。暂停所有频道：
 
-您可以暂停和恢复频道，而无需删除它们。暂停所有频道：1. 在[Fleet](https://smith.langchain.com/agents?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-fleet-channels)收件箱中，打开您的代理。
+1. 在[Fleet](https://smith.langchain.com/agents?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-fleet-channels)收件箱中，打开您的代理。
 2. 在侧边栏中，展开 **Channels** 抽屉。
 3. 单击**暂停频道**按钮暂停所有频道。
 

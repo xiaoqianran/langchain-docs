@@ -890,7 +890,7 @@ const result = await agent.invoke({
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/27cc9979-85f8-48f1-ae9d-f06c656dc70e/r)
+> [card] [View example trace](https://smith.langchain.com/public/e5ecc4c3-12e9-473c-bad5-8f890eb6860f/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -942,10 +942,6 @@ Compare isolated and forked modes along these dimensions:
 By default, the main agent delegates to subagents through `task` tool calls (it can issue several in a single turn to run them in parallel). With an [interpreter](/oss/javascript/deepagents/interpreters) attached, the agent can instead dispatch subagents **from code**—using loops, branches, and parallel batches to fan work out across many items and synthesize the results programmatically. This is called [dynamic subagents](/oss/javascript/deepagents/dynamic-subagents).
 
 Reach for dynamic subagents when work spans many independent units (reviewing every file in a directory, triaging a batch of tickets), needs multiple perspectives, or benefits from recursive analysis.
-
-> [!WARNING]
->
-> Dynamic subagents use the interpreter runtime, which is in [**beta**](/oss/javascript/versioning). APIs and lifecycle behavior may change between releases.
 
 ### Enable dynamic subagents
 
@@ -1933,7 +1929,7 @@ const result = await agent.invoke({
 // '{"summary": "...", "confidence": 0.87, "sources": ["https://..."]}'
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/b09c52e3-f197-4789-a533-12ed667d437a/r)
+> [card] [View example trace](https://smith.langchain.com/public/7f95dbaa-d80e-4cde-a783-7870da3c7394/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -3014,7 +3010,7 @@ const verifyClaim = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/ed436335-2188-45cf-9626-38a179915dee/r)
+> [card] [View example trace](https://smith.langchain.com/public/1a118b19-3798-442d-945e-73c1b5742adf/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -3043,7 +3039,7 @@ const sharedLookup = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/50b0da91-0eb8-4623-8364-201330fbdcbc/r)
+> [card] [View example trace](https://smith.langchain.com/public/e7687843-c543-44d7-bd7e-54760d817127/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -3078,7 +3074,7 @@ const flexibleSearch = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/548f421c-960a-4ca9-bf9e-cba22b735a0a/r)
+> [card] [View example trace](https://smith.langchain.com/public/60fdc973-07d1-450e-a95d-9a862d2e5f5e/r)
 >
 > Open a public LangSmith run for this example.
 

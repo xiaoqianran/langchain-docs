@@ -330,7 +330,7 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/p
 > >
 > > agent = define_deep_agent(
 > >     name="deep-research",
-> >     model="anthropic:claude-sonnet-4-5-20250929",
+> >     model="anthropic:claude-sonnet-5-5",
 > >     tools=[tavily_search],
 > >     subagents=[research_sub_agent],
 > >     middleware=[TodoListMiddleware()],
@@ -748,7 +748,7 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/p
 > >     "tools": [tavily_search],
 > > }
 > >
-> > model = init_chat_model(model="anthropic:claude-sonnet-4-5-20250929", temperature=0.0)
+> > model = init_chat_model(model="anthropic:claude-sonnet-5-5")
 > >
 > > agent = create_deep_agent(
 > >     model=model,

@@ -8,7 +8,7 @@ This how-to guide walks you through the various ways you can set up the Playgrou
 
 ## From an existing run
 
-First, ensure you have properly [traced](/langsmith/observability) a multi-turn conversation, and then navigate to your tracing project. Once you get to your tracing project simply open the run, select the LLM call, and open it in the Playground as follows:
+First, ensure you have properly [traced](/langsmith/observability) a multi-turn conversation, and then select your agent, go to **Tracing**, and select the environment. Open the run, select the LLM call, and open it in the Playground as follows:
 
 ![Multiturn from run](https://mintcdn.com/langchain-5e9cc07a/4kN8yiLrZX_amfFn/langsmith/images/multiturn-from-run.gif?s=b4918bc6c6fac9c71859d962495db053)
 

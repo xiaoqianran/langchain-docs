@@ -20,7 +20,7 @@
 
 * 代理作为共享服务运行（例如，团队 Slack 机器人或每日简报代理）。
 * 您需要为所有用户提供一组经过身份验证的帐户。
-* 代理需要在[channels](/langsmith/fleet/channels)或[schedules](/langsmith/fleet/schedules)上运行，这需要固定凭据。
+* 代理需要在[channels](/langsmith/fleet/channels)或[schedules](/langsmith/fleet/schedules)上运行，这需要固定凭据。 Microsoft Teams 是个例外：它还使用用户凭据运行代理。参见[Who the agent runs as](/langsmith/fleet/teams-app#who-the-agent-runs-as)。
 
 使用固定凭据，代理执行的所有操作（发送电子邮件、发布消息、阅读日历）都使用代理所有者在设置期间连接的帐户。
 

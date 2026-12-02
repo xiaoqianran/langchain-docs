@@ -59,10 +59,12 @@
 
 ## 将服务器日志转发到 Datadog要将代理服务器日志转发到 Datadog，请在代理服务器上配置以下环境变量或密钥：
 
-* **`DD_API_KEY`**：您的[Datadog API key](https://docs.datadoghq.com/account_management/api-app-keys/)。
+* **`DD_API_KEY`**：你的[Datadog API key](https://docs.datadoghq.com/account_management/api-app-keys/)。
 * **`DD_LOGS_ENABLED=true`**：启用日志转发。
 
 要将日志与跟踪关联起来，还需设置 `DD_LOGS_INJECTION=true`。有关所有支持的 Datadog 变量，请参阅[Supported Datadog environment variables](/langsmith/env-var#dd_api_key)。
+
+使用[⟦T9⟧](/langsmith/env-var-self-hosted#ls_apm_datadog_use_external_agent)，请使用您自己的 Datadog 代理收集日志。
 
 ## 查看代理服务器指标
 

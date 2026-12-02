@@ -6,7 +6,7 @@
 
 查看 LangSmith 引擎检测到的问题，使用其建议的修复打开拉取请求，并将失败的跟踪转化为数据集示例。
 
-**Engine** 页面列出了 [LangSmith Engine](/langsmith/engine) 在跟踪项目中检测到的问题，每个问题都有诊断、支持它的跟踪以及建议的修复。通过它们来发布修复并将真正的故障转化为评估数据集。如果引擎尚未在您的项目上运行，请参阅[Set up Engine](/langsmith/engine-setup)。
+**引擎** 页面列出了 [LangSmith Engine](/langsmith/engine) 在 [agent environment](/langsmith/agent-environments) 中检测到的问题，每个问题都有诊断、支持它的跟踪以及建议的修复。通过它们来发布修复并将真正的故障转化为评估数据集。如果引擎尚未在您的代理环境上运行，请参阅[Set up Engine](/langsmith/engine-setup)。
 
 单击任何问题以打开其详细信息面板。顶部的诊断描述了问题及其影响。每个问题都有一个工具栏，用于设置其优先级、关闭或重新打开它、打开拉取请求、创建线性问题并观看它。
 
@@ -16,11 +16,11 @@
 
 **证据**部分包含支持诊断的跟踪，包括每个跟踪的片段。从本节中，您可以：* **查看跟踪**：单击 **打开跟踪** 以打开证据跟踪。当引擎识别出导致问题的子运行时，它会打开该确切的运行。跟踪视图包含返回引擎问题的 **查看问题** 链接。
 * **创建离线示例**：单击 [**Engine proposed N examples**](#add-offline-examples) 从生产跟踪输入生成自定义地面实况 [dataset examples](/langsmith/manage-datasets) 以进行离线评估。
-* **查看项目证据**：点击**查看项目中的全部**，可以查看追踪项目中的证据。
+* **查看所有证据**：单击**查看跟踪中的全部**，可在环境的**跟踪**页面上查看证据。
 
-欲了解更多信息，请参阅[Manage a trace](/langsmith/manage-trace)。
+有关更多信息，请参阅[Manage a trace](/langsmith/manage-trace)。
 
-当跟踪反馈出现或确认问题时，该问题会在诊断下方的**引擎引用的反馈**下列出该反馈。每个条目都会显示一个反馈键，例如由在线评估者编写的反馈键或用户的否定评级，以及有多少证据痕迹引用它。单击某个键可打开带有该反馈的最新跟踪。在 **证据** 部分中，引用反馈的每个跟踪还会在 **打开跟踪** 旁边显示引用的反馈值。有关引擎如何使用反馈，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。引擎在提交问题后会持续跟踪问题。在以后的扫描中，与问题的故障模式匹配的任何新跟踪都会自动添加到 **证据**，因此问题反映了在您不重新运行任何内容的情况下故障仍然发生的频率。
+当跟踪反馈出现或确认问题时，该问题会在诊断下方的**引擎引用的反馈**下列出该反馈。每个条目都会显示一个反馈键，例如由在线评估者编写的反馈键或用户的否定评级，以及有多少证据痕迹引用它。单击某个键可打开带有该反馈的最新跟踪。在 **证据** 部分中，引用反馈的每个跟踪还会在 **打开跟踪** 旁边显示引用的反馈值。有关引擎如何使用反馈，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。引擎在提交问题后会持续跟踪问题。在以后的扫描中，任何与问题的故障模式匹配的新跟踪都会自动添加到 **证据**，因此问题反映了在您不重新运行任何内容的情况下故障仍然发生的频率。
 
 **建议的修复**部分描述了该问题并建议如何解决它，其中可能包括特定代码或提示更改（如果连接了存储库）。
 
@@ -47,7 +47,7 @@
 
 ## 添加离线示例
 
-此步骤捕获使问题浮出水面的痕迹作为真实情况[dataset examples](/langsmith/manage-datasets)，因此您可以在修复进入生产之前离线评估修复。1. 单击 **证据** 列表右上角的 **引擎建议的 N 个示例**，打开 **添加为离线示例** 对话框。 N 是引擎针对该问题提出的示例数量。仅当引擎提出示例时才会出现该按钮。
+此步骤捕获使问题浮出水面的痕迹作为事实[dataset examples](/langsmith/manage-datasets)，因此您可以在修复进入生产之前离线评估修复。1. 单击 **证据** 列表右上角的 **引擎建议的 N 个示例**，打开 **添加为离线示例** 对话框。 N 是引擎针对该问题提出的示例数量。仅当引擎提出示例时才会出现该按钮。
 2. 检查每条迹线。该对话框显示输入、代理生成的错误输出以及作为自定义地面实况示例的建议预期输出。
 3. 单击“**添加到数据集**”直接添加它们，或单击“**在注释队列中编辑**”先查看它们。
 4. 在注释队列中，每个示例显示运行输入以及引擎提出的参考输出，其结构为从跟踪分析生成的名为[assertions](/langsmith/assertions)。每个断言都是一个简短的断言，描述了正确答案应该或不应该包括的内容。根据需要编辑断言，使用 **+ Add** 添加新断言，然后单击 **Add to Dataset & Next** 以完成每个示例。
@@ -56,7 +56,7 @@
 
 ## 观看一个问题
 
-观看使问题保持开放状态以供监控，而不解决问题或将其标记为错误标记。当您尚未准备好解决问题但仍想知道问题是否持续发生时，请单击“观看”。要在关注的问题再次出现时收到提醒，请单击 **通过 Slack 提醒我**，这会打开 [Engine settings](/langsmith/engine-setup#configure-engine) 面板的 **通知** 部分。参见[Engine notifications](/langsmith/engine-notifications)。
+观看会使问题保持开放状态以供监控，而不解决问题或将其标记为错误标记。当您尚未准备好解决问题但仍想知道问题是否持续发生时，请单击“观看”。要在关注的问题再次出现时收到提醒，请单击 **通过 Slack 提醒我**，这会打开 [Engine settings](/langsmith/engine-setup#configure-engine) 面板的 **通知** 部分。参见[Engine notifications](/langsmith/engine-notifications)。
 
 当新跟踪链接到关注的问题时，引擎会将其移至列表顶部并显示到达的新跟踪数，以便您可以选择修复或继续关注。
 
@@ -66,7 +66,7 @@
 
 ## 标记引擎跟踪
 
-标记的跟踪是您要求引擎直接检查的跟踪，例如您的代理出错但没有引发错误或收到低分的跟踪。引擎在下次扫描时检查标记的痕迹。有关标志如何适合跟踪选择，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。
+标记的跟踪是您要求引擎直接检查的跟踪，例如您的代理出错但没有引发错误或收到低分的跟踪。引擎在下次扫描时检查标记的痕迹。有关标志如何适应跟踪选择的信息，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。
 
 标记跟踪需要为您的组织启用引擎和 `feedback:create` 权限，其中工作区管理员和工作区编辑器角色包含该权限。有关更多信息，请参阅[Feedback permissions](/langsmith/organization-workspace-operations#feedback)。
 
@@ -74,7 +74,7 @@
 2.（可选）添加注释，描述出现的问题或引擎应查找的内容。
 3. 单击弹出窗口中的 **引擎标志**。
 
-该按钮更改为 **排队** 并保持这种状态，直到引擎将跟踪链接到问题。单击“**排队**”以更新您的笔记，或单击弹出窗口中的“**取消标记**”以删除标记。当引擎将跟踪链接到问题时，跟踪视图会隐藏按钮并显示指向该问题的 **查看问题** 链接。如果尚未为跟踪项目或包含跟踪的 [agent environment](/langsmith/agent-environments) 设置引擎，则弹出窗口会提供 **标记并设置引擎**，这会保存标记并打开[finish setup](/langsmith/engine-setup) 的 **引擎** 选项卡。
+该按钮更改为 **排队** 并保持这种状态，直到引擎将跟踪链接到问题。单击“**排队**”以更新您的笔记，或单击弹出窗口中的“**取消标记**”以删除标记。当引擎将跟踪链接到问题时，跟踪视图会隐藏按钮并显示指向该问题的 **查看问题** 链接。如果尚未为包含跟踪的[agent environment](/langsmith/agent-environments)设置引擎，弹出窗口会提供**标记并设置引擎**，这会保存标记并打开[finish setup](/langsmith/engine-setup)的**引擎**选项卡。
 
 ## 过滤和排序问题
 
@@ -92,17 +92,17 @@
 
 ### 使用 CLI
 
-使用 [LangSmith CLI](/langsmith/cli) 中的 `langsmith project issues list` 列出项目的问题。使用 `--status`（`open`、`fixing`、`watching`、`completed` 或 `ignored`）和 `--priority`（`urgent`、`high`、`medium`，或`low`），以及带有`--limit`和`--offset`的页面。
+使用 [LangSmith CLI](/langsmith/cli) 中的 `langsmith project issues list` 列出代理环境的问题。使用 `--status`（`open`、`fixing`、`watching`、`completed` 或 `ignored`）和 `--priority`（`urgent`、`high`、`medium`，或`low`），以及带有`--limit`和`--offset`的页面。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-# List open, high-priority issues for a project
-langsmith project issues list --project <project-name> --status open --priority high
+# List open, high-priority issues for an agent environment
+langsmith project issues list --project <environment-tracer-session-name> --status open --priority high
 ```
 
 ## 另请参阅
 
 * [LangSmith Engine](/langsmith/engine)：引擎如何检测问题并从您对问题的操作中学习。
-* [Set up Engine](/langsmith/engine-setup)：为跟踪项目打开引擎并配置其关注的内容。
+* [Set up Engine](/langsmith/engine-setup)：为代理环境打开引擎并配置其关注的内容。
 * [Validate fixes automatically](/langsmith/engine-fix-validation)：确认问题重现并且引擎的修复解决了该问题。
 * [Engine notifications](/langsmith/engine-notifications)：当引擎发现问题时，在 Slack、Jira 或 Webhook 中收到警报。
 * [Manage datasets](/langsmith/manage-datasets)、[Use annotation queues](/langsmith/annotation-queues) 和 [Use assertions](/langsmith/assertions)：使用引擎生成的离线示例。

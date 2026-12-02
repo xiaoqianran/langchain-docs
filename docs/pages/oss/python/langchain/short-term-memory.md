@@ -258,7 +258,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/84968318-b031-4e9f-8728-b794b8a2955b/r)
+> [card] [View example trace](https://smith.langchain.com/public/1e462c1f-f8ae-47be-b667-242686a90211/r)
 >
 > Open a public LangSmith run for this example.
 

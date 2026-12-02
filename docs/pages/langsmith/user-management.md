@@ -124,14 +124,14 @@ For instructions on using SCIM along with SAML for user provisioning and deprovi
 
    > [!NOTE]
    >
-   > The following URLs depend on whether your organization is on the GCP US, GCP EU, GCP APAC, AWS US, or Azure US cloud region. Ensure you select the correct link.
+   > The following URLs depend on your LangSmith organization's region, not on the cloud your IdP runs on. To find your region, match the address where you open LangSmith to the [Regions table](/langsmith/cloud#regions). For example, an organization that uses Entra ID and opens LangSmith at `smith.langchain.com` uses the GCP US URLs.
 
    1. Single sign-on URL (or ACS URL):
 
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -182,7 +182,7 @@ For instructions on using SCIM along with SAML for user provisioning and deprovi
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -239,8 +239,19 @@ For instructions on using SCIM along with SAML for user provisioning and deprovi
    1. Fill in either the `SAML metadata URL` or `SAML metadata XML`.
    2. Select the `Default workspace role` and `Default workspaces`. New users logging in via SSO will be added to the specified workspaces with the selected role.
 
+      * With [JIT provisioning](#just-in-time-jit-provisioning) on, every new user who signs in through SSO gets this role. Choose the role most users need, such as `Viewer` or `Editor`.
+      * To give specific users a different role, assign roles from IdP groups with [SCIM](#set-up-scim-for-your-organization) or [SSO Groups Sync](#sso-groups-sync-alternative). Both read the role from a group name that follows the [group naming convention](#group-naming-convention).
       * `Default workspace role` and `Default workspaces` are editable. The updated settings will apply to new users only, not existing users.
       * `SAML metadata URL` and `SAML metadata XML` are editable without deleting and recreating the SSO configuration. The new metadata must have the same entity ID as the current configuration. Edit them when cryptographic keys are rotated or expire, or when the metadata URL changes but the IdP stays the same.
+
+### Sign in for the first time
+
+How a user signs in for the first time depends on how they were added to the organization:
+
+* **Not provisioned through SCIM** (for example, added through JIT provisioning): On a first sign-in, email lookup on the sign-in page does not find the user's organization. Open LangSmith from your IdP or use the unique login URL from **Settings** > **Login & Provisioning** > **SSO**.
+* **Provisioned through SCIM**: Any sign-in method works, including opening LangSmith from your IdP, email lookup on the sign-in page, or the unique login URL.
+
+If prompted, the user verifies their email address through the link LangSmith emails them.
 
 ### SAML Attribute Mapping
 
@@ -298,12 +309,16 @@ For additional information, see Microsoft's [documentation](https://learn.micros
 
 4. Update the **Basic SAML Configuration**:
 
+   > [!NOTE]
+   >
+   > Use the row for your LangSmith organization's region. Using Entra ID does not necessarily mean your organization is in the Azure US region. The Azure US URLs apply only if you open LangSmith at `azure.smith.langchain.com`. Refer to [Initial configuration](#initial-configuration) to find your region.
+
    1. `Identifier (Entity ID)`:
 
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -354,7 +369,7 @@ For additional information, see Microsoft's [documentation](https://learn.micros
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -404,13 +419,14 @@ For additional information, see Microsoft's [documentation](https://learn.micros
 
    4. Click **Save**.
 
-5. Ensure required claims are present with **Namespace**: `http://schemas.xmlsoap.org/ws/2005/05/identity/claims`:
+5. Under **Attributes & Claims**, set the `Unique User Identifier (Name ID)` claim to `user.objectid` and the `Name identifier format` to `Persistent`. If you set up [SCIM](#set-up-scim-for-your-organization), the SCIM `externalId` must match this value. For the requirements, refer to [NameID format](#nameid-format).
+
+6. Ensure the following claims are present with **Namespace**: `http://schemas.xmlsoap.org/ws/2005/05/identity/claims`:
 
    1. `sub`: `user.objectid`.
    2. `emailaddress`: `user.userprincipalname` or `user.mail` (if using the latter, ensure all users have the `Email` field filled in under `Contact Information`).
-   3. (Optional) For SCIM, see the [setup documentation](/langsmith/user-management) for specific instructions about `Unique User Identifier (Name ID)`.
 
-6. On the SAML-based Sign-on page, under **SAML Certificates**, copy the **App Federation Metadata URL**.
+7. On the SAML-based Sign-on page, under **SAML Certificates**, copy the **App Federation Metadata URL**.
 
 **Step 3: Set up LangSmith SSO configuration**
 
@@ -455,7 +471,7 @@ For additional information, see Google's [documentation](https://support.google.
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -506,7 +522,7 @@ For additional information, see Google's [documentation](https://support.google.
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -604,6 +620,10 @@ For additional information, see Okta's [documentation](https://help.okta.com/en-
 
 **Step 1: Create and configure the Okta SAML application**
 
+> [!NOTE]
+>
+> Use the URLs for your LangSmith organization's region. Refer to [Initial configuration](#initial-configuration) to find your region.
+
 **Via Okta Integration Network (recommended)**
 
 1. Sign in to [Okta](https://login.okta.com/).
@@ -623,7 +643,7 @@ For additional information, see Okta's [documentation](https://help.okta.com/en-
    <table>
      <thead>
        <tr>
-         <th>Region</th>
+         <th>LangSmith region</th>
 
          <th>
            Host
@@ -674,7 +694,7 @@ For additional information, see Okta's [documentation](https://help.okta.com/en-
    <table>
      <thead>
        <tr>
-         <th>Region</th>
+         <th>LangSmith region</th>
 
          <th>
            Host
@@ -753,7 +773,7 @@ For additional information, see Okta's [documentation](https://help.okta.com/en-
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -804,7 +824,7 @@ For additional information, see Okta's [documentation](https://help.okta.com/en-
       <table>
         <thead>
           <tr>
-            <th>Region</th>
+            <th>LangSmith region</th>
 
             <th>
               URL
@@ -918,7 +938,7 @@ Contact [LangChain support](https://support.langchain.com) with your organizatio
    <table>
      <thead>
        <tr>
-         <th>Region</th>
+         <th>LangSmith region</th>
 
          <th>
            URL
@@ -1286,7 +1306,7 @@ For additional information, see Microsoft's [documentation](https://learn.micros
      <table>
        <thead>
          <tr>
-           <th>Region</th>
+           <th>LangSmith region</th>
 
            <th>
              URL
@@ -1454,7 +1474,7 @@ If you already sign in through a custom SAML app, you have two options.
   <table>
     <thead>
       <tr>
-        <th>Region</th>
+        <th>LangSmith region</th>
 
         <th>
           URL

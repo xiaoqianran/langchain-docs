@@ -623,7 +623,7 @@ Start with [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)
 >
 > agent = define_deep_agent(
 >     name="content-builder",
->     model="anthropic:claude-sonnet-4-5-20250929",
+>     model="anthropic:claude-sonnet-5-5",
 >     tools=[generate_cover, generate_social_image],
 >     subagents=[researcher],
 > )

@@ -14,7 +14,7 @@ Smithtune is a command-line tool for fine-tuning models on [trajectories](/langs
 
 **1. Create a dataset**
 
-Select trajectories from a tracing project with a [trace query](/langsmith/trace-query-syntax) filter, a model judge, or both.
+Select trajectories from an [agent environment](/langsmith/agent-environments) with a [trace query](/langsmith/trace-query-syntax) filter, a model judge, or both.
 
 **2. Prepare data**
 
@@ -40,7 +40,7 @@ Evaluation scores measure how closely each model matches the recorded behavior, 
 
 ## Set up Smithtune
 
-Smithtune requires trajectories in a tracing project or a LangSmith trajectory dataset. You also need API keys for LangSmith, your training provider, and a judge model. Training, evaluation, and deployed endpoints incur charges from the services you use.
+Smithtune requires trajectories in an agent environment or a LangSmith trajectory dataset. You also need API keys for LangSmith, your training provider, and a judge model. Training, evaluation, and deployed endpoints incur charges from the services you use.
 
 To set up Smithtune:
 

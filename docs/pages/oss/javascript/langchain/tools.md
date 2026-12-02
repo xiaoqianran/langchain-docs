@@ -112,7 +112,7 @@ result = await agent.invoke(
 console.log(result.messages.at(-1)?.content);
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/86bb0a4b-1a8b-4f43-8fc9-002b4e1c9b00/r)
+> [card] [View example trace](https://smith.langchain.com/public/dd7e574f-9891-414b-a8b2-3231a49e5c36/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -320,7 +320,7 @@ const getWeather = tool(({ city }) => `It is currently sunny in ${city}.`, {
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/780c6bcb-ef85-4e51-adca-ac6ad4f3125c/r)
+> [card] [View example trace](https://smith.langchain.com/public/8fea3d05-a187-47e3-b14f-94cb50cf7110/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -354,7 +354,7 @@ const getWeatherData = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/27fa2529-89cd-496c-8618-c8bef92889b0/r)
+> [card] [View example trace](https://smith.langchain.com/public/cae61e88-68ed-4fde-bd8b-a739006a76d0/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -430,7 +430,7 @@ const setLanguage = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/f0b7f86f-cad9-4e53-b067-3b00e4fb2631/r)
+> [card] [View example trace](https://smith.langchain.com/public/236bd038-a34a-4ea4-b20d-87eb37ce4d31/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -477,7 +477,7 @@ const result = await agent.invoke({
 // "Order 12345 is shipped and will arrive in 2 days."
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/af9aebfd-5866-47e4-8527-c3d6ba009b5c/r)
+> [card] [View example trace](https://smith.langchain.com/public/cfd0757b-3577-4f19-8fef-3d0732a58de6/r)
 >
 > Open a public LangSmith run for this example.
 

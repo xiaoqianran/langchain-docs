@@ -340,7 +340,7 @@ For LangSmith API operations (traces, evaluations, datasets):
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL
@@ -399,7 +399,7 @@ For control plane operations (Agent Server deployments and revisions):
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL

@@ -6,7 +6,7 @@
 
 大规模构建代理会带来不小的、基于使用的成本，而且很难跟踪。 LangSmith 自动记录主要提供商的 LLM 代币使用情况和成本，还允许您提交任何其他组件的自定义成本数据。
 
-这为您提供了整个应用程序成本的单一、统一视图，从而可以轻松监控、了解和调试您的支出。
+这为您提供了整个代理成本的单一、统一视图，从而可以轻松监控、了解和调试您的支出。
 
 > [!注意]
 >
@@ -18,7 +18,7 @@
 
 ## 在LangSmith UI 中查看费用
 
-在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cost-tracking) 中，您可以通过三种方式探索使用情况和支出：作为单个跟踪中的细分、作为项目统计数据中的聚合指标和仪表板。
+在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cost-tracking) 中，您可以通过三种方式探索使用情况和支出：作为单个跟踪中的细分、作为代理环境统计数据中的聚合指标以及在仪表板中。
 
 ### 代币和成本明细
 
@@ -36,17 +36,17 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
 跟踪树显示了令牌使用和成本的最详细视图（对于单个跟踪）。它显示整个跟踪的总使用量、每个父运行的聚合值以及每个子运行的令牌和成本细分。
 
-打开跟踪项目内的任何运行以查看其跟踪树。
+打开 [agent environment](/langsmith/agent-environments) 中的任何运行以查看其跟踪树。
 
 > [!注意]
 >
 > 跨线程跟踪成本时，请确保所有子运行都包含线程元数据（`session_id` 或 `thread_id`）。如果子运行中没有线程元数据，这些运行的令牌计数和成本将不会包含在线程级聚合中。有关设置线程元数据的详细信息，请参阅[configuring threads](/langsmith/threads)。
 
-#### 在项目统计中项目统计面板显示项目中所有跟踪的总代币使用量和成本。
+#### 在代理环境统计中代理环境的 **跟踪** 页面上的统计面板显示该环境中所有跟踪的总令牌使用量和成本。
 
 #### 在仪表板中
 
-仪表板可帮助您探索一段时间内的成本和代币使用趋势。跟踪项目的[prebuilt dashboard](/langsmith/dashboards/#prebuilt-dashboards)显示总成本以及按输入和输出代币划分的成本细分。
+仪表板可帮助您探索一段时间内的成本和代币使用趋势。代理环境的[prebuilt dashboard](/langsmith/dashboards/#prebuilt-dashboards)显示总成本以及按输入和输出令牌划分的成本细分。
 
 您还可以在[custom dashboards](https://docs.langchain.com/langsmith/dashboards#custom-dashboards)中配置自定义成本跟踪图表。
 
@@ -59,14 +59,14 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
 |方法|运行类型：法学硕士|运行类型: 其他|
 | - | - | - |
-| **自动** | <ul><li>使用 [LangChain](/oss/python/langchain/overview)</li><li>调用 LLM 跟踪对 OpenAI、Anthropic 或遵循 OpenAI 兼容格式的模型的 LLM 调用`@traceable`</li><li> 使用 [OpenAI](/langsmith/trace-openai) 或 [Anthropic](/langsmith/trace-anthropic)</li><li> 对于其他模型提供程序，请阅读 [token and cost information guide](/langsmith/log-llm-trace#provide-token-and-cost-information)</li></ul> |不适用。 |
+| **自动** | <ul><li>使用 [LangChain](/oss/python/langchain/overview)</li><li>调用 LLM 跟踪对 OpenAI、Anthropic 或遵循 OpenAI 兼容格式的模型的 LLM 调用`@traceable`</li><li> 使用 [OpenAI](/langsmith/trace-openai) 或 [Anthropic](/langsmith/trace-anthropic)</li><li> 对于其他模型提供程序，请阅读[token and cost information guide](/langsmith/log-llm-trace#provide-token-and-cost-information)</li></ul> |不适用。 |
 | **手动** |如果LLM通话成本是非线性的（例如遵循自定义成本函数）|发送任何运行类型的成本，例如工具调用、检索步骤|
 
 ### LLM 调用：根据代币计数自动跟踪成本要根据代币使用情况自动计算成本，您需要提供**代币计数**、**模型和提供商**以及**模型价格**。
 
 > [!注意]
 >
-> 如果您使用 [LangChain](/oss/python/langchain/overview) 调用 LLM，将 `@traceable` 与 OpenAI 或 Anthropic（或 OpenAI 兼容模型）一起使用，或使用 [OpenAI](/langsmith/trace-openai) 或 [Anthropic](/langsmith/trace-anthropic) 的 LangSmith 包装器，请跳过此部分。
+> 如果您使用[LangChain](/oss/python/langchain/overview)调用LLM，使用`@traceable`与OpenAI或Anthropic（或OpenAI兼容模型），或者使用[OpenAI](/langsmith/trace-openai)或[Anthropic](/langsmith/trace-anthropic)的LangSmith包装器，请跳过此部分。
 
 1. 发送令牌计数。许多模型都将令牌计数作为响应的一部分。您必须使用以下方法之一提取此信息并将其包含在运行中：
 
@@ -618,7 +618,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
    对于针对不同令牌类型（例如多模式或缓存令牌）具有不同定价的模型，您可以指定每种令牌类型的价格细目。将鼠标悬停在 **输入价格** 和 **输出价格** 条目旁边的 **...** 上会显示按代币类型划分的价格细分。> [!注意]
    >
-   > LangSmith 不会在**已**记录的跟踪成本中反映模型定价图的更新。不支持回填模型定价更改。
+   > LangSmith 不会在已记录的跟踪成本中反映模型定价图的更新。不支持回填模型定价更改。
 
 #### 创建新的或修改现有的模型价格条目
 

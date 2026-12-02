@@ -276,7 +276,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/610119d4-75ef-46d7-b271-3572bb9a3a10/r)
+> [card] [View example trace](https://smith.langchain.com/public/610332db-e55f-4d5d-9357-ba237e350b21/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -315,7 +315,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/66d8b479-5487-4ab4-ab3f-06a8f49f9374/r)
+> [card] [View example trace](https://smith.langchain.com/public/6d6edc07-845b-4e58-a670-f4c40547e0ee/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -726,7 +726,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/1f6366d0-94f2-434f-94d3-c2734b2269f8/r)
+> [card] [View example trace](https://smith.langchain.com/public/73568e24-dc29-4987-a9a5-feed01934f84/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -789,7 +789,7 @@ for await (const [namespace, chunk] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/5ffd8e2d-1b8f-40e1-bddf-7ce2bde01893/r)
+> [card] [View example trace](https://smith.langchain.com/public/4f8c1201-08e9-4b1d-ab0b-4fed119026d0/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -852,7 +852,7 @@ for await (const [namespace, chunk] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/f04e6bd1-252f-4edd-9316-4e15d216eeb7/r)
+> [card] [View example trace](https://smith.langchain.com/public/77c17346-6af9-4414-9148-f76fc47c87e7/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1378,7 +1378,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/4d586a19-a014-44d9-b68f-92be359be054/r)
+> [card] [View example trace](https://smith.langchain.com/public/1fcb82c7-aa46-4c36-9772-1b0858371354/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1449,7 +1449,7 @@ for await (const [namespace, mode, data] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e2f20f54-d1a8-4780-b7ef-545949a5cef6/r)
+> [card] [View example trace](https://smith.langchain.com/public/4a1ffad3-b84b-4cf5-8b32-6de876a691a3/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1573,7 +1573,7 @@ for (const [id, sub] of activeSubagents) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/12d97e63-0850-49cb-8c44-16d3ccbc43d2/r)
+> [card] [View example trace](https://smith.langchain.com/public/802a3926-5857-46be-aeba-ad4f00ab7a32/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1631,6 +1631,10 @@ for await (const [namespace, mode, data] of await agent.stream(
   console.log(data);
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/0d9b5339-9b7a-4bc9-abfe-5ca91be0bfc0/r)
+>
+> Open a public LangSmith run for this example.
 
 ## Related
 

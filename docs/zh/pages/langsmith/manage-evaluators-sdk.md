@@ -6,7 +6,7 @@
 
 使用 SDK 以编程方式创建、检索、更新、列出和删除 LangSmith 评估器。
 
-使用LangSmith SDK 以编程方式创建和管理[evaluators](/langsmith/evaluation-concepts#evaluators)。通过 SDK 创建的评估器是 [workspace-level](/langsmith/administration-overview#workspaces) 资源，出现在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-manage-evaluators-sdk) 的 **Evaluators** 表中，与 [evaluators created in the UI](/langsmith/evaluators#create-an-evaluator-in-the-ui) 相同。您可以将它们附加到数据集以运行[offline evaluations](/langsmith/evaluation-concepts#offline-evaluations)，并将它们附加到跟踪项目以运行[online evaluations](/langsmith/evaluation-concepts#online-evaluations)。使用 SDK 自动化评估者管理并将评估集成到您现有的工作流程中。
+使用LangSmith SDK 以编程方式创建和管理[evaluators](/langsmith/evaluation-concepts#evaluators)。通过 SDK 创建的评估器是 [workspace-level](/langsmith/administration-overview#workspaces) 资源，出现在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-manage-evaluators-sdk) 的 **Evaluators** 表中，与 [evaluators created in the UI](/langsmith/evaluators#create-an-evaluator-in-the-ui) 相同。您可以将它们附加到数据集以运行[offline evaluations](/langsmith/evaluation-concepts#offline-evaluations)，并将它们附加到代理环境以运行[online evaluations](/langsmith/evaluation-concepts#online-evaluations)。使用 SDK 自动化评估者管理并将评估集成到您现有的工作流程中。
 
 ## 先决条件
 
@@ -259,7 +259,7 @@ await client.evaluators.update(llmEvaluatorId, {
 ### 配置运行时设置LLM 作为法官评估器接受控制其评分方式的附加设置：
 
 * **`variable_mapping`**：将运行或示例字段映射到判断提示变量。它在评估器运行时适用。
-* **`use_corrections_dataset`** 和 **`num_few_shot_examples`**：启用人工分数校正的小样本学习。仅当评估者附加到项目或数据集并且已提交更正时，它们才适用。
+* **`use_corrections_dataset`** 和 **`num_few_shot_examples`**：启用人工分数校正的小样本学习。仅当评估器连接到代理环境或数据集并且已提交更正时，它们才适用。
 
 > [!注意]
 >
@@ -342,7 +342,7 @@ async def main():
     page = await client.evaluators.list(
         feedback_key="correctness",
         name_contains="judge",
-        resource_id=["<project-or-dataset-uuid>"],
+        resource_id=["<environment-or-dataset-uuid>"],
         tag_value_id=["<tag-value-uuid>"],
         type="llm",
         sort_by="updated_at",  # "created_at" (default) or "updated_at"
@@ -379,7 +379,7 @@ for await (const evaluator of client.evaluators.list({
 await client.evaluators.list({
   feedback_key: "correctness",
   name_contains: "judge",
-  resource_id: ["<project-or-dataset-uuid>"],
+  resource_id: ["<environment-or-dataset-uuid>"],
   tag_value_id: ["<tag-value-uuid>"],
   type: "llm",
   sort_by: "updated_at", // "created_at" (default) or "updated_at"
@@ -398,7 +398,7 @@ await client.evaluators.list({
 
 > [!注意]
 >
-> 准确传递 `group_by`、`evaluator_id`、`session_id`（LangSmith 跟踪项目 UUID）或 `dataset_id` 之一。
+> 准确传递 `group_by`、`evaluator_id`、`session_id`（代理环境的 `tracer_session_id`）或 `dataset_id` 之一。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio

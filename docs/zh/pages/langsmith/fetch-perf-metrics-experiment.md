@@ -6,11 +6,7 @@
 
 > [!提示]
 >
-> 跟踪项目和实验在我们的后端使用相同的底层数据结构，称为“会话”。
->
-> 您可能会在我们的文档中看到这些术语可以互换，但它们都指相同的底层数据结构。
->
-> 我们正在努力统一我们的文档和 API 中的术语。
+> 代理环境和实验将运行存储在同一底层数据结构中，称为会话。此页面上的 API 均使用“会话”和“项目”。
 
 当您使用 `evaluate` 与 Python 或 TypeScript SDK 运行实验时，您可以使用 `read_project`/`readProject` 方法获取实验的性能指标。
 
@@ -76,7 +72,9 @@
 }
 ```
 
-从这里，您可以提取性能指标，例如：* `latency_p50`：第 50 个百分位数的延迟（以秒为单位）。
+从这里，您可以提取性能指标，例如：
+
+* `latency_p50`：第 50 个百分位数的延迟（以秒为单位）。
 * `latency_p99`：第 99 个百分位数的延迟（以秒为单位）。
 * `total_tokens`：使用的代币总数。
 * `prompt_tokens`：使用的提示令牌数量。
@@ -87,9 +85,7 @@
 * `feedback_stats`：实验的反馈统计。
 * `error_rate`：实验的错误率。
 * `first_token_p50`：生成第一个令牌的时间的第 50 个百分位数延迟（如果使用流式传输）。
-* `first_token_p99`：生成第一个令牌的时间的第 99 个百分位延迟（如果使用流式传输）。
-
-以下示例说明了如何使用 Python 和 TypeScript SDK 获取实验的性能指标。
+* `first_token_p99`：生成第一个令牌的时间的第 99 个百分位延迟（如果使用流式传输）。以下示例说明了如何使用 Python 和 TypeScript SDK 获取实验的性能指标。
 
 首先，作为先决条件，我们将创建一个简单的数据集。在这里，我们仅在 Python 中演示这一点，但您可以在 TypeScript 中执行相同的操作。更多详情请查看评测[how-to guide](/langsmith/evaluate-llm-application)。
 
@@ -169,6 +165,8 @@ const resp = await client.readProject({
 console.log(JSON.stringify(resp, null, 2))
 ```
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/fetch-perf-metrics-experiment.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

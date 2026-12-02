@@ -24,7 +24,7 @@ LangSmith 可以将跟踪数据以 Parquet 格式导出到 Google Cloud Storage 
 
 ## 先决条件
 
-* LangSmith [Tracing project](https://smith.langchain.com/projects) 中的数据。
+* LangSmith [agent environment](/langsmith/agent-environments) 中的痕迹。
 * [⟦T9⟧ CLI installed](https://docs.cloud.google.com/sdk/docs/install-sdk)。 （您还可以使用 Google Cloud 控制台进行设置。）
 
 ## 1.创建GCS桶
@@ -46,7 +46,7 @@ gcloud iam service-accounts create langsmith-bulk-export \
   --display-name="LangSmith Bulk Export"
 ```
 
-授予服务帐户对您的存储桶的写入权限。所需的最低权限为`storage.objects.create`。授予 `storage.objects.delete` 是可选的，但建议这样做。 LangSmith 使用它来清理在目标验证期间创建的临时测试文件。如果没有此权限，您的存储桶中可能会保留 `tmp/` 文件夹。
+授予服务帐户对您的存储桶的写入权限。所需的最低权限为`storage.objects.create`。授予 `storage.objects.delete` 是可选的，但建议这样做。 LangSmith uses it to clean up a temporary test file created during destination validation.如果没有此权限，您的存储桶中可能会保留 `tmp/` 文件夹。
 
 “存储对象管理员”预定义角色涵盖所有必需和推荐的权限：
 
@@ -58,14 +58,14 @@ gcloud storage buckets add-iam-policy-binding gs://YOUR_BUCKET_NAME \
 
 要改为使用最小自定义角色，请仅授予：
 
-* `storage.objects.create`（必填）
+* `storage.objects.create` (required)
 * `storage.objects.delete`（可选，用于测试文件清理）
-* `storage.objects.get`（可选但推荐，用于文件大小验证）
-* `storage.multipartUploads.create`（可选但推荐，用于大文件上传）
+* `storage.objects.get` (optional but recommended, for file size verification)
+* `storage.multipartUploads.create` (optional but recommended, for large file uploads)
 
 ## 3. 生成 HMAC 密钥
 
-LangSmith 使用 S3 兼容的 XML API 连接到 GCS，这需要 HMAC 密钥而不是服务帐户 JSON 密钥。
+LangSmith connects to GCS using the S3-compatible XML API, which requires HMAC keys rather than a service account JSON key.
 
 为您的服务帐户生成 HMAC 密钥：
 
@@ -103,7 +103,7 @@ curl --request POST \
 
 `prefix` 是存储桶内的路径，LangSmith 将写入导出的文件。例如，`langsmith-exports` 或 `data/traces`。选择适合您的存储桶布局的任何值。
 
-LangSmith 在保存目标之前通过执行测试写入来验证凭据。如果请求返回`400`错误，请参阅[Debug destination errors](/langsmith/data-export-destinations#debug-destination-errors)。
+LangSmith 通过在保存目标之前执行测试写入来验证凭据。如果请求返回`400`错误，请参阅[Debug destination errors](/langsmith/data-export-destinations#debug-destination-errors)。
 
 保存响应中的`id`；您将在下一步中需要它。
 
@@ -113,9 +113,9 @@ LangSmith 在保存目标之前通过执行测试写入来验证凭据。如果�
 
 `tmp/` 文件夹不会影响导出，但它将包含在广泛的 GCS URI glob 中（例如，`gs://YOUR_BUCKET_NAME/YOUR_PREFIX/*`）。
 
-## 5. 创建批量导出作业创建针对特定项目的导出。使用 `format_version: v2_beta` 来实现 BigQuery 兼容性 - 它会生成 BigQuery 正确处理的 UTC 时区感知时间戳。
+## 5. 创建批量导出作业创建针对特定代理环境的导出。使用 `format_version: v2_beta` 来实现 BigQuery 兼容性 - 它会生成 BigQuery 正确处理的 UTC 时区感知时间戳。
 
-您将需要项目 ID (`session_id`)，您可以从 [**Tracing Projects** list](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-big-query-bulk-export) 的项目视图中复制该 ID。
+您需要环境的 `tracer_session_id`，作为 `session_id` 传递。要获取它，请使用 [resolve the agent environment](/langsmith/resolve-an-agent#resolve-an-agent-and-query-its-runs) 并使用返回的 `session_id`。在 UI 中，选择您的代理，转到 **跟踪**，然后选择环境。单击环境名称旁边的 **ID** 徽章，然后复制 **跟踪项目 ID**。
 
 **一次性导出：**
 
@@ -127,7 +127,7 @@ curl --request POST \
   --header 'X-Tenant-Id: YOUR_WORKSPACE_ID' \
   --data '{
     "bulk_export_destination_id": "YOUR_DESTINATION_ID",
-    "session_id": "YOUR_PROJECT_ID",
+    "session_id": "YOUR_SESSION_ID",
     "start_time": "2024-01-01T00:00:00Z",
     "end_time": "2024-02-01T00:00:00Z",
     "format_version": "v2_beta",
@@ -145,7 +145,7 @@ curl --request POST \
   --header 'X-Tenant-Id: YOUR_WORKSPACE_ID' \
   --data '{
     "bulk_export_destination_id": "YOUR_DESTINATION_ID",
-    "session_id": "YOUR_PROJECT_ID",
+    "session_id": "YOUR_SESSION_ID",
     "start_time": "2024-01-01T00:00:00Z",
     "interval_hours": 24,
     "format_version": "v2_beta",
@@ -153,7 +153,7 @@ curl --request POST \
   }'
 ```
 
-批量导出默认为`zstandard`压缩。此示例设置 `snappy`，因为 Snappy 速度快且受到 BigQuery 的广泛支持。所有可用选项，请参阅[Bulk export trace data](/langsmith/data-export#2-create-an-export-job)，包括字段过滤和过滤表达式。
+批量导出默认为`zstandard`压缩。此示例设置 `snappy`，因为 Snappy 速度很快且受到 BigQuery 的广泛支持。所有可用选项请参考[Bulk export trace data](/langsmith/data-export#2-create-an-export-job)，包括字段过滤和过滤表达式。
 
 > [!注意]
 >
@@ -169,14 +169,12 @@ gs://YOUR_BUCKET_NAME/YOUR_PREFIX/export_id=<uuid>/tenant_id=<uuid>/session_id=<
 
 当启用 Hive 分区检测时，路径中的分区列（`export_id`、`tenant_id`、`session_id`、`resource`、`year`、`month`、`day`）可用作 BigQuery 中的可查询列。
 
-## 6. 将数据加载到 BigQuery 中
+## 6. 将数据加载到 BigQuery 中BigQuery 提供两种访问导出数据的方法。两者都需要首先授予 BigQuery 服务帐户对 GCS 存储桶的读取权限。根据您的需求选择：
 
-BigQuery 提供两种访问导出数据的方法。两者都需要首先授予 BigQuery 服务帐户对 GCS 存储桶的读取权限。根据您的需求选择：* **外部表：** 数据保留在 GCS 中，BigQuery 就地查询它。 BigQuery 中没有存储成本，但查询性能比本机存储慢。参考[Required roles](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#required-roles)。
-* **本机表：**数据复制到 BigQuery 存储中。查询速度更快并完全支持 BigQuery 功能，但会产生 BigQuery 存储成本。参考[Required permissions](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer#required_permissions)。
+* **外部表：** 数据保留在 GCS 中，BigQuery 就地查询它。 BigQuery 中没有存储成本，但查询性能比本机存储慢。参考[Required roles](https://docs.cloud.google.com/bigquery/docs/query-cloud-storage-data#required-roles)。
+* **本机表：**数据复制到 BigQuery 存储中。查询速度更快并完全支持 BigQuery 功能，但会产生 BigQuery 存储成本。请参阅[Required permissions](https://docs.cloud.google.com/bigquery/docs/cloud-storage-transfer#required_permissions)。
 
-### 创建表
-
-> [选项卡] 外部表
+### 创建表> [选项卡] 外部表
 >
 > 外部表直接从 GCS 查询数据，无需将其复制到 BigQuery 中。
 >
@@ -190,12 +188,12 @@ BigQuery 提供两种访问导出数据的方法。两者都需要首先授予 B
 > * 将 **源 URI 前缀** 设置为 `gs://YOUR_BUCKET_NAME/YOUR_PREFIX`。
 > * 将**分区推断模式**设置为**自动推断类型**。
 > 5. 在**目的地**下：
-> * 选择您的项目和数据集。> * 输入表名，例如`langsmith_runs`。
+> * 选择您的项目和数据集。
+> * 输入表名，例如`langsmith_runs`。
 > * 将**表类型**设置为**外部表**。
 > 6. 在**架构**下，启用**自动检测**。
 > 7. 单击**创建表**。
->
-> 分区路径列（`export_id`、`tenant_id`、`session_id`、`resource`、`year`、`month`、`day`）可用作可查询列。在查询中过滤 `year`、`month` 或 `day` 以启用分区修剪。
+>> 分区路径列（`export_id`、`tenant_id`、`session_id`、`resource`、`year`、`month`、`day`）可用作可查询列。在查询中过滤 `year`、`month` 或 `day` 以启用分区修剪。
 
 > [选项卡] 本机表
 >
@@ -214,11 +212,11 @@ BigQuery 提供两种访问导出数据的方法。两者都需要首先授予 B
 > 6. 单击数据集的 **操作** 菜单（三个点）并选择 **创建表**。
 >
 > 7. 在**来源**下：
-> * 将 **创建表自** 设置为 **Google Cloud Storage**。> * 将文件路径设置为`gs://YOUR_BUCKET_NAME/YOUR_PREFIX/export_id=*`。使用 `export_id=*` 会排除 LangSmith 在目标验证期间写入的 `tmp/` 文件夹（请参阅 [Temporary validation file](#temporary-validation-file)）。
+> * 将 **创建表自** 设置为 **Google Cloud Storage**。
+> * 将文件路径设置为`gs://YOUR_BUCKET_NAME/YOUR_PREFIX/export_id=*`。使用 `export_id=*` 会排除 LangSmith 在目标验证期间写入的 `tmp/` 文件夹（请参阅 [Temporary validation file](#temporary-validation-file)）。
 > * 将 **文件格式** 设置为 **Parquet**。
 >
-> 8. 勾选**源数据分区**，然后：
-> * 将 **源 URI 前缀** 设置为 `gs://YOUR_BUCKET_NAME/YOUR_PREFIX`。
+> 8. 勾选**源数据分区**，然后：> * 将 **源 URI 前缀** 设置为 `gs://YOUR_BUCKET_NAME/YOUR_PREFIX`。
 > * 将**分区推断模式**设置为**自动推断类型**。
 >
 > 9. 在**目的地**下：
@@ -228,7 +226,7 @@ BigQuery 提供两种访问导出数据的方法。两者都需要首先授予 B
 >
 > 10. 在**高级选项**下，将新表的**写入首选项**设置为**如果为空则写入**。
 >
-> 11. 单击“**创建表**”。
+> 11. 单击**创建表**。
 >
 > BigQuery 运行加载作业来复制数据。 Hive 分区列在表中显示为常规列。有关可用数据列的完整列表，请参阅[Exportable fields](/langsmith/data-export#exportable-fields)。
 
@@ -254,9 +252,9 @@ BigQuery 提供两种访问导出数据的方法。两者都需要首先授予 B
      }'
    ```
 
-   LangSmith 在保存之前通过测试写入来验证新凭据。在此验证期间，新的 `tmp/` 文件可能会出现在您的存储桶中（请参阅[Temporary validation file](#temporary-validation-file)）。3. **保持旧的 HMAC 密钥处于活动状态**，直到所有正在进行的导出运行完成。两个凭证集在过渡窗口期间同时有效。
+   LangSmith 在保存之前通过测试写入验证新凭据。在此验证期间，新的 `tmp/` 文件可能会出现在您的存储桶中（请参阅[Temporary validation file](#temporary-validation-file)）。
 
-4. 一旦您确认没有正在进行的运行正在使用旧的 HMAC 密钥，请在 GCP 中删除它们。
+3. **保持旧的 HMAC 密钥处于活动状态**，直到所有正在进行的导出运行完成。两个凭证集在过渡窗口期间同时有效。4. 一旦您确认没有正在进行的运行正在使用旧的 HMAC 密钥，请在 GCP 中删除它们。
 
 有关完整详细信息，请参阅[Rotate destination credentials](/langsmith/data-export-destinations#rotate-destination-credentials)。
 

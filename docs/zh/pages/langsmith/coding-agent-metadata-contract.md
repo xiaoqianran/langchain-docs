@@ -14,7 +14,7 @@
 
 以下集成实现了此架构：
 
-|整合 | `ls_integration`值 |
+|整合 | `ls_integration`值|
 | - | - |
 | [Claude Code](/langsmith/trace-claude-code) | `claude-code` |
 | [OpenAI Codex](/langsmith/trace-with-codex) | `openai-codex` |
@@ -47,7 +47,7 @@
 
 ## 运行类型
 
-该架构区分了五种运行类型。某些字段仅适用于运行类型的子集。|运行类型|描述 |
+该架构区分了五种运行类型。某些字段仅适用于运行类型的子集。|运行类型 |描述 |
 | - | - |
 | `root` |代表完整座席轮次或会话的顶级运行。 |
 | `llm` |一个回合内调用一个语言模型。 |
@@ -77,7 +77,7 @@ Claude Code、Codex 和 Cursor 插件还会以其旧名称（如 `git_branch` �
 
 ### `llm` 运行|领域 |等级 |描述 |
 | - | - | - |
-| `ls_model_name` | `where_known` |型号标识符，例如`"claude-opus-4-5"`。 |
+| `ls_model_name` | `where_known` |型号标识符，例如`"claude-opus-5-5"`。 |
 | `ls_provider` | `where_known` |模型提供商，例如`"anthropic"`。 |
 
 ### `tool` 运行

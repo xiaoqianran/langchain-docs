@@ -415,7 +415,7 @@ const finalState = await stream.output;
 // According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/af521662-0974-433d-bc77-8eedf82863d2/r)
+> [card] [View example trace](https://smith.langchain.com/public/1a44de1f-817d-4511-9eaa-912b7c8a0053/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -607,7 +607,7 @@ for await (const message of stream.messages) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/b1ae68c6-12fb-406c-91df-63364cf6dd7c/r)
+> [card] [View example trace](https://smith.langchain.com/public/8d0eb194-4ce1-4fed-bba4-09b321519ddf/r)
 >
 > Open a public LangSmith run for this example.
 

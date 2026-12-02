@@ -271,7 +271,7 @@ def set_user_name(new_name: str, runtime: ToolRuntime[None, CustomState]) -> Com
     )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d29da0cb-a0f6-4a14-b976-9f4154e46c4c/r)
+> [card] [View example trace](https://smith.langchain.com/public/26387724-2be8-4c5a-94e1-d7e292c68648/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -363,7 +363,7 @@ result = agent.invoke(
 print(result["messages"][-1].content_blocks)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/71fda0a0-84cc-4eb8-83a1-611ebbd675a5/r)
+> [card] [View example trace](https://smith.langchain.com/public/0acb5865-ba79-4434-8623-57927638d445/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -550,7 +550,7 @@ def get_weather(city: str) -> str:
     return f"It is currently sunny in {city}."
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/9c20937f-20e4-4ed2-adfa-eeda6fd63997/r)
+> [card] [View example trace](https://smith.langchain.com/public/05c87d5d-fe68-4f4e-8c29-05c4fc0966d4/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -580,7 +580,7 @@ def get_weather_data(city: str) -> dict:
     }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2f82d8ae-bcf6-4b6d-94ee-0d724c30fa98/r)
+> [card] [View example trace](https://smith.langchain.com/public/2bc4b3d2-af5c-428d-bbbd-58be361d7fee/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -686,7 +686,7 @@ result = agent.invoke({
 # "Order 12345 is shipped and will arrive in 2 days."
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/0a2f53f6-eaea-4092-b86b-c4e0a41998bc/r)
+> [card] [View example trace](https://smith.langchain.com/public/50a0b563-b620-4375-b80b-3ed67734bf8f/r)
 >
 > Open a public LangSmith run for this example.
 

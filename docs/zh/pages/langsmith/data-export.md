@@ -12,7 +12,7 @@
 >
 > 对于2026年8月3日之后注册的客户，批量导出仅适用于[LangSmith Enterprise plan](https://www.langchain.com/pricing)。在 2026 年 8 月 3 日或之前注册的客户可以在 2027 年 2 月 1 日之前使用 Plus 或 Enterprise 套餐的批量导出功能。
 
-LangSmith 的批量数据导出功能可让您将特定项目和日期范围内的跟踪数据以 [Parquet](https://parquet.apache.org/docs/overview/) 格式导出到 S3 兼容存储桶，与 [Run data format](/langsmith/run-data-format) 中的字段匹配。这对于 BigQuery、Snowflake、Redshift 或 Jupyter Notebook 等工具中的离线分析非常有用。
+LangSmith 的批量数据导出功能可让您将跟踪数据从特定代理环境和日期范围以 [Parquet](https://parquet.apache.org/docs/overview/) 格式导出到 S3 兼容存储桶，与 [Run data format](/langsmith/run-data-format) 中的字段匹配。这对于 BigQuery、Snowflake、Redshift 或 Jupyter Notebook 等工具中的离线分析非常有用。
 
 本页介绍如何：
 
@@ -61,10 +61,8 @@ curl --request POST \
 
 ## 2. 创建导出作业
 
-导出作业以项目（或工作区中的所有实验）和日期范围为目标。您将需要：
-
-* 从[previous step](#1-create-a-destination)前往目的地`id`。
-* 项目 ID (`session_id`) 或 `"all_experiments": true`。从 [**Tracing Projects** list](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-data-export) 中的单个项目视图复制项目 ID。
+导出作业针对代理环境（或工作区中的所有实验）和日期范围。您需要：* 从[previous step](#1-create-a-destination)到达目的地`id`。
+* 代理环境的 `tracer_session_id`，作为 `session_id` 或 `"all_experiments": true` 传递。要复制 ID，请选择您的代理，转至 **跟踪**，然后选择环境。单击环境名称旁边的 **ID** 徽章，然后复制 **跟踪项目 ID**。
 * UTC ISO 8601 格式的 `start_time` 和 `end_time`。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -80,7 +78,9 @@ curl --request POST \
     "end_time": "2024-01-03T00:00:00Z",
     "format_version": "v2_beta"
   }'
-````start_time` 包含在内，`end_time` 包含在内。导出将包括 `run.start_time >= start_time` 和 `run.start_time < end_time` 的所有运行。
+```
+
+`start_time` 包含在内，`end_time` 包含在内。导出将包括 `run.start_time >= start_time` 和 `run.start_time < end_time` 的所有运行。
 
 保存响应中的`id`以监控导出进度。
 
@@ -88,11 +88,11 @@ curl --request POST \
 
 在从 SmithDB 读取的导出中，`filter` 还接受 [search bar query syntax](/langsmith/filter-traces#query-syntax)，例如 `run_type:llm AND status:error`。该过滤器匹配各个运行，例如**单次运行**范围。
 
-LangSmith 在创建导出时检查过滤器，并拒绝无效的过滤器并显示 `400` 错误。过滤器的长度最多为 5,000 个字符。
+LangSmith 在创建导出时检查过滤器，并拒绝无效的过滤器并显示 `400` 错误。过滤器的长度最多为 5,000 个字符。> [!注意]
+>
+> 批量导出过滤器中的搜索栏语法可在 LangSmith 云和自托管 LangSmith 以及 [SmithDB](/langsmith/self-host-smithdb-features)、Helm 版本 `0.18.0-rc.50` 或更高版本（应用程序版本 `0.18.19rc1` 或更高版本）上使用。其他安装仅接受[filter query language](/langsmith/trace-query-syntax#filter-query-language)。
 
 > [!注意]
->
-> 批量导出过滤器中的搜索栏语法可在 LangSmith 云和自托管 LangSmith 以及 [SmithDB](/langsmith/self-host-smithdb-features)、Helm 版本 `0.18.0-rc.50` 或更高版本（应用程序版本 `0.18.19rc1` 或更高版本）上使用。其他安装仅接受[filter query language](/langsmith/trace-query-syntax#filter-query-language)。> [!注意]
 >
 > **LangSmith 云限制：每个工作区每小时 250 个批量导出创建**
 >
@@ -104,9 +104,9 @@ LangSmith 在创建导出时检查过滤器，并拒绝无效的过滤器并显�
 
 ### 导出所有实验
 
-要导出工作区中的每个实验而不是使用 `session_id` 定位单个项目，请设置 `all_experiments: true`。每当您针对数据集运行评估时，LangSmith都会创建一个实验，任何具有`reference_dataset_id`集的跟踪项目都符合条件。
+要导出工作区中的每个实验，而不是使用 `session_id` 定位单个代理环境，请设置 `all_experiments: true`。每次针对数据集运行评估时，LangSmith都会创建一个实验。
 
-`all_experiments` 和 `session_id` 互斥 — 设置为 1。
+`all_experiments` 和 `session_id` 是互斥的 — 正好设置为 1。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request POST \
@@ -121,17 +121,17 @@ curl --request POST \
     "end_time": "2024-02-01T00:00:00Z",
     "format_version": "v2_beta"
   }'
-```
+```LangSmith 在运行时解析实验会话集，因此导出会拾取您在提交作业后但编排器开始处理之前创建的任何实验。
 
-LangSmith 在运行时解析实验会话集，因此导出会拾取您在提交作业后但编排器开始处理之前创建的任何实验。
+相同的 `all_experiments` 标志适用于 [scheduled exports](#schedule-recurring-exports) — 包括 `interval_hours` 并省略 `end_time`，而不是提供 `end_time`。
 
-相同的 `all_experiments` 标志适用于 [scheduled exports](#schedule-recurring-exports) — 包括 `interval_hours` 并省略 `end_time`，而不是提供 `end_time`。> [!注意]
+> [!注意]
 >
 > **云限制：每次导出 250 个实验**
 >
 > 在[LangSmith cloud](/langsmith/cloud)上，每个`all_experiments`导出最多包含250个实验。要导出更多：
 >
-> * 查询已完成的`all_experiments`导出以查看包含哪些跟踪项目，然后使用`session_id`为其余实验创建标准批量导出。
+> * 查询已完成的 `all_experiments` 导出以查看包含哪些实验，然后使用 `session_id` 为其余实验创建标准批量导出。
 > * 或者，通过 [support.langchain.com](https://support.langchain.com) 联系支持人员，请求更高的工作空间限制。
 >
 > [Self-hosted LangSmith](/langsmith/self-hosted) 没有每次出口限制。
@@ -142,7 +142,7 @@ LangSmith 在运行时解析实验会话集，因此导出会拾取您在提交�
 >
 > 需要 LangSmith Helm 版本 `0.10.42` 或更高版本（应用程序版本 `0.10.109` 或更高版本）
 
-计划导出定期运行收集并导出到配置的目标。要创建计划导出，请包含 `interval_hours` 并省略 `end_time`：
+计划导出收集定期运行并导出到配置的目标。要创建计划导出，请包含 `interval_hours` 并省略 `end_time`：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request POST \
@@ -229,11 +229,11 @@ curl --request POST \
 
 **标识符和层次结构：**
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `id` |运行 ID |
 | `tenant_id` |工作区/租户 ID |
-| `session_id` |项目/会话 ID |
+| `session_id` |代理环境的`tracer_session_id`，或实验ID |
 | `trace_id` |跟踪 ID |
 | `parent_run_id` |家长跑步ID |
 | `parent_run_ids` |所有父运行 ID 的列表 |
@@ -241,7 +241,7 @@ curl --request POST \
 
 **基本元数据：**
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `name` |运行名称|
 | `run_type` |运行类型（例如“链”、“llm”、“工具”）|
@@ -252,9 +252,7 @@ curl --request POST \
 | `dotted_order` |分层排序字符串 |
 | `trace_tier` |跟踪层/保留级别 |
 
-**运行数据：**
-
-|领域|描述 |
+**运行数据：**|领域 |描述 |
 | - | - |
 | `inputs` |运行输入 (JSON) |
 | `outputs` |运行输出 (JSON) |
@@ -262,7 +260,9 @@ curl --request POST \
 | `extra` |额外元数据 (JSON) |
 | `events` |运行事件 (JSON) |
 
-**标签和反馈：**|领域|描述 |
+**标签和反馈：**
+
+|领域 |描述 |
 | - | - |
 | `tags` |标签列表 |
 | `feedback_stats` |反馈统计（JSON）。有关聚合限制，请参阅以下注释。 |
@@ -276,7 +276,7 @@ curl --request POST \
 
 **代币使用和成本：**
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `total_tokens` |代币总数 |
 | `prompt_tokens` |提示令牌计数 |
@@ -294,9 +294,7 @@ curl --request POST \
 <bucket>/<prefix>/export_id=<export_id>/tenant_id=<tenant_id>/session_id=<session_id>/runs/year=<year>/month=<month>/day=<day>
 ```
 
-## 3. 监控您的出口
-
-使用 [previous step](#2-create-an-export-job) 中的 `id` 轮询导出状态：
+## 3. 监控您的出口使用 [previous step](#2-create-an-export-job) 中的 `id` 轮询导出状态：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request GET \
@@ -304,7 +302,9 @@ curl --request GET \
   --header 'Content-Type: application/json' \
   --header 'X-API-Key: YOUR_API_KEY' \
   --header 'X-Tenant-Id: YOUR_WORKSPACE_ID'
-```响应中的 `status` 字段将为 `CREATED`、`RUNNING`、`COMPLETED`、`FAILED`、`CANCELLED` 或 `TIMEDOUT` 之一。导出可能需要一些时间，具体取决于数据量。一旦状态为`COMPLETED`，Parquet 文件就可以在您的存储桶中使用。
+```
+
+响应中的 `status` 字段将为 `CREATED`、`RUNNING`、`COMPLETED`、`FAILED`、`CANCELLED` 或 `TIMEDOUT` 之一。导出可能需要一些时间，具体取决于数据量。一旦状态为 `COMPLETED`，Parquet 文件就在您的存储桶中可用。
 
 请参阅 [Monitor and troubleshoot bulk exports](/langsmith/data-export-monitor) 了解如何列出运行、停止导出和诊断故障。
 

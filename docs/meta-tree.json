@@ -1677,6 +1677,12 @@
           "rel": "langsmith/interrupt-concurrent.md"
         }
       ],
+      "ip-allowlist": [
+        {
+          "title": "Restrict access with an IP allowlist",
+          "rel": "langsmith/ip-allowlist.md"
+        }
+      ],
       "jit-invite-sso": [
         {
           "title": "Manage user access in SSO organizations",
@@ -5291,6 +5297,14 @@
         {
           "title": "Get directory contents",
           "rel": "langsmith/smith-api/directories/get-directory-contents.md"
+        },
+        {
+          "title": "Get file",
+          "rel": "langsmith/smith-api/directories/get-file.md"
+        },
+        {
+          "title": "Put file",
+          "rel": "langsmith/smith-api/directories/put-file.md"
         }
       ],
       "evaluators": [

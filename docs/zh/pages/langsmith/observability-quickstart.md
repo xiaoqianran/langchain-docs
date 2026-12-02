@@ -24,7 +24,31 @@ LangSmith 通过捕获 [*traces*](/langsmith/observability-concepts#traces) 为�
 * **A LangSmith API 密钥**：遵循 [Create an API key](/langsmith/create-account-api-key) 指南。
 * **模型提供商 API 密钥**：从 Gemini 的 [OpenAI dashboard](https://platform.openai.com/account/api-keys)、[Claude Console](https://platform.claude.com/settings/keys) 或 [Google AI Studio](https://aistudio.google.com/apikey) 生成一个。
 
-在每个步骤的选项卡中选择您的提供商。 Anthropic 和 Gemini 示例仅使用 Python 和 TypeScript，因为 LangSmith Java SDK 仅包装 OpenAI 客户端。
+在每个步骤的选项卡中选择您的提供商。 Anthropic 和 Gemini 示例仅使用 Python 和 TypeScript，因为 LangSmith Java SDK 仅包装 OpenAI 客户端。> [!提示]
+>
+> **使用 AI 编码助手？** 安装 [LangSmith skills](/langsmith/skills)，以便您的代理可以将 LangSmith 跟踪添加到您的应用程序中。
+>
+> 安装LangChain技巧
+>
+> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
+>
+> 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
+>
+> 更喜欢该插件。它将技能与 LangChain 文档和 API 参考 MCP 服务器捆绑在一起：
+>
+> * 克劳德代码：运行`claude plugin install langchain-skills --marketplace langchain-ai/langchain-skills`。在 v2.1.292 之前的 Claude Code 版本上，在会话中运行 `/plugin marketplace add langchain-ai/langchain-skills`，然后运行 ​​`/plugin install langchain-skills@langchain-skills`。
+> * Codex：运行`codex plugin marketplace add langchain-ai/langchain-skills`，然后运行`codex plugin add langchain-skills@langchain-skills`。
+> * Deep Agents 代码：运行`dcode plugin marketplace add langchain-ai/langchain-skills`，然后运行`dcode plugin install langchain-skills@langchain-skills`。
+>
+> 对于支持代理技能的任何其他代理，仅安装技能：
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> npx skills add langchain-ai/langchain-skills --skill '*' --yes
+> ```
+>
+> 如果我要求全局安装，请添加`--global`。如果我已经拥有已弃用的 `langsmith-skills` 存储库中的技能，请首先按照存储库自述文件中的迁移步骤删除它们。
+>
+> 不要发明备用技能包名称或安装 URL。安装后，告诉我启动新的代理会话，然后确认技能可用。
 
 ## 1. 设置您的环境1. 为代理代码创建目录，安装依赖项并配置所需的环境变量：
 
@@ -103,7 +127,7 @@ LangSmith 通过捕获 [*traces*](/langsmith/observability-concepts#traces) 为�
    > export GEMINI_API_KEY="<your-gemini-api-key>"
    > ```
 
-   在发送跟踪之前，[create the agent](/langsmith/create-an-agent#name-an-agent-traced-from-outside-langsmith)位于LangSmith中。创建代理需要`projects:create`权限。
+   在发送跟踪之前，LangSmith 中的[create the agent](/langsmith/create-an-agent#name-an-agent-traced-from-outside-langsmith)。创建代理需要`projects:create`权限。
 
    1. 打开新的代理菜单，可以从**+代理**并选择**所有代理**，或者从[agent switcher](/langsmith/navigate-agents)搜索框旁边的**+**按钮。
    2. 选择 **连接** > **连接现有代理**。
@@ -123,7 +147,7 @@ LangSmith 通过捕获 [*traces*](/langsmith/observability-concepts#traces) 为�
    > <table>
    > <thead>
    > <tr>
-   > <th>地区</th>
+   > <th>LangSmith地区</th>
    >
    > <th>
    > 网址
@@ -171,16 +195,16 @@ LangSmith 通过捕获 [*traces*](/langsmith/observability-concepts#traces) 为�
    >
    > 例如欧盟账户：`export LANGSMITH_ENDPOINT="https://eu.api.smith.langchain.com"`。
 
-   对于其他提供商，请使用 [⟦T37⟧ decorator](/langsmith/annotate-code#use-%40traceable-%2F-traceable) 手动跟踪呼叫。
+   对于其他提供商，请使用 [⟦T47⟧ decorator](/langsmith/annotate-code#use-%40traceable-%2F-traceable) 手动跟踪呼叫。
 
 ## 2. 构建应用程序
 
-以下应用程序使用两个LangSmith工具来添加跟踪：* **提供程序包装器**：包装 [OpenAI](/langsmith/trace-openai)、[Anthropic](/langsmith/trace-anthropic) 或 [Gemini](/langsmith/trace-with-google-gemini) 客户端，以便每个 LLM 调用都会自动记录为嵌套范围。 Gemini 包装位于[beta](/langsmith/release-stages)。
+以下应用程序使用两个LangSmith工具来添加跟踪：* **提供程序包装器**：包装 [OpenAI](/langsmith/trace-openai)、[Anthropic](/langsmith/trace-anthropic) 或 [Gemini](/langsmith/trace-with-google-gemini) 客户端，以便每个 LLM 调用都会自动记录为嵌套范围。 Gemini 包装纸位于[beta](/langsmith/release-stages)。
 * **可跟踪包装器**：包装函数，使其输入、输出和任何嵌套跨度在 LangSmith 中显示为单个跟踪。在 Python 中使用 `@traceable`，在 TypeScript 和 Kotlin 中使用 `traceable`，在 Java 中使用 `Tracing.traceFunction`。
 
 `assistant` 函数调用工具 (`get_context`) 来检索相关上下文，然后将该上下文传递给模型。在这两个函数上使用可跟踪包装器可以在一次跟踪中捕获完整的管道，并将工具调用和 LLM 调用作为嵌套跨度。
 
-使用以下代码创建名为 `app.py`、`index.ts`、`App.java` 或 `App.kt` 的文件：
+使用以下代码创建一个名为 `app.py`、`index.ts`、`App.java` 或 `App.kt` 的文件：
 
 > [标签] OpenAI
 >

@@ -692,6 +692,10 @@ Below, we show some common ways you can use tool calling.
 > >   parallel_tool_calls: false,
 > > });
 > > ```
+> >
+> > > [card] [View example trace](https://smith.langchain.com/public/e36dae90-a465-4e65-9401-f3a9991b7d8e/r)
+> > >
+> > > Open a public LangSmith run for this example.
 
 > [accordion] Streaming tool calls
 >

@@ -17,14 +17,14 @@ LangSmith 通过两个步骤确定保留跟踪的时间：跟踪属于哪个保�
 [workspace retention restriction](/langsmith/data-purging-compliance#disable-extended-trace-retention) 会覆盖新跟踪的层分配并阻止新升级。处于活动状态时，即使项目保存的默认值是 `longlived`，新迹线也会使用 `shortlived`。它不会更改保留期限或现有跟踪到期日期。
 
 当工作区允许延长保留时间时，LangSmith 按此顺序分配层，优先级最高的首先：1. **跟踪升级**：运行规则或其他限定操作将单个跟踪提升到`longlived`，覆盖否则适用的任何层。
-2. **项目层**：为跟踪项目配置的层。
-3. **工作区默认**：新项目继承此层。更改它只会影响新项目，除非将其应用到所有现有项目。
+2. **环境层**：为代理环境配置的层。
+3. **工作空间默认**：新代理环境继承此层。更改它只会影响新环境，除非将其应用到所有现有环境。
 4. **组织默认值**：适用于没有自己默认值的工作区。
 5. **`shortlived`**：未设置默认值时的回退。
 
 LangSmith 然后解析指定层的保留期：
 
-* **`longlived`**：项目延长保留期（如果设置，参见[Project-level extended retention for self-hosted](/langsmith/data-purging-compliance#project-level-extended-retention-for-self-hosted)），否则工作区延长保留期（如果通过UI设置），否则`longlived`值来自[Helm configuration](#requirements)。 UI 中设置的基础项目没有自己的周期。因此，除非通过 API 在项目上设置了周期，否则其升级跟踪将使用工作区周期。
+* **`longlived`**：项目延长保留期（如果设置，参见[Project-level extended retention for self-hosted](/langsmith/data-purging-compliance#project-level-extended-retention-for-self-hosted)），否则工作区延长保留期（如果通过UI设置），否则`longlived`值来自[Helm configuration](#requirements)。 UI 中设置的基础项目没有自己的周期。因此，除非通过 API 在项目上设置了周期，否则其升级跟踪将使用工作空间周期。
 * **`shortlived`**：来自 [Helm configuration](#requirements) 的 `shortlived` 值。
 
 Helm 图表默认 `shortlived` 为 14 天，`longlived` 为 400 天。
@@ -48,7 +48,7 @@ config:
       enabled: true # Optional. Requires v0.18.0 or later.
 ```
 
-## 选择用户可以选择的延长保留期
+## 选择用户可以选择的延长保留期限
 
 > [!注意]
 >

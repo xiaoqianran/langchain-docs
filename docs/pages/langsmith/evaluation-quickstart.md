@@ -20,6 +20,32 @@ Before you begin, make sure you have:
 * **A LangSmith API key**: Follow the [Create an API key](/langsmith/create-account-api-key) guide.
 * **An OpenAI API key**: Generate this from the [OpenAI dashboard](https://platform.openai.com/account/api-keys).
 
+> [!TIP]
+>
+> **Using an AI coding assistant?** Install [LangSmith skills](/langsmith/skills) so your agent can build datasets, write evaluators, and run experiments.
+>
+> Install LangChain Skills
+>
+> Install LangChain Skills for my coding agent so it can perform better on LangChain, LangGraph, Deep Agents, and LangSmith tracing and evaluation tasks.
+>
+> Detect which coding agent I am using, then install from [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills).
+>
+> Prefer the plugin. It bundles the skills with the LangChain documentation and API reference MCP servers:
+>
+> * Claude Code: run `claude plugin install langchain-skills --marketplace langchain-ai/langchain-skills`. On Claude Code versions earlier than v2.1.292, run `/plugin marketplace add langchain-ai/langchain-skills` and then `/plugin install langchain-skills@langchain-skills` inside a session.
+> * Codex: run `codex plugin marketplace add langchain-ai/langchain-skills`, then `codex plugin add langchain-skills@langchain-skills`.
+> * Deep Agents Code: run `dcode plugin marketplace add langchain-ai/langchain-skills`, then `dcode plugin install langchain-skills@langchain-skills`.
+>
+> For any other agent that supports Agent Skills, install the skills only:
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> npx skills add langchain-ai/langchain-skills --skill '*' --yes
+> ```
+>
+> Add `--global` if I ask for a global install. If I already have skills from the deprecated `langsmith-skills` repository, remove them first by following the migration steps in the repository README.
+>
+> Do not invent alternate skill package names or install URLs. After installing, tell me to start a new agent session, then confirm the skills are available.
+
 **Select the UI or SDK filter for instructions:**
 
 > [tab] UI

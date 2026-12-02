@@ -94,15 +94,15 @@ On self-hosted, your administrator chooses the periods users can pick. See [Choo
 
 > [!NOTE]
 >
-> Per-project extended retention requires LangSmith v0.18.0 or later and is disabled by default. To enable it, see [Requirements](/langsmith/self-host-ttl#requirements).
+> Per-environment extended retention requires LangSmith v0.18.0 or later and is disabled by default. To enable it, see [Requirements](/langsmith/self-host-ttl#requirements).
 
-Self-hosted customers can also set extended retention per tracing project, from the same periods as workspaces. A project without its own period uses the workspace period.
+Self-hosted customers can also set extended retention per agent environment, from the same periods as workspaces. An environment without its own period uses the workspace period.
 
-When a workspace [disables extended trace retention](#disable-extended-trace-retention), new traces in its projects use base retention, even if a project has its own extended period.
+When a workspace [disables extended trace retention](#disable-extended-trace-retention), new traces in its agent environments use base retention, even if an environment has its own extended period.
 
-To set it, open the project's data retention setting, select **Extended**, and pick a period, or **Workspace default** to follow the workspace. Through the API, set `longlived_ttl_days` with `PATCH /api/v1/sessions/<project-id>`, or `null` to follow the workspace again.
+To set it, select your agent, go to **Tracing**, and select the environment. Click **Retention** in the top bar, select **Extended**, and pick a period, or **Workspace default** to follow the workspace. Through the API, set `longlived_ttl_days` with `PATCH /api/v1/sessions/<tracer-session-id>`, using the environment's `tracer_session_id`, or set it to `null` to follow the workspace again.
 
-Lengthening a project's period requires the `projects:increase-trace-tier` permission. Shortening it requires `projects:decrease-trace-tier`. Resetting a project to the workspace default can require either, depending on whether the workspace period is longer or shorter. See [RBAC permissions](/langsmith/rbac).
+Lengthening an environment's period requires the `projects:increase-trace-tier` permission. Shortening it requires `projects:decrease-trace-tier`. Resetting an environment to the workspace default can require either, depending on whether the workspace period is longer or shorter. See [RBAC permissions](/langsmith/rbac).
 
 A new period applies only to traces ingested after the change. Existing traces keep the period they were written with.
 
@@ -166,7 +166,7 @@ To delete specific traces by their trace IDs from a single session:
 
 > [!NOTE]
 >
-> The `session_id` is the project ID for the trace you are trying to delete. You can find it on the tracing project page in the LangSmith UI.
+> The `session_id` is the `tracer_session_id` of the agent environment that holds the trace you are trying to delete. Select your agent, go to **Tracing**, and select the environment. Click the **ID** badge next to the environment name and copy the **Tracing Project ID**.
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X POST "https://api.smith.langchain.com/api/v1/runs/delete" \

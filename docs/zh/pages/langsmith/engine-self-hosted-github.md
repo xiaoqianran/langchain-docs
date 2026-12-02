@@ -15,7 +15,7 @@
 
 同一个应用程序还为 [pull request tracking for coding agents](/langsmith/coding-agents#connect-github-or-gitlab) 提供支持。在 BYOC 和自托管 LangSmith 上，编码代理通过此应用程序的安装链接 GitHub，因此即使您不使用 Engine，也请在将 GitHub 连接到编码代理之前完成此设置。
 
-## 在 BYOC 上配置应用程序在 [BYOC](/langsmith/byoc) 数据平面上，您可以注册自己的 GitHub 应用程序，并在 LangSmith UI 中的引擎项目中保存其凭据。您无需设置环境变量或 Helm 值。每个数据平面完成一次此设置：数据平面上的每个工作区共享该应用程序。
+## 在 BYOC 上配置应用程序在 [BYOC](/langsmith/byoc) 数据平面上，您可以注册自己的 GitHub 应用程序，并从 LangSmith UI 中代理的**引擎**设置中保存其凭据。您无需设置环境变量或 Helm 值。每个数据平面完成一次此设置：数据平面上的每个工作区共享该应用程序。
 
 配置应用程序需要拥有数据平面的组织中的`organization:manage`权限。其他用户看到 **安装管理员必须配置 GitHub 应用程序。**
 
@@ -84,13 +84,13 @@
 
 将示例企业地址或 GHES 主机名占位符替换为您自己的。 GHES 在云基础设施和本地使用相同的配置。
 
-在端口 443 上使用 HTTPS 和完全限定的主机名，无需路径（例如 `/api/v3`）或组织名称。 LangSmith 自动确定 API 端点。不支持 SSH Git URL 和自定义 GitHub 端口。
+在端口 443 上使用 HTTPS 和完全限定的主机名，不带路径（例如 `/api/v3`）或组织名称。 LangSmith 自动确定 API 端点。不支持 SSH Git URL 和自定义 GitHub 端口。
 
 #### 允许网络访问所有连接均使用 HTTPS。为每个源配置 DNS、路由和证书信任：
 
 |来源 |目的地 |目的|
 | - | - | - |
-|用户的浏览器| GitHub Web 主机和LangSmith 授权回调 URL |登录、App授权、安装。 |
+|用户的浏览器 | GitHub Web 主机和LangSmith 授权回调 URL |登录、App授权、安装。 |
 | LangSmith 服务和发动机工人 | GitHub Web 和 API 主机 |授权、存储库信息、分支和差异操作、PR 创建/状态和应用程序身份。 |
 |沙盒主机 | GitHub 虚拟主机 |克隆存储库并推送修复分支。 |
 | GitHub | LangSmith webhook URL |将 PR 链接到问题并在合并后完成问题。 |
@@ -103,7 +103,7 @@
 
 GitHub.com 和 `ghe.com` 从您的网络外部发送 webhook； GHES 从您的 GHES 环境发送它们。 Webhook URL 必须可从该源访问。通过 VPN 的浏览器访问不会建立 Webhook 访问。
 
-对于 GitHub IP 允许列表，包括 LangSmith 服务和沙箱主机的出站地址，包括任何 NAT 网关地址。沙箱 Git 流量需要直接路由到 GitHub。不支持强制上游 HTTP/HTTPS 转发代理； LangSmith API pod 上的`HTTPS_PROXY` 不配置沙箱 Git 访问。
+对于 GitHub IP 允许列表，包括 LangSmith 服务和沙箱主机的出站地址，包括任何 NAT 网关地址。沙盒 Git 流量需要直接路由到 GitHub。不支持强制上游 HTTP/HTTPS 转发代理； LangSmith API pod 上的`HTTPS_PROXY` 不配置沙箱 Git 访问。
 
 对于私有 IP 地址或私有 CA，请在配置下面的 LangSmith 时包含 [private-GHES settings](#private-ghes-deployments)。
 
@@ -117,11 +117,11 @@ GitHub.com 和 `ghe.com` 从您的网络外部发送 webhook； GHES 从您的 G
 
 应用程序的**所有者**管理其注册和凭据。 **安装**授予对组织或帐户中选定存储库的访问权限。
 
-根据存储库引擎需求选择所有权和可见性：|要连接的存储库 |应用程序配置 |
+根据存储库引擎需求选择所有权和可见性：|要连接的存储库 |应用程序配置|
 | - | - |
 |一个组织中的存储库 |在该组织中创建应用程序。如果不需要在其他地方安装，请选择**仅在此帐户上**。 |
 |企业内多个组织的存储库 |创建企业拥有的应用程序并将其安装在每个组织中。这使得安装仅限于企业。 |
-|多个组织中的存储库，或组织和个人帐户的混合，没有托管用户 |使用**任何帐户**创建组织拥有的应用程序，然后将其安装在每个目标帐户中。在 GHES 上，**任何帐户**仅适用于该服务器内。 |
+|多个组织中的存储库，或组织和个人帐户混合的存储库，没有托管用户 |使用**任何帐户**创建组织拥有的应用程序，然后将其安装在每个目标帐户中。在 GHES 上，**任何帐户**仅适用于该服务器内。 |
 |由一个个人帐户拥有的存储库，没有托管用户 |在个人帐户中创建应用程序并选择**仅在此帐户上**。 |
 
 公开可见性允许其他帐户安装该应用程序。它不会公开存储库或在未安装的情况下授予访问权限。
@@ -358,7 +358,7 @@ LangSmith 服务和沙箱主机必须信任签署您的 GHES 证书的 CA。仅�
 
 对于 webhook-secret 轮换，请协调 GitHub 和 LangSmith 值。不匹配期间的交付无法通过签名验证。在双方使用新密钥后，查看**最近的交付**并重新交付失败事件。
 
-替换应用程序需要安装替换版本并重新连接受影响的 LangSmith 工作区。计划中断，直到存储库访问恢复为止。转移应用程序所有权还可以更改其安装位置及其公共链接；在进行更改之前检查 GitHub 的传输行为。请勿在迁移过程中更改现有连接部署上的`ENGINE_GITHUB_WEB_BASE_URL`。更改 URL 不会迁移存储库连接或现有 PR 引用。在切换 GitHub 实例之前，计划使用 LangChain 支持进行迁移。
+替换应用程序需要安装替换版本并重新连接受影响的 LangSmith 工作区。计划好中断，直到存储库访问恢复为止。转移应用程序所有权还可以更改其安装位置及其公共链接；在进行更改之前检查 GitHub 的传输行为。请勿在迁移过程中更改现有连接部署上的`ENGINE_GITHUB_WEB_BASE_URL`。更改 URL 不会迁移存储库连接或现有 PR 引用。在切换 GitHub 实例之前，计划使用 LangChain 支持进行迁移。
 
 ## 另请参阅
 

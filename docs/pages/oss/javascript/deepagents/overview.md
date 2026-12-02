@@ -63,7 +63,7 @@ console.log(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/b0413dd5-cda3-4cfd-945b-4c97acdedfe0/r)
+> [card] [View example trace](https://smith.langchain.com/public/e142a1f5-9c7b-4b5e-bb74-a308351bf61c/r)
 >
 > Open a public LangSmith run for this example.
 

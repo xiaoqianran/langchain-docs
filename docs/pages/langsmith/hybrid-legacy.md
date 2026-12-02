@@ -92,7 +92,7 @@ LangSmith Agent Server control plane:
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL
@@ -143,7 +143,7 @@ LangSmith API:
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL

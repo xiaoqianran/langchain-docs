@@ -6,7 +6,7 @@
 
 查看 LangSmith 合规性认证、部署模型以及身份、访问、API 密钥、审核、数据保护和代理治理的安全控制。
 
-LangSmith 是用于测试、部署、监控和改进代理的平台。保护您的代理包括谁可以访问您的组织、他们的踪迹会发生什么以及他们可以使用哪些模型和工具。 LangChain 通过 SOC 2 Type II 认证以及 I​​SO/IEC 27001 和 42001 认证为平台提供支持。
+LangSmith是用于测试、部署、监控和改进代理的平台。保护您的代理包括谁可以访问您的组织、他们的踪迹会发生什么以及他们可以使用哪些模型和工具。 LangChain 通过 SOC 2 Type II 认证以及 I​​SO/IEC 27001 和 42001 认证为平台提供支持。
 
 LangChain 和您的组织共同承担保护 LangSmith 的责任。 [shared responsibility model](/langsmith/shared-responsibility-model) 规定了每个职责的负责人，[BYOC shared responsibility model](/langsmith/byoc-shared-responsibility) 对“自带云”也做了同样的规定。对于审阅者关于 LangSmith 数据所在位置以及谁可以访问它的说明，请从 [LangChain Trust Center](https://trust.langchain.com/resources) 中的 LangSmith 安全概述开始。
 
@@ -33,7 +33,7 @@ LangChain 保持 SOC 2 Type II 认证，每年进行审核，并持有 ISO/IEC 2
 | [BYOC](/langsmith/byoc) | LangChain | LangChain，在您的云帐户中 |您的云帐户，位于您选择的区域。 |
 | [Self-hosted](/langsmith/self-hosted) |你|你|您的环境，在您运行的任何区域。 |
 
-[Hybrid](/langsmith/hybrid) 仅更改代理服务器运行的位置。您托管代理服务器，它们将跟踪发送到 LangSmith 云或自托管实例，因此跟踪数据位于该实例运行的任何位置。BYOC 在 AWS 上全面可用 (GA)，在 GCP 和 Azure 上则处于测试阶段。自托管 LangSmith 和 BYOC 需要 [Enterprise plan](/langsmith/pricing-plans)。
+[Hybrid](/langsmith/hybrid) 仅更改代理服务器运行的位置。您托管代理服务器，它们将跟踪发送到LangSmith云或自托管实例，因此跟踪数据位于该实例运行的任何地方。BYOC 在 AWS 上全面可用 (GA)，在 GCP 和 Azure 上则处于测试阶段。自托管 LangSmith 和 BYOC 需要 [Enterprise plan](/langsmith/pricing-plans)。
 
 云将您组织的数据存储在您注册的区域。您不能将组织移动到另一个区域。对于存储在您所在区域之外的数据，例如身份验证和计费数据，请参阅[Regional storage](/langsmith/cloud#regional-storage)和[Regions FAQ](/langsmith/regions-faq)。
 
@@ -50,7 +50,7 @@ LangChain 保持 SOC 2 Type II 认证，每年进行审核，并持有 ISO/IEC 2
 
 ### 授权
 
-一个[organization](/langsmith/administration-overview#organizations)包含一个或多个[workspaces](/langsmith/administration-overview#workspaces)。跟踪项目、数据集和提示等资源属于工作区，用户在他们加入的每个工作区中获得一个角色。使用单独的工作区来隔离业务部门、团队或用例。有关模式，请参阅[Workload isolation](/langsmith/workload-isolation)。工作区 RBAC、自定义角色、角色限制、ABAC 和用户组需要企业计划。其他计划为每个用户提供管理工作区角色。
+一个[organization](/langsmith/administration-overview#organizations)包含一个或多个[workspaces](/langsmith/administration-overview#workspaces)。代理、数据集和提示等资源属于工作区，用户在他们加入的每个工作区中获得一个角色。使用单独的工作区来隔离业务部门、团队或用例。有关模式，请参阅[Workload isolation](/langsmith/workload-isolation)。工作区 RBAC、自定义角色、角色限制、ABAC 和用户组需要企业计划。其他计划为每个用户提供管理工作区角色。
 
 * **[Role-based access control (RBAC)](/langsmith/rbac)**：分配内置管理员、编辑者或查看者工作区角色，或根据精细权限构建自定义角色。 [Mark sensitive roles as restricted](/langsmith/rbac#restrict-roles)，以便只有允许分配受限角色的成员（例如工作区管理员）才能分配它们。
 * **[Attribute-based access control (ABAC)](/langsmith/abac)**：使用基于资源标签或根运行元数据的访问策略来缩小工作空间内的访问范围。
@@ -95,9 +95,9 @@ LangSmith 云使用 AES-256 对静态数据进行加密，并使用 TLS 1.2 或�
 
 ### 数据保留和删除
 
-默认跟踪保留取决于您的部署模型，而不是您的计划。您可以为跟踪选择基本或扩展保留层。在 Cloud 上，基本保留期为 14 天，延长保留期为 180 天。对于 BYOC 和自托管默认设置，请参阅 [Retention periods](/langsmith/usage-and-billing#retention-periods)。
+默认跟踪保留取决于您的部署模型，而不是您的计划。您可以为跟踪选择基本或扩展保留层。在 Cloud 上，基本保留期为 14 天，延长保留期为 180 天。有关 BYOC 和自托管默认设置，请参阅 [Retention periods](/langsmith/usage-and-billing#retention-periods)。
 
-企业计划让您为每个工作区提供 [set the extended retention period](/langsmith/data-purging-compliance#customize-extended-retention-policy)，云服务期限为 30 到 180 天。管理员还可以关闭工作区的延长保留。您可以随时通过 API 删除轨迹和数据集示例。参见[Data purging for compliance](/langsmith/data-purging-compliance)。
+企业计划让您为每个工作区提供 [set the extended retention period](/langsmith/data-purging-compliance#customize-extended-retention-policy)，云服务期限为 30 到 180 天。组织管理员和操作员还可以为工作空间[turn off extended retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)。您可以随时通过 API 删除轨迹和数据集示例。参见[Data purging for compliance](/langsmith/data-purging-compliance)。
 
 数据集会一直存在，直到您将其删除，即使它们的源跟踪已过期。
 
@@ -143,7 +143,7 @@ LangChain 为需要就 LangSmith 如何处理其数据做出合同承诺的客�
 * **隐藏敏感输入和输出**：从仅需要调试性能的角色中删除`runs:read-inputs`和`runs:read-outputs`，并通过访问策略将它们重新授予每个项目。
 * **每个服务使用一个服务密钥**：不要在服务之间共享密钥，并且不要将 PAT 用于生产服务。仅为每个服务键赋予其所需的角色。
 * **设置密钥过期和轮换密钥**：为每个密钥指定过期日期。在企业计划中，还可以设置服务密钥和跟踪密钥的最长过期时间。将密钥存储在环境变量或机密管理器中，而不是源代码中。如果您怀疑某个密钥已泄露，请将其删除并创建一个新密钥。* **在源头进行编辑**：在痕迹离开您的环境之前，在 SDK 或 OpenTelemetry 收集器中屏蔽 PII 和机密。请勿发送禁止数据，例如支付卡数据。
-* **禁用或查看公共共享**：在 **设置** > **安全策略** > **公共共享** 下关闭整个组织的公共共享，或使用 [organization API](/langsmith/manage-organization-by-api#security-settings) 中的 `disable_public_sharing` 字段。如果您继续共享，请定期审核**设置** > **共享 URL**。无论哪种方式，在与任何人共享跟踪之前，请编辑敏感内容，包括 LangChain 支持。
+* **禁用或查看公共共享**：在 **设置** > **安全策略** > **公共共享** 下或使用 [organization API](/langsmith/manage-organization-by-api#security-settings) 中的 `disable_public_sharing` 字段关闭整个组织的公共共享。如果您继续共享，请定期审核**设置** > **共享 URL**。无论哪种方式，在与任何人共享跟踪之前，请编辑敏感内容，包括 LangChain 支持。
 * **监控审核日志**：将审核日志转发到您的 SIEM，并对角色更改、密钥创建和 SSO 配置更改发出警报。
 * **将保留期与您的策略相匹配**：在企业计划中，将延长保留期设置为您的用例允许的最短期限。在每个计划中，删除不再需要的数据集示例。
 

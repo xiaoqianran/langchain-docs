@@ -29,7 +29,7 @@
 | **前端副本**（500m CPU，每个副本请求 1 Gi）| 1（默认）| 4 | 2 | 2 | 4 | 4 |
 | **平台后端副本**（1 个 CPU，每个副本请求 2 Gi）| 3（默认）| 20 | 3（默认）| 3（默认）| 20 | 30|
 | **摄取队列副本**（1 个 CPU，每个副本请求 2 Gi）| 3（默认）| 24 | 3（默认）| 6 | 24 | 80（2 个 CPU，每个副本请求 2 Gi）|
-| **后端副本**（1 个 CPU，每个副本请求 2 Gi）| 2（默认）| 5 | 40 | 40 16 | 16 50 | 50 50 | 50
+| **后端副本**（每个副本请求 1 个 CPU、2 Gi）| 2（默认）| 5 | 40 | 40 16 | 16 50 | 50 50 | 50
 | **Redis 资源** | 8 Gi（默认）| 26 Gi 外部 | 8 Gi（默认）| 13 Gi 外部 | 26 Gi 外部 | 4 分片 [Redis cluster](/langsmith/self-host-external-redis#redis-cluster)，240+ GB，外部 |
 | **ClickHouse 资源** | 4 CPU 16 Gi（默认）| 10 CPU 32 Gi 内存 |每个副本 8 个 CPU 16 Gi | 16 CPU 24 Gi 内存 |每个副本 14 个 CPU 24 Gi |没用过。参见[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale#baseline-tiers)。 || **ClickHouse 设置** |单实例 |单实例 | 3 节点复制集群（建议用于高读取负载，以防止性能下降。另一个选择是 [managed clickhouse](/langsmith/self-host-external-clickhouse#langsmith-managed-clickhouse)。） |单实例 | 3 节点复制集群（建议用于高读取负载，以防止性能下降。另一个选择是[managed clickhouse](/langsmith/self-host-external-clickhouse#langsmith-managed-clickhouse)。）未使用（SmithDB）|
 | Postgres 资源（我们建议使用外部实例并启用磁盘自动扩展来处理不断增长的数据需求。） 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）|
@@ -118,7 +118,7 @@ HPA 密钥为 `minReplicas` 和 `maxReplicas`； KEDA 等效项是 `minReplicaCo
 
 * 平台后端服务：接收初始请求以提取跟踪并将跟踪放置在 Redis 队列上
 * Redis缓存：用于对需要持久化的痕迹进行排队
-* 摄取队列服务：将来自 Redis 队列的跟踪保留到每个启用的跟踪存储、ClickHouse、SmithDB 或两者
+* 摄取队列服务：将 Redis 队列中的跟踪保留到每个启用的跟踪存储、ClickHouse、SmithDB 或两者
 * ClickHouse：用于跟踪的持久存储
 * SmithDB 摄取服务：从摄取队列服务接收跟踪并将其写入对象存储。仅当启用 SmithDB 摄取时运行。在统一模式下，单个 SmithDB Pod 处理摄取。启用 [SmithDB](/langsmith/self-host-smithdb) 双摄取后，摄取队列服务会将每个批次并行写入 ClickHouse 和 SmithDB。仅当两个写入都完成时，批处理才会完成，因此缓慢的存储会减慢摄取队列的速度。当一次写入失败时，重试仅写入失败的存储。运行 [without ClickHouse](/langsmith/self-host-smithdb-install#install-without-clickhouse) 的安装单独写入 SmithDB。
 
@@ -156,7 +156,7 @@ commonEnv:
 LangSmith 最多支持 250 个分区，但您不太可能需要那么多。作为起点，当摄取接近每秒 10,000 次运行并且您的 Redis 集群具有 4 个或更多分片时，请移至 4 个分区。
 
 按顺序更改变量，因为分区中没有工作程序读取的任务永远不会被处理：* **要添加分区：** 提高 `GO_INGESTION_WORKER_PARTITIONS` 并部署，然后将 `GO_INGESTION_QUEUE_PARTITIONS` 提高到相同值并部署。
-* **要删除分区：** 降低 `GO_INGESTION_QUEUE_PARTITIONS` 并部署。等待删除的分区没有待处理、活动、重试或计划任务，然后降低`GO_INGESTION_WORKER_PARTITIONS`。
+* **要删除分区：** 降低 `GO_INGESTION_QUEUE_PARTITIONS` 并部署。等待删除的分区没有待处理、活动、重试或计划任务，然后降低 `GO_INGESTION_WORKER_PARTITIONS`。
 
 要检查删除的分区是否为空，请对每个分区运行以下命令。将连接选项添加到 Redis 集群上的 `redis-cli` 和 `-c`。该示例检查从 6 变为 4 时删除的分区：
 
@@ -174,7 +174,7 @@ done
 
 在读取路径上施加负载的常见用法：
 
-* 前端用户查看跟踪项目或单个跟踪
+* 前端用户查看代理环境或个人痕迹
 * 用于查询跟踪信息的脚本
 * 点击 `/runs/query` 或 `/runs/<run-id>` api 端点
 

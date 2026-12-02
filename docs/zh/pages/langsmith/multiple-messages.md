@@ -10,7 +10,7 @@
 
 ## 来自现有运行
 
-首先，确保您有适当的 [traced](/langsmith/observability) 多轮对话，然后导航到您的跟踪项目。进入跟踪项目后，只需打开运行，选择 LLM 调用，然后在 Playground 中打开它，如下所示：
+首先，确保您有正确的[traced](/langsmith/observability)多轮对话，然后选择您的代理，转到**跟踪**，然后选择环境。打开运行，选择LLM调用，然后在Playground中打开它，如下所示：
 
 ![Multiturn from run](https://mintcdn.com/langchain-5e9cc07a/4kN8yiLrZX_amfFn/langsmith/images/multiturn-from-run.gif?s=b4918bc6c6fac9c71859d962495db053)
 

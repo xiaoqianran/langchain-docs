@@ -519,7 +519,7 @@ result = agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/6f525bfa-3370-499c-8572-311b32bfbb09/r)
+> [card] [View example trace](https://smith.langchain.com/public/506271c8-e7a9-454f-9051-972d5d387427/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -571,10 +571,6 @@ Compare isolated and forked modes along these dimensions:
 By default, the main agent delegates to subagents through `task` tool calls (it can issue several in a single turn to run them in parallel). With an [interpreter](/oss/python/deepagents/interpreters) attached, the agent can instead dispatch subagents **from code**—using loops, branches, and parallel batches to fan work out across many items and synthesize the results programmatically. This is called [dynamic subagents](/oss/python/deepagents/dynamic-subagents).
 
 Reach for dynamic subagents when work spans many independent units (reviewing every file in a directory, triaging a batch of tickets), needs multiple perspectives, or benefits from recursive analysis.
-
-> [!WARNING]
->
-> Dynamic subagents use the interpreter runtime, which is in [**beta**](/oss/python/versioning). APIs and lifecycle behavior may change between releases.
 
 ### Enable dynamic subagents
 
@@ -1134,7 +1130,7 @@ if __name__ == "__main__":
             print(f"[{item.name}] status: {item.status}")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/33842f72-587c-4b08-a227-91c37fc18d5c/r)
+> [card] [View example trace](https://smith.langchain.com/public/71a8e770-09d6-4960-94da-9408e07be2c7/r)
 >
 > Open a public LangSmith run for this example.
 

@@ -4,9 +4,9 @@
 
 # 过滤痕迹（ClickHouse）
 
-使用过滤栏、过滤器快捷方式和保存的过滤器，在 ClickHouse 支持的 LangSmith 跟踪项目中过滤线程、跟踪和运行。
+使用过滤栏、过滤器快捷方式和保存的过滤器，在 ClickHouse 支持的 LangSmith 代理环境中过滤线程、跟踪和运行。
 
-跟踪项目可以跨[threads](/langsmith/observability-concepts#threads)、[traces](/langsmith/observability-concepts#traces)和[runs](/langsmith/observability-concepts#runs)积累大量数据。 LangSmith 的过滤工具可让您精确导航和分析数据。
+代理环境可以跨 [threads](/langsmith/observability-concepts#threads)、[traces](/langsmith/observability-concepts#traces) 和 [runs](/langsmith/observability-concepts#runs) 积累大量数据。 LangSmith 的过滤工具可让您精确导航和分析数据。
 
 过滤器适用于您打开的[environment](/langsmith/agent-environments)，而不是整个代理。要过滤代理的环境，请依次过滤每个环境。
 
@@ -17,7 +17,7 @@
 > * **您可以在其中键入查询的搜索栏，通常左侧有范围选择器**：请参阅[Filter traces](/langsmith/filter-traces)。
 > * **构建滤波器芯片的添加滤波器按钮**：参考[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。
 
-This page covers:
+此页面涵盖：
 
 * [Applying filters from the filter bar](#create-and-apply-filters) 和 **过滤器快捷方式** 面板
 * [Filtering by attributes, full-text content, and key-value pairs](#specific-filtering-techniques)
@@ -29,14 +29,14 @@ This page covers:
 
 ## 创建并应用过滤器
 
-### 按运行属性过滤有两种方法可以过滤跟踪项目中的数据：
+### 按运行属性过滤在代理环境中过滤数据有两种方法：
 
-1. **过滤器**：位于**追踪**项目页面的左上角。您可以在此处构建和管理过滤条件。
+1. **过滤器**：位于环境的**跟踪**页面的左上角。您可以在此处构建和管理过滤条件。
    * 第一个下拉菜单过滤默认值和[saved views](#save-a-filter)。
-   * 按 **线程**、**跟踪** 或 **运行** 快速过滤。
+   * 按**线程**、**跟踪**或**运行**进行快速过滤。
    * **在属性或全文搜索上向 [configure a filter based](#specific-filtering-techniques) 添加过滤器**。
 
-2. **过滤器快捷方式**：位于**跟踪**项目页面的右侧边栏。过滤器快捷方式栏提供对基于项目运行中最常出现的属性的过滤器的快速访问。
+2. **过滤器快捷方式**：位于环境的**跟踪**页面的右侧边栏上。过滤器快捷方式栏提供对基于环境运行中最常出现的属性的过滤器的快速访问。
 
 ### 过滤运算符
 
@@ -70,7 +70,7 @@ This page covers:
 您还可以指定多个以匹配提供的所有术语，方法是：* 通过 **全文搜索** 包括由空格分隔的多个术语。
 * 添加第一个过滤器后，使用 按钮添加多个过滤器。
 
-LangSmith 分割文本并以任意顺序匹配任何部分关键字匹配。 LangSmith 从搜索中排除常见停用词（从 nltk 停用词列表以及其他一些常见 JSON 关键字）。
+LangSmith 分割文本并以任何顺序匹配任何部分关键字匹配。 LangSmith 从搜索中排除常见停用词（从 nltk 停用词列表以及其他一些常见 JSON 关键字）。
 
 > [!注意]
 >
@@ -258,7 +258,7 @@ LangSmith 会将其分解为以下一组可搜索的键值对：
 2. 添加另一个过滤规则。然后，您可以单击过滤器下拉列表底部的**高级**过滤器链接。
 3. 将打开一个模式，您可以在其中添加 **Trace** 过滤器。这些过滤器将应用于您已过滤的各个运行的所有父运行的跟踪。
 
-### 过滤其子运行具有某些属性的运行（跨度）您可能想要搜索具有特定类型子运行的运行。例如，搜索具有名称为 `Foo` 的子运行的所有跟踪。当 `Foo` 并不总是被调用，但您想要分析它被调用的情况时，这很有用。
+### 过滤其子运行具有某些属性的运行（跨度）您可能想要搜索具有特定类型子运行的运行。例如，搜索具有名称为 `Foo` 的子运行的所有跟踪。当 `Foo` 并不总是被调用，但您想分析它被调用的情况时，这很有用。
 
 1. 单击线程/跟踪/运行切换中的 **运行**。
 2. 添加另一个过滤规则。然后，您可以单击过滤器下拉列表底部的**高级**过滤器链接。

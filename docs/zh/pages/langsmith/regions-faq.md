@@ -55,7 +55,7 @@ LangSmith 目前不支持此功能，但如果您有兴趣，请通过 [support.
 <table>
   <thead>
     <tr>
-      <th>地区</th>
+      <th>LangSmith地区</th>
 
       <th>
         主持人

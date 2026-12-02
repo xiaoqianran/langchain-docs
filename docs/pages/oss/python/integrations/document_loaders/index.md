@@ -64,8 +64,8 @@ The below document loaders allow you to load webpages.
 | [Unstructured](/oss/python/integrations/document_loaders/unstructured_file) | Uses Unstructured to load and parse web pages | Package |
 | [Apify Dataset](https://docs.apify.com/integrations/langchain) | Load documents from Apify datasets | API |
 | [Apify Crawl](https://docs.apify.com/integrations/langchain) | Crawl a website on demand and load each page as a Document | API |
-| [Diffbot Crawl Loader](https://github.com/diffbot/langchain-diffbot) | Crawl a website and load each page as ontologically consistent JSON using the Diffbot Crawl API | API |
-| [Diffbot Extract Loader](https://github.com/diffbot/langchain-diffbot) | Load web pages as ontologically consistent JSON using the Diffbot Extract API | API |
+| [Diffbot Crawl Loader](https://github.com/diffbot/langchain-diffbot#crawl-a-site) | Crawl a site with the Diffbot Crawl API; yields one Document per URL by default, or page content with `download=True` | API |
+| [Diffbot Extract Loader](https://github.com/diffbot/langchain-diffbot#extract-a-url) | Load web pages as Markdown or structured JSON via the Diffbot Extract API | API |
 | [Docling](/oss/python/integrations/document_loaders/docling) | Uses Docling to load and parse web pages | Package |
 | [DomPruner](https://github.com/dong7812/dompruner-py) | DOM AST pruning: loads web pages as compact Markdown with 97%+ token reduction, no API key | Package |
 | [Firecrawl](https://docs.firecrawl.dev) | Turns websites into clean, LLM-ready data via scrape/crawl/map/extract/search | API |
@@ -176,8 +176,8 @@ The below document loaders allow you to load data from common data formats.
 | [`Google bigtable`](/oss/python/integrations/document_loaders/google_bigtable) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-bigtable/month)](https://pypi.org/project/langchain-google-bigtable/) |
 | [`Outline`](https://github.com/10Pines/langchain-outline) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-outline/month)](https://pypi.org/project/langchain-outline/) |
 | [`MinerULoader`](https://mineru.net) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mineru/month)](https://pypi.org/project/langchain-mineru/) |
-| [`DiffbotCrawlLoader`](https://github.com/diffbot/langchain-diffbot) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-diffbot/month)](https://pypi.org/project/langchain-diffbot/) |
-| [`DiffbotExtractLoader`](https://github.com/diffbot/langchain-diffbot) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-diffbot/month)](https://pypi.org/project/langchain-diffbot/) |
+| [`DiffbotCrawlLoader`](https://github.com/diffbot/langchain-diffbot#crawl-a-site) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-diffbot/month)](https://pypi.org/project/langchain-diffbot/) |
+| [`DiffbotExtractLoader`](https://github.com/diffbot/langchain-diffbot#extract-a-url) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-diffbot/month)](https://pypi.org/project/langchain-diffbot/) |
 | [`DomPrunerLoader`](https://github.com/dong7812/dompruner-py) | [  ![Downloads per month](https://static.pepy.tech/badge/dompruner/month)](https://pypi.org/project/dompruner/) |
 | [`PolarisAIDataInsightLoader`](https://datainsight.polarisoffice.com/playground) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-polaris-ai-datainsight/month)](https://pypi.org/project/langchain-polaris-ai-datainsight/) |
 | [`ProxmintLoader`](https://proxmint.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxmint/month)](https://pypi.org/project/langchain-proxmint/) |

@@ -359,7 +359,7 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/j
 > >
 > > export const agent = defineDeepAgent({
 > >   name: "deep-research",
-> >   model: "anthropic:claude-sonnet-4-5-20250929",
+> >   model: "anthropic:claude-sonnet-5-5",
 > >   tools: [tavilySearch],
 > >   subagents: [researchSubAgent],
 > >   middleware: [todoListMiddleware()],
@@ -802,8 +802,7 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/j
 > > };
 > >
 > > const model = new ChatAnthropic({
-> >   model: "claude-sonnet-4-5-20250929",
-> >   temperature: 0,
+> >   model: "claude-sonnet-5-5",
 > > });
 > >
 > > const agent = await createDeepAgent({

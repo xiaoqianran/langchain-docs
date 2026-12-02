@@ -2741,7 +2741,7 @@ To add skills to your deep agent, pass them as an argument to `create_deep_agent
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/2e17f007-e8df-42ea-802e-b4a4be318faf/r)
+> > [card] [View example trace](https://smith.langchain.com/public/aa8d270b-82e6-4da6-8823-d963015b2ddd/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -2787,7 +2787,7 @@ To add skills to your deep agent, pass them as an argument to `create_deep_agent
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/55d61dd5-7a4e-4d39-9e26-0f9f0e247ea1/r)
+> > [card] [View example trace](https://smith.langchain.com/public/37e1c3ec-4fb6-481d-a758-253b6d44fc8f/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -2832,7 +2832,7 @@ To add skills to your deep agent, pass them as an argument to `create_deep_agent
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/76616a5c-05a5-455f-9721-c9085cf7831a/r)
+> > [card] [View example trace](https://smith.langchain.com/public/3d6cdf6b-cbce-4862-84f9-6c89a8b18960/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -3191,7 +3191,7 @@ You can pass one or more file paths to the `memory` parameter when creating your
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/3185eb4e-80e8-4b80-9b81-5457cb07e686/r)
+> > [card] [View example trace](https://smith.langchain.com/public/273c0097-b2b9-44cb-bad1-ef6fa4af9eba/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -3589,7 +3589,7 @@ You can pass one or more file paths to the `memory` parameter when creating your
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/4ab19883-e4d3-4ef8-8b73-d748a541b44f/r)
+> > [card] [View example trace](https://smith.langchain.com/public/fa115f5e-df72-4c6a-a0e3-0ad9d2df2b22/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -3820,7 +3820,7 @@ console.log(result.structuredResponse);
 // }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/14e5649e-fae7-4d48-9c36-b30b8b531324/r)
+> [card] [View example trace](https://smith.langchain.com/public/16bcfecc-e513-4bcc-b810-4e326042e7e3/r)
 >
 > Open a public LangSmith run for this example.
 

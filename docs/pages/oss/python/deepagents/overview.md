@@ -184,7 +184,7 @@ agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/7d967908-787f-4084-aa8c-4e513b29e322/r)
+> [card] [View example trace](https://smith.langchain.com/public/32322acb-318b-40e0-98e6-4d2703087de0/r)
 >
 > Open a public LangSmith run for this example.
 

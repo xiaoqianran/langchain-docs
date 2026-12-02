@@ -261,7 +261,7 @@ async def reject_unhandled_requests(ctx: Auth.types.AuthContext, value: Any) -> 
 @auth.on.threads
 async def on_thread(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.create.value
+    value: Auth.types.on.threads.value
 ):
     # Setting metadata on the thread being created
     # will ensure that the resource contains an "owner" field
@@ -278,7 +278,7 @@ async def on_thread(
 @auth.on.threads.create
 async def on_thread_create(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.create.value
+    value: Auth.types.on.threads.create.value
 ):
     # Reject if the user does not have write access
     if "write" not in ctx.permissions:
@@ -299,7 +299,7 @@ async def on_thread_create(
 @auth.on.threads.read
 async def on_thread_read(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.read.value
+    value: Auth.types.on.threads.read.value
 ):
     # Since we are reading (and not creating) a thread,
     # we don't need to set metadata. We just need to
@@ -311,7 +311,7 @@ async def on_thread_read(
 @auth.on.threads.create_run
 async def on_run_create(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.threads.create_run.value
+    value: Auth.types.on.threads.create_run.value
 ):
     metadata = value.setdefault("metadata", {})
     metadata["owner"] = ctx.user.identity
@@ -322,7 +322,7 @@ async def on_run_create(
 @auth.on.assistants.create
 async def on_assistant_create(
     ctx: Auth.types.AuthContext,
-    value: Auth.types.assistants.create.value
+    value: Auth.types.on.assistants.create.value
 ):
     if "assistants:create" not in ctx.permissions:
         raise Auth.exceptions.HTTPException(

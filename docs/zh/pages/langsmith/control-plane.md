@@ -27,7 +27,7 @@
 
 本节介绍控制平面API的数据模型。该 API 用于创建、更新和删除部署。更多详情请参阅[control plane API reference](/langsmith/api-ref-control-plane)。
 
-### 集成集成是 `git` 存储库提供商（例如 GitHub）的抽象。它包含连接 `git` 存储库并从其部署所需的所有元数据。
+### 集成集成是 `git` 存储库提供程序（例如 GitHub）的抽象。它包含连接 `git` 存储库并从其部署所需的所有元数据。
 
 ### 部署
 
@@ -66,9 +66,9 @@
 
 这些指标在控制平面 UI 中显示为图表。
 
-### LangSmith 集成为每个部署自动创建一个 [LangSmith](/langsmith/observability) 跟踪项目。跟踪项目与部署同名。创建部署时，不需要指定`LANGCHAIN_TRACING`和`LANGSMITH_API_KEY`/`LANGCHAIN_API_KEY`环境变量；它们由控制平面自动设置。
+### LangSmith 集成每个部署都会将其跟踪发送到[agent environment](/langsmith/agent-environments)。如果您不这样做 [deploy to an agent environment](/langsmith/deploy-to-agent-environment)，LangSmith 将为部署创建一个代理，并使用从部署名称派生的 ID。创建部署时，不需要指定`LANGCHAIN_TRACING`和`LANGSMITH_API_KEY`/`LANGCHAIN_API_KEY`环境变量；它们由控制平面自动设置。
 
-删除部署时，跟踪和跟踪项目不会被删除。
+删除部署时，不会删除其代理环境和跟踪。
 
 ***
 

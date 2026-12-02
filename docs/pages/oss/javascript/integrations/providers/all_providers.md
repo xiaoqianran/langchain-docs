@@ -460,6 +460,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Exposes 200+ service integrations (Slack, GitHub, Gmail, Linear, Stripe, and more) to LangChain agents as tools with OAuth.
 
+> [card] [Crossly](https://github.com/crossly-dev/langchain-crossly-js)
+>
+> Tools for the Crossly reseller API: search, crosspost, reprice and delist listings across eBay, Poshmark, Mercari and more; manage stock, orders and offers.
+
 > [card] [CULT+MATH](https://github.com/letsbuild-math/cultmath-agent-tools)
 >
 > LangChain tools that search CULT+MATH decision research and run paid measurements on SEC filings, federal data and AI answers, paid per run over x402.
@@ -479,6 +483,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Decodo](/oss/javascript/integrations/tools/decodo)
 >
 > Code execution and analysis with Decodo.
+
+> [card] [Diffbot](https://github.com/diffbot/langchain-diffbot-typescript)
+>
+> Chat model, tools, retrievers and loaders for the Diffbot Knowledge Graph, web search, Extract, and Crawl APIs.
 
 > [card] [EdgeSignalsTokenVerdict](https://github.com/konstantinbozukov/edge-signals-kits/tree/main/langchain)
 >
@@ -579,6 +587,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Pushary](https://pushary.com/docs/agents/build/langgraph?utm_source=langchain\&utm_medium=integration-directory\&utm_campaign=pushary-langgraph-js)
 >
 > Phone approvals for LangGraph.js agents: ask on the user's phone and route only on Approve; no answer means no action.
+
+> [card] [SerpbitCustomSearch](https://serpbit.com/custom-search-api-alternative/#frameworks)
+>
+> Google search API. This tool keeps the name, input and output of LangChain.js GoogleCustomSearch, so an agent switches by changing the import.
 
 > [card] [Serpex](https://serpex.dev/docs)
 >

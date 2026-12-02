@@ -18,9 +18,33 @@
 
 在开始之前，请确保您拥有：
 
-* **LangSmith帐户**：在[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluation-quickstart)注册或登录。
+* **LangSmith账户**：在[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluation-quickstart)注册或登录。
 * **A LangSmith API 密钥**：遵循 [Create an API key](/langsmith/create-account-api-key) 指南。
-* **OpenAI API 密钥**：从 [OpenAI dashboard](https://platform.openai.com/account/api-keys) 生成。
+* **OpenAI API 密钥**：从 [OpenAI dashboard](https://platform.openai.com/account/api-keys) 生成。> [!提示]
+>
+> **使用 AI 编码助手？** 安装 [LangSmith skills](/langsmith/skills)，以便您的代理可以构建数据集、编写评估器并运行实验。
+>
+> 安装LangChain技能
+>
+> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
+>
+> 检测我正在使用的编码代理，然后从 [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) 安装。
+>
+> 更喜欢该插件。它将技能与 LangChain 文档和 API 参考 MCP 服务器捆绑在一起：
+>
+> * 克劳德代码：运行`claude plugin install langchain-skills --marketplace langchain-ai/langchain-skills`。在 v2.1.292 之前的 Claude Code 版本上，在会话中运行 `/plugin marketplace add langchain-ai/langchain-skills`，然后运行 ​​`/plugin install langchain-skills@langchain-skills`。
+> * Codex：运行`codex plugin marketplace add langchain-ai/langchain-skills`，然后运行`codex plugin add langchain-skills@langchain-skills`。
+> * Deep Agents 代码：运行`dcode plugin marketplace add langchain-ai/langchain-skills`，然后运行`dcode plugin install langchain-skills@langchain-skills`。
+>
+> 对于支持代理技能的任何其他代理，仅安装技能：
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> npx skills add langchain-ai/langchain-skills --skill '*' --yes
+> ```
+>
+> 如果我要求全局安装，请添加`--global`。如果我已经拥有已弃用的 `langsmith-skills` 存储库中的技能，请首先按照存储库自述文件中的迁移步骤删除它们。
+>
+> 不要发明备用技能包名称或安装 URL。安装后，告诉我启动新的代理会话，然后确认技能可用。
 
 **选择 UI 或 SDK 过滤器以获取说明：**> [选项卡] 用户界面
 >
@@ -37,7 +61,7 @@
 >
 > [Playground](/langsmith/prompt-engineering-concepts#playground) 可以对不同的提示、新模型进行评估，或测试不同的模型配置。
 >
-> 1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluation-quickstart)中，点击侧边栏的**Playground**。
+> 1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluation-quickstart)中，点击侧边栏的**游乐场**。
 > 2. 在 **Prompts** 面板下，将 **system** 提示符修改为：
 >
 > ```
@@ -85,7 +109,7 @@
 >
 >> [!提示]
 >>
->> 本指南使用开源 [⟦T19⟧](https://github.com/langchain-ai/openevals) 包中预构建的 LLM 作为法官评估器。 OpenEvals 包含一组常用的评估器，如果您是评估新手，那么这是一个很好的起点。如果您希望更灵活地评估应用程序，您也可以[define completely custom evaluators](/langsmith/code-evaluator-ui)。
+>> 本指南使用开源 [⟦T29⟧](https://github.com/langchain-ai/openevals) 包中预构建的 LLM 作为法官评估器。 OpenEvals 包含一组常用的评估器，如果您是评估新手，那么这是一个很好的起点。如果您希望更灵活地评估应用程序，您也可以[define completely custom evaluators](/langsmith/code-evaluator-ui)。
 >
 > ## 1.安装依赖
 >
@@ -127,7 +151,7 @@
 >
 >> [!注意]
 >>
->> 如果您使用 Anthropic，请使用 [Anthropic wrapper](/langsmith/trace-anthropic) 来跟踪您的通话。对于其他提供商，请使用 [the traceable wrapper](/langsmith/annotate-code#use-%40traceable-%2F-traceable)。
+>> 如果您使用 Anthropic，请使用 [Anthropic wrapper](/langsmith/trace-anthropic) 来跟踪您的呼叫。对于其他提供商，请使用[the traceable wrapper](/langsmith/annotate-code#use-%40traceable-%2F-traceable)。
 >
 > ## 3. 创建数据集
 >
@@ -275,7 +299,7 @@
 >
 > 在此步骤中，您将告诉 LangSmith 如何对您的应用程序生成的答案进行评分。
 >
-> 从 [⟦T31⟧](https://github.com/langchain-ai/openevals) 导入预构建的评估提示 (`CORRECTNESS_PROMPT`) 以及将其包装到 [*LLM-as-judge evaluator*](/langsmith/evaluation-concepts#llm-as-judge) 中的帮助程序，这将对应用程序的输出进行评分。
+> 从 [⟦T41⟧](https://github.com/langchain-ai/openevals) 导入预构建的评估提示 (`CORRECTNESS_PROMPT`) 以及将其包装到 [*LLM-as-judge evaluator*](/langsmith/evaluation-concepts#llm-as-judge) 中的帮助程序，这将对应用程序的输出进行评分。
 >
 >> [!注意]
 >>
@@ -498,7 +522,7 @@
 >    npx ts-node eval.ts
 >    ```
 >
-> 3. 您将收到一个链接，用于查看评估结果和实验结果的元数据：
+> 3.您将收到一个链接，用于查看评估结果和实验结果的元数据：
 >
 > ```
 >    View the evaluation results for experiment: 'first-eval-in-langsmith-00000000' at: https://smith.langchain.com/o/6551f9c4-2685-4a08-86b9-1b29643deb3d/datasets/e5fde557-c274-4e49-b39d-000000000000/compare?selectedSessions=70b11778-6a28-4cdb-be81-000000000000

@@ -46,9 +46,9 @@ Workspace IDs differ between instances, so create the target workspaces in the d
 
 Migration commands run per workspace pair. Repeat them for each pair.
 
-**3. Create the destination tracing projects**
+**3. Create the destination agent environments**
 
-The tool does not create tracing projects. Create the projects you need in the destination workspace before you migrate automation rules or charts, or those mappings have no target.
+Create the [agent environments](/langsmith/agent-environments) you need in the destination workspace before you migrate automation rules, charts, or Engine issues. LangSmith assigns each environment's tracer session name, so the tool cannot match a source project to an environment by name. Map them explicitly in a later step.
 
 **4. Configure the connection details**
 
@@ -83,12 +83,36 @@ export LANGSMITH_VERIFY_SSL=true
 langsmith-migrator test
 ```
 
-**6. Run the migration**
+**6. Map source projects to agent environments**
+
+Automation rules, charts, and Engine issues reference projects by ID, and IDs differ between instances. Without a mapping, the tool matches projects by name and creates a new destination project for any source project it cannot match, instead of using your agent environment.
+
+To map projects to environments:
+
+1. List the source project IDs:
+
+   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   langsmith-migrator list-projects --source
+   ```
+
+2. For each destination agent environment, [resolve the agent environment](/langsmith/resolve-an-agent#resolve-an-agent-and-query-its-runs) and copy the returned `session_id`. This value is the environment's `tracer_session_id`.
+
+3. Save the mapping in a JSON file, with each source project ID as a key and the destination environment's `tracer_session_id` as its value:
+
+   ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   {
+     "<source-project-id>": "<environment-tracer-session-id>"
+   }
+   ```
+
+Pass the file with `--project-mapping` when you run the migration. The `migrate-all`, `rules`, `charts`, and `issues` commands accept it. To map projects interactively instead, use `--map-projects`.
+
+**7. Run the migration**
 
 Use the interactive wizard to walk through every resource type:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-langsmith-migrator migrate-all
+langsmith-migrator migrate-all --project-mapping mapping.json
 ```
 
 To migrate one resource type at a time, run its command instead, such as `datasets`, `prompts`, or `fleet`. Add `--dry-run` to preview a step without writing, and `-v` for verbose output. Use `langsmith-migrator resume` to retry pending or failed items from a previous session.
@@ -109,14 +133,14 @@ Fleet migrators never overwrite resources that already exist on the destination,
 
 ## Complete the Engine manual steps
 
-[Engine](/langsmith/engine) issues migrate with the `issues` command. The command creates any tracing project that has Engine data and is missing on the destination. Issues migrate as metadata only, and the command skips issues and project configurations that already exist on the destination.
+[Engine](/langsmith/engine) issues migrate with the `issues` command. The command uses your project mapping when you pass `--project-mapping`. Otherwise it creates a destination project for each source project with Engine data that it cannot match by name. Issues migrate as metadata only, and the command skips issues and project configurations that already exist on the destination.
 
 To run Engine in the data plane, complete these steps in order:
 
 1. **Enable Engine for the data plane**: A LangChain operator enables Engine for your data plane. Contact your LangChain account team to request it.
 2. **Turn on Engine**: An Organization Admin goes to **Settings** > **Engine**, selects the data plane, and turns on Engine.
 3. **Add model provider credentials**: An Organization Admin adds credentials for your own model providers. Credentials are not migrated. See [Engine on BYOC](/langsmith/engine-self-hosted#engine-on-byoc).
-4. **Reconnect GitHub**: Configure your GitHub App in the destination, then reconnect repositories in each Engine project. Repository settings migrate, but they work only after the destination has a GitHub connection. See [Configure GitHub for Engine on BYOC](/langsmith/engine-self-hosted-github#configure-the-app-on-byoc).
+4. **Reconnect GitHub**: Configure your GitHub App in the destination, then reconnect repositories in each agent environment that uses Engine. Repository settings migrate, but they work only after the destination has a GitHub connection. See [Configure GitHub for Engine on BYOC](/langsmith/engine-self-hosted-github#configure-the-app-on-byoc).
 5. **Recreate notification destinations**: Connect your Slack app and add Slack, Jira, or webhook destinations again. See [Engine notifications](/langsmith/engine-notifications).
 6. **Let Engine re-detect traces**: Migrated issues have no linked traces, pull requests, or suggested actions. Engine links new traces to the issues as it analyzes traces in the data plane.
 
@@ -128,7 +152,7 @@ Trace migration is available only on AWS. On AWS, contact the LangChain team to 
 
 To keep a separate copy of historical traces, [bulk export](/langsmith/data-export) them to an S3-compatible bucket.
 
-To move tracing applications, create API keys scoped to a workspace in the data plane, then repoint the application:
+To move traced agents, create API keys scoped to a workspace in the data plane, then repoint each agent:
 
 * **Cut over**: Set `LANGSMITH_ENDPOINT` to the data plane endpoint and `LANGSMITH_API_KEY` to the new key. See [Trace to a data plane](/langsmith/byoc-usage#trace-to-a-data-plane).
 * **Dual trace**: Write to the old instance and the data plane during the transition. See [Trace to multiple endpoints](/langsmith/byoc-usage#trace-to-multiple-endpoints).

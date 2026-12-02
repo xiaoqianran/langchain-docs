@@ -55,7 +55,7 @@ To write the configuration yourself, use your region's API URL if your organizat
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL

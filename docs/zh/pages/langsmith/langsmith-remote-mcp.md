@@ -6,7 +6,7 @@
 
 通过 OAuth 将 MCP 兼容客户端连接到 LangSmith，或使用 LangSmith API 密钥对编程客户端进行身份验证。
 
-LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) 服务器。它公开了与 [standalone LangSmith MCP Server](/langsmith/langsmith-mcp-server) 相同的工具（对话历史记录、提示、运行和跟踪、数据集、实验、计费），无需单独部署。交互式 MCP 客户端通过 OAuth 连接，无需 API 密钥或标头配置；编程客户端可以通过 `X-Api-Key` 标头使用 LangSmith API 密钥进行身份验证。
+LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) 服务器。它公开了用于对话历史记录、提示、运行和跟踪、数据集、实验、计费和沙箱的工具，而无需单独部署。交互式 MCP 客户端通过 OAuth 连接，无需 API 密钥或标头配置；编程客户端可以通过 `X-Api-Key` 标头使用 LangSmith API 密钥进行身份验证。
 
 ## 端点
 
@@ -17,7 +17,7 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
 <table>
   <thead>
     <tr>
-      <th>地区</th>
+      <th>LangSmith地区</th>
 
       <th>
         网址
@@ -51,17 +51,17 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
     </tr>
 
     <tr>
-      <td>AWS 美国</td>
-
-      <td>
+      <td>AWS 美国</td><td>
         `https://aws.api.smith.langchain.com/mcp`
       </td>
-    </tr><tr><td>Azure US</td>
+    </tr>
+
+    <tr><td>Azure US</td>
     <td>`https://azure.api.smith.langchain.com/mcp`</td></tr>
   </tbody>
 </table>
 
-服务器通过同一主机上的 [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) 处的 `/.well-known/oauth-authorization-server` 发现其 OAuth 元数据的其余部分，因此兼容的 MCP 客户端只需要上面的 URL。
+服务器通过同一主机上的 `/.well-known/oauth-authorization-server` 处的 [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) 发现其 OAuth 元数据的其余部分，因此兼容的 MCP 客户端只需要上面的 URL。
 
 ### 自带设备
 
@@ -119,7 +119,7 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
 
 ### Deep Agents 代码 (`dcode`)
 
-将服务器添加到您的用户级 `~/.deepagents/.mcp.json` 文件中，以使其在每个 Deep Agents 代码项目中可用，或将其添加到仅该项目的项目级 `.mcp.json` 文件中。请参阅 [Deep Agents Code MCP tools docs](/oss/deepagents/code/mcp-tools) 了解发现位置和优先规则。
+将服务器添加到用户级 `~/.deepagents/.mcp.json` 文件中，以使其在每个 Deep Agents 代码项目中可用，或者将其添加到仅该项目的项目级 `.mcp.json` 文件中。有关发现位置和优先规则，请参阅[Deep Agents Code MCP tools docs](/oss/deepagents/code/mcp-tools)。
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -194,7 +194,7 @@ const tools = await client.tools();
 
 ### 其他客户
 
-任何支持 [Streamable HTTP transport](https://spec.modelcontextprotocol.io/specification/2025-03-26/basic/transports/#streamable-http) 的 MCP 客户端都可以仅使用上述 URL 进行连接 - 使用具有动态客户端注册的 OAuth 2.1，或`X-Api-Key` 标头中的 LangSmith API 密钥。
+任何支持 [Streamable HTTP transport](https://spec.modelcontextprotocol.io/specification/2025-03-26/basic/transports/#streamable-http) 的 MCP 客户端都可以仅使用上面的 URL 进行连接 - 使用具有动态客户端注册的 OAuth 2.1，或`X-Api-Key` 标头中的 LangSmith API 密钥。
 
 ## 已知的客户端不兼容性
 
@@ -202,7 +202,7 @@ const tools = await client.tools();
 >
 > **OpenAI Codex CLI** 不适用于 LangSmith 远程 MCP。 Codex 在 OAuth 流程期间省略了 [MCP authorization spec](https://modelcontextprotocol.io/specification/draft/basic/authorization) 所需的 [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) `resource` 参数，因此登录看似成功，但颁发的令牌未绑定到 LangSmith MCP，并且 `initialize` 失败并出现需要身份验证的错误。两个上游问题影响 Codex 中的令牌交换和授权请求（请参阅[openai/codex#20729](https://github.com/openai/codex/issues/20729) 和 [openai/codex#13891](https://github.com/openai/codex/issues/13891)）。同时，使用 Codex 中的[LangSmith CLI](/langsmith/langsmith-cli)。 LangSmith CLI 支持与 MCP 服务器相同的项目、跟踪、运行、数据集、实验和线程，并具有本机 OAuth 登录。
 
-## 可用工具远程 MCP 暴露与 [standalone server](/langsmith/langsmith-mcp-server#available-tools) 相同的工具表面：
+## 可用工具远程 MCP 包括 [standalone server](/langsmith/langsmith-mcp-server#available-tools) 中的以下工具：
 
 * **对话和话题：** `get_thread_history`
 * **及时管理：** `list_prompts`、`get_prompt_by_name`、`push_prompt`
@@ -211,7 +211,41 @@ const tools = await client.tools();
 * **实验和评估：** `list_experiments`、`run_experiment`
 * **计费：** `get_billing_usage`
 
-有关参数和分页详细信息，请参阅[standalone server reference](/langsmith/langsmith-mcp-server#available-tools) - 两个服务器共享相同的工具实现。
+有关这些工具的参数和分页详细信息，请参阅[standalone server reference](/langsmith/langsmith-mcp-server#available-tools)。
+
+### 管理沙箱
+
+沙盒工具管理 [sandboxes](/langsmith/sandboxes)、[snapshots](/langsmith/sandbox-snapshots)、[service URLs](/langsmith/sandbox-service-urls) 和命令。
+
+> [!注意]
+>
+> 工具的可用性取决于您的部署和版本。仅当您的服务器的 MCP `tools/list` 响应通告以下特定于操作的名称时，此部分才适用。自托管 LangSmith v0.16 或更高版本中的远程 MCP 可用性并不意味着这些沙箱工具的可用性。如果您的服务器公布旧名称，请使用其公布的架构，直到升级到公开新名称的版本为止。
+
+每个特定于操作的工具都没有 `action` 参数。要迁移公布这些工具的服务器上的现有调用，请使用以下映射。删除 `action` 并保留其他参数，除了下面描述的命令拆分之外。|上一个工具 |之前的操作或使用 |工具|
+| - | - | - |
+| `sandbox_control` | `get` | `get_sandbox` |
+| `sandbox_control` | `status` | `get_sandbox_status` |
+| `sandbox_control` | `create` | `create_sandbox` |
+| `sandbox_control` | `update` | `update_sandbox` |
+| `sandbox_control` | `start` | `start_sandbox` |
+| `sandbox_control` | `stop` | `stop_sandbox` |
+| `sandbox_control` | `delete` | `delete_sandbox` |
+| `sandbox_snapshot_control` | `get` | `get_sandbox_snapshot` |
+| `sandbox_snapshot_control` | `create` | `create_sandbox_snapshot` |
+| `sandbox_snapshot_control` | `capture` | `capture_sandbox_snapshot` |
+| `sandbox_snapshot_control` | `delete` | `delete_sandbox_snapshot` |
+| `sandbox_service_url` | `list` | `list_sandbox_service_urls` |
+| `sandbox_service_url` | `create` | `create_sandbox_service_url` |
+| `sandbox_service_url` | `delete` | `delete_sandbox_service_url` |
+| `sandbox_exec_stream` |开始执行 | `start_sandbox_command` |
+| `sandbox_exec_stream` |民意调查输出 | `get_sandbox_command_output` |
+
+#### 启动命令并读取输出
+
+命令执行和输出轮询使用单独的工具。轮询无法启动新命令或发送输入，但可以唤醒已停止的沙箱。提供的偏移量还确认输出，释放消耗的输出缓冲区并可能解除现有命令的阻塞。因此轮询被注释为写操作。* **开始执行**：用`sandbox_id`和`command`调用`start_sandbox_command`。它的`command_id`是可选的并且支持幂等性。仅将 `shell`、`run_config`、`stdin` 和 `timeout_seconds` 传递给此工具。
+* **读取输出**：使用 `sandbox_id` 和所需的 `command_id` 调用 `get_sandbox_command_output`。仅将 `stdout_offset` 和 `stderr_offset` 传递给此工具。这些可选的非负字节偏移量默认为零。使用上一个响应的偏移量。较大的偏移量可以丢弃未读的输出。
+
+这两个工具都接受 `wait_seconds`、`max_output_bytes` 和可选的 `workspace_id` 上下文。迁移命令调用时保留这些参数。
 
 ## 重新验证
 
@@ -223,7 +257,7 @@ const tools = await client.tools();
 
 ## 自托管LangSmith
 
-v0.16 或更高版本上的[Self-hosted LangSmith](/langsmith/self-hosted) 部署在`https://<your-langsmith-host>/api/mcp` 公开远程 MCP。启用后，身份验证和工具界面与LangSmith云相同。
+v0.16 或更高版本上的[Self-hosted LangSmith](/langsmith/self-hosted) 部署在`https://<your-langsmith-host>/api/mcp` 公开远程 MCP。启用后，身份验证将像在LangSmith 云上一样工作。可用工具取决于安装的版本；检查服务器的 MCP `tools/list` 响应。
 
 ### 启用远程 MCP设置 `config.hostname` 时，远程 MCP 及其 OAuth 授权服务器会自动连接，但它们保持**惰性 (404)** 直到您提供签名 JWKS。按照[Configure a signing JWKS](/langsmith/kubernetes#configure-a-signing-jwks)，然后在你的LangSmith`values.yaml`中设置安装主机名：
 
@@ -232,7 +266,7 @@ config:
   hostname: "your-langsmith-host"
 ```
 
-升级后，OAuth 发现端点和 `/api/mcp` 上线。验证：
+升级后，OAuth 发现端点和`/api/mcp` 上线。验证：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl https://<your-langsmith-host>/api/.well-known/oauth-protected-resource/mcp

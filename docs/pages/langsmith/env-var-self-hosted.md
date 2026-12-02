@@ -61,9 +61,9 @@ If it is not set, requests to `/.well-known/agent-card.json` without an `assista
 
 ## Supported Datadog environment variables
 
-Set these environment variables or secrets on the deployment to send Agent Server traces and logs to Datadog. Every variable takes effect only when `DD_API_KEY` is set, which wraps the application process in Datadog's [`ddtrace-run`](https://ddtrace.readthedocs.io/en/stable/installation_quickstart.html) tracer and log-collection agent.
+Set these environment variables or secrets on the deployment to send Agent Server traces and logs to Datadog. Every variable takes effect only when `DD_API_KEY` is set, which wraps the application process in Datadog's [`ddtrace-run`](https://ddtrace.readthedocs.io/en/stable/installation_quickstart.html) tracer and log-collection agent. On self-hosted deployments, [`LS_APM_DATADOG_USE_EXTERNAL_AGENT`](/langsmith/env-var-self-hosted#ls_apm_datadog_use_external_agent) sends traces to your own Datadog Agent instead and does not need `DD_API_KEY`.
 
-* **`DD_API_KEY`**: Your [Datadog API key](https://docs.datadoghq.com/account_management/api-app-keys/). Required. Sending any traces or logs to Datadog requires it.
+* **`DD_API_KEY`**: Your [Datadog API key](https://docs.datadoghq.com/account_management/api-app-keys/). Required, unless you use `LS_APM_DATADOG_USE_EXTERNAL_AGENT`.
 * **`DD_LOGS_ENABLED`**: Set to `true` to forward Agent Server logs to Datadog. Omit it or set it to `false` to disable log forwarding.
 * **`DD_LOGS_INJECTION`**: Set to `true` to add trace and span identifiers to logs so that logs correlate with traces.
 * **`DD_TRACE_ENABLED`**: Controls Datadog trace collection. Set to `true` to collect traces or `false` to disable it.
@@ -211,7 +211,9 @@ Configure [log level](https://docs.python.org/3/library/logging.html#logging-lev
 
 ## `LOG_JSON`
 
-Set `LOG_JSON` to `true` to render all log messages as JSON objects using the configured `JSONRenderer`. This produces structured logs that can be easily parsed or ingested by log management systems. Defaults to `false`.
+Set `LOG_JSON` to `true` to render all log messages as JSON objects using the configured `JSONRenderer`. This produces structured logs that can be easily parsed or ingested by log management systems.
+
+On every deployment managed by the LangSmith [control plane](/langsmith/control-plane), including Cloud, [hybrid](/langsmith/hybrid), and self-hosted deployments with a control plane, the platform always sets `LOG_JSON` to `true`. You cannot change it: the control plane rejects a deployment or revision that sets `LOG_JSON`. On [standalone servers](/langsmith/deploy-standalone-server), you can set it, and it defaults to `false`.
 
 ## `N_JOBS_PER_WORKER`
 
@@ -352,6 +354,12 @@ To send traces to a self-hosted LangSmith instance, set `LANGSMITH_API_KEY` to a
 ## `LANGSMITH_ENDPOINT`
 
 To send traces to a self-hosted LangSmith instance, set `LANGSMITH_ENDPOINT` to the hostname of the self-hosted instance.
+
+## `LS_APM_DATADOG_USE_EXTERNAL_AGENT`
+
+Set `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to `true` to send Datadog traces to a Datadog Agent that you already run, such as a sidecar or host agent, instead of the agent embedded in the Agent Server image. Requires `langgraph-api` 0.17.9 or later on the 0.17 release line, 0.19.2 or later on the 0.19 release line, or 0.20.0rc2 or later. The 0.18 release line does not include it.
+
+Traces go to `DD_AGENT_HOST` and `DD_TRACE_AGENT_PORT`, or `DD_TRACE_AGENT_URL`, and default to `localhost:8126`. `DD_API_KEY` is not required, and if it is set, the embedded agent still does not start. Configure `DD_SITE` and log collection on your Datadog Agent.
 
 ## `MOUNT_PREFIX`
 

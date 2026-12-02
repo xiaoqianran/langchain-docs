@@ -27,7 +27,7 @@ LangSmith使用ClickHouse作为**痕迹**和**反馈**的主要存储引擎。�
 
 ## TLS 证书
 
-LangSmith 管理的 ClickHouse 提供由 Let's Encrypt 颁发的证书。该链是服务器证书、Let's Encrypt 中间证书和 ISRG Root X1 根。
+LangSmith 管理的 ClickHouse 提供由 Let's Encrypt 颁发的证书。该链是服务器证书、Let's Encrypt 中间体和 ISRG Root X1 根。
 
 如果您的 LangSmith Pod 信任系统 CA 存储，则无需执行任何操作。 ISRG Root X1 已在其中。如果您使用 `config.customCa` 安装自己的 CA 捆绑包，请将 ISRG Root X1 添加到该捆绑包。信任根证书，而不是服务器证书：服务器证书大约每 90 天重新颁发一次，中间证书会不时更改，而根证书的有效期到 2035 年。仅包含服务器证书或中间证书的捆绑包将在下一次轮换时停止工作，并且首先失败的是升级期间的 ClickHouse 迁移作业。参见[Configure custom TLS certificates](/langsmith/self-host-custom-tls-certificates#mount-internal-cas-for-tls)。
 
@@ -53,7 +53,7 @@ LangChain 将敏感应用程序数据定义为运行的 `inputs`、`outputs`、`
 | `id` | UUID |记录本身的唯一标识符 |
 | `created_at` |日期时间 |创建记录时的时间戳 |
 | `modified_at` |日期时间 |上次修改记录的时间戳 |
-| `session_id` | UUID |运行所属的实验或跟踪项目的唯一标识符。创建运行反馈时需要。 |
+| `session_id` | UUID |运行代理环境的`tracer_session_id`，或实验 ID。创建运行反馈时需要。 |
 | `run_id` | UUID |会话中特定运行的唯一标识符 |
 | `start_time` |日期时间 |反馈所针对的运行的开始时间。可选，但提供它可以让 LangSmith 更快地处理反馈。 |
 | `key` |字符串|描述反馈标准的键，例如`'correctness'` |
@@ -75,10 +75,10 @@ LangChain 将敏感应用程序数据定义为运行的 `inputs`、`outputs`、`
 >
 > 对于存储在对象存储中的运行字段，ClickHouse 中仅保留引用或指针。例如，`inputs`和`outputs`内容被卸载到S3/GCS，ClickHouse记录在`inputs_s3_urls`和`outputs_s3_urls`字段中存储相应的S3 URL。
 
-该表详细介绍了每个运行字段及其存储位置：|领域|储存地点 |
+该表详细介绍了每个运行字段及其存储位置：|领域 |储存地点 |
 | - | - |
 | `id` |点击屋 |
-| `name` |点击屋|
+| `name` |点击屋 |
 | `inputs` | **对象存储** |
 | `run_type` |点击屋 |
 | `start_time` |点击屋 |
@@ -87,33 +87,33 @@ LangChain 将敏感应用程序数据定义为运行的 `inputs`、`outputs`、`
 | `error` | **对象存储** |
 | `outputs` | **对象存储** |
 | `events` | **对象存储** |
-| `tags` |点击屋|
-| `trace_id` |点击屋|
+| `tags` |点击屋 |
+| `trace_id` |点击屋 |
 | `dotted_order` |点击屋 |
 | `status` |点击屋 |
-| `child_run_ids` |点击屋|
+| `child_run_ids` |点击屋 |
 | `direct_child_run_ids` |点击屋 |
-| `parent_run_ids` |点击屋|
+| `parent_run_ids` |点击屋 |
 | `feedback_stats` |点击屋 |
-| `reference_example_id` |点击屋|
-| `total_tokens` |点击屋|
-| `prompt_tokens` |点击屋|
-| `completion_tokens` |点击屋|
-| `total_cost` |点击屋|
-| `prompt_cost` |点击屋|
-| `completion_cost` |点击屋|
-| `first_token_time` |点击屋|
+| `reference_example_id` |点击屋 |
+| `total_tokens` |点击屋 |
+| `prompt_tokens` |点击屋 |
+| `completion_tokens` |点击屋 |
+| `total_cost` |点击屋 |
+| `prompt_cost` |点击屋 |
+| `completion_cost` |点击屋 |
+| `first_token_time` |点击屋 |
 | `session_id` |点击屋 |
 | `in_dataset` |点击屋 |
-| `parent_run_id` |点击屋|
+| `parent_run_id` |点击屋 |
 | `execution_order`（已弃用）|点击屋 |
 | `serialized` |点击屋 |
-| `manifest_id`（已弃用）|点击屋|
-| `manifest_s3_id` |点击屋|
+| `manifest_id`（已弃用）|点击屋 |
+| `manifest_s3_id` |点击屋 |
 | `inputs_s3_urls` |点击屋 |
 | `outputs_s3_urls` |点击屋 |
-| `price_model_id` |点击屋|
-| `app_path` |点击屋|
+| `price_model_id` |点击屋 |
+| `app_path` |点击屋 |
 | `last_queued_at` |点击屋 |
 | `share_token` |点击屋 |
 

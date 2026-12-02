@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Manage LangSmith with Terraform | https://docs.langchain.com/langsmith/manage-with-terraform -->
 
-# Manage LangSmith with Terraform
+# 使用 Terraform 管理 LangSmith
 
 使用官方 LangSmith Terraform 提供程序以代码形式管理工作区、访问控制、资源标签、评估器、运行规则和警报规则。
 
@@ -14,7 +14,7 @@
 
 > [!提示]
 >
-> Before diving in, it might be helpful to read:
+> 在深入研究之前，阅读以下内容可能会有所帮助：
 >
 > * [Conceptual guide on organizations and workspaces](/langsmith/administration-overview)
 > * [Organization setup how-to](/langsmith/set-up-hierarchy#set-up-an-organization)
@@ -43,7 +43,7 @@ provider "langsmith" {
 }
 ```
 
-Then run `terraform init` to download the provider.
+然后运行 `terraform init` 下载提供程序。
 
 ## 身份验证
 
@@ -107,7 +107,7 @@ resource "langsmith_workspace_role" "admin_copy" {
 
 使用[resource tags](/langsmith/set-up-resource-tags)组织工作区资源并应用[attribute-based access control (ABAC)](/langsmith/abac)。 `langsmith_tag`便利资源拥有一个标签键和一个值。当跨配置共享键或值时，使用独立的 `langsmith_tag_key` 和 `langsmith_tag_value` 资源。
 
-以下配置创建一个 `Environment=production` 标签，将其应用于跟踪项目，并将工作区角色限制为生产项目：
+以下配置创建一个 `Environment=production` 标签，将其应用于代理环境，并将工作区角色限制为具有该标签的环境：
 
 ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 resource "langsmith_tag" "production" {
@@ -120,18 +120,18 @@ resource "langsmith_tag" "production" {
 resource "langsmith_tagging" "production_project" {
   tag_value_id  = langsmith_tag.production.tag_value_id
   resource_type = "project"
-  resource_id   = "00000000-0000-0000-0000-000000000000" # tracing project ID
+  resource_id   = "00000000-0000-0000-0000-000000000000" # agent environment's tracer_session_id
 }
 
 resource "langsmith_workspace_role" "production_reader" {
   display_name = "Production Reader"
-  description  = "Can read production projects"
+  description  = "Can read production agent environments"
   permissions  = ["projects:read"]
 }
 
 resource "langsmith_access_policy" "production_readers" {
   name        = "Production readers"
-  description = "Read access to production projects"
+  description = "Read access to production agent environments"
   effect      = "allow"
 
   condition_groups = [{
@@ -166,12 +166,12 @@ resource "langsmith_evaluator" "tool_calls" {
   }
 }
 
-# A run rule applies the evaluator to matching runs in a tracing project.
+# A run rule applies the evaluator to matching runs in an agent environment.
 # Run rules can also add runs to a dataset or annotation queue, or call webhooks.
 resource "langsmith_run_rule" "score_root_runs" {
   workspace_id  = langsmith_workspace.demo.id
   display_name  = "score root runs"
-  session_id    = "00000000-0000-0000-0000-000000000000" # tracing project ID
+  session_id    = "00000000-0000-0000-0000-000000000000" # agent environment's tracer_session_id
   sampling_rate = 1
   filter        = "eq(is_root, true)"
 
@@ -179,7 +179,7 @@ resource "langsmith_run_rule" "score_root_runs" {
 }
 
 resource "langsmith_alert_rule" "error_rate" {
-  session_id     = "00000000-0000-0000-0000-000000000000" # tracing project ID
+  session_id     = "00000000-0000-0000-0000-000000000000" # agent environment's tracer_session_id
   name           = "run error count high"
   type           = "threshold"
   attribute      = "error_count"

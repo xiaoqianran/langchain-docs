@@ -22,7 +22,7 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 >
 > > [!NOTE]
 > >
-> > `client.threads.query()` is now async. Call it with `await`.
+> > `client.threads.query()` is async and returns a paginator. Iterate it with `async for` to get individual threads across all pages, or `await` it to get the first page.
 >
 > See the [reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/threads/ThreadsResource/query) for the full parameter and field list.
 
@@ -31,6 +31,7 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | Before | After |
 > | - | - |
 > | `client.listThreads()` | `client.threads.query()` |
+> | `client.listGroupRuns()` (`groupBy: "conversation"`) | `client.threads.query()` |
 >
 > See the [reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Threads/query) for the full parameter and field list.
 
@@ -86,6 +87,19 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | `startTime` (defaults to 1 day ago) | `min_start_time` + `max_start_time` | Optional; default to a 1-day window ending now, same as `startTime` |
 > | `offset` + `limit` | `cursor` + `page_size` | Offset pagination replaced by cursor pagination |
 > | `filter` | `filter` | Same syntax; now evaluated against each thread's root run |
+>
+> If you called `listGroupRuns()`, which calls `POST /api/v1/runs/group`, map its parameters like this:
+>
+> | Before (`listGroupRuns`) | After (`threads.query`) | Notes |
+> | - | - | - |
+> | `projectId` XOR `projectName` | `project_id` | Resolve a name with `client.sessions.listV2({ name })` first |
+> | `groupBy: "conversation"` | *(removed)* | The method always groups by thread |
+> | `startTime` + `endTime` | `min_start_time` + `max_start_time` | ISO 8601 strings instead of `Date` objects; optional, default to a 1-day window ending now |
+> | `offset` + `limit` | `cursor` + `page_size` | `listGroupRuns()` paged with offsets for you; `threads.query()` follows the cursor for you |
+> | `filter` (run fields, such as `eq(status, "error")`) | `tree_filter` | Same syntax. Keeps a thread if any run in it matches, like `listGroupRuns()`. `filter` only matches each thread's root run |
+> | `filter` (thread fields, such as run count) | `thread_filter` | Evaluated against the thread summary |
+>
+> `tree_filter` and `thread_filter` need LangSmith v0.17 or later on self-hosted; older deployments return 501.
 
 > [tab] Java
 >
@@ -158,6 +172,8 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | *(not available)* | `first_trace_id`, `last_trace_id` | New: chronologically first/last trace UUID in the query window |
 > | *(not available)* | `num_errored_turns` | New |
 > | *(not available)* | `total_token_details`, `total_cost_details` | New: per-category dicts, unlike `threads.listTraces` these are not wrapped in `.raw` |
+>
+> `listGroupRuns()` yields the raw `POST /api/v1/runs/group` groups, not `ListThreadsItem`. The thread ID is in `group_key`, even though the SDK types it as `thread_id`. Read `thread_id` from `threads.query()` instead. The other fields map as above.
 
 > [tab] Java
 >
@@ -745,6 +761,91 @@ Find threads that had a turn end in an error.
 > >   }')"
 > > ```
 
+#### Replace `listGroupRuns()`
+
+Find threads with an error in any of their runs, the way `listGroupRuns()` and `POST /api/v1/runs/group` did. Pass the run condition as `tree_filter`, not `filter`, to keep that behavior.
+
+> [tab] TypeScript
+>
+> > [tab] Before
+> >
+> > ```ts Before theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > import { Client } from "langsmith";
+> >
+> > const client = new Client();
+> > for await (const thread of client.listGroupRuns({
+> >   projectName: "default",
+> >   groupBy: "conversation",
+> >   filter: 'eq(status, "error")',
+> >   startTime: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+> >   endTime: new Date(),
+> > })) {
+> >   // listGroupRuns() returns the thread ID as group_key, though its type says thread_id.
+> >   console.log((thread as unknown as { group_key: string }).group_key, thread.count);
+> > }
+> > ```
+>
+> > [tab] After
+> >
+> > ```ts After theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > import { Client } from "langsmith";
+> >
+> > const client = new Client();
+> > const [project] = (await client.sessions.listV2({ name: "default" })).items;
+> > for await (const thread of client.threads.query({
+> >   project_id: project.id,
+> >   min_start_time: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
+> >   max_start_time: new Date().toISOString(),
+> >   tree_filter: 'eq(status, "error")',
+> > })) {
+> >   console.log(thread.thread_id, thread.count);
+> > }
+> > ```
+
+> [tab] cURL
+>
+> > [tab] Before
+> >
+> > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> >
+> > END_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+> > START_TIME=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
+> > curl -X POST "https://api.smith.langchain.com/api/v1/runs/group" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" \
+> >   -H "Content-Type: application/json" \
+> >   -d "$(jq -n --arg pid "$PROJECT_ID" --arg start "$START_TIME" --arg end "$END_TIME" '{
+> >     "session_id": $pid,
+> >     "group_by": "conversation",
+> >     "filter": "eq(status, \"error\")",
+> >     "start_time": $start,
+> >     "end_time": $end,
+> >     "limit": 100,
+> >     "offset": 0
+> >   }')"
+> > ```
+>
+> > [tab] After
+> >
+> > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
+> >
+> > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+> > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
+> > curl -X POST "https://api.smith.langchain.com/api/v2/threads/query" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" \
+> >   -H "Content-Type: application/json" \
+> >   -d "$(jq -n --arg pid "$PROJECT_ID" --arg min "$MIN_START" --arg max "$MAX_START" '{
+> >     "project_id": $pid,
+> >     "min_start_time": $min,
+> >     "max_start_time": $max,
+> >     "tree_filter": "eq(status, \"error\")",
+> >     "page_size": 100
+> >   }')"
+> > ```
+
 ## Threads: list traces
 
 Retrieve all traces belonging to a specific thread within a project.
@@ -761,7 +862,7 @@ Retrieve all traces belonging to a specific thread within a project.
 >
 > > [!NOTE]
 > >
-> > `client.threads.list_traces()` is now async. Call it with `await`.
+> > `client.threads.list_traces()` is async and returns a paginator. Iterate it with `async for` to get individual traces across all pages, or `await` it to get the first page.
 >
 > See the [reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/threads/ThreadsResource/list_traces) for the full parameter and field list.
 

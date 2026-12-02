@@ -135,7 +135,7 @@ images:
 
 `sandbox-host` 镜像包含用于生成默认沙箱快照的压缩 ext4 文件系统。请参见[Inspect the default snapshot filesystem](/langsmith/sandbox-snapshots#inspect-the-default-snapshot-filesystem-in-self-hosted-deployments)独立提取和扫描。
 
-如果您的镜像注册表需要身份验证，请配置 `images.imagePullSecrets`。沙箱运行时使用与其他 LangSmith 图像相同的图像拉取机密。`--include-sandboxes` 标志镜像 LangSmith 拥有的沙箱运行时映像。在图表 0.17 上，这是唯一要镜像的沙箱映像：`sandbox-host` 挂载 JuiceFS 本身，JuiceFS 格式作业运行相同的映像。
+如果您的镜像注册表需要身份验证，请配置`images.imagePullSecrets`。沙盒运行时使用与其他 LangSmith 图像相同的图像拉取机密。`--include-sandboxes` 标志镜像 LangSmith 拥有的沙箱运行时映像。在图表 0.17 上，这是唯一要镜像的沙箱映像：`sandbox-host` 挂载 JuiceFS 本身，JuiceFS 格式作业运行相同的映像。
 
 ### JuiceFS CSI 图像在图表 0.16 上
 
@@ -321,7 +321,7 @@ docker push <your-registry>/langchain/langgraph-api:3.12
 >
 > 图像签名可用 **从 v15 开始**（LangSmith 应用程序版本 `0.15.x` 及更高版本）。 `v14-stable` 和旧频道上的早期版本未签名，无法通过以下步骤进行验证。
 
-`docker.io/langchain/*` 上的稳定通道LangSmith 镜像在发布时使用发布工作流程中的无密钥 [Sigstore/Cosign](https://docs.sigstore.dev/cosign/overview/) 进行签名。签名身份绑定到特定的 GitHub Actions 工作流程、运行和提交，因此签名证明图像是真实的，并且稳定分支发布管道使其在 `langchain-ai/langchainplus` 中运行。您可以在拉取或镜像镜像之前验证签名，并在镜像之后再次验证签名，以确认镜像的摘要与签名的摘要匹配。
+`docker.io/langchain/*` 上的稳定通道LangSmith 镜像在发布时使用发布工作流程中的无密钥 [Sigstore/Cosign](https://docs.sigstore.dev/cosign/signing/overview/) 进行签名。签名身份绑定到特定的 GitHub Actions 工作流程、运行和提交，因此签名证明图像是真实的，并且稳定分支发布管道使其在 `langchain-ai/langchainplus` 中运行。您可以在拉取或镜像镜像之前验证签名，并在镜像之后再次验证签名，以确认镜像的摘要与签名的摘要匹配。
 
 安装`cosign` ([installation guide](https://docs.sigstore.dev/cosign/system_config/installation/))，然后验证任何标签：
 
@@ -336,7 +336,7 @@ cosign verify \
 
 * 签名上的联署声明有效。
 * 证书链接到 Sigstore 根并记录在 [Rekor](https://docs.sigstore.dev/rekor/overview/) 透明度日志中。
-* 签名证书通过 GitHub Actions OIDC 颁发给稳定分支发布工作流程。相同的命令通过替换存储库（`langsmith-frontend`、`langsmith-go-backend`、`agent-builder-deep-agent`、`langsmith-insights-engine`、`langsmith-polly`、`agent-builder-tool-server`、`agent-builder-trigger-server`、`hosted-langserve-backend`）来对任何已发布的映像起作用。 `langsmith-playground`、`langsmith-ace-backend`，以及它们的 `*-fips` 变体）。
+* 签名证书通过 GitHub Actions OIDC 颁发给稳定分支发布工作流程。相同的命令通过替换存储库（`langsmith-frontend`、`langsmith-go-backend`、`agent-builder-deep-agent`、`langsmith-insights-engine`、`langsmith-polly`、`agent-builder-tool-server`、`agent-builder-trigger-server`、`hosted-langserve-backend`）来对任何已发布的镜像起作用。 `langsmith-playground`、`langsmith-ace-backend`，以及它们的 `*-fips` 变体）。
 
 ### 固定到特定版本
 

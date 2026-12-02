@@ -20,7 +20,7 @@ The control plane hosts for Cloud data regions:
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL

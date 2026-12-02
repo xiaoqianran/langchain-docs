@@ -46,7 +46,7 @@
 * **分支**：选择引擎应读取并用作修复基础的分支。将其留空以使用存储库的默认分支。
 * **子文件夹**：可以选择将引擎集中在包含代理的存储库部分。此设置不限制 GitHub 应用程序的存储库访问。
 
-引擎在连接的存储库中创建修复分支，并针对选定的基础分支打开拉取请求。在 LangSmith v0.17 中，拉取请求作为草稿打开。通过通常的 GitHub 流程查看并合并这些拉取请求。引擎不会为您合并它们。
+引擎在连接的存储库中创建修复分支，并针对选定的基本分支打开拉取请求。在 LangSmith v0.17 中，拉取请求作为草稿打开。通过通常的 GitHub 流程查看并合并这些拉取请求。引擎不会为您合并它们。
 
 #### 连接另一个组织或帐户
 
@@ -85,9 +85,9 @@
 | GitHub 未配置，或 GitHub 打开前连接失败 |在自托管 LangSmith 上，请让您的运营商检查 [deployment configuration](/langsmith/engine-self-hosted-github#configure-langsmith)。 |
 |您的组织不是安装目标 |确认您的 GitHub 角色、组织审批政策和应用程序的可见性。私人应用程序只能安装在其所属的帐户上。 |
 |您的管理用户帐户不是安装目标 |使用组织拥有的存储库。个人托管用户存储库无法使用此集成。 |
-| App已安装，但LangSmith无连接 |在LangSmith中启动**连接 GitHub**，包括在管理员批准安装之后或您直接从 GitHub 安装之后。在自托管 LangSmith 上，如果授权未完成，请让您的运营商[check setup](/langsmith/engine-self-hosted-github#troubleshoot-setup)。 ||缺少安装或存储库 |检查您授权的 GitHub 帐户、应用程序选择的存储库以及安装是否连接到此 LangSmith 工作区。出现提示时完成组织的 SSO 授权。 |
+| App已安装，但LangSmith无连接 |在 LangSmith 中启动 **连接 GitHub**，包括在管理员批准安装之后或您直接从 GitHub 安装之后。在自托管 LangSmith 上，如果授权未完成，请让您的运营商[check setup](/langsmith/engine-self-hosted-github#troubleshoot-setup)。 ||缺少安装或存储库 |检查您授权的 GitHub 帐户、应用程序选择的存储库以及安装是否连接到此 LangSmith 工作区。出现提示时完成组织的 SSO 授权。 |
 |授权成功，但无法读取仓库 |检查应用程序的存储库访问权限。在自托管 LangSmith 上，还请您的运营商检查 [GitHub API and sandbox network access](/langsmith/engine-self-hosted-github#allow-network-access)。浏览器登录不会测试这些连接。 |
-|无法推送修复 |检查适用于新修复分支的规则，包括签名提交要求、分支限制和预接收挂钩。参见[Repository policies](#repository-policies)。 |
+|无法推送修复|检查适用于新修复分支的规则，包括签名提交要求、分支限制和预接收挂钩。参见[Repository policies](#repository-policies)。 |
 
 ＃＃ GitLab
 
@@ -103,7 +103,7 @@
 
 * **版本**：GitLab.com，或运行 GitLab 16.10 或更高版本的自我管理实例。 LangSmith 使用 GitLab 的 token 自旋转 API 更新 token，这是早期版本所没有的。
 * **URL**：端口 443 上的 HTTPS，无路径。不支持安装在相对 URL 根目录下的 GitLab，例如 `https://example.com/gitlab`。
-* **网络访问**：LangSmith 通过互联网到达 GitLab，并拒绝解析为私有 IP 地址的 GitLab URL。该实例还必须能够将 Webhook 传递到 LangSmith。在 BYOC 上，这些请求从您的数据平面发出，并且 Webhook 转到数据平面的 LangSmith URL。在自托管 LangSmith 上，请参阅 [Self-hosted network access](#self-hosted-network-access)。
+* **网络访问**：LangSmith 通过互联网到达 GitLab，并拒绝解析为私有 IP 地址的 GitLab URL。该实例还必须能够将 webhook 传递到 LangSmith。在 BYOC 上，这些请求从您的数据平面发出，并且 Webhook 转到数据平面的 LangSmith URL。在自托管 LangSmith 上，请参阅 [Self-hosted network access](#self-hosted-network-access)。
 
 #### 自托管网络访问
 
@@ -143,7 +143,7 @@
 
 #### 管理访问令牌
 
-LangSmith 存储加密的令牌并管理其生命周期：* **续订**：LangSmith 在其生命周期中轮换令牌。每次轮换都需要一个一年期的令牌。如果实例设置的最大生命周期较短，LangSmith 使用实例接受的 180、90、60、30、14、7 或 2 天中最长的一个。令牌限制为一天的实例无法连接。
+LangSmith 存储加密的令牌并管理其生命周期：* **续订**：LangSmith 在其生命周期中轮换令牌。每次轮换都需要一个一年期的代币。如果实例设置的最大生命周期较短，LangSmith 使用实例接受的 180、90、60、30、14、7 或 2 天中最长的一个。令牌限制为一天的实例无法连接。
 * **编辑连接**：要替换令牌或切换实例，请单击 **编辑连接**，输入新值，然后单击 **保存连接**。 LangSmith 撤销替换的令牌。切换后，GitLab 项目路径引擎跟踪引用新实例上的项目，并且在前一个实例上打开的修复程序将被隐藏，直到您切换回来。
 * **断开连接**：点击**断开连接**即可撤销令牌。引擎立即失去对 GitLab 项目的访问权限，包括正在进行的运行。 LangSmith 的 webhooks 保留在您的项目上，并在您重新连接时再次工作，但是在其间合并的合并请求不会完成其问题。
 
@@ -222,7 +222,7 @@ GitLab 将 Webhook 传送到 **连接运行状况** 下显示的 **Webhook URL**
 |选择器中缺少一个项目 |检查 GitLab 帐户是否至少在项目中具有 **开发人员** 角色，如果选择器显示前 20 个匹配项，则优化搜索。 |
 |项目行显示一个警告图标，其工具提示要求**开发人员**角色 |至少为 GitLab 帐户授予项目的 **开发人员** 角色。在此之前，引擎运行将跳过该项目。 |
 |项目行显示一个警告图标，其工具提示显示合并的修复程序无法解决问题 |工具提示给出了原因，例如缺少 **Maintainer** 角色、合并请求事件已关闭或 GitLab 无法访问 **Webhook URL**。如果 GitLab 在交付失败后禁用了 Webhook，请在项目的 Webhook 设置中重新启用它。参见[Complete issues on merge](#complete-issues-on-merge)。 |
-|引擎设置显示 **引擎无法访问 GitLab** |工作区的 GitLab 连接有问题。单击 **打开 GitLab 设置** 以查看它。 ||无法推送修复 |检查新修复分支的分支保护和推送规则。参见[Project policies](#project-policies)。 |
+|引擎设置显示 **引擎无法访问 GitLab** |工作区的 GitLab 连接有问题。单击 **打开 GitLab 设置** 以查看它。 ||无法推送修复|检查新修复分支的分支保护和推送规则。参见[Project policies](#project-policies)。 |
 
 ## 自托管LangSmith
 
@@ -234,7 +234,7 @@ GitLab 将 Webhook 传送到 **连接运行状况** 下显示的 **Webhook URL**
 
 ## 另请参阅
 
-* [Set up Engine](/langsmith/engine-setup)：为跟踪项目打开引擎并选择其存储库。
+* [Set up Engine](/langsmith/engine-setup)：打开代理环境的引擎并选择其存储库。
 * [Why connect a repository](/langsmith/engine#why-connect-a-repository)：引擎从源访问中获得什么，以及它使用的权限。
 * [Configure GitHub for Engine on self-hosted and BYOC](/langsmith/engine-self-hosted-github)：在自托管 LangSmith 或 BYOC 数据平面上注册并配置 GitHub 应用程序。
 * [Engine security](/langsmith/engine-security)：引擎如何处理您的数据和存储库访问。

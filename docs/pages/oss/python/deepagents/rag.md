@@ -193,7 +193,7 @@ result = baseline_agent.invoke(
 print(result["messages"][-1].text)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/0bf0e219-471d-4819-a556-103e0a8b8046/r)
+> [card] [View example trace](https://smith.langchain.com/public/336e11e6-9055-453f-8bfa-6c8e35da8075/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1464,7 +1464,7 @@ if __name__ == "__main__":
             print(msg.text)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d3e90922-9eee-4f08-9644-83c44a684d0c/r)
+> [card] [View example trace](https://smith.langchain.com/public/271a39b5-4e81-4f82-a034-d5f3817a2393/r)
 >
 > Open a public LangSmith run for this example.
 

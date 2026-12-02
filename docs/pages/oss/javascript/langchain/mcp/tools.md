@@ -36,7 +36,7 @@ async function main(server: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/aa98d2c6-c2a1-4dc0-b6d1-4b7948eebcb6/r)
+> [card] [View example trace](https://smith.langchain.com/public/e415a85e-4b31-4cd7-b23e-63460547094f/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -92,7 +92,7 @@ async function accessMultimodalToolContent(serverUrl: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/f925c79f-d016-4aaa-9258-491463d15cc8/r)
+> [card] [View example trace](https://smith.langchain.com/public/07c67fa3-9241-4afc-b43f-207386bdbe97/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -134,7 +134,7 @@ async function readStructuredContent(serverUrl: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/9b9c15de-85bb-4c91-80b5-001a04c57213/r)
+> [card] [View example trace](https://smith.langchain.com/public/3784acc4-be46-457d-9ae4-c1e09a0bf3ee/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -177,7 +177,7 @@ async function divideByZero(serverUrl: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d52326db-8b2d-4ece-be63-07036ee60328/r)
+> [card] [View example trace](https://smith.langchain.com/public/8eda1ba3-aa61-4f49-8a83-dd5314d6cbcd/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -356,7 +356,7 @@ async function bookWithElicitation(serverUrl: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/7b4bf951-0e34-471f-aae2-092cd41980cf/r)
+> [card] [View example trace](https://smith.langchain.com/public/0e81bf8f-376d-4931-96ee-03de5b18d014/r)
 >
 > Open a public LangSmith run for this example.
 

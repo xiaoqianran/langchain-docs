@@ -8,10 +8,6 @@ Dynamic subagents let an agent dispatch [subagents](/oss/javascript/deepagents/s
 
 Use this pattern when work spans many independent units, needs multiple perspectives, or benefits from recursive analysis. For general interpreter setup, see [Interpreters](/oss/javascript/deepagents/interpreters).
 
-> [!WARNING]
->
-> Dynamic subagents use the interpreter runtime, which is in [**beta**](/oss/javascript/versioning). APIs and lifecycle behavior may change between releases.
-
 > [!NOTE]
 >
 > Interpreters require `@langchain/quickjs`.

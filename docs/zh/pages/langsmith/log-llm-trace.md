@@ -203,7 +203,7 @@ Base64 编码的视频数据。
 
 **使用_元数据** `object`
 
-使用此字段可以随模型的输出一起发送令牌计数和/或成本。更多详情请参见[Provide token and cost information](/langsmith/log-llm-trace#provide-token-and-cost-information)。
+使用此字段可随模型的输出一起发送令牌计数和/或成本。更多详情请参见[Provide token and cost information](/langsmith/log-llm-trace#provide-token-and-cost-information)。
 
 ```python Text and reasoning theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 inputs = {
@@ -531,22 +531,22 @@ list(
 
 ## 提供代币和费用信息
 
-令牌计数启用成本计算，LangSmith 显示在[Tracing Projects UI](https://smith.langchain.com/projects) 中。有两种方式提供它们：
+令牌计数启用成本计算，LangSmith 显示在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-log-llm-trace) 中每个代理环境的 **跟踪** 页面上。有两种方式提供它们：
 
 * **在运行树上设置 `usage_metadata`**：在 [⟦T116⟧](/langsmith/annotate-code#use-%40traceable-%2F-traceable) 函数中调用 [⟦T114⟧ / ⟦T115⟧](/langsmith/access-current-span) 并设置 `usage_metadata` 字段。这不会改变函数的返回值。
 * **在输出中返回`usage_metadata`：将`usage_metadata`作为顶级键包含在函数返回的字典中。
 
 ### 支持的 `usage_metadata` 字段
 
-|领域|类型 |描述 |
+|领域 |类型 |描述 |
 | - | - | - |
 | `input_tokens` | `int` |输入/提示令牌总数 |
 | `output_tokens` | `int` |总输出/完成代币 |
 | `total_tokens` | `int` |输入+输出之和（可选，可以推断）|
 | `input_token_details` | `object` |细分：`cache_read`、`cache_creation`、`cache_read_over_200k`、`ephemeral_5m_input_tokens`、`ephemeral_1h_input_tokens`、`audio`、`text`、`image` |
-| `output_token_details` | `object` |细分：`reasoning`、`audio`、`text`、`image` |
+| `output_token_details` | `object` |细分：`reasoning`、`audio`、`text`、`image` |要直接发送成本（对于非线性定价），您还可以包含 `input_cost`、`output_cost` 和 `total_cost` 字段。有关在 UI 中配置模型定价和查看成本的详细信息，请参阅[Cost tracking](/langsmith/cost-tracking) 页面。
 
-要直接发送成本（对于非线性定价），您还可以包含 `input_cost`、`output_cost` 和 `total_cost` 字段。有关在 UI 中配置模型定价和查看成本的详细信息，请参阅[Cost tracking](/langsmith/cost-tracking) 页面。## 第一个令牌的时间
+## 第一个令牌的时间
 
 如果您使用 `traceable` 或其中一个 SDK 包装器，LangSmith 将自动填充流式 LLM 运行的首次令牌时间。但是，如果您直接使用 [⟦T147⟧ API](/langsmith/annotate-code#use-the-runtree-api)，则需要将 `new_token` 事件添加到运行树中，以便正确填充首次令牌时间。
 
@@ -600,7 +600,7 @@ await runTree.patchRun();
 * [Access the current run (span) within a traced function](/langsmith/access-current-span)：使用`get_current_run_tree()`在运行时设置`usage_metadata`等字段。
 * [Trace OpenAI applications](/langsmith/trace-openai)：使用OpenAI包装器时自动跟踪令牌和成本。
 * [Trace Anthropic applications](/langsmith/trace-anthropic)：使用Anthropic包装器时自动跟踪代币和成本。
-* [Integrations overview](/langsmith/integrations)：具有内置 LangSmith 支持的提供程序和框架的完整列表。
+* [Integrations overview](/langsmith/integrations)：具有内置 LangSmith 支持的提供商和框架的完整列表。
 
 ***
 

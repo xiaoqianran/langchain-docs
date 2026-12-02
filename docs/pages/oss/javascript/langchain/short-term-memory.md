@@ -279,7 +279,7 @@ response = result.messages.at(-1)?.content;
 console.log(response); // "You are Bob!"
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/bf02b24e-121a-4f24-8d94-ce7565e6d298/r)
+> [card] [View example trace](https://smith.langchain.com/public/6ef30a98-e10f-436d-8360-72c89fe710d0/r)
 >
 > Open a public LangSmith run for this example.
 

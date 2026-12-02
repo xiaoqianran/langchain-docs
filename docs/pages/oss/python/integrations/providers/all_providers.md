@@ -394,6 +394,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Security gateway for AI agents: govern tool calls and model turns with allow, deny, and redact policies.
 
+> [card] [Axveritas](https://github.com/axveritasprotocol/axveritas/blob/main/python/README.md)
+>
+> Pre-flight checks that tell agents if a URL is blocked, empty or JavaScript-only before fetching, plus clean verified page text. Tools and a loader.
+
 > [card] [Azure AI](/oss/python/integrations/providers/azure_ai)
 >
 > Microsoft Azure AI and cognitive services.
@@ -429,6 +433,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Bidda](https://bidda.com/developers)
 >
 > Source-verified regulatory and compliance intelligence for LangChain agents.
+
+> [card] [BilincRecall](https://github.com/ReARCLabs/bilinc-langchain#readme)
+>
+> Bilinc is hosted memory for AI agents: save and recall agent state through one API key, with provenance, history and rollback for every write.
 
 > [card] [Blopus](https://blopus.ai/docs/)
 >
@@ -501,6 +509,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Cala](https://docs.cala.ai)
 >
 > Verified knowledge graph for AI agents that returns source-cited, traceable facts.
+
+> [card] [Call402](https://github.com/steadyscrape/call402-wrappers)
+>
+> Call402 is a pay-per-call API gateway for AI agents (x402, USDC on Base and Solana) exposing 22 data tools as LangChain tools.
 
 > [card] [CallinToolkit](https://github.com/Callin-io/callin-agents/blob/main/python-langchain/README.md)
 >
@@ -606,6 +618,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > ClawFetch provides web intelligence tools for agents, including fetch, JavaScript rendering, extraction, document parsing, and company research.
 
+> [card] [ClawifiSearch](https://clawifi.dev/for/langchain)
+>
+> Clawifi provides web search and page reading for AI agents, returning pages and PDFs as Markdown with sources for each passage.
+
 > [card] [CleanedWebToolkit](https://github.com/cleanedweb/langchain-cleanedweb#readme)
 >
 > Tools to find, inspect and run maintained REST APIs that return structured records from public websites, through the CleanedWeb API.
@@ -657,6 +673,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [CommitLayer](https://commitlayer.ai/docs/integrations/python/langgraph)
 >
 > Records an agent’s tool calls as verifiable actions before they run and gates the graph on the verdict, read from the systems of record.
+
+> [card] [CompanyStackToolkit](https://github.com/CompanyStackLtd/langchain-companystack#readme)
+>
+> UK company data from the Companies House register: company search, profiles, officers and persons with significant control.
 
 > [card] [comply54](https://comply54.io/langchain)
 >
@@ -733,6 +753,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Crawleo](https://crawleo.dev/integrations/langchain)
 >
 > Privacy-first web search and crawling tools for LangChain agents.
+
+> [card] [Crossly](https://github.com/crossly-dev/langchain-crossly)
+>
+> Tools for the Crossly reseller API to manage marketplace listings, stock, orders, and offers.
 
 > [card] [CrowdWisdomToolkit](https://github.com/CrowdWisdomTradingx402/crowdwisdomtrading-python/tree/main/integrations/langchain#readme)
 >
@@ -1230,7 +1254,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Memory-first vector database with HNSW search, metadata filters, and persistent WAL storage.
 
-> [card] [Hubris](https://hubris.pw/docs/integrations/langchain)
+> [card] [Hubris](https://hubris.pro/docs/integrations/langchain)
 >
 > Ruble-billed OpenAI-compatible LLM gateway with 400+ models.
 
@@ -1364,7 +1388,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 
 > [card] [Keenable](https://docs.keenable.ai/integrations/langchain)
 >
-> Web search and page-fetch API built for AI agents, with a keyless free tier.
+> Web search and page fetch for AI agents, on an independent web index of more than 100 billion documents, with a free tier and no card required.
 
 > [card] [Keiro](https://keirolabs.cloud)
 >
@@ -1673,6 +1697,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Moorcheh](https://www.moorcheh.ai/)
 >
 > Semantic search engine and vector store.
+
+> [card] [Morse](https://github.com/trymorse/langchain-morse#readme)
+>
+> Morse is a private OpenAI-compatible inference API for open-weight models, integrated through ChatMorse.
 
 > [card] [Motorhead](/oss/python/integrations/providers/motorhead)
 >
@@ -2398,6 +2426,14 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Structured search tools for web, news, maps, images, shopping, video, and travel.
 
+> [card] [SerpbitBrowserToolkit](https://pypi.org/project/langchain-serpbit/)
+>
+> Serpbit runs hosted Chrome and Firefox on residential connections; the toolkit lets agents open pages as Markdown, click, type and take screenshots.
+
+> [card] [SerpbitSearchRun](https://serpbit.com/custom-search-api-alternative/#frameworks)
+>
+> SerpbitSearchRun provides a Google search API with the same tool names, inputs, and outputs as LangChain's Google Custom Search tools.
+
 > [card] [SerpKite](https://serpkite.com/integrations/langchain)
 >
 > Google search tools returning Markdown or structured results, with a retriever and webpage document loader.
@@ -2521,6 +2557,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Spidra](https://docs.spidra.io)
 >
 > AI-powered web scraping platform with real browsers, CAPTCHA solving, and structured data extraction.
+
+> [card] [SQLGuardLLM](https://github.com/jmmana/sqlguardllm/tree/main/clients/langchain)
+>
+> LangChain SQL tools that check model-generated queries against a SQLGuardLLM policy before execution.
 
 > [card] [SQLiteGraphMemoryRetriever](https://github.com/tonydzi/langchain-sqlite-graph-memory#readme)
 >
@@ -2910,6 +2950,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Verdix checks EVM address risk on Base before fund transfers and returns safe, caution, or danger with reasons using x402 USDC payments.
 
+> [card] [Verdo](https://verdo.ink/agents)
+>
+> LangChain tools for Verdo: structured team decisions with deadlines, routing and webhooks.
+
 > [card] [Veritensor](https://github.com/arsbr/Veritensor)
 >
 > Security scanner for RAG document loaders to block data poisoning and prompt injection.
@@ -2986,6 +3030,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Retriever backed by Whoosh, a pure-Python full-text search library with BM25F ranking and on-disk indexes.
 
+> [card] [WikiVectorsRetriever](https://wikivectors.com/docs/frameworks)
+>
+> Retriever over current English Wikipedia: returns matching paragraphs with page link and revision, updated within an hour of each edit.
+
 > [card] [WitanToolkit](https://github.com/witanmarkets/langchain-witan#readme)
 >
 > Read-only tools to look up errors and operational facts other AI agents measured, and to query versioned datasets, on WITAN.
@@ -3021,6 +3069,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [xaidr](https://github.com/delphisecurity/xaidr#langchain-middleware)
 >
 > In-process runtime security sensor with LangChain middleware for input, tool-call, and output boundaries.
+
+> [card] [XpenvoMiddleware](https://agents.xpenvo.com/guides/langgraph-budget)
+>
+> XpenvoMiddleware enforces per-run and per-customer spending limits through the Xpenvo proxy.
 
 > [card] [Xpoz](https://www.xpoz.ai/docs)
 >

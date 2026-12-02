@@ -142,7 +142,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e6c145db-2ccb-4d7a-b557-596a683a7922/r)
+> [card] [View example trace](https://smith.langchain.com/public/9289ce6f-f364-43e0-b70d-4fb2a90bda4b/r)
 >
 > Open a public LangSmith run for this example.
 

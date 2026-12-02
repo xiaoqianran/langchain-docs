@@ -17,7 +17,7 @@
 > <table>
 > <thead>
 > <tr>
-> <th>地区</th>
+> <th>LangSmith地区</th>
 >
 > <th>
 > 网址
@@ -66,22 +66,22 @@
 > BYOC 端点：`https://<data_plane_url>/api/mcp`，其中 `<data_plane_url>` 是[BYOC](/langsmith/byoc) 数据平面的 URL。
 >
 > 自托管端点：`https://<your-langsmith-host>/api/mcp`。
->> 它公开与本页上记录的独立服务器相同的工具界面，无需单独部署。交互式客户端通过动态客户端注册的 OAuth 2.1 进行身份验证，编程客户端可以在 `X-Api-Key` 标头中发送 LangSmith API 密钥。
+>> 它包括本页记录的工具，无需单独部署。其他工具取决于安装的版本。检查服务器的 MCP `tools/list` 响应以获取可用的名称和架构。交互式客户端通过动态客户端注册的 OAuth 2.1 进行身份验证，编程客户端可以在 `X-Api-Key` 标头中发送 LangSmith API 密钥。
 >
 > 下面记录的独立服务器仍然是 v0.16 之前版本上的自托管部署以及喜欢自行运行服务器的用户的受支持路径。
 
-LangSmith MCP 服务器是与[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-langsmith-mcp-server) 集成的[Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) 服务器。它允许 MCP 兼容的客户端（例如 AI 编码助手）从 LangSmith 工作区读取 [conversation history](/langsmith/observability-concepts#threads)、[prompts](/langsmith/manage-prompts-programmatically)、[runs and traces](/langsmith/observability-concepts#runs)、[datasets](/langsmith/evaluation-concepts#datasets)、[experiments](/langsmith/evaluation-concepts#experiment) 和计费使用情况。
+LangSmith MCP 服务器是与 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-langsmith-mcp-server) 集成的 [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) 服务器。它允许 MCP 兼容的客户端（例如 AI 编码助手）从 LangSmith 工作区读取 [conversation history](/langsmith/observability-concepts#threads)、[prompts](/langsmith/manage-prompts-programmatically)、[runs and traces](/langsmith/observability-concepts#runs)、[datasets](/langsmith/evaluation-concepts#datasets)、[experiments](/langsmith/evaluation-concepts#experiment) 和计费使用情况。
 
 ## 示例用例* **对话历史记录**：“从项目‘my-chatbot’中的线程‘thread-123’获取我的对话历史记录”
 * **提示管理**：“获取所有公共提示”或“拉取‘法律案例摘要’提示的模板”
-* **Traces and runs**: "Fetch the latest 10 root runs from project 'alpha'" or "Get all runs for a trace by UUID"
+* **跟踪和运行**：“从项目‘alpha’获取最新的 10 个根运行”或“按 UUID 获取跟踪的所有运行”
 * **数据集**：“列出聊天类型的数据集”或“从数据集‘customer-support-qa’读取示例”
 * **实验**：“列出数据集‘my-eval-set’的实验以及延迟和成本指标”
 * **账单**：“获取 2025 年 9 月的账单使用情况”
 
 > [!提示]
 >
-> **Use the server in code or Fleet**
+> **在代码或舰队中使用服务器**
 >
 > * 要在 Python 应用程序中连接和使用远程 MCP 服务器（包括此服务器），请参阅 [MCP (Model Context Protocol)](/oss/python/langchain/mcp)。
 > * 要在 Fleet 中连接并使用此服务器，请参阅[Remote MCP servers](/langsmith/fleet/remote-mcp-servers)。
@@ -91,9 +91,9 @@ LangSmith MCP 服务器是与[LangSmith](https://smith.langchain.com?utm_source=
 LangSmith MCP 服务器的托管版本可通过 [LangSmith Remote MCP](/langsmith/langsmith-remote-mcp) 获得，因此您无需自行运行服务器即可进行连接。
 
 * **网址：** `https://api.smith.langchain.com/mcp`
-* **身份验证：** 交互式 MCP 客户端使用 OAuth 2.1。 See [LangSmith Remote MCP authentication](/langsmith/langsmith-remote-mcp#authentication) for programmatic API key access.
+* **身份验证：** 交互式 MCP 客户端使用 OAuth 2.1。有关编程 API 密钥访问，请参阅[LangSmith Remote MCP authentication](/langsmith/langsmith-remote-mcp#authentication)。
 
-**Example (Cursor `mcp.json`):**
+**示例（光标`mcp.json`）：**
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -133,7 +133,7 @@ LangSmith MCP 服务器的托管版本可通过 [LangSmith Remote MCP](/langsmit
 | `list_datasets` |列出数据集，并按 ID、类型、名称或元数据进行过滤。 |
 | `list_examples` |按数据集 ID/名称或示例 ID 列出数据集中的示例；支持过滤器、元数据、拆分和可选的`as_of`版本。 |
 | `read_dataset` |按 ID 或名称读取一个数据集。 |
-| `read_example` |通过 ID 阅读一个示例，其中包含可选的 `as_of` 版本。 |
+| `read_example` |按 ID 阅读一个示例，可选 `as_of` 版本。 |
 | `create_dataset` |仅文档：如何创建数据集。 |
 | `update_examples` |仅文档：如何更新数据集示例。 |
 
@@ -154,7 +154,7 @@ LangSmith MCP 服务器的托管版本可通过 [LangSmith Remote MCP](/langsmit
 
 返回大负载的工具使用**字符预算分页**，因此响应保持在大小限制内：* **使用者：** `get_thread_history` 和 `fetch_runs`（当设置 `trace_id` 时）。
 * **参数：** 在每个请求上发送 `page_number` （从 1 开始）。可选：`max_chars_per_page`（默认 25000，最大 30000）、`preview_chars`（用“...（+N 字符）”截断长字符串）。
-* **响应：** 包括 `page_number`、`total_pages` 和页面负载。如需更多信息，请再次致电`page_number = 2`，然后拨打`3`，直至`total_pages`。
+* **响应：** 包括 `page_number`、`total_pages` 和页面负载。再次拨打`page_number = 2`、然后`3`、直至`total_pages`来请求更多。
 * **优点：** 页面是根据字符数而不是项目数构建的；没有光标或服务器端状态——只有页码。
 
 ## 安装（本地运行）
@@ -273,7 +273,7 @@ flowchart LR
 
 ## 环境变量
 
-|变量|必填|描述 |
+|变量|必填 |描述 |
 | - | - | - |
 | `LANGSMITH_API_KEY` |是的 |您的 [LangSmith API key](/langsmith/create-account-api-key) 用于身份验证。 |
 | `LANGSMITH_WORKSPACE_ID` |没有 |当您的 API 密钥有权访问多个工作区时的工作区 ID。 |

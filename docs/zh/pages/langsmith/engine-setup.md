@@ -28,13 +28,13 @@
 
 启用引擎后，工作区管理员或工作区编辑者或具有包含 `issues:create` 的自定义角色的用户可以将其设置为代理环境。之后更改其设置需要`issues:update`，工作区管理员和工作区编辑器也有。工作区查看器两者都不能做。
 
-## 为跟踪项目打开引擎
+## 为代理环境打开引擎
 
-**1.打开引擎并选择一个项目**
+**1.打开引擎并选择环境**
 
-在 [LangSmith console](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-engine-setup) 中，选择 UI 侧栏中的 **Engine**。项目选择器列出了已配置的项目。要设置未列出的项目，请单击 **+ 设置另一个项目**，然后在 **选择要分析的项目** 下选择它。跟踪项目中的 **Engine** 选项卡也可用。**2.连接代码存储库（可选）**
+在[LangSmith console](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-engine-setup)中，选择您的代理并转到**引擎**。在 **选择要分析的环境** 下，选择 [agent environment](/langsmith/agent-environments) 引擎应分析。如果尚未为代理的生产环境设置引擎，则默认情况下会选择它。
 
-连接存储库是可选的，但建议这样做，因为引擎在读取源代码时会发现更好的问题。参见[Why connect a repository](/langsmith/engine#why-connect-a-repository)。在 **连接代理的代码存储库** 下，选择引擎应使用的存储库。仅显示 GitHub 应用程序可以访问的存储库。单击 **管理应用程序访问 →** 以更新权限。一旦成为工作区管理员[connects GitLab](/langsmith/engine-repositories#connect-gitlab)，GitLab 项目就会出现。有关 GitHub 应用程序设置和组织批准，请参阅[Connect Engine to your repository](/langsmith/engine-repositories)。要为引擎提供额外的项目上下文，请在 **Context Hub 存储库** 字段中选择一个存储库。
+**2.连接代码存储库（可选）**连接存储库是可选的，但建议这样做，因为引擎在读取源代码时会发现更好的问题。参见[Why connect a repository](/langsmith/engine#why-connect-a-repository)。在 **连接代理的代码存储库** 下，选择引擎应使用的存储库。仅显示 GitHub 应用程序可以访问的存储库。单击 **管理应用程序访问 →** 以更新权限。一旦成为工作区管理员[connects GitLab](/langsmith/engine-repositories#connect-gitlab)，GitLab 项目就会出现。有关 GitHub 应用程序设置和组织批准，请参阅[Connect Engine to your repository](/langsmith/engine-repositories)。要为引擎提供额外的项目上下文，请在 **Context Hub 存储库** 字段中选择一个存储库。
 
 还要在跟踪上设置`revision_id`，以便引擎可以将每个跟踪与生成它的提交相匹配。然后，引擎从运行的代码中进行推理，例如，当指标回归时，通过比较两个版本之间传送的提交。参见[Record the code version on traces](/langsmith/add-metadata-tags#record-the-code-version-on-traces)。
 
@@ -50,11 +50,11 @@
 
 **6。开始分析**
 
-单击**开始分析**。该对话框可能会根据您的项目使用情况显示估计的每月成本范围。引擎可能需要长达 20 分钟的时间来分析项目的跟踪并开始提出建议。在等待期间，当发现不同优先级的问题时，您可以[set up notifications](/langsmith/engine-notifications)在 Slack 中或通过 Webhook 收到警报。
+单击**开始分析**。该对话框可能会显示基于环境使用情况的估计每月成本范围。引擎可能需要长达 20 分钟的时间来分析环境的痕迹并开始提出建议。在等待期间，当发现不同优先级的问题时，您可以[set up notifications](/langsmith/engine-notifications)在 Slack 中或通过 Webhook 收到警报。
 
 **7.查看代理概述文档**
 
-在出现问题之前，引擎会根据您的跟踪生成一个代理概述文档，描述项目的目的、架构和关键指标。查看并编辑文档，然后单击“**接受并继续**”继续。如果概述不准确，请在继续之前对其进行编辑，因为引擎将其用作所有分析的上下文，因此此处的准确性会影响检测到的问题的质量。您可以稍后在 [Configure Engine](#configure-engine) 中更改任何这些选择。要连接 GitHub 或 GitLab，请参阅[Connect Engine to your repository](/langsmith/engine-repositories)。要在 Engine 发现问题时在 Slack 中或通过 Webhook 收到警报，请参阅 [Engine notifications](/langsmith/engine-notifications)。
+在出现问题之前，引擎会根据您的跟踪生成代理概述文档，描述代理的用途、架构和关键指标。查看并编辑文档，然后单击“**接受并继续**”继续。如果概述不准确，请在继续之前对其进行编辑，因为引擎将其用作所有分析的上下文，因此此处的准确性会影响检测到的问题的质量。您可以稍后在 [Configure Engine](#configure-engine) 中更改任何这些选择。要连接 GitHub 或 GitLab，请参阅[Connect Engine to your repository](/langsmith/engine-repositories)。要在 Engine 发现问题时在 Slack 中或通过 Webhook 收到警报，请参阅 [Engine notifications](/langsmith/engine-notifications)。
 
 ## 配置引擎
 
@@ -65,13 +65,13 @@
 * **支出限制**：更改环境的支出限制需要[Organization Admin](/langsmith/rbac#organization-admin)。参见[Set spend limits and monitor usage](/langsmith/engine#set-spend-limits-and-monitor-usage)。
 * **暂停**和**删除所有问题**：请参阅[Pause Engine or delete its issues](#pause-engine-or-delete-its-issues)。
 
-### 提供有关您的代理的背景信息在设置过程中，引擎会生成一个代理概述文档，描述项目的目的、架构和关键指标。引擎将其用作所有分析的上下文，因此其准确性会影响检测到的问题的质量。在 **代理概述** 下，编辑文档以添加引擎无法从您的跟踪中推断出的任何相关上下文，并确保其准确。该文档的 **用户首选项** 部分还收集了引擎具有 [learned from your actions on issues](/langsmith/engine#how-engine-learns-from-your-actions-on-issues) 的内容，因此您可以在此处查看并更正这些校准。
+### 提供有关您的代理的背景信息在设置过程中，引擎会生成一个代理概述文档，描述代理的用途、架构和关键指标。引擎将其用作所有分析的上下文，因此其准确性会影响检测到的问题的质量。在 **代理概述** 下，编辑文档以添加引擎无法从您的跟踪中推断出的任何相关上下文，并确保其准确。该文档的 **用户首选项** 部分还收集了引擎具有 [learned from your actions on issues](/langsmith/engine#how-engine-learns-from-your-actions-on-issues) 的内容，因此您可以在此处查看并更正这些校准。
 
 ### 告诉引擎要关注哪些类型的问题
 
 在**首选项**下，列出引擎应关注、优先考虑或忽略的区域。选择类别芯片，例如 **成本和令牌**、**延迟** 或 **工具调用失败**，或单击 **+ 添加特定内容** 来描述自定义问题。引擎将首选项视为权威并将其折叠到代理概述文档中。更改将在下次扫描时生效。
 
-### 告诉引擎要关注哪些跟踪将引擎聚焦于重要的跟踪，以保持分析精确并减少浪费的 LSU 支出。当项目混合多个代理或工作负载并且您希望引擎仅分析其中的某些代理或工作负载时，请使用跟踪范围（**关注特定跟踪**控件）。例如，如果一个项目同时运行生产聊天机器人和夜间批处理作业，则范围为`Run Name is chatbot`，以便引擎忽略批处理运行。默认情况下，引擎会分析项目的所有跟踪。
+### 告诉引擎要关注哪些跟踪将引擎聚焦于重要的跟踪，以保持分析精确并减少浪费的 LSU 支出。当环境的跟踪混合了多个工作负载并且您希望引擎仅分析其中的某些工作负载时，请使用跟踪范围（**关注特定跟踪**控件）。例如，如果环境从生产聊天机器人和夜间批处理作业接收跟踪，范围为`Run Name is chatbot`，因此引擎会忽略批处理运行。默认情况下，引擎会分析所有环境的痕迹。
 
 使用相同的控件在两个位置之一设置范围：
 
@@ -80,8 +80,8 @@
 
 使用过滤器编辑器添加范围条件。您可以添加每种条件一个，**最多两个**：
 
-* **运行名称**：选择运行或代理名称。值字段根据项目最近跟踪中的运行名称自动完成。
-* **元数据**：选择一个元数据键，然后选择一个值。两者都根据项目最近运行中存在的元数据自动完成。要添加条件，请从字段选择器中选择其类型，填写值，然后单击“**添加**”。每个条件都显示为一个筹码，例如 `Run Name is chatbot` 或 `env is prod`。单击芯片上的 ****** 可消除该情况。
+* **运行名称**：选择运行或代理名称。值字段根据环境最近跟踪中的运行名称自动完成。
+* **元数据**：选择一个元数据键，然后选择一个值。两者都根据环境最近运行中存在的元数据自动完成。要添加条件，请从字段选择器中选择其类型，填写值，然后单击“**添加**”。每个条件都显示为一个筹码，例如 `Run Name is chatbot` 或 `env is prod`。单击芯片上的 ****** 可消除该情况。
 
 > [!注意]
 >
@@ -93,9 +93,9 @@
 
 在“线性”下，单击“连接”，选择一个团队，还可以选择新问题的项目，然后单击“保存更改”。 Engine 保留与其创建的问题的持久链接，但不会同步 Linear 的后续编辑。删除所有引擎问题不会删除现有的线性票证。参见[Create a Linear issue](/langsmith/engine-issues#create-a-linear-issue)。## 暂停引擎或删除其问题
 
-引擎按照动态计划扫描您的痕迹，以平衡成本和性能。要停止扫描项目而不删除其现有问题，请单击 [**Engine settings**](#configure-engine) 面板中的 **暂停**。单击 **恢复** 再次开始扫描。
+引擎按照动态计划扫描您的痕迹，以平衡成本和性能。要停止扫描环境而不删除其现有问题，请单击 [**Engine settings**](#configure-engine) 面板中的 **暂停**。单击 **恢复** 再次开始扫描。
 
-单击同一面板中的 **删除所有问题** 以永久删除项目的问题和引擎设置。此操作无法撤消。
+单击同一面板中的 **删除所有问题** 以永久删除环境的问题和引擎设置。此操作无法撤消。
 
 要关闭整个组织的引擎，组织管理员可在 **设置** > **引擎** 下切换 **启用引擎**。这将停止组织的所有自动引擎运行和未来的引擎计费。
 

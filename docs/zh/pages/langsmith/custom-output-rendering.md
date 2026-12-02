@@ -11,7 +11,7 @@
 
 在此页面中，您将学习如何：
 
-* **[Configure custom rendering](#configure-custom-output-rendering)** 在 LangSmith UI 中。
+* **[Configure custom rendering](#configure-custom-output-rendering)** 在 LangSmith 用户界面中。
 * **[Build a custom renderer](#build-a-custom-renderer)** 显示输出数据。
 * **[Understand where custom rendering appears](#where-custom-rendering-appears)** 在 LangSmith。
 
@@ -22,13 +22,13 @@
 * **对于数据集**：将自定义渲染应用于与该数据集关联的所有运行，无论它们出现在实验、运行详细信息窗格或注释队列中。
 * **对于注释队列**：将自定义渲染应用于特定注释队列中的所有运行，无论它们来自哪个数据集。这优先于数据集级别配置。
 
-### 用于跟踪项目
+### 对于代理环境
 
-要为跟踪项目配置自定义输出呈现：
+要为 [agent environment](/langsmith/agent-environments) 配置自定义输出渲染：
 
-![Tracing project settings showing custom output rendering configuration](https://mintcdn.com/langchain-5e9cc07a/oyRHf9tRXOU-EPbv/langsmith/images/tracing-project-custom-output-rendering-settings.png?fit=max\&auto=format\&n=oyRHf9tRXOU-EPbv\&q=85\&s=034f982fa3174c1649e5188bbb11ca03)1. 导航到 **跟踪项目** 页面。
-2. 单击现有跟踪项目或创建一个新项目。
-3. 在编辑跟踪项目窗格中，滚动到 **自定义输出渲染** 部分。
+![Tracing settings showing custom output rendering configuration](https://mintcdn.com/langchain-5e9cc07a/oyRHf9tRXOU-EPbv/langsmith/images/tracing-project-custom-output-rendering-settings.png?fit=max\&auto=format\&n=oyRHf9tRXOU-EPbv\&q=85\&s=034f982fa3174c1649e5188bbb11ca03)1. 选择您的代理，转到**跟踪**，然后选择环境。
+2. 单击 **编辑跟踪设置** 图标。
+3. 在 **编辑跟踪设置** 窗格中，滚动到 **自定义输出渲染** 部分。
 4. 切换**启用自定义输出渲染**。
 5. 在 **URL** 字段中输入网页 URL。
 6. 单击“**保存**”。
@@ -52,7 +52,7 @@
 
 > [!注意]
 >
-> 注释队列的自定义输出渲染将被弃用。请改用 [custom view](/langsmith/annotation-queue-custom-views)。队列可以使用自定义输出呈现或自定义视图，但不能同时使用两者。
+> 注释队列的自定义输出渲染将被弃用。请改用 [custom view](/langsmith/annotation-queue-custom-views)。队列可以使用自定义输出渲染或自定义视图，但不能同时使用两者。
 
 要为注释队列配置自定义输出渲染：
 
@@ -65,7 +65,7 @@
 
 > [!注意]
 >
-> 当自定义渲染设置应用于多个级别时，优先级如下：注释队列 > 数据集 > 跟踪项目。
+> 当自定义渲染设置应用于多个级别时，优先级如下：注释队列 > 数据集 > 代理环境。
 
 ## 构建自定义渲染器
 

@@ -4,9 +4,9 @@
 
 #LangSmith发动机
 
-LangSmith 引擎是代理工程的代理，将生产跟踪转化为整个开发生命周期中跟踪的问题、修复和数据集。
+LangSmith Engine 是代理工程的代理，将生产跟踪转化为整个开发生命周期中跟踪的问题、修复和数据集。
 
-LangSmith引擎是代理工程的LangSmith代理。根据您的生产跟踪，它会显示重复出现的问题，诊断其根本原因，并提出修复建议，因此您可以交付更可靠的代理，而无需手动搜索跟踪。首先，[set up Engine](/langsmith/engine-setup) 用于跟踪项目。
+LangSmith引擎是代理工程的LangSmith代理。根据您的生产跟踪，它会显示重复出现的问题，诊断其根本原因，并提出修复建议，因此您可以交付更可靠的代理，而无需手动搜索跟踪。首先，[set up Engine](/langsmith/engine-setup) 对应[agent environment](/langsmith/agent-environments)。
 
 ## 引擎的整个生命周期
 
@@ -14,13 +14,13 @@ LangSmith引擎是代理工程的LangSmith代理。根据您的生产跟踪，�
 
 > [卡][Build: Open a pull request](/langsmith/engine-issues#open-a-pull-request)
 >
-> 通过在连接的存储库中打开拉取请求来应用建议的修复。引擎可以向任何代理提出代码更改建议，无论它是使用哪个框架或 SDK 构建的。
+> 通过在连接的存储库中打开拉取请求来应用建议的修复。引擎可以向任何代理提出代码更改，无论它是使用哪个框架或 SDK 构建的。
 
 > [卡][Test: Generate datasets](/langsmith/engine-issues#add-offline-examples)
 >
 > 从生产跟踪中创建地面实况数据集示例以进行离线评估，以便您可以在修复发布之前对其进行验证。> [卡][Monitor: Track recurring issues](/langsmith/engine-issues#filter-and-sort-issues)
 >
-> 按计划扫描您的跟踪项目，以显示、确定优先顺序并诊断重复出现的问题，并在每个问题出现时向其添加新的匹配跟踪。
+> 按计划扫描您的代理环境，以发现、确定优先级并诊断重复出现的问题，并在出现的每个问题时添加新的匹配跟踪。
 
 ## Engine 与 Insights 有何不同
 
@@ -33,14 +33,14 @@ Engine 和 [Insights](/langsmith/insights) 都分析您的痕迹，但它们回�
 
 ## 引擎如何工作
 
-引擎按照动态计划扫描每个连接的跟踪项目，以平衡成本和性能，并对发现的问题按严重程度进行聚类和优先级排序。
+引擎按照动态计划扫描每个连接的代理环境，以平衡成本和性能，并对发现的问题按严重性进行聚类和优先级排序。
 
 ### 问题生命周期
 
 每个问题都经过一个闭环，其中引擎：1. 检测跟踪中重复出现的问题。
 2. 根据您的痕迹和连接的源代码诊断根本原因。
 3. 提出修复作为拉取请求。
-4. 随着时间的推移跟踪问题，自动添加与相同模式匹配的新跟踪，并生成基本事实[dataset examples](/langsmith/manage-datasets)，以便您可以验证修复。参见[Find and fix issues](/langsmith/engine-issues)。
+4. 随着时间的推移跟踪问题，自动添加与相同模式匹配的新跟踪，并生成基本事实[dataset examples](/langsmith/manage-datasets)，以便您可以验证修复。 See [Find and fix issues](/langsmith/engine-issues).
 5. 如果问题在关闭后重新出现，则自动重新打开该问题。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -63,11 +63,11 @@ flowchart LR
 
 跟踪反馈是引擎使用的另一个信号。它包括来自在线评估者和注释队列的分数、来自用户的评分，并跟踪您[flag for Engine](/langsmith/engine-issues#flag-a-trace-for-engine)。跟踪运行后添加的反馈仍然有效，例如一周后审阅者在注释队列中留下的分数。
 
-引擎自动使用来自任何来源的跟踪反馈，因此您无需进行任何设置。当跟踪反馈导致引擎出现问题时，该问题会列出所使用的反馈引擎，以便您可以查看哪些分数或评级出现了问题。欲了解更多信息，请参阅[Review evidence](/langsmith/engine-issues#review-evidence)。
+引擎自动使用来自任何来源的跟踪反馈，因此您无需进行任何设置。当跟踪反馈导致引擎出现问题时，该问题会列出所使用的反馈引擎，以便您可以查看哪些分数或评级出现了问题。有关更多信息，请参阅[Review evidence](/langsmith/engine-issues#review-evidence)。
 
 ### Engine 如何从您对问题的操作中学习
 
-当您解决问题时，引擎会变得更加准确。在每次计划的扫描中，它都会审查自上次扫描以来您对问题采取的操作，并将每一项操作转化为项目[agent overview](/langsmith/engine-setup#give-context-on-your-agent)的**用户首选项**部分中的一般规则。稍后的扫描使用这些规则来决定标记什么以及如何确定其优先级。
+当您解决问题时，引擎会变得更加准确。在每次计划的扫描中，它都会审查自上次扫描以来您对问题采取的操作，并将每一项操作转化为环境的[agent overview](/langsmith/engine-setup#give-context-on-your-agent)的**用户首选项**部分中的一般规则。稍后的扫描使用这些规则来决定标记什么以及如何确定其优先级。
 
 引擎从这些操作中学习，包括您给出的任何原因：
 
@@ -84,7 +84,7 @@ flowchart LR
 * **阅读**您在安装应用程序时选择的存储库。
 * **从它创建的修复分支中打开拉取请求**。
 
-在 GitLab 上，引擎充当工作区管理员连接其访问令牌的帐户，通常是专用服务帐户。引擎在帐户角色的权限内读取帐户所属的项目，推送修复分支并打开合并请求。引擎永远不会合并拉取或合并请求。它提出的每项更改都会经过您的审查和分支保护规则。您可以随时通过卸载 GitHub 应用程序或断开 GitLab 来撤销访问权限。有关令牌生命周期、沙箱和保留，请参阅引擎安全性的 [GitHub](/langsmith/engine-security#github-integration) 和 [GitLab](/langsmith/engine-security#gitlab-integration) 部分。要连接存储库，请参阅[Connect Engine to your repository](/langsmith/engine-repositories)。
+在 GitLab 上，引擎充当工作区管理员连接其访问令牌的帐户，通常是专用服务帐户。引擎在帐户角色的权限内读取帐户所属的项目，推送修复分支并打开合并请求。引擎永远不会合并拉取或合并请求。它提出的每项更改都会经过您的审查和分支保护规则。您可以随时通过卸载 GitHub 应用程序或断开 GitLab 来撤销访问权限。有关令牌生命周期、沙箱和保留的信息，请参阅引擎安全性的 [GitHub](/langsmith/engine-security#github-integration) 和 [GitLab](/langsmith/engine-security#gitlab-integration) 部分。要连接存储库，请参阅[Connect Engine to your repository](/langsmith/engine-repositories)。
 
 ## 管理引擎成本
 
@@ -98,11 +98,11 @@ flowchart LR
 
 ### 设置分析级别
 
-分析级别控制引擎分析的项目跟踪数量，以及它使用的 LSU 数量。 [turn on Engine for a project](/langsmith/engine-setup#turn-on-engine-for-a-tracing-project)时选择它，稍后在[**Engine settings**](/langsmith/engine-setup#configure-engine)面板中的**分析级别**下更改：
+分析级别控制引擎分析代理环境跟踪的数量，以及它使用的 LSU 数量。 [turn on Engine for an environment](/langsmith/engine-setup#turn-on-engine-for-an-agent-environment)时选择它，稍后在[**Engine settings**](/langsmith/engine-setup#configure-engine)面板中的**分析级别**下更改：
 
 * **减少**：以更低的成本监控更少的跟踪。
 * **标准**（默认）：分析更多符合条件的轨迹以获得更全面的覆盖范围。
-* **扩展**：最大程度地覆盖大容量项目。仅适用于具有足够跟踪量的项目。
+* **扩展**：高容量环境的最大覆盖范围。仅适用于具有足够跟踪量的环境。
 
 设置对话框显示估计的每月成本范围，该范围随您选择的级别而更新。
 
@@ -118,7 +118,7 @@ flowchart LR
 * **组织范围限制**：选择**默认**、**无限制**或自定义上限。在管理员选择之前，默认情况下适用（每月 750 LSU，750 美元），因此即使没有人设置限制，引擎支出也是有上限的。 **引擎**设置页面命名强制限制及其来源。
 * **代理环境限制**：将弹出框的字段留空表示没有限制。使用 **删除限制** 清除您之前设置的上限。
 
-要停止项目或整个组织的 Engine，请参阅 [Pause Engine or delete its issues](/langsmith/engine-setup#pause-engine-or-delete-its-issues)。要监控使用情况，您可以在 **设置** 中的 **引擎** 页面上查看组织的每月 LSU 支出，或在其 [**Engine settings**](/langsmith/engine-setup#configure-engine) 面板中查看代理环境的支出。
+要停止代理环境或整个组织的引擎，请参阅[Pause Engine or delete its issues](/langsmith/engine-setup#pause-engine-or-delete-its-issues)。要监控使用情况，您可以在 **设置** 中的 **引擎** 页面上查看组织的每月 LSU 支出，或在其 [**Engine settings**](/langsmith/engine-setup#configure-engine) 面板中查看代理环境的支出。
 
 对于离线自托管部署，支出报告和限制执行有所不同。参见[Air-gapped installations](/langsmith/engine-self-hosted#air-gapped-installations)。
 
@@ -149,6 +149,6 @@ flowchart LR
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/engine.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

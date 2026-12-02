@@ -15,7 +15,7 @@ Use the Model Context Protocol (MCP) server to let language models fetch convers
 > <table>
 >   <thead>
 >     <tr>
->       <th>Region</th>
+>       <th>LangSmith region</th>
 >
 >       <th>
 >         URL
@@ -65,7 +65,7 @@ Use the Model Context Protocol (MCP) server to let language models fetch convers
 >
 > Self-hosted endpoint: `https://<your-langsmith-host>/api/mcp`.
 >
-> It exposes the same tool surface as the standalone server documented on this page, with no separate deployment. Interactive clients authenticate via OAuth 2.1 with dynamic client registration, and programmatic clients can send a LangSmith API key in the `X-Api-Key` header.
+> It includes the tools documented on this page, with no separate deployment. Additional tools depend on the installed release. Check the server's MCP `tools/list` response for available names and schemas. Interactive clients authenticate via OAuth 2.1 with dynamic client registration, and programmatic clients can send a LangSmith API key in the `X-Api-Key` header.
 >
 > The standalone server documented below remains the supported path for self-hosted deployments on versions earlier than v0.16 and for users who prefer running the server themselves.
 

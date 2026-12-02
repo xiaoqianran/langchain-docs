@@ -120,11 +120,11 @@ CI/CD 管道使用 GitHub Actions 以及 [Control Plane API](/langsmith/api-ref-
   >
   > 测试代理在多个交互中维护上下文的对话流。这对于处理后续问题、澄清或与用户进行扩展对话的代理至关重要。
 
-  具体测试方法请参见[LangGraph testing documentation](/oss/python/langgraph/test)，离线评估的全面概述请参见[evaluation approaches guide](/langsmith/evaluation-approaches)。
+  有关具体测试方法，请参阅[LangGraph testing documentation](/oss/python/langgraph/test)，有关离线评估的全面概述，请参阅[evaluation approaches guide](/langsmith/evaluation-approaches)。
 
 ### 先决条件
 
-在设置 CI/CD 管道之前，请确保您拥有：* 一个人工智能代理应用程序（在本例中使用[LangGraph](/oss/python/langgraph/overview)构建）
+在设置 CI/CD 管道之前，请确保您拥有：* 人工智能代理应用程序（在本例中使用[LangGraph](/oss/python/langgraph/overview)构建）
 *一个[LangSmith account](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cicd-pipeline-example)
 * 部署代理和检索实验结果需要[LangSmith API key](/langsmith/create-account-api-key)
 * 在存储库机密中配置的特定于项目的环境变量（例如，LLM 模型 API 密钥、向量存储凭据、数据库连接）
@@ -326,7 +326,7 @@ export REDIS_URI_CUSTOM="redis://host:6379/0"
 <table>
   <thead>
     <tr>
-      <th>地区</th>
+      <th>LangSmith地区</th>
 
       <th>
         网址
@@ -383,7 +383,7 @@ export REDIS_URI_CUSTOM="redis://host:6379/0"
 <table>
   <thead>
     <tr>
-      <th>地区</th>
+      <th>LangSmith地区</th>
 
       <th>
         网址
@@ -422,12 +422,12 @@ export REDIS_URI_CUSTOM="redis://host:6379/0"
       <td>
         `https://aws.api.host.langchain.com`
       </td>
-    </tr>
-
-    <tr><td>Azure US</td>
+    </tr><tr><td>Azure US</td>
     <td>`https://azure.api.host.langchain.com`</td></tr>
   </tbody>
-</table>对于自托管 LangSmith 实例，请使用 `http(s)://<langsmith-url>/api-host`，其中 `<langsmith-url>` 是您的自托管实例 URL。
+</table>
+
+对于自托管 LangSmith 实例，请使用 `http(s)://<langsmith-url>/api-host`，其中 `<langsmith-url>` 是您的自托管实例 URL。
 
 ***
 

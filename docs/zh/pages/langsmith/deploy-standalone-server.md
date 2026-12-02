@@ -77,15 +77,17 @@
 
 使用此[Helm chart](https://github.com/langchain-ai/helm/blob/main/charts/langgraph-cloud/README.md)将代理服务器部署到 Kubernetes 集群。这是生产独立服务器部署的推荐设置。
 
+默认情况下，该图表还会在您的集群中安装 PostgreSQL 和 Redis。仅将这些捆绑实例用于开发和测试。在生产中，将`postgres.external.enabled`和`redis.external.enabled`设置为`true`并连接外部实例。图表自述文件描述了连接设置。
+
+该图表默认不启用 API 身份验证。在将服务器暴露在受信任网络之外之前，请配置 [authentication](/langsmith/auth) 和 TLS。
+
 Helm 图表 (v0.2.6+) 支持使用捆绑实例（开发/测试）或外部部署（生产）进行 MongoDB 检查点。在您的值文件中设置 `mongo.enabled: true`。有关完整配置详细信息，请参阅[Configure checkpointer backend](/langsmith/configure-checkpointer#deploy-by-environment)。
 
 ## 码头工人
 
 > [!警告]
 >
-> 此 Docker 示例适用于本地开发和测试。对于生产，请使用 Kubernetes 部署。
-
-运行以下`docker`命令：
+> 此 Docker 示例适用于本地开发和测试。对于生产，请使用 Kubernetes 部署。运行以下`docker`命令：
 
 ```shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 docker run \
@@ -103,9 +105,11 @@ docker run \
 >
 > 并且您应该为 `REDIS_URI`、`DATABASE_URI` 和 `LANGSMITH_API_KEY` 提供适当的值。
 >
-> * 如果您的应用程序需要额外的环境变量，您可以通过类似的方式传递它们。
+> * 如果您的应用程序需要额外的环境变量，您可以以类似的方式传递它们。
 
-## Docker 组合> [!警告]
+## Docker 组合
+
+> [!警告]
 >
 > 此 Docker Compose 示例适用于本地开发和测试。对于生产，请使用 Kubernetes 部署。
 
@@ -160,7 +164,7 @@ services:
 
 > [手风琴] 使用 MongoDB 检查点
 >
-> 要在 MongoDB 而不是 PostgreSQL 中存储检查点，请添加 MongoDB 服务并配置检查点后端。在 `langgraph.json` 中将后端设置为 `"mongo"` 或使用 `LS_DEFAULT_CHECKPOINTER_BACKEND` 环境变量。所有其他服务器数据仍然需要 PostgreSQL。
+> 要在 MongoDB 而不是 PostgreSQL 中存储检查点，请添加 MongoDB 服务并配置检查点后端。将 `langgraph.json` 中的后端设置为 `"mongo"` 或使用 `LS_DEFAULT_CHECKPOINTER_BACKEND` 环境变量。所有其他服务器数据仍然需要 PostgreSQL。
 >
 > ```yml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > volumes:
@@ -228,7 +232,7 @@ services:
 >
 > 有关 MongoDB 配置选项的更多详细信息，请参阅[Configure checkpointer backend](/langsmith/configure-checkpointer)。
 
-这将在端口 `8123` 上启动代理服务器（如果需要，请更改 `langgraph-api` 中的端口映射）。测试应用程序是否健康：
+这将在端口 `8123` 上启动代理服务器（如果需要，更改`langgraph-api` 中的端口映射）。测试应用程序是否健康：
 
 ```shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request GET --url 0.0.0.0:8123/ok
@@ -238,13 +242,13 @@ curl --request GET --url 0.0.0.0:8123/ok
 
 ```shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {"ok":true}
-```
+```## 使用 LangSmith API 密钥验证请求
 
-## 使用 LangSmith API 密钥验证请求
+默认情况下，独立代理服务器不对传入请求进行身份验证。您可以将其配置为每个请求都需要 LangSmith API 密钥。
 
-默认情况下，独立代理服务器不对传入请求进行身份验证。您可以将其配置为每个请求都需要 LangSmith API 密钥。> [!注意]
+> [!注意]
 >
-> 如果 `langgraph.json` 在 `auth` 中定义了 [custom authentication](/langsmith/custom-auth) 处理程序，则该处理程序将验证请求而不是此配置。然后，服务器仅检查 Studio 请求的 LangSmith API 密钥，或者当 `auth.allow_langsmith_api_keys` 为 `true` 时检查没有 `Authorization` 标头的请求。有关更多信息，请参阅[Set up custom auth](/langsmith/set-up-custom-auth)。
+> 如果 `langgraph.json` 在 `auth` 中定义了 [custom authentication](/langsmith/custom-auth) 处理程序，则该处理程序将验证请求而不是此配置。然后，服务器仅检查 Studio 请求的 LangSmith API 密钥，或者当 `auth.allow_langsmith_api_keys` 为 `true` 时检查没有 `Authorization` 标头的请求。欲了解更多信息，请参阅[Set up custom auth](/langsmith/set-up-custom-auth)。
 
 使用[Helm chart](#kubernetes)，设置这些值：
 
@@ -262,8 +266,8 @@ config:
 * **`LANGSMITH_AUTH_ENDPOINT`** (`auth.langSmithAuthEndpoint`)：用于验证您所在区域或实例的密钥的 LangSmith API URL。例如，`https://api.smith.langchain.com` 或 `https://eu.api.smith.langchain.com`。对于 [self-hosted LangSmith](/langsmith/self-hosted)，请使用实例的 API URL，以 `/api/v1` 结尾。
 * **`LANGSMITH_TENANT_ID`** (`auth.langSmithTenantId`)：服务器接受其API密钥的[workspace](/langsmith/administration-overview#workspaces)的ID。
 
-调用者在 `X-Api-Key` 标头中发送其 LangSmith API 密钥。对于每个请求，服务器都会要求 LangSmith 验证密钥，然后检查该密钥是否属于 `LANGSMITH_TENANT_ID` 中的工作空间：* **工作区的任何密钥都可以**：调用者的密钥不需要是服务器自己的`LANGSMITH_API_KEY`。接受同一工作区的个人访问令牌或服务密钥。
-* **未检查密钥的角色**：服务器接受工作区的有效密钥，无论其 [workspace role](/langsmith/rbac#workspace-roles) 是什么，包括工作区查看器。服务器不会接收角色，因此无法限制调用者的行为：使用 LangSmith 密钥进行身份验证的调用者仅携带其 LangSmith 用户 ID 和 `authenticated` 权限。要控制每个调用者的访问，请将 LangSmith 密钥身份验证替换为颁发您自己的凭据的自定义身份验证。
+调用者在 `X-Api-Key` 标头中发送其 LangSmith API 密钥。对于每个请求，服务器都会要求 LangSmith 验证密钥，然后检查该密钥是否属于 `LANGSMITH_TENANT_ID` 中的工作区：* **工作区的任何密钥都有效**：调用者的密钥不需要是服务器自己的`LANGSMITH_API_KEY`。接受同一工作区的个人访问令牌或服务密钥。
+* **未检查密钥的角色**：服务器接受工作区的有效密钥，无论其[workspace role](/langsmith/rbac#workspace-roles)如何，包括工作区查看器。服务器不会接收角色，因此无法限制调用者的行为：使用 LangSmith 密钥进行身份验证的调用者仅携带其 LangSmith 用户 ID 和 `authenticated` 权限。要控制每个调用者的访问，请将 LangSmith 密钥身份验证替换为颁发您自己的凭据的自定义身份验证。
 * **其他工作区的密钥被拒绝**：服务器拒绝具有 `Invalid tenant ID` 的不同工作区的有效密钥。有权访问多个工作区的密钥将解析为其默认工作区。要将其与另一个工作区中的服务器一起使用，请在 `X-Tenant-Id` 标头中发送该工作区的 ID。
 * **跟踪密钥被拒绝**：[tracing key](/langsmith/create-account-api-key#tracing-keys)只能发送跟踪，因此服务器用`Forbidden`拒绝它。
 * **验证结果被缓存**：服务器将每个成功的验证缓存最多 60 秒，因此已撤销的密钥最多可以继续工作一分钟。

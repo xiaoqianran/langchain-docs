@@ -761,7 +761,7 @@ result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e99cc93b-774e-487e-a8c3-9d1cc544f972/r)
+> [card] [View example trace](https://smith.langchain.com/public/54f889de-9282-4a2e-931b-6c403472b83d/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -988,7 +988,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/244a3b07-ca93-427b-9957-951b014454fb/r)
+> [card] [View example trace](https://smith.langchain.com/public/a53e639a-85da-47c8-bf27-5bcdb2e53896/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1027,7 +1027,7 @@ for await (const snapshot of stream.values) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/4e0527e9-935e-4c1a-89bf-e7192be7d801/r)
+> [card] [View example trace](https://smith.langchain.com/public/4e127a43-f7df-4552-a616-917d6013dac1/r)
 >
 > Open a public LangSmith run for this example.
 

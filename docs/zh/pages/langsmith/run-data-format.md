@@ -32,7 +32,7 @@ LangSmith 将每个 [run](/langsmith/observability-concepts) 存储为结构化�
 | **`total_cost`** |小数 |与处理运行相关的总成本。 |
 | **`prompt_cost`** |小数 |与运行的提示部分相关的成本。 |
 | **`completion_cost`** |小数 |与完成运行相关的成本。 || **`first_token_time`** |日期时间 |生成模型输出的第一个标记的时间。仅适用于使用 `run_type="llm"` 并启用流式传输的运行。 |
-| **`session_id`** |字符串|运行的会话标识符，也称为跟踪项目 ID。 |
+| **`session_id`** |字符串|运行的会话标识符：其代理环境的`tracer_session_id`，或实验 ID。 |
 | **`in_dataset`** |布尔 |指示运行是否包含在数据集中。 |
 | **`parent_run_id`** | UUID |父运行的唯一标识符。 |
 | `execution_order`（已弃用）|整数 |此运行在跟踪中执行的顺序。 |
@@ -99,7 +99,7 @@ LangSmith 将每个 [run](/langsmith/observability-concepts) 存储为结构化�
 
 ## 运行类型`run_type` 字段标识跨度代表的操作类型。 LangSmith 使用它在跟踪 UI 中应用适当的渲染并启用特定于类型的功能。
 
-|运行类型|描述 |
+|运行类型 |描述 |
 | - | - |
 | `chain` |步骤的序列或组合。 |
 | `llm` |对语言模型的调用。 |
@@ -109,7 +109,7 @@ LangSmith 将每个 [run](/langsmith/observability-concepts) 存储为结构化�
 | `retriever` |获取相关文档或上下文的查找。 |
 | `parser` |将原始模型输出转换为结构化格式的输出解析器。 |
 
-使用 [⟦T68⟧](/langsmith/annotate-code#use-%40traceable-%2F-traceable) 或 [⟦T69⟧](/langsmith/annotate-code#use-the-runtree-api) 进行检测时设置 [⟦T67⟧](https://reference.langchain.com/python/langsmith/schemas/RunBase/run_type)：
+使用 [⟦T69⟧](/langsmith/annotate-code#use-%40traceable-%2F-traceable) 或 [⟦T70⟧](/langsmith/annotate-code#use-the-runtree-api) 进行检测时设置 [⟦T68⟧](https://reference.langchain.com/python/langsmith/schemas/RunBase/run_type)：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import traceable
@@ -135,7 +135,7 @@ const myTool = traceable(
 * [Log LLM calls](/langsmith/log-llm-trace)
 * [Log retriever traces](/langsmith/log-retriever-trace)
 
-## 什么是`dotted_order`？
+## `dotted_order` 是什么？
 
 运行的点分顺序是一个可排序的键，它完全指定其在跟踪层次结构中的位置。
 
@@ -165,7 +165,7 @@ child	run_id=a8024e23-5b82-47fd-970e-f6a5ba3f5097	trace_id=0e01bf50-474d-4536-81
 grandchild	run_id=0ec6b845-18b9-4aa1-8f1b-6ba3f9fdefd6	trace_id=0e01bf50-474d-4536-810f-67d3ee7ea3e7  parent_run_id=a8024e23-5b82-47fd-970e-f6a5ba3f5097	dotted_order=20240919T171648521691Z0e01bf50-474d-4536-810f-67d3ee7ea3e7.20240919T171648523407Za8024e23-5b82-47fd-970e-f6a5ba3f5097.20240919T171648523563Z0ec6b845-18b9-4aa1-8f1b-6ba3f9fdefd6
 ```
 
-注意一些不变量：* `id` 等于点分顺序的最后 36 个字符（最后 `'Z'` 之后的后缀）。例如，请参阅孙子中的`0ec6b845-18b9-4aa1-8f1b-6ba3f9fdefd6`。
+注意一些不变量：* `id` 等于点分顺序的最后 36 个字符（最后的 `'Z'` 之后的后缀）。例如，请参见孙子中的`0ec6b845-18b9-4aa1-8f1b-6ba3f9fdefd6`。
 * `trace_id` 等于点顺序中的第一个 UUID（即 `dotted_order.split('.')[0].split('Z')[1]`）
 * 如果`parent_run_id`存在，则为点分顺序倒数第二个UUID。例如，请参见孙子中的`a8024e23-5b82-47fd-970e-f6a5ba3f5097`。
 * 如果您在点上分割`dotted_order`，则每个段的格式为 (`<run_start_time>Z<run_id>`)
