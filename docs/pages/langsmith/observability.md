@@ -10,6 +10,10 @@ LangSmith Observability provides full visibility into your LLM application: from
 
 LangSmith works with many frameworks and providers. Browse [available integrations](/langsmith/integrations) to connect your stack including OpenAI, Anthropic, CrewAI, Vercel AI SDK, Pydantic AI, and more.
 
+> [!TIP]
+>
+> The [`langchain-agent-tracing`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) skill helps your coding agent add, fix, and review LangSmith tracing. To install it, see [LangSmith skills](/langsmith/skills).
+
 ## Get started
 
 **1. Create an account**

@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Sandboxes | https://docs.langchain.com/oss/javascript/deepagents/sandboxes -->
 
-# 沙盒
+# 沙箱
 
 在具有沙箱后端的隔离环境中执行代码
 
@@ -88,7 +88,7 @@ try {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/03e69e44-9e7b-4561-93cd-eb94f95f05af/r)
+> [卡][View example trace](https://smith.langchain.com/public/b6d78ad3-6742-4840-ba4c-21d2863da079/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!提示]
 >
@@ -558,7 +558,7 @@ try {
 } finally {
   await client.deleteSandbox(lsSandbox.name);
 }
-```> [卡][View example trace](https://smith.langchain.com/public/c57d7b8e-be63-408b-bbab-b41d910feefe/r)
+```> [卡][View example trace](https://smith.langchain.com/public/34adc19c-1e09-4590-88e4-1d0db5e76e2e/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -727,7 +727,7 @@ for (const result of results) {
 ### 一般最佳实践
 
 * 在应用程序中对沙箱输出进行操作之前先检查它们
-* 在不需要时阻止沙盒网络访问
+* 在不需要时阻止沙箱网络访问
 * 使用[middleware](/oss/javascript/langchain/middleware)过滤或编辑工具输出中的敏感模式
 * 将沙箱内产生的所有内容视为不可信输入
 

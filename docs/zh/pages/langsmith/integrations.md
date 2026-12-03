@@ -58,7 +58,7 @@ OpenAI兼容API
 
 [Open](/langsmith/trace-with-openai-compatible)
 
-**使用LangChain？** LangChain为100+LLM提供者提供了统一的接口，允许您通过设置环境变量在模型之间切换。 [Initialize a model](/oss/python/langchain/models#initialize-a-model)和LangSmith将自动追踪您的代理。
+**使用LangChain？** LangChain为100+LLM提供者提供了统一的接口，允许您通过设置环境变量来切换模型。 [Initialize a model](/oss/python/langchain/models#initialize-a-model)和LangSmith将自动追踪您的代理。
 
 ## 代理框架
 
@@ -115,6 +115,8 @@ LangGraph
 马斯特拉
 
 [Open](/langsmith/trace-with-mastra)
+
+[MCP](/langsmith/trace-with-mcp)
 
 ![](https://mintcdn.com/langchain-5e9cc07a/ZPKed1feKJ8F6LVo/images/providers/light/microsoft.svg?fit=max\&auto=format\&n=ZPKed1feKJ8F6LVo\&q=85\&s=9189910834f230f7f94115d88e7ec4bf)
 
@@ -238,7 +240,7 @@ VS 代码副驾驶
 
 [Open](/langsmith/trace-with-vscode-copilot)
 
-这些编码代理集成遵循共享的[metadata contract](/langsmith/coding-agent-metadata-contract)，该[metadata contract](/langsmith/coding-agent-metadata-contract)标准化了它们发出的跟踪字段。
+这些编码代理集成遵循共享的[metadata contract](/langsmith/coding-agent-metadata-contract)，标准化它们发出的跟踪字段。
 
 ## 生产力
 

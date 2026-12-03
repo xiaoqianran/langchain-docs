@@ -58,17 +58,17 @@ bunx mda --version
 ```text .env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 LANGSMITH_API_KEY=<LANGSMITH_API_KEY>
 OPENAI_API_KEY=<OPENAI_API_KEY>
-```要使用组织范围的密钥进行部署，请设置 `LANGSMITH_WORKSPACE_ID` 或将 `--workspace-id` 传递给 `mda deploy`。
+```To deploy with an organization-scoped key, set `LANGSMITH_WORKSPACE_ID` or pass `--workspace-id` to `mda deploy`.
 
-LangSmith API 密钥对部署进行身份验证。代理的模型提供者在运行时也需要凭据。在 `.env` 中设置提供程序密钥，将其导出到 shell 中，或将其配置为 LangSmith 工作区密钥。例如，`openai:gpt-6.1-sol`需要`OPENAI_API_KEY`。
+LangSmith API 密钥对部署进行身份验证。代理的模型提供者在运行时也需要凭据。 Set the provider key in `.env`, export it in your shell, or configure it as a LangSmith workspace secret.例如，`openai:gpt-6.1-sol`需要`OPENAI_API_KEY`。
 
 `mda deploy` 转发非保留的 `.env` 条目，例如 `OPENAI_API_KEY`、MCP 令牌和自定义工具凭证，作为托管部署机密。保留的平台变量（包括 `LANGSMITH_API_KEY`、`LANGGRAPH_HOST_API_KEY`、`LANGCHAIN_API_KEY` 和 `LANGSMITH_WORKSPACE_ID`）用于 CLI 身份验证和部署路由，但不会作为用户管理的部署机密上传。
 
-## 命令概述|命令 |使用 |
+## 命令概述|命令 |使用|
 | - | - |
 | `mda --help` |显示 CLI 帮助。 |
 | `mda --version` |显示已安装的 CLI 版本。 |
-| `mda init <name>` |搭建一个 TypeScript 托管的 Deep Agents 项目。 |
+| `mda init <name>` |搭建 TypeScript 托管的 Deep Agents 项目。 |
 | `mda build [path]` |将项目编译为托管 LangGraph 应用程序，无需部署。 |
 | `mda evals …` |初始化 Harbor 工作区并继续在编码代理中进行评估创作。 |
 | `mda dev [path]` |编译一个项目并在本地LangGraph开发服务器上运行。 |
@@ -77,7 +77,7 @@ LangSmith API 密钥对部署进行身份验证。代理的模型提供者在运
 | `mda deploy [path]` |编译、同步 Context Hub 上下文、上传并部署到 LangSmith。 |
 | `mda pull [path]` |将说明和技能从 Context Hub 提取到本地项目中。 |
 | `mda channels init slack` |将 Slack 通道声明添加到当前项目。 |
-| `mda channels setup [channel]` |为已部署的代理设置项目通道，而无需部署。 |
+| `mda channels setup [channel]` |为已部署的代理设置项目通道，而无需进行部署。 |
 | `mda logs [path]` |已部署代理的尾部代理服务器日志。 |
 | `mda delete [path]` / `mda destroy [path]` |删除已部署的代理及其创建的LangSmith资源。 |
 
@@ -95,7 +95,7 @@ pnpm dlx managed-deepagents init my-agent
 
 ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 bunx managed-deepagents init my-agent
-```|参数或标志 |使用 |
+```|参数或标志 |使用|
 | - | - |
 | `name` |所需的项目目录名称。如果目标已存在，则该命令失败。 |
 | `--instructions TEXT` |系统提示写入`instructions.md`。 |
@@ -131,11 +131,11 @@ bunx managed-deepagents init my-agent --channel slack
 | `.env` |部署身份验证和运行时机密。不要泄露真正的秘密。 |
 | `.gitignore` |忽略 `.env`、`.env.*`、`.mda/` 和依赖项缓存。 |
 
-评估任务是选择性加入的，不是由 `mda init` 创建的。从项目根运行`mda evals init -i`来初始化Harbor工作区，并继续使用`eval-engineering`技能在编码代理中。
+评估任务是选择性加入的，不是由 `mda init` 创建的。从项目根运行`mda evals init -i`来初始化Harbor工作区，并继续使用`langchain-eval-engineering`技能在编码代理中。
 
 ## 初始化 Slack 通道
 
-从现有托管深度代理项目的根运行以下命令：
+从现有托管深度代理项目的根目录运行以下命令：
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx mda channels init slack
@@ -165,14 +165,14 @@ pnpm exec mda build
 
 ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 bunx mda build
-```|参数或标志 |使用 |
+```|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `--out OUT` |已编译应用程序的输出目录。默认为`<path>/.mda/build`。该目录在构建之前被清空，因此它必须丢失、为空或者是先前构建写入的目录。 |
 
 ## 评估项目
 
-使用`mda evals init`初始化Harbor工作区。使用交互式切换，通过编码代理和 `eval-engineering` 技能来开发完整的任务。
+使用`mda evals init`初始化Harbor工作区。使用交互式切换，通过编码代理和 `langchain-eval-engineering` 技能来开发完整的任务。
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx mda evals init -i
@@ -186,12 +186,12 @@ pnpm exec mda evals init -i
 bunx mda evals init -i
 ```
 
-|命令或标志|使用 |
+|命令或标志 |使用|
 | - | - |
 | `mda evals init` |缺失时创建`evals/harbor-job.json`，并在`.mda/evals/`下生成Harbor适配器和运行时设置。从项目根运行此命令。 |
 | `-i`、`--interactive` |使用 eval-engineering 提示启动检测到的编码代理，或复制另一个代理的提示。 |
 
-切换要求编码代理安装`eval-engineering`技能，检查托管代理，并在`evals/<task>/`下编写完整的Harbor任务。它还包括加载 MDA 作业插件和 LangSmith 插件的固定 Harbor 命令。
+切换要求编码代理安装`eval-engineering`技能，将其指向`langchain-eval-engineering`，然后检查托管代理并在`evals/<task>/`下编写完整的Harbor任务。它还包括加载 MDA 作业插件和 LangSmith 插件的固定 Harbor 命令。
 
 `mda evals compile`是Harbor作业插件使用的内部命令。该插件在 Harbor 作业启动时运行它，因此您无需单独编译 eval 工件。有关工作流程指南，请参阅[Evals](/langsmith/javascript/managed-deep-agents-evals)。
 
@@ -211,7 +211,7 @@ pnpm exec mda dev
 bunx mda dev
 ```
 
-|参数或标志 |使用 |
+|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `--port PORT` |将端口转发到 LangGraph 开发服务器。 |
@@ -244,19 +244,19 @@ pnpm exec mda chat
 bunx mda chat
 ```
 
-|参数或标志 |使用 |
+|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--url URL` |要使用的代理服务器 URL，而不是本地 URL。必须是本地开发服务器或到其中之一的隧道，因为 `mda chat` 不发送凭据。 |
+| `--url URL` |要使用的代理服务器 URL，而不是本地 URL。必须是本地开发服务器或通往其中的隧道，因为 `mda chat` 不发送凭据。 |
 | `--assistant ID` |助理 ID。默认为上演的`mda dev`，然后是特工`name`。 |
 | `-t`、`--thread ID` |继续现有线程。 |
 | `--env-file PATH` |当`mda chat`启动开发服务器时，从此文件而不是项目`.env`读取环境变量。需要 `mda` 0.10.0 或更高版本。 |
 
 ## 管理连接
 
-连接将托管深度代理链接到外部服务。该凭证位于 LangSmith 工作区中，因此无需重新部署即可轮换，并且用户拥有的连接可解析呼叫代理的人员的凭证。工具和 MCP 连接器在运行时使用 `connections.get(...)` 解析连接。以三种模式之一创建连接：不透明机密（固定 API 密钥）、常规 OAuth（来自目录或自定义端点的 BYOT 应用程序）或 MCP OAuth（从 MCP 服务器 URL 发现并注册）。使用 `mda connections` 管理当前工作区中的这些凭据。
+连接将托管深度代理链接到外部服务。该凭证位于 LangSmith 工作区中，因此无需重新部署即可轮换，并且用户拥有的连接可解析调用代理的人员的凭证。工具和 MCP 连接器在运行时使用 `connections.get(...)` 解析连接。以三种模式之一创建连接：不透明机密（固定 API 密钥）、常规 OAuth（来自目录或自定义端点的 BYOT 应用程序）或 MCP OAuth（从 MCP 服务器 URL 发现并注册）。使用 `mda connections` 管理当前工作区中的这些凭据。
 
-|命令 |使用 |
+|命令 |使用|
 | - | - |
 | `mda connections catalog` |列出具有预配置 OAuth 设置的服务。 |
 | `mda connections create <slug>` |创建不透明机密、常规 OAuth 或 MCP OAuth 连接。 |
@@ -292,7 +292,7 @@ pnpm exec mda connections create organization-tavily --secret-from-env TAVILY_AP
 bunx mda connections create organization-tavily --secret-from-env TAVILY_API_KEY
 ```
 
-以下标志控制连接创建：|旗帜|使用 |
+以下标志控制连接创建：|旗帜|使用|
 | - | - |
 | `--project PATH` |设置项目目录。默认为当前目录。 |
 | `--workspace-id WORKSPACE_ID` |覆盖`LANGSMITH_WORKSPACE_ID`。 |
@@ -300,7 +300,7 @@ bunx mda connections create organization-tavily --secret-from-env TAVILY_API_KEY
 | `--secret-from-env VAR` |从 shell 或项目 `.env` 读取固定值或 OAuth 客户端密钥。 |
 | `--secret-from-file PATH` |从文件中读取固定值或 OAuth 客户端密钥。 |
 | `--oauth SERVICE` |使用 `mda connections catalog` 中服务的预配置设置。 |
-| `--grant-type GRANT` |将 OAuth 授予设置为 `authorization_code` 或 `client_credentials`。默认为`authorization_code`。 |
+| `--grant-type GRANT` |将 OAuth 授权设置为 `authorization_code` 或 `client_credentials`。默认为`authorization_code`。 |
 | `--client-id CLIENT_ID` |设置 OAuth 客户端 ID。 |
 | `--auth-method METHOD` |将令牌端点方法设置为`client_secret_basic`、`client_secret_post`或`none`。 |
 | `--scope SCOPE` |替换提供者的默认范围。对每个范围重复此操作。 |
@@ -333,10 +333,10 @@ pnpm exec mda deploy
 
 ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 bunx mda deploy
-```|参数或标志 |使用 |
+```|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--name NAME` |代理服务器名称。默认为`defineDeepAgent` 的代理`name`。 |
+| `--name NAME` |代理服务器名称。默认为 `defineDeepAgent` 的代理`name`。 |
 | `--agent-server-type serverless\|dedicated` |创建代理服务器时的代理服务器类型。默认为`serverless`。 |
 | `--workspace-id WORKSPACE_ID` |要部署到的工作区 ID。覆盖`LANGSMITH_WORKSPACE_ID`。 |
 | `--context-strategy overwrite\|keep-hub` |解决自上次同步以来 Hub 中的 `instructions.md` 或 `skills/` 发生更改时的 Context Hub 冲突。在非交互式 shell 中需要。参见[Context Hub](/langsmith/javascript/managed-deep-agents-context-hub#source-of-truth)。 |
@@ -345,14 +345,14 @@ bunx mda deploy
 Python 和 JavaScript 包使用相同的 `mda` CLI。它接受 `--deployment-type` 作为 `--agent-server-type` 的隐藏兼容性别名。旧版本可能需要旧拼写。检查 `mda deploy --help` 您安装的版本支持的标志。
 
 部署运行以下步骤：1. 验证项目目录并加载代理条目文件。
-2. 解析 LangSmith API 密钥和可选工作区 ID。
+2. 解析LangSmith API 密钥和可选工作区 ID。
 3. 收集非保留的 `.env` 值作为托管部署机密。
 4. 验证模型提供程序 API 密钥可从 `.env`、shell 环境或 LangSmith 工作区机密获取。
 5. 将部署拥有的上下文同步到 Context Hub。
 6. 将项目编译为`.mda/build`并提取可选的`schedules/`和`channels/`声明。
 7. 按名称创建或查找 LangSmith 托管部署。
 8. 归档构建、上传并触发远程构建。
-9. 轮询修订版，直到达到`DEPLOYED`，除非设置了`--no-wait`。
+9. 轮询修订版本，直到达到 `DEPLOYED`，除非设置了 `--no-wait`。
 10. 协调计划的托管 LangSmith cron 作业，除非设置了 `--no-wait`。
 11. 配置已声明的 Slack 通道。如果需要 Slack 授权或工作区批准，请显示操作并在完成后继续。
 
@@ -360,7 +360,7 @@ Python 和 JavaScript 包使用相同的 `mda` CLI。它接受 `--deployment-typ
 
 成功后，CLI 将打印 LangSmith 部署仪表板 URL。有关秘密路由和部署技巧，请参阅[Deploy an agent](/langsmith/javascript/managed-deep-agents-deploy)。
 
-## 从LangSmith提取上下文使用 `mda pull` 将 `instructions.md` 和 `skills/` 从已部署代理的 [Context Hub](/langsmith/javascript/managed-deep-agents-context-hub) 条目复制到本地项目中。当有人在LangSmith中编辑代理的指令或技能并且您希望在本地项目中进行这些更改后使用它。
+## 从LangSmith提取上下文使用 `mda pull` 将 `instructions.md` 和 `skills/` 从已部署代理的 [Context Hub](/langsmith/javascript/managed-deep-agents-context-hub) 条目复制到本地项目中。当有人在 LangSmith 中编辑代理的指令或技能并且您希望在本地项目中进行这些更改后使用它。
 
 > [!注意]
 >
@@ -380,7 +380,7 @@ bunx mda pull --dry-run
 
 `mda pull` 列出它添加、覆盖或删除的每个文件，然后在更改文件之前进行询问。它不会更改代理代码或内存，并且不会进行远程写入。
 
-|参数或标志 |使用 |
+|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `-n`、`--name NAME` |部署名称。默认为代理`name`。 |
@@ -412,13 +412,13 @@ bunx mda channels setup
 
 在终端中，该命令询问要设置哪些通道。没有终端，或者有`--json`，它只报告每个通道的状态。除非每个通道都已设置，否则它会以非零值退出。
 
-|参数或标志 |使用 |
+|参数或标志 |使用|
 | - | - |
 | `channel` |要设置的频道，如`slack`。默认为项目中的每个通道。 |
 | `-n`、`--name NAME` |部署名称。默认为代理`name`。 |
 | `--json` |将每个通道的状态打印为 JSON。不设置任何东西。 |
 | `--workspace-id ID` |部署的工作区。覆盖`LANGSMITH_WORKSPACE_ID`。 |
-| `--agent-environment ENV` |目标代理环境。默认为 `.env` 中的 `LANGSMITH_AGENT_ENVIRONMENT`。 |
+| `--agent-environment ENV` |目标代理环境。默认为`.env`中的`LANGSMITH_AGENT_ENVIRONMENT`。 |
 | `--env-file PATH` |从此文件而不是项目`.env`读取环境变量。 |
 
 `mda deploy` 还在上传新版本之前设置现有部署的通道。无法设置的通道会在上传之前停止部署。
@@ -437,7 +437,7 @@ pnpm exec mda logs
 bunx mda logs
 ```
 
-|参数或标志 |使用 |
+|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `--name NAME` |代理服务器名称。默认为项目中的代理`name`。 |
@@ -463,12 +463,12 @@ pnpm exec mda delete
 bunx mda delete
 ```
 
-|参数或标志 |使用 |
+|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `--name NAME` |代理服务器名称。默认为`defineDeepAgent`的代理`name`。 |
 | `--workspace-id WORKSPACE_ID` |部署所在的工作区 ID。覆盖 `LANGSMITH_WORKSPACE_ID`。 |
-| `--yes` |删除时无需询问确认。 |
+| `--yes` |删除时不询问确认。 |
 
 ## 故障排除|症状|原因及解决办法 |
 | - | - |
@@ -485,4 +485,4 @@ bunx mda delete
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-cli.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-cli.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

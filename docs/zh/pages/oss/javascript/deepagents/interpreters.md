@@ -10,10 +10,6 @@
 
 其中，[sandboxes](/oss/javascript/deepagents/sandboxes)是一种对环境进行操作的代码优先方式（例如运行命令、安装依赖项和编辑文件），而解释器是一种代码优先方式，用于编写工具、保留状态以及决定应返回模型的信息。
 
-> [!警告]
->
-> 口译员位于 [**beta**](/oss/javascript/versioning)。 API 和生命周期行为可能会在版本之间发生变化。
-
 > [!注意]
 >
 > 口译员需要`@langchain/quickjs`。
@@ -44,7 +40,7 @@
 
 |需要|使用|
 | - | - |
-|一两个简单的外部通话 |正常工具调用|
+|一两个简单的外部通话|正常工具调用 |
 |纯内存 JavaScript：循环、分支、重试或数据转换（无外部工具）|口译 |
 |许多从代码编排的外部工具调用（需要[PTC](#programmatic-tool-calling-ptc)）| [programmatic tool calling (PTC)](#programmatic-tool-calling-ptc) 口译员 |
 |许多独立的工作单元、多个视角或对大量输入的递归分析 | [dynamic subagents](/oss/javascript/deepagents/dynamic-subagents) 口译员 |
@@ -156,7 +152,7 @@ const totals = rows.reduce((acc, row) => {
 totals;
 ```
 
-代码运行于[**QuickJS**](https://github.com/quickjs-ng/quickjs)，一个轻量级的 JavaScript 运行时。默认情况下，解释器代码无法访问主机文件系统、网络、shell、包管理器或时钟。它可以计算、保存状态以及写入 `console.log`、`console.warn` 或 `console.error`，仅此而已。
+代码运行在[**QuickJS**](https://github.com/quickjs-ng/quickjs)，一个轻量级的 JavaScript 运行时。默认情况下，解释器代码无法访问主机文件系统、网络、shell、包管理器或时钟。它可以计算、保存状态以及写入 `console.log`、`console.warn` 或 `console.error`，仅此而已。
 
 显式桥接扩展了该范围：
 
@@ -304,20 +300,20 @@ reviews.join("\n\n");
 |顶级`await`|是的 |在解释器代码中使用 Promise |
 | `console.log`、`warn`、`error` 捕捉 |是的 |使用 `captureConsole: false` 禁用 |
 |代理工具|没有 |添加 PTC 许可名单 |
-|文件系统访问 |没有 |通过 PTC 允许列表添加 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) |
+|文件系统访问 |没有 |通过 PTC 许可名单添加 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) |
 |网络接入|没有 |通过PTC公开特定的网络工具|
 |挂钟或日期时间访问 |没有 |如果需要，公开显式时间工具 |
-| Shell 命令、软件包安装、测试、操作系统级执行 |没有 |使用 [sandbox backend](/oss/javascript/deepagents/sandboxes) |
+| Shell commands, package installs, tests, OS-level execution |没有 |使用 [sandbox backend](/oss/javascript/deepagents/sandboxes) |
 
 > [!注意]
 >
 > **代码执行如何工作**
 >
-> 解释器代码通过 [QuickJS-Emscripten](https://github.com/justjake/quickjs-emscripten) 在 WASM 沙盒 QuickJS 运行时运行，而不是在主机 Node.js 进程中运行。将解释器视为功能范围内的执行层：仅桥接代理所需的工具和子代理，并缩小 PTC 许可名单的范围。
+> Interpreter code runs in a WASM-sandboxed QuickJS runtime via [QuickJS-Emscripten](https://github.com/justjake/quickjs-emscripten), not in the host Node.js process. Treat interpreters as a capability-scoped execution layer: bridge only the tools and subagents the agent needs, and keep the PTC allowlist narrow.
 
 ## 配置
 
-`createCodeInterpreterMiddleware`接受以下选项：|选项|默认 |目的|
+`createCodeInterpreterMiddleware`接受以下选项：|选项|默认|目的|
 | - | - | - |
 | `memoryLimitBytes` | `64 * 1024 * 1024` (64 MB) |每个会话的 QuickJS 堆内存上限。 |
 | `maxStackSizeBytes` | `320 * 1024` |每个会话的 QuickJS 堆栈大小上限。 |

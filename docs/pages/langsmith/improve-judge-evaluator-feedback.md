@@ -13,6 +13,10 @@ Reliable [*LLM-as-a-judge evaluators*](/langsmith/evaluation-concepts#llm-as-jud
 
 This guide describes how to align your LLM-as-a-judge evaluator using human feedback to improve your evaluator's quality and help you build reliable AI applications.
 
+> [!TIP]
+>
+> The [`langchain-agent-experiments`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) skill helps your coding agent align LLM-as-a-judge evaluators with human labels. To install it, see [LangSmith skills](/langsmith/skills).
+
 ## How it works
 
 LangSmith's **Align Evaluator** feature has a series of steps that help you align your LLM-as-a-judge evaluator with human expert feedback. You can use this feature to align evaluators that run on a dataset for [offline evaluations](/langsmith/evaluation-concepts#offline-evaluations) or for [online evaluations](/langsmith/evaluation-concepts#online-evaluations). In either case, the steps are similar:

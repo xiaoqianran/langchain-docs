@@ -49,7 +49,7 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 当您的登录过期或您的密钥被拒绝时，跟踪就会停止，并且永远不会上传该间隙的轮次。如果不停止提示，光标将无法显示消息，因此插件将原因写入`~/.cursor/langsmith_hook.log`。管理员还可以对每个提示进行[require a working sign-in](#require-a-working-sign-in)。
 
-## 开启追踪跟踪将关闭，直到您在 `~/.cursor/langsmith.json` 将其打开，除非您的管理员已使用 [managed file](#lock-settings) 将其打开。使用 `agent_id` 将跟踪发送到 [agent](/langsmith/log-traces-to-agent#send-traces-to-an-agent)。该插件始终将它们发送到代理的 **生产** 环境：
+## 开启追踪Tracing is off until you turn it on in `~/.cursor/langsmith.json`, unless your admin already turned it on with a [managed file](#lock-settings). Send traces to an [agent](/langsmith/log-traces-to-agent#send-traces-to-an-agent) with `agent_id`.该插件始终将它们发送到代理的 **生产** 环境：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 { "enabled": true, "agent_id": "shared-cursor" }
@@ -57,9 +57,9 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 > [!警告]
 >
-> 项目可以使用 `<project>/.cursor/langsmith.json` 或 `<project>/langsmith-plugins.json` 覆盖这些设置。克隆存储库可以使用它们来打开跟踪并将提示和文件发送到其他人的服务器。在信任存储库之前，请查看这些文件。 Cursor 自己的 `.cursor/hooks.json` 可以运行命令，所以也回顾一下它。
+> A project can override these settings with `<project>/.cursor/langsmith.json` or `<project>/langsmith-plugins.json`.克隆存储库可以使用它们来打开跟踪并将您的提示和文件发送到其他人的服务器。在信任存储库之前，请查看这些文件。 Cursor's own `.cursor/hooks.json` can run commands, so review that one too.
 
-发送提示，然后在 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-trace-with-cursor) 中选择您的代理，转到 **跟踪**，然后选择 **生产** 环境。在自动模式下，模型显示为 `default` 并且子代理不显示任何令牌计数，因为 Cursor 不报告任何一个。
+Send a prompt, then in [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-trace-with-cursor), select your agent, go to **Tracing**, and select the **Production** environment. In Auto mode, the model shows as `default` and subagents show no token counts, because Cursor does not report either one.
 
 ## 部署到您的组织
 
@@ -67,7 +67,7 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 ### 为所有人安装
 
-团队或企业计划的管理员可以将存储库导入为团队市场，以便为每个人安装该插件。设置请参见[Cursor's plugin docs](https://cursor.com/docs/plugins)。
+团队或企业计划的管理员可以将存储库导入为团队市场，以便为每个人安装该插件。 For the setup, see [Cursor's plugin docs](https://cursor.com/docs/plugins).
 
 ### 锁定设置管理员可以使用每个用户主文件夹中`~/.langsmith-plugins/managed.json` 的托管文件锁定每个用户的跟踪设置。 Claude Code、Cursor 和 Codex 插件都会读取此文件，其设置会覆盖用户自己的配置文件和环境变量。
 
@@ -88,7 +88,7 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 * 其他用户都不能写入其中任何一个。
 * 两者都不是符号链接。
 
-如果文件存在但未通过这些检查，跟踪将停止，并且用户会看到一条消息以联系其管理员。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。例如，锁定 `agent_id` 还会阻止用户向具有 `project` 的项目发送跟踪。
+如果文件存在但未通过这些检查，跟踪将停止，用户会看到一条联系管理员的消息。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。例如，锁定 `agent_id` 还会阻止用户向具有 `project` 的项目发送跟踪。
 
 管理员通常使用 Jamf 或 Microsoft Intune 等移动设备管理 (MDM) 工具在每台计算机上安装该文件。对于每个可以锁定的设置，请参阅[plugin settings guide](https://github.com/langchain-ai/langsmith-plugin-binary/blob/main/docs/settings.md)。> [手风琴] 设置脚本示例
 >
@@ -121,13 +121,13 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 该插件会在上传任何内容之前剥离您计算机上的秘密，因此它们永远不会到达 LangSmith 或副本。默认情况下，密文处于启用状态。它捕获提供商 API 密钥、JSON Web 令牌和 PEM 私钥，以及常见模式，例如 `API_KEY=<value>` 或 URL 中的密码。每场比赛都替换为`[SECRET_DETECTED]`。有关完整规则列表，请参阅[Redact secrets from traces](/langsmith/redact-secrets#rules-in-the-preset)。
 
-密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取跟踪项目。
+密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取代理环境。
 
 您附加到提示的图像跳过密文。将 `attachments` 设置为 `false` 以停止发送它们。要关闭密文或添加您自己的模式，请参阅 [plugin settings](https://github.com/langchain-ai/langsmith-cursor-plugins#settings)。
 
 ## 设置
 
-每个设置都有一个配置文件密钥和一个环境变量。当两者都设置时，环境变量获胜。|配置键|环境变量 |默认|描述 |
+每个设置都有一个配置文件密钥和一个环境变量。当两者都设置时，环境变量获胜。|配置键 |环境变量|默认|描述 |
 | - | - | - | - |
 | `enabled` | `TRACE_TO_LANGSMITH` | `false` |打开追踪。 |
 | `api_key` | `LANGSMITH_CURSOR_API_KEY` |无 | LangSmith API 密钥。如果您使用 CLI 登录，则不需要。 |

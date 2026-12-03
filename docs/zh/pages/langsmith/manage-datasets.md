@@ -17,17 +17,21 @@ LangSmith 提供用于管理和使用 [*datasets*](/langsmith/evaluation-concept
 >
 > [LangSmith Engine](/langsmith/engine-issues#add-offline-examples) 可以根据您的生产轨迹自动生成真实数据集示例。
 
+> [!提示]
+>
+> [⟦T10⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) 技能可帮助您的编码代理构建和维护评估数据集。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+
 ## 数据集版本
 
 在LangSmith中，数据集是版本化的。这意味着每次在数据集中添加、更新或删除示例时，都会创建数据集的新版本。
 
 ### 创建数据集的新版本
 
-每当您在数据集中添加、更新或删除示例时，都会创建数据集的新[version](/langsmith/evaluation-concepts#dataset-organization)。这使您可以跟踪数据集随时间的变化并了解数据集的演变情况。
+每当您在数据集中添加、更新或删除示例时，都会创建数据集的新[version](/langsmith/evaluation-concepts#dataset-organization)。这使您可以跟踪数据集随时间的变化并了解数据集的演变情况。默认情况下，版本由更改的时间戳定义。当您在 **示例** 选项卡中单击数据集的特定版本（按时间戳）时，您将找到数据集在该时间点的状态。
 
-默认情况下，版本由更改的时间戳定义。当您在 **示例** 选项卡中单击数据集的特定版本（按时间戳）时，您将找到数据集在该时间点的状态。
+![Version Datasets](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/version-dataset.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=da312a60576f449797be71e24229ea31)
 
-![Version Datasets](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/version-dataset.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=da312a60576f449797be71e24229ea31)请注意，在查看数据集的过去版本时，示例是只读的。您还将看到此版本的数据集和最新版本的数据集之间的操作。
+请注意，当查看数据集的过去版本时，示例是只读的。您还将看到此版本的数据集和最新版本的数据集之间的操作。
 
 > [!注意]
 >
@@ -45,9 +49,7 @@ LangSmith 提供用于管理和使用 [*datasets*](/langsmith/evaluation-concept
 
 您可以通过单击 **示例** 选项卡中的 **+ 标记此版本**，在 UI 中标记数据集的版本。
 
-![Tagging Datasets](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/tag-this-version.png?fit=max\&auto=format\&n=ImHGLQW1HnQYwnJV\&q=85\&s=c3f7a97c92eb645f7b0888f4e35ffd48)
-
-您还可以使用 SDK 标记数据集的版本。以下是如何使用 [Python SDK](https://reference.langchain.com/python/langsmith) 标记数据集版本的示例：
+![Tagging Datasets](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/tag-this-version.png?fit=max\&auto=format\&n=ImHGLQW1HnQYwnJV\&q=85\&s=c3f7a97c92eb645f7b0888f4e35ffd48)您还可以使用 SDK 标记数据集的版本。以下是如何使用 [Python SDK](https://reference.langchain.com/python/langsmith) 标记数据集版本的示例：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import Client
@@ -64,7 +66,9 @@ client.update_dataset_tag(
 
 要对数据集的特定标记版本运行评估，请参阅[Evaluate on a specific dataset version section](#evaluate-on-a-specific-dataset-version)。
 
-## 对特定数据集版本进行评估> [!提示]
+## 对特定数据集版本进行评估
+
+> [!提示]
 >
 > 在阅读本节之前，您可能会发现参考以下内容会有所帮助：
 >
@@ -166,9 +170,7 @@ ExampleListParams listParams = ExampleListParams.builder()
     .metadata("{\"desired_key\":\"desired_value\"}")
     .build();
 var examples = client.examples().list(listParams);
-```
-
-更多过滤功能可以参考这个[how-to guide](/langsmith/manage-datasets-programmatically#list-examples-by-structured-filter)。
+```更多过滤功能可以参考这个[how-to guide](/langsmith/manage-datasets-programmatically#list-examples-by-structured-filter)。
 
 ### 评估数据集分割
 
@@ -210,7 +212,9 @@ ExampleListParams listParams = ExampleListParams.builder()
     .splits(splits)
     .build();
 var examples = client.examples().list(listParams);
-```有关获取数据集视图的更多详细信息，请参阅[fetching datasets](/langsmith/manage-datasets-programmatically#fetch-datasets)上的指南。
+```
+
+有关获取数据集视图的更多详细信息，请参阅[fetching datasets](/langsmith/manage-datasets-programmatically#fetch-datasets)上的指南。
 
 ## 共享数据集
 
@@ -228,13 +232,13 @@ var examples = client.examples().list(listParams);
 
 ### 取消共享数据集
 
-1. 单击任何公开共享数据集右上角的“**公共**”，然后单击对话框中的“**取消共享**”，以单击“**取消共享**”。 ![Unshare Dataset](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/unshare-dataset.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=98e1807ba9f9a510f56a435b7f81287c)
-
-2. 通过单击 **设置** -> **共享 URL** 或 [this link](https://smith.langchain.com/settings/shared)，导航到组织的公开共享数据集列表，然后单击要取消共享的数据集旁边的 **取消共享**。
+1. 单击任何公开共享数据集右上角的“**公共**”，然后单击对话框中的“**取消共享**”，以单击“**取消共享**”。 ![Unshare Dataset](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/unshare-dataset.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=98e1807ba9f9a510f56a435b7f81287c)2. 通过单击 **设置** -> **共享 URL** 或 [this link](https://smith.langchain.com/settings/shared)，导航到组织的公开共享数据集列表，然后单击要取消共享的数据集旁边的 **取消共享**。
 
 ![Unshare Trace List](https://mintcdn.com/langchain-5e9cc07a/1RIJxfRpkszanJLL/langsmith/images/unshare-trace-list.png?fit=max\&auto=format\&n=1RIJxfRpkszanJLL\&q=85\&s=8a7762947b85af17b36f2c71857badf7)
 
-## 导出数据集您可以从 LangSmith UI 将 LangSmith 数据集导出为 CSV、JSONL 或 [OpenAI's fine tuning format](https://platform.openai.com/docs/guides/fine-tuning#example-format)。要在轨迹数据集上微调模型而不导出它，请使用 [Smithtune](/langsmith/smithtune)。
+## 导出数据集
+
+您可以从 LangSmith UI 将 LangSmith 数据集导出为 CSV、JSONL 或 [OpenAI's fine tuning format](https://platform.openai.com/docs/guides/fine-tuning#example-format)。要在轨迹数据集上微调模型而不导出它，请使用 [Smithtune](/langsmith/smithtune)。
 
 从 **数据集和实验** 选项卡中，选择一个数据集，单击 **⋮**（页面右上角），然后单击 **下载数据集**。
 
@@ -260,8 +264,6 @@ var examples = client.examples().list(listParams);
 
 ![Export filtered traces](https://mintcdn.com/langchain-5e9cc07a/Xbr8HuVd9jPi6qTU/langsmith/images/add-filtered-traces-to-dataset.png?fit=max\&auto=format\&n=Xbr8HuVd9jPi6qTU\&q=85\&s=d2488fe04acef624c3528ad01c5bedaa)
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/manage-datasets.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

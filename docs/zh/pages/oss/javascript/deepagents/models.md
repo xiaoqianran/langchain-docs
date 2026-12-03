@@ -75,7 +75,7 @@ const agent = createDeepAgent({ model });
 
 > [!注意]
 >
-> 可用参数因提供商而异。有关特定于提供商的配置选项，请参阅 [chat model integrations](/oss/javascript/integrations/chat) 页面。
+> 可用参数因提供商而异。请参阅 [chat model integrations](/oss/javascript/integrations/chat) 页面了解特定于提供商的配置选项。
 
 ### 提供商简介
 
@@ -137,7 +137,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/e6c145db-2ccb-4d7a-b557-596a683a7922/r)
+> [卡][View example trace](https://smith.langchain.com/public/9289ce6f-f364-43e0-b70d-4fb2a90bda4b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

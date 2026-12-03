@@ -8,13 +8,17 @@
 
 使用 LangSmith 从一个地方运行、跟踪、比较和成本代理评估，并以 [Harbor](https://harborframework.com/docs) 作为执行层。 Harbor 是一个用于在沙盒环境中评估和优化代理和语言模型的框架，来自[Terminal-Bench](https://www.tbench.ai) 的创建者。它在独立的容器中运行每个试验，因此您可以同时跨多个环境并行评估和部署。
 
-LangSmith与Harbor在三个点上集成：
+LangSmith在三个点上与Harbor集成：
 
 * **LangSmith评估**：将每个Harbor作业记录到LangSmith作为`--plugin langsmith`的实验。
 * **Deep Agents**：使用`--agent langgraph`在Harbor中运行使用LangGraph或Deep Agents构建的代理。
 * **沙箱**：在具有 `--env langsmith` 的 LangSmith 沙箱上运行每个 Harbor 试验。
 
-本页涵盖 LangSmith 特定的港口旗帜。要获得完整的 CLI，请运行 `harbor run --help` 或参阅 [Harbor documentation](https://harborframework.com/docs)。
+本页涵盖 LangSmith 特定的港口标志。要获得完整的 CLI，请运行 `harbor run --help` 或参阅 [Harbor documentation](https://harborframework.com/docs)。
+
+> [!提示]
+>
+> [⟦T17⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-eval-engineering) 技能可帮助您的编码代理设计 Harbor 任务、环境和验证器。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 先决条件
 
@@ -22,15 +26,15 @@ LangSmith与Harbor在三个点上集成：
 * Python 3.12 或更高版本，带有 `pip`。
 * 您的代理调用的模型的提供商 API 密钥，例如 `ANTHROPIC_API_KEY`。
 
-### 安装
-
-使用 `langsmith` 额外安装 Harbor。额外内容包括 LangSmith 插件、环境和代理使用的 `harbor-langsmith` 包：
+＃＃＃ 安装使用 `langsmith` 额外安装 Harbor。额外内容包括 LangSmith 插件、环境和代理使用的 `harbor-langsmith` 包：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 pip install "harbor[langsmith]"
 ```
 
-### 验证Harbor 使用您的 LangSmith 凭据进行身份验证。设置 API 密钥以及该密钥所属的端点：
+### 验证
+
+Harbor 使用您的 LangSmith 凭证进行身份验证。设置API密钥和该密钥所属的端点：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 export LANGSMITH_API_KEY="<LANGSMITH_API_KEY>"
@@ -56,13 +60,13 @@ harbor run -d "terminal-bench@2.0" \
   --plugin langsmith
 ```
 
-将 `<agent>` 替换为 Harbor 代理，将 `<provider:model>` 替换为已安装的 `langchain-*` 提供程序可以解析的 `provider:model` 格式的模型，例如 `anthropic:claude-opus-4-8`。运行 `harbor run --help` 列出可用的代理，或参阅 [Deep Agents](#deep-agents) 了解完整的 `langgraph` 运行。
+将 `<agent>` 替换为 Harbor 代理，并将 `<provider:model>` 替换为已安装的 `langchain-*` 提供程序可以解析的 `provider:model` 格式的模型，例如 `anthropic:claude-opus-4-8`。运行 `harbor run --help` 列出可用的代理，或参阅 [Deep Agents](#deep-agents) 了解完整的 `langgraph` 运行。
 
 打开[Datasets & Experiments](/langsmith/manage-datasets)，选择Harbor同步的数据集，例如`terminal-bench@2.0`，然后打开Experiments选项卡查看运行情况。
 
-## LangSmith 评价
+## LangSmith 评价LangSmith插件将每个Harbor作业记录到LangSmith，因此您可以在数据集和实验下查看和比较结果。该插件适用于任何 Harbor 代理，而不仅仅是 Deep Agents。使用`--plugin langsmith`启用它。 [Quickstart](#quickstart)展示了基本的调用，本节介绍了插件记录的内容以及如何配置它。
 
-LangSmith插件将每个Harbor作业记录到LangSmith，因此您可以在数据集和实验下查看和比较结果。该插件适用于任何 Harbor 代理，而不仅仅是 Deep Agents。使用`--plugin langsmith`启用它。 [Quickstart](#quickstart)展示了基本的调用，本节介绍了插件记录的内容以及如何配置它。选择一个可追踪到 LangSmith 的代理，以在实验过程中捕获完整的代理追踪。如果代理没有跟踪到LangSmith，插件仍然会创建数据集和带有结果和反馈的实验，而无需代理跟踪。
+选择一个可追踪到 LangSmith 的代理，以在实验过程中捕获完整的代理跟踪。如果代理没有跟踪到LangSmith，插件仍然会创建数据集和带有结果和反馈的实验，而无需代理跟踪。
 
 当您需要消除歧义时，传递完整的导入路径而不是简短的插件名称：
 
@@ -74,20 +78,17 @@ harbor run ... --plugin harbor_langsmith:LangSmithPlugin
 
 ### 查看插件记录了什么
 
-当作业运行时，插件通过 API 写入LangSmith：
-
-* **数据集**：从作业同步参考数据集。默认名称来自数据集或任务，例如`terminal-bench@2.0`。每个任务都成为一个示例，其输入是任务名称、指令和任务 ID。
+当作业运行时，插件通过 API 写入 LangSmith：* **数据集**：从作业同步参考数据集。默认名称来自数据集或任务，例如`terminal-bench@2.0`。每个任务都成为一个示例，其输入是任务名称、指令和任务 ID。
 * **实验**：为每个作业创建一个实验，名为 `<name>-<job-id-prefix>`，链接到参考数据集。
 * **运行**：为每个试验创建一个根运行，其中包含任务名称、指令、代理和模型的输入，以及环境、代理和验证阶段的子运行。
-* **反馈**：为每个验证者奖励密钥附加一个反馈分数，例如`reward`，以及当试验引发异常时的`harbor_error`反馈。* **输出**：记录每次试运行的`tokens`（`input`、`cache`、`output`）下的令牌计数和`cost_usd`下的运行成本。
+* **反馈**：为每个验证者奖励密钥附加一个反馈分数，例如`reward`，以及当试验引发异常时的`harbor_error`反馈。
+* **输出**：记录每次试运行的`tokens`（`input`、`cache`、`output`）下的令牌计数和`cost_usd`下的运行成本。
 
 ### 在LangSmith查看结果
 
 在LangSmith中打开[Datasets & Experiments](/langsmith/manage-datasets)，选择插件同步的数据集，例如`terminal-bench@2.0`，然后打开实验选项卡。每个 Harbor 作业都显示为一个实验，您可以通过 `reward` 和 `harbor_error` 反馈、每次运行记录的令牌计数和成本以及延迟来[compare experiments](/langsmith/analyze-an-experiment)。
 
-### 配置插件输入
-
-该插件首先从构造函数关键字参数读取每个输入，然后回退到环境变量。使用环境变量设置输入：
+### 配置插件输入该插件首先从构造函数关键字参数读取每个输入，然后回退到环境变量。使用环境变量设置输入：
 
 * **`HARBOR_LANGSMITH_DATASET`**：数据集名称。默认为从作业派生的名称。
 * **`HARBOR_LANGSMITH_EXPERIMENT`**：实验基地名称。默认为作业名称。
@@ -96,13 +97,13 @@ harbor run ... --plugin harbor_langsmith:LangSmithPlugin
 * **`HARBOR_LANGSMITH_SYNC_DATASET`**：设置为 `false` 以禁用数据集和示例同步。
 * **`HARBOR_LANGSMITH_FAIL_FAST`**：设置为 `true` 以引发 LangSmith API 错误，而不是继续作业。
 
-或者在命令行上使用 `--pk` 或在作业配置文件中的 `kwargs:` 下设置与插件 kwargs 相同的输入。 kwargs 镜像构造函数选项：`dataset_name`、`experiment_name`、`endpoint`、`api_key`、`workspace_id`、`sync_dataset` 和 `fail_fast`。## Deep Agents
+或者在命令行上使用 `--pk` 或在作业配置文件中的 `kwargs:` 下设置与插件 kwargs 相同的输入。 kwargs 镜像构造函数选项：`dataset_name`、`experiment_name`、`endpoint`、`api_key`、`workspace_id`、`sync_dataset` 和 `fail_fast`。
 
-Harbor 将 `LANGSMITH_PROJECT` 转发到沙箱中，但不转发 [agent addressing](/langsmith/log-traces-to-agent) 变量。要将独立跟踪发送到 [agent](/langsmith/create-an-agent)，请将 `LANGSMITH_PROJECT` 设置为代理环境的 [⟦T65⟧](/langsmith/create-an-agent#use-an-environment-project)。数据集关联实验使用上述评估流程。
+## Deep Agents
 
-`langgraph` 集成在 Harbor 中运行您的 LangGraph 或 Deep Agents 代码。使用 `--agent langgraph` 选择它。 Harbor 将您的项目暂存到沙箱中，安装其依赖项，并在每次试验的容器内运行图形。
+Harbor 将 `LANGSMITH_PROJECT` 转发到沙箱中，但不转发 [agent addressing](/langsmith/log-traces-to-agent) 变量。要将独立跟踪发送到 [agent](/langsmith/create-an-agent)，请将 `LANGSMITH_PROJECT` 设置为代理环境的 [⟦T66⟧](/langsmith/create-an-agent#use-an-environment-project)。数据集关联实验使用上述评估流程。
 
-设置您的 LangSmith 和模型凭据，然后运行 ​​Harbor。 `harbor run` 是 `harbor job start` 的别名，它构建作业、启动环境并运行 LangGraph 代理：
+`langgraph` 集成在 Harbor 中运行您的 LangGraph 或 Deep Agents 代码。使用 `--agent langgraph` 选择它。 Harbor 将您的项目暂存到沙箱中，安装其依赖项，并在每次试验的容器内运行图形。设置您的 LangSmith 和模型凭据，然后运行 ​​Harbor。 `harbor run` 是 `harbor job start` 的别名，它构建作业、启动环境并运行 LangGraph 代理：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 export LANGSMITH_PROFILE=prod
@@ -124,8 +125,10 @@ harbor run \
 
 任务或数据集可以是本地的或远程的：将 Harbor 指向您自己的任务目录文件夹，或者从 Harbor 的注册表中提取一个。
 
-三个输入选择作业运行的任务：* **`-t org/name[@ref]`**：来自注册表的单个任务。远程任务通过注册表查找来获取，然后在固定提交处克隆到`~/.cache/harbor/tasks`。
-* **`-d name@version`**：整个基准数据集，其中有很多任务。每个任务都从注册表中解析并克隆到缓存中。
+三个输入选择作业运行的任务：
+
+* **`-t org/name[@ref]`**：来自注册表的单个任务。远程任务通过注册表查找来获取，然后在固定提交处克隆到`~/.cache/harbor/tasks`。
+* **`-d name@version`**：一个完整​​的基准数据集，其中有很多任务。每个任务都从注册表中解析并克隆到缓存中。
 * **`-p <dir>`**：一个任务的本地路径或多个任务的根文件夹。本地路径就地读取，无需下载，也无需缓存副本。
 
 使用 `-i` 和 `-x`（全局包含和排除）过滤所选任务，并使用 `-l` 限制计数。
@@ -142,9 +145,7 @@ hello-world/
 │   ├── test.sh       # writes the reward to /logs/verifier/reward.txt
 │   └── test_state.py # the assertions
 └── solution/         # optional, used only by the oracle agent
-```
-
-数据集是任务目录的目录：
+```数据集是任务目录的目录：
 
 ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 terminal-bench/
@@ -155,14 +156,16 @@ terminal-bench/
 
 ### 配置代理
 
-使用 `--ak` 传递代理 kwargs：* **`--agent langgraph`**：选择LangGraph代理。
-* **`--model <provider:model>`**：要运行的模型。没有默认值，因此该值是必需的。代理使用 [init_chat_model](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 解析它，因此它必须可由已安装的 `langchain-*` 提供程序以 `provider:model` 格式解析，例如 `anthropic:claude-opus-4-8`。 `provider/model` 值标准化为 `provider:model`。该模型来自 `configurable['model']` 或 `HARBOR_MODEL` 环境变量，无法解析或缺失的值会引发 `ValueError`。
+使用 `--ak` 传递代理 kwargs：
+
+* **`--agent langgraph`**：选择LangGraph代理。
+* **`--model <provider:model>`**：要运行的模型。没有默认值，因此该值是必需的。代理使用 [init_chat_model](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 解析它，因此它必须可由安装的 `langchain-*` 提供程序以 `provider:model` 格式解析，例如 `anthropic:claude-opus-4-8`。 `provider/model` 值标准化为 `provider:model`。该模型来自 `configurable['model']` 或 `HARBOR_MODEL` 环境变量，无法解析或缺失的值会引发 `ValueError`。
 * **`--ak project_path=<dir>`**：包含`langgraph.json`的本地目录。
 * **`--ak graph=<name>`**：运行`langgraph.json`中的哪个图。
-* **`--ak config=<file>`**：`project_path`内声明图形的配置文件名。默认为`langgraph.json`。
+* **`--ak config=<file>`**：`project_path`内声明图形的配置文件名。默认为 `langgraph.json`。
 * **`--ak configurable='{...}'`**：LangGraph 每次运行配置传递给 `config["configurable"]` 并由图形在调用时读取。常用键有`model`、`model_kwargs`、`cwd`。
 * **`--ak model_kwargs='{...}'`**：`configurable`中嵌套的`model_kwargs`键的简写，例如`{"temperature": 0, "max_tokens": 8000}`。
-* **`--ak dependency_overrides='[...]'`**：代理虚拟环境的 Pip 包。此列表替换了`langgraph.json`中声明的依赖项，它允许您固定或交换版本而无需编辑项目，例如`'["deepagents==0.6.10"]'`。
+* **`--ak dependency_overrides='[...]'`**：代理虚拟环境的 Pip 包。此列表替换了`langgraph.json`中声明的依赖项，这使您可以固定或交换版本而无需编辑项目，例如`'["deepagents==0.6.10"]'`。
 
 ### 将 langgraph.json 指向代理和依赖项代理从 `project_path` 中的 `langgraph.json` 文件加载图表。该文件声明了图形入口点以及 Harbor 在沙箱虚拟环境中安装的 pip 依赖项：
 
@@ -183,7 +186,7 @@ terminal-bench/
 该项目公开了两个图表，使用 `--ak graph` 选择。两者都使用 [create_deep_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 构建深度代理，仅输入不同：
 
 * **`deep_agent`** 解析为 `make_graph`，一个仅使用模型创建的深度代理。
-* **`research_agent`** 解析为 `make_research_graph`，同样具有研究系统提示的深度代理。
+* **`research_agent`** 解析为 `make_research_graph`，具有研究系统提示的同一个深度代理。
 
 每个图将模型从`--model`（从`configurable.model`读取）传递到`create_deep_agent`，从而用`init_chat_model()`解析它：
 

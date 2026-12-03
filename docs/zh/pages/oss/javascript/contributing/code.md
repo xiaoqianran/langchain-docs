@@ -10,7 +10,7 @@
 
 如果您正在寻找解决方案，请查看我们的存储库中标记为“需要帮助”的问题：
 
-> [卡][LangChain](https://github.com/langchain-ai/deepagents/labels?q=help+wanted)
+> [卡][LangChain](https://github.com/langchain-ai/langchainjs/labels?q=help+wanted)
 >
 > 标签
 
@@ -65,7 +65,7 @@ git checkout -b your-username/short-bugfix-name
 
 **5.编写失败的测试**
 
-添加 [unit tests](#test-writing-guidelines)，如果不修复，它将会失败。这使我们能够验证错误是否已解决并防止回归
+添加 [unit tests](#test-writing-guidelines)，如果您不进行修复，它将会失败。这使我们能够验证错误是否已解决并防止回归
 
 **6。进行更改**
 
@@ -119,7 +119,7 @@ pnpm --filter @langchain/core lint
 1. 查看我们的 [contribution guidelines](#contribution-guidelines) 的功能、错误修复和集成
 2. 按照下面的[setup guide](#development-environment)设置您的环境
 3. 了解[repository structure](#repository-structure)和封装组织
-4. 了解我们的[development workflow](#development-workflow)，包括测试和 linting
+4.了解我们的[development workflow](#development-workflow)，包括测试和检查
 
 ***
 
@@ -239,8 +239,8 @@ pnpm --filter @langchain/core lint
 >
 > 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用 [https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md) 中的匹配设置：
 >
-> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下项目范围；仅当我要求全局访问时才使用`--scope user`）。
-> * Codex CLI：`codex mcp add` 以及每个服务器 URL。> * 光标、Deep Agents 代码、VS 代码或反重力：使用该页面上为我的客户显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
+> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下是项目范围；仅当我要求全局访问时才使用`--scope user`）。
+> * Codex CLI：`codex mcp add` 以及每个服务器 URL。> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 > * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 >
 > 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。
@@ -248,23 +248,28 @@ pnpm --filter @langchain/core lint
 >
 > 安装LangChain技能
 >
-> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph 和 Deep Agents 任务。
+> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
 >
-> 使用 [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) 中的特工技能安装程序：
+> 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
+>
+> 更喜欢该插件。它将技能与 LangChain 文档和 API 参考 MCP 服务器捆绑在一起：
+>
+> * 克劳德代码：运行`claude plugin install langchain-skills --marketplace langchain-ai/langchain-skills`。在 v2.1.292 之前的 Claude Code 版本上，在会话中运行 `/plugin marketplace add langchain-ai/langchain-skills`，然后运行 ​​`/plugin install langchain-skills@langchain-skills`。
+> * Codex：运行`codex plugin marketplace add langchain-ai/langchain-skills`，然后运行`codex plugin add langchain-skills@langchain-skills`。
+> * Deep Agents 代码：运行`dcode plugin marketplace add langchain-ai/langchain-skills`，然后运行`dcode plugin install langchain-skills@langchain-skills`。
+>
+> 对于支持代理技能的任何其他代理，仅安装技能：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >   npx skills add langchain-ai/langchain-skills --skill '*' --yes
->   ```
+>   ```>
+> 如果我要求全局安装，请添加`--global`。如果我已经拥有已弃用的 `langsmith-skills` 存储库中的技能，请首先按照存储库自述文件中的迁移步骤删除它们。
 >
-> 如果我要求全局安装，请使用：
+> 不要发明备用技能包名称或安装 URL。安装后，告诉我启动新的代理会话，然后确认技能可用。
+
+> [!警告]
 >
-> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
->   npx skills add langchain-ai/langchain-skills --skill '*' --yes --global
->   ```
->
-> 检测我正在使用哪个代理或编辑器。如果我使用 Claude Code 并且更喜欢插件路径，请按照该存储库自述文件中的市场安装（`/plugin marketplace add` 然后`/plugin install`）。不要发明备用技能包名称或安装 URL。安装后，确认代理可以使用该技能。> [!警告]
->
-> 我们的 JS/TS 项目使用 [⟦T25⟧](https://pnpm.io/) 进行依赖管理。确保您安装了最新版本，或运行 `corepack enable`（在 Node 24+ 上）来设置所需的 pnpm 版本。
+> 我们的 JS/TS 项目使用 [⟦T31⟧](https://pnpm.io/) 进行依赖管理。确保您安装了最新版本，或运行 `corepack enable`（在 Node 24+ 上）来设置所需的 pnpm 版本。
 
 > [!注意]
 >
@@ -279,61 +284,59 @@ pnpm --filter @langchain/core lint
 
 ***
 
-## 存储库结构
-
-> [标签] LangChain
+## 存储库结构> [标签] LangChain
 >
 > LangChain 被组织为具有多个包的单一存储库：
 >
 >> [手风琴] 核心包
 >>
->> * **[⟦T27⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain#readme)**（位于`libs/langchain/`）：包含链、代理和检索逻辑的主包
->> * **[⟦T29⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-core#readme)**（位于`libs/langchain-core/`）：基础接口和核心抽象
+>> * **[⟦T33⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain#readme)**（位于`libs/langchain/`）：包含链、代理和检索逻辑的主包
+>> * **[⟦T35⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-core#readme)**（位于`libs/langchain-core/`）：基础接口和核心抽象
 >
 >> [手风琴] 合作伙伴包
 >>
 >> 位于`libs/providers/`，这些是用于特定集成的独立版本控制包。例如：
 >>
->> * **[⟦T32⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-openai#readme)**：[OpenAI](/oss/javascript/integrations/providers/openai) 集成
->> * **[⟦T33⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-anthropic#readme)**：[Anthropic](/oss/javascript/integrations/providers/anthropic) 集成
->> * **[⟦T34⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-google#readme)**：[Google](/oss/javascript/integrations/providers/google) 集成
+>> * **[⟦T38⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-openai#readme)**：[OpenAI](/oss/javascript/integrations/providers/openai) 集成
+>> * **[⟦T39⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-anthropic#readme)**：[Anthropic](/oss/javascript/integrations/providers/anthropic) 集成
+>> * **[⟦T40⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/providers/langchain-google#readme)**：[Google](/oss/javascript/integrations/providers/google) 集成
 >
 >> [手风琴] 配套包
 >>
->> * **[⟦T35⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-textsplitters#readme)**：文本分割实用程序
->> * **[⟦T36⟧](https://github.com/langchain-ai/langchainjs/tree/main/internal/standard-tests#readme)**：用于集成的标准测试套件
->> * **[⟦T37⟧](https://github.com/langchain-ai/langchainjs-community/tree/main/libs/community)**：社区维护的集成（单独的存储库）> [标签] LangGraph
+>> * **[⟦T41⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-textsplitters#readme)**：文本分割实用程序
+>> * **[⟦T42⟧](https://github.com/langchain-ai/langchainjs/tree/main/internal/standard-tests#readme)**：用于集成的标准测试套件
+>> * **[⟦T43⟧](https://github.com/langchain-ai/langchainjs-community/tree/main/libs/community)**：社区维护的集成（单独的存储库）> [标签] LangGraph
 >
-> LangGraph 被组织为具有多个 Python 包的 monorepo：
+> LangGraph is organized as a monorepo with multiple Python packages:
 >
 >> [手风琴] 核心包
 >>
->> * **[⟦T38⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/langgraph#readme)**（位于`libs/langgraph/`）：用于构建有状态、多参与者代理的核心框架
->> * **[⟦T40⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/prebuilt#readme)**（位于`libs/prebuilt/`）：用于创建和运行代理和工具的高级 API
+>> * **[⟦T44⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/langgraph#readme)**（位于`libs/langgraph/`）：用于构建有状态、多参与者代理的核心框架
+>> * **[⟦T46⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/prebuilt#readme)**（位于`libs/prebuilt/`）：用于创建和运行代理和工具的高级 API
 >
 >> [手风琴] 检查点包
 >>
->> * **[⟦T42⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint#readme)**（位于`libs/checkpoint/`）：检查点保存程序的基础接口
->> * **[⟦T44⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-postgres#readme)**（位于`libs/checkpoint-postgres/`）：Postgres 实现
->> * **[⟦T46⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-sqlite#readme)**（位于`libs/checkpoint-sqlite/`）：SQLite实现
+> > * **[⟦T48⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint#readme)** (located in `libs/checkpoint/`): Base interfaces for checkpoint savers
+> > * **[⟦T50⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-postgres#readme)** (located in `libs/checkpoint-postgres/`): Postgres implementation
+>> * **[⟦T52⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-sqlite#readme)**（位于`libs/checkpoint-sqlite/`）：SQLite实现
 >
 >> [手风琴] SDK 和 CLI
 >>
->> * **[⟦T48⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/sdk-py#readme)**（位于`libs/sdk-py/`）：用于代理服务器 API 的 Python SDK
->> * **[⟦T50⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/cli#readme)**（位于`libs/cli/`）：官方命令行界面> [标签] Deep Agents
+>> * **[⟦T54⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/sdk-py#readme)**（位于`libs/sdk-py/`）：用于代理服务器 API 的 Python SDK
+>> * **[⟦T56⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/cli#readme)**（位于`libs/cli/`）：官方命令行界面> [标签] Deep Agents
 >
 > Deep Agents 被组织为具有多个 Python 包的 monorepo：
 >
 >> [手风琴] 核心包
 >>
->> * **[⟦T52⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/deepagents#readme)**（位于`libs/deepagents/`）：用于构建具有规划、文件系统和子代理功能的深度代理的核心框架
->> * **[⟦T54⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/code#readme)**（位于`libs/code/`）：Deep Agents代码 — 具有对话恢复、网络搜索和沙箱的交互式终端界面
->> * **[⟦T56⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/code)**（位于`libs/cli/`）：将运输代理部署工具（`deepagents deploy`、`deepagents init`、`deepagents dev`）到LangSmith代理服务器
+>> * **[⟦T58⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/deepagents#readme)**（位于`libs/deepagents/`）：用于构建具有规划、文件系统和子代理功能的深度代理的核心框架
+>> * **[⟦T60⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/code#readme)**（位于`libs/code/`）：Deep Agents代码 — 具有对话简历、网络搜索和沙箱的交互式终端界面
+>> * **[⟦T62⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/code)**（位于`libs/cli/`）：将运输代理部署工具（`deepagents deploy`、`deepagents init`、`deepagents dev`）到LangSmith代理服务器
 >
 >> [手风琴] 集成包
 >>
->> * **[⟦T61⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/evals#readme)**（位于`libs/evals/`）：评估套件和Harbor与LangSmith跟踪的集成
->> * **[⟦T63⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/acp#readme)**（位于`libs/acp/`）：代理客户端协议集成
+>> * **[⟦T67⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/evals#readme)**（位于`libs/evals/`）：评估套件和Harbor与LangSmith跟踪的集成
+>> * **[⟦T69⟧](https://github.com/langchain-ai/deepagents/tree/main/libs/acp#readme)**（位于`libs/acp/`）：代理客户端协议集成
 
 ***
 
@@ -359,7 +362,7 @@ pnpm --filter @langchain/core lint
 * 测试所有代码路径，包括边缘情况
 * 使用模拟来实现外部依赖
 
-运行单元测试：
+To run unit tests:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Run the entire test suite
@@ -372,15 +375,15 @@ pnpm test src/tests/FILENAME_BEING_TESTED.test.ts
 pnpm test -t "the test that should be run"
 ```
 
-#### 集成测试
+#### Integration tests
 
-**地点**：`src/tests/FILENAME_BEING_TESTED.int.test.ts`
+**Location**: `src/tests/FILENAME_BEING_TESTED.int.test.ts`
 
 集成测试涵盖需要调用外部 API（通常与其他服务集成）的逻辑。
 
 集成测试需要访问外部服务/提供商 API（这可能需要花钱），因此默认情况下不会运行。
 
-并非每个代码更改都需要集成测试，但请记住，作为审核过程的一部分，我们将单独要求/运行集成测试。
+Not every code change will require an integration test, but keep in mind that we'll require/run integration tests separately as part of our review process.
 
 **要求**：
 
@@ -398,7 +401,7 @@ pnpm test:int
 
 贡献必须遵守以下质量要求：
 
-> [选项卡] 键入提示
+> [tab] Type hints
 >
 > **必填**：所有功能的完整类型
 >

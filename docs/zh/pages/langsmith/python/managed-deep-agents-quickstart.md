@@ -22,12 +22,12 @@
 
 * 您选择的模型提供商的 API 密钥。
 
-## 添加`managed-deep-agents`技能
+## 添加`langchain-managed-deep-agents`技能
 
-[⟦T21⟧ skill](https://github.com/langchain-ai/langchain-skills/blob/main/config/skills/managed-deep-agents/SKILL.md) 引导编码代理使用 `mda` CLI 构建、测试和部署托管深度代理。要将其添加到当前项目，请运行：
+[⟦T21⟧ skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-managed-deep-agents/SKILL.md) 引导编码代理使用 `mda` CLI 构建、测试和部署托管深度代理。要将其添加到当前项目，请运行：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npx skills add langchain-ai/langchain-skills --skill managed-deep-agents --yes
+npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agents --yes
 ```
 
 或者将此提示粘贴到您的编码代理中：
@@ -40,10 +40,10 @@ npx skills add langchain-ai/langchain-skills --skill managed-deep-agents --yes
 
 ## 第二步：安装技能
 
-如果 `managed-deep-agents` 技能尚不可用，请安装它：
+如果 `langchain-managed-deep-agents` 技能尚不可用，请安装它：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npx skills add langchain-ai/langchain-skills --skill managed-deep-agents --yes
+npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agents --yes
 ```
 
 当该技能可用时，将其用于工作流程的其余部分。
@@ -57,7 +57,7 @@ npx skills add langchain-ai/langchain-skills --skill managed-deep-agents --yes
 按顺序执行快速入门步骤：使用`mda`初始化项目，配置模型和说明，添加页面所示的搜索，在LangSmith Studio中测试，并使用`mda` CLI进行部署。停下来询问仪表板操作或凭证何时只能由用户在 LangSmith UI 中完成。
 
 ## 规则* 关注快速入门。除非指南要求，否则请勿添加不相关的产品或重写生成的项目布局。
-* 优先使用 `mda` CLI 和 `managed-deep-agents` 技能，而不是发明自定义部署路径。
+* 优先使用 `mda` CLI 和 `langchain-managed-deep-agents` 技能，而不是发明自定义部署路径。
 * 当秘密、计划层限制或仅限 UI 的步骤不清楚时，询问而不是猜测。
 
 ## 创建并部署代理
@@ -125,7 +125,7 @@ keep notes, and return concise answers with citations.
 
 打开`agent.py`：
 
-```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from managed_deepagents import define_deep_agent
 
 # OpenAI's built-in web search — no extra install or API key needed
@@ -136,7 +136,7 @@ agent = define_deep_agent(
 )
 ```
 
-```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from managed_deepagents import define_deep_agent
 
 # Google's built-in search — no extra install or API key needed
@@ -147,7 +147,7 @@ agent = define_deep_agent(
 )
 ```
 
-```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from managed_deepagents import define_deep_agent
 
 # Anthropic's built-in web search — no extra install or API key needed
@@ -158,7 +158,7 @@ agent = define_deep_agent(
 )
 ```
 
-```python Microsoft Foundry theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Microsoft Foundry theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Install the required dependency: uv add langchain-azure-ai
 import os
 
@@ -196,7 +196,7 @@ agent = define_deep_agent(
 >
 > 创建自定义 `internet_search` 工具。 `connections.get(...)` 在运行时解析密钥，因此本地和部署上的工具代码是相同的：
 >
-> ```python tools/search.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python tools/search.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from typing import Literal
 >
 > from langchain.tools import tool
@@ -222,7 +222,7 @@ agent = define_deep_agent(
 >
 > 导入工具并将其添加到代理中：
 >
-> ```python agent.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python agent.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from managed_deepagents import define_deep_agent
 >
 > from tools.search import internet_search
@@ -289,7 +289,7 @@ uv run mda deploy
 
 > [卡][Custom tools](/langsmith/python/managed-deep-agents-tools)
 >
-> 从您的项目添加创作的 LangChain 工具。
+> 从您的项目中添加创作的 LangChain 工具。
 
 > [卡][Connections](/langsmith/python/managed-deep-agents-connections)
 >

@@ -135,10 +135,7 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 
 ## 跟踪删除
 
-您可以使用API完成跟踪删除。 API支持两种删除痕迹的方法：
-
-1. **通过跟踪 ID 和会话 ID**：通过提供跟踪 ID 及其相应会话 ID 的列表来删除特定跟踪（每个请求最多 1000 个跟踪）
-2. **按元数据**：删除工作区中与任何指定元数据键值对匹配的跟踪
+您可以使用 API 通过提供跟踪 ID 及其相应的会话 ID 列表（每个请求最多 1000 个跟踪）来删除特定跟踪。
 
 更多详情请参阅[API spec](/langsmith/smith-api/run/delete-runs)。
 
@@ -146,9 +143,9 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 >
 > 所有跟踪删除都将删除所有数据存储中的反馈、聚合和统计等相关实体。
 
-### 删除时间线跟踪删除是在非高峰使用时间进行的，并且不是即时的。 SmithDB 可能会立即使跟踪变得不可查询。大多数删除都会在 6 小时或更短的时间内得到强化。要确认删除，请再次查询数据以验证其是否已被删除。
+### 删除时间线
 
-### 删除特定痕迹
+跟踪删除是在非高峰使用时间进行的，并且不是即时的。 SmithDB 可能会立即使跟踪变得不可查询。大多数删除都会在 6 小时或更短的时间内得到强化。要确认删除，请再次查询数据以验证其是否已被删除。### 删除特定痕迹
 
 要根据跟踪 ID 从单个会话中删除特定跟踪：
 
@@ -182,7 +179,9 @@ curl -X POST "https://api.smith.langchain.com/api/v1/runs/delete" \
 
 查找工作区中所有数据集具有匹配元数据的所有示例。
 
-[GET /examples](/langsmith/smith-api/examples/read-examples)* `as_of` 必须明确指定为时间戳。仅返回 `as_of` 日期之前创建的示例
+[GET /examples](/langsmith/smith-api/examples/read-examples)
+
+* `as_of` 必须明确指定为时间戳。仅返回 `as_of` 日期之前创建的示例
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X GET "https://api.smith.langchain.com/api/v1/examples?as_of=2024-01-01T00:00:00Z" \
@@ -196,9 +195,7 @@ curl -X GET "https://api.smith.langchain.com/api/v1/examples?as_of=2024-01-01T00
   }'
 ```
 
-这将返回工作区中所有数据集的元数据中具有 `user_id: "user123"` **或** `environment: "staging"` 的示例。
-
-#### 2. 硬删除示例
+这将返回工作区中所有数据集的元数据中具有 `user_id: "user123"` **或** `environment: "staging"` 的示例。#### 2. 硬删除示例
 
 获得示例 ID 后，发送删除请求。这将使该示例的所有版本的数据集的输入、输出和元数据清零。
 

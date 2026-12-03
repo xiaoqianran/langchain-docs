@@ -112,6 +112,8 @@ The chart requests a [generic ephemeral volume](https://kubernetes.io/docs/conce
 
 Cluster default StorageClasses are usually too slow for the cache. Provision at least 7000 IOPS and 1000 MiB/s per volume, using the StorageClass for your provider under [Provider setup](#provider-setup).
 
+Kubernetes' default CSI fsGroup policy requires a filesystem type to apply `fsGroup: 1001`; otherwise, some drivers leave `/data` owned by root and unwritable by SmithDB.
+
 The examples below use the `small` tier. Substitute the sizes for your tier.
 
 > [tab] LangSmith 0.17
@@ -419,6 +421,7 @@ The label and taint values in these examples match the provider samples on this 
 >   name: smithdb-cache
 > provisioner: ebs.csi.aws.com
 > parameters:
+>   csi.storage.k8s.io/fstype: ext4
 >   type: gp3
 >   iops: "7000"
 >   throughput: "1000"
@@ -870,6 +873,7 @@ The label and taint values in these examples match the provider samples on this 
 >   name: smithdb-cache
 > provisioner: pd.csi.storage.gke.io
 > parameters:
+>   csi.storage.k8s.io/fstype: ext4
 >   type: hyperdisk-balanced
 >   provisioned-iops-on-create: "7000"
 >   provisioned-throughput-on-create: "1000Mi"
@@ -998,6 +1002,7 @@ The label and taint values in these examples match the provider samples on this 
 >   name: smithdb-cache
 > provisioner: disk.csi.azure.com
 > parameters:
+>   csi.storage.k8s.io/fstype: ext4
 >   skuName: PremiumV2_LRS
 >   cachingMode: None
 >   DiskIOPSReadWrite: "7000"

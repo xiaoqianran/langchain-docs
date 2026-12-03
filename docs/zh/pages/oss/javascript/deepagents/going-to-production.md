@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Going to production | https://docs.langchain.com/oss/javascript/deepagents/going-to-production -->
 
-# 进入生产阶段
+# Going to production
 
 使用持久内存、沙箱、弹性中间件和部署选项将深度代理投入生产
 
@@ -101,7 +101,7 @@ Next.js
 ### 调用代理
 
 在生产中，每次调用都应携带两个运行级别参数：* **`thread_id`**（通过`config={"configurable": {"thread_id": ...}}`传递）：对话的稳定标识符。 [checkpointer](#durability) 使用它来保存和恢复消息历史记录，因此后续轮流继续相同的对话。生成新的`thread_id`以开始新的对话。
-* **`context`**：工具和中间件在调用时读取的每次运行数据，例如 `user_id`、API 密钥、功能标志或会话元数据。使用`context_schema`定义形状并通过`runtime.context`访问它。参见[Runtime context](/oss/javascript/deepagents/context-engineering#runtime-context)。
+* **`context`**: per-run data your tools and middleware read at invocation time, for example `user_id`, API keys, feature flags, or session metadata.使用`context_schema`定义形状并通过`runtime.context`访问它。参见[Runtime context](/oss/javascript/deepagents/context-engineering#runtime-context)。
 
 两者是独立的并且几乎总是一起通过：
 
@@ -287,7 +287,7 @@ await agent.invoke(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/52df2606-bdc7-4290-ac88-00dd1a3cce2a/r)
+> [卡][View example trace](https://smith.langchain.com/public/59216afa-ab83-4699-8ddd-b2a46fea4be5/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -318,7 +318,7 @@ for await (const chunk of client.runs.stream(
 
 ### 多租户
 
-当您的代理为多个用户提供服务时，您需要处理三个问题：验证每个用户的身份、控制他们可以访问的内容以及管理代理用于代表他们执行操作的凭据。
+When your agent serves multiple users, you need to handle three concerns: verifying who each user is, controlling what they can access, and managing the credentials the agent uses to act on their behalf.
 
 ![Three authentication layers compose: end-user auth, agent-acting-as-user auth, and team RBAC](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/auth-layers.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=11137d8bae74093c459416fd3e541d68)#### 用户身份和访问控制
 
@@ -344,7 +344,7 @@ LangSmith 的 [role-based access control (RBAC)](/langsmith/rbac) 控制工作�
 
 企业计划提供具有精细权限的自定义角色。完整的权限模型请参见[RBAC reference](/langsmith/rbac)。
 
-#### 最终用户凭证当您的代理需要代表用户调用外部 API（例如，读取其 GitHub 存储库、发送 Slack 消息、查询其数据仓库）时，您需要一种方法将用户的凭据传递给代理而不对其进行硬编码。
+#### 最终用户凭证When your agent needs to call external APIs on behalf of a user (e.g., reading their GitHub repos, sending Slack messages, querying their data warehouse), you need a way to pass the user's credentials through to the agent without hardcoding them.
 
 **通过代理身份验证进行 OAuth。** [Agent Auth](/langsmith/agent-auth) 提供托管 OAuth 2.0 流程。配置 OAuth 提供程序，代理可以请求范围为每个用户的令牌。首次使用时，代理[interrupts](/oss/javascript/langgraph/interrupts)执行并呈现 OAuth 同意 URL。用户进行身份验证后，代理将使用有效令牌恢复。令牌会自动存储和刷新。
 
@@ -363,9 +363,9 @@ const authResult = await authClient.authenticate({
 // Use authResult.token for GitHub API calls on the user's behalf
 ```
 
-**沙箱的凭据注入。** 如果您的代理在调用外部 API 的 [sandbox](#sandboxes) 内运行代码，则 [sandbox auth proxy](/langsmith/sandbox-auth-proxy) 可以自动将凭据注入出站请求中，因此沙箱代码永远不会接收原始 API 密钥。有关设置详细信息，请参阅[Managing secrets](#managing-secrets)。
+**Credential injection for sandboxes.** If your agent runs code inside a [sandbox](#sandboxes) that calls external APIs, the [sandbox auth proxy](/langsmith/sandbox-auth-proxy) can inject credentials into outbound requests automatically, so sandbox code never receives raw API keys.有关设置详细信息，请参阅[Managing secrets](#managing-secrets)。
 
-**工作区机密。** 对于所有用户共享的 API 密钥（例如您组织的 LLM 提供商密钥、搜索 API 密钥），请将它们存储为 [workspace secrets](/langsmith/workspace-secrets) 中的 LangSmith。详情请参阅[Managing secrets](#managing-secrets)。
+**Workspace secrets.** For API keys shared across all users (for example your organization's LLM provider keys, search API keys), store them as [workspace secrets](/langsmith/workspace-secrets) in LangSmith.详情请参阅[Managing secrets](#managing-secrets)。
 
 ### 异步基于 LLM 的应用程序严重依赖 I/O：调用语言模型、数据库和外部服务。异步编程允许这些操作并发运行而不是阻塞，从而提高吞吐量和响应能力。
 
@@ -385,7 +385,7 @@ const authResult = await authClient.authenticate({
 
 检查点还可以：
 
-* **无限期 [interrupts](/oss/javascript/langgraph/interrupts)。** 人机交互工作流程可以暂停几分钟或几天，然后从中断处准确恢复。
+* **无限期 [interrupts](/oss/javascript/langgraph/interrupts)。** 人机交互工作流程可以暂停几分钟或几天，然后准确地从中断的地方恢复。
 * **[Time travel](/oss/javascript/langgraph/use-time-travel).** 每个检查点步骤都是一个可以倒回的快照，以便在出现问题时从较早的状态重播。
 * **安全处理敏感操作。** 对于涉及付款或其他不可逆转操作的工作流程，检查点提供审计跟踪和恢复点来检查导致操作的确切状态。
 
@@ -393,7 +393,7 @@ const authResult = await authClient.authenticate({
 >
 > [LangSmith Agent Server](/langsmith/agent-server#persistence) 自动配置持久检查点。如果您是自托管，请参阅 [persistence](/oss/javascript/langgraph/persistence) 了解设置说明。
 
-＃＃ 记忆没有记忆，每一次对话都从头开始。记忆可以让您的代理保留对话中的信息（用户偏好、学到的指令、过去的经验），以便随着时间的推移，它可以个性化其行为。有关内存类型的概述，请参阅[memory concepts guide](/oss/javascript/concepts/memory)。
+＃＃ 记忆没有记忆，每一次谈话都从头开始。记忆可以让您的代理保留对话中的信息（用户偏好、学到的指令、过去的经验），以便随着时间的推移，它可以个性化其行为。有关内存类型的概述，请参阅[memory concepts guide](/oss/javascript/concepts/memory)。
 
 ![Short-term memory is scoped to a single thread via checkpoints; long-term memory persists across threads via the store](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/memory.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=3ec585271dcd8d62e0207d79d68c296b)
 
@@ -401,10 +401,10 @@ const authResult = await authClient.authenticate({
 
 记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：
 
-|范围 |命名空间|使用案例 |示例|
+|范围 |命名空间 |使用案例|示例|
 | - | - | - | - |
-| **用户**（推荐默认）| `(user_id)` |每个用户的偏好和上下文| “我更喜欢简洁的回答” |
-| **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符”|
+| **用户**（推荐默认）| `(user_id)` |每个用户的偏好和上下文| “我更喜欢简洁的回答”|
+| **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符” |
 | **全球** | `(org_id)` |所有用户和助理的只读策略 | “永远不要透露内部定价”|> [!警告]
 >
 > 共享内存（助理、用户或组织范围）是提示注入的载体。如果一个用户可以写入另一用户的对话读取的内存，则恶意用户可以将指令注入该共享状态。在适当的情况下强制执行只读访问。例如，使组织范围的策略只能通过应用程序代码写入，而不能由代理本身写入。使用 [permissions](/oss/javascript/deepagents/permissions) 以声明方式拒绝写入共享路径，或使用 [backend policy hooks](/oss/javascript/deepagents/backends#add-policy-hooks) 进行自定义验证逻辑。
@@ -483,7 +483,7 @@ const authResult = await authClient.authenticate({
 
 > [选项卡] 组织
 >
-> `org_id` 的命名空间。内存在所有用户和所有助手之间共享。通常用于组织范围内的策略（合规性规则、品牌指南），这些策略对于代理来说应该是只读的。写访问应仅限于应用程序代码，以防止提示注入。
+> `org_id` 的命名空间。内存在所有用户和所有助手之间共享。通常用于组织范围内的策略（合规性规则、品牌指南），这些策略对于代理来说应该是只读的。写访问权限应仅限于应用程序代码，以防止提示注入。
 >
 > ```typescript src/agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, CompositeBackend, StateBackend, StoreBackend } from "deepagents";
@@ -521,7 +521,7 @@ const authResult = await authClient.authenticate({
 >
 > `FilesystemBackend`和`LocalShellBackend`直接访问主机。不要在已部署的代理中使用它们。
 
-### 沙箱
+### 沙盒
 
 如果您的代理需要运行代码（而不仅仅是读写文件），请使用[sandbox](/oss/javascript/deepagents/sandboxes)。沙箱提供文件系统和用于运行 shell 命令的`execute`工具，所有这些都在一个隔离的容器内。这种隔离还可以保护您的主机：如果代理的代码耗尽内存或崩溃，则只有沙箱受到影响。您的服务器继续运行。
 
@@ -1312,7 +1312,7 @@ const authResult = await authClient.authenticate({
 * **[Fault tolerance](#fault-tolerance)**：速率限制、重试、回退和错误处理。
 * **[Data privacy](#data-privacy)**：在 PII 到达模型或存储在日志中之前检测和处理 PII 的中间件。
 
-### 权限[Permissions](/oss/javascript/deepagents/permissions) 是声明性允许/拒绝规则，用于控制代理可以读取或写入哪些文件和目录。使用权限将代理隔离到工作目录、保护敏感文件或强制执行只读内存。规则按声明顺序进行评估，第一个匹配的规则获胜。
+### 权限[Permissions](/oss/javascript/deepagents/permissions) 是声明性允许/拒绝规则，用于控制代理可以读取或写入哪些文件和目录。使用权限将代理隔离到工作目录、保护敏感文件或强制使用只读内存。规则按声明顺序进行评估，第一个匹配的规则获胜。
 
 ### 容错
 

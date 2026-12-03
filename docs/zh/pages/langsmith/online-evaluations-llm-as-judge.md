@@ -4,13 +4,17 @@
 
 # 设置 LLM 法官在线评估员
 
-[Online evaluations](/langsmith/evaluation-concepts#online-evaluations) 提供您的生产轨迹的实时反馈。这对于持续监控应用程序的性能非常有用，以识别问题、衡量改进并确保长期稳定的质量。
+[Online evaluations](/langsmith/evaluation-concepts#online-evaluations) 提供您生产轨迹的实时反馈。这对于持续监控应用程序的性能非常有用，以识别问题、衡量改进并确保长期稳定的质量。
 
 **[LLM-as-a-judge](/langsmith/evaluation-concepts#llm-as-judge)** 评估者使用法学硕士来评估痕迹，作为类人判断的可扩展替代品。本指南涵盖了评估单次运行的**运行级别**评估器。要评估整个对话线程，请参阅[multi-turn online evaluators](/langsmith/online-evaluations-multi-turn)。
 
 > [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估将继续，无需新的保留升级，无论保存的环境默认值如何。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
+
+> [!提示]
+>
+> [⟦T0⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-monitoring) 技能可帮助您的编码代理选择优质信号并通过在线评估器对生产流量进行评分。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 查看在线评估器
 
@@ -29,7 +33,7 @@
 
 您可以将过滤器应用于触发评估器的运行。您可能希望根据以下条件应用评估器：
 
-* 在 [user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意的情况下运行。
+* 运行时，[user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意。
 * 调用特定工具的运行。请参阅[filtering for tool calls](/langsmith/filter-traces-in-application#example-filtering-for-tool-calls)了解更多信息。
 * 与特定元数据片段匹配的运行（例如，如果您使用 `plan_type` 记录跟踪并且只想对来自企业客户的跟踪运行评估）。请参阅[adding metadata to your traces](/langsmith/add-metadata-tags)了解更多信息。
 * 在其他评估者的分数满足条件（例如 `correctness` 分数低于 `0.5`）时运行。请参阅[Chain evaluators](/langsmith/evaluators#chain-evaluators)了解更多信息。> [!注意]
@@ -77,7 +81,7 @@
 
 1. 在**触发**下，选择**跟踪**、**运行**或**线程**。如果面板显示过滤器构建器，请在 **Source** 中选择 **Runs** 或 **Threads**。
 2. 展开**高级**。
-3. 在“**回填**”下，选择“**应用到从日期...开始的过去运行**或**应用到从日期...开始的过去线程**，然后输入日期。仅当您创建规则时才可以回填。回填不适用于使用 `trajectory` 变量的赋值器，或具有 [**Thread** scope](/langsmith/online-evaluations-multi-turn#filter-threads-with-the-search-bar) 中的筛选器的线程级规则。欲了解更多信息，请参阅[Settings and constraints](/langsmith/online-evaluations-multi-turn#settings-and-constraints)。
+3. 在“**回填**”下，选择“**应用到从日期...开始的过去运行**或**应用到从日期...开始的过去线程**，然后输入日期。仅当您创建规则时才可以回填。回填不适用于使用 `trajectory` 变量的评估器，或具有 [**Thread** scope](/langsmith/online-evaluations-multi-turn#filter-threads-with-the-search-bar) 中的筛选器的线程级规则。欲了解更多信息，请参阅[Settings and constraints](/langsmith/online-evaluations-multi-turn#settings-and-constraints)。
 
 当您回填 [thread-level evaluation rule](/langsmith/online-evaluations-multi-turn) 时，LangSmith 会查找在您选择的开始日期和创建规则的时间之间具有匹配跟踪活动的线程，然后应用规则的过滤器。一旦每个选定的线程空闲，LangSmith 评估其根运行历史并将反馈附加到线程中的代表性跟踪。回填完成后，规则保持活动状态，并通过正常的实时流程继续评估新的匹配线程。
 

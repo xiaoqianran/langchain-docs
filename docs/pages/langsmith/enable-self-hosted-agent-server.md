@@ -156,6 +156,10 @@ To add more than one data plane to the same cluster, follow the instructions for
 
 #### Deploy to a different namespace in the same cluster
 
+> [!TIP]
+>
+> To place deployments in dedicated Kubernetes namespaces on the same cluster without deploying an additional data plane or listener, configure `config.deployment.namespaces` instead. See [Deployment namespaces](/langsmith/self-hosted-deployment-namespaces).
+
 **1. Update your config**
 
 In your [`langsmith_config.yaml`](/langsmith/kubernetes#configure-your-helm-charts), make the following modifications:

@@ -432,6 +432,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Paid data tools from aiworker's OpenAPI catalogue; each call settles itself in USDC over x402 from the agent's wallet, with no API key.
 
+> [card] [AllSwap](https://allswap.io/docs)
+>
+> Crypto wallet checksum, mandatory memo tag, and address-poisoning pre-flight validation tools plus live AllSwap asset catalog lookup.
+
 > [card] [Arcmira](https://github.com/arcmira/integrations/tree/master/packages/langchain)
 >
 > Search indexed YouTube transcripts for timestamped quotes and resolve people, companies, and channels with Arcmira’s LangChain tools.
@@ -503,6 +507,14 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#readme)
 >
 > GetYouTubeTranscript is an API for YouTube video transcripts (optionally with per-line timestamps) and YouTube search
+
+> [card] [GloryCloud](https://github.com/GoProxyTeam/langchain-glorycloud#readme)
+>
+> Tools for Google web, image, shopping, news and maps search through the GloryCloud SERP API.
+
+> [card] [Gnani Speech](https://github.com/ANAMASGARD/gnani-langchain#readme)
+>
+> Gnani Speech provides Prisma transcription and Timbre speech synthesis as LangChain.js tools and Runnables for Indian languages and English.
 
 > [card] [HyperresearchAnswerTool](https://hyperresearch.ai/docs/answers/langchain)
 >

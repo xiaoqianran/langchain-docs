@@ -10,6 +10,10 @@ Code evaluators allow you to write an evaluator in Python or JavaScript directly
 >
 > Online evaluators extend trace retention by default. You can [opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention) when the agent environment uses base retention. Other actions can still extend those traces. If [extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention), evaluations continue without new retention upgrades, regardless of saved environment defaults.
 
+> [!TIP]
+>
+> The [`langchain-agent-monitoring`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-monitoring) skill helps your coding agent choose quality signals and score production traffic with online evaluators. To install it, see [LangSmith skills](/langsmith/skills).
+
 ## View online evaluators
 
 Select your agent, go to **Tracing**, and select the environment. To view existing online evaluators for that environment, click the **Online Evaluators** tab.

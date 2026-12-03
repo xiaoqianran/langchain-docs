@@ -28,7 +28,7 @@
 
 ## 输入上下文
 
-输入上下文是在启动时提供给深度代理的信息，该信息成为其系统提示的一部分。最终提示由几个来源组成：
+输入上下文是在启动时提供给深度代理的信息，该信息成为其系统提示的一部分。最终的提示由几个来源组成：
 
 > [卡][System prompt](#system-prompt)
 >
@@ -201,7 +201,7 @@ const agent = await createDeepAgent({
 
 ### 技能
 
-技能提供**按需**能力。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
+技能提供**按需**功能。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -309,7 +309,7 @@ order status. Always filter by the provided status.`,
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/2d0ed807-f897-48ec-8756-32d608e1697e/r)
+> [卡][View example trace](https://smith.langchain.com/public/87c7fe2e-32d1-4fbd-8c81-a040d923ff8d/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!提示]
 >
@@ -585,9 +585,9 @@ const result = await agent.invoke(
 );
 ```
 
-运行时上下文**传播到所有子代理**。当子代理运行时，它会接收与父代理相同的运行时上下文。有关每个子代理上下文（命名空间键），请参阅 [Subagents](/oss/javascript/deepagents/subagents#context-management)。
+Runtime context **propagates to all subagents**.当子代理运行时，它会接收与父代理相同的运行时上下文。有关每个子代理上下文（命名空间键），请参阅 [Subagents](/oss/javascript/deepagents/subagents#context-management)。
 
-## 上下文压缩
+## Context compression
 
 每个 `create_deep_agent` 调用都包含内置上下文压缩。您无需添加中间件即可进行卸载或汇总工作。
 
@@ -595,17 +595,17 @@ const result = await agent.invoke(
 上下文压缩可以减少代理工作记忆中的信息大小，同时保留与任务相关的细节。
 以下技术是确保传递给 LLM 的上下文保持在其上下文窗口限制内的内置机制：
 
-> [卡][Offloading](#offloading)
+> [card] [Offloading](#offloading)
 >
 > 大型工具输入和结果存储在文件系统中并替换为引用。
 
-> [卡][Summarization](#summarization)
+> [card] [Summarization](#summarization)
 >
 > 当接近限制时，旧消息会被压缩到 LLM 生成的摘要中。
 
-要在压缩运行之前缩小每轮发送的工具模式，请通过 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles) (`excluded_tools`) 排除未使用的内置工具。参见[Tool prompts](#tool-prompts)。
+要在压缩运行之前缩小每轮发送的工具模式，请通过 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles) (`excluded_tools`) 排除未使用的内置工具。 See [Tool prompts](#tool-prompts).
 
-### 卸载Deep Agents 使用 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) 自动卸载内容并根据需要搜索和检索卸载的内容。
+### OffloadingDeep Agents 使用 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) 自动卸载内容并根据需要搜索和检索卸载的内容。
 当工具调用输入或结果超过令牌阈值（默认 20,000）时，就会发生内容卸载：
 
 1. **工具调用输入超过 20,000 个令牌**：文件写入和编辑操作会在代理的对话历史记录中留下包含完整文件内容的工具调用。
@@ -669,7 +669,7 @@ const result = await agent.invoke(
 **它是如何工作的：*** 主代理拥有`task`工具来委派工作
 * 子代理以自己的新上下文运行
 * 子代理自主执行直至完成
-* 子代理向主代理返回一份最终报告
+* 子代理返回一份最终报告给主代理
 * 主要代理的上下文保持干净
 
 **最佳实践：**
@@ -689,7 +689,7 @@ const result = await agent.invoke(
    };
    ```
 
-   > [卡][View example trace](https://smith.langchain.com/public/dba5570e-02bc-4dda-8260-4ccc7c0dbb9d/r)
+   > [卡][View example trace](https://smith.langchain.com/public/36e07bad-8a27-4129-a085-ae93b6bf2a06/r)
    >
    > 为此示例打开公共 LangSmith 运行。
 
@@ -851,7 +851,7 @@ const agent = await createDeepAgent({
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/630dedcd-2105-4663-8e19-7397b0a7860e/r)
+> [卡][View example trace](https://smith.langchain.com/public/a68730ca-9cf4-4a75-889d-ecc8f125f508/r)
 >
 > 为此示例打开公共 LangSmith 运行。您不需要使用文件预先填充 `/memories/`。
 您提供后端配置、存储和系统提示指令，告诉代理“保存什么”和“在哪里”。

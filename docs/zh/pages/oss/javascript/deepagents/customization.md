@@ -8,7 +8,7 @@
 
 围绕您的目标构建安全带。 `create_deep_agent` 为您提供生产就绪的基础：将其连接到您的数据，塑造其行为，并添加您的用例所需的功能。
 
-`createDeepAgent` 附带预组装的工具：默认情况下文件系统、摘要、子代理和提示缓存。下面的参数可让您定义代理的角色，将其连接到您的数据和工具，并使用附加中间件扩展 [Deep Agents stack](#deep-agents-stack)。
+`createDeepAgent` 附带预组装的工具：默认情况下文件系统、摘要、子代理和提示缓存。 The parameters below let you define the agent's persona, connect it to your data and tools, and extend the [Deep Agents stack](#deep-agents-stack) with additional middleware.
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -99,7 +99,7 @@ const agent = await createDeepAgent({
 | `tools` |代理可以调用​​的领域工具 |
 | `memory` |启动时加载的 AGENTS.md 文件 |
 | `skills` |按需知识的技能目录 |
-| `backend` |文件系统后端（默认为 StateBackend）|
+| `backend` |文件系统后端（默认为 StateBackend） |
 | `permissions` |文件系统的路径级访问控制|
 | `subagents` |用于委派任务的自定义子代理 |
 | `middleware` |附加到 [Deep Agents stack](#deep-agents-stack) | 的额外中间件
@@ -115,7 +115,7 @@ const agent = await createDeepAgent({
 >
 > 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
-＃＃ 模型传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。请参阅[supported models](/oss/javascript/deepagents/models#supported-models)了解所有提供商，并参阅[suggested models](/oss/javascript/deepagents/models#suggested-models)了解经过测试的建议。
+＃＃ 模型传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。有关所有提供商，请参阅 [supported models](/oss/javascript/deepagents/models#supported-models)；有关经过测试的建议，请参阅 [suggested models](/oss/javascript/deepagents/models#suggested-models)。
 
 > [!提示]
 >
@@ -1557,7 +1557,7 @@ const agent = createDeepAgent({
 >
 > 覆盖**替换**默认的中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给`createFilesystemMiddleware`，因为它不会继承传递给`createDeepAgent`的`backend`和`permissions`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T245⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware) 实例；参见[Virtual filesystem access](/oss/javascript/deepagents/overview#virtual-filesystem-access)。
 
-Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T247⟧](/oss/javascript/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware` 与主代理的匹配方式相同。
+Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。Declarative subagents defined via `subagents` do not inherit the main agent's middleware customization.直接在该子代理自己的 [⟦T247⟧](/oss/javascript/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware` 与主代理的匹配方式相同。
 
 #### 示例
 
@@ -2661,7 +2661,7 @@ const agent = createDeepAgent({
 ## 技能
 
 您可以使用[skills](/oss/javascript/deepagents/overview)为您的深度代理提供新的功能和专业知识。
-虽然 [tools](/oss/javascript/deepagents/customization#tools) 倾向于涵盖较低级别的功能，例如本机文件系统操作，但技能可以包含有关如何完成任务、参考信息和其他资产（例如模板）的详细说明。
+While [tools](/oss/javascript/deepagents/customization#tools) tend to cover lower level functionality like native file system actions, skills can contain detailed instructions on how to complete tasks, reference info, and other assets, such as templates.
 仅当代理确定该技能对当前提示有用时，代理才会加载这些文件。
 这种渐进式披露减少了代理在启动时必须考虑的令牌和上下文的数量。
 
@@ -2713,7 +2713,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/2e17f007-e8df-42ea-802e-b4a4be318faf/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/aa8d270b-82e6-4da6-8823-d963015b2ddd/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。> [选项卡] 商店后端
 >
@@ -2757,7 +2757,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/55d61dd5-7a4e-4d39-9e26-0f9f0e247ea1/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/37e1c3ec-4fb6-481d-a758-253b6d44fc8f/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -2802,7 +2802,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/76616a5c-05a5-455f-9721-c9085cf7831a/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/3d6cdf6b-cbce-4862-84f9-6c89a8b18960/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -3161,7 +3161,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/3185eb4e-80e8-4b80-9b81-5457cb07e686/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/273c0097-b2b9-44cb-bad1-ef6fa4af9eba/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -3559,7 +3559,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/4ab19883-e4d3-4ef8-8b73-d748a541b44f/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/fa115f5e-df72-4c6a-a0e3-0ad9d2df2b22/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -3707,9 +3707,9 @@ const agent = createDeepAgent({
 
 ## 结构化输出
 
-Deep Agents支持[structured output](/oss/javascript/langchain/structured-output)。您可以通过将其作为`responseFormat`参数传递给`createDeepAgent()`调用来设置所需的结构化输出模式。
-将模式包装在策略中，例如来自 `langchain` 的 `toolStrategy()` 或 `providerStrategy()`。
-当模型生成结构化数据时，它会被捕获、验证并在代理状态的“structuralResponse”键中返回。
+Deep Agents支持[structured output](/oss/javascript/langchain/structured-output)。You can set a desired structured output schema by passing it as the `responseFormat` argument to the call to `createDeepAgent()`.
+Wrap the schema in a strategy such as `toolStrategy()` or `providerStrategy()` from `langchain`.
+When the model generates the structured data, it's captured, validated, and returned in the 'structuredResponse' key of the agent's state.
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool, toolStrategy } from "langchain";
@@ -3788,18 +3788,18 @@ console.log(result.structuredResponse);
 // }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/14e5649e-fae7-4d48-9c36-b30b8b531324/r)
+> [卡][View example trace](https://smith.langchain.com/public/16bcfecc-e513-4bcc-b810-4e326042e7e3/r)
 >
-> 为此示例打开公共 LangSmith 运行。
+> Open a public LangSmith run for this example.
 
 有关更多信息和示例，请参阅[response format](/oss/javascript/langchain/structured-output#response-format)。
 
 ## 高级
 
-`createDeepAgent` 在`createAgent` 之上预组装中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/javascript/langchain/agents#configure-the-harness)。
+`createDeepAgent` pre-assembles a middleware stack on top of `createAgent`. To build a fully custom agent—choosing exactly which capabilities to include—see [Configure the harness](/oss/javascript/langchain/agents#configure-the-harness).
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/customization.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/customization.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

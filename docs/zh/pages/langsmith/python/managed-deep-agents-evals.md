@@ -4,15 +4,15 @@
 
 # 评估托管Deep Agents
 
-使用编码代理和评估工程技能为托管 Deep Agents 开发 Harbor 评估。
+使用编码代理和 langchain 评估工程技能为托管 Deep Agents 开发 Harbor 评估。
 
-托管 Deep Agents 评估是 [Harbor](https://www.harborframework.com/docs/tasks) 任务。使用具有[⟦T7⟧ skill](https://github.com/langchain-ai/langchain-skills/blob/main/config/skills/eval-engineering/SKILL.md)的编码代理来检查项目，起草任务规范供您审阅，并在`evals/`下编写完整的任务。
+托管 Deep Agents 评估是 [Harbor](https://www.harborframework.com/docs/tasks) 任务。使用具有[⟦T7⟧ skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-eval-engineering/SKILL.md)的编码代理来检查项目，起草任务规范供您审阅，并在`evals/`下编写完整的任务。
 
 Managed Deep Agents 初始化 Harbor 工作区。 Harbor 在隔离环境中针对每个任务运行托管代理并记录结果。
 
 > [!注意]
 >
-> 托管 Deep Agents 位于 [beta](/langsmith/release-stages) 上的 [LangSmith Cloud](/langsmith/cloud) 和 [Bring Your Own Cloud (BYOC)](/langsmith/byoc)。使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本进行 BYOC。
+> 托管 Deep Agents 位于 [LangSmith Cloud](/langsmith/cloud) 和 [Bring Your Own Cloud (BYOC)](/langsmith/byoc) 上的 [beta](/langsmith/release-stages)。使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本进行 BYOC。
 
 ## 先决条件
 
@@ -21,14 +21,14 @@ Managed Deep Agents 初始化 Harbor 工作区。 Harbor 在隔离环境中针�
 * 使用 `mda init` 创建的托管 Deep Agents 项目，或具有代理条目的现有项目。
 * [⟦T10⟧](https://docs.astral.sh/uv/)，运行固定的Harbor版本和插件。
 * [Docker](https://docs.docker.com/get-docker/)，Harbor 用于任务环境。
-* 编码剂。支持特工技能的特工可以直接安装`eval-engineering`。对于其他代理，请在会话中提供技能说明。
+* 编码剂。支持特工技能的特工可以直接安装`langchain-eval-engineering`。对于其他代理，请在会话中提供技能说明。
 
-## 添加`eval-engineering`技能
+## 添加`langchain-eval-engineering`技能
 
-[⟦T13⟧ skill](https://github.com/langchain-ai/langchain-skills/blob/main/config/skills/eval-engineering/SKILL.md) 引导编码代理发现代理、提出任务规范并构建经过审查的 Harbor 任务。要将其添加到当前项目，请运行：
+[⟦T13⟧ skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-eval-engineering/SKILL.md) 引导编码代理发现代理、提出任务规范并构建经过审查的 Harbor 任务。要将其添加到当前项目，请运行：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-uvx --from npx-skills skills add langchain-ai/langchain-skills --skill eval-engineering --yes
+uvx --from npx-skills skills add langchain-ai/langchain-skills --skill langchain-eval-engineering --yes
 ```
 
 您可以使用任何编码剂。> [!提示]
@@ -69,11 +69,11 @@ my-agent/
 
 **2.启动编码代理会话**
 
-切换要求选定的编码代理安装`eval-engineering`技能并将其用于项目。如果您已添加该技能，请继续该会话。
+切换要求选定的编码代理安装`eval-engineering`技能，将其指向`langchain-eval-engineering`，并将其用于项目。如果您已添加该技能，请继续该会话。
 
 要求编码代理遵循技能的审核流程并使用托管 Deep Agents 任务布局：
 
-使用评估工程技能开发 Harbor 评估使用评估工程技能为此托管开发 Harbor 评估
+使用 langchain-eval-engineering 技能开发 Harbor 评估使用 langchain-eval-engineering 技能为此托管开发 Harbor 评估
 深度代理。首先检查项目和现有评估。起草任务
 规范并等待我的审核，然后再直接实施批准的任务
 在 evals/\<task>/ 下。
@@ -117,7 +117,7 @@ uv run --env-file .env --python 3.12 --with 'harbor[langsmith]==0.21.0' harbor r
   --plugin mda_harbor.langsmith_plugin:LangSmithPlugin
 ```
 
-将 `my-agent` 替换为项目目录名称。生成的命令将填写名称并在 Windows 上使用 PowerShell 语法。编辑代理后重新运行命令会拾取项目更改。
+将 `my-agent` 替换为项目目录名称。生成的命令填写名称并在 Windows 上使用 PowerShell 语法。编辑代理后重新运行命令会拾取项目更改。
 
 **5.检查结果**
 
@@ -143,7 +143,7 @@ uv run --python 3.12 --with 'harbor[langsmith]==0.21.0' \
 * [CLI reference](/langsmith/python/managed-deep-agents-cli)：查看`mda evals init` 和相关标志。
 * [Deploy an agent](/langsmith/python/managed-deep-agents-deploy)：在评估通过后部署代理。
 * [Deep Agents Code quickstart](/oss/deepagents/code/quickstart)：安装并运行`dcode`。
-* [Harbor integrations](/langsmith/harbor-integrations)：在LangSmith记录Harbor作业。
+* [Harbor integrations](/langsmith/harbor-integrations)：在LangSmith中记录Harbor作业。
 * [Harbor task documentation](https://www.harborframework.com/docs/tasks)：配置任务、环境和验证者。
 
 ***

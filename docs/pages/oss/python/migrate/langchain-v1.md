@@ -4,7 +4,7 @@
 
 Migrate a codebase to LangChain v1.
 
-Migrate this codebase to LangChain v1 (requires `langchain>=1.0.0`, `langchain-core>=1.0.0`, and Python 3.10+).
+Migrate this codebase to LangChain v1 (`langchain>=1.0.0` and `langchain-core>=1.0.0`). Use Python 3.11 or later for `langchain` 1.5 and `langchain-core` 1.8 onward.
 
 Key changes:
 
@@ -867,9 +867,9 @@ model = init_chat_model(
 
 ## Breaking changes
 
-### Dropped Python 3.9 support
+### Raised minimum Python version
 
-All LangChain packages now require **Python 3.10 or higher**. Python 3.9 reaches [end of life](https://devguide.python.org/versions/) in October 2025.
+`langchain` 1.0 and `langchain-core` 1.0 require Python 3.10 or later. The minimum rises to Python 3.11 in `langchain` 1.5 and `langchain-core` 1.8. Python 3.9 reached [end of life](https://devguide.python.org/versions/) in October 2025.
 
 ### Updated return type for chat models
 

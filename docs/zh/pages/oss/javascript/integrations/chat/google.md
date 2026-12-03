@@ -28,7 +28,7 @@
 ### 集成细节
 
 |班级 |套餐 |可串行化| PY支持|下载 |版本 |
-| :-| :-| :-: | :-: | :-: | :-: |
+| :- | :- | :-: | :-: | :-: | :-: |
 | [⟦T46⟧](https://reference.langchain.com/javascript/langchain-google/index/ChatGoogle) | [⟦T47⟧](https://www.npmjs.com/package/@langchain/google) | ✅ | ✅ | ![NPM - Downloads](https://img.shields.io/npm/dm/@langchain/google?style=flat-square\&label=%20&) | ![NPM - Version](https://img.shields.io/npm/v/@langchain/google?style=flat-square\&label=%20&) |
 
 ### 模型特点
@@ -563,7 +563,7 @@ console.log(res.text);
 ## 推理/思考
 
 Google 的 Gemini 2.5 和 Gemini 3 型号支持“思考”或“推理”步骤。
-即使您没有显式配置，这些模型也可以执行推理，
+即使您没有明确配置这些模型也可以执行推理，
 但图书馆只会返回推理摘要（思想块），如果你
 明确设定一个值来说明推理/思考的程度。
 
@@ -575,7 +575,9 @@ Google 的 Gemini 2.5 和 Gemini 3 型号支持“思考”或“推理”步骤
   * `> 0`：设置具体的代币预算。
 
 * `reasoningEffort`（或`thinkingLevel`）：设置相对努力。
-  * 值：`"minimal"`、`"low"`、`"medium"`、`"high"`、`"xhigh"`（`gemini-4-hydrogen` 和 `gemini-4-neon` 支持；`gemini-4-neon` 需要 `@langchain/google` 0.2.16 或更高版本）。
+  * 值：`"minimal"`、`"low"`、`"medium"`、`"high"`、`"xhigh"`（`gemini-4-hydrogen` 和 `gemini-4-neon` 支持；`gemini-4-neon` 需要 `@langchain/google` 0.2.16 或更高版本）。> [!注意]
+>
+> 从 2026 年 12 月 1 日起，Google AI Studio 为 `gemini-2.5-flash` 和 `gemini-3.5-flash-lite` 提供服务，不接受 `0` 的推理预算。 With `@langchain/google` 0.2.18 or later, a budget of `0` is dropped for `gemini-2.5-flash`, so reasoning stays on at the model's default minimal level and may still use reasoning tokens.参见[Google's deprecation notice](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models)。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatGoogle } from "@langchain/google";
@@ -596,7 +598,9 @@ reasoningBlocks.forEach((block) => {
 });
 
 console.log("Answer:", res.text);
-```> [!注意]
+```
+
+> [!注意]
 >
 > 思想块还包括一个 `reasoningContentBlock` 字段。这包含基于的`ContentBlock`
 > Gemini 发送的底层部分。虽然这通常是一个文本块，但对于像这样的多模式模型
@@ -708,10 +712,8 @@ for (const [index, block] of res.contentBlocks.entries()) {
 }
 ```
 
-### 多扬声器 TTS
-
-您还可以为单个请求配置多个扬声器。这很有用
-双子座读剧本。为此，简化的`speechConfig`需要您分配
+### 多扬声器 TTS您还可以为单个请求配置多个扬声器。这很有用
+双子座读剧本。简化的`speechConfig`需要您分配
 将 `speaker` 分配给每个预定义的 `name` 代表语音，然后使用它
 脚本中的发言人。
 
@@ -731,7 +733,9 @@ const res = await multiSpeakerLlm.invoke(`
 `);
 ```
 
-## 交互API> [!注意]
+## 交互API
+
+> [!注意]
 >
 > 交互 API 支持处于实验阶段，需要 `@langchain/google>=0.2.13`。
 
@@ -752,7 +756,7 @@ console.log(res.text);
 
 `invoke`、`stream` 和 `streamEvents` 的工作方式与 `generateContent` 相同，依此类推
 进行消息、工具、结构化输出、思维和语音设置。选项仅
-`generateContent`中存在的，如`logprobs`，不发送。
+存在于`generateContent`的，如`logprobs`，不发送。
 
 ### 继续存储的交互
 

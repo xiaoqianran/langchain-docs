@@ -8,9 +8,9 @@
 
 > [!注意]
 >
-> 对于 pod 卡住`Pending`、对象存储访问被拒绝或元存储连接错误等故障，请参阅[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting#supporting-infrastructure)。
+> 对于 Pod 卡住`Pending`、对象存储访问被拒绝或元存储连接错误等故障，请参阅[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting#supporting-infrastructure)。
 
-SmithDB 向自托管 LangSmith 部署添加了三个基础设施依赖项：PostgreSQL 元存储、对象存储以及用于查询、摄取和压缩工作线程的缓存存储。
+SmithDB 在自托管 LangSmith 部署中添加了三个基础设施依赖项：PostgreSQL 元存储、对象存储以及用于查询、摄取和压缩工作线程的缓存存储。
 
 这些是集成要求和实用建议，而不是规定的云架构。有关 AWS (EKS)、GCP (GKE) 和 Azure (AKS) 设置，请参阅 [Provider setup](#provider-setup)。最低 LangSmith 版本取决于您的云。参见[Cloud support](/langsmith/self-host-smithdb#cloud-support)。
 
@@ -67,7 +67,7 @@ SmithDB 向自托管 LangSmith 部署添加了三个基础设施依赖项：Post
 
 对象存储是 SmithDB 的持久数据层。使用与 Kubernetes 集群位于同一区域的为 SmithDB 数据保留的存储桶，以最大程度地减少延迟和传输成本。
 
-该存储桶与可选的 [LangSmith blob storage](/langsmith/self-host-blob-storage) 分开，后者存储更广泛的 LangSmith 部署的有效负载和附件。
+此存储桶与可选的 [LangSmith blob storage](/langsmith/self-host-blob-storage) 分开，后者存储更广泛的 LangSmith 部署的有效负载和附件。
 
 不要添加使对象按自己的计划过期的存储桶生命周期规则。删除活动对象可能会导致数据不可用。
 
@@ -106,9 +106,9 @@ SmithDB 工作负载共享 `smithdb.serviceAccount`。* **默认**：图表创�
 
 集群默认的 StorageClass 对于缓存来说通常太慢。使用 [Provider setup](#provider-setup) 下为您的提供商提供的 StorageClass，为每个卷配置至少 7000 IOPS 和 1000 MiB/s。
 
-以下示例使用 `small` 层。将尺寸替换为您的等级。
+Kubernetes 的默认 CSI fsGroup 策略需要应用文件系统类型`fsGroup: 1001`；否则，某些驱动程序会将 `/data` 保留为 root 所拥有，且不可被 SmithDB 写入。
 
-> [标签] LangSmith 0.17
+以下示例使用 `small` 层。将尺寸替换为您的等级。> [标签] LangSmith 0.17
 >
 > 设置`storageClassName`，或将其留空以使用集群默认值。该层设置卷大小、CPU 和内存。该图表设置了 `fsGroup: 1001` 和查询磁盘缓存限制。
 >
@@ -119,9 +119,11 @@ SmithDB 工作负载共享 `smithdb.serviceAccount`。* **默认**：图表创�
 >     storageClassName: smithdb-cache
 > ```
 >
-> 要为一个组件提供不同的 StorageClass 或大小，请将其 `deployment.volumes` 设置为名为 `cache` 的通用临时卷，并具有所需的类和大小。对您更改的每个组件重复此操作。不要通过 `persistentVolumeClaim.claimName` 将 `volumes` 指向现有索赔；每个副本都需要自己的卷。> [标签] LangSmith 0.16
+> 要为一个组件提供不同的 StorageClass 或大小，请将其 `deployment.volumes` 设置为名为 `cache` 的通用临时卷，并具有所需的类和大小。对您更改的每个组件重复此操作。不要通过 `persistentVolumeClaim.claimName` 将 `volumes` 指向现有索赔；每个副本都需要自己的卷。
+
+> [标签] LangSmith 0.16
 >
-> 在 0.16 上，替换每个组件上的卷和资源并设置 `fsGroup: 1001`。该图表从 `ephemeral-storage` 限制派生查询磁盘缓存限制，此配置忽略了该限制，因此在 `extraEnv` 中设置限制，如图所示。
+> 在 0.16 上，替换每个组件上的卷和资源并设置 `fsGroup: 1001`。该图表从 `ephemeral-storage` 限制得出查询磁盘缓存限制，此配置忽略了该限制，因此在 `extraEnv` 中设置限制，如图所示。
 >
 > ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > smithdb:
@@ -206,9 +208,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 
 ### 本地SSD
 
-配置节点的本地 SSD 以支持 Kubernetes 临时存储，并将可用容量报告为可分配 `ephemeral-storage`。 SmithDB 使用此存储作为其 `emptyDir` 缓存卷。
-
-使用调度控制将 SmithDB 缓存工作负载保留在 SSD 支持的节点上。调整节点大小，使其具有高于 Pod 请求、图像、日志和 Kubernetes 预留的空间。
+配置节点的本地 SSD 以支持 Kubernetes 临时存储，并将可用容量报告为可分配 `ephemeral-storage`。 SmithDB 使用此存储作为其 `emptyDir` 缓存卷。使用调度控制将 SmithDB 缓存工作负载保留在 SSD 支持的节点上。调整节点大小，使其具有高于 Pod 请求、图像、日志和 Kubernetes 预留的空间。
 
 以下示例使用 `small` 层。将尺寸替换为您的等级。
 
@@ -273,13 +273,13 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 > ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > smithdb:
 >   resourceTier: small
-> ```#### 安排 SmithDB 工作负载
+> ```
+
+#### 安排 SmithDB 工作负载
 
 将查询、摄取、压缩工作线程和迁移放在本地 SSD 池上。将压缩和集群管理器放在通用计算池上。节点池标签和污点必须与 Helm 选择器和容忍相匹配。 `metastoreMigration`可以在任何节点上运行，并且不需要选择器。
 
-这些示例中的标签和污点值与本页上的提供程序示例相匹配。 SmithDB 不需要这些精确值；任何使 SSD 支持的节点上的缓存工作负载保持正常工作的标签和污点。
-
-> [手风琴] Helm 调度值
+这些示例中的标签和污点值与本页上的提供程序示例相匹配。 SmithDB 不需要这些精确值；任何使 SSD 支持的节点上的缓存工作负载保持正常工作的标签和污点。> [手风琴] Helm 调度值
 >
 > ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > smithdb:
@@ -363,7 +363,9 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >
 > 对于 Pod 卡住 `Pending`、缓存 I/O 缓慢或驱逐，请参阅 [Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting#supporting-infrastructure)。
 
-## 提供商设置> [选项卡] AWS
+## 提供商设置
+
+> [选项卡] AWS
 >
 > 常见的 AWS 映射是 EKS、用于 PostgreSQL 的 RDS、S3、IRSA 和 EC2 实例存储或用于缓存的 EBS gp3。
 >
@@ -378,8 +380,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 > 选择 IRSA 或 EKS Pod 身份。 IRSA 需要`system:serviceaccount:<NAMESPACE>:<HELM_RELEASE>-smithdb` 的角色注释和信任。 Pod Identity 使用外部关联且不使用注释。
 >
 > 将角色的 S3 访问范围限定为列出存储桶并读取其位置，以及对象读取、写入、删除和多部分操作。对于迁移源读取，还要在 LangSmith blob 存储桶上授予 `s3:ListBucket` 和 `s3:GetObject`。
->
->> [手风琴] IRSA Helm 值
+>>> [手风琴] IRSA Helm 值
 >>
 >> ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > smithdb:
@@ -407,6 +408,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >   name: smithdb-cache
 > provisioner: ebs.csi.aws.com
 > parameters:
+>   csi.storage.k8s.io/fstype: ext4
 >   type: gp3
 >   iops: "7000"
 >   throughput: "1000"
@@ -415,7 +417,8 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 > ```
 >
 > ### 使用 Karpenter 配置 EKS 节点
->> 以下节点示例适用于 [local SSD](#local-ssd) 选项。 Karpenter 是在 EKS 上配置 SmithDB 容量的推荐方法，但这不是必需的。其他节点配置者必须生成相同的标签、污点和 Kubernetes 可见的临时存储容量。
+>
+> 以下节点示例适用于 [local SSD](#local-ssd) 选项。 Karpenter 是在 EKS 上配置 SmithDB 容量的推荐方法，但这不是必需的。其他节点配置者必须生成相同的标签、污点和 Kubernetes 可见的临时存储容量。
 >
 > 按照 [Karpenter EKS guide](https://karpenter.sh/docs/getting-started/getting-started-with-karpenter/) 安装 Karpenter v1 及其 CRD。在应用下面的示例之前：
 >
@@ -565,9 +568,9 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 > >     consolidationPolicy: WhenEmpty
 > >     consolidateAfter: 2m
 > > ```
+>>>> 在此示例中，`instanceStorePolicy: RAID0` 使本地 NVMe 可用作节点临时存储。 `smithdb-instance-store` NodePool 需要至少 800 GiB，并且仅在空时进行整合，避免使用热缓存对节点进行不必要的改动。
 >>
->> 在此示例中，`instanceStorePolicy: RAID0` 使本地 NVMe 可用作节点临时存储。 `smithdb-instance-store` NodePool 需要至少 800 GiB，并且仅在空时进行整合，避免使用热缓存对节点进行不必要的改动。
->>>> 800 GiB 楼层适合 `medium` 层。根据您所选层中最大的每个副本临时存储请求以及节点余量来确定需求大小。参见[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale)。
+>> 800 GiB 楼层适合 `medium` 层。根据您所选层中最大的每个副本临时存储请求以及节点余量来确定需求大小。参见[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale)。
 >
 > 对于自定义 AMI，引导程序必须格式化并挂载 kubelet 和容器运行时存储的实例存储设备。
 >
@@ -722,7 +725,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >
 > 使用满足 [metastore requirements](#postgresql-metastore) 的 AlloyDB 或 Cloud SQL for PostgreSQL。
 >
->> [accordion] 通过 AlloyDB Auth 代理连接
+>> [accordion] 通过 AlloyDB Auth Proxy 连接
 >>
 >> SmithDB 可以通过在每个 SmithDB pod 中作为 sidecar 运行的 [AlloyDB Auth Proxy](https://docs.cloud.google.com/alloydb/docs/auth-proxy/overview) 访问 AlloyDB。 SmithDB 通过环回连接到代理；代理向 Google Cloud 进行身份验证并加密上游连接。代理不会创建网络连接，因此 GKE 仍然需要通过私有 IP、Private Service Connect 或公共 IP 到 AlloyDB 的路由。
 >>
@@ -763,7 +766,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 > >     metastore:
 > >       useSsl: false
 > > ```
->>>> 添加`--psc`用于私有服务连接，`--public-ip`用于公共IP，或`--auto-iam-authn`用于IAM数据库身份验证，还需要`roles/alloydb.databaseUser`和匹配的IAM数据库用户。如果迁移作业从未完成，请确认`restartPolicy: Always`。如果环回连接因 TLS 错误而失败，请确认 `useSsl` 是 `false`。
+>>> > Add `--psc` for Private Service Connect, `--public-ip` for public IP, or `--auto-iam-authn` for IAM database authentication, which also needs `roles/alloydb.databaseUser` and a matching IAM database user.如果迁移作业从未完成，请确认`restartPolicy: Always`。如果环回连接因 TLS 错误而失败，请确认 `useSsl` 是 `false`。
 >
 > ### 配置云存储访问
 >
@@ -790,7 +793,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >
 >> [手风琴] GCS HMAC 迁移配置
 >>
->> 优先选择 Workload Identity 进行 GCS blob 访问。如果 LangSmith 必须使用 GCS HMAC 密钥，请设置 `smithdb.migration.job.extraEnv`（LangSmith 0.16 上的 `smithdb.migration.deployment.extraEnv`）以强制 S3 兼容源并引用现有 LangSmith 密钥 (`blob_storage_access_key` / `blob_storage_access_key_secret`)：
+>> 优先选择 Workload Identity 进行 GCS blob 访问。 If LangSmith must use GCS HMAC keys, set `smithdb.migration.job.extraEnv` (`smithdb.migration.deployment.extraEnv` on LangSmith 0.16) to force the S3-compatible source and reference the existing LangSmith secret (`blob_storage_access_key` / `blob_storage_access_key_secret`):
 >>
 >> ```yaml LangSmith 0.17 theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > smithdb:
@@ -852,6 +855,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >   name: smithdb-cache
 > provisioner: pd.csi.storage.gke.io
 > parameters:
+>   csi.storage.k8s.io/fstype: ext4
 >   type: hyperdisk-balanced
 >   provisioned-iops-on-create: "7000"
 >   provisioned-throughput-on-create: "1000Mi"
@@ -978,6 +982,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >   name: smithdb-cache
 > provisioner: disk.csi.azure.com
 > parameters:
+>   csi.storage.k8s.io/fstype: ext4
 >   skuName: PremiumV2_LRS
 >   cachingMode: None
 >   DiskIOPSReadWrite: "7000"
@@ -1037,7 +1042,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >   --azure-container-storage-nodepools smithcache
 > ```
 >
-> 将每个缓存作为临时 PVC 挂载在 `local-csi` 上，而不是`emptyDir`。该图表根据 PVC 调整查询磁盘缓存的大小，因此请跳过 `ephemeral-storage` 设置。还要添加 [scheduling controls](#schedule-smithdb-workloads)。
+> 将每个缓存作为临时 PVC 挂载在 `local-csi` 上，而不是`emptyDir`。该图表根据 PVC 调整查询磁盘缓存的大小，因此请跳过 `ephemeral-storage` 设置。还要添加[scheduling controls](#schedule-smithdb-workloads)。
 >
 >> [手风琴] Azure 容器存储缓存 Helm 值
 >>

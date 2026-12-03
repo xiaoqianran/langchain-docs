@@ -19,6 +19,10 @@ You write the agent's intelligence: its instructions, the tools it can call, the
 
 ![Your agent definition runs inside the Deep Agents harness, within a managed runtime that includes Agent Server, channels, memory, sandboxes, schedules, and connections. LangSmith adds traces, evals, and Engine.](https://mintcdn.com/langchain-5e9cc07a/0ADI9Sltahk4u7Sd/images/managed-deep-agents-overview-light.png?fit=max\&auto=format\&n=0ADI9Sltahk4u7Sd\&q=85\&s=f5b87545b25599e48d3ff54026fd87ba)
 
+> [!TIP]
+>
+> The [`langchain-managed-deep-agents`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-deep-agents) skill helps your coding agent build, test, and deploy Managed Deep Agents with the mda CLI. To install it, see [LangSmith skills](/langsmith/skills).
+
 ## Example agent
 
 A managed deep agent consists of a project folder that contains the business logic for its behavior:
@@ -82,7 +86,7 @@ Start with Managed Deep Agents to run production agents without having to manage
 
 > [card] [Evals](/langsmith/javascript/managed-deep-agents-evals)
 >
-> Develop Harbor evals with a coding agent and the eval-engineering skill.
+> Develop Harbor evals with a coding agent and the langchain-eval-engineering skill.
 
 > [card] [Agent Server](/langsmith/agent-server)
 >

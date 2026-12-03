@@ -35,7 +35,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 
 有关跟踪保留层的更多详细信息，请参阅[Data retention](/langsmith/usage-and-billing#data-retention)。> [!注意]
 >
-> 使用情况图表使用术语 `tenant_id` 与工作区 ID 互换。
+> The usage graph uses the term `tenant_id` interchangeably with workspace ID.
 
 ## 合约使用
 
@@ -52,7 +52,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 
 > [!注意]
 >
-> 合同使用需要[⟦T5⟧ permission](/langsmith/organization-workspace-operations)，并且仅适用于预付费承诺的企业客户。> [!注意]
+> Contract usage requires the [⟦T5⟧ permission](/langsmith/organization-workspace-operations) and is only available to Enterprise customers with prepaid commitments.> [!注意]
 >
 > 如果您的合同跨越同一计费实体下的多个组织，则合同使用情况视图将显示所有这些组织中累计的**组合**使用情况，而不仅仅是您当前查看的组织。 [Granular usage](#granular-usage) 始终仅限于单个组织，因此要查看特定组织的精细使用情况，请切换到该组织并单独查看其精细使用情况。
 
@@ -120,7 +120,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 * [Manage billing](/langsmith/billing)
 * [Data retention and usage limits](/langsmith/usage-and-billing#data-retention)
 * [Track and limit evaluator spend](/langsmith/evaluator-spend)
-* [Monitor LLM Gateway spend](/langsmith/llm-gateway-monitoring)
+* [Monitor LLM Gateway activity](/langsmith/llm-gateway-monitoring)
 * [Organization and workspace operations](/langsmith/organization-workspace-operations)
 
 ***

@@ -560,6 +560,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`AgentRAMTools`](https://github.com/seanmarkwei/langgraph-agentram) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-agentram/month)](https://pypi.org/project/langgraph-agentram/) |
 | [`ScrapelyActorsTool`](https://scrape.ly/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-scrapely/month)](https://pypi.org/project/langchain-scrapely/) |
 | [`GroundTruthCompanyLookup`](https://pypi.org/project/langchain-groundtruth/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-groundtruth/month)](https://pypi.org/project/langchain-groundtruth/) |
+| [`Gnani Speech`](https://github.com/ANAMASGARD/langchain-gnani#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-gnani/month)](https://pypi.org/project/langchain-gnani/) |
 | [`scoutwyze_rank`](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/scoutwyze-compute/month)](https://pypi.org/project/scoutwyze-compute/) |
 | [`LiquidVisionToolkit`](https://github.com/lv-analytics/liquidvision-mcp/tree/main/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-liquidvision/month)](https://pypi.org/project/langchain-liquidvision/) |
 | [`Reach Dog`](https://github.com/reachdog/langchain-reachdog/tree/main/libs/reachdog) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-reachdog/month)](https://pypi.org/project/langchain-reachdog/) |
@@ -646,6 +647,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`KtemiaToolkit`](https://www.ktemia.com/docs/langchain/) | N/A |
 | [`MovoaVideoGenerator`](https://movoa.readthedocs.io/en/latest/integrations/langchain/) | N/A |
 | [`PiloterrGoogleSearch`](https://github.com/piloterr/langchain-piloterr#readme) | N/A |
+| [`POPCORN`](https://github.com/violetclaire/popcorn-temporal-anchor/tree/main/langchain-popcorn) | N/A |
 | [`PopNowToolkit`](https://popnow.ai/docs/langchain) | N/A |
 | [`ScrapeUnblockerToolkit`](https://docs.scrapeunblocker.com/sdks/langchain) | N/A |
 | [`SideQuest`](https://sidequestpays.com/docs#langchain) | N/A |

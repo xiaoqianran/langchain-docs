@@ -14,11 +14,15 @@
 
 > [!提示]
 >
-> 对于 Python 中的大型评估作业，我们建议使用 [aevaluate()](https://reference.langchain.com/python/langsmith/evaluation/_arunner/aevaluate)，即 [evaluate()](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate) 的异步版本。在阅读 [running an evaluation asynchronously](/langsmith/evaluation-async) 的操作指南之前，仍然值得先阅读本指南，因为两者具有相同的界面。
+> 对于 Python 中的大型评估作业，我们建议使用 [aevaluate()](https://reference.langchain.com/python/langsmith/evaluation/_arunner/aevaluate)，即 [evaluate()](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate) 的异步版本。在阅读[running an evaluation asynchronously](/langsmith/evaluation-async)上的操作指南之前，仍然值得先阅读本指南，因为两者具有相同的界面。
 >
 > 在 JS/TS 中，evaluate() 已经是异步的，因此不需要单独的方法。
 >
 > 运行大型作业时配置 `max_concurrency`/`maxConcurrency` arg 也很重要。这通过有效地将数据集跨线程分割来并行化评估。
+
+> [!提示]
+>
+> [⟦T12⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) 技能可帮助您的编码代理编写目标函数和评估器，然后运行和比较实验。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 定义一个应用程序
 
@@ -76,13 +80,13 @@ const toxicityClassifier = traceable(
   },
   { name: "toxicityClassifier" }
 );
-```
-
-我们可以选择启用跟踪来捕获管道中每个步骤的输入和输出。要了解如何注释代码以进行跟踪，请参阅[Custom instrumentation](/langsmith/annotate-code)。
+```我们可以选择启用跟踪来捕获管道中每个步骤的输入和输出。要了解如何注释代码以进行跟踪，请参阅[Custom instrumentation](/langsmith/annotate-code)。
 
 ## 创建或选择数据集
 
-我们需要一个[Dataset](/langsmith/evaluation-concepts#datasets)来评估我们的应用程序。我们的数据集将包含有毒和无毒文本的标记[examples](/langsmith/evaluation-concepts#examples)。需要`langsmith>=0.3.13`
+我们需要一个[Dataset](/langsmith/evaluation-concepts#datasets)来评估我们的应用程序。我们的数据集将包含有毒和无毒文本的标记[examples](/langsmith/evaluation-concepts#examples)。
+
+需要`langsmith>=0.3.13`
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import Client
@@ -195,9 +199,9 @@ function correct({
 
 ## 运行评估
 
-我们将使用 [evaluate()](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate) / [aevaluate()](https://reference.langchain.com/python/langsmith/evaluation/_arunner/aevaluate) 方法来运行评估。
+我们将使用 [evaluate()](https://reference.langchain.com/python/langsmith/evaluation/_runner/evaluate) / [aevaluate()](https://reference.langchain.com/python/langsmith/evaluation/_arunner/aevaluate) 方法来运行评估。关键论点是：
 
-关键论点是：* 一个目标函数，它接受输入字典并返回输出字典。每个 [Example](/langsmith/example-data-format) 的 `example.inputs` 字段是传递给目标函数的内容。在这种情况下，我们的 `toxicity_classifier` 已经设置为接受示例输入，因此我们可以直接使用它。
+* 一个目标函数，它接受输入字典并返回输出字典。每个 [Example](/langsmith/example-data-format) 的 `example.inputs` 字段是传递给目标函数的内容。在这种情况下，我们的 `toxicity_classifier` 已经设置为接受示例输入，因此我们可以直接使用它。
 * `data` - 要评估的 LangSmith 数据集的名称或 UUID，或示例的迭代器。
 * `evaluators` - 对函数输出进行评分的评估者列表； [Langsmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluate-llm-application) 中的数据集评估器也会自动触发。
 * `metadata` - 附加到实验的可选对象。通过 `models`、`prompts` 和 `tools` 键来填充实验表视图中的相应列。
@@ -296,7 +300,7 @@ await evaluate((inputs) => toxicityClassifier(inputs["input"]), {
 
 ## 探索结果
 
-每次调用 `evaluate()` 都会创建一个 [experiment](/langsmith/evaluation-concepts#experiment)，您可以在 LangSmith UI 中查看或通过 SDK 查询。更多详情请参阅[Analyze an experiment](/langsmith/analyze-an-experiment)。
+每次调用 `evaluate()` 都会创建一个 [experiment](/langsmith/evaluation-concepts#experiment)，您可以在 LangSmith UI 中查看或通过 SDK 查询。更多详情请参见[Analyze an experiment](/langsmith/analyze-an-experiment)。
 
 针对数据集运行的实验列在实验表中。
 

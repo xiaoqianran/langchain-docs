@@ -21,22 +21,23 @@ LLM 应用程序中的有效可观察性需要主动检测故障、性能下降�
 >
 > 警报可以通过 webhook [route](#step-4-configure-notification-channel) 发送到 Slack、PagerDuty、Dynatrace 或任何 HTTP 端点。 **Webhook** 选项卡包括用于 Microsoft Teams、电子邮件、自托管部署上的 Slack 和 Google Chat（需要中间件）的[example recipes](#example-recipes)。
 
-请按照以下步骤配置警报。
+> [!提示]
+>
+> [⟦T16⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-monitoring) 技能可帮助您的编码代理将在线评估者反馈转化为警报。要安装它，请参阅[LangSmith skills](/langsmith/skills)。请按照以下步骤配置警报。
 
-## 第 1 步：导航以创建警报在 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) 中，在 [agent switcher](/langsmith/navigate-agents) 中选择您的代理，转到 **跟踪**，然后选择您要为其配置警报的环境。单击右上角 **+ 新建** 旁边的 **警报** 图标，查看该环境的现有警报并设置新警报。您还可以打开**监控**页面上的**警报**选项卡。
+## 第 1 步：导航以创建警报
+
+在 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) 中，在 [agent switcher](/langsmith/navigate-agents) 中选择您的代理，转到 **跟踪**，然后选择您要为其配置警报的环境。单击右上角 **+ 新建** 旁边的 **警报** 图标，查看该环境的现有警报并设置新警报。您还可以打开**监控**页面上的**警报**选项卡。
 
 ## 步骤 2：选择指标类型
 
-LangSmith 针对以下指标提供基于阈值的警报：
-
-|公制类型 |描述 |使用案例|
+LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 |使用案例|
 | - | - | - |
 | **运行计数** |跟踪一个时间窗口内[runs](/langsmith/observability-concepts#runs)的总数。 |监控管道是否按预期产量运行，并在产量意外下降时发出警报。 |
 | **成本** |跟踪一个时间窗口内运行的总成本。 |监控 LLM 支出，以便在成本超过预期阈值时发出警报。需要配置[cost tracking](/langsmith/cost-tracking)。 |
 | **错误** |跟踪有错误状态的运行。关于总错误计数或错误百分比（所有运行中错误运行的比率）的警报。 |监视应用程序中的故障，或在错误率超过可接受的阈值时发出警报。 |
-| **反馈分数** |衡量平均反馈分数。 |跟踪 [feedback from end users](/langsmith/attach-user-feedback) 或 [online evaluation results](/langsmith/online-evaluations-llm-as-judge) 以警告回归。 || **延迟** |测量平均运行执行时间。 |跟踪应用程序的延迟，以针对峰值和性能瓶颈发出警报。 |
-
-此外，对于 **错误** 和 **延迟**，您可以使用筛选器构建器来堆叠 **状态**、**运行类型**、**标签** 和 **错误** 等字段上的条件。例如，您可以将错误警报范围限定为 **Status** 为 `error`、**Run Type** 为 `llm`、**Tag** 为 `support_agent`、**Error** 与 `RateLimitExceeded` 匹配的运行。
+| **反馈分数** |衡量平均反馈分数。 |跟踪 [feedback from end users](/langsmith/attach-user-feedback) 或 [online evaluation results](/langsmith/online-evaluations-llm-as-judge) 以警告回归。 |
+| **延迟** |测量平均运行执行时间。 |跟踪应用程序的延迟，以针对峰值和性能瓶颈发出警报。 |此外，对于 **错误** 和 **延迟**，您可以使用筛选器构建器来堆叠 **状态**、**运行类型**、**标签** 和 **错误** 等字段上的条件。 For example, you can scope an error alert to runs where **Status** is `error`, **Run Type** is `llm`, **Tag** is `support_agent`, and **Error** matches `RateLimitExceeded`.
 
 警报过滤器仅使用 AND 组合条件。有关警报规则通过 API 接受的过滤器语法，请参阅[Alert filters](/langsmith/trace-query-syntax#alert-filters)。
 
@@ -60,15 +61,15 @@ LangSmith 针对以下指标提供基于阈值的警报：
 
 > [选项卡] 松弛
 >
-> 使用 LangSmith 的本机 Slack 集成将警报通知直接发送到 Slack 通道。
+> Send alert notifications directly to a Slack channel using LangSmith's native Slack integration.
 >
 >> [!注意]
 >>
->> 本机 Slack 通知类型可在 LangSmith 云和带有 [configured Slack app](/langsmith/self-host-slack) 的自托管部署上使用。如果您的自托管部署不支持该连接，请使用 **Webhook** 选项卡中的 [webhook Slack recipe](#example-recipes)。
+> > The native Slack notification type is available on LangSmith Cloud and on self-hosted deployments with a [configured Slack app](/langsmith/self-host-slack). If your self-hosted deployment does not support that connection, use the [webhook Slack recipe](#example-recipes) in the **Webhook** tab.
 >
 > **先决条件**
 >
-> * 连接到您的 LangSmith 组织的 Slack 工作区。如果您尚未连接，当您配置此通知类型时，LangSmith 将提示您内联连接。
+> * A Slack workspace connected to your LangSmith organization. If you have not connected one yet, LangSmith will prompt you to do so inline when you configure this notification type.
 >
 > ### 1.配置Slack通知
 >
@@ -76,7 +77,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > 3. 从下拉列表中选择工作区和通道。如果频道没有立即出现，请单击刷新图标。
 > 4. 单击“**保存**”保存通知配置。
 >
-> 如果需要，LangSmith 在首次传递消息时加入选定的公共频道。要发布到私人频道，请先邀请已配置的 Slack 应用程序到 Slack 中的该频道。
+> 如果需要，LangSmith 在首次传递消息时加入所选公共频道。要发布到私人频道，请先邀请已配置的 Slack 应用程序到 Slack 中的该频道。
 >
 > ### 2. 测试集成
 >
@@ -88,7 +89,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 >
 > * **标题**：警报名称和您的 LangSmith 工作区名称。
 > * **详细行**：指标属性、触发值、比较运算符、配置的阈值、聚合方法和时间窗口 - 例如：`Total Cost: $12.50 ≥ $5.00 · avg · 30 min`。
-> * **操作按钮**：**查看警报**（链接到 LangSmith 中的警报预览）和 **查看运行**（链接到触发警报的过滤运行）。> [选项卡] PagerDuty
+> * **操作按钮**：**查看警报**（链接到LangSmith中的警报预览）和**查看运行**（链接到触发警报的过滤运行）。> [选项卡] PagerDuty
 >
 > 使用 PagerDuty 的 [Events API v2](https://developer.pagerduty.com/docs/events-api-v2-overview) 将 PagerDuty 配置为通知通道。这种集成允许关键的 LLM 应用程序问题触发 PagerDuty 事件，从而通过您建立的事件管理工作流程实现快速响应。
 >
@@ -134,7 +135,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > 3. 配置附加通知选项：
 > * **严重性**：映射到 PagerDuty 事件优先级
 > 4. 单击 **发送测试警报** 发送测试警报
-> 5. 验证事件是否由 PagerDuty 触发并包含相关LangSmith 警报信息
+> 5. 验证事件是否由 PagerDuty 触发并包含相关LangSmith警报信息
 >
 > ### 故障排除
 >
@@ -241,7 +242,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > * 如果没有标题，则使用 `{}`
 > * **请求正文模板**：自定义发送到端点的 JSON 有效负载
 > * 默认：LangSmith 发送定义的有效负载以及附加到有效负载的以下附加键值对：
-> * `project_name`：警报范围内的代理环境的 [⟦T38⟧](/langsmith/create-an-agent#use-an-environment-project)。
+> * `project_name`：警报范围内的代理环境的 [⟦T39⟧](/langsmith/create-an-agent#use-an-environment-project)。
 >
 > * `workspace_name`：LangSmith 工作区的名称。
 >
@@ -287,7 +288,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > * 验证您的自定义负载模板是否为有效的 JSON 格式
 >>> [!警告]
 >>
->> **发送测试警报不会验证下游响应。** UI 报告 **您的配置工作正常并且测试通知已发送**，即使接收端点返回错误（例如，400 或 422 拒绝）。始终在接收方验证接收，检查端点的日志或目标平台的消息历史记录，而不是仅仅依赖LangSmith成功消息。
+>> **发送测试警报不会验证下游响应。** UI 报告 **您的配置工作正常并且测试通知已发送**，即使接收端点返回错误（例如，400 或 422 拒绝）。始终在接收方验证收据，检查端点的日志或目标平台的消息历史记录，而不是仅仅依赖LangSmith成功消息。
 >
 > ### 安全考虑
 >
@@ -300,7 +301,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 >
 >> [accordion] 通过 webhook 配置 Slack 通知
 >>
->> 以下是配置 LangSmith 警报以使用 [⟦T56⟧](https://api.slack.com/methods/chat.postMessage) API 向 Slack 通道发送通知的示例。
+>> 以下是配置 LangSmith 警报以使用 [⟦T57⟧](https://api.slack.com/methods/chat.postMessage) API 向 Slack 通道发送通知的示例。
 >>
 >> **先决条件**
 >>
@@ -323,7 +324,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 >> 3. 添加以下范围：
 >> * `chat:write`（作为应用程序发送消息）。
 >> * `chat:write.public`（向应用程序不在的频道发送消息）。
->> * `channels:read`（查看频道基本信息）。
+>> * `channels:read`（查看基本频道信息）。
 >>
 >> **步骤 3：将应用程序安装到您的工作区**
 >>
@@ -335,11 +336,11 @@ LangSmith 针对以下指标提供基于阈值的警报：
 >> **步骤 4：将机器人添加到 Slack 频道**
 >>
 >> 将机器人添加到您想要接收警报的特定频道。您可以通过在消息字段中提及机器人将其添加到 Slack 频道（例如，`@botname`）。
->>>> 您还需要通道 ID 来在 LangSmith 中配置 Webhook 警报。您可以通过打开频道详细信息 > 关于来找到频道 ID。
+>>> > You also need the channel ID to configure the webhook alert in LangSmith.您可以通过打开频道详细信息 > 关于来找到频道 ID。
 >>
->> **步骤5：在LangSmith**中配置webhook警报
+> > **Step 5: Configure the webhook alert in LangSmith**
 >>
->> 1. 在LangSmith中，选择您的代理，进入**跟踪**，然后选择环境。单击右上角的**警报**图标，或打开**监控**页面上的**警报**选项卡。
+> > 1. In LangSmith, select your agent, go to **Tracing**, and select the environment.单击右上角的**警报**图标，或打开**监控**页面上的**警报**选项卡。
 > > 2. 在 **警报** 选项卡上，单击 **+ 警报**。
 >> 3. 定义您的警报指标和条件。
 > > 4. 在通知部分中，选择 **Webhook**。
@@ -352,7 +353,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > > ```
 >>
 >> **标题**
->> \[!NOTE] 将 `xoxb-your-token-here` 替换为您的机器人的用户 OAuth 令牌
+> > \[!NOTE] Replace `xoxb-your-token-here` with your Bot's User OAuth Token
 >>
 >> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > {
@@ -362,9 +363,9 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > > ```
 >>
 >> **请求正文模板**
->> \[!NOTE] `{channel_id}` 需要填写在步骤4中找到的值。 \
+> > \[!NOTE] It is required to fill in the `{channel_id}` from the value found in Step 4. \
 > > \
->> 其余字段：`alert_name`、`project_name` 和 `project_url` 可以选择向警报消息添加其他上下文。您可以在浏览器的地址栏中找到您的`project_url`。复制该部分直至但不包括任何查询参数。
+> > The remaining fields: `alert_name`, `project_name` and `project_url` optionally add additional context to the alert message. You can find your `project_url` in the browser's URL bar.复制该部分直至但不包括任何查询参数。
 >>
 >> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > {
@@ -443,7 +444,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 >>
 >> 默认工作流程将原始 JSON 正文作为卡片发布。要格式化警报详细信息，请在 Power Automate 中编辑流程：
 >>
->> 1. 打开[Power Automate portal](https://make.powerautomate.com)，编辑您创建的工作流程。
+>> 1. 打开[Power Automate portal](https://make.powerautomate.com)并编辑您创建的工作流程。
 > > 2. 单击“**聊天或频道中的明信片**”操作。
 >> 3. 在 **自适应卡** 字段中，使用 `triggerOutputs()?['body/alert_rule_name']`、`triggerOutputs()?['body/project_name']`、`triggerOutputs()?['body/triggered_metric_value']`、`triggerOutputs()?['body/triggered_threshold']`、`triggerOutputs()?['body/timestamp']` 和 `triggerOutputs()?['body/alert_rule_url']` 引用传入字段。
 >> 4. 保存流程。
@@ -473,7 +474,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 >>
 >> **请求正文模板**
 >>
->> LangSmith 自动将自动填充的警报字段（`alert_rule_name`、`project_name`、`triggered_metric_value`、`triggered_threshold`、`timestamp`、`alert_rule_url` 等）合并到请求正文中作为顶级 JSON 键。 Power Automate 直接从传入的有效负载中读取这些字段，因此空正文就足够了：
+>> LangSmith 自动将自动填充的警报字段（`alert_rule_name`、`project_name`、`triggered_metric_value`、`triggered_threshold`、`timestamp`、`alert_rule_url` 等）作为顶级 JSON 键合并到请求正文中。 Power Automate 直接从传入的有效负载中读取这些字段，因此空正文就足够了：
 >>
 >> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > {}
@@ -585,7 +586,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > > | - | - | - |
 > > |邮枪 | `https://api.mailgun.net/v3/{your-domain}/messages` | `Authorization: Basic <base64(api:<key>)>` |
 > > |邮戳| `https://api.postmarkapp.com/email` | `X-Postmark-Server-Token: <token>` |
->>> > 调整**请求正文模板**以匹配每个提供商的预期负载格式。 Amazon SES 不直接兼容，因为 SES API 需要每个请求 AWS SigV4 签名，而该签名无法表示为静态标头。要使用 SES，请通过中间件（例如，带有 HTTP 触发器的 Lambda 函数）进行路由。
+>>> > 调整**请求正文模板**以匹配每个提供商的预期负载格式。 Amazon SES 不直接兼容，因为 SES API 需要每个请求 AWS SigV4 签名，而该签名无法表示为静态标头。要使用 SES，请通过中间件（例如，具有 HTTP 触发器的 Lambda 函数）进行路由。
 >
 >> [accordion] 通过 webhook 配置 Google Chat 通知（需要中间件）
 >>
@@ -595,11 +596,11 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > > Invalid JSON payload received. Unknown name "project_name" at 'message': Cannot find field.
 > > ```
 >>
->> 没有任何请求正文模板可以避免这种情况，即使是像 `{"text": "hello", "project_name": "x"}` 这样的最小正文也会失败。 **需要翻译层（中间件）**，类似于[email recipe](#configure-email-notifications-via-webhook)中的Amazon SES注释。
+>> 没有任何请求正文模板可以避免这种情况，即使是像 `{"text": "hello", "project_name": "x"}` 这样的最小正文也会失败。 **需要翻译层（中间件）**，类似于 [email recipe](#configure-email-notifications-via-webhook) 中的 Amazon SES 注释。
 >>
 >> **选项 A：Cloud Run 或 Cloud Functions 中间件（推荐）**
 >>
->> 此方法使用一个小型 HTTP 处理程序，该处理程序接收 LangSmith webhook，提取相关字段，并将干净的 `{"text": "..."}` 有效负载转发到 Google Chat 空间 webhook URL。
+>> 此方法使用一个小型 HTTP 处理程序，该处理程序接收 LangSmith webhook，提取相关字段，并将干净的 `{"text": "..."}` 负载转发到 Google Chat 空间 webhook URL。
 >>
 >> **先决条件**
 >>>> * 配置了传入 webhook 的 Google Chat 空间。在 Google Chat 中，打开空间，然后转到 **应用和集成** > **添加 Webhooks**，创建 Webhook，然后复制 URL。
@@ -680,7 +681,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 > > {}
 > > ```
 >>
->> 元数据字段（`alert_rule_name`、`project_name`、`runs_url` 等）无论您在此处放置什么内容，都会通过 LangSmith 合并到正文中，因此空正文就足够了。
+>> 元数据字段（`alert_rule_name`、`project_name`、`runs_url` 等）无论您在此处放置什么，都会通过 LangSmith 合并到正文中，因此空正文就足够了。
 >>
 > > > [！注意]
 >>>> > > 不要从处理程序中的警报字段值中删除 `*` 或 `_`。这些字符也用于 Google Chat 的基本文本格式，但它们出现在 LangSmith 标识符中（例如 `run_count`）。剥离它们会损坏消息中的字段名称。
@@ -718,7 +719,7 @@ LangSmith 针对以下指标提供基于阈值的警报：
 >> 在 **项目设置 > 脚本属性** 中设置 `GCHAT_WEBHOOK_URL` 和 `LANGSMITH_SHARED_SECRET`。
 >>
 > > > [!警告]
->>>> > > Apps 脚本 Web 应用程序无法读取自定义 HTTP 请求标头，因此共享密钥必须作为 **查询字符串参数** (`?secret=...`) 而不是标头传递。将其包含在 LangSmith webhook URL 中而不是 headers 字段中。
+>>>> > > Apps 脚本 Web 应用程序无法读取自定义 HTTP 请求标头，因此共享密钥必须作为 **查询字符串参数** (`?secret=...`) 而不是标头传递。将其包含在 LangSmith webhook URL 中而不是 Headers 字段中。
 >
 > ### 其他资源
 >

@@ -6,7 +6,7 @@
 
 使用 Claude 的 LangSmith 跟踪插件将 Claude Cowork 任务、工具调用和技能使用情况发送到 LangSmith。
 
-[Claude Cowork](https://claude.com/docs/cowork/guide/plugins) 运行与 Claude Code 相同的插件，因此 [LangSmith tracing plugin for Claude Code](/langsmith/trace-claude-code) 也跟踪 Cowork 任务。每个轮次都成为一个跟踪，任务的轮次被分组为一个线程。
+[Claude Cowork](https://claude.com/docs/cowork/guide/plugins) 运行与 Claude Code 相同的插件，因此 [LangSmith tracing plugin for Claude Code](/langsmith/trace-claude-code) 也可以跟踪 Cowork 任务。每个轮次都成为一个跟踪，任务的轮次被分组为一个线程。
 
 ## 先决条件
 
@@ -21,7 +21,7 @@ Cowork 从您的 claude.ai 帐户安装插件。要自己安装插件：
 2. 添加`langchain-ai/langsmith-claude-code-plugins`或`https://github.com/langchain-ai/langsmith-claude-code-plugins`作为市场。
 3. 从该市场安装 `langsmith-tracing` 插件。
 
-该插件会加载到您启动的下一个 Cowork 任务中。为大家安装请参见[Deploy to your organization](#deploy-to-your-organization)。有关安装插件的更多信息，请参阅 Claude 文档中的 [Cowork plugins](https://claude.com/docs/cowork/guide/plugins)。
+该插件会加载到您启动的下一个 Cowork 任务中。为大家安装请参见[Deploy to your organization](#deploy-to-your-organization)。有关安装插件的更多信息，请参阅 Claude 文档中的[Cowork plugins](https://claude.com/docs/cowork/guide/plugins)。
 
 ## 登录
 
@@ -82,13 +82,13 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 * root 拥有该文件及其文件夹。
 * 其他用户都不能写入其中任何一个。
-* 两者都不是符号链接。如果文件存在但未通过这些检查，跟踪将停止，并且用户会看到一条消息以联系其管理员。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。例如，锁定 `agent_id` 还会阻止用户向具有 `project` 的项目发送跟踪。
+* 两者都不是符号链接。如果文件存在但未通过这些检查，跟踪将停止，用户会看到一条联系管理员的消息。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。 For example, locking `agent_id` also stops users from sending traces to a project with `project`.
 
-管理员通常使用 Jamf 或 Microsoft Intune 等移动设备管理 (MDM) 工具在每台计算机上安装该文件。对于每个可以锁定的设置，请参阅[plugin settings guide](https://github.com/langchain-ai/langsmith-plugin-binary/blob/main/docs/settings.md)。
+管理员通常使用 Jamf 或 Microsoft Intune 等移动设备管理 (MDM) 工具在每台计算机上安装该文件。 For every setting you can lock, see the [plugin settings guide](https://github.com/langchain-ai/langsmith-plugin-binary/blob/main/docs/settings.md).
 
 > [手风琴] 设置脚本示例
 >
-> 以 root 身份为每个用户运行此命令，并将 `USER_HOME` 设置为该用户的主文件夹：
+> Run this as root for each user, with `USER_HOME` set to that user's home folder:
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > USER_HOME=/Users/developer
@@ -103,17 +103,17 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 ### 需要有效登录
 
-严格身份验证会阻止每个提示，直到用户登录或密钥起作用，因此所有会话都不会被跟踪。它默认处于关闭状态，并且在跟踪关闭时没有任何作用。要为所有人打开它，请在托管文件中将 `strict_auth` 设置为 `true`。
+严格身份验证会阻止每个提示，直到用户登录或密钥起作用，因此所有会话都不会被跟踪。它默认处于关闭状态，并且在跟踪关闭时没有任何作用。 To turn it on for everyone, set `strict_auth` to `true` in the managed file.
 
 ## 隐藏对话
 
-在 Cowork 任务中运行 `/langsmith-tracing:mute` 以将其内容排除在 LangSmith 之外，并运行 `/langsmith-tracing:unmute` 将其重新打开。要默认静音每个任务，请将 `defaultMuted` 设置为 `true`。
+Run `/langsmith-tracing:mute` in a Cowork task to keep its content out of LangSmith, and `/langsmith-tracing:unmute` to turn it back on. To mute every task by default, set `defaultMuted` to `true`.
 
 ## 秘密编辑该插件会在上传任何内容之前剥离您计算机上的秘密，因此它们永远不会到达 LangSmith 或副​​本。默认情况下，密文处于启用状态。
 
 它捕获提供商 API 密钥、JSON Web 令牌和 PEM 私钥，以及常见模式，例如 `API_KEY=<value>` 或 URL 中的密码。每场比赛都替换为`[SECRET_DETECTED]`。完整规则列表请参见[Redact secrets from traces](/langsmith/redact-secrets#rules-in-the-preset)。
 
-密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取跟踪项目。
+密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取代理环境。
 
 ## 设置
 
@@ -123,4 +123,4 @@ Cowork 使用与 Claude Code 相同的设置。主要的参见[Settings](/langsm
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/trace-claude-cowork.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/trace-claude-cowork.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

@@ -35,7 +35,7 @@ const data = await loader.load();
 
 LangChain.js 以两种不同的方式对文档加载器进行分类：
 
-* [File loaders](/oss/javascript/integrations/document_loaders/file_loaders/)，它将数据从本地文件系统加载为LangChain 格式。
+* [File loaders](/oss/javascript/integrations/document_loaders/file_loaders/)，从本地文件系统将数据加载为LangChain 格式。
 * [Web loaders](/oss/javascript/integrations/document_loaders/web_loaders/)，从远程源加载数据。
 
 ### 文件加载器
@@ -78,17 +78,19 @@ LangChain.js 以两种不同的方式对文档加载器进行分类：
 | - | - | :-: | - |
 | [⟦T9⟧](/oss/javascript/integrations/document_loaders/web_loaders/langsmith) |从 LangSmith 加载数据集和轨迹 | ✅ |应用程序接口 |
 
-## 所有文档加载器|整合 |下载 |
-| :-| :-|
-| [⟦T10⟧](/oss/javascript/integrations/document_loaders/web_loaders/google_cloudsql_pg) | [  ⟦T19⟧](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
-| [⟦T11⟧](/oss/javascript/integrations/document_loaders/web_loaders/soniox) | [  ⟦T20⟧](https://www.npmjs.com/package/@soniox/langchain) |
-| [⟦T12⟧](/oss/javascript/integrations/document_loaders/file_loaders/directory) |不适用 |
-| [⟦T13⟧](/oss/javascript/integrations/document_loaders/file_loaders/json) |不适用 |
-| [⟦T14⟧](/oss/javascript/integrations/document_loaders/file_loaders/jsonlines) |不适用 |
-| [⟦T15⟧](/oss/javascript/integrations/document_loaders/web_loaders/langsmith) |不适用 |
-| [⟦T16⟧](/oss/javascript/integrations/document_loaders/file_loaders/multi_file) |不适用 |
-| [⟦T17⟧](/oss/javascript/integrations/document_loaders/file_loaders/oracleai) |不适用 |
-| [⟦T18⟧](/oss/javascript/integrations/document_loaders/file_loaders/text) |不适用 |
+## 所有文档加载器|整合|下载 |
+| :- | :- |
+| [⟦T10⟧](/oss/javascript/integrations/document_loaders/web_loaders/google_cloudsql_pg) | [  ⟦T21⟧](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
+| [⟦T11⟧](https://github.com/diffbot/langchain-diffbot-typescript) | [  ⟦T22⟧](https://www.npmjs.com/package/@diffbot/langchain) |
+| [⟦T12⟧](https://github.com/diffbot/langchain-diffbot-typescript) | [  ⟦T23⟧](https://www.npmjs.com/package/@diffbot/langchain) |
+| [⟦T13⟧](/oss/javascript/integrations/document_loaders/web_loaders/soniox) | [  ⟦T24⟧](https://www.npmjs.com/package/@soniox/langchain) |
+| [⟦T14⟧](/oss/javascript/integrations/document_loaders/file_loaders/directory) |不适用 |
+| [⟦T15⟧](/oss/javascript/integrations/document_loaders/file_loaders/json) |不适用 |
+| [⟦T16⟧](/oss/javascript/integrations/document_loaders/file_loaders/jsonlines) |不适用 |
+| [⟦T17⟧](/oss/javascript/integrations/document_loaders/web_loaders/langsmith) |不适用 |
+| [⟦T18⟧](/oss/javascript/integrations/document_loaders/file_loaders/multi_file) |不适用 |
+| [⟦T19⟧](/oss/javascript/integrations/document_loaders/file_loaders/oracleai) |不适用 |
+| [⟦T20⟧](/oss/javascript/integrations/document_loaders/file_loaders/text) |不适用 |
 
 ***
 

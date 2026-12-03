@@ -193,7 +193,7 @@ const result = await baselineAgent.invoke({
 console.log(result.messages.at(-1)?.text);
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/aee056ba-bc6a-4b76-9780-1dba9bd4c4e7/r)
+> [卡][View example trace](https://smith.langchain.com/public/2fb63cc4-3877-4f27-b767-c82791535775/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -565,7 +565,7 @@ Split documentation into 722 chunks.
 
 ### 在 VectorStore 中存储块和嵌入
 
-[⟦T114⟧](/oss/javascript/integrations/vectorstores) 保留文档块及其嵌入，使得相似性搜索能够在用户提出问题时检索相关部分。
+A [⟦T114⟧](/oss/javascript/integrations/vectorstores) persists document chunks and their embeddings, enabling similarity search to retrieve relevant sections when a user asks a question.
 您可以从许多不同的[vector store integrations](/oss/javascript/integrations/vectorstores/)中进行选择，它们都使用相同的[Interface](https://reference.langchain.com/javascript/langchain-core/vectorstores/VectorStore)。
 使用您在上一步中选择的嵌入模型来配置您的 `VectorStore`：
 
@@ -2383,15 +2383,19 @@ if (import.meta.main) {
     }
   }
 }
-```
+```> [卡][View example trace](https://smith.langchain.com/public/6f34a4d3-9aa1-49e3-a6c5-fb220073ab4f/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
-## 后续步骤您使用 [⟦T135⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 实现了一种 RAG 模式。将其与其他 Deep Agents 功能相结合，或尝试与 [RAG patterns](#rag-patterns) 不同的模式：
+## 后续步骤
+
+您使用 [⟦T135⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 实现了一种 RAG 模式。将其与其他 Deep Agents 功能相结合，或尝试与 [RAG patterns](#rag-patterns) 不同的模式：
 
 * 将 [Skills](/oss/javascript/deepagents/skills) 添加到包检索工作流程和特定领域的搜索指南
 * [Evaluate a RAG application](/langsmith/evaluate-rag-tutorial) 与 LangSmith 数据集和评估器
 * [Chunk documents for retrieval](/oss/javascript/langchain/chunking) 提高检索质量
 * 阅读 [Context engineering](/oss/javascript/deepagents/context-engineering) 了解卸载和子代理隔离策略
-* 使用 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 进行部署以运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 安全带时获得最大灵活性，您可以自行托管代理或使用自定义 [Agent Server](/langsmith/agent-server)
+* 使用 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 进行部署以运行生产代理，而无需管理基础设施。或者，为了在使用相同的Deep Agents安全带时获得最大的灵活性，您可以自己托管代理或使用自定义的[Agent Server](/langsmith/agent-server)
 
 ***
 

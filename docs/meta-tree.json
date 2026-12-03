@@ -2889,6 +2889,12 @@
           "rel": "langsmith/self-hosted-changelog.md"
         }
       ],
+      "self-hosted-deployment-namespaces": [
+        {
+          "title": "Deployment namespaces for self-hosted Agent Server",
+          "rel": "langsmith/self-hosted-deployment-namespaces.md"
+        }
+      ],
       "self-hosted-mission-control": [
         {
           "title": "Install Mission Control",
@@ -3477,6 +3483,12 @@
         {
           "title": "Trace Mastra agents",
           "rel": "langsmith/trace-with-mastra.md"
+        }
+      ],
+      "trace-with-mcp": [
+        {
+          "title": "Trace your MCP server",
+          "rel": "langsmith/trace-with-mcp.md"
         }
       ],
       "trace-with-microsoft-agent-framework": [

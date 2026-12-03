@@ -82,7 +82,7 @@ Configure how long data is retained and how to delete it.
 
 > [card] [Data purging for compliance](/langsmith/data-purging-compliance)
 >
-> Set custom retention periods, delete traces by metadata, and meet deletion requirements.
+> Set custom retention periods, delete specific traces, and meet deletion requirements.
 
 > [card] [Data retention settings](/langsmith/usage-and-billing#data-retention)
 >

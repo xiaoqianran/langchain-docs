@@ -15,6 +15,10 @@
 
 本指南介绍了如何使用人工反馈来调整作为法官的法学硕士评估人员，以提高评估人员的质量并帮助您构建可靠的人工智能应用程序。
 
+> [!提示]
+>
+> [⟦T0⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) 技能可帮助您的编码代理将 LLM 作为法官的评估者与人类标签保持一致。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+
 ## 它是如何工作的
 
 LangSmith 的 **对齐评估器** 功能包含一系列步骤，可帮助您将 LLM 作为法官的评估器与人类专家的反馈保持一致。您可以使用此功能来调整在 [offline evaluations](/langsmith/evaluation-concepts#offline-evaluations) 或 [online evaluations](/langsmith/evaluation-concepts#online-evaluations) 数据集上运行的评估器。无论哪种情况，步骤都是相似的：1. **选择包含应用程序输出的实验或运行**。

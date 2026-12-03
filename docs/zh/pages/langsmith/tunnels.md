@@ -34,7 +34,7 @@
 
 ![Create tunnel dialog with a name and a description filled in](https://mintcdn.com/langchain-5e9cc07a/zroKByT8uOSRQ7j4/langsmith/images/tunnels-create-dialog.png?fit=max\&auto=format\&n=zroKByT8uOSRQ7j4\&q=85\&s=e6fe6129c82295b0f446963a3a761a6d)**3.复制连接器配置**
 
-新隧道显示**正在等待连接器**。其 **连接器配置** 部分以环境变量或 YAML 文件的形式显示隧道 ID 和连接器所需的设置。复制它们，并将示例目标替换为您自己的目标（请参阅[Targets](#targets)）。
+新隧道显示**正在等待连接器**。其**连接器配置**部分以环境变量或 YAML 文件的形式显示隧道 ID 和连接器所需的设置。复制它们，并将示例目标替换为您自己的目标（请参阅[Targets](#targets)）。
 
 ![Tunnel details showing Waiting for connector, the tunnel ID, and the connector configuration as environment variables](https://mintcdn.com/langchain-5e9cc07a/zroKByT8uOSRQ7j4/langsmith/images/tunnels-connector-config.png?fit=max\&auto=format\&n=zroKByT8uOSRQ7j4\&q=85\&s=ed5ea182a8ed537402e80d72f37fa4af)
 
@@ -49,7 +49,7 @@
 <table>
   <thead>
     <tr>
-      <th>地区</th>
+      <th>LangSmith地区</th>
 
       <th>
         网址
@@ -128,7 +128,7 @@
 
 **6。检查隧道是否已连接**
 
-连接器启动后几秒钟内，隧道会显示 **已连接** 并列出连接器服务的每个目标及其隧道 URL。
+连接器启动后几秒钟内，隧道就会显示 **已连接** 并列出连接器服务的每个目标及其隧道 URL。
 
 ![Tunnel details showing Connected and two available HTTP targets, each with a tunnel URL and a copy button](https://mintcdn.com/langchain-5e9cc07a/zroKByT8uOSRQ7j4/langsmith/images/tunnels-connected.png?fit=max\&auto=format\&n=zroKByT8uOSRQ7j4\&q=85\&s=07630d1a827360d71bac1e4e7f3f4889)
 
@@ -138,7 +138,7 @@
 curl -H "X-Api-Key: $LANGSMITH_API_KEY" https://<handle>.tunnels.smith.langchain.com/
 ```
 
-响应来自您的服务。没有有效 API 密钥的请求将返回 `403` 和 `connection access denied`。如果隧道停留在 **等待连接器**，请检查连接器的日志。每次连接器连接失败时，它都会记录一条警告并说明原因并重试。常见原因是 API 密钥没有组织管理员或组织操作员角色、隧道 ID 错误或隧道已禁用。
+响应来自您的服务。没有有效 API 密钥的请求将返回 `403` 和 `connection access denied`。如果隧道停留在 **等待连接器**，请检查连接器的日志。每次连接器连接失败时，它都会记录一条警告并说明原因并重试。常见原因是没有组织管理员或组织操作员角色的 API 密钥、错误的隧道 ID 或禁用的隧道。
 
 ### 目标
 

@@ -84,7 +84,7 @@ config:
 
 **2. （可选）配置镜像**
 
-如果您需要将映像镜像到私有注册表，请在 [⟦T32⟧](/langsmith/kubernetes#configure-your-helm-charts) 中配置 `hostBackendImage` 和 `operatorImage` 选项。使用[latest LangSmith Helm chart release](https://github.com/langchain-ai/helm/releases)中指定的图像标签。
+如果您需要将镜像镜像到私有注册表，请在 [⟦T32⟧](/langsmith/kubernetes#configure-your-helm-charts) 中配置 `hostBackendImage` 和 `operatorImage` 选项。使用[latest LangSmith Helm chart release](https://github.com/langchain-ai/helm/releases)中指定的图像标签。
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 hostBackendImage:
@@ -129,7 +129,7 @@ kubectl get pods -n <namespace>
 
 **2.验证混合先决条件**
 
-验证新集群的 [hybrid section](/langsmith/hybrid-legacy#prerequisites) 中的先决条件。在[prerequisites](/langsmith/hybrid-legacy#prerequisites)的步骤5中，将出口配置为[self-hosted LangSmith instance](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)，而不是`https://api.host.langchain.com`和`https://api.smith.langchain.com`。
+验证新集群的 [hybrid section](/langsmith/hybrid-legacy#prerequisites) 中的先决条件。在[prerequisites](/langsmith/hybrid-legacy#prerequisites)的步骤5中，配置到[self-hosted LangSmith instance](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)的出口，而不是`https://api.host.langchain.com`和`https://api.smith.langchain.com`。
 
 **3.在 Postgres 中启用该功能**
 
@@ -150,11 +150,15 @@ update tenants set config = config || '{"langgraph_remote_reconciler_enabled": t
 
 要将多个数据平面添加到同一集群，请按照[configuring additional data planes in the same cluster](/langsmith/hybrid-legacy#configuring-additional-data-planes-in-the-same-cluster)的说明进行操作。
 
-#### 部署到同一集群中的不同命名空间
+#### 部署到同一集群中的不同命名空间> [!提示]
+>
+> 要将部署放置在同一集群上的专用 Kubernetes 命名空间中，而不部署额外的数据平面或侦听器，请改为配置 `config.deployment.namespaces`。参见[Deployment namespaces](/langsmith/self-hosted-deployment-namespaces)。
 
-**1.更新您的配置**在您的[⟦T40⟧](/langsmith/kubernetes#configure-your-helm-charts)中，进行以下修改：
+**1.更新您的配置**
 
-* 将 `operator.watchNamespaces` 设置为您的自托管 LangSmith 实例正在运行的当前命名空间。这可以防止与新数据平面添加的运算符发生冲突。
+在您的[⟦T41⟧](/langsmith/kubernetes#configure-your-helm-charts)中，进行以下修改：
+
+* 将 `operator.watchNamespaces` 设置为您的自托管 LangSmith 实例运行所在的当前命名空间。这可以防止与新数据平面添加的运算符发生冲突。
 * 使用 [Gateway API](/langsmith/self-host-ingress#option-2%3A-gateway-api) 或 [Istio Gateway](/langsmith/self-host-ingress#option-3%3A-istio-gateway)。相应地调整您的`langsmith_config.yaml`。
 
 **2.应用更改**
@@ -173,9 +177,7 @@ helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --v
 
 ### 配置私有注册表的身份验证
 
-如果您的 [Agent Server deployments](/langsmith/agent-server) 将使用私有容器注册表（例如，AWS ECR、Azure ACR 或 GCP Artifact Registry）中的映像，请配置映像拉取密钥。此配置自动应用于所有部署，允许它们通过您的私有注册表进行身份验证。
-
-**1.创建 Kubernetes 镜像拉取机密**
+如果您的 [Agent Server deployments](/langsmith/agent-server) 将使用私有容器注册表（例如 AWS ECR、Azure ACR 或 GCP Artifact Registry）中的映像，请配置映像拉取密钥。此配置自动应用于所有部署，允许它们通过您的私有注册表进行身份验证。**1.创建 Kubernetes 镜像拉取机密**
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl create secret docker-registry langsmith-registry-secret \
@@ -186,7 +188,9 @@ kubectl create secret docker-registry langsmith-registry-secret \
     -n langsmith
 ```
 
-将这些值替换为您的注册表凭据：* `myregistry.com`：您的注册表 URL
+将这些值替换为您的注册表凭据：
+
+* `myregistry.com`：您的注册表 URL
 * `your-username`：您的注册表用户名
 * `your-password`：您的注册表密码或访问令牌
 * `langsmith`：安装LangSmith的 Kubernetes 命名空间

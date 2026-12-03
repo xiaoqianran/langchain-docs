@@ -39,7 +39,7 @@ await stream.output;
 
 每个子代理流都公开与父运行相同类型的投影，例如消息、工具调用、嵌套子代理和最终输出。对于一般的父运行流模型，请参见[LangChain Event Streaming](/oss/javascript/langchain/event-streaming)。TypeScript 使用驼峰命名法投影名称，例如 `toolCalls` 和 `taskInput`。每个子代理流可以公开 `.messages`、`.toolCalls`、`.values`、`.subagents` 和 `.output`。
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `name` |子代理名称，取自协调器在其 `task` 调用中选择的 `subagent_type`。 |
 | `messages` |子代理发出的消息。 |
@@ -84,7 +84,7 @@ await Promise.all(watchers);
 console.log({ running, completed, failed });
 ```
 
-> [卡片][View example trace](https://smith.langchain.com/public/eb9dd2c3-48d9-4dfc-94a0-61394bb39ec6/r)
+> [卡片][View example trace](https://smith.langchain.com/public/2df672ee-2f1d-4707-b37f-66ad443656d5/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -137,7 +137,7 @@ for await (const subagent of stream.subagents) {
     }
   }
 }
-```> [卡][View example trace](https://smith.langchain.com/public/065302b9-7776-473a-9052-490eb09830d0/r)
+```> [卡][View example trace](https://smith.langchain.com/public/8c666059-f17b-41ae-a8a0-a9ad9cf657f0/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -171,7 +171,7 @@ for await (const subagent of stream.subagents) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/4fcc1fe5-1f5d-43e9-b93e-fac7468942e0/r)
+> [卡][View example trace](https://smith.langchain.com/public/8e8aa430-1974-4f96-bb8e-fa8d3a19f03f/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -202,7 +202,7 @@ await Promise.all([
 ]);
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/cf054b78-5e0a-471c-b6b5-b427709878b5/r)
+> [卡][View example trace](https://smith.langchain.com/public/5866fd2f-7590-47ba-b8f8-3b6d7b2bc791/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -230,7 +230,7 @@ for await (const event of stream) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/0817d1d1-7d3d-46a0-95b9-eecf1cd763b3/r)
+> [卡][View example trace](https://smith.langchain.com/public/70f8de65-087c-4370-a271-c68c9a356814/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

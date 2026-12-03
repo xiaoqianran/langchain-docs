@@ -18,6 +18,10 @@ In this guide we'll go over how to evaluate an application using the [evaluate()
 >
 > It is also important to configure the `max_concurrency`/`maxConcurrency` arg when running large jobs. This parallelizes evaluation by effectively splitting the dataset across threads.
 
+> [!TIP]
+>
+> The [`langchain-agent-experiments`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) skill helps your coding agent write the target function and evaluators, then run and compare experiments. To install it, see [LangSmith skills](/langsmith/skills).
+
 ## Define an application
 
 First we need an application to evaluate. Let's create a simple toxicity classifier for this example.

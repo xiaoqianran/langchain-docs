@@ -15,11 +15,11 @@
 ## 开始之前
 
 您需要：* **A LangSmith [Plus or Enterprise plan](https://www.langchain.com/pricing).**
-* **工作区管理员 [role](/langsmith/rbac#workspace-roles)。** 本快速入门为整个工作区添加了服务器和工具包，这需要工作区管理员。工作区编辑者只能添加个人服务器和套件。如果这适用于您，请按照以下说明中的个人选项进行操作。
+* **The Workspace Admin [role](/langsmith/rbac#workspace-roles).** This quickstart adds servers and a tool kit for the whole workspace, which requires a Workspace Admin.工作区编辑者只能添加个人服务器和套件。如果这适用于您，请按照以下说明中的个人选项进行操作。
 * **A [personal access token](/langsmith/create-account-api-key).** 创建服务器和工具包需要用户凭据。服务密钥不适用于这些步骤。
-* **您的工作区 ID**。每个 API 请求都会在 `X-Tenant-Id` 标头中发送它。
+* **您的工作区 ID**。 Every API request sends it in the `X-Tenant-Id` header.
 * **提供远程 MCP 服务器的两项服务上的帐户。** 本快速入门使用 Linear 和 Notion。要使用其他服务，请替换其 MCP URL 和工具名称。如果您遵循线性示例，请使用测试线性工作区，因为该套件包含一个可能会产生问题的工具。
-* **支持 Streamable HTTP 并允许您设置自定义标头的 MCP 客户端**，其中包含您的 LangSmith API 密钥。本快速入门使用 [Claude Code](https://code.claude.com/docs/en/overview)。要在没有客户端的情况下调用这些工具，您可以使用 `curl` 发送 HTTP 请求。
+* **An MCP client that supports Streamable HTTP and lets you set a custom header**, which carries your LangSmith API key.本快速入门使用 [Claude Code](https://code.claude.com/docs/en/overview)。 To call the tools without a client, you can send HTTP requests with `curl` instead.
 * **[jq](https://jqlang.org/)**，如果您遵循 API 步骤。命令使用它来保存每个响应的 ID。> [!提示]
 >
 > 如果您没有 Linear 或 Notion 帐户，请使用公共 [LangChain docs MCP server](/use-these-docs) 代替。将其添加为 **公共** 服务器 (`"connection": {"type": "none"}`)，其 URL `https://docs.langchain.com/mcp`。跳过第 2 步，因为它不需要登录，并将其 `search_docs_by_lang_chain` 工具添加到您的套件中。
@@ -49,14 +49,14 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
 
 > [选项卡] 用户界面
 >
-> 1. 在[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-tool-gateway-quickstart)中，转到**工具** > **MCP 服务器**。
+> 1. 在 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-tool-gateway-quickstart) 中，转到 **工具** > **MCP 服务器**。
 > 2. 确保“**您**”和“**工作区**”为选定选项。
 > 3. 单击“**添加 MCP 服务器**”。
 > 4. 输入 `Linear` 作为名称，`https://mcp.linear.app/mcp` 作为 URL。
 > 5. 选择“**OAuth**”，然后单击“**添加服务器**”。
 > 6. 对 Notion 重复上述操作，使用 URL `https://mcp.notion.com/mcp`。
 >
-> 两台服务器均显示状态 **未连接**。> [选项卡] API
+> 两台服务器的“状态”列中都会显示“**连接**”按钮。> [选项卡] API
 >
 > 将 Linear 和 Notion 注册为使用 OAuth 登录的工作区服务器。每个命令都会将新服务器的 ID 保存在环境变量中，以供后续步骤使用：
 >
@@ -149,7 +149,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
 >
 > 如果您在步骤 1 中添加了个人服务器，请将 `"scope"` 更改为 `"personal"`。如果该命令打印 `null`，请在不包含 `| jq` 行的情况下运行它以查看错误。
 
-工作区中的所有用户都可以查看和使用工作区套件。拥有 [custom role](/langsmith/rbac) 的用户还需要查看和调用 MCP 服务器的权限。套件名称在工作区中必须是唯一的。如果使用了`Quickstart kit`，请选择其他名称。
+工作区中的所有用户都可以查看和使用工作区套件。拥有 [custom role](/langsmith/rbac) 的用户还需要查看和调用 MCP 服务器的权限。工作区套件名称在工作区中必须是唯一的。如果使用了`Quickstart kit`，请选择其他名称。
 
 > [!提示]
 >
@@ -164,16 +164,17 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > claude mcp add --transport http quickstart-kit \
 >   "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/$KIT_ID/mcp" \
->   --header "X-Api-Key: $LANGSMITH_API_KEY"
+>   --header "X-Api-Key: $LANGSMITH_API_KEY" \
+>   --header "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID"
 > ```
 >
 > 运行`claude mcp list`并确认`quickstart-kit`显示为已连接。然后启动 Claude Code，并要求它在 Notion 中搜索某个主题，或者列出您的线性问题。每个调用都使用您的帐户在服务上运行。
 >
-> **工具** 上的套件面板 > **工具套件** 显示此命令，并填写了套件的 URL。它还显示了光标和托管 Deep Agents 的设置。对于其他客户端，请参阅[Connect an MCP client](/langsmith/tool-gateway-clients)。
+> The kit's panel on **Tools** > **Tool kits** shows this command with your kit's URL filled in. It also shows setup for Cursor and Managed Deep Agents.对于其他客户端，请参阅[Connect an MCP client](/langsmith/tool-gateway-clients)。
 
 > [选项卡] HTTP
 >
-> 将 JSON-RPC 请求发送到套件的 MCP 端点。在协议 `2026-07-28` 上，如此例所示，发送 `Mcp-Method` 标头，对于 `tools/call`，还发送带有工具名称的 `Mcp-Name`。缺少任一标头的请求都会返回 `400`。 `2025-06-18` 上的请求将两者都排除；参见[Call tools](/langsmith/tool-gateway-call-tools#send-an-mcp-request)。
+> 将 JSON-RPC 请求发送到套件的 MCP 端点。在协议 `2026-07-28` 上，如此例所示，发送 `Mcp-Method` 标头，对于 `tools/call`，还发送带有工具名称的 `Mcp-Name`。同时将 `io.modelcontextprotocol/protocolVersion` 和 `io.modelcontextprotocol/clientCapabilities` 放入 `params._meta` 中。缺少任何这些的请求将返回 `400`。 `2025-06-18` 上的请求将所有这些排除在外；参见[Call tools](/langsmith/tool-gateway-call-tools#send-an-mcp-request)。
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/$KIT_ID/mcp" \
@@ -199,19 +200,19 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
 >   }'
 > ```
 >
-> 响应的 `result.content` 保存了 Notion 的搜索结果，未更改地传递。有关原始请求的更多信息，请参阅[Call tools](/langsmith/tool-gateway-call-tools)。
+> 响应的 `result.content` 保存 Notion 的搜索结果，未更改地传递。有关原始请求的更多信息，请参阅[Call tools](/langsmith/tool-gateway-call-tools)。
 
 ## 后续步骤
 
-现在，您应该拥有一个 MCP URL，该 URL 可以为来自两个服务的工具提供服务，每个服务都使用您自己的帐户进行调用，而客户端中无需任何身份验证代码。
+现在，您应该拥有一个 MCP URL，该 URL 可以为来自两个服务的工具提供服务，每个服务都使用您自己的帐户进行调用，而客户端中无需任何身份验证代码。完成测试后，删除该套件和您添加的服务器，以便将来的测试人员不会遇到错误。
 
-测试完成后，删除套件和您添加的服务器，以避免将来的测试人员遇到错误。> [!警告]
+> [!警告]
 >
 > 删除服务器会删除其所有连接的帐户。如果您添加了工作区服务器，它们对于工作区中的每个人来说都会消失。仅当没有其他人使用它们时才删除它们。
 
 > [选项卡] 用户界面
 >
-> 1. 如果您已将套件添加到 Claude Code，请使用 `claude mcp remove quickstart-kit` 将其删除。
+> 1. 如果您已将套件添加到 Claude Code，请使用`claude mcp remove quickstart-kit` 将其删除。
 > 2. 进入**工具** > **工具包**，打开`Quickstart kit`。单击“**删除**”，然后确认。
 > 3. 转至 **工具** > **MCP 服务器**。打开线性行的操作，然后删除服务器（假设这只是一个测试）。
 > 4. 对概念重复上述步骤。
@@ -244,7 +245,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
 
 1. [Add more servers](/langsmith/tool-gateway-servers)，或者开启内置服务器。
 2. [Give each agent a kit](/langsmith/tool-gateway-tool-kits) 仅配备所需的工具。
-3. [Let every user or agent connect their own account](/langsmith/tool-gateway-connect-accounts)、[choose whose credentials each call uses](/langsmith/tool-gateway-identity)。
+3. [Let every user or agent connect their own account](/langsmith/tool-gateway-connect-accounts)和[choose whose credentials each call uses](/langsmith/tool-gateway-identity)。
 4. [Set policies](/langsmith/tool-gateway-policies) 和 [record traces](/langsmith/tool-gateway-traces)，因此您可以控制并查看每个工具调用。
 
 ***

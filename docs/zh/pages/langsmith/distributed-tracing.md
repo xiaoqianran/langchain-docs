@@ -17,6 +17,10 @@ LangSmith 支持开箱即用的分布式跟踪，使用上下文传播标头（`
 >
 > **仅接受来自可信服务的分布式跟踪标头。** `langsmith-trace` 和 `baggage` 标头用作可信跟踪上下文。不要在直接从不受信任的第三方或公共互联网接收请求的服务上添加`TracingMiddleware`（或传递入站请求标头作为跟踪`parent`）。保持对内部、服务到服务调用的分布式跟踪，并从网关或代理处不受信任的入站请求中剥离这些标头。信任来自外部呼叫者的`baggage`，可以让他们影响您的跑步记录方式。
 
+> [!提示]
+>
+> [⟦T15⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) 技能可帮助您的编码代理跨服务跟踪请求。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+
 ## Python 中的分布式跟踪
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -32,11 +36,11 @@ async def my_client_function():
             # add langsmith-id to headers
             headers.update(run_tree.to_headers())
         return await client.post("/my-route", headers=headers)
-```
+```然后服务器（或其他服务）可以通过适当处理标头来继续跟踪。如果您使用 asgi 应用程序 Starlette 或 FastAPI，则可以使用 LangSmith 的 `TracingMiddleware` 连接分布式跟踪。
 
-然后服务器（或其他服务）可以通过适当地处理标头来继续跟踪。如果您使用 asgi 应用程序 Starlette 或 FastAPI，则可以使用 LangSmith 的 `TracingMiddleware` 连接分布式跟踪。> [!注意]
+> [!注意]
 >
-> `langsmith==0.1.133` 中添加了`TracingMiddleware` 类。
+> 在`langsmith==0.1.133`中添加了`TracingMiddleware`类。
 
 使用 FastAPI 的示例：
 
@@ -176,8 +180,6 @@ app.post("/", async (c) => {
 });
 ```
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/distributed-tracing.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

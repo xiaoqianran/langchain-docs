@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-02T06:16:00.735Z",
+  "fetchedAt": "2026-12-03T10:47:57.027Z",
   "method": "llms-full-split",
   "sources": {
     "llmsTxt": "https://docs.langchain.com/llms.txt",
     "llmsFull": "https://docs.langchain.com/llms-full.txt"
   },
   "tocLinks": 17,
-  "ok": 1835,
+  "ok": 1837,
   "failed": 0,
   "tracks": {
     "api-reference": {
@@ -19,7 +19,7 @@
     },
     "langsmith": {
       "name": "LangSmith",
-      "count": 562
+      "count": 564
     },
     "agent-server-api": {
       "name": "Agent Server API",
@@ -1416,7 +1416,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "alerts",
-      "bytes": 39203
+      "bytes": 39478
     },
     {
       "rel": "langsmith/analyze-an-experiment.md",
@@ -1479,7 +1479,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "api-ref-control-plane",
-      "bytes": 11682
+      "bytes": 12070
     },
     {
       "rel": "langsmith/application-structure.md",
@@ -1731,7 +1731,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "byoc-faq",
-      "bytes": 30415
+      "bytes": 31448
     },
     {
       "rel": "langsmith/byoc-migration.md",
@@ -2325,7 +2325,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "data-purging-compliance",
-      "bytes": 14781
+      "bytes": 14561
     },
     {
       "rel": "langsmith/data-storage-and-privacy.md",
@@ -2550,7 +2550,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "distributed-tracing",
-      "bytes": 6362
+      "bytes": 6619
     },
     {
       "rel": "langsmith/double-texting.md",
@@ -2568,7 +2568,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "enable-self-hosted-agent-server",
-      "bytes": 15012
+      "bytes": 15283
     },
     {
       "rel": "langsmith/enable-self-hosted-fleet.md",
@@ -2721,7 +2721,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "enterprise",
-      "bytes": 4745
+      "bytes": 4742
     },
     {
       "rel": "langsmith/env-var-cloud.md",
@@ -2784,7 +2784,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "evaluate-llm-application",
-      "bytes": 22373
+      "bytes": 22682
     },
     {
       "rel": "langsmith/evaluate-on-intermediate-steps.md",
@@ -2847,7 +2847,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "evaluation",
-      "bytes": 5670
+      "bytes": 5958
     },
     {
       "rel": "langsmith/evaluation-approaches.md",
@@ -3288,7 +3288,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "harbor-integrations",
-      "bytes": 17876
+      "bytes": 18157
     },
     {
       "rel": "langsmith/human-in-the-loop-time-travel.md",
@@ -3324,7 +3324,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "improve-judge-evaluator-feedback",
-      "bytes": 9159
+      "bytes": 9443
     },
     {
       "rel": "langsmith/insights.md",
@@ -3351,7 +3351,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "integrations",
-      "bytes": 10361
+      "bytes": 10395
     },
     {
       "rel": "langsmith/interrupt-concurrent.md",
@@ -3432,7 +3432,7 @@
       "track": "langsmith-js",
       "trackName": "LangSmith · JS",
       "group": "managed-deep-agents-cli",
-      "bytes": 27423
+      "bytes": 27496
     },
     {
       "rel": "langsmith/javascript/managed-deep-agents-connections.md",
@@ -3495,7 +3495,7 @@
       "track": "langsmith-js",
       "trackName": "LangSmith · JS",
       "group": "managed-deep-agents-evals",
-      "bytes": 7540
+      "bytes": 7676
     },
     {
       "rel": "langsmith/javascript/managed-deep-agents-goal-oriented.md",
@@ -3585,7 +3585,7 @@
       "track": "langsmith-js",
       "trackName": "LangSmith · JS",
       "group": "managed-deep-agents-overview",
-      "bytes": 8123
+      "bytes": 8432
     },
     {
       "rel": "langsmith/javascript/managed-deep-agents-paid-media-agent.md",
@@ -3612,7 +3612,7 @@
       "track": "langsmith-js",
       "trackName": "LangSmith · JS",
       "group": "managed-deep-agents-project-structure",
-      "bytes": 6376
+      "bytes": 6670
     },
     {
       "rel": "langsmith/javascript/managed-deep-agents-quickstart.md",
@@ -3621,7 +3621,7 @@
       "track": "langsmith-js",
       "trackName": "LangSmith · JS",
       "group": "managed-deep-agents-quickstart",
-      "bytes": 15449
+      "bytes": 17216
     },
     {
       "rel": "langsmith/javascript/managed-deep-agents-runtime.md",
@@ -4098,7 +4098,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "manage-datasets",
-      "bytes": 13431
+      "bytes": 13704
     },
     {
       "rel": "langsmith/manage-datasets-in-application.md",
@@ -4188,7 +4188,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "mask-inputs-outputs",
-      "bytes": 40591
+      "bytes": 40851
     },
     {
       "rel": "langsmith/metric-type.md",
@@ -4287,7 +4287,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "observability",
-      "bytes": 3276
+      "bytes": 3541
     },
     {
       "rel": "langsmith/observability-concepts.md",
@@ -4341,7 +4341,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "online-evaluations-code",
-      "bytes": 9382
+      "bytes": 9689
     },
     {
       "rel": "langsmith/online-evaluations-composite.md",
@@ -4368,7 +4368,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "online-evaluations-llm-as-judge",
-      "bytes": 12635
+      "bytes": 12942
     },
     {
       "rel": "langsmith/online-evaluations-multi-turn.md",
@@ -4584,7 +4584,7 @@
       "track": "langsmith-py",
       "trackName": "LangSmith · Python",
       "group": "managed-deep-agents-cli",
-      "bytes": 24009
+      "bytes": 24082
     },
     {
       "rel": "langsmith/python/managed-deep-agents-connections.md",
@@ -4647,7 +4647,7 @@
       "track": "langsmith-py",
       "trackName": "LangSmith · Python",
       "group": "managed-deep-agents-evals",
-      "bytes": 7321
+      "bytes": 7457
     },
     {
       "rel": "langsmith/python/managed-deep-agents-goal-oriented.md",
@@ -4737,7 +4737,7 @@
       "track": "langsmith-py",
       "trackName": "LangSmith · Python",
       "group": "managed-deep-agents-overview",
-      "bytes": 10680
+      "bytes": 10989
     },
     {
       "rel": "langsmith/python/managed-deep-agents-paid-media-agent.md",
@@ -4764,7 +4764,7 @@
       "track": "langsmith-py",
       "trackName": "LangSmith · Python",
       "group": "managed-deep-agents-project-structure",
-      "bytes": 6217
+      "bytes": 6511
     },
     {
       "rel": "langsmith/python/managed-deep-agents-quickstart.md",
@@ -4773,7 +4773,7 @@
       "track": "langsmith-py",
       "trackName": "LangSmith · Python",
       "group": "managed-deep-agents-quickstart",
-      "bytes": 13716
+      "bytes": 15483
     },
     {
       "rel": "langsmith/python/managed-deep-agents-runtime.md",
@@ -5556,7 +5556,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-host-smithdb-infrastructure",
-      "bytes": 45370
+      "bytes": 45650
     },
     {
       "rel": "langsmith/self-host-smithdb-install.md",
@@ -5610,7 +5610,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-host-smithdb-troubleshooting",
-      "bytes": 7668
+      "bytes": 8652
     },
     {
       "rel": "langsmith/self-host-sso.md",
@@ -5865,6 +5865,15 @@
       "bytes": 549046
     },
     {
+      "rel": "langsmith/self-hosted-deployment-namespaces.md",
+      "title": "Deployment namespaces for self-hosted Agent Server",
+      "url": "https://docs.langchain.com/langsmith/self-hosted-deployment-namespaces",
+      "track": "langsmith",
+      "trackName": "LangSmith",
+      "group": "self-hosted-deployment-namespaces",
+      "bytes": 18062
+    },
+    {
       "rel": "langsmith/self-hosted-mission-control.md",
       "title": "Install Mission Control",
       "url": "https://docs.langchain.com/langsmith/self-hosted-mission-control",
@@ -5880,7 +5889,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-hosted-platform-features",
-      "bytes": 10326
+      "bytes": 10789
     },
     {
       "rel": "langsmith/semantic-search.md",
@@ -11712,7 +11721,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "smithdb-sdk-migration",
-      "bytes": 29443
+      "bytes": 29811
     },
     {
       "rel": "langsmith/smithdb-sdk-migration-experiments.md",
@@ -11847,7 +11856,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "threads",
-      "bytes": 21974
+      "bytes": 22238
     },
     {
       "rel": "langsmith/tool-gateway.md",
@@ -12486,7 +12495,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trace-with-langchain",
-      "bytes": 31340
+      "bytes": 31614
     },
     {
       "rel": "langsmith/trace-with-langgraph.md",
@@ -12495,7 +12504,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trace-with-langgraph",
-      "bytes": 18787
+      "bytes": 19061
     },
     {
       "rel": "langsmith/trace-with-livekit.md",
@@ -12514,6 +12523,15 @@
       "trackName": "LangSmith",
       "group": "trace-with-mastra",
       "bytes": 5272
+    },
+    {
+      "rel": "langsmith/trace-with-mcp.md",
+      "title": "Trace your MCP server",
+      "url": "https://docs.langchain.com/langsmith/trace-with-mcp",
+      "track": "langsmith",
+      "trackName": "LangSmith",
+      "group": "trace-with-mcp",
+      "bytes": 22084
     },
     {
       "rel": "langsmith/trace-with-microsoft-agent-framework.md",
@@ -12576,7 +12594,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trace-with-opentelemetry",
-      "bytes": 43228
+      "bytes": 43519
     },
     {
       "rel": "langsmith/trace-with-pi.md",
@@ -13044,7 +13062,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "deepagents",
-      "bytes": 34081
+      "bytes": 34799
     },
     {
       "rel": "oss/javascript/deepagents/backends.md",
@@ -13053,7 +13071,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "deepagents",
-      "bytes": 51309
+      "bytes": 65175
     },
     {
       "rel": "oss/javascript/deepagents/browser-use.md",
@@ -13233,7 +13251,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "deepagents",
-      "bytes": 23298
+      "bytes": 23600
     },
     {
       "rel": "oss/javascript/deepagents/permissions.md",
@@ -13521,7 +13539,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "integrations",
-      "bytes": 32006
+      "bytes": 32593
     },
     {
       "rel": "oss/javascript/integrations/providers/anthropic.md",
@@ -13638,7 +13656,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "integrations",
-      "bytes": 23971
+      "bytes": 24184
     },
     {
       "rel": "oss/javascript/integrations/tools/openai.md",
@@ -14142,7 +14160,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "langchain",
-      "bytes": 10108
+      "bytes": 10410
     },
     {
       "rel": "oss/javascript/langchain/philosophy.md",
@@ -14493,7 +14511,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "langgraph",
-      "bytes": 5423
+      "bytes": 5725
     },
     {
       "rel": "oss/javascript/langgraph/persistence.md",
@@ -14880,7 +14898,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "contributing",
-      "bytes": 29408
+      "bytes": 29486
     },
     {
       "rel": "oss/python/contributing/comarketing.md",
@@ -14970,7 +14988,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "deepagents",
-      "bytes": 25288
+      "bytes": 26008
     },
     {
       "rel": "oss/python/deepagents/backends.md",
@@ -14979,7 +14997,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "deepagents",
-      "bytes": 53121
+      "bytes": 71831
     },
     {
       "rel": "oss/python/deepagents/browser-use.md",
@@ -15168,7 +15186,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "deepagents",
-      "bytes": 28525
+      "bytes": 28827
     },
     {
       "rel": "oss/python/deepagents/permissions.md",
@@ -15330,7 +15348,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 39387
+      "bytes": 39829
     },
     {
       "rel": "oss/python/integrations/providers/all_providers.md",
@@ -15339,7 +15357,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 131720
+      "bytes": 133132
     },
     {
       "rel": "oss/python/integrations/providers/anthropic.md",
@@ -15465,7 +15483,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 6492
+      "bytes": 6610
     },
     {
       "rel": "oss/python/integrations/splitters/index.md",
@@ -15483,7 +15501,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 108419
+      "bytes": 108727
     },
     {
       "rel": "oss/python/integrations/vectorstores/index.md",
@@ -15492,7 +15510,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 52288
+      "bytes": 52399
     },
     {
       "rel": "oss/python/langchain/agents.md",
@@ -15807,7 +15825,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "langchain",
-      "bytes": 14580
+      "bytes": 14663
     },
     {
       "rel": "oss/python/langchain/mcp/index.md",
@@ -15978,7 +15996,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "langchain",
-      "bytes": 10009
+      "bytes": 10311
     },
     {
       "rel": "oss/python/langchain/philosophy.md",
@@ -16131,7 +16149,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "langgraph",
-      "bytes": 80249
+      "bytes": 80636
     },
     {
       "rel": "oss/python/langgraph/agentic-rag.md",
@@ -16293,7 +16311,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "langgraph",
-      "bytes": 4508
+      "bytes": 5588
     },
     {
       "rel": "oss/python/langgraph/interrupts.md",
@@ -16329,7 +16347,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "langgraph",
-      "bytes": 4889
+      "bytes": 5191
     },
     {
       "rel": "oss/python/langgraph/persistence.md",
@@ -16482,7 +16500,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "migrate",
-      "bytes": 38833
+      "bytes": 38977
     },
     {
       "rel": "oss/python/migrate/langgraph-supervisor.md",
@@ -16500,7 +16518,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "migrate",
-      "bytes": 5512
+      "bytes": 5669
     },
     {
       "rel": "oss/python/reference/overview.md",
@@ -16518,7 +16536,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "release-policy",
-      "bytes": 9370
+      "bytes": 9645
     },
     {
       "rel": "oss/python/releases/changelog.md",

@@ -24,17 +24,17 @@
 >
 > 不，但建议：
 >
-> * **AWS**：LangChain 建议使用新帐户以实现更清晰的计费，并且因为某些权限无法限定于特定资源。
-> * **GCP**：使用仅包含 LangSmith 资源的项目。如果项目还拥有其他资源，请在 Terraform 模块中设置 `byo_iam = true`。参见[Before you start on GCP](/langsmith/byoc-onboarding-gcp#before-you-start)。
+> * **AWS**: LangChain recommends a fresh account for clearer billing, and because some permissions cannot be scoped to specific resources.
+> * **GCP**: Use a project that holds only LangSmith resources. If the project also holds other resources, set `byo_iam = true` in the Terraform module.参见[Before you start on GCP](/langsmith/byoc-onboarding-gcp#before-you-start)。
 > * **Azure**：建议专用订阅。每个数据平面都在其自己的资源组中运行。参见[Before you start on Azure](/langsmith/byoc-onboarding-azure#before-you-start)。
 
 > [accordion] 我可以将 BYOC 安装到现有 VPC 中吗？
 >
-> 在 AWS 上，是的。使用 [Bring your own VPC (BYOVPC)](/langsmith/byoc-byovpc-aws)，您可以提供 VPC 和子网。您可以使用[reference Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byovpc)创建VPC，也可以使用现有的符合网络要求的VPC。
+> 在 AWS 上，是的。使用 [Bring your own VPC (BYOVPC)](/langsmith/byoc-byovpc-aws)，您可以提供 VPC 和子网。 You can create the VPC with the [reference Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byovpc) or use an existing VPC that meets the network requirements.
 >
-> 要从客户角色中删除 VPC 创建权限，请在 [⟦T2⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/langsmith-byoc-role) 中设置 `allow_vpc_creation_permissions = false`，并在 `vpc_ids` 中包含您的 VPC ID。
+> To remove VPC creation permissions from the customer role, set `allow_vpc_creation_permissions = false` in the [⟦T2⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/langsmith-byoc-role) and include your VPC ID in `vpc_ids`.
 >
-> 在 GCP 和 Azure 上，LangSmith 创建数据平面网络、GCP 上的 VPC 和 Azure 上的 VNet。> [手风琴] 我可以在同一个VPC中部署多个数据平面吗？
+> On GCP and Azure, LangSmith creates the data plane network, a VPC on GCP and a VNet on Azure.> [手风琴] 我可以在同一个VPC中部署多个数据平面吗？
 >
 > 在 AWS 上，是的。在同一个VPC中部署多个数据平面需要[Bring your own VPC (BYOVPC)](/langsmith/byoc-byovpc-aws)。每个数据平面必须使用不同的子网。不要在数据平面之间共享子网。
 >
@@ -82,7 +82,7 @@
 >
 > 私有 RFC 1918 范围介于 `/18` 和 `/16` 之间。如果您计划使用网络对等互连，请选择一个与您要进行对等互连的网络不重叠的范围。 CIDR 范围在配置后无法更改。
 
-> [accordion] 如何通过专用端点访问数据平面？
+> [手风琴] 如何通过专用端点访问数据平面？
 >
 > 您需要专用连接，例如网络对等互连、VPN 或 Tailscale。有关每个云上的选项，请参阅[Find your data plane endpoint](/langsmith/byoc-usage#find-your-data-plane-endpoint)。> [手风琴] 为什么 LangSmith 说我可能无法通过网络访问此工作区？
 >
@@ -128,7 +128,7 @@
 >
 > * **AWS**：只要 AWS 支持资源级范围界定，权限范围就由 `managed_by=langsmith` 标签和名称前缀确定。该角色不拥有授予数据访问的权限。参见[How least privilege is enforced](/langsmith/byoc-architecture-aws#how-least-privilege-is-enforced)。
 > * **GCP**：大多数权限仅适用于名称以 `langsmith-` 开头的资源，或标记为 `managed_by: langsmith` 的 GKE 集群。有些覆盖整个项目。参见[What LangChain can and cannot access on GCP](/langsmith/byoc-architecture-gcp#what-langchain-can-and-cannot-access)。
-> * **Azure**：角色的范围仅限于数据平面资源组及其 AKS 群集。 LangChain 没有数据角色，但在设置 `reduced_access = true` 之前，其 `User Access Administrator` 赋值可以授予数据角色。参见[What LangChain can and cannot access on Azure](/langsmith/byoc-architecture-azure#what-langchain-can-and-cannot-access)。> [手风琴] LangChain 可以读取我的痕迹或数据库内容吗？
+> * **Azure**：角色的范围仅限于数据平面资源组及其 AKS 群集。 LangChain 没有数据角色，但在您设置 `reduced_access = true` 之前，其 `User Access Administrator` 赋值可以授予数据角色。参见[What LangChain can and cannot access on Azure](/langsmith/byoc-architecture-azure#what-langchain-can-and-cannot-access)。> [手风琴] LangChain 可以读取我的痕迹或数据库内容吗？
 >
 > 不。LangChain 的访问是基础设施范围而不是数据范围。它可以管理保存数据的资源，但其角色没有读取数据的权限：
 >
@@ -138,7 +138,7 @@
 >
 > LangChain 在任何云上都没有常设数据访问权限。如果事件需要您的数据，LangChain 首先询问您。请参阅下一个问题。> [手风琴] LangChain 员工对我的环境和数据有什么访问权限？
 >
-> 没有固定的数据访问。如果事件需要访问您的数据，LangChain 要么要求您自己运行查询，要么请求打破玻璃访问。
+> 没有固定的数据访问。如果事件需要访问您的数据，LangChain 要么要求您自行运行查询，要么请求打破玻璃访问。
 
 > [手风琴] LangSmith 支持客户管理的加密密钥吗？
 >
@@ -148,7 +148,7 @@
 
 > [手风琴] BYOC 会保留痕迹多久？
 >
-> BYOC 不受适用于 LangSmith 云的延长保留上限的限制。默认情况下，基本跟踪持续 14 天，扩展跟踪持续 400 天。您可以更改数据平面设置中的两个默认值。企业客户还可以缩短每个工作空间的延长时间。参见[Data retention](/langsmith/usage-and-billing#retention-periods)和[Customize extended retention policy](/langsmith/data-purging-compliance#customize-extended-retention-policy)。> [手风琴] 如何撤销LangChain的访问权限？
+> BYOC 不受适用于 LangSmith 云的延长保留上限的限制。默认情况下，基本跟踪持续 14 天，扩展跟踪持续 400 天。您可以更改数据平面设置中的两个默认值。企业客户还可以缩短每个工作空间的延长时间。参见[Data retention](/langsmith/usage-and-billing#retention-periods)和[Customize extended retention policy](/langsmith/data-purging-compliance#customize-extended-retention-policy)。> [手风琴] 如何撤销 LangChain 的访问权限？
 >
 > 您创建并拥有 LangChain 在您的帐户中使用的访问权限，因此您可以在不涉及 LangChain 的情况下撤销它：
 >
@@ -160,7 +160,7 @@
 
 > [accordion] 我可以撤销配置期间授予的个人权限吗？
 >
-> 是的，但是LangChain需要其权限来持续协调数据平面，并管理、升级和扩展它。删除它们可能会破坏这些操作。
+> 是的，但是 LangChain 需要其权限来持续协调数据平面，并管理、升级和扩展它。删除它们可能会破坏这些操作。
 >
 > 如果您需要删除特定权限，请先联系 LangChain 团队，以便审核更改。 LangChain 不对因未经审查而删除权限而导致的停机或问题负责。> [手风琴] LangChain 控制平面里有什么？
 >
@@ -172,7 +172,7 @@
 >
 > 仅运营数据。它通过私有连接而不是公共互联网进行传输，例如 AWS PrivateLink、GCP Private Service Connect 或 Azure Private Link：
 >
-> * **身份验证请求**：数据平面调用控制平面来验证请求、验证 API 密钥并解析角色和权限。
+> * **身份验证请求**：数据平面调用控制平面来验证请求、验证 API 密钥并解析角色和权限。参见[What happens if the control plane is unavailable?](#what-happens-if-the-control-plane-is-unavailable)
 > * **配置**：从控制平面加载的组织和工作区配置。
 > * **计费和使用元数据**。
 > * **操作遥测**。
@@ -199,7 +199,7 @@
 >
 > 在 Azure 上：
 >
-> * **控制平面和数据平面**：专用链接，双向。 AKS API 没有公共端点。
+> * **控制平面和数据平面**：专用链路，双向。 AKS API 没有公共端点。
 > * **到 Azure 资源管理器的控制平面**：HTTPS 到公共 Azure 资源管理器终结点，使用 Microsoft Entra ID 进行身份验证。
 > * **容器镜像**：通过 NAT 网关从 LangChain 的容器注册表中提取。
 >
@@ -272,9 +272,9 @@
 
 > [手风琴] 谁监控数据平面？
 >
-> LangChain 在配置后操作数据平面，包括监控正常运行时间和错误恢复、扩展、升级和安全修补。由于部署在您自己的帐户中运行，因此您已经操作的云控制也适用于它。> [accordion] 我可以为 LangSmith BYOC 设置自己的可观察性吗？
+> LangChain 在配置后操作数据平面，包括监控正常运行时间和错误恢复、扩展、升级和安全修补。由于部署在您自己的帐户中运行，因此您已经操作的云控制也适用于它。> [accordion] 我可以为 LangSmith BYOC 设置自己的可观测性吗？
 >
-> 是的。您可以在数据平面的 Kubernetes 集群中安装收集器、代理等可观察性工具，只要不干扰LangSmith的运行即可。
+> 是的。您可以在数据平面的 Kubernetes 集群中安装收集器、代理等可观测性工具，只要不干扰LangSmith的运行即可。
 >
 > LangSmith 服务发出日志、指标和跟踪的方式与自托管相同，因此适用相同的配置。参见[Export LangSmith telemetry to your observability backend](/langsmith/export-backend)。
 
@@ -293,7 +293,16 @@
 >
 > 在 GCP 上，Cloud SQL 保持自动备份和时间点恢复，Cloud Storage 保存持久的跟踪数据。参见[Storage on GCP](/langsmith/byoc-architecture-gcp#storage)。
 >
-> 在 Azure 上，PostgreSQL 自动备份保留 7 天，Blob 存储保存持久的跟踪数据。 Redis没有持久性，也没有备份。参见[Retention on Azure](/langsmith/byoc-architecture-azure#retention)。> [手风琴] LangChain 是否为 BYOC 数据平面提供正常运行时间 SLA？
+> 在 Azure 上，PostgreSQL 自动备份保留 7 天，Blob 存储保存持久的跟踪数据。 Redis没有持久性，也没有备份。参见[Retention on Azure](/langsmith/byoc-architecture-azure#retention)。> [手风琴] 如果控制平面不可用会发生什么？
+>
+> 数据平面缓存从控制平面获得的身份验证和配置答案。在中断期间，它会处理来自该缓存的请求，因此使用现有 API 密钥的跟踪摄取和 API 或 SDK 请求将继续工作。
+>
+> 限制：
+>
+> * **API 密钥**：密钥在断电前最后一次使用后 24 小时内有效。停电期间的使用不会延长此期限。即使在这 24 小时内，密钥或令牌仍然会在其到期时间停止工作。新密钥被拒绝。
+> * **中断长度**：没有控制平面 24 小时后，数据平面停止服务请求。
+> * **控制平面功能**：LangSmith UI 以及对用户、角色、工作区或 API 密钥的更改不可用。
+> * **最近更改**：在中断之前不久进行的更改（例如撤销的 API 密钥）可能在中断结束之前不会到达数据平面。> [accordion] LangChain 是否为 BYOC 数据平面提供正常运行时间 SLA？
 >
 > 不会。数据平面在您的云帐户中运行，因此其可用性取决于您控制的资源，包括帐户本身、您配置用于访问数据平面的专用连接以及适用于帐户的服务配额和策略。 LangChain 不承诺其不单独控制的基础设施的正常运行时间目标。
 >
@@ -308,7 +317,7 @@
 > * **基础设施**：数据平面在您自己的云帐户中运行，因此您拥有基础设施并通过云提供商账单支付费用。
 > * **LangSmith**：由 LangChain 根据您的合同和使用情况开具发票。
 >
-> 有关估算的基础设施成本，请参阅[AWS](/langsmith/byoc-data-plane-cost-aws)、[GCP](/langsmith/byoc-data-plane-cost-gcp) 和 [Azure](/langsmith/byoc-data-plane-cost-azure) 的数据平面成本估算。
+> 有关估算的基础设施成本，请参阅 [AWS](/langsmith/byoc-data-plane-cost-aws)、[GCP](/langsmith/byoc-data-plane-cost-gcp) 和 [Azure](/langsmith/byoc-data-plane-cost-azure) 的数据平面成本估算。
 >
 > 在 AWS 上，LangChain 提供与 AWS Marketplace 的集成。参见[BYOC billing on AWS](/langsmith/byoc-billing-aws)。
 
@@ -330,4 +339,4 @@
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/byoc-faq.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/byoc-faq.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

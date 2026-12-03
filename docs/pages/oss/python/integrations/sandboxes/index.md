@@ -48,6 +48,7 @@ Arrows show a typical retrieval flow. The highlighted component is the one this 
 | [`LangSmith sandbox`](/oss/python/integrations/sandboxes/langsmith) | N/A |
 | [`NoMacSandbox`](https://github.com/NoMac-app/langchain-nomac#readme) | N/A |
 | [`PandaStackSandbox`](https://docs.pandastack.ai/docs/agents/deep-agents) | N/A |
+| [`PillDropsSandbox`](https://github.com/pilldrops-oss/pilldrops-integrations/tree/main/langchain-pilldrops) | N/A |
 
 If you'd like to contribute a sandbox, see [Implement a sandbox integration](/oss/python/contributing/implement-langchain).
 

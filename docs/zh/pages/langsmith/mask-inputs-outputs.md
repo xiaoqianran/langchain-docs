@@ -12,10 +12,14 @@
 * [Redact secrets from traces](/langsmith/redact-secrets) 使用 SDK 匿名器以及 API 密钥、令牌和凭证的现成正则表达式模式。
 * [Process inputs and outputs for individual functions](#processing-inputs-and-outputs-for-a-single-function) 具有功能级定制。
 * [Use third-party anonymizers](#examples) 类似于 Microsoft Presidio 和 Amazon Comprehend，用于高级 PII 检测。
-* [Batch process run operations](#batch-processing-for-high-throughput-masking) 一次在多个运行中应用昂贵的屏蔽逻辑，从而减少每次运行的开销。 LangSmith 进程在后台线程中运行，这不会阻塞您的应用程序。
+* [Batch process run operations](#batch-processing-for-high-throughput-masking) 一次在多个运行中应用昂贵的屏蔽逻辑，减少每次运行的开销。 LangSmith 进程在后台线程中运行，不会阻塞您的应用程序。
 * [Redact inputs and outputs per request](/langsmith/conditional-tracing#conditionally-redact-inputs-and-outputs) 使用 `tracing_context` 仅屏蔽特定调用的数据（例如，基于租户或功能标志），同时保持其他跟踪不变。> [!注意]
 >
-> 如果您的合规性或隐私要求要求某些操作根本不应该被跟踪（例如，具有零保留策略的客户端），请考虑使用 [conditional tracing](/langsmith/conditional-tracing) 有选择地禁用对特定请求的跟踪，而不是屏蔽数据。
+> 如果您的合规性或隐私要求要求某些操作根本不应被跟踪（例如，具有零保留策略的客户端），请考虑使用 [conditional tracing](/langsmith/conditional-tracing) 有选择地禁用对特定请求的跟踪，而不是屏蔽数据。
+
+> [!提示]
+>
+> [⟦T28⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) 技能可帮助您的编码代理保持敏感数据不被追踪。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 隐藏输入和输出
 
@@ -181,11 +185,11 @@ client = Client(hide_metadata=add_marker)
 
 > [!提示]
 >
-> 要编辑 API 密钥、令牌和其他凭据，请参阅 [Redact secrets from traces](/langsmith/redact-secrets) 了解即用型正则表达式模式和配方。
+> 有关编辑 API 密钥、令牌和其他凭证的信息，请参阅 [Redact secrets from traces](/langsmith/redact-secrets) 了解现成的正则表达式模式和配方。
 
 如果`LANGSMITH_HIDE_INPUTS = true`，匿名器将被跳过。如果`LANGSMITH_HIDE_OUTPUTS = true`，同样适用于输出。
 
-但是，如果要将输入或输出发送到[Client](https://reference.langchain.com/python/langsmith/client/Client)，则`anonymizer`方法将优先于`hide_inputs`和`hide_outputs`中的函数。默认情况下，`create_anonymizer` 最多仅查看 10 层嵌套深度，可以通过 `max_depth` 参数进行配置。
+但是，如果要将输入或输出发送到[Client](https://reference.langchain.com/python/langsmith/client/Client)，则`anonymizer`方法将优先于`hide_inputs`和`hide_outputs`中的函数。默认情况下，`create_anonymizer` 只会查看最多 10 层嵌套，可以通过 `max_depth` 参数进行配置。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.anonymizer import create_anonymizer
@@ -396,7 +400,7 @@ async def async_function(key: str) -> int:
 >
 > 下面的实现并不详尽，可能会遗漏一些格式或边缘情况。在生产中使用任何实现之前，请对其进行彻底测试。
 
-您可以使用正则表达式在将输入和输出发送到 LangSmith 之前对其进行屏蔽。下面的实现屏蔽了电子邮件地址、电话号码、全名、信用卡号和 SSN。
+您可以使用正则表达式在输入和输出发送到LangSmith之前对其进行屏蔽。下面的实现屏蔽了电子邮件地址、电话号码、全名、信用卡号和 SSN。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import re
@@ -595,11 +599,11 @@ response_without_anonymization = openai_client.chat.completions.create(
 
 > [!注意]
 >
-> 下面的实施提供了如何使用 Amazon Comprehend 对敏感信息进行匿名化的一般示例。它并不详尽，也没有考虑所有运行形状或内容类型。在生产中使用任何实现之前，请对其进行彻底测试。Comprehend 是一种自然语言处理服务，可以检测个人身份信息。下面的实现使用 Comprehend 的 [⟦T69⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DetectPiiEntities.html) API 在输入和输出发送到 LangSmith 之前对其进行匿名化。
+> 下面的实施提供了如何使用 Amazon Comprehend 对敏感信息进行匿名化的一般示例。它并不详尽，也没有考虑所有运行形状或内容类型。在生产中使用任何实现之前，请对其进行彻底测试。Comprehend 是一种自然语言处理服务，可以检测个人身份信息。下面的实现使用 Comprehend 的 [⟦T70⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DetectPiiEntities.html) API 在输入和输出发送到 LangSmith 之前对其进行匿名化。
 
 > [!警告]
 >
-> Amazon Comprehend **不**提供批量 PII 终端节点。 `detect_pii_entities` 每次调用处理一份文档，`batch_detect_entities` 检测通用实体（人员、地点、组织）——它不是特定于 PII 的 API。要处理许多文档，请在循环中调用 `detect_pii_entities`（如下所示），或者对 S3 中的文档使用异步 [⟦T73⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartPiiEntitiesDetectionJob.html)。
+> Amazon Comprehend **不**提供批量 PII 终端节点。 `detect_pii_entities` 每次调用处理一份文档，`batch_detect_entities` 检测通用实体（人员、地点、组织）——它不是特定于 PII 的 API。要处理许多文档，请在循环中调用 `detect_pii_entities`（如下所示），或者对 S3 中的文档使用异步 [⟦T74⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartPiiEntitiesDetectionJob.html)。
 
 要使用 Comprehend，请安装 [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/quickstart.html)：
 
@@ -621,7 +625,7 @@ pip install openai
 uv add openai
 ```
 
-您需要在 AWS 中设置凭证并使用 AWS CLI 进行身份验证。沿[AWS Comprehend setup instructions](https://docs.aws.amazon.com/comprehend/latest/dg/setting-up.html)行驶。
+您需要在 AWS 中设置凭证并使用 AWS CLI 进行身份验证。遵循[AWS Comprehend setup instructions](https://docs.aws.amazon.com/comprehend/latest/dg/setting-up.html)。
 
 下面的示例递归地遍历整个输入/输出负载，并通过 Comprehend 运行每个字符串。遍历有效负载（而不是仅检查 `data["messages"]` 或 `data["choices"][0]["message"]`）可确保 PII 在所有形状的跨度上进行清理，而不仅仅是聊天完成形状的运行。
 
@@ -704,7 +708,7 @@ response_without_anonymization = openai_client.chat.completions.create(
 )
 ```> [!注意]
 >
-> 由于 `comprehend_anonymize` 对遇到的每个字符串发出一个 Comprehend API 调用，因此它可能会在高吞吐量跟踪上受到速率限制。为了获得更高的吞吐量，请使用[batch processing approach below](#batch-processing-for-high-throughput-masking)，或使用[⟦T77⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ContainsPiiEntities.html)进行预过滤，并且仅在存在 PII 时调用`detect_pii_entities`。
+> 由于 `comprehend_anonymize` 对遇到的每个字符串发出一次 Comprehend API 调用，因此它可能会在高吞吐量跟踪上受到速率限制。为了获得更高的吞吐量，请使用[batch processing approach below](#batch-processing-for-high-throughput-masking)，或使用[⟦T78⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_ContainsPiiEntities.html)进行预过滤，并且仅在存在 PII 时调用`detect_pii_entities`。
 
 匿名运行在LangSmith中将如下所示：![Anonymized run](https://mintcdn.com/langchain-5e9cc07a/E8FdemkcQxROovD9/langsmith/images/aws-comprehend-anonymized.png?fit=max\&auto=format\&n=E8FdemkcQxROovD9\&q=85\&s=cea182d95ef02e614a6f1bbd7e3a2657)
 
@@ -712,7 +716,7 @@ response_without_anonymization = openai_client.chat.completions.create(
 
 #### 将 `create_anonymizer` 与 Comprehend 结合使用
 
-如果您更喜欢 LangSmith 的内置 [⟦T80⟧](#rule-based-masking-of-inputs-and-outputs) 帮助器（它已经处理递归遍历并与 `langchain` 代理中间件干净地集成），您可以向其传递一个 Comprehend 支持的可调用函数，而不是自己编写遍历：
+如果您更喜欢 LangSmith 的内置 [⟦T81⟧](#rule-based-masking-of-inputs-and-outputs) 帮助器（它已经处理递归遍历并与 `langchain` 代理中间件干净地集成），您可以向其传递一个 Comprehend 支持的可调用函数，而不是自己编写遍历：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import Client
@@ -730,7 +734,7 @@ client = Client(anonymizer=create_anonymizer(comprehend_replacer))
 
 > [!注意]
 >
-> [⟦T84⟧](https://reference.langchain.com/python/langsmith/client/Client) 可在 [Python SDK only](/langsmith/smith-python-sdk) 中使用。本页之前的方法均单独运行。如果您的屏蔽逻辑涉及速率受限的 API 或模型推理（例如 Presidio 或 Amazon Comprehend 示例），则一次运行一个处理可能会造成瓶颈。 [⟦T85⟧](https://reference.langchain.com/python/langsmith/client/Client) 允许您在一批原始运行指令被序列化并发送到 API 之前拦截它们，因此您可以一次性分摊多次运行的成本。 LangSmith 在后台线程中处理这些运行，这不会阻塞您的应用程序。
+> [⟦T85⟧](https://reference.langchain.com/python/langsmith/client/Client) 可在 [Python SDK only](/langsmith/smith-python-sdk) 中使用。本页之前的方法均单独运行。如果您的屏蔽逻辑涉及速率受限的 API 或模型推理（例如 Presidio 或 Amazon Comprehend 示例），则一次运行一个处理可能会造成瓶颈。 [⟦T86⟧](https://reference.langchain.com/python/langsmith/client/Client) 允许您在一批原始运行指令被序列化并发送到 API 之前拦截它们，因此您可以一次性分摊多个运行的成本。 LangSmith 在后台线程中处理这些运行，这不会阻塞您的应用程序。
 
 LangSmith 将运行保存在内存缓冲区中，并在以下情况下将其作为批处理刷新：
 
@@ -771,9 +775,9 @@ LangSmith 将运行保存在内存缓冲区中，并在以下情况下将其作�
 }
 ```> [!警告]
 >
-> Amazon Comprehend **没有** 具有批量 PII 终端节点。 `batch_detect_entities` 检测通用实体（人员、地点、组织），而不是 PII，并且不是 `detect_pii_entities` 的直接替代品。下面的批量优化来自于跨运行重复删除相同的字符串以及分摊每次运行的缓冲开销，而不是来自单个批量 API 调用。如果您需要真正的批量 PII 检测，请对跟踪路径之外的 S3 中的文档运行异步 [⟦T96⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartPiiEntitiesDetectionJob.html)。
+> Amazon Comprehend **没有** 具有批量 PII 终端节点。 `batch_detect_entities` 检测通用实体（人员、地点、组织），而不是 PII，并且不是 `detect_pii_entities` 的直接替代品。下面的批量优化来自于跨运行重复删除相同的字符串以及分摊每次运行的缓冲开销，而不是来自单个批量 API 调用。如果您需要真正的批量 PII 检测，请对跟踪路径之外的 S3 中的文档运行异步 [⟦T97⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_StartPiiEntitiesDetectionJob.html)。
 
-以下示例收集整个缓冲区中的每个字符串，对它们进行重复数据删除，并为每个唯一字符串调用一次 Comprehend 的 [⟦T97⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DetectPiiEntities.html) 端点。对于重复常见提示、系统消息或工具输入的流量，与每次运行方法相比，这可以大大减少 Comprehend 调用的数量。该示例递归地遍历完整的有效负载，因此它适用于任何运行形状 - 聊天消息、工具输入/输出、检索器跨度等。
+以下示例收集整个缓冲区中的每个字符串，对它们进行重复数据删除，并为每个唯一字符串调用一次 Comprehend 的 [⟦T98⟧](https://docs.aws.amazon.com/comprehend/latest/APIReference/API_DetectPiiEntities.html) 端点。对于重复常见提示、系统消息或工具输入的流量，与每次运行方法相比，这可以大大减少 Comprehend 调用的数量。该示例递归地遍历完整的有效负载，因此它适用于任何运行形状 - 聊天消息、工具输入/输出、检索器跨度等。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import boto3
@@ -847,10 +851,10 @@ finally:
     client.flush()  # always flush before exit
 ```
 
-[⟦T98⟧](https://reference.langchain.com/python/langsmith/client/Client) 和 `run_ops_buffer_size` 必须始终设置在一起 — 如果其中一个没有另一个则引发 `ValueError`。
+[⟦T99⟧](https://reference.langchain.com/python/langsmith/client/Client) 和 `run_ops_buffer_size` 必须始终设置在一起 — 如果一个没有另一个则引发 `ValueError`。
 
 ***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/mask-inputs-outputs.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/mask-inputs-outputs.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

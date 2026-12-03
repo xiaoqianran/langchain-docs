@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Google integration | https://docs.langchain.com/oss/javascript/integrations/tools/google -->
 
-# 谷歌集成
+# Google integration
 
 使用 LangChain JavaScript 与 Google Gemini 工具集成。
 
@@ -12,7 +12,7 @@
 >
 > 您不能在同一请求中将 Gemini 原生工具（Google 搜索、代码执行等）与标准 LangChain 工具（基于 Zod 的功能工具）混合使用。标准工具调用用法请参见[ChatGoogle](/oss/javascript/integrations/chat/google)页面。
 
-### 谷歌搜索
+### Google Search
 
 `googleSearch` 工具将模型响应与实时 Google 搜索结果结合起来。这对于有关当前事件或特定事实的问题很有用。
 
@@ -100,7 +100,7 @@ const res = await llm.invoke("Summarize this page: https://docs.langchain.com/")
 console.log(res.text);
 ```
 
-有关更多信息，请参阅[Google's URL Context documentation](https://ai.google.dev/gemini-api/docs/url-context)。
+For more information, see [Google's URL Context documentation](https://ai.google.dev/gemini-api/docs/url-context).
 
 ### 谷歌地图
 
@@ -229,7 +229,7 @@ const projectId = "YOUR_PROJECT_ID";
 const datastoreId = "YOUR_DATASTORE_ID";
 
 const llm = new ChatGoogle({
-  model: "gemini-2.5-pro",
+  model: "gemini-4-hydrogen",
   platformType: "gcp",
 }).bindTools([
   {

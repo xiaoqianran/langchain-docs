@@ -6,6 +6,10 @@
 
 许多法学硕士应用程序都有一个类似聊天机器人的界面，用户和法学硕士应用程序可以在其中进行多轮对话。为了跟踪这些对话，您可以在LangSmith中使用[*threads*](/langsmith/observability-concepts#threads)。
 
+> [!提示]
+>
+> [⟦T12⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) 技能可以帮助您的编码代理小组对话变成话题。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+
 ## 将跟踪分组到线程中
 
 要将跟踪关联到一个线程中，您需要传入一个特殊的 `metadata` 键，其中该值是该线程的唯一标识符。键名应该是以下之一：
@@ -22,7 +26,7 @@
 
 有关说明，请参阅[Add metadata and tags to traces](/langsmith/add-metadata-tags)。> [!警告]
 >
-> **重要提示：** 为了确保过滤和令牌计数在整个线程中正常工作，您必须在 **所有运行**（包括跟踪中的子运行）上设置线程元数据（`session_id` 或 `thread_id`）。
+> **重要提示：** 为了确保过滤和令牌计数在整个线程中正确工作，您必须在 **所有运行**（包括跟踪中的子运行）上设置线程元数据（`session_id` 或 `thread_id`）。
 >
 > 如果子运行没有 thread_id 元数据，则在以下情况下不会包含它们：
 >
@@ -36,7 +40,7 @@
 
 此示例演示如何使用结构化消息格式记录和检索对话历史记录以维护长时间运行的聊天。
 
-该示例设置一个 `THREAD_ID` 并通过 `metadata` 将其传递到跟踪包装器，从而将该会话中的每个运行链接到 LangSmith 中的同一线程中。对话历史记录在轮次之间保留在本地 - 将基于文件的或内存中的存储替换为生产中的数据库或缓存。 `get_chat_history` 标志控制管道是继续现有线程还是启动新线程：
+该示例设置一个 `THREAD_ID` 并通过 `metadata` 将其传递到跟踪包装器，从而将该会话中的每次运行链接到 LangSmith 中的同一线程中。对话历史记录在轮次之间保留在本地 - 将基于文件的或内存中的存储替换为生产中的数据库或缓存。 `get_chat_history` 标志控制管道是继续现有线程还是启动新线程：
 
 ```python Python expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import os
@@ -504,7 +508,7 @@ chatPipeline(ChatRequest(messages, getChatHistory = true))
 
 ## 查看主题
 
-您可以通过单击任意 [project details](https://smith.langchain.com/tracing) 页面中的 **线程** 选项卡来查看 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-threads) 中的线程。该表显示每个线程的第一个输入、最后一个输出、启动时间、回合数、延迟 (P50/P99)、令牌使用情况、成本和反馈分数。
+您可以通过单击任意 [project details](https://smith.langchain.com/tracing) 页面中的 **线程** 选项卡来查看 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-threads) 中的线程。该表显示每个线程的第一个输入、最后一个输出、启动时间、轮数、延迟 (P50/P99)、令牌使用情况、成本和反馈分数。
 
 右侧面板显示项目的汇总统计信息，包括线程和跟踪计数、令牌使用总数和中位数、错误率和 P50/P99 延迟。
 

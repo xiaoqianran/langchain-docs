@@ -86,9 +86,9 @@ LangSmith 在四个地方显示用户 ID：* **跟踪表**：打开**列**中的
 
 > [!注意]
 >
-> 追踪项目有两种过滤体验。检查项目的顶部，看看哪一个适合您：
+> LangSmith 有两种过滤体验，您看到的过滤体验可能因页面而异。检查您正在使用的页面上的过滤器控件，看看哪一个适用：
 >
-> * **左侧带有范围选择器的单个搜索栏**：请参阅[Filter traces](/langsmith/filter-traces)。
+> * **您可以在其中键入查询的搜索栏，通常左侧有范围选择器**：请参阅[Filter traces](/langsmith/filter-traces)。
 > * **构建滤波器芯片的添加滤波器按钮**：参考[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。`user_id` 速记适用于搜索栏体验。在 **添加筛选器** 体验中，筛选 `user_id` 元数据键。
 
 要查找某个用户的运行、跟踪或线程，请在跟踪搜索栏中输入 `user_id` 子句：
@@ -150,7 +150,7 @@ user_id:user_123
 API 提供以下操作：
 
 * **[Create a user](/langsmith/smith-api/users/create-a-user)**：`POST /api/v1/platform/sessions/{session_id}/users`，带有 `user_id` 和可选的 `traits`。对于新用户返回 `201`，如果用户已存在则返回 `409`。要创建用户或更新现有用户，请发送创建请求，然后在创建请求返回`409`时发送更新请求。
-* **[Update traits](/langsmith/smith-api/users/update-a-users-traits)**：`PATCH /api/v1/platform/sessions/{session_id}/users/{user_id}` 与 `traits` 对象。 LangSmith 将 `traits` 对象合并到存储的特征中：您发送的键会覆盖现有值，您省略的键将被保留，并且 `null` 值会删除键。返回 `200` 以及存储的用户，如果用户不存在则返回 `404`。
+* **[Update traits](/langsmith/smith-api/users/update-a-users-traits)**：`PATCH /api/v1/platform/sessions/{session_id}/users/{user_id}` 与 `traits` 对象。 LangSmith 将 `traits` 对象合并到存储的特征中：您发送的键会覆盖现有值，您省略的键将被保留，并且 `null` 值会删除一个键。返回 `200` 以及存储的用户，如果用户不存在则返回 `404`。
 * **[Get a user](/langsmith/smith-api/users/get-a-user)**：`GET /api/v1/platform/sessions/{session_id}/users/{user_id}`。如果用户不存在，则返回 `404`。* **[List users](/langsmith/smith-api/users/list-users)**：`GET /api/v1/platform/sessions/{session_id}/users`，按最近更新顺序排列。可选的 `page_size` 参数默认为 20，最大为 100。将响应中的 `next_cursor` 值作为 `cursor` 传递以获取下一页。在最后一页，`next_cursor` 是`null`。使用 `user_id_prefix` 对用户 ID 进行区分大小写的前缀匹配。
 
 例如，此请求正文创建一个具有名称和电子邮件的用户：
@@ -176,19 +176,19 @@ API 提供以下操作：
 
 LangSmith 也会返回这些错误：
 
-* **`400`**: LangSmith 无法读取请求，例如无效的 JSON、未知字段或正文超出大小限制。
+* **`400`**：LangSmith无法读取请求，例如无效的JSON、未知字段或超出大小限制的正文。
 * **`422`**：用户 ID 或特征值打破了请求限制。响应命名该字段。
 * **`501`**：您的工作区未启用用户功能。
 
-## 另请参阅* [Configure threads](/langsmith/threads)：将用户的痕迹分组到与`thread_id`的对话中。
-* [View traces](/langsmith/view-traces)：显示用户 ID 的轨迹和详细信息视图。
-* [Add metadata and tags to traces](/langsmith/add-metadata-tags)：设置`user_id`和其他元数据键。
-* [Filter traces](/langsmith/filter-traces)：将`user_id`与查询中的其他字段结合起来。
-* [Dashboards](/langsmith/dashboards)：构建预构建和自定义图表，包括按用户分组的图表。
-* [Log user feedback using the SDK](/langsmith/attach-user-feedback)：将用户的反馈附加到他们的运行中。
+## 另请参阅* [Configure threads](/langsmith/threads): group a user's traces into conversations with `thread_id`.
+* [View traces](/langsmith/view-traces): the Trajectory and Details views that show the user ID.
+* [Add metadata and tags to traces](/langsmith/add-metadata-tags): set `user_id` and other metadata keys.
+* [Filter traces](/langsmith/filter-traces): combine `user_id` with other fields in a query.
+* [Dashboards](/langsmith/dashboards): build prebuilt and custom charts, including charts grouped by user.
+* [Log user feedback using the SDK](/langsmith/attach-user-feedback): attach feedback from your users to their runs.
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/users.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/users.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

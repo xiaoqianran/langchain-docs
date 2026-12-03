@@ -15,6 +15,10 @@ You'll also learn how to [export filtered traces](#export-filtered-traces-from-e
 >
 > The [LangSmith Engine](/langsmith/engine-issues#add-offline-examples) can automatically generate ground truth dataset examples from your production traces.
 
+> [!TIP]
+>
+> The [`langchain-agent-experiments`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) skill helps your coding agent build and maintain evaluation datasets. To install it, see [LangSmith skills](/langsmith/skills).
+
 ## Version a dataset
 
 In LangSmith, datasets are versioned. This means that every time you add, update, or delete examples in your dataset, a new version of the dataset is created.

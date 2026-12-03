@@ -87,7 +87,7 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 * root 拥有该文件及其文件夹。
 * 其他用户都不能写入其中任何一个。
-* 两者都不是符号链接。如果文件存在但未通过这些检查，跟踪将停止，并且用户会看到一条消息以联系其管理员。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。例如，锁定 `agent_id` 还会阻止用户向具有 `project` 的项目发送跟踪。
+* 两者都不是符号链接。如果文件存在但未通过这些检查，跟踪将停止，用户会看到一条联系管理员的消息。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。例如，锁定 `agent_id` 还会阻止用户向具有 `project` 的项目发送跟踪。
 
 管理员通常使用 Jamf 或 Microsoft Intune 等移动设备管理 (MDM) 工具在每台计算机上安装该文件。对于每个可以锁定的设置，请参阅[plugin settings guide](https://github.com/langchain-ai/langsmith-plugin-binary/blob/main/docs/settings.md)。
 
@@ -122,13 +122,13 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 它捕获提供商 API 密钥、JSON Web 令牌和 PEM 私钥，以及常见模式，例如 `API_KEY=<value>` 或 URL 中的密码。每场比赛都替换为`[SECRET_DETECTED]`。完整的规则列表，请参见[Redact secrets from traces](/langsmith/redact-secrets#rules-in-the-preset)。
 
-密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取跟踪项目。
+密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取代理环境。
 
 要关闭密文或添加您自己的模式，请参阅 [plugin settings](https://github.com/langchain-ai/langsmith-claude-code-plugins#settings)。
 
 ## 设置
 
-每个设置都有一个配置文件密钥和一个环境变量。当两者都设置时，环境变量获胜。|配置键|环境变量 |默认|描述 |
+每个设置都有一个配置文件密钥和一个环境变量。当两者都设置时，环境变量获胜。|配置键 |环境变量|默认|描述 |
 | - | - | - | - |
 | `enabled` | `TRACE_TO_LANGSMITH` | `false` |打开追踪。 |
 | `api_key` | `CC_LANGSMITH_API_KEY` |无 | LangSmith API 密钥。如果您使用 CLI 登录，则不需要。 |

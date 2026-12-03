@@ -6,7 +6,7 @@
 
 在几分钟内构建您的第一个深度代理
 
-本指南将引导您使用 Deep Agents SDK 创建您的第一个深度代理。使用 SDK 以获得最大的灵活性并自行托管代理或运行自定义 [Agent Server](/langsmith/agent-server)。要在生产环境中运行代理而无需管理基础设施，请参阅 [Managed Deep Agents quickstart](/langsmith/javascript/managed-deep-agents-quickstart)。
+本指南将引导您使用 Deep Agents SDK 创建第一个深度代理。使用 SDK 以获得最大的灵活性并自行托管代理或运行自定义 [Agent Server](/langsmith/agent-server)。要在生产环境中运行代理而无需管理基础设施，请参阅 [Managed Deep Agents quickstart](/langsmith/javascript/managed-deep-agents-quickstart)。
 
 您将建立一个可以进行研究和撰写报告的研究代理。
 
@@ -57,7 +57,7 @@
 >
 > 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用 [https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md) 中的匹配设置：
 >
-> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下项目范围；仅当我要求全局访问时才使用`--scope user`）。
+> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下是项目范围；仅当我要求全局访问时才使用`--scope user`）。
 > * Codex CLI：`codex mcp add` 以及每个服务器 URL。> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 > * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 >
@@ -66,21 +66,24 @@
 >
 > 安装LangChain技能
 >
-> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph 和 Deep Agents 任务。
+> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
 >
-> 使用 [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) 中的特工技能安装程序：
+> 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
+>
+> 更喜欢该插件。它将技能与 LangChain 文档和 API 参考 MCP 服务器捆绑在一起：
+>
+> * 克劳德代码：运行`claude plugin install langchain-skills --marketplace langchain-ai/langchain-skills`。在 v2.1.292 之前的 Claude Code 版本上，在会话中运行 `/plugin marketplace add langchain-ai/langchain-skills`，然后运行 ​​`/plugin install langchain-skills@langchain-skills`。
+> * Codex：运行`codex plugin marketplace add langchain-ai/langchain-skills`，然后运行`codex plugin add langchain-skills@langchain-skills`。
+> * Deep Agents 代码：运行`dcode plugin marketplace add langchain-ai/langchain-skills`，然后运行`dcode plugin install langchain-skills@langchain-skills`。
+>
+> 对于支持代理技能的任何其他代理，仅安装技能：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >   npx skills add langchain-ai/langchain-skills --skill '*' --yes
 >   ```
+>> 如果我要求全局安装，请添加`--global`。如果我已经拥有已弃用的 `langsmith-skills` 存储库中的技能，请首先按照存储库自述文件中的迁移步骤删除它们。
 >
-> 如果我要求全局安装，请使用：
->
-> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
->   npx skills add langchain-ai/langchain-skills --skill '*' --yes --global
->   ```
->
-> 检测我正在使用哪个代理或编辑器。如果我使用 Claude Code 并且更喜欢插件路径，请按照该存储库自述文件中的市场安装（`/plugin marketplace add` 然后`/plugin install`）。不要发明备用技能包名称或安装 URL。安装后，确认代理可以使用该技能。
+> 不要发明备用技能包名称或安装 URL。安装后，告诉我启动新的代理会话，然后确认技能可用。
 
 ## 先决条件
 
@@ -88,7 +91,9 @@
 
 > [!注意]
 >
-> Deep Agents 需要支持[tool calling](/oss/javascript/langchain/models#tool-calling) 的型号。请参阅[customization](/oss/javascript/deepagents/customization#model)了解如何配置您的模型。## 第 1 步：安装依赖项
+> Deep Agents 需要支持[tool calling](/oss/javascript/langchain/models#tool-calling) 的型号。请参阅[customization](/oss/javascript/deepagents/customization#model)了解如何配置您的模型。
+
+## 第 1 步：安装依赖项
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npm install deepagents langchain @langchain/core
@@ -151,7 +156,7 @@ pnpm add deepagents langchain @langchain/core
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
 
-> [标签] 奥拉玛
+> [标签] 奥拉马
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Local: Ollama must be running on your machine
@@ -168,9 +173,7 @@ pnpm add deepagents langchain @langchain/core
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
 >
-> Deep Agents 可与任何 [LangChain chat model](/oss/javascript/deepagents/models#supported-models) 配合使用。为您的提供商设置 API 密钥。
-
-> [!提示]
+> Deep Agents 可与任何 [LangChain chat model](/oss/javascript/deepagents/models#supported-models) 配合使用。为您的提供商设置 API 密钥。> [!提示]
 >
 > 如果您使用 LangSmith [LLM Gateway](/langsmith/llm-gateway)，则流向提供商的流量将通过 LangSmith 路由。请改用网关密钥作为 API 密钥。
 
@@ -253,7 +256,9 @@ Google、OpenAI 和 Anthropic 提供在服务器端运行的内置网络搜索�
 > );
 > ```
 
-## 步骤 4：创建深度代理将您的搜索工具和型号传递给`create_deep_agent`。传递 `provider:model` 格式的 `model` 字符串，或 [initialized model instance](/oss/javascript/deepagents/models#configure-model-parameters)。请参阅 [supported models](/oss/javascript/deepagents/models#supported-models) 了解所有提供商，并参阅 [suggested models](/oss/javascript/deepagents/models#suggested-models) 了解经过测试的建议。
+## 步骤 4：创建深度代理
+
+将您的搜索工具和型号传递给`create_deep_agent`。传递 `provider:model` 格式的 `model` 字符串，或 [initialized model instance](/oss/javascript/deepagents/models#configure-model-parameters)。请参阅[supported models](/oss/javascript/deepagents/models#supported-models)了解所有提供商，并参阅[suggested models](/oss/javascript/deepagents/models#suggested-models)了解经过测试的建议。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -399,7 +404,7 @@ const agent = createDeepAgent({
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T53⟧](/langsmith/create-an-agent#use-an-environment-project)。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T59⟧](/langsmith/create-an-agent#use-an-environment-project)。
 
 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-quickstart) 为您提供代理执行的可见性，允许您查看工具调用、子代理委托和 LLM 响应。
 
@@ -425,16 +430,16 @@ console.log(result.messages[result.messages.length - 1].content);
 
 ## 它是如何工作的？
 
-您的深度代理会自动：
-
-1. **通过调用`internet_search`工具收集信息进行研究**。
-2. **通过使用文件系统工具（[⟦T55⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)、[⟦T56⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)）管理上下文**以卸载大型搜索结果。
+您的深度代理会自动：1. **通过调用`internet_search`工具收集信息进行研究**。
+2. **通过使用文件系统工具（[⟦T61⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)、[⟦T62⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)）管理上下文**以卸载大型搜索结果。
 3. **根据需要生成子代理**，将复杂的子任务委托给专门的子代理。
 4. **综合报告**，将调查结果汇编成连贯的回应。
 
-要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T58⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
+要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T64⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
 
-## 示例有关可以使用 Deep Agents 构建的代理和模式的示例，请参阅 [Examples](https://github.com/langchain-ai/deepagents/tree/main/examples)。
+## 示例
+
+有关可以使用 Deep Agents 构建的代理和模式的示例，请参阅 [Examples](https://github.com/langchain-ai/deepagents/tree/main/examples)。
 
 ## 流媒体
 
@@ -450,8 +455,6 @@ Deep Agents 内置 [streaming](/oss/javascript/langchain/event-streaming)，用�
 * **部署到生产**：使用[Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)在LangSmith中创建、运行和操作深度代理。
 * **测试和评估**：使用 [LangSmith evaluation](/langsmith/evaluation-quickstart) 运行自动化测试并根据数据集衡量代理的性能。
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/quickstart.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

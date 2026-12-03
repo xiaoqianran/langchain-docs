@@ -4,7 +4,7 @@
 
 # 将 MCP 客户端连接到工具包
 
-将 Claude Code、Cursor、Managed Deep Agents 或其他 MCP 客户端连接到工具网关工具包，并打开大型工具包的搜索模式。
+将 Claude Code、Cursor、Managed Deep Agents 或其他 MCP 客户端连接到工具网关工具包，并对大型工具包使用搜索模式。
 
 > [!注意]
 >
@@ -167,9 +167,9 @@ const agent = createAgent({
 
 ## 对大型套件使用搜索模式
 
-许多客户端将服务器列出的每个工具都放入模型的提示中。包含许多工具的套件可能会用工具定义填充提示，并使工具选择不太准确。在搜索模式下，该套件列出了三个工具，模型使用它们来查找和调用所需的工具。
+许多客户端将服务器列出的每个工具都放入模型的提示中。包含许多工具的套件可能会用工具定义填充提示，并使工具选择不太准确。在搜索模式下，该工具包列出了三个工具，模型使用它们来查找和调用它需要的工具。
 
-要打开搜索模式，请将 `?mode=search` 添加到套件的 URL，或在套件面板中打开 **搜索模式**：
+搜索模式不是套件设置。客户端在连接到添加了 `?mode=search` 的套件 URL 时使用它。套件面板中的 **搜索模式** 开关仅将其添加到面板显示的 URL 和片段中：
 
 ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 https://api.smith.langchain.com/v1/managed-tools/kits/<kit-id>/mcp?mode=search
@@ -188,14 +188,12 @@ claude mcp add --transport http support-agent \
 该套件列出了这些工具：|工具|论点|返回|
 | - | - | - |
 | `search_tools` | `query`（必填）、`limit`（默认 10 个，最多 50 个）、`full_results`（默认 `false`）|最佳匹配，每个匹配都有其名称、服务器、描述以及调用者是否已连接其服务器。将 `full_results` 设置为 `true` 时，每个匹配项还包含其输入模式。 |
-| `get_tool` | `name`，来自 `search_tools` |一种工具的完整定义，包括其输入模式。 |
+| `get_tool` | `name`，来自 `search_tools` |一种工具的完整定义，包括其输入模式。如果调用者尚未连接该工具的服务器，它会要求调用者进行连接。 |
 | `call_tool` |与工具的输入模式匹配的`name`和`arguments` |该工具的结果，作为直接调用返回的结果。 |
 
 该模型通常调用 `search_tools`，然后调用 `get_tool`，然后调用 `call_tool`。要跳过`get_tool`，模型可以调用`search_tools`，并将`full_results`设置为`true`。 Claude Code 等客户无需额外设置即可使用这三个工具。
 
-搜索模式仅更改套件列出的内容：
-
-* **您未连接的服务器**：他们的工具仍然出现在搜索结果中，`connected`设置为`false`，并且仅按名称匹配。与直接呼叫一样，呼叫某人会要求您连接。
+搜索模式仅更改套件列出的内容：* **您未连接的服务器**：他们的工具仍然出现在搜索结果中，`connected`设置为`false`，并且仅按名称匹配。与直接呼叫一样，呼叫某人会要求您连接。
 * **直接调用**：通过工具包名称调用工具，例如`linear_list_issues`，在搜索模式下仍然有效。
 * **策略**：[Policies](/langsmith/tool-gateway-policies) 适用于 `call_tool` 运行的工具，就像直接调用一样。
 
@@ -207,6 +205,8 @@ claude mcp add --transport http support-agent \
 * [Call tools](/langsmith/tool-gateway-call-tools)
 * [MCP connectors in Managed Deep Agents](/langsmith/python/managed-deep-agents-mcp-connectors)
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/tool-gateway-clients.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

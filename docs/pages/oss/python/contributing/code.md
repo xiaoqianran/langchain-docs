@@ -50,8 +50,9 @@ git clone https://github.com/parrot123/langchain.git
 > The LangChain Python repo is a **monorepo** — there is no `pyproject.toml` at the repo root. Each package has its own under `libs/` (e.g. `libs/core/`, `libs/langchain/`, `libs/partners/openai/`). You must `cd` into the relevant package directory before running `uv` commands.
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-# Navigate into the package you want to work on, then install dependencies
-cd libs/core          # or libs/langchain, libs/partners/openai, etc.
+# From the directory where you ran git clone, enter the package you want to work on.
+cd name-of-forked-repo   # e.g. langchain, langgraph, deepagents
+cd libs/core             # or libs/langchain, libs/partners/openai, etc.
 uv sync --all-groups
 
 # or, to install a specific group only:

@@ -18,7 +18,7 @@
 
 **1.设置您的主机名**
 
-工具网关在`platform-backend`服务内部运行。该图表为安装中的每个组织打开它。 UI 中没有单独的启用步骤。
+工具网关在`platform-backend`服务内运行。该图表为安装中的每个组织打开它。 UI 中没有单独的启用步骤。
 
 将 `config.hostname` 设置为安装的 HTTPS 主机名。该图表根据它构建 OAuth 回调 URL。
 
@@ -43,7 +43,7 @@ platformBackend:
 
 **3.申请并验证**
 
-应用图表版本 0.18.0-rc.87 或更高版本的图表。请参阅 [Upgrade an installation](/langsmith/self-host-upgrades) 了解更多说明。
+应用图表版本 0.18.0-rc.87 或更高版本的图表。 See [Upgrade an installation](/langsmith/self-host-upgrades) for additional instructions.
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 helm upgrade --install langsmith langchain/langsmith \
@@ -61,7 +61,7 @@ helm upgrade --install langsmith langchain/langsmith \
 https://<your-hostname>/api/v1/agent-auth/oauth/callback
 ```
 
-如果设置`config.basePath`，则 URL 变为`https://<your-hostname>/<basePath>/api/v1/agent-auth/oauth/callback`。
+If you set `config.basePath`, the URL becomes `https://<your-hostname>/<basePath>/api/v1/agent-auth/oauth/callback`.
 
 ## 启用内置工具（可选）
 
@@ -69,7 +69,7 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 
 ### 开始之前
 
-* **启用工具服务器**：保留`fleetToolServer.enabled: true`，这是默认值。如果设置为`false`，**工具**页面不会列出任何内置工具。
+* **启用工具服务器**：保留`fleetToolServer.enabled: true`，这是默认值。如果设置为`false`，则**工具**页面不会列出任何内置工具。
 * **提供商访问**：与每个提供商一起创建 OAuth 应用程序的权限，以及提供商需要时的管理员批准。您可以为每个应用程序安装一次进行配置。所有组织和工作区都使用相同的提供商应用程序。每个用户的连接和令牌都保留在自己的工作区中。
 
 使用 API 密钥的内置工具（例如 Tavily 和 Exa）不需要部署配置。每个工作区都会在 **设置** > **工作区机密** 下添加其密钥。
@@ -82,7 +82,7 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 
 仅为您启用的提供商创建应用程序。每个应用程序必须允许工具网关请求的范围。如果应用程序不允许所请求的范围，则提供商会拒绝同意请求。> [标签] 谷歌
 >
-> 涵盖 Gmail、日历、云端硬盘、文档、表格、幻灯片、Meet 和 BigQuery。
+> 一款 Google OAuth 应用程序支持 Gmail、日历、云端硬盘、文档、表格、幻灯片、Meet 和 BigQuery 工具。
 >
 > 1. 在 Google Cloud 控制台中，打开 **API 和服务** > **凭据** 并创建 **Web 应用程序** 类型的 **OAuth 客户端 ID**。
 >
@@ -100,10 +100,10 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 >
 > 如果访问在 7 天后停止，则同意屏幕处于 **测试** 模式。将其设置为**内部**或发布它，然后再次连接。> [标签] 微软
 >
-> 涵盖 Outlook、Team、SharePoint、OneDrive、Word、Excel 和 PowerPoint。
+> 注册一个 Microsoft Entra 应用程序即可启用 Outlook、Teams、SharePoint、OneDrive、Word、Excel 和 PowerPoint 工具。
 >
 > 1. 在 Microsoft Entra 管理中心中，打开 **应用程序注册** 并选择 **新注册**。
-> 2. 在**支持的帐户类型**下，选择多租户选项。工具网关通过 `common` 端点让用户登录，单租户应用程序会拒绝该端点。
+> 2. 在**支持的帐户类型**下，选择单租户或多租户选项。对于单租户应用程序，请配置两个特定于租户的 OAuth 端点，如 [Override OAuth endpoints](#override-oauth-endpoints) 中所述。如果没有覆盖，工具网关将使用 `common` 端点，单租户应用程序会拒绝该端点。
 > 3. 在 **重定向 URI** 下，选择 **Web** 并输入您的 [callback URL](#find-your-callback-url)。
 > 4. 打开 **API 权限** 并添加以下 Microsoft Graph **委派** 权限：
 >
@@ -112,8 +112,9 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 > 工具网关还请求 `openid`、`profile`、`email` 和 `offline_access`。
 > 5. 如果您的租户需要，请选择 **授予管理员同意**。
 > 6. 打开 **证书和机密** 并创建客户端机密。复制秘密**值**，而不是**秘密 ID** 和 **应用程序（客户端）ID**。
->
-> 如果登录失败并显示 `AADSTS50194`，则该应用程序是单租户的。将 **支持的帐户类型** 更改为多租户选项。> [选项卡] 松弛
+>> 如果登录失败并显示 `AADSTS50194`，请为单租户应用程序配置特定于租户的端点，或将 **支持的帐户类型** 更改为多租户选项。对于 `AADSTS700016`，还要检查两个端点中的租户 ID 是否与您注册应用程序的租户匹配。
+
+> [选项卡] 松弛
 >
 > 1. 打开 [Your Apps](https://api.slack.com/apps) 并选择 **创建新应用** > **从头开始**。
 >
@@ -131,14 +132,14 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 >
 > 1. 在 Linear 中，打开 **设置** > **API** > **应用程序** 并创建 OAuth 应用程序。
 > 2. 添加您的 [callback URL](#find-your-callback-url) 作为回调 URL。
-> 3. 复制 **客户端 ID** 和 **客户端密钥**。工具网关请求 `read` 和 `write` 范围。
-
-> [标签] 领英
+> 3. 复制 **客户端 ID** 和 **客户端密钥**。工具网关请求 `read` 和 `write` 范围。> [标签] 领英
 >
 > 1. 在[LinkedIn Developer Portal](https://www.linkedin.com/developers/apps)中创建一个应用程序。
 > 2. 在**身份验证**选项卡上，在**授权的重定向 URL** 下添加您的 [callback URL](#find-your-callback-url)。
 > 3. 在 **产品** 选项卡上，添加授予 `openid`、`profile`、`email` 和 `w_member_social` 的产品。
-> 4. 复制 **客户端 ID** 和 **客户端密钥**。> [选项卡] Salesforce
+> 4. 复制 **客户端 ID** 和 **客户端密钥**。
+
+> [选项卡] Salesforce
 >
 > 1. 在 Salesforce 设置中，创建启用 OAuth 的 **外部客户端应用程序**。
 > 2. 添加您的 [callback URL](#find-your-callback-url) 作为回调 URL。
@@ -146,9 +147,9 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 > 4. 保持 **Web 服务器流需要机密** 启用。
 > 5. 复制**消费者密钥**和**消费者秘密**。新应用程序最多可能需要 30 分钟才能可用。
 >
-> 工具网关通过`login.salesforce.com`登录用户。不支持需要 `test.salesforce.com` 的沙盒组织。
-
-> [选项卡] GitHub
+> 工具网关默认通过`login.salesforce.com`登录用户。要更改授权和令牌端点，请参阅[Override OAuth endpoints](#override-oauth-endpoints)。
+>
+> 不支持需要 `test.salesforce.com` 的沙箱组织。> [选项卡] GitHub
 >
 > GitHub 使用 GitHub 应用程序，而不是 OAuth 应用程序。
 >
@@ -158,7 +159,9 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 > 4. 复制 **客户端 ID** 并生成 **客户端密钥**。
 > 5. 生成随机状态签名秘密，例如使用`openssl rand -hex 32`。
 
-### 将凭证添加到您的 Helm 值中`platform-backend` 从这些环境变量中读取每个应用程序的凭据。为您启用的每个提供程序设置这两个变量。如果任一值为空，则提供程序将保持不可用状态，并且 **Connect** 显示它尚未配置。
+### 将凭证添加到您的 Helm 值中
+
+`platform-backend` 从这些环境变量中读取每个应用程序的凭据。为您启用的每个提供程序设置这两个变量。如果任一值为空，则提供程序将保持不可用状态，并且 **Connect** 显示它尚未配置。
 
 |供应商|客户端 ID 变量 |客户端秘密变量 |
 | - | - | - |
@@ -170,9 +173,7 @@ Gmail、Outlook、Slack 等内置工具运行在内置工具服务器上。图�
 |销售人员 | `SALESFORCE_OAUTH_CLIENT_ID` | `SALESFORCE_OAUTH_CLIENT_SECRET` |
 | GitHub | `FLEET_GITHUB_APP_CLIENT_ID` | `FLEET_GITHUB_APP_CLIENT_SECRET` |
 
-GitHub 还需要 `FLEET_GITHUB_APP_STATE_JWT_SECRET`。如果没有它，`platform-backend` 会记录错误并且不会注册 GitHub 应用程序回调和 Webhook 路由。
-
-1. 在 LangSmith 命名空间中创建 Kubernetes Secret。仅包含您启用的提供程序，并使文件不受版本控制。
+GitHub 还需要 `FLEET_GITHUB_APP_STATE_JWT_SECRET`。如果没有它，`platform-backend` 会记录错误并且不会注册 GitHub 应用程序回调和 Webhook 路由。1. 在 LangSmith 命名空间中创建 Kubernetes Secret。仅包含您启用的提供程序，并使文件不受版本控制。
 
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    apiVersion: v1
@@ -217,13 +218,50 @@ GitHub 还需要 `FLEET_GITHUB_APP_STATE_JWT_SECRET`。如果没有它，`platfo
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    kubectl rollout restart deploy/langsmith-platform-backend
-   ```4. 在LangSmith UI 中，转到**工具**，选择内置工具，单击**连接**，然后完成同意屏幕。
+   ```
+
+4. 在LangSmith UI 中，转到**工具**，选择内置工具，单击**连接**，然后完成同意屏幕。
+
+### 覆盖 OAuth 端点
+
+默认情况下，工具网关将每个用户发送到提供商的公共授权 URL，并在提供商的公共令牌 URL 处交换代码。要使用不同的 URL（例如单租户 Microsoft Entra 应用程序所需的特定于租户的 URL），请设置此部分中的变量。
+
+> [!注意]
+>
+> 自定义 OAuth 端点需要 LangSmith v0.18.2026120100 或更高版本（Helm 图表版本 0.18.8 或更高版本）。早期版本忽略这些变量。在`platformBackend.deployment.extraEnv`中设置可选变量。保留上一节中配置的客户端 ID 和客户端密钥条目。
+
+|供应商|授权 URL 变量 |令牌 URL 变量 |
+| - | - | - |
+|谷歌 | `GOOGLE_OAUTH_AUTHORIZATION_URL` | `GOOGLE_OAUTH_TOKEN_URL` |
+|微软 | `MICROSOFT_OAUTH_AUTHORIZATION_URL` | `MICROSOFT_OAUTH_TOKEN_URL` |
+|松弛| `SLACK_OAUTH_AUTHORIZATION_URL` | `SLACK_OAUTH_TOKEN_URL` |
+|线性| `LINEAR_OAUTH_AUTHORIZATION_URL` | `LINEAR_OAUTH_TOKEN_URL` |
+|领英 | `LINKEDIN_OAUTH_AUTHORIZATION_URL` | `LINKEDIN_OAUTH_TOKEN_URL` |
+|销售人员 | `SALESFORCE_OAUTH_AUTHORIZATION_URL` | `SALESFORCE_OAUTH_TOKEN_URL` |
+|街机 | `ARCADE_OAUTH_AUTHORIZATION_URL` | `ARCADE_OAUTH_TOKEN_URL` |
+| GitHub | `FLEET_GITHUB_APP_AUTHORIZATION_URL` | `FLEET_GITHUB_APP_TOKEN_URL` |
+
+每个覆盖必须是绝对 HTTPS URL。未设置或空白变量保留该端点的默认值。如果值无效，`platform-backend` 在启动时记录错误并使用默认端点。
+
+对于单租户 Microsoft Entra 应用程序，请将两个端点添加到您的 Helm 值中。将 `<tenant-id>` 替换为您注册应用程序的租户的 **目录（租户）ID**：
+
+```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+platformBackend:
+  deployment:
+    extraEnv:
+      - name: MICROSOFT_OAUTH_AUTHORIZATION_URL
+        value: "https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/authorize"
+      - name: MICROSOFT_OAUTH_TOKEN_URL
+        value: "https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token"
+```
+
+将这些条目与现有的 `extraEnv` 条目合并，然后应用图表。如果不进行覆盖，Microsoft 将使用 `https://login.microsoftonline.com/common/oauth2/v2.0/authorize` 和 `https://login.microsoftonline.com/common/oauth2/v2.0/token`。这些设置仅更改授权和令牌端点。它们不会更改范围、API 主机或撤销 URL。 GitHub 覆盖仅影响用户登录； GitHub 应用程序安装请求仍然使用 GitHub.com。这些覆盖不会启用 GitHub Enterprise 支持。
 
 ### 允许网络访问
 
-* **`platform-backend`**：到每个提供商的令牌端点的出站 HTTPS，例如 `oauth2.googleapis.com`、`login.microsoftonline.com`、`slack.com`、`api.linear.app`、`www.linkedin.com`、`login.salesforce.com` 和 `github.com`。
+* **`platform-backend`**：到每个提供商的令牌端点的出站 HTTPS，例如 `oauth2.googleapis.com`、`login.microsoftonline.com`、`slack.com`、`api.linear.app`、`www.linkedin.com`、`login.salesforce.com` 和 `github.com`。如果您覆盖令牌 URL，还允许到配置的令牌主机的出站 HTTPS。
 * **内置工具服务器**：出站 HTTPS 到工具调用的提供商 API，例如`gmail.googleapis.com`、`graph.microsoft.com` 和 `slack.com`。
-* **浏览器**：访问每个提供商的登录页面和您的回调 URL。
+* **浏览器**：访问每个提供商的登录页面和您的回调 URL。如果您覆盖授权 URL，还允许浏览器访问配置的授权主机。
 
 如果您的集群通过代理路由出口，请为内置工具服务器设置`fleet.egressProxy.url`。对于 `platform-backend`，将 `HTTPS_PROXY` 和 `NO_PROXY` 添加到 `platformBackend.deployment.extraEnv`，并在 `NO_PROXY` 中包含集群的内部域以及 Postgres、Redis 和 ClickHouse 主机。参见[Configure egress](/langsmith/self-host-egress)。
 

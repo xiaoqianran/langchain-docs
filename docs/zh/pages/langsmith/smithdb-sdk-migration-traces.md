@@ -28,21 +28,21 @@
 >
 >> [!注意]
 >>
->> `client.traces.query()` 现在是异步的。用 `await` 来调用它。
+>> `client.traces.query()` 是异步的并返回一个分页器。使用 `async for` 进行迭代以获取所有页面上的单独跟踪，或者使用 `await` 进行迭代以获取第一页。
 >
-> 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/traces/TracesResource/query)。
-
-> [选项卡] TypeScript
+> 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/traces/TracesResource/query)。> [选项卡] TypeScript
 >
 > |之前 |之后 |
 > | - | - |
 > | `client.listRuns({ isRoot: true })`（通用）| `client.traces.query()` |
 >
-> 完整参数和字段列表请参见[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Traces/query)。> [选项卡] Java
+> 完整参数和字段列表请参见[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Traces/query)。
+
+> [选项卡] Java
 >
 > |之前 |之后 |
 > | - | - |
-> | `client.runs().query()`（通用，`isRoot(true)`）| `client.traces().query()` |
+> | `client.runs().query()`（通用、`isRoot(true)`）| `client.traces().query()` |
 >
 > 完整参数列表请参见[reference](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/TraceService.html)。
 
@@ -60,21 +60,19 @@
 > | - | - |
 > | `POST /api/v1/runs/query` (`is_root=true`) | `POST /api/v2/traces/query` |
 
-#### 查询参数
-
-> [选项卡] Python
+#### 查询参数> [选项卡] Python
 >
-> * `session`（项目UUID列表）变为`project_id`，单个UUID； `traces.query` 每次调用的范围仅限于一个项目。
-> * `is_root` 已删除：`traces.query` 始终隐式限定为根运行。
+> * `session`（项目 UUID 列表）变为 `project_id`，单个 UUID； `traces.query` 每次调用的范围仅限于一个项目。
+> * `is_root` 已删除：`traces.query` 的作用域始终为隐式根运行。
 > * 通用 `filter` （针对任何运行进行评估）没有直接等效项；请使用 `trace_filter` 或 `tree_filter` 代替。
-> * `trace_filter` 和 `tree_filter` 保持不变；两者都已经存在于`list_runs`上。
+> * `trace_filter` 和 `tree_filter` 结转不变；两者都已经存在于`list_runs`上。
 > * `trace_ids` 是新功能：对一组已知跟踪 UUID 的快速路径限制，在规模上比等效的 `trace_filter` 更高效。
 > * `start_time`（无默认）变为`min_start_time`，省略时默认为 24​​ 小时前。
 > * `max_start_time`新增，默认为请求时间； `list_runs` 的 `end_time` 按运行自己的结束时间戳进行过滤，而不是扫描窗口范围。
 > * `select`更名为`selects`；条目路由至`trace_aggregates`（`total_tokens`、`total_cost`、`first_token_time`）或`root_run`（其他所有内容）。> [选项卡] TypeScript
 >
 > * `session`（项目UUID列表）变为`project_id`，单个UUID； `traces.query` 每次调用的范围仅限于一个项目。
-> * `isRoot` 已删除：`traces.query` 的作用域始终隐式限定为根运行。
+> * `isRoot` 已删除：`traces.query` 的作用域始终为隐式根运行。
 > * 通用 `filter` （针对任何运行进行评估）没有直接等效项；请使用 `trace_filter` 或 `tree_filter` 代替。
 > * `traceFilter` 和 `treeFilter` 结转为 `trace_filter`/`tree_filter`；两者都已经存在于`listRuns`上。请注意，v1 方法采用驼峰命名法选项 (`traceFilter`)； v2 资源方法直接采用有线格式 `snake_case` 键。
 > * `trace_ids` 是新功能：对一组已知跟踪 UUID 的快速路径限制，在规模上比等效的 `trace_filter` 更高效。
@@ -88,11 +86,11 @@
 > * `traceFilter` 和 `treeFilter` 结转不变；两者都已经存在于`RunQueryParams`上。
 > * `traceIds` 是新功能：对一组已知跟踪 UUID 的快速路径限制，在规模上比等效的 `traceFilter` 更高效。
 > * `startTime`（无默认）变为`minStartTime`，省略时默认为 24​​ 小时前。
-> * `maxStartTime`新增，默认为请求时间； `RunQueryParams` 的 `endTime` 按运行自己的结束时间戳进行过滤，而不是扫描窗口范围。
+> * `maxStartTime`新增，默认为请求时间； `RunQueryParams` 的 `endTime` 按运行自身的结束时间戳进行过滤，而不是扫描窗口范围。
 > * `select`更名为`selects`；条目路由至`traceAggregates`（`totalTokens`、`totalCost`、`firstTokenTime`）或`rootRun`（其他所有内容）。> [选项卡] 前往
 >
 > * `Session`（项目UUID的`[]string`）变为`ProjectID`，单个UUID； `Traces.Query()` 每次调用的范围仅限于一个项目。
-> * `IsRoot` 已删除：`Traces.Query()` 始终隐式限定为根运行。
+> * `IsRoot` 已删除：`Traces.Query()` 的作用域始终为隐式根运行。
 > * 通用 `Filter` （针对任何运行进行评估）没有直接等效项；请使用 `TraceFilter` 或 `TreeFilter` 代替。
 > * `TraceFilter` 和 `TreeFilter` 结转不变；两者都已经存在于`RunQueryParams`上。
 > * `TraceIDs` 是新功能：对一组已知跟踪 UUID 的快速路径限制，在规模上比等效的 `TraceFilter` 更高效。
@@ -112,8 +110,8 @@
 
 > [选项卡] Python
 >
-> * `root_run` 具有与 Runs 相同的 `Run` 形状：查询（`id`、`name`、`run_type`、`status` 等），由 `selects` 门控。
-> * `total_tokens`/`total_cost` 从 `root_run` 移至 `trace_aggregates`，对跟踪中的每个运行进行求和，而不仅仅是根运行。当未选择聚合字段时，响应中完全省略`trace_aggregates`。
+> * `root_run` 与 Runs 具有相同的 `Run` 形状：查询（`id`、`name`、`run_type`、`status` 等），由 `selects` 门控。
+> * `total_tokens`/`total_cost` 从 `root_run` 移至 `trace_aggregates`，对跟踪中的每个运行（而不仅仅是根运行）进行求和。当未选择聚合字段时，响应中完全省略`trace_aggregates`。
 > * `trace_aggregates.first_token_time` 是新的> [选项卡] TypeScript
 >
 > * `root_run` 与运行具有相同的 `Run` 形状：查询（`id`、`name`、`run_type`、`status` 等），由 `selects` 门控。
@@ -123,7 +121,7 @@
 > [选项卡] Java
 >
 > * `rootRun()` 具有与 Runs 相同的 `RunSchema` 形状：查询（`totalTokens()`、`name()`、`runType()`、`status()` 等），由 `selects` 门控。
-> * `totalTokens()`/`totalCost()` 从 `rootRun()` 移至 `traceAggregates()`，对跟踪中的每个运行进行求和，而不仅仅是根运行。
+> * `totalTokens()`/`totalCost()` 从 `rootRun()` 移至 `traceAggregates()`，对跟踪中的每个运行（而不仅仅是根运行）进行求和。
 > * `traceAggregates().firstTokenTime()` 是新的
 
 > [选项卡] 前往
@@ -390,8 +388,8 @@
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
@@ -688,8 +686,8 @@
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
@@ -1035,8 +1033,8 @@
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
 > > MAX_START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 > > MIN_START=$(date -u -d '-1 month' +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -v-1m +%Y-%m-%dT%H:%M:%SZ)
@@ -1080,7 +1078,7 @@
 >
 >> [!注意]
 >>
->> `client.traces.list_runs()` 现在是异步的。用`await`来调用它。
+>> `client.traces.list_runs()` 现在是异步的。用 `await` 来调用它。
 >
 > 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/traces/TracesResource/list_runs)。
 
@@ -1128,7 +1126,7 @@
 > * `project_id` 是新的并且**必需**（SmithDB 分区键）； `listRuns({ traceId })`不需要它。
 > * `filter` 不变。
 > * `min_start_time`/`max_start_time` 是新的。与`traces.query`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
-> * `select` 更名为 `selects`，使用与 `traces.query` 相同的 44 值枚举。> [选项卡] Java
+> * `select` 重命名为 `selects`，使用与 `traces.query` 相同的 44 值枚举。> [选项卡] Java
 >
 > * `traceId` 从查询参数 (`.trace(traceId)`) 移动到位置路径参数。
 > * `projectId` 是新的并且**必需**（SmithDB 分区键）；通用的`runs().query()`不需要它。
@@ -1170,7 +1168,7 @@
 
 > [选项卡] 卷曲
 >
-> JSON 响应有一个 `items` 数组字段：跟踪按 `start_time` 顺序运行，与 [Runs: query](/langsmith/smithdb-sdk-migration-query-runs) 响应的形状相同。
+> JSON 响应有一个 `items` 数组字段：跟踪按 `start_time` 顺序运行，形状与 [Runs: query](/langsmith/smithdb-sdk-migration-query-runs) 响应相同。
 
 ### 示例
 
@@ -1419,8 +1417,8 @@
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > > TRACE_ID="<trace-id>"
 > >
 > > curl -G "https://api.smith.langchain.com/api/v2/traces/$TRACE_ID/runs" \
@@ -1669,8 +1667,8 @@
 >> [选项卡] 之后
 >>
 >> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v1/sessions?name=default&limit=1" \
-> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.[0].id')
+> > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > > TRACE_ID="<trace-id>"
 > >
 > > curl -G "https://api.smith.langchain.com/api/v2/traces/$TRACE_ID/runs" \

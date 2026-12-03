@@ -20,12 +20,12 @@ To follow along, you need:
 
 * An API key for your model provider of choice.
 
-## Add the `managed-deep-agents` skill
+## Add the `langchain-managed-deep-agents` skill
 
-The [`managed-deep-agents` skill](https://github.com/langchain-ai/langchain-skills/blob/main/config/skills/managed-deep-agents/SKILL.md) walks a coding agent through building, testing, and deploying a Managed Deep Agent with the `mda` CLI. To add it to the current project, run:
+The [`langchain-managed-deep-agents` skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-managed-deep-agents/SKILL.md) walks a coding agent through building, testing, and deploying a Managed Deep Agent with the `mda` CLI. To add it to the current project, run:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npx skills add langchain-ai/langchain-skills --skill managed-deep-agents --yes
+npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agents --yes
 ```
 
 Or paste this prompt into your coding agent:
@@ -40,10 +40,10 @@ Fetch and follow [https://docs.langchain.com/langsmith/managed-deep-agents-quick
 
 ## Step 2: Install the skill
 
-If the `managed-deep-agents` skill is not already available, install it:
+If the `langchain-managed-deep-agents` skill is not already available, install it:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npx skills add langchain-ai/langchain-skills --skill managed-deep-agents --yes
+npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agents --yes
 ```
 
 Use that skill for the rest of the workflow when it is available.
@@ -59,7 +59,7 @@ Follow the quickstart steps in order: initialize the project with `mda`, configu
 ## Rules
 
 * Stay scoped to the quickstart. Do not add unrelated products or rewrite the generated project layout unless the guide requires it.
-* Prefer the `mda` CLI and the `managed-deep-agents` skill over inventing a custom deployment path.
+* Prefer the `mda` CLI and the `langchain-managed-deep-agents` skill over inventing a custom deployment path.
 * Ask rather than guess when a secret, plan-tier limit, or UI-only step is unclear.
 
 ## Create and deploy an agent
@@ -139,7 +139,7 @@ Now set the model and a built-in web search tool. Google, OpenAI, Anthropic, and
 
 Open `agent.ts`:
 
-```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { defineDeepAgent } from "managed-deepagents";
 
 // OpenAI's built-in web search — no extra install or API key needed
@@ -150,7 +150,7 @@ export const agent = defineDeepAgent({
 });
 ```
 
-```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { defineDeepAgent } from "managed-deepagents";
 
 // Google's built-in search — no extra install or API key needed
@@ -161,7 +161,7 @@ export const agent = defineDeepAgent({
 });
 ```
 
-```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { defineDeepAgent } from "managed-deepagents";
 
 // Anthropic's built-in web search — no extra install or API key needed
@@ -172,7 +172,7 @@ export const agent = defineDeepAgent({
 });
 ```
 
-```ts Microsoft Foundry theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Microsoft Foundry theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // To use ChatOpenAI, run: npm install @langchain/openai
 import { defineDeepAgent } from "managed-deepagents";
 import { ChatOpenAI } from "@langchain/openai";
@@ -220,7 +220,7 @@ The agent name is also the default deployment name. For model concepts and provi
 >
 > Create a custom `internet_search` tool. `connections.get(...)` resolves the key at runtime, so the tool code is the same locally and on the deployment:
 >
-> ```ts tools/search.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```ts tools/search.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { TavilySearch } from "@langchain/tavily";
 > import { tool } from "langchain";
 > import { connections } from "managed-deepagents";
@@ -250,7 +250,7 @@ The agent name is also the default deployment name. For model concepts and provi
 >
 > Import the tool and add it to the agent:
 >
-> ```ts agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```ts agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { defineDeepAgent } from "managed-deepagents";
 >
 > import { internetSearch } from "./tools/search";

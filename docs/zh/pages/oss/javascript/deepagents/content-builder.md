@@ -17,7 +17,7 @@
 3. 根据加载的技能起草博客或社交内容
 4.用Gemini生成封面或社交图片并保存在项目目录下
 
-对于完整的可运行的 SDK 项目，请参阅 [content-builder-agent](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent) 示例。
+对于完整的可运行 SDK 项目，请参阅 [content-builder-agent](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent) 示例。
 
 ### 关键概念
 
@@ -84,7 +84,7 @@ Node.js 18 或更高版本。
 > LANGSMITH_API_KEY=<LANGSMITH_API_KEY>
 > ```
 >
-> 即使聊天模型是克劳德，生成 Gemini 图像也需要`GOOGLE_API_KEY`。
+> 即使聊天模型是克劳德，生成双子座图像也需要`GOOGLE_API_KEY`。
 >
 >> [!警告]
 >>
@@ -647,7 +647,7 @@ Node.js 18 或更高版本。
 >
 > export const agent = defineDeepAgent({
 >   name: "content-builder",
->   model: "anthropic:claude-sonnet-4-5-20250929",
+>   model: "anthropic:claude-sonnet-5-5",
 >   tools: [generateCover, generateSocialImage],
 >   subagents: [researcher],
 > });
@@ -1459,9 +1459,9 @@ Node.js 18 或更高版本。
 >
 > 在 GitHub 上浏览完整的 [content-builder-agent example](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent)，包括基于 Rich 的流式 UI。
 
-## 后续步骤* 在`instructions.md`（托管Deep Agents）或`AGENTS.md`（SDK）中编辑品牌规则
-* 在`skills/<name>/SKILL.md`下添加新内容类型的技能
-* SDK路径上，在`subagents.yaml`添加子代理，在`load_subagents`注册工具；在托管 Deep Agents 上，编辑 `agent.py` 或 `agent.ts` 中的内联 `researcher`
+## 后续步骤* Edit brand rules in `instructions.md` (Managed Deep Agents) or `AGENTS.md` (SDK)
+* Add skills under `skills/<name>/SKILL.md` for new content types
+* On the SDK path, add subagents in `subagents.yaml` and register tools in `load_subagents`; on Managed Deep Agents, edit the inline `researcher` in `agent.py` or `agent.ts`
 *阅读[Subagents](/oss/javascript/deepagents/subagents)、[Skills](/oss/javascript/deepagents/skills)和[Customization](/oss/javascript/deepagents/customization)
 * [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 和 [Move from Deep Agents](/langsmith/javascript/managed-deep-agents-migrate)
 

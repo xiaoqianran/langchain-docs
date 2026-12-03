@@ -11,13 +11,13 @@ Deep Agents 构建于 LangGraph 的流基础架构之上，为子代理流提供
 深度代理流可以实现什么：
 
 * [**Stream subagent progress**](#subagent-progress)—跟踪每个子代理并行运行时的执行情况。
-* [**Stream LLM tokens**](#llm-tokens)—来自主代理和每个子代理的流令牌。
+* [**Stream LLM tokens**](#llm-tokens)——来自主代理和每个子代理的流令牌。
 * [**Stream tool calls**](#tool-calls)—查看子代理执行中的工具调用和结果。
 * [**Stream custom updates**](#custom-updates)—从内部子代理节点发出用户定义的信号。
 
 ## 启用子图流
 
-Deep Agents 使用 LangGraph 的子图流来处理来自子代理执行的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
+Deep Agents 使用LangGraph 的子图流来处理来自子代理执行的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -278,7 +278,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/610119d4-75ef-46d7-b271-3572bb9a3a10/r)
+> [卡][View example trace](https://smith.langchain.com/public/610332db-e55f-4d5d-9357-ba237e350b21/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -315,7 +315,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/66d8b479-5487-4ab4-ab3f-06a8f49f9374/r)
+> [卡][View example trace](https://smith.langchain.com/public/6d6edc07-845b-4e58-a670-f4c40547e0ee/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -340,7 +340,7 @@ console.log(Object.keys(agent.graph.nodes));
 
 每个深度代理都包含核心循环节点`model_request`和`tools`。实现 `before_agent`、`before_model`、`after_model` 或 `after_agent` 挂钩的中间件会添加名为 `{MiddlewareName}.{hook}` 的节点，例如 `patchToolCallsMiddleware.before_agent`。
 
-确切的设置取决于线束的中间件和您的配置所附加的。
+确切的设置取决于线束和您的配置所附加的中间件。
 
 对于根据这些相同键进行过滤的LangChain代理进度流，请参阅[Agent progress](/oss/javascript/langchain/streaming#agent-progress)。
 
@@ -724,7 +724,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/1f6366d0-94f2-434f-94d3-c2734b2269f8/r)
+> [卡][View example trace](https://smith.langchain.com/public/73568e24-dc29-4987-a9a5-feed01934f84/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -787,7 +787,7 @@ for await (const [namespace, chunk] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/5ffd8e2d-1b8f-40e1-bddf-7ce2bde01893/r)
+> [卡][View example trace](https://smith.langchain.com/public/4f8c1201-08e9-4b1d-ab0b-4fed119026d0/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -850,7 +850,7 @@ for await (const [namespace, chunk] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/f04e6bd1-252f-4edd-9316-4e15d216eeb7/r)
+> [卡][View example trace](https://smith.langchain.com/public/77c17346-6af9-4414-9148-f76fc47c87e7/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1376,7 +1376,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/4d586a19-a014-44d9-b68f-92be359be054/r)
+> [卡][View example trace](https://smith.langchain.com/public/1fcb82c7-aa46-4c36-9772-1b0858371354/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1447,7 +1447,7 @@ for await (const [namespace, mode, data] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/e2f20f54-d1a8-4780-b7ef-545949a5cef6/r)
+> [卡][View example trace](https://smith.langchain.com/public/4a1ffad3-b84b-4cf5-8b32-6de876a691a3/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1571,11 +1571,11 @@ for (const [id, sub] of activeSubagents) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/12d97e63-0850-49cb-8c44-16d3ccbc43d2/r)
+> [卡][View example trace](https://smith.langchain.com/public/802a3926-5857-46be-aeba-ad4f00ab7a32/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
-### 处理人机交互中断配置 [⟦T54⟧](/oss/javascript/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：
+### 处理人机交互中断When [⟦T54⟧](/oss/javascript/deepagents/human-in-the-loop) is configured, the `updates` stream may contain `__interrupt__` entries that pause execution for human approval. Detect them by checking for the `__interrupt__` key in update chunks. Resume with the same flat `{"decisions": [...]}` payload you use with `.invoke()`:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { v7 as uuid7 } from "uuid";
@@ -1594,18 +1594,18 @@ for await (const [mode, data] of await agent.stream(
 }
 ```
 
-有关完整的流恢复循环模式，请参阅[Human-in-the-loop: Handle interrupts with streaming](/oss/javascript/deepagents/human-in-the-loop#handle-interrupts-with-streaming)。
+See [Human-in-the-loop: Handle interrupts with streaming](/oss/javascript/deepagents/human-in-the-loop#handle-interrupts-with-streaming) for the complete stream-resume loop pattern.
 
 ## 流块形状
 
-对于 `subgraphs: true`，块形状取决于您是否传递一种或多种流模式：
+With `subgraphs: true`, chunk shape depends on whether you pass one stream mode or several:
 
 | `streamMode` |块状 |
 | - | - |
 |单模式（例如`"updates"`）| `[namespace, data]` |
 |多种模式（例如`["messages", "updates"]`）| `[namespace, mode, data]` |
 
-如果没有`subgraphs`，单模式直接产生`data`，多模式产生`[mode, data]`。
+Without `subgraphs`, a single mode yields `data` directly, and multiple modes yield `[mode, data]`.
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // Single mode + subgraphs
@@ -1628,12 +1628,16 @@ for await (const [namespace, mode, data] of await agent.stream(
 }
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/0d9b5339-9b7a-4bc9-abfe-5ca91be0bfc0/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ## 相关
 
 * [Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)—为敏感工具操作配置审批工作流程
-* [Subagents](/oss/javascript/deepagents/subagents)—通过 Deep Agents 配置和使用子代理
-* [Frontend streaming](/oss/javascript/deepagents/frontend/overview)—使用 [⟦T69⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
-* [LangChain Event Streaming](/oss/javascript/langchain/event-streaming)—使用 LangChain 代理的一般流概念
+* [Subagents](/oss/javascript/deepagents/subagents)—Configure and use subagents with Deep Agents
+* [Frontend streaming](/oss/javascript/deepagents/frontend/overview)—Build React UIs with [⟦T69⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) for Deep Agents
+* [LangChain Event Streaming](/oss/javascript/langchain/event-streaming)—General streaming concepts with LangChain agents
 
 ***
 

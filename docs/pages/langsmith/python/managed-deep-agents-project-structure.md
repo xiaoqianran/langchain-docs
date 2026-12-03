@@ -12,7 +12,7 @@ A Managed Deep Agents project is a normal Python package with one required root 
 
 ## Project layout
 
-```text Project layout theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```text Project layout theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 my-agent/
 ├── agent.py                        # Core agent definition
 
@@ -69,7 +69,7 @@ The only required file is `agent.py` at the project root containing the [agent d
 
 * **Dependencies and secrets**: Declare dependencies in `pyproject.toml`, which also sets the [deployment Python version](/langsmith/python/managed-deep-agents-deploy#set-the-python-version). MDA loads `.env` locally and forwards non-reserved values as deployment secrets. Reserved platform variables and `.env` files are not included in the build archive. For more information, see [Deploy a Managed Deep Agent](/langsmith/python/managed-deep-agents-deploy).
 
-* **Evals**: Managed Deep Agents [evals](/langsmith/python/managed-deep-agents-evals) are Harbor evals. Run `mda evals init -i` and develop tasks with a coding agent and the `eval-engineering` skill. Generated runtime files stay under `.mda/evals/` and are not included in the deployed agent build.
+* **Evals**: Managed Deep Agents [evals](/langsmith/python/managed-deep-agents-evals) are Harbor evals. Run `mda evals init -i` and develop tasks with a coding agent and the `langchain-eval-engineering` skill. Generated runtime files stay under `.mda/evals/` and are not included in the deployed agent build.
 
 ## Share code from outside the project
 

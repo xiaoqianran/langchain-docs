@@ -10,7 +10,7 @@ LangSmith 的测试工具可帮助您测量代理质量、迭代提示以及在�
 
 将真实的跟踪添加到数据集中，以便您曾经看到的故障成为您每次运行的测试。
 
-LangSmith 支持两种类型的基于运行时间和地点的评估：
+LangSmith 根据运行时间和地点支持两种类型的评估：
 
 > 【卡牌】线下评测
 >
@@ -24,17 +24,21 @@ LangSmith 支持两种类型的基于运行时间和地点的评估：
 >
 > 实时评估真实的用户交互，以检测问题并衡量实时流量的质量。
 
+> [!提示]
+>
+> [⟦T0⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) 技能可帮助您的编码代理构建数据集、编写评估器并运行实验。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+
 ## 设置您的帐户
 
-**1.创建帐户**
-
-在[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=snippets-langsmith-account-api-key-quickstart)注册（无需信用卡）。
+**1.创建一个帐户**在[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=snippets-langsmith-account-api-key-quickstart)注册（无需信用卡）。
 您可以使用 **Google**、**GitHub** 或 **电子邮件** 登录。
 
 **2.创建 API 密钥**
 
 转到您的 [Settings page](https://smith.langchain.com/settings) > **API 密钥** > **创建 API 密钥**。
-复制密钥并安全保存。一旦您的帐户和 API 密钥准备就绪，[run your first evaluation](/langsmith/evaluation-quickstart)。
+复制密钥并安全保存。
+
+一旦您的帐户和 API 密钥准备就绪，[run your first evaluation](/langsmith/evaluation-quickstart)。
 
 ## 评估工作流程
 
@@ -42,16 +46,16 @@ LangSmith 支持两种类型的基于运行时间和地点的评估：
 >
 > **1。创建数据集**
 >
-> 根据手动策划的测试用例、历史生产跟踪或合成数据生成，使用 [examples](/langsmith/evaluation-concepts#examples)（具有输入和参考输出的单独测试用例）创建 [dataset](/langsmith/manage-datasets)。
+> 从手动策划的测试用例、历史生产跟踪或合成数据生成中创建 [dataset](/langsmith/manage-datasets) 和 [examples](/langsmith/evaluation-concepts#examples)（具有输入和参考输出的单独测试用例）。
 >
 > **2。定义评估者**
 >
-> 创建 [evaluators](/langsmith/evaluation-concepts#evaluators)（对应用程序性能进行评分的函数）来对性能进行评分：
+> 创建[evaluators](/langsmith/evaluation-concepts#evaluators)（对应用程序执行情况进行评分的函数）来对性能进行评分：
 >
 > * [Human](/langsmith/evaluation-concepts#human) 回顾
 > * [Code](/langsmith/evaluation-concepts#code) 规则
 > * [LLM-as-judge](/langsmith/llm-as-judge)
-> * [Pairwise](/langsmith/evaluate-pairwise)比较
+> * [Pairwise](/langsmith/evaluate-pairwise) 比较
 >
 > **3。进行实验**
 >
@@ -101,7 +105,7 @@ LangSmith 支持两种类型的基于运行时间和地点的评估：
 >
 > 从“可观察性”选项卡实时监控生产质量。
 
-> [卡][Follow tutorials](/langsmith/evaluate-chatbot-tutorial)
+> [卡片][Follow tutorials](/langsmith/evaluate-chatbot-tutorial)
 >
 > 按照分步教程进行学习，从简单的聊天机器人到复杂的代理评估。
 

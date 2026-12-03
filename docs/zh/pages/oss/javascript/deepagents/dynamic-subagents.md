@@ -10,10 +10,6 @@
 
 当工作跨越许多独立单元、需要多个视角或受益于递归分析时，请使用此模式。对于一般解释器设置，请参阅[Interpreters](/oss/javascript/deepagents/interpreters)。
 
-> [!警告]
->
-> 动态子代理使用解释器运行时，它位于 [**beta**](/oss/javascript/versioning) 中。 API 和生命周期行为可能会在版本之间发生变化。
-
 > [!注意]
 >
 > 口译员需要`@langchain/quickjs`。
@@ -127,7 +123,9 @@ const agent = createDeepAgent({
 });
 ```
 
-有关安装步骤和解释器设置，请参阅[Interpreters](/oss/javascript/deepagents/interpreters#quickstart)。对于专门工作，请使用自己的名称、描述和系统提示配置自定义 [subagents](/oss/javascript/deepagents/subagents)。子代理的名称和描述作为代理评估要达到哪个角色的信息。
+有关安装步骤和解释器设置，请参阅[Interpreters](/oss/javascript/deepagents/interpreters#quickstart)。
+
+对于专门工作，请使用自己的名称、描述和系统提示配置自定义 [subagents](/oss/javascript/deepagents/subagents)。子代理的名称和描述作为代理评估要达到哪个角色的信息。
 
 要触发动态子代理，请使用单词“workflow”提示代理：
 
@@ -135,29 +133,29 @@ const agent = createDeepAgent({
 const result = await agent.invoke({
   messages: [{ role: "user", content: "Run a workflow that reviews every file in src/routes/ and summarizes the top risks." }],
 });
-```
-
-> [!提示]
+```> [!提示]
 >
-> **“工作流”一词是一个有用的触发器。** 解释器系统提示将“工作流”视为通过解释器组织工作的信号，从代码中使用 `task()` 分派子代理，而不是一次遍历一个模型选择的工具调用的项目。将请求表述为“工作流”是一个有意的杠杆，您可以选择动态编排。对于单一的直接授权，请清楚地表达请求。
+> **“工作流”一词是一个有用的触发器。** 解释器系统提示将“工作流”视为通过解释器组织工作的信号，从代码中使用 `task()` 分派子代理，而不是一次遍历一个模型选择的工具调用的项目。 Phrasing a request as a "workflow" is a deliberate lever you can pull to opt into dynamic orchestration. For a single, direct delegation, phrase the request plainly instead.
 
 > [!注意]
 >
-> 将动态子代理与 `dcode`、LangChain 终端编码代理一起使用？ `dcode` 附带启用的代码解释器，因此动态子代理可以开箱即用。有关设置和使用详细信息，请参阅[dcode subagents page](/oss/deepagents/code/subagents)。
+> Using dynamic subagents with `dcode`, the LangChain terminal coding agent? `dcode` ships with the code interpreter enabled, so dynamic subagents work out of the box. See the [dcode subagents page](/oss/deepagents/code/subagents) for setup and usage details.
 
-## 它是如何工作的当代理具有 [subagents](/oss/javascript/deepagents/subagents) 和解释器中间件时，解释器会公开一个内置的 `task()` 全局变量，用于从代码中分派子代理。跨越许多独立单元的任务（检查目录中的每个文件，对一批票进行分类）成为一个循环，使工作分散，因此它确定性地运行，而不是一次调用一个模型选择的工具。
+## 它是如何工作的
 
-子代理编排还支持递归语言模型（RLM）工作流程，即[Recursive Language Models paper](https://arxiv.org/abs/2512.24601)中描述的方法：将工作集保留在解释器变量中，选择切片，使用`task()`调用子代理，并综合结果。
+When an agent has [subagents](/oss/javascript/deepagents/subagents) and interpreter middleware, the interpreter exposes a built-in `task()` global that dispatches subagents from code.跨越许多独立单元的任务（检查目录中的每个文件，对一批票进行分类）成为一个循环，使工作分散，因此它确定性地运行，而不是一次调用一个模型选择的工具。子代理编排还支持递归语言模型（RLM）工作流程，即[Recursive Language Models paper](https://arxiv.org/abs/2512.24601)中描述的方法：将工作集保留在解释器变量中，选择切片，使用`task()`调用子代理，并综合结果。
 
 许多编排工作流程将动态子代理与[programmatic tool calling (PTC)](/oss/javascript/deepagents/interpreters#programmatic-tool-calling-ptc)相结合：使用解释器代码中的`tools.*`来发现或过滤输入，然后使用`task()`分派子代理。 PTC默认关闭；通过解释器中间件上的显式允许列表启用它。
 
 `task()` 是进入子代理执行的能力桥梁，类似于工具的 PTC。有关隔离默认值、审批边界和中间件选项，请参阅 [Security](/oss/javascript/deepagents/interpreters#security) 和 [Configuration](/oss/javascript/deepagents/interpreters#configuration)。
 
-`task()` 采用以下输入：
+`task()` takes the following inputs:
 
-* `description`：子代理的提示
-* `subagentType`：配置要运行的子代理
-* `responseSchema`（可选）：结构化输出`task()` 运行完整的代理循环并解析为子代理的结果：
+* `description`: The prompt for the subagent
+* `subagentType`: Which configured subagent to run
+* `responseSchema` (optional): Structured output
+
+A `task()` runs a full agentic loop and resolves to the subagent's result:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const review = await task({
@@ -178,11 +176,9 @@ const review = await task({
 const critical = review.issues.filter((issue) => issue.severity === "high");
 ```
 
-当你传递`responseSchema`时，解析的值已经是一个类型化的JavaScript对象；仅当子代理有意返回 JSON 字符串时才调用 `JSON.parse`。
+当你传递`responseSchema`时，解析的值已经是一个类型化的JavaScript对象； only call `JSON.parse` if a subagent intentionally returned a JSON string.
 
-## 模式
-
-代理根据任务的形状选择策略；这些来自它编写解释器代码的方式，而不是来自配置，并且您提供的子代理决定了它可以做什么。每个模式都共享相同的编排方法：在 JS 变量中保存工作，使用 `task()` 分派子代理，并在代码中组合结果。下图显示了常见的形状，每个形状都有一个可运行的示例。
+## 模式代理根据任务的形状选择策略；这些来自它编写解释器代码的方式，而不是来自配置，并且您提供的子代理决定了它可以做什么。每个模式都共享相同的编排方法：在 JS 变量中保存工作，使用 `task()` 分派子代理，并在代码中组合结果。下图显示了常见的形状，每个形状都有一个可运行的示例。
 
 ### 分类并采取行动
 
@@ -408,9 +404,11 @@ graph LR
 > );
 > // ... group handled results by category into a single triage report
 > handled;
-> ```### 扇出和合成
+> ```
 
-代理在许多项目上并行分派相同类型的工作，然后组合结果。
+### 扇出和合成
+
+代理在许多项目中并行分派相同类型的工作，然后组合结果。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -421,9 +419,7 @@ graph LR
     W2 --> Collect
     W3 --> Collect
     Collect --> Synth[Synthesize]
-```
-
-**用例：** 跨目录进行代码审查、分析一批文档、处理日志文件、跨多个服务运行相同的检查。
+```**用例：** 跨目录进行代码审查、分析一批文档、处理日志文件、跨多个服务运行相同的检查。
 
 从解释器代码中发现文件需要[programmatic tool calling (PTC)](/oss/javascript/deepagents/interpreters#programmatic-tool-calling-ptc)。在解释器中间件的 PTC 允许列表中启用 `glob`。
 
@@ -759,9 +755,9 @@ graph LR
 > const confirmed = findings.filter((_, i) => verdicts[i]?.confirmed);
 > // ... report only the confirmed vulnerabilities
 > confirmed;
-> ```### 生成并过滤
+> ```
 
-多个子代理针对同一问题生成独立的解决方案。代理在代码中对结果进行比较、评分和过滤，只保留最好的。
+### 生成并过滤多个子代理针对同一问题生成独立的解决方案。代理在代码中对结果进行比较、评分和过滤，只保留最好的。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR

@@ -12,15 +12,19 @@
 >
 > 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
 
+> [!提示]
+>
+> [⟦T3⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-monitoring) 技能可帮助您的编码代理选择优质信号并通过在线评估器对生产流量进行评分。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+
 ## 查看在线评估器
 
 选择您的代理，转到**跟踪**，然后选择环境。要查看该环境的现有在线评估程序，请单击 **在线评估程序** 选项卡。
 
 ## 配置在线评估器
 
-### 1. 导航至在线评估器
+### 1. 导航至在线评估器选择您的代理，转到**跟踪**，然后选择环境。单击“**在线评估者**”选项卡，然后单击“**+ 评估者**”以打开“**添加评估者**”面板。然后选择以下选项之一：
 
-选择您的代理，转到**跟踪**，然后选择环境。单击“**在线评估者**”选项卡，然后单击“**+ 评估者**”以打开“**添加评估者**”面板。然后选择以下选项之一：* **从头开始创建**：选择**代码评估器**。
+* **从头开始创建**：选择**代码评估器**。
 * **附加现有评估器**：选择工作区中已有的代码评估器以重用它。
 
 ### 2. 指定您的评估员
@@ -31,36 +35,36 @@
 
 例如，您可能希望根据以下条件应用特定的评估器：
 
-* 运行时，[user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意。
+* 在 [user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意的情况下运行。
 * 调用特定工具的运行。请参阅[filtering for tool calls](/langsmith/filter-traces-in-application#example-filtering-for-tool-calls)了解更多信息。
-* 与特定元数据片段匹配的运行（例如，如果您使用 `plan_type` 记录跟踪并且只想对来自企业客户的跟踪运行评估）。请参阅[adding metadata to your traces](/langsmith/add-metadata-tags)了解更多信息。
-
-> [!注意]
+* 与特定元数据片段匹配的运行（例如，如果您使用 `plan_type` 记录跟踪并且只想对来自企业客户的跟踪运行评估）。请参阅[adding metadata to your traces](/langsmith/add-metadata-tags)了解更多信息。> [!注意]
 >
 > LangSmith 有两种过滤体验，您看到的过滤体验可能因页面而异。检查您正在使用的页面上的过滤器控件，看看哪一个适用：
 >
 > * **您可以在其中键入查询的搜索栏，通常左侧有范围选择器**：请参阅[Filter traces](/langsmith/filter-traces)。
-> * **构建滤波器芯片的添加滤波器按钮**：参考[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。在评估器面板中，搜索栏位于 **Trigger On** 下方：选择 **Traces** 或 **Runs**，单击 **+ Filter**，然后编写查询。 **线程**仅针对[advanced code evaluators](/langsmith/advanced-code-evaluators#evaluate-threads)出现。步骤请参考[Filter with the search bar](/langsmith/online-evaluations-llm-as-judge#filter-with-the-search-bar)。过滤器构建器位于**过滤器**下。
+> * **构建滤波器芯片的添加滤波器按钮**：参考[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。
 
-要处理来自早期评估器的反馈，请过滤该评估器的反馈键，然后从 `run["feedback"]` 读取分数，或从 [include extended stats](/langsmith/evaluators#include-extended-stats) 读取`run["feedback_stats"]` 分数。例如，要在存在 `answer_usefulness` 反馈时运行，请在搜索栏中使用 `feedback.answer_usefulness:*` 或在过滤器构建器中使用 `eq(feedback_key, "answer_usefulness")`。过滤器基于反馈键，而不是生成它的评估器，因此来自具有该键的任何源的反馈都会触发代码评估器。欲了解更多信息，请参阅[Chain evaluators](/langsmith/evaluators#chain-evaluators)。
+在评估器面板中，搜索栏位于 **Trigger On** 下方：选择 **Traces** 或 **Runs**，单击 **+ Filter**，然后编写查询。 **线程**仅针对[advanced code evaluators](/langsmith/advanced-code-evaluators#evaluate-threads)出现。步骤请参考[Filter with the search bar](/langsmith/online-evaluations-llm-as-judge#filter-with-the-search-bar)。过滤器构建器位于**过滤器**下。
 
-> [!提示]
+要处理来自早期评估器的反馈，请过滤此评估器的反馈键，然后从 `run["feedback"]` 读取分数，或从 [include extended stats](/langsmith/evaluators#include-extended-stats) 读取`run["feedback_stats"]` 分数。例如，要在存在 `answer_usefulness` 反馈时运行，请在搜索栏中使用 `feedback.answer_usefulness:*` 或在过滤器构建器中使用 `eq(feedback_key, "answer_usefulness")`。过滤器基于反馈键，而不是生成它的评估器，因此来自具有该键的任何源的反馈都会触发代码评估器。欲了解更多信息，请参阅[Chain evaluators](/langsmith/evaluators#chain-evaluators)。> [!提示]
 >
 > 当您为评估器创建过滤器时，检查运行通常很有帮助。打开评估器配置面板后，您可以检查运行并向其应用过滤器。您应用于运行表的任何过滤器都将自动反映在评估器的过滤器中。
 
-### 4.（可选）配置采样率配置采样率以控制触发自动化操作的过滤运行的百分比。例如，为了控制成本，您可能需要设置一个过滤器以仅将求值器应用于 10% 的迹线。为此，您可以将采样率设置为 0.1。
+### 4.（可选）配置采样率
+
+配置采样率以控制触发自动化操作的过滤运行的百分比。例如，为了控制成本，您可能需要设置一个过滤器以仅将求值器应用于 10% 的迹线。为此，您可以将采样率设置为 0.1。
 
 ### 5.（可选）将规则应用于过去的运行
 
 要将规则应用于过去的运行，请展开**高级**，选择**回填**下的**应用到从日期开始的过去运行...**，然后输入日期。这只有在创建规则时才有可能。注意：回填作为后台作业进行处理，因此您不会立即看到结果。
 
-要跟踪回填进度，请打开代理环境的 **跟踪** 页面上的 **在线评估程序** 选项卡，然后单击评估程序行中的 **日志**。在线评估器日志类似于[automation rule logs](/langsmith/rules#view-logs-for-your-automations)。
-
-* 添加评估者姓名
+要跟踪回填进度，请打开代理环境的 **跟踪** 页面上的 **在线评估程序** 选项卡，然后单击评估程序行中的 **日志**。在线评估器日志类似于[automation rule logs](/langsmith/rules#view-logs-for-your-automations)。* 添加评估者姓名
 * 可以选择过滤您想要应用评估器的运行或配置采样率。
 * 选择 **应用评估器**
 
-## 写出你的评估函数> [!注意]
+## 写出你的评估函数
+
+> [!注意]
 >
 > **代码评估器限制。**
 >
@@ -85,13 +89,13 @@
 
 代码评估器接受一个参数：
 
-* A `Run` ([reference](/langsmith/run-data-format))。这代表要评估的采样运行。
-
-> [!注意]
+* A `Run` ([reference](/langsmith/run-data-format))。这代表要评估的采样运行。> [!注意]
 >
 > 当您针对数据集样本测试评估器以及评估器对实验运行进行评分时，LangSmith 将数据集示例作为第二个参数传递。否则，它仅通过运行。要在 Python 中处理这两种情况，请将函数定义为 `perform_eval(run, example=None)`。在默认代码求值器中，仅接受 `run` 的函数会失败并返回 `TypeError: perform_eval() takes 1 positional argument but 2 were given`。
 
-它们返回一个值：* 反馈字典：一个字典，其键是您要返回的反馈类型，值是您对该反馈键给出的分数。例如，`{"correctness": 1, "silliness": 0}`会在运行中创建两种类型的反馈，一种说它是正确的，另一种说它并不愚蠢。
+它们返回一个值：
+
+* 反馈字典：一个字典，其键是您要返回的反馈类型，值是您对该反馈键给出的分数。例如，`{"correctness": 1, "silliness": 0}`会在运行时创建两种类型的反馈，一种说它是正确的，另一种说它并不愚蠢。
 
 以下示例显示了一个函数，该函数验证实验中的每次运行是否具有已知的 JSON 字段：
 
@@ -151,9 +155,7 @@ function perform_eval(run) {
 
 一旦您**保存**，您的在线评估器将运行新采样的运行（如果您选择回填选项，则也将运行回填的运行）。
 
-如果您更喜欢视频教程，请查看 LangSmith 课程简介中的 [Online Evaluations video](https://academy.langchain.com/pages/intro-to-langsmith-preview)。
-
-***
+如果您更喜欢视频教程，请查看 LangSmith 课程简介中的 [Online Evaluations video](https://academy.langchain.com/pages/intro-to-langsmith-preview)。***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 

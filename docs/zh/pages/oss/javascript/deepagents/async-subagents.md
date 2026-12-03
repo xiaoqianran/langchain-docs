@@ -233,14 +233,14 @@ const agent = createDeepAgent({
 
 ## 使用异步子代理工具
 
-当配置异步子代理时，[⟦T57⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)包含在[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack)中，为主管提供了五个工具：
+配置异步子代理时，[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack)中包含的[⟦T57⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)为主管提供了五种工具：
 
 |工具|目的|返回|
 | - | - | - |
-| `start_async_task` |启动新的后台任务 | Task ID (immediately) |
+| `start_async_task` |启动新的后台任务 |任务 ID（立即）|
 | `check_async_task` |获取任务的当前状态，及其结果、错误或询问用户的内容 |状态，加上结果、错误或待处理的请求 |
 | `update_async_task` |向任务发送新指令 |确认后续已开始或已排队 |
-| `cancel_async_task` | Stop a task | Confirmation |
+| `cancel_async_task` |停止任务 |确认|
 | `list_async_tasks` |列出跟踪的任务及其实时状态，可以选择按状态过滤 |每个任务的状态（无结果） |
 
 主管的法学硕士将这些工具称为任何其他工具。中间件自动处理线程创建、运行管理和状态持久性。
@@ -561,7 +561,7 @@ const asyncSubagents: AsyncSubAgent[] = [
 
 启动时，`start_async_task` 发送父级有效对话历史记录的快照，后跟任务描述。如果父级已压缩其历史记录，则快照包含该压缩上下文，而不是每条原始消息。来自父级的后续消息不会转发给子级。
 
-子代理在新的服务器线程上启动。 Fork模式发送对话消息作为运行输入；它不会复制父级的检查点历史记录或所有父级状态。元数据可以将新线程与其主管相关联，但该关联本身并不传输对话上下文。
+子代理在新的服务器线程上启动。 Fork模式发送对话消息作为运行输入；它不会复制父级的检查点历史记录或所有父级状态。元数据可以将新线程与其主管关联起来，但该关联本身并不传输对话上下文。
 
 **提示缓存重用。** 要获得对分叉对话前缀的缓存命中，请使用与父代理相同的模型、系统提示、工具和提示处理中间件来配置远程代理。 Fork模式复制对话历史记录；它不会同步这些设置。匹配配置是必要的，但还不够：呈现的前缀必须匹配，缓存命中取决于提供者。**卸载媒体。** 如果父级使用 `offloadBinaryContent` 卸载媒体，fork 模式会发送对它的引用而不是媒体本身。子代理必须是深度代理，共享父代理的后端以查看媒体；其他深度代理会收到一条不可用的注释，并且其他图形无法使用这些消息。
 
@@ -599,9 +599,19 @@ const asyncSubagents: AsyncSubAgent[] = [
 ];
 ```
 
+## 流异步子代理运行
+
+> [!注意]
+>
+> 异步子代理运行的流式传输需要 `deepagents>=1.17.0`。异步子代理工具在同一部署上启动，通知运行在任务完成时唤醒主管，现在像应用程序自己的运行一样进行流式传输。加入这些运行之一的应用程序（例如，在通知后显示子代理的线程或主管的线程）会逐个令牌查看回复令牌（包括来自子图的回复令牌），并且可以重播它错过的事件。
+
+运行模式为 `values`、`updates`、`messages-tuple` 和 `custom` 的流，并启用 `streamSubgraphs` 和 `streamResumable`。具有 `url`（远程服务器）的子代理保留其服务器的默认设置。
+
 ## 最佳实践
 
-### 调整工人池规模以适应当地发展当使用 `langgraph dev` 在本地运行时，增加工作池以适应并发子代理运行。每个活动运行都会占用一个工作槽。具有 3 个并发子代理任务的主管需要 4 个插槽（1 个主管 + 3 个子代理）。配置不足会导致启动排队。
+### 调整工人池规模以适应当地发展
+
+使用 `langgraph dev` 在本地运行时，增加工作池以适应并发子代理运行。每个活动运行都会占用一个工作槽。具有 3 个并发子代理任务的主管需要 4 个插槽（1 个主管 + 3 个子代理）。配置不足会导致启动排队。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langgraph dev --n-jobs-per-worker 10
@@ -629,9 +639,7 @@ langgraph dev --n-jobs-per-worker 10
 }
 ```
 
-### 跟踪子代理运行
-
-使用基于 LangGraph 的部署时，每个异步子代理运行都是标准 LangGraph 运行，在 LangSmith 中完全可见。主管的跟踪显示其 `start_async_task`、`check_async_task`、`update_async_task`、`cancel_async_task` 和 `list_async_tasks` 调用。默认情况下，每个子代理运行显示为单独的跟踪。使用线程 ID（任务 ID）将子代理的跟踪与主管的跟踪相匹配。
+### 跟踪子代理运行使用基于 LangGraph 的部署时，每个异步子代理运行都是标准 LangGraph 运行，在 LangSmith 中完全可见。主管的跟踪显示其 `start_async_task`、`check_async_task`、`update_async_task`、`cancel_async_task` 和 `list_async_tasks` 调用。默认情况下，每个子代理运行显示为单独的跟踪。使用线程 ID（任务 ID）将子代理的跟踪与主管的跟踪相匹配。
 
 同一部署上的子代理还会接收主管的跟踪标头。要显示嵌套在主管跟踪下的子代理运行，请让子代理的图表采用这些跟踪标头。参见[distributed tracing on Agent Server](/langsmith/agent-server-distributed-tracing)。
 
@@ -639,7 +647,9 @@ langgraph dev --n-jobs-per-worker 10
 
 ### 启动后立即进行主管民意调查
 
-**问题**：主管在启动后立即循环调用`check_async_task`，将异步执行变成阻塞。**解决办法**：主管不需要检查。在代理服务器上，当任务完成、失败或需要输入时，子代理会通知主管。 `start_async_task` 工具描述已经告诉模型不要在启动后立即检查状态。如果轮询持续存在，请在主管的系统提示中强调这一点：
+**问题**：主管在启动后立即循环调用`check_async_task`，将异步执行变成阻塞。
+
+**解决办法**：主管不需要检查。在代理服务器上，当任务完成、失败或需要输入时，子代理会通知主管。 `start_async_task` 工具描述已经告诉模型不要在启动后立即检查状态。如果轮询持续存在，请在主管的系统提示中强调这一点：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -654,9 +664,7 @@ const agent = createDeepAgent({
 });
 ```
 
-### 主管报告过时状态
-
-**问题**：主管报告对话早期的任务状态，而不是再次检查任务。
+### 主管报告过时状态**问题**：主管报告对话早期的任务状态，而不是再次检查任务。
 
 **解决方案**： `check_async_task` 和 `list_async_tasks` 工具描述告诉模型对话历史记录中的状态已过时。如果仍然出现这种情况，请添加指令以在报告任务状态之前调用`check_async_task`或`list_async_tasks`。打开通知后，主管无需检查即可了解每个状态变化。
 
@@ -664,15 +672,15 @@ const agent = createDeepAgent({
 
 **问题**：主管截断或重新格式化任务ID，导致`check_async_task`或`cancel_async_task`失败。
 
-**解决方案**：每个工具的任务 ID 参数告诉模型传递完整的任务 ID。如果截断仍然存在，原因通常是特定于模型的。尝试不同的模型，或在系统提示符中添加“始终显示完整的任务 ID，切勿截断或缩写它”。### 子代理启动队列而不是运行
+**解决方案**：每个工具的任务 ID 参数告诉模型传递完整的任务 ID。如果截断仍然存在，原因通常是特定于模型的。尝试不同的模型，或在系统提示符中添加“始终显示完整的任务 ID，切勿截断或缩写它”。
+
+### 子代理启动队列而不是运行
 
 **问题**：启动子代理挂起或需要很长时间才能启动。
 
 **解决方案**：工作池可能已耗尽。使用 `--n-jobs-per-worker` 增加池大小。参见[Size the worker pool](#size-the-worker-pool-for-local-development)。
 
-## 参考实现
-
-[async-deep-agents](https://github.com/langchain-ai/async-deep-agents) 存储库包含部署到 LangSmith 代理服务器的 Python 和 TypeScript 工作示例。它演示了一个主管以及作为后台任务运行的研究员和编码员子代理。
+## 参考实现[async-deep-agents](https://github.com/langchain-ai/async-deep-agents) 存储库包含部署到 LangSmith 代理服务器的 Python 和 TypeScript 工作示例。它演示了一个主管以及作为后台任务运行的研究员和编码器子代理。
 
 ***
 

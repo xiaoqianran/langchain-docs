@@ -23,7 +23,7 @@ codex plugin marketplace add langchain-ai/langsmith-codex-plugins
 codex plugin add tracing@langsmith-codex-plugins
 ```
 
-然后信任插件与 Codex 内的 `/hooks` 的挂钩，因为在您这样做之前不会有任何跟踪。 Codex 仅在交互界面中询问，因此 `codex exec` 会跳过挂钩，直到您信任它们一次。信任 Codex 后重新启动它们。要为所有人安装插件，请参阅[Deploy to your organization](#deploy-to-your-organization)。有关安装插件的更多信息，请参阅 Codex 文档中的 [Plugins](https://developers.openai.com/codex/plugins)。
+然后信任 Codex 中带有 `/hooks` 的插件钩子，因为在您执行之前不会有任何跟踪。 Codex 仅在交互界面中询问，因此 `codex exec` 会跳过挂钩，直到您信任它们一次。信任 Codex 后重新启动它们。要为所有人安装插件，请参阅[Deploy to your organization](#deploy-to-your-organization)。有关安装插件的更多信息，请参阅 Codex 文档中的 [Plugins](https://developers.openai.com/codex/plugins)。
 
 ## 登录
 
@@ -57,7 +57,7 @@ CLI 登录充当您的角色，因此您的工作区角色需要写入跟踪的�
 
 > [!警告]
 >
-> 项目可以使用 `<project>/.codex/langsmith.json` 或 `<project>/langsmith-plugins.json` 覆盖这些设置。克隆存储库可以使用它们来打开跟踪并将您的对话和文件发送到其他人的服务器。在信任存储库之前，请查看其 LangSmith 配置文件以及 `.codex/config.toml` 和 `.codex/hooks.json`。
+> 项目可以使用 `<project>/.codex/langsmith.json` 或 `<project>/langsmith-plugins.json` 覆盖这些设置。克隆存储库可以使用它们来打开跟踪并将您的对话和文件发送到其他人的服务器。在信任存储库之前，请检查其 LangSmith 配置文件以及 `.codex/config.toml` 和 `.codex/hooks.json`。
 
 完成一个回合，然后在[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-trace-with-codex)中选择您的代理，转到**跟踪**，然后选择**生产**环境。
 
@@ -88,7 +88,7 @@ ChatGPT 工作区管理员可以将存储库导入为市场，以便每个人都
 * 其他用户都不能写入其中任何一个。
 * 两者都不是符号链接。
 
-如果文件存在但未通过这些检查，跟踪将停止，并且用户会看到一条消息以联系其管理员。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。例如，锁定 `agent_id` 还会阻止用户向具有 `project` 的项目发送跟踪。
+如果文件存在但未通过这些检查，跟踪将停止，用户会看到一条联系管理员的消息。锁定设置也会锁定与其关联的设置，因此用户无法在锁周围路由跟踪。例如，锁定 `agent_id` 还会阻止用户向具有 `project` 的项目发送跟踪。
 
 管理员通常使用 Jamf 或 Microsoft Intune 等移动设备管理 (MDM) 工具在每台计算机上安装该文件。对于每个可以锁定的设置，请参阅[plugin settings guide](https://github.com/langchain-ai/langsmith-plugin-binary/blob/main/docs/settings.md)。> [手风琴] 设置脚本示例
 >
@@ -115,19 +115,19 @@ ChatGPT 工作区管理员可以将存储库导入为市场，以便每个人都
 
 ## 隐藏对话
 
-将 `langsmith-tracing:mute` 作为不带前导斜杠的普通消息发送，以将线程的内容排除在 LangSmith 之外，并发送 `langsmith-tracing:unmute` 将其重新打开。确认显示为被钩子阻止的提示，因为这就是 Codex 显示插件回复的方式。要默认将每个线程静音，请将 `defaultMuted` 设置为 `true`。
+Send `langsmith-tracing:mute` as a normal message with no leading slash to keep a thread's content out of LangSmith, and `langsmith-tracing:unmute` to turn it back on.确认显示为被钩子阻止的提示，因为这就是 Codex 显示插件回复的方式。 To mute every thread by default, set `defaultMuted` to `true`.
 
 ## 秘密编辑
 
-该插件会在上传任何内容之前剥离您计算机上的秘密，因此它们永远不会到达 LangSmith 或副本。默认情况下，密文处于启用状态。它捕获提供商 API 密钥、JSON Web 令牌和 PEM 私钥，以及常见模式，例如 `API_KEY=<value>` 或 URL 中的密码。每场比赛都替换为`[SECRET_DETECTED]`。有关完整规则列表，请参阅[Redact secrets from traces](/langsmith/redact-secrets#rules-in-the-preset)。
+The plugin strips secrets on your machine before anything is uploaded, so they never reach LangSmith or a replica.默认情况下，密文处于启用状态。它捕获提供商 API 密钥、JSON Web 令牌和 PEM 私钥，以及常见模式，例如 `API_KEY=<value>` 或 URL 中的密码。每场比赛都替换为`[SECRET_DETECTED]`。有关完整规则列表，请参阅[Redact secrets from traces](/langsmith/redact-secrets#rules-in-the-preset)。
 
-密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取跟踪项目。
+密文仅匹配已知的凭证形状，因此将其视为安全网而不是保证。运行名称、标签和附件会跳过它，并且经过编辑的跟踪仍然保留您的提示和文件内容。限制谁可以读取代理环境。
 
 要关闭密文或添加您自己的模式，请参阅 [plugin settings](https://github.com/langchain-ai/langsmith-codex-plugins#settings)。
 
 ## 设置
 
-每个设置都有一个配置文件密钥和一个环境变量。当两者都设置时，环境变量获胜。|配置键|环境变量 |默认|描述 |
+每个设置都有一个配置文件密钥和一个环境变量。当两者都设置时，环境变量获胜。|配置键 |环境变量|默认|描述 |
 | - | - | - | - |
 | `enabled` | `TRACE_TO_LANGSMITH` | `false` |打开追踪。 |
 | `api_key` | `LANGSMITH_CODEX_API_KEY` |无 | LangSmith API 密钥。如果您使用 CLI 登录，则不需要。 |

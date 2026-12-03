@@ -10,13 +10,13 @@
 >
 > Smithtune 位于[beta](/langsmith/release-stages)。
 
-Smithtune 是一个命令行工具，用于在[trajectories](/langsmith/observability-concepts#trajectories) 上对LangSmith 中记录的模型进行微调。它使用 [Fireworks](https://fireworks.ai/) 或 [Baseten](https://www.baseten.co/) 训练模型，并在 LangSmith [experiment](/langsmith/evaluation-concepts#experiment) 中比较基础模型和调整模型。您可以选择将调整后的模型部署为应用程序的端点。
+Smithtune 是一个命令行工具，用于在[trajectories](/langsmith/observability-concepts#trajectories) 上对LangSmith 中记录的模型进行微调。它使用 [Fireworks](https://fireworks.ai/) 或 [Baseten](https://www.baseten.co/) 训练模型，并在 LangSmith [experiment](/langsmith/evaluation-concepts#experiment) 中比较基础模型和调整后的模型。您可以选择将调整后的模型部署为应用程序的端点。
 
 ## Smithtune 的工作原理
 
 **1.创建数据集**
 
-使用 [trace query](/langsmith/trace-query-syntax) 过滤器、模型判断器或两者从跟踪项目中选择轨迹。
+使用 [trace query](/langsmith/trace-query-syntax) 过滤器和/或模型判断器从 [agent environment](/langsmith/agent-environments) 中选择轨迹。
 
 **2.准备数据**
 
@@ -36,17 +36,17 @@ Smithtune 是一个命令行工具，用于在[trajectories](/langsmith/observab
 
 > [!提示]
 >
-> 要让您的编码代理端到端地驱动微调过程，请使用 [Smithtune skill](https://github.com/langchain-ai/smithtune/blob/main/src/smithtune/skills/smithtune/SKILL.md)。评估分数衡量每个模型与记录的行为的匹配程度，而不是它是否端到端地完成任务。 Smithtune 不执行模型生成的工具调用。
+> 要让您的编码代理端到端地驱动微调过程，请使用 [Smithtune skill](https://github.com/langchain-ai/smithtune/blob/main/src/smithtune/skills/smithtune/SKILL.md)。评估分数衡量的是每个模型与记录的行为的匹配程度，而不是它是否端到端地完成任务。 Smithtune 不执行模型生成的工具调用。
 
 ## 设置 Smithtune
 
-Smithtune 需要跟踪项目中的轨迹或LangSmith 轨迹数据集。您还需要 LangSmith、您的培训提供商和裁判模型的 API 密钥。培训、评估和部署的端点会根据您使用的服务产生费用。
+Smithtune 需要代理环境中的轨迹或LangSmith 轨迹数据集。您还需要 LangSmith、您的培训提供商和法官模型的 API 密钥。培训、评估和部署的端点会根据您使用的服务产生费用。
 
 设置 Smithtune：
 
 1. 安装 Smithtune 和 [LangSmith CLI](/langsmith/langsmith-cli)，并设置 API 密钥。按照 [Smithtune README](https://github.com/langchain-ai/smithtune#readme) 获取安装命令和每个提供程序所需的环境变量。
 
-2. 阅读从 [README](https://github.com/langchain-ai/smithtune#readme) 链接的 [data rights and permitted use terms](https://github.com/langchain-ai/smithtune/blob/main/docs/data-rights-and-permitted-use.md)，然后在第一次运行之前确认它们：
+2. 阅读 [README](https://github.com/langchain-ai/smithtune#readme) 链接的 [data rights and permitted use terms](https://github.com/langchain-ai/smithtune/blob/main/docs/data-rights-and-permitted-use.md)，然后在首次运行前确认它们：
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    smithtune acknowledge-data-rights

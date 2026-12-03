@@ -8,7 +8,7 @@
 
 此页面是企业团队的参考中心，包含对您的组织重要的功能的信息，例如 [hosting options](#hosting-options)、[access control](#access-control)、[data privacy](#data-privacy-and-pii) 和 [cost controls](#cost-controls-and-usage)。
 
-有关 Enterprise [pricing](/langsmith/pricing-plans) 或入门的问题，[contact our sales team](https://www.langchain.com/contact-sales)。
+有关 Enterprise [pricing](/langsmith/pricing-plans) 或入门的问题，请[contact our sales team](https://www.langchain.com/contact-sales)。
 
 ## 托管选项
 
@@ -80,7 +80,7 @@
 
 配置数据保留多长时间以及如何删除数据。> [卡][Data purging for compliance](/langsmith/data-purging-compliance)
 >
-> 设置自定义保留期限，按元数据删除痕迹，满足删除要求。
+> 设置自定义保留期限，删除特定痕迹，并满足删除要求。
 
 > [卡][Data retention settings](/langsmith/usage-and-billing#data-retention)
 >

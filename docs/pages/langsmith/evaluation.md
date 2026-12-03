@@ -22,6 +22,10 @@ LangSmith supports two types of evaluation based on when and where they run:
 >
 > Evaluate real user interactions in real-time to detect issues and measure quality on live traffic.
 
+> [!TIP]
+>
+> The [`langchain-agent-experiments`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-experiments) skill helps your coding agent build datasets, write evaluators, and run experiments. To install it, see [LangSmith skills](/langsmith/skills).
+
 ## Set up your account
 
 **1. Create an account**

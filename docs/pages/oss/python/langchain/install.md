@@ -8,12 +8,12 @@ To install the LangChain package:
 
 ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 pip install -U langchain
-# Requires Python 3.10+
+# Requires Python 3.11+
 ```
 
 ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 uv add langchain
-# Requires Python 3.10+
+# Requires Python 3.11+
 ```
 
 LangChain provides integrations to hundreds of LLMs and thousands of other integrations. These live in independent provider packages.

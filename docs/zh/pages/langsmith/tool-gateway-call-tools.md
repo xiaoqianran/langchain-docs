@@ -10,7 +10,9 @@
 >
 > 工具网关位于[beta](/langsmith/release-stages)。
 
-每个 [Tool Gateway](/langsmith/tool-gateway) 端点都是基于 Streamable HTTP 的标准 MCP 服务器。因此，您可以使用纯 HTTP 请求列出并调用其工具。使用此页面构建您自己的 MCP 客户端或调试代理发出的呼叫。它还涵盖要求呼叫者连接帐户或批准呼叫的响应。要使用现有客户端，例如 Claude Code 或 Cursor，请参阅 [Connect an MCP client](/langsmith/tool-gateway-clients)。客户端为您发送这些请求。
+每个 [Tool Gateway](/langsmith/tool-gateway) 端点都是基于 Streamable HTTP 的标准 MCP 服务器。因此，您可以使用纯 HTTP 请求列出并调用其工具。使用此页面构建您自己的 MCP 客户端或调试代理发出的呼叫。
+
+它还涵盖要求呼叫者连接帐户或批准呼叫的响应。要使用现有客户端，例如 Claude Code 或 Cursor，请参阅 [Connect an MCP client](/langsmith/tool-gateway-clients)。客户端为您发送这些请求。
 
 本页上的示例使用 [quickstart](/langsmith/tool-gateway-quickstart#before-you-begin) 中的环境变量，并将请求发送到 [tool kit](/langsmith/tool-gateway-tool-kits)。相同的请求适用于 [me kit](/langsmith/tool-gateway-tool-kits#use-the-me-kit) 和单个服务器的端点 `/v1/managed-tools/servers/<server-id>/mcp`。
 
@@ -92,21 +94,20 @@ curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/<kit-id>/mcp" \
 
 工具包列出了它的所有工具，包括调用者未连接的服务器上的工具。对这些工具之一的调用不会运行。相反，工具网关会要求调用者连接服务器。它如何询问取决于呼叫者的身份以及客户支持什么。
 
-### 致电前请检查要查看调用者仍需要连接哪些服务器，而不调用工具：
+### 致电前请检查要查看调用者仍需要连接哪些服务器，而不调用工具，请发送 `GET /v1/managed-tools/kits/<kit-id>/connections`。它列出了套件使用的每个服务器，并为调用者设置了`connected`。它也适用于 me 套件。要开始连接，请参阅[Connect accounts](/langsmith/tool-gateway-connect-accounts#connect-your-own-account)。
 
-* **来自工具列表**：工具包的 `tools/list` 结果在 `result._meta["com.langchain.langsmith/missingCredentials"]` 中命名了每个缺失的凭据及其登录链接。我的工具包不包含此列表。
-* **从连接端点**：`GET /v1/managed-tools/kits/<kit-id>/connections` 列出套件使用的每个服务器，并为调用者设置`connected`。要开始连接，请参阅[Connect accounts](/langsmith/tool-gateway-connect-accounts#connect-your-own-account)。
+调用者尚未连接且工具网关尚不知道其工具的服务器被列为名为 `connect_<server>` 的占位符工具。与任何其他呼叫一样，呼叫占位符会要求呼叫者进行连接。
 
-调用者尚未连接且其工具工具网关尚不知道的服务器被列为一个名为 `connect_<server>` 的占位符工具。与任何其他呼叫一样，呼叫占位符会要求呼叫者进行连接。
-
-工具列表中丢失的凭据可能会落后于此后建立的连接。工具调用始终会检查调用者的当前凭据。
+工具调用始终会检查调用者的当前凭据。
 
 ### 当调用者是用户时
 
 用户可以连接自己的帐户，因此调用会返回登录链接：
 
-* **支持 URL 获取的客户端**：在协议 `2026-07-28` 上，声明 `elicitation.url` 功能的客户端会获取 `input_required` 结果，其中每个服务器都有一个链接用于连接。客户端向用户显示链接。用户连接后，呼叫继续。
-* **所有其他客户端**：调用返回`428`。打开正文中的每个`verification_url`，连接，然后再次发送呼叫。`428` 主体因端点而异。工具包或 me 工具包返回一个 `credentials` 数组，因为一次调用可能需要多个服务器：
+* **支持 URL 获取的客户端**：在协议 `2026-07-28` 上，声明 `elicitation.url` 功能的客户端会获取 `input_required` 结果，其中每个服务器都有一个链接用于连接。客户端向用户显示链接。用户连接后，客户端再次发送呼叫。
+* **所有其他客户端**：调用返回`428`。打开正文中的每个`verification_url`，连接，然后再次发送呼叫。
+
+`428` 主体因端点而异。工具包或 me 工具包返回一个 `credentials` 数组，因为一次调用可能需要多个服务器：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -122,9 +123,7 @@ curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/<kit-id>/mcp" \
     }
   ]
 }
-```
-
-单个服务器的端点为其顶层的一个凭证返回相同的字段，没有 `credentials` 数组：
+```单个服务器的端点为其顶层的一个凭证返回相同的字段，没有 `credentials` 数组：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -141,7 +140,7 @@ curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/<kit-id>/mcp" \
 
 ### 当呼叫者是代理或个人资料时
 
-代理或 [profile](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-a-profile) 无法连接自己的凭据，因为没有人在场进行登录。该调用返回 `409`，其 `credentials` 数组与 `428` 相同，但没有登录链接。工作区管理员必须连接代理或配置文件的凭据，然后代理才能重试。参见[Connect accounts](/langsmith/tool-gateway-connect-accounts)。
+代理或 [profile](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-a-profile) 无法连接自己的凭据，因为没有人在场登录。调用返回 `409` 问题详细信息，其 `remedy` 要求工作区管理员连接服务器。响应没有登录链接。工作区管理员必须连接代理或配置文件的凭据，然后代理才能重试。参见[Connect accounts](/langsmith/tool-gateway-connect-accounts)。
 
 ## 批准工具调用
 
@@ -152,13 +151,13 @@ curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/<kit-id>/mcp" \
 
 无法显示表单（包括早期协议版本上的任何请求）的客户端将获取 `403`，并且调用不会运行。要调用该工具，请使用支持表单诱导的客户端，或要求组织管理员更改策略。
 
-拒绝策略会阻止使用 `403` 和 `"code": "tool_call_blocked"` 的呼叫。当工具网关因不安全而阻止调用时，它会返回相同的响应，因此该响应不会说明哪一个调用阻止了该调用。匹配`code`，因为`detail` 文本可以更改。被阻止的工具仍然出现在工具列表中。
+拒绝策略阻止使用 `403` 和 `"code": "tool_call_blocked"` 的呼叫。当工具网关因不安全而阻止调用时，它会返回相同的响应，因此该响应不会说明哪一个调用阻止了该调用。匹配`code`，因为`detail` 文本可以更改。被阻止的工具仍然出现在工具列表中。
 
 ## 错误
 
 大多数错误响应都是 JSON 问题详细信息。 `detail` 字段说明出了什么问题，而 `remedy` 如果存在，则说明下一步要做什么。有两个错误使用其他主体：身份验证失败可能返回 `{"error": "Unauthorized"}`，丢失或不匹配的 `Mcp-Method` 或 `Mcp-Name` 标头返回 JSON-RPC 错误。|状态 |意义|该怎么办 |
 | - | - | - |
-| `400` |请求格式错误：例如，JSON-RPC 批处理、`search` 以外的 `mode`，或者协议 `2026-07-28` 上缺少 `Mcp-Method` 或 `Mcp-Name` 标头。 |每个请求发送一条 JSON-RPC 消息，检查查询字符串并检查标头。 |
+| `400` |请求格式错误：例如，JSON-RPC 批处理、`search` 之外的 `mode`，或者协议 `2026-07-28` 上缺少 `Mcp-Method` 或 `Mcp-Name` 标头。 |每个请求发送一条 JSON-RPC 消息，检查查询字符串并检查标头。 |
 | `401` |身份验证丢失或无效。 |检查API密钥和`X-Tenant-Id`。 |
 | `403` |拒绝策略阻止了呼叫，批准策略需要可以显示表单的客户端，工作区管理员关闭了服务器，或者呼叫者缺乏权限。 |阅读`detail`。有关政策，请参阅[Approve a tool call](#approve-a-tool-call)。 |
 | `404` |工具包、服务器或配置文件不存在，或者调用者看不到它。 |检查 URL 或 `X-LangSmith-Profile` 标头中的 ID。 |

@@ -12,6 +12,10 @@ LangSmith 可观察性为您的 LLM 申请提供全面的可见性：从单个�
 
 LangSmith 可与许多框架和提供商合作。浏览 [available integrations](/langsmith/integrations) 连接您的堆栈，包括 OpenAI、Anthropic、CrewAI、Vercel AI SDK、Pydantic AI 等。
 
+> [!提示]
+>
+> [⟦T0⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) 技能可帮助您的编码代理添加、修复和审查 LangSmith 跟踪。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+
 ## 开始吧
 
 **1.创建帐户**
@@ -28,25 +32,25 @@ LangSmith 可与许多框架和提供商合作。浏览 [available integrations]
 
 > [卡][Set up tracing](/langsmith/observability-quickstart)
 >
-> 使用环境变量、框架集成或 SDK 在几分钟内将跟踪添加到您的应用程序。
-
-> [卡][Trace a RAG application](/langsmith/observability-llm-tutorial)
+> 使用环境变量、框架集成或 SDK 在几分钟内将跟踪添加到您的应用程序。> [卡][Trace a RAG application](/langsmith/observability-llm-tutorial)
 >
 > 按照分步教程从头到尾安装检索增强生成应用程序。
 
-## 调查和监控> [卡][View traces](/langsmith/view-traces)
+## 调查和监控
+
+> [卡][View traces](/langsmith/view-traces)
 >
 > 在“消息”、“轮次”和“详细信息”视图中检查线程和运行。
 
 > [卡][Monitor performance](/langsmith/dashboards)
 >
-> 构建仪表板并设置警报以跟踪质量并及早发现问题。
+> 构建仪表板并设置警报以跟踪质量并尽早发现问题。
 
 > [卡][Configure automations](/langsmith/rules)
 >
 > 通过规则、网络钩子和在线评估实现工作流程自动化。
 
-> [卡][Collect feedback](/langsmith/attach-user-feedback)
+> [卡片] [Collect feedback](/langsmith/attach-user-feedback)
 >
 > 使用队列或内联注释对输出进行注释并收集用户反馈。
 
@@ -62,8 +66,6 @@ LangSmith 可与许多框架和提供商合作。浏览 [available integrations]
 >
 > 要设置 LangSmith 实例，请访问 [Platform setup section](/langsmith/platform-setup) 在云、混合或自托管之间进行选择。所有选项都包括可观察性、评估、即时工程和部署。
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/observability.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

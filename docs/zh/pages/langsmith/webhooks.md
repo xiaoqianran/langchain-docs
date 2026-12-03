@@ -8,7 +8,7 @@
 
 > [!注意]
 >
-> 此页面涵盖 **LangSmith 自动化 webhook**，自动化规则匹配运行或线程时触发的 POST 通知。如果您正在寻找 **LangGraph API Webhooks**（创建或流式传输运行时传递的回调参数），请参阅 [Use webhooks](/langsmith/use-webhooks)。
+> 此页面涵盖 **LangSmith 自动化 Webhooks**，自动化规则匹配运行或线程时触发的 POST 通知。如果您正在寻找 **LangGraph API Webhooks**（创建或流式传输运行时传递的回调参数），请参阅 [Use webhooks](/langsmith/use-webhooks)。
 
 当您在自动化操作上添加 Webhook URL 时，每当您定义的规则与任何新的运行或线程匹配时，LangSmith 都会向您的 Webhook 端点发出 POST 请求。
 
@@ -164,7 +164,7 @@ https://api.example.com/langsmith_webhook?secret=38ee77617c3a489ab6e871fbeb2ec87
 
 ### Webhook 自定义 HTTP 标头
 
-如果您想使用 Webhook 发送任何特定标头，可以针对每个 URL 进行配置。要进行设置，请单击 URL 字段旁边的 `Headers` 选项并添加标头。
+如果您想使用 Webhook 发送任何特定标头，可以根据 URL 进行配置。要进行设置，请单击 URL 字段旁边的 `Headers` 选项并添加标头。
 
 > [!注意]
 >
@@ -196,9 +196,15 @@ https://api.example.com/langsmith_webhook?secret=38ee77617c3a489ab6e871fbeb2ec87
    eq(feedback_key, "answer_usefulness")
    ```
 
-3. 保存规则。
+   如果规则表单显示搜索栏而不是过滤器构建器，请输入以下查询：
 
-现在，webhook 规则将跳过任何尚未获得 `answer_usefulness` 分数的运行。当评估器规则运行并附加分数时，Webhook 规则的下一个轮询周期将获取这些运行并将它们发送到您的端点。> [!提示]
+   ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   feedback.answer_usefulness:*
+   ```
+
+3. 保存规则。现在，webhook 规则将跳过任何尚未获得 `answer_usefulness` 分数的运行。当评估器规则运行并附加分数时，Webhook 规则的下一个轮询周期将获取这些运行并将它们发送到您的端点。
+
+> [!提示]
 >
 > 您还可以过滤分数值本身，而不仅仅是其存在。例如，仅将有用性分数较低的运行发送到您的端点：
 >
@@ -206,7 +212,9 @@ https://api.example.com/langsmith_webhook?secret=38ee77617c3a489ab6e871fbeb2ec87
 > and(eq(feedback_key, "answer_usefulness"), lt(feedback_score, 0.5))
 > ```
 >
-> 有关完整的过滤器语法，请参阅[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。
+> 在搜索栏中，等效查询是`feedback.answer_usefulness.score:<0.5`。
+>
+> 有关完整的过滤器语法，请参阅过滤器构建器的[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)，或搜索栏的[Filter on feedback](/langsmith/filter-traces#filter-on-feedback)。
 
 > [!注意]
 >
@@ -214,9 +222,7 @@ https://api.example.com/langsmith_webhook?secret=38ee77617c3a489ab6e871fbeb2ec87
 
 ## 模态示例
 
-### 设置
-
-有关如何设置的示例，本指南使用 [Modal](https://modal.com/)。 Modal 提供用于推理和微调的自动缩放 GPU、代码代理的安全容器化以及无服务器 Python Web 端点。本指南重点介绍 Web 端点。
+### 设置有关如何设置的示例，本指南使用 [Modal](https://modal.com/)。 Modal 提供用于推理和微调的自动缩放 GPU、代码代理的安全容器化以及无服务器 Python Web 端点。本指南重点介绍 Web 端点。
 
 首先，创建一个模态帐户。然后，本地安装 Modal SDK：
 
@@ -236,12 +242,14 @@ modal setup
 
 按照说明完成帐户设置。
 
-### 秘密接下来，您需要在 Modal 中设置一些秘密。
+### 秘密
+
+接下来，您需要在 Modal 中设置一些秘密。
 
 首先，LangSmith 需要通过传递秘密来向 Modal 进行身份验证。
 最简单的方法是在查询参数中传递一个秘密。
-要验证此机密，请在 *Modal* 中添加一个机密来验证它。
-按 [creating a Modal secret](https://modal.com/docs/guide/secrets) 执行此操作。
+要验证此机密，请在 *Modal* 中添加一个机密以对其进行验证。
+按[creating a Modal secret](https://modal.com/docs/guide/secrets) 执行此操作。
 将密钥命名为 `ls-webhook` 并设置一个名为 `LS_WEBHOOK` 的环境变量。
 
 您还可以设置一个 LangSmith 秘密 - 幸运的是已经有一个集成模板！
@@ -310,9 +318,7 @@ def f(data: dict, secret: str = Query(...)):
 ✓ App deployed! 🎉
 
 View Deployment: https://modal.com/apps/hwchase17/auth-example
-```
-
-请注意函数 URL：`https://hwchase17--auth-example-f.modal.run`。
+```请注意函数 URL：`https://hwchase17--auth-example-f.modal.run`。
 注意：这不是最终的部署 URL，请确保不要意外使用它。
 
 ### 连接起来
@@ -327,6 +333,8 @@ https://hwchase17--auth-example-f-dev.modal.run?secret={SECRET}
 
 将 `{SECRET}` 替换为您创建的用于访问 Modal 服务的密钥。
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/webhooks.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
