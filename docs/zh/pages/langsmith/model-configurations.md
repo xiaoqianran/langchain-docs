@@ -15,7 +15,7 @@
 * [**Insights**](/langsmith/insights)
 * [**LLM Gateway**](/langsmith/llm-gateway-model-configurations)
 
-[Workspace admins](/langsmith/rbac#workspace-admin) 可以创建、编辑和删除配置，并控制每个功能可用的提供程序和模型。非管理员成员可以查看配置，但不能修改它们。
+创建、编辑和删除配置需要`workspaces:manage-model-configs`。 [Workspace Admins](/langsmith/rbac#workspace-admin) 包含此权限。功能默认值和提供商限制使用单独的管理权限。
 
 配置还可以携带 [OAuth client credentials](#oauth-client-credentials)，因此 LangSmith 在请求时针对您的 IdP 铸造短期持有者令牌，而不是使用静态 API 密钥。
 
@@ -27,7 +27,7 @@
 |评估者|完整的模型控制——查看和调整所有参数。无内置模型；依赖于工作区配置。 |
 |舰队|默认情况下从精选列表中进行选择。您还可以添加自定义工作区配置。 |
 |聊天 |默认情况下从精选列表中进行选择。您还可以添加自定义工作区配置。 |
-|见解（思考）|用于深度分析的模型。默认情况下，从包含提供商推荐的精选列表中进行选择。您还可以添加自定义工作区配置。 |
+|见解（思考）|用于深度分析的模型。默认情况下，从包含提供商建议的精选列表中进行选择。您还可以添加自定义工作区配置。 |
 |见解（总结）|用于轻量级汇总的模型。默认情况下，从包含提供商推荐的精选列表中进行选择。您还可以添加自定义工作区配置。 |
 
 所有功能都支持自定义工作区配置，因此您可以使用任何提供程序或模型，甚至对于默认显示精选列表的功能也是如此。> [!注意]
@@ -35,6 +35,8 @@
 > **Insights** 使用两行，一行用于分析，一行用于总结。如果您为任一行选择不兼容的提供程序或不推荐的型号，UI 会显示警告。
 
 ### 配置功能访问
+
+设置功能默认模型需要`workspaces:settings:manage`或`workspaces:manage`。更改工作空间模型或提供商限制需要 `workspaces:security-policy:manage` 或 `workspaces:manage`。更改模型配置可用的功能也适用于 `workspaces:manage-model-configs`。在 UI 中，禁用当前默认值还需要清除它的权限。
 
 要配置 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-model-configurations) 中的功能访问：
 
@@ -48,14 +50,14 @@
 >
 > 在 **设置** > **模型提供程序** 中为整个组织禁用的提供程序在此表中显示为锁定，并且无法按工作区重新启用。参见[Organization-wide provider control](#organization-wide-provider-control)。
 
-## 组织范围内的提供商控制
+## 组织范围内的提供商控制提供商的可用性在两个层面上进行控制：
 
-提供商的可用性在两个层面上进行控制：* **组织**（组织管理员）：为**整个组织**打开或关闭提供程序 - 每个 [workspace](/langsmith/administration-overview#workspaces) 和每个功能。在 **设置** > **模型提供商** 中管理。
+* **组织**（组织管理员）：为**整个组织**打开或关闭提供程序 - 每个 [workspace](/langsmith/administration-overview#workspaces) 和每个功能。在 **设置** > **模型提供商** 中管理。
 * **工作区**（工作区管理员）：上面的[Feature Access](#feature-access)表，它控制单个工作区中**每个功能**的提供者和模型可用性。
 
 组织级别优先。为组织禁用的提供程序在每个工作区和每个功能中都不可用，并且在每个工作区的功能访问表中显示为**锁定** - 工作区管理员可以看到它，但无法重新启用它。工作空间仅在组织允许的提供商中进行选择。
 
-管理组织范围内的提供程序需要 [Organization Admin](/langsmith/rbac#organization-admin) 角色（`organization:manage` 权限），并且可在组织（非个人帐户）的 LangSmith [Cloud](/langsmith/cloud) 和 [Self-hosted](/langsmith/self-hosted) 上使用。
+管理组织范围内的提供商需要 `organization:security-policy:manage`，包含在 [Organization Admin](/langsmith/rbac#organization-admin) 和组织操作员角色中，并且可在组织（非个人帐户）的 LangSmith [Cloud](/langsmith/cloud) 和 [Self-hosted](/langsmith/self-hosted) 上使用。
 
 ### 禁用组织的提供程序
 
@@ -95,7 +97,7 @@
 * **工作空间优先于名称冲突。** 当工作空间配置和组织范围的配置共享相同名称时，工作空间版本优先。
 * **机密存储位置。** 在 LangChain 云（非 BYOC）上，组织范围配置的机密存储在 LangChain 云控制平面上。在 BYOC 部署中，您可以使用数据平面切换器配置模型机密的写入位置。
 
-## 配置**配置**表是工作区的命名模型配置的共享库。您在LangSmith（包括来自[Playground](/langsmith/managing-model-configurations)）中创建的配置显示在此处，您可以在所有功能中重复使用它们。
+## 配置**配置**表是工作区的命名模型配置的共享库。您在LangSmith（包括来自[Playground](/langsmith/managing-model-configurations)）中创建的配置将显示在此处，您可以在所有功能中重复使用它们。
 
 ### 创建配置
 
@@ -141,17 +143,17 @@
    * **客户端密钥**：OAuth 客户端密钥。静态时加密。
    * **令牌端点身份验证方法**：`client_secret_basic` 或 `client_secret_post`。
    * **额外参数**：在令牌请求正文中发送的键/值行。将这些行用于 `scope`、`audience`、`resource` 或 IdP 期望的任何其他参数。发送多个范围时，每个值添加一行；重复的键作为多值对发送。
-   * **额外标头**：随令牌请求一起发送的附加标头。诸如`Authorization`之类的保留标头在保存时会被拒绝。
+   * **额外标头**：随令牌请求一起发送的附加标头。保留标头（例如 `Authorization`）在保存时会被拒绝。
 5. 单击**保存**。
 
 ![Model configuration Create modal in LangSmith Settings with Use Custom OAuth toggled on, showing Token URL, Client ID, masked Client Secret, and Token Endpoint Auth Method set to HTTP Basic.](https://mintcdn.com/langchain-5e9cc07a/8fWMAwmd5vok0QuC/langsmith/images/model-config-oauth-create-light.png?fit=max\&auto=format\&n=8fWMAwmd5vok0QuC\&q=85\&s=28ae7c822f8a52653b8820ceffe59b72)
 
 ### 编辑语义
 
-OAuth 字段遵循保护存储秘密的编辑行为：* **Secret round-trip**: the server returns the secret as `********`. The input renders empty with a *"Secret is set. Type to replace."* hint. Submitting without retyping leaves the stored secret unchanged.
-* **Toggle off preserves credentials**: switching **Use Custom OAuth** off deactivates the OAuth flow but keeps the stored fields. Toggling back on resumes using the same credentials.
-* **Clear a field**: edit the configuration and blank the field to clear it explicitly.
-* **Clone via Save as preset**: when you save a one-off configuration as a new preset, non-secret OAuth fields copy into the new row. The secret cannot transfer because it is never exposed for read, so OAuth is force-disabled on the clone until you re-enter the secret.
+OAuth 字段遵循保护存储秘密的编辑行为：* **秘密往返**：服务器返回秘密为`********`。输入呈现为空，并带有“已设置秘密。键入要替换的内容。”* 提示。提交而不重新输入会使存储的秘密保持不变。
+* **关闭保留凭据**：关闭**使用自定义 OAuth** 会停用 OAuth 流程，但保留存储的字段。使用相同的凭据切换回简历。
+* **清除字段**：编辑配置并将字段清空以明确清除它。
+* **通过另存为预设进行克隆**：当您将一次性配置另存为新预设时，非秘密 OAuth 字段会复制到新行中。该机密无法传输，因为它永远不会公开供读取，因此在克隆上强制禁用 OAuth，直到您重新输入该机密。
 
 ### 请求如何流动
 
@@ -189,7 +191,7 @@ sequenceDiagram
 ### 表面覆盖
 
 无论何时使用模型配置，都会遵循启用 OAuth 的配置：* [**Playground**](/langsmith/prompt-engineering-concepts)：聊天运行和实验运行。
-* [**Evaluators**](/langsmith/evaluation)：LLM-as-judge 配置、重用、预览测试和评估器详细信息 当每个提示解析为支持 OAuth 的配置时，测试全部跳过工作区秘密提示。
+* [**Evaluators**](/langsmith/evaluation)：LLM 作为法官配置、重用、预览测试和评估器详细信息 当每个提示解析为支持 OAuth 的配置时，测试全部跳过工作区秘密提示。
 * [**Insights**](/langsmith/insights)：思考和总结配置独立解析。
 * [**Chat**](/langsmith/chat)
 * [**Fleet**](/langsmith/fleet/index)

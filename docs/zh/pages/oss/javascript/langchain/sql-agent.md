@@ -1350,7 +1350,7 @@ ai: Sci Fi & Fantasy — average track length ≈ 48.5 minutes (about 2,911,783 
 > });
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/4c402950-3011-41b5-9f3d-3979dccca9d3/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/73887dab-95ec-498a-bf01-c0009e8d0b00/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 

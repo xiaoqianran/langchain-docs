@@ -4,7 +4,7 @@
 
 # 将自托管和 BYOC LangSmith 连接到 Slack
 
-在自托管 LangSmith 或 BYOC 数据平面上配置您自己的 Slack 应用程序以获取引擎和警报通知。
+在自托管 LangSmith 或 BYOC 数据平面上为引擎和警报通知配置您自己的 Slack 应用程序。
 
 LangSmith 通过您创建的 Slack 应用程序将 [Engine notifications](/langsmith/engine-notifications) 和 [alert notifications](/langsmith/alerts) 发送到 Slack。每个自托管安装或 BYOC 数据平面完成一次此设置。然后，用户使用该应用程序[connect a Slack workspace](#connect-a-slack-workspace)，无需自行提供应用程序凭据。
 
@@ -13,7 +13,7 @@ LangSmith 通过您创建的 Slack 应用程序将 [Engine notifications](/langs
 
 ## 在 BYOC 上创建您的 Slack 应用程序
 
-在 BYOC 数据平面上，您创建 Slack 应用程序并将其凭据保存在组织设置中。您无需设置环境变量或 Helm 值。应用程序及其工作区连接仅适用于选定的数据平面。其他数据平面和LangSmith云不受影响。
+在 BYOC 数据平面上，您创建 Slack 应用程序并将其凭据保存在组织设置中。您无需设置环境变量或 Helm 值。该应用程序及其工作区连接仅适用于选定的数据平面。其他数据平面和LangSmith云不受影响。
 
 配置应用程序需要拥有数据平面的组织中的`organization:manage`权限。
 
@@ -25,7 +25,7 @@ LangSmith 通过您创建的 Slack 应用程序将 [Engine notifications](/langs
 
 LangSmith 加密存储凭据并且不会再次显示它们。要稍后更改它们，请单击“**编辑或替换 Slack 应用程序**”。要删除它们，请单击 **删除配置**。
 
-保存应用程序后，[connect a Slack workspace](#connect-a-slack-workspace)。连接工作区需要`organization:integrations:manage`权限。
+保存应用程序后，[connect a Slack workspace](#connect-a-slack-workspace)。连接工作区需要`organization:read`权限。
 
 ## 在自托管上创建 Slack 应用程序在自托管 LangSmith 上，您的操作员创建 Slack 应用程序并在部署中对其进行配置。操作员是管理您的 LangSmith 部署的人。部署交换 OAuth 代码并将通知直接发送到 Slack。 LangSmith 在您的部署中存储应用程序凭据和加密的工作区机器人令牌。
 
@@ -37,7 +37,7 @@ LangSmith 加密存储凭据并且不会再次显示它们。要稍后更改它�
 
 开始之前，请确保您拥有：* **部署访问权限：** 配置和重新启动 LangSmith 平台后端的权限。对于 Kubernetes，访问 LangSmith 运行的命名空间。
 * **Slack 访问权限：** 在 Slack 工作区中创建和安装接收通知的应用程序的权限。如果您的工作区限制应用程序安装，请获得管理员批准。
-* **LangSmith 访问权限：** 连接或断开 Slack 工作区的 `organization:manage` 权限。组织管理员可以在操作员配置部署后完成此步骤。
+* **LangSmith 访问权限：** `organization:read` 连接 Slack 工作区的权限，或 `organization:integrations:manage` 断开连接的权限。操作员配置部署后进行连接。
 * **网络访问：** 对 Slack 的后端 HTTPS 访问以及对部署的 HTTPS 回调的浏览器访问。参见[Allow network access](#allow-network-access)。
 
 您的操作员为部署创建一个 Slack 应用程序。 [app manifest](https://docs.slack.dev/reference/app-manifest/) 是一个 JSON 配置，用于创建机器人并设置其权限。用户在连接工作区时重复使用此应用程序；他们不会为每个用户或项目创建应用程序。
@@ -82,7 +82,7 @@ LangSmith 加密存储凭据并且不会再次显示它们。要稍后更改它�
 }
 ```
 
-清单包含配置，而不是凭据。 Slack 在创建后生成应用程序凭据。它配置自托管LangSmith请求的五个机器人范围：* **`chat:write`**：发送通知消息。
+清单包含配置，而不是凭据。 Slack 在创建后生成应用程序凭据。它配置自托管 LangSmith 请求的五个机器人范围：* **`chat:write`**：发送通知消息。
 * **`channels:read`**：在频道选择器中列出公共频道。
 * **`channels:join`**：如果需要，在发送通知时加入选定的公共频道。
 * **`groups:read`**：列出机器人已被邀请的私人频道。
@@ -103,7 +103,7 @@ LangSmith 加密存储凭据并且不会再次显示它们。要稍后更改它�
 
 对于 Helm 部署（包括 EKS 上的部署），通过 `platformBackend.deployment.extraEnv` 配置应用程序凭据。
 
-首先，在LangSmith运行的命名空间中创建一个Kubernetes Secret。如果您使用秘密运算符，请通过该运算符为 `slack-app-credentials` 提供密钥 `client-id` 和 `client-secret`。要手动创建它，请将以下内容另存为 `slack-app-secret.yaml`，替换所有三个占位符。使包含凭据的文件不受版本控制。
+首先，在 LangSmith 运行的命名空间中创建一个 Kubernetes Secret。如果您使用秘密运算符，请通过该运算符为 `slack-app-credentials` 提供密钥 `client-id` 和 `client-secret`。要手动创建它，请将以下内容另存为 `slack-app-secret.yaml`，替换所有三个占位符。使包含凭据的文件不受版本控制。
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 apiVersion: v1
@@ -182,9 +182,9 @@ Slack 工作区连接属于您的 LangSmith 组织，因此您可以跨代理环
 
 保存目的地不会发送测试消息。引擎目标发送与其事件类型和最低问题严重性相匹配的新事件的通知。当您保存目的地时，现有问题不会发出新通知。
 
-要验证引擎目的地：1. 在测试代理环境上保存 `issue.created` 的 Slack 目标。在**通知时间**下，选择**创建问题**。在测试期间将**最低问题严重性**设置为**所有严重性**。
-2. 启用[Engine for the test environment](/langsmith/engine-setup#turn-on-engine-for-an-agent-environment)并让它分析新的迹线。等待引擎创建新问题。如果引擎没有发现新问题，则不会发送`issue.created`通知。
-3. 检查消息是否到达所选通道以及**查看问题**是否打开您的自托管实例。
+要验证引擎目的地：1. 在测试代理环境中保存 `issue.created` 的 Slack 目标。在**通知时间**下，选择**创建问题**。在测试期间将**最低问题严重性**设置为**所有严重性**。
+2. 启用[Engine for the test environment](/langsmith/engine-setup#turn-on-engine-on-self-hosted-langsmith)并让它分析新的迹线。等待引擎创建新问题。如果引擎没有发现新问题，则不会发送`issue.created`通知。
+3. 检查消息是否到达所选通道，并且 **查看问题** 打开您的自托管实例。
 
 要验证 Slack 交付而不等待新的 Engine 问题，请在测试代理环境的警报设置中配置 Slack 目标。单击“**发送测试通知**”并检查所选通道。参见[Test the alert integration](/langsmith/alerts#2-test-the-integration)。这会检查 Slack 连接，而不是引擎的事件生成。
 
@@ -194,7 +194,7 @@ Slack 通知将部署外部的内容发送到选定的工作区。引擎消息�
 * **Slack 配置不可用：** UI 无法加载后端的配置。重新加载页面并让您的操作员检查后端；此消息并不意味着应用程序凭据不存在。
 * **后端 Pod 无法启动：** 检查 `slack-app-credentials` 是否与 LangSmith 存在于同一命名空间中，并且同时包含 `client-id` 和 `client-secret`。
 * **Slack 拒绝应用程序凭据：** 从同一 Slack 应用程序复制客户端 ID 和客户端密钥。更新部署 Secret，重新启动平台后端，然后再次启动 **Connect Slack**。
-* **授权无法启动：** 确认应用程序具有机器人用户、所有列出的范围以及在所选工作区中安装的权限。
+* **授权无法启动：** 确认应用程序具有机器人用户、所有列出的范围以及在选定工作区中安装的权限。
 * **Slack 报告重定向不匹配：** 确保 `LANGSMITH_SLACK_REDIRECT_URI` 与保存的 Slack 重定向 URL 匹配，包括方案、主机、端口和路径。* **返回后授权失败：**再次启动**连接Slack**。授权状态将在 10 分钟后过期。检查浏览器对回调的访问、后端对 Slack 的访问以及配置的应用程序凭据。保持令牌轮换禁用。
 * **不存在私人频道：** 将您配置的 Slack 应用程序邀请到该频道，然后刷新选择器。
 * **消息未到达：** 确认 Slack Web API 访问、匹配 API 和工作人员上的加密密钥以及目标的事件和严重性过滤器。如果有人从 Slack 中删除了该应用程序，请重新连接工作区。

@@ -1,0 +1,6 @@
+<!-- langchain-docs: Query sandbox network logs (Beta) | https://docs.langchain.com/langsmith/smith-api/sandboxes/query-sandbox-network-logs-beta -->
+
+# Query sandbox network logs (Beta)
+
+/langsmith/langsmith-platform-openapi.json post /api/v2/sandboxes/{sandbox_id}/network-logs/query
+GET with body payload — no resources created. Returns the network activities matching the query passed as the request payload. Beta: these log reads may change in incompatible ways before general availability. Search retained network metadata using bounded structured filters and a snapshot cursor, newest first by start. Even a short or empty page may return next_cursor; continue until next_cursor is null. Every response carries a tail_cursor; a request with since set to it returns the activities that started or changed since, with tail_overflow when more changed than page_size; reload the first page when tail_overflow is true. Readable while the sandbox is stopped. Only retained traffic metadata is returned, not request or response bodies, headers, URL paths, or query strings. Capture may be incomplete; an empty result does not prove that no traffic occurred. Access requires the sandbox creator or sandboxes:exec.

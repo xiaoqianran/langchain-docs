@@ -10,7 +10,7 @@
 >
 > 工具网关位于[beta](/langsmith/release-stages)。
 
-调用者发送到[Tool Gateway](/langsmith/tool-gateway)的凭证决定每个工具调用使用谁的连接帐户。为许多最终用户提供服务的产品可以使用每个用户自己的帐户来调用工具。在无人登录的情况下运行的代理可以使用自己的凭据或共享配置文件调用工具。有关此层如何与其他两层身份验证配合的信息，请参阅[How Tool Gateway works](/langsmith/tool-gateway-how-it-works#three-layers-of-authentication)。
+调用者发送到[Tool Gateway](/langsmith/tool-gateway)的凭据决定每个工具调用使用谁的连接帐户。为许多最终用户提供服务的产品可以使用每个用户自己的帐户来调用工具。在无人登录的情况下运行的代理可以使用自己的凭据或共享配置文件调用工具。有关此层如何与其他两层身份验证配合的信息，请参阅[How Tool Gateway works](/langsmith/tool-gateway-how-it-works#three-layers-of-authentication)。
 
 此页面涵盖调用方：每个请求发送的内容。要连接用户、客服人员或配置文件呼叫所用的帐户，请参阅 [Connect accounts](/langsmith/tool-gateway-connect-accounts)。
 
@@ -20,7 +20,7 @@
 | LangSmith 会议 |您在LangSmith UI 中使用工具网关 |你自己的|管理 API 和 MCP 调用 |
 | [Service key and the user's identity provider token](#send-a-user-token-with-a-service-key) |多用户后端为其登录用户服务 |最终用户的|列出服务器和 MCP 调用 |
 | [Service key and ⟦T6⟧](#name-the-user-from-your-backend) |后端自行命名其用户 |指定用户的 |列出服务器和 MCP 调用 |
-| [Identity provider token only](#send-only-a-user-token) |用户或应用程序使用您公司的身份进行呼叫，但没有 LangSmith 密钥 |最终用户的|仅 MCP 呼叫 |
+| [Identity provider token only](#send-only-a-user-token) |用户或应用程序使用您公司的身份进行呼叫，但没有 LangSmith 密钥 |最终用户的 |仅 MCP 呼叫 |
 | [API key bound to an agent environment](#call-as-an-agent) |已部署的代理将工具称为自身 |代理|列出服务器和 MCP 调用 |
 | [Service key and ⟦T7⟧](#call-with-a-profile) |代理、作业或部署在无人登录的情况下运行 |个人资料的 |列出服务器和 MCP 调用 |
 
@@ -43,7 +43,9 @@ X-Tenant-Id: <workspace-id>
 
 代表最终用户的服务密钥需要`workspaces:credentials:use`或`agent-auth-credentials:use`权限。工作区管理员角色和 [deployment runtime keys](/langsmith/agent-environments) 具有其中之一。没有任何许可的密钥将获得`403`。
 
-用户第一次调用尚未连接的服务器时，该调用将返回登录链接而不是运行。将链接传递给用户，然后在连接后重试呼叫。参见[When the caller is a user](/langsmith/tool-gateway-call-tools#when-the-caller-is-a-user)。### 链接您的身份提供商
+用户第一次调用尚未连接的服务器时，该调用将返回登录链接而不是运行。将链接传递给用户，然后在连接后重试呼叫。参见[When the caller is a user](/langsmith/tool-gateway-call-tools#when-the-caller-is-a-user)。为了确保只有该用户可以完成 OAuth 链接，[build a verify page](/langsmith/agent-auth-verify-page)。
+
+### 链接您的身份提供商
 
 通过链接身份提供者，工具网关可以接受提供者颁发的访问令牌，并将每个令牌与其指定的用户进行匹配。工作区链接一个身份提供者。
 
@@ -133,7 +135,7 @@ X-Tenant-Id: <workspace-id>
 要将密钥绑定到代理环境：1. 在代理的概述页面上，单击设置图标，然后选择 **API 密钥**。
 2. 在该环境下，从“**添加服务密钥…**”中选择现有的服务密钥，或单击“**创建密钥**”创建服务密钥并绑定。创建密钥还需要 `organization:pats:create` 权限。
 
-绑定密钥需要`workspaces:manage-keys`权限，以及代理环境的跟踪项目上的`projects:update`。一把密钥一次可以属于一个代理环境。 **API 密钥** 选项仅针对 [agent traced from outside LangSmith](/langsmith/create-an-agent#name-an-agent-traced-from-outside-langsmith) 出现。 LangSmith 部署的代理不需要绑定：其部署运行所使用的 API 密钥已经属于其代理环境。
+绑定密钥需要`workspaces:manage-keys`权限，以及代理环境的跟踪项目上的`projects:update`。一把密钥一次可以属于一个代理环境。 **API 密钥** 选项仅针对 [agent traced from outside LangSmith](/langsmith/create-an-agent#name-an-agent-traced-from-outside-langsmith) 出现。 LangSmith部署的代理不需要绑定：其部署运行所使用的API密钥已经属于其代理环境。
 
 由于每个代理环境都拥有自己的凭据，因此代理的开发和生产环境可以使用不同的帐户调用同一服务器。要连接代理的凭据，请参阅[Connect an account for an agent](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-an-agent)。
 
@@ -164,7 +166,7 @@ X-LangSmith-Profile: <profile-id>
 | `400` |该请求命名多个身份，例如配置文件和用户，或用户的令牌和`X-LangSmith-Identity`。 |发送 `X-LangSmith-Profile`、`X-LangSmith-Identity` 之一或用户的令牌。 |
 | `400` | `X-LangSmith-Identity` 不是 `provider:user-id` 或主体 ID，或者 `X-LangSmith-Profile` 不是配置文件 ID。 |修复标题值。 |
 | `401` |用户的访问令牌已过期、格式错误或不是来自链接的身份提供商。 |从提供商[linked to the workspace](#link-your-identity-provider)发送一个当前令牌。 |
-| `403` |服务密钥未发送用户身份，或者密钥缺少 `workspaces:credentials:use` 或 `agent-auth-credentials:use`。 |命名用户，或使用具有这些权限之一的密钥。 |
+| `403` |服务密钥未发送用户身份，或者密钥缺少 `workspaces:credentials:use` 或 `agent-auth-credentials:use`。 |为用户命名，或使用具有这些权限之一的密钥。 |
 | `404` |此工作区中不存在该配置文件。 |使用`GET /v1/managed-tools/profiles`检查ID。 |
 | `409` |代理或配置文件没有呼叫所需的服务器的凭据。 |请工作区管理员[connect it](/langsmith/tool-gateway-connect-accounts)。 |
 

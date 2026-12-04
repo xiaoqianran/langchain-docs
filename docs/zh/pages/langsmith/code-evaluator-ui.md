@@ -20,7 +20,9 @@
 
 ## 步骤 2. 编写评估器代码> [!注意]
 >
-> **自定义代码评估器限制。**
+> 在沙盒可用的情况下，您在 LangSmith UI 中创建的新 Python 和 JavaScript 代码评估器是 [advanced code evaluators](/langsmith/advanced-code-evaluators)。他们可以安装公共软件包、发出网络请求以及使用工作区机密进行身份验证。
+>
+> 不具有高级功能的代码评估器具有以下限制。其中包括在高级功能成为默认功能之前创建的评估器，以及在没有沙箱的情况下部署的评估器。
 >
 > **允许的库**：您可以导入所有标准库函数，以及以下公共包（版本由捆绑的 Pyodide 版本提供）：
 >
@@ -33,19 +35,17 @@
 > pyyaml (import as yaml)
 > ```
 >
-> **网络访问**：您无法从自定义代码评估器访问互联网。
->
-> 要安装其他软件包、发出网络请求或使用工作区密码进行身份验证，请使用高级代码评估器。欲了解更多信息，请参阅[Use advanced code evaluators](/langsmith/advanced-code-evaluators)。
+> **网络访问**：如果没有高级功能，您无法从代码评估器访问互联网。
 
 在 **配置评估器** 窗格中，使用 Python 或 TypeScript 定义评估逻辑。
 
-您的求值函数必须命名为 `perform_eval` 并且应该：
+您的评估器函数必须命名为 `perform_eval` 并且应该：
 
 1. 接受`run`和`example`参数。
 2. 通过`run['inputs']`、`run['outputs']`、`example['outputs']` 访问数据。
 3. 返回一个字典，其中每个键是指标名称，每个值是该指标的分数。每个键代表您想要返回的一条反馈。例如，`{"correctness": 1, "silliness": 0}` 会在运行中创建两条反馈。> [!注意]
 >
-> 当您针对数据集样本测试评估器以及评估器对实验运行进行评分时，LangSmith 将数据集示例作为第二个参数传递。否则，它仅通过运行。要在 Python 中处理这两种情况，请将函数定义为 `perform_eval(run, example=None)`。在默认代码求值器中，仅接受 `run` 的函数会失败并返回 `TypeError: perform_eval() takes 1 positional argument but 2 were given`。
+> LangSmith passes a dataset example as a second argument when you test the evaluator against a dataset sample and when the evaluator scores an experiment run. Otherwise, it passes only the run.要在 Python 中处理这两种情况，请将函数定义为 `perform_eval(run, example=None)`。在没有高级功能的代码评估器中，仅接受 `run` 的函数会失败并显示 `TypeError: perform_eval() takes 1 positional argument but 2 were given`。
 
 ### 函数签名
 
@@ -87,10 +87,10 @@ def perform_eval(run, example):
     return {"is_toxic": is_toxic}
 ```
 
-## 步骤 3. 测试并保存
+## 步骤 3. 保存并测试
 
-1. 使用示例数据测试您的评估器，以确保其按预期工作
-2. 单击“**保存**”以使评估器可供使用
+1. 保存您的评估器。对于高级代码评估器，保存会启动 [build](/langsmith/advanced-code-evaluators#build-and-test-the-evaluator)。
+2. 单击“**测试**”以在示例数据上尝试评估程序。对于高级代码评估器，请先等待构建完成。
 
 ## 使用你的代码评估器
 

@@ -477,6 +477,12 @@
           "rel": "langsmith/agent-auth.md"
         }
       ],
+      "agent-auth-verify-page": [
+        {
+          "title": "Build a verify page for connect links",
+          "rel": "langsmith/agent-auth-verify-page.md"
+        }
+      ],
       "agent-environments": [
         {
           "title": "Agent environments",
@@ -1335,10 +1341,10 @@
           "rel": "langsmith/engine-fix-validation.md"
         }
       ],
-      "engine-issues": [
+      "engine-goals": [
         {
-          "title": "Find and fix your agent's issues with LangSmith Engine",
-          "rel": "langsmith/engine-issues.md"
+          "title": "Set goals for LangSmith Engine",
+          "rel": "langsmith/engine-goals.md"
         }
       ],
       "engine-notifications": [
@@ -1347,9 +1353,15 @@
           "rel": "langsmith/engine-notifications.md"
         }
       ],
+      "engine-recommendations": [
+        {
+          "title": "Review and act on LangSmith Engine recommendations",
+          "rel": "langsmith/engine-recommendations.md"
+        }
+      ],
       "engine-red-teaming": [
         {
-          "title": "Proactively identify issues with Red Teaming",
+          "title": "Probe your agent with Red Teaming",
           "rel": "langsmith/engine-red-teaming.md"
         }
       ],
@@ -2599,6 +2611,12 @@
         {
           "title": "Set up a build machine on a restricted network",
           "rel": "langsmith/self-host-restricted-network-build.md"
+        }
+      ],
+      "self-host-run-rules-metrics": [
+        {
+          "title": "Essential automation rules metrics",
+          "rel": "langsmith/self-host-run-rules-metrics.md"
         }
       ],
       "self-host-sandbox-architecture": [
@@ -5959,6 +5977,10 @@
           "rel": "langsmith/smith-api/orgs/create-stripe-checkout-sessions-endpoint.md"
         },
         {
+          "title": "Delete an organization",
+          "rel": "langsmith/smith-api/orgs/delete-an-organization.md"
+        },
+        {
           "title": "Delete current org pending member",
           "rel": "langsmith/smith-api/orgs/delete-current-org-pending-member.md"
         },
@@ -5989,6 +6011,10 @@
         {
           "title": "Export granular usage csv",
           "rel": "langsmith/smith-api/orgs/export-granular-usage-csv.md"
+        },
+        {
+          "title": "Get an organization's deletion status",
+          "rel": "langsmith/smith-api/orgs/get-an-organizations-deletion-status.md"
         },
         {
           "title": "Get company info",
@@ -6605,6 +6631,18 @@
           "rel": "langsmith/smith-api/sandboxes/get-a-volume-beta.md"
         },
         {
+          "title": "Get sandbox command history (Beta)",
+          "rel": "langsmith/smith-api/sandboxes/get-sandbox-command-history-beta.md"
+        },
+        {
+          "title": "Get sandbox command output (Beta)",
+          "rel": "langsmith/smith-api/sandboxes/get-sandbox-command-output-beta.md"
+        },
+        {
+          "title": "Get sandbox network activity (Beta)",
+          "rel": "langsmith/smith-api/sandboxes/get-sandbox-network-activity-beta.md"
+        },
+        {
           "title": "Get sandbox resource usage",
           "rel": "langsmith/smith-api/sandboxes/get-sandbox-resource-usage.md"
         },
@@ -6655,6 +6693,14 @@
         {
           "title": "Open a tab in a browser window (Beta)",
           "rel": "langsmith/smith-api/sandboxes/open-a-tab-in-a-browser-window-beta.md"
+        },
+        {
+          "title": "Query sandbox command history (Beta)",
+          "rel": "langsmith/smith-api/sandboxes/query-sandbox-command-history-beta.md"
+        },
+        {
+          "title": "Query sandbox network logs (Beta)",
+          "rel": "langsmith/smith-api/sandboxes/query-sandbox-network-logs-beta.md"
         },
         {
           "title": "Resize a browser window (Beta)",
@@ -7945,7 +7991,7 @@
           "rel": "oss/javascript/langchain/tools.md"
         },
         {
-          "title": "Agent Chat UI",
+          "title": "Build a chat UI",
           "rel": "oss/javascript/langchain/ui.md"
         },
         {
@@ -8083,7 +8129,7 @@
           "rel": "oss/javascript/langgraph/thinking-in-graph-api.md"
         },
         {
-          "title": "Agent Chat UI",
+          "title": "Build a chat UI",
           "rel": "oss/javascript/langgraph/ui.md"
         },
         {
@@ -8823,7 +8869,7 @@
           "rel": "oss/python/langchain/tools.md"
         },
         {
-          "title": "Agent Chat UI",
+          "title": "Build a chat UI",
           "rel": "oss/python/langchain/ui.md"
         },
         {
@@ -8961,7 +9007,7 @@
           "rel": "oss/python/langgraph/thinking-in-graph-api.md"
         },
         {
-          "title": "Agent Chat UI",
+          "title": "Build a chat UI",
           "rel": "oss/python/langgraph/ui.md"
         },
         {

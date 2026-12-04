@@ -13,7 +13,7 @@ You'll also learn how to [export filtered traces](#export-filtered-traces-from-e
 
 > [!TIP]
 >
-> The [LangSmith Engine](/langsmith/engine-issues#add-offline-examples) can automatically generate ground truth dataset examples from your production traces.
+> The [LangSmith Engine](/langsmith/engine-recommendations#add-offline-examples) can automatically generate ground truth dataset examples from your production traces.
 
 > [!TIP]
 >

@@ -18,7 +18,7 @@
 | - | - | - | - |
 |系统提示| [⟦T3⟧](/langsmith/javascript/managed-deep-agents-instructions) |是的 |没有 |
 |技能 | [⟦T4⟧](/langsmith/javascript/managed-deep-agents-skills) |是的 |没有 |
-|持久记忆 |可选的[⟦T5⟧](/langsmith/javascript/managed-deep-agents-memory)声明|启用树；不覆盖现有内存|是的，在`/memories/agent/` |
+|持久记忆 |可选的[⟦T5⟧](/langsmith/javascript/managed-deep-agents-memory)声明 |启用声明的层；不覆盖现有内存|是的，在启用的`/memories/`安装下|
 
 工具、中间件、MCP 连接器、通道、计划、沙箱和代理定义随已编译的部署一起提供。它们未同步到 Context Hub。
 
@@ -28,13 +28,13 @@
 
 * **项目文件**：将项目中的`instructions.md`和`skills/`视为持久更改的事实来源。每个 `mda deploy` 将这些文件同步到代理的 Context Hub 存储库中。
 * **Context Hub 编辑**：当您需要快速更改且无需重新部署代码即可应用时，可以在 Context Hub 中编辑文件。这些 Hub 编辑将保持有效，直到稍后的部署覆盖它们，或者直到您在出现冲突提示时选择保留 Hub 副本。
-* **持久内存**：`/memories/agent/`下的内存为代理所有。部署启用树，但不会覆盖已存储在其中的内容。
+* **持久内存**：启用的内存层可由代理写入。代理内存是部署共享的，助理内存由一位助理的呼叫者共享，而用户内存属于一位经过身份验证的人员。部署不会覆盖现有内存。
 
 ## 部署如何同步上下文
 
 `mda deploy` 将部署拥有的上下文同步为部署管道的一部分：* **说明和技能**：每次部署都会从项目文件更新代理的 Context Hub 存储库。稍后再次部署同步项目副本。对于技能，部署还会删除本地不再存在的已部署技能文件。
-* **持久内存**：启用内存后，部署会在 `/memories/agent/` 挂载一棵 Context Hub 树。部署不会覆盖已存储在其中的内容。
-* **冲突**：如果自上次 `mda deploy` 以来 Context Hub 中的 `instructions.md` 或 `skills/` 发生更改，CLI 将在同步前停止并询问是否用项目副本覆盖 Context Hub 副本。默认答案保留 Context Hub 版本并跳过同步该部分。在非交互式 shell 中没有提示。部署因错误退出，您必须使用 `--context-strategy overwrite` 或 `--context-strategy keep-hub` 重新运行。重新运行 `mda deploy` 再次报告相同的冲突。
+* **持久内存**：运行时在 `/memories/agent/`、`/memories/assistant/` 或 `/memories/user/` 处挂载启用的层，具体取决于每个层的访问规则。有关配置和访问默认值，请参阅[Memory](/langsmith/javascript/managed-deep-agents-memory)。部署不会覆盖已存储在其中的内容。
+* **冲突**：如果自上次 `mda deploy` 之后 Context Hub 中的 `instructions.md` 或 `skills/` 发生更改，CLI 将在同步前停止并询问是否用项目副本覆盖 Context Hub 副本。默认答案保留 Context Hub 版本并跳过同步该部分。在非交互式 shell 中没有提示。部署因错误退出，您必须使用 `--context-strategy overwrite` 或 `--context-strategy keep-hub` 重新运行。重新运行 `mda deploy` 再次报告相同的冲突。
 * **并发编辑**：如果存储库在同步期间发生更改，则部署会因提交冲突而失败。重新运行`mda deploy`。
 
 互动冲突提示：

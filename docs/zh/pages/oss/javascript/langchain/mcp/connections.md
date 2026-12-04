@@ -10,7 +10,7 @@ LangChain 中的连接生命周期、多服务器、部署扩展、协议时代�
 
 选择适配器保持打开状态的时间：
 
-|情况|图案|前往 |
+|情况|图案|前往|
 | - | - | - |
 |脚本或代理调用 |创建适配器，运行代理，然后在 `finally` | 中关闭[Connection lifecycle](#connection-lifecycle) |
 |长寿工人|重复使用一个适配器并在关机期间将其关闭 | [Scale a deployment](#scale-a-deployment) |
@@ -48,7 +48,7 @@ async function runAgent(serverUrl: string) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/2ec0a05d-a8c6-429f-a716-7f8a9711da39/r)
+> [卡][View example trace](https://smith.langchain.com/public/6c8130ab-2a14-41cc-9d11-6033cdda680b/r)
 >
 > 为此示例打开公共 LangSmith 运行。`close()` 中止正在进行的适配器工作、关闭其连接并清除其缓存。您可以再次调用`listTools()`打开新的连接，但使用新返回的工具。先前退回的工具保留其已关闭的客户。
 
@@ -81,7 +81,7 @@ async function listServerTools(calendarUrl: string, filesServerPath: string) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/f2bcc0d1-3bb6-4e73-a7b9-1871bce5c026/r)
+> [卡][View example trace](https://smith.langchain.com/public/c0aa78da-c2d3-41a5-81bd-3f3d4c8a742c/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -113,7 +113,7 @@ export async function makeGraph() {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/283db6d7-054c-44f5-8a64-03892137528d/r)
+> [卡][View example trace](https://smith.langchain.com/public/d710e9df-a9d0-4cdd-a0eb-a8893808116b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -165,7 +165,7 @@ async function listToolsAcrossEras(modernUrl: string, legacyUrl: string) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/8f10d935-eb3b-4b32-a323-4c27859e63e8/r)
+> [卡][View example trace](https://smith.langchain.com/public/e34facb0-42dc-45c3-beda-abd0c43fd097/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

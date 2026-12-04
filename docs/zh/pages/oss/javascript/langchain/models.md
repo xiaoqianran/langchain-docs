@@ -4,7 +4,7 @@
 
 # 型号
 
-初始化和配置聊天模型，即LangChain代理的推理引擎，支持工具调用、结构化输出和多模态输入。
+初始化和配置聊天模型，即LangChain代理的推理引擎，支持工具调用、结构化输出和多模式输入。
 
 [LLMs](https://en.wikipedia.org/wiki/Large_language_model) 是强大的人工智能工具，可以像人类一样解释和生成文本。他们用途广泛，足以编写内容、翻译语言、总结和回答问题，而无需针对每项任务进行专门培训。
 
@@ -296,7 +296,7 @@ const model = await initChatModel(
 
 ### 连接弹性
 
-大多数 LangChain 聊天模型集成会通过指数退避自动重试失败的 API 请求。它们重试网络错误、速率限制 (429) 和服务器错误 (5xx)。不会重试 401（未经授权）或 404 等客户端错误。
+大多数LangChain聊天模型集成会通过指数退避自动重试失败的 API 请求。它们重试网络错误、速率限制 (429) 和服务器错误 (5xx)。不会重试 401（未经授权）或 404 等客户端错误。
 
 默认情况下，模型最多重试 **6 次**。
 
@@ -467,7 +467,7 @@ console.log(full.contentBlocks);
 >>
 >> #### 它是如何工作的
 >>
->> 当您使用`invoke()`聊天模式时，如果LangChain检测到您正在尝试流式传输整个应用程序，它会自动切换到内部流式传输模式。就使用 invoke 的代码而言，调用的结果将是相同的；然而，当聊天模型被流式传输时，LangChain将负责在LangChain的回调系统中调用[⟦T97⟧](https://reference.langchain.com/javascript/langchain-core/callbacks/base/BaseCallbackHandler/handleLLMNewToken)事件。
+> > 当您使用`invoke()`聊天模式时，如果LangChain检测到您正在尝试流式传输整个应用程序，它将自动切换到内部流式传输模式。就使用 invoke 的代码而言，调用的结果将是相同的；然而，当聊天模型被流式传输时，LangChain将负责在LangChain的回调系统中调用[⟦T97⟧](https://reference.langchain.com/javascript/langchain-core/callbacks/base/BaseCallbackHandler/handleLLMNewToken)事件。
 >>
 >> 回调事件允许 LangGraph `stream()` 和 `streamEvents()` 实时显示聊天模型的输出。
 
@@ -546,7 +546,7 @@ sequenceDiagram
 
 > [!提示]
 >
-> 有关创建工具的详细信息和其他选项，请参阅[tools guide](/oss/javascript/langchain/tools)。
+> 有关创建工具的详细信息和其他选项，请参阅 [tools guide](/oss/javascript/langchain/tools)。
 
 ```typescript Binding user tools theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -667,6 +667,10 @@ for (const tool_call of toolCalls) {
 > >   parallel_tool_calls: false,
 > > });
 > > ```
+>>
+>>>【卡】[View example trace](https://smith.langchain.com/public/e36dae90-a465-4e65-9401-f3a9991b7d8e/r)
+>>>
+> > > 为此示例打开公共 LangSmith 运行。
 
 > [手风琴] 流媒体工具调用
 >
@@ -927,7 +931,7 @@ model.profile;
 // }
 ```
 
-请参阅[API reference](https://reference.langchain.com/javascript/langchain-core/language_models/profile/ModelProfile) 中的完整字段集。大部分模型配置文件数据均由 [models.dev](https://github.com/sst/models.dev) 项目提供支持，这是一个提供模型功能数据的开源计划。该数据通过附加字段进行扩充，以便与LangChain 一起使用。随着上游项目的发展，这些增强功能与上游项目保持一致。
+请参阅 [API reference](https://reference.langchain.com/javascript/langchain-core/language_models/profile/ModelProfile) 中的完整字段集。大部分模型配置文件数据均由 [models.dev](https://github.com/sst/models.dev) 项目提供支持，这是一个提供模型功能数据的开源计划。为了与 LangChain 一起使用，此数据通过附加字段进行了扩充。随着上游项目的发展，这些增强功能与上游项目保持一致。
 
 模型配置文件数据允许应用程序动态地处理模型功能。例如：
 
@@ -1022,7 +1026,7 @@ LangChain 支持在您自己的硬件上本地运行模型。这对于以下场�
 
 许多提供商提供即时缓存功能，以减少重复处理相同令牌的延迟和成本。您可以在三个级别上使用缓存：* **隐式提供程序缓存：** 如果请求命中缓存，提供程序会自动传递成本节省，无需配置。示例：[OpenAI](/oss/javascript/integrations/chat/openai) 和 [Gemini](/oss/javascript/integrations/chat/google_generative_ai)。
 * **提供程序级显式控制：** 提供程序允许您手动指示缓存点，以实现更好的控制或保证节省成本。这些反映了底层提供者/API 行为。示例：
-  * [⟦T154⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)（通过`prompt_cache_key`）
+  * [⟦T154⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)（经`prompt_cache_key`）
   * Anthropic 内容块 [⟦T156⟧](/oss/javascript/integrations/chat/anthropic#prompt-caching)
   * [Gemini](https://reference.langchain.com/python/langchain-google-genai)。
 
@@ -1036,7 +1040,7 @@ LangChain 支持在您自己的硬件上本地运行模型。这对于以下场�
 
 一些提供商支持服务器端[tool-calling](#tool-calling)循环：模型可以与网络搜索、代码解释器和其他工具交互，并在单个对话轮中分析结果。
 
-如果模型调用服务器端工具，则响应消息的内容将包括表示工具的调用和结果的内容。访问响应的 [content blocks](/oss/javascript/langchain/messages#standard-content-blocks) 将返回服务器端工具调用并以与提供者无关的格式返回结果：
+如果模型调用服务器端工具，则响应消息的内容将包括表示工具的调用和结果的内容。访问响应的[content blocks](/oss/javascript/langchain/messages#standard-content-blocks)将返回服务器端工具调用并以与提供者无关的格式返回结果：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain";
@@ -1184,7 +1188,7 @@ const agent = createAgent({
 
 > [!提示]
 >
-> 型号配置详情请参见[Models](/oss/javascript/langchain/models)。有关动态模型选择模式，请参阅[Dynamic model in middleware](/oss/javascript/langchain/middleware#dynamic-model)。
+> 型号配置详情参见[Models](/oss/javascript/langchain/models)。有关动态模型选择模式，请参阅[Dynamic model in middleware](/oss/javascript/langchain/middleware#dynamic-model)。
 
 ***
 

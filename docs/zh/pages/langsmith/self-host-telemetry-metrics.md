@@ -10,7 +10,7 @@
 >
 > 此页面适用于未在离线（气隙）模式下运行且已打开操作遥测指标的自托管 LangSmith 实例。
 
-将 `config.telemetry.metrics` 设置为 `true`（默认值）时，您的 LangSmith 实例将通过 OpenTelemetry (OTLP) 将操作指标导出到 `https://beacon.langchain.com`，每分钟一次。有关什么是操作遥测以及它与计费和使用遥测有何不同，请参阅[Egress for billing and operational telemetry](/langsmith/self-host-egress)。
+将 `config.telemetry.metrics` 设置为 `true`（默认值）时，您的 LangSmith 实例将通过 OpenTelemetry (OTLP) 每分钟将操作指标导出到 `https://beacon.langchain.com`。有关什么是操作遥测以及它与计费和使用遥测有何不同，请参阅[Egress for billing and operational telemetry](/langsmith/self-host-egress)。
 
 LangChain 的遥测收集器仅保留此页面上列出的指标。它会删除收到的任何其他指标，因此不会存储不在此页面上的指标。指标包含计数、大小、持续时间和状态值。它们不包含跟踪内容、数据库记录或有关您的用户的信息。
 
@@ -19,7 +19,7 @@ LangChain 的遥测收集器仅保留此页面上列出的指标。它会删除�
 | LangSmith服务 |每个 LangSmith 服务，因为它处理请求和作业 |始终，当指标开启时 |
 | PostgreSQL | `queue` 部署，每分钟 |始终，当指标开启时 |
 | Redis | `queue` 部署，每分钟 |始终，当指标开启时 |
-|点击屋| `queue` 部署，每分钟 |当 `clickhouse.enabled` 为 `true` |
+|点击屋 | `queue` 部署，每分钟 |当 `clickhouse.enabled` 为 `true` |
 |史密斯数据库 | `queue` 部署，每分钟 | LangSmith v0.18 或更高版本，当 `smithdb.enabled` 为 `true` |
 | SmithDB 迁移 | `queue` 部署，每分钟 | LangSmith v0.18 或更高版本，当 `smithdb.langsmith.migration.enabled` 为 `true` |
 
@@ -39,7 +39,7 @@ HTTP 流量、连接池以及来自 LangSmith API 和摄取服务的摄取计数
 
 |公制|描述 |
 | - | - |
-| `self_hosted_langsmith_app_info` |服务信息，每个LangSmith服务一系列。 |
+| `self_hosted_langsmith_app_info` |服务信息，每个 LangSmith 服务一系列。 |
 | `self_hosted_langsmith_http_exceptions_total` |处理请求时引发的异常总数。 |
 | `self_hosted_langsmith_http_requests_latency_seconds` |请求处理时间（以秒为单位）的直方图。 |
 | `self_hosted_langsmith_http_requests_size_bytes` |请求大小摘要（以字节为单位）。 |
@@ -78,13 +78,13 @@ LangSmith 工作线程消耗的 Redis 支持的队列的深度。|公制|描述 
 
 ### 自动化规则
 
-[automation rules](/langsmith/rules)和在线评估人员的健康状况。
+[automation rules](/langsmith/rules)和在线评估人员的健康状况。有关每个指标的测量内容以及如何读取它，请参阅[Essential automation rules metrics](/langsmith/self-host-run-rules-metrics)。
 
 |公制|描述 |
 | - | - |
 | `self_hosted_langsmith_run_rules_apply_run_rule_results_total` |自动化规则尝试按结果、错误类型和故障进行。 |
 | `self_hosted_langsmith_run_rules_apply_run_rule_duration_seconds` |一次自动化规则尝试的时间，从作业开始到其结果。 |
-| `self_hosted_langsmith_run_rules_window_lag_seconds` |规则评估窗口结束与实时尝试开始之间的延迟。 |
+| `self_hosted_langsmith_run_rules_window_lag_seconds` |从规则窗口结束到实时尝试开始的时间。 |
 | `self_hosted_langsmith_run_rules_run_pickup_latency_seconds` |从运行、线程或轨迹符合条件到规则选取它的时间。对于线程和轨迹，项目的空闲窗口被排除。 |
 | `self_hosted_langsmith_run_rules_bookmark_write_failures_total` | Redis 写入跳过的规则书签失败。 |
 | `self_hosted_langsmith_run_rules_applier_runs_processed_total` |传递给规则应用程序的运行、线程或轨迹。 |
@@ -207,7 +207,7 @@ LangSmith 工作线程消耗的 Redis 支持的队列的深度。|公制|描述 
 | `self_hosted_redis_evicted_clients_total` |被驱逐客户的总数。 |
 | `self_hosted_redis_commands_total` |执行的命令总数。 |
 | `self_hosted_redis_errors_total` |遇到的错误总数。 |
-| `self_hosted_redis_latency_percentiles_usec` |命令延迟百分位（以微秒为单位）。 |
+| `self_hosted_redis_latency_percentiles_usec` |命令延迟百分位数（以微秒为单位）。 |
 | `self_hosted_redis_commands_failed_calls_total` |失败的命令调用总数。 |
 | `self_hosted_redis_commands_rejected_calls_total` |被拒绝的命令调用总数。 |
 | `self_hosted_redis_uptime_in_seconds` | Redis 服务器正常运行时间（以秒为单位）。 |

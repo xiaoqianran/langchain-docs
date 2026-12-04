@@ -70,7 +70,7 @@ UI 和 API 导出涵盖所有工作区和组织，用于：
 >
 > UI 和 API 导出需要以下两项：
 >
-> * `organization:manage` 权限。
+> * `organization:installation-usage:manage` 权限。在 0.18.0 之前的 Helm 图表版本上，`organization:manage` 权限。
 > * 来电者的电子邮件必须在`USAGE_EXPORT_ADMIN_EMAILS` 中列出，或者`ORG_ADMINS_INSTALLATION_USAGE_EXPORT_ENABLED` 必须设置为`true`。
 >
 > ```env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -84,9 +84,7 @@ UI 和 API 导出涵盖所有工作区和组织，用于：
 2. 单击**导出使用情况数据**。
 3. 将下载包含所有使用数据的 ZIP 文件。
 
-### 通过API导出
-
-如果您更喜欢以编程方式导出使用情况数据，可以直接调用导出 API 端点。
+### 通过API导出如果您更喜欢以编程方式导出使用情况数据，可以直接调用导出 API 端点。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -OJ \
@@ -94,7 +92,9 @@ curl -OJ \
   https://<langsmith_url>/api/v1/orgs/current/usage/backfill-export
 ```
 
-### 通过 SQL 脚本导出您还可以直接针对 PostgreSQL 数据库运行 SQL 脚本来导出跟踪、节点、队列和使用情况快照数据。这需要数据库访问凭据。不适用应用程序级别的权限。
+### 通过 SQL 脚本导出
+
+您还可以直接针对 PostgreSQL 数据库运行 SQL 脚本来导出跟踪、节点、队列和使用情况快照数据。这需要数据库访问凭据。不适用应用程序级别的权限。
 
 导出跟踪使用情况（需要 Helm 图表版本 0.11.4 或更高版本）：
 

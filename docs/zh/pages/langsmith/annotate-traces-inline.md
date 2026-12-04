@@ -8,7 +8,7 @@ LangSmith 允许您在应用程序内手动注释轨迹并提供反馈。这对�
 您可以内联或通过将跟踪发送到注释队列来注释跟踪，这允许您仔细检查并记录反馈以一次运行一个。
 反馈标签与您的[workspace](/langsmith/administration-overview#workspaces)相关联。
 
-要要求 [LangSmith Engine](/langsmith/engine) 查看跟踪，请在跟踪视图中单击 **Flag for Engine**。有关更多信息，请参阅[Flag a trace for Engine](/langsmith/engine-issues#flag-a-trace-for-engine)。
+要要求 [LangSmith Engine](/langsmith/engine) 查看跟踪，请在跟踪视图中单击 **Flag for Engine**。有关更多信息，请参阅[Flag a trace for Engine](/langsmith/engine-recommendations#flag-a-trace-for-engine)。
 
 > [!注意]
 >

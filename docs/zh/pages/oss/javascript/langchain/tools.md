@@ -43,7 +43,7 @@ const searchDatabase = tool(
 >
 > **服务器端工具的使用：** 某些聊天模型具有在服务器端执行的内置工具（网络搜索、代码解释器）。详情请参阅[Server-side tool use](#server-side-tool-use)。> [!警告]
 >
-> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。某些模型提供者对包含空格或特殊字符的名称存在问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
+> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。一些模型提供者对包含空格或特殊字符的名称有问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
 
 ## 访问上下文
 
@@ -110,7 +110,7 @@ result = await agent.invoke(
 console.log(result.messages.at(-1)?.content);
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/86bb0a4b-1a8b-4f43-8fc9-002b4e1c9b00/r)
+> [卡][View example trace](https://smith.langchain.com/public/dd7e574f-9891-414b-a8b2-3231a49e5c36/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -316,7 +316,7 @@ const getWeather = tool(({ city }) => `It is currently sunny in ${city}.`, {
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/780c6bcb-ef85-4e51-adca-ac6ad4f3125c/r)
+> [卡][View example trace](https://smith.langchain.com/public/8fea3d05-a187-47e3-b14f-94cb50cf7110/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -348,7 +348,7 @@ const getWeatherData = tool(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/27fa2529-89cd-496c-8618-c8bef92889b0/r)
+> [卡][View example trace](https://smith.langchain.com/public/cae61e88-68ed-4fde-bd8b-a739006a76d0/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -390,7 +390,7 @@ const captureScreenshot = tool(
 有关块类型和提供商特定要求，请参阅[Multimodal messages](/oss/javascript/langchain/messages#multimodal)。
 
 #### 返回命令当工具需要更新图形状态（例如，设置用户首选项或应用程序状态）时，返回[⟦T60⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)。
-当 `Command` 定位当前图形时，请在更新中包含工具调用 ID 与当前工具调用匹配的 `ToolMessage`。
+当`Command`以当前图为目标时，请在更新中包含工具调用ID与当前工具调用匹配的`ToolMessage`。
 消息历史记录中的每个工具调用都必须有对应的`ToolMessage`。
 
 使用 `runtime.toolCallId` 作为 `tool_call_id` 参数。
@@ -422,14 +422,14 @@ const setLanguage = tool(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/f0b7f86f-cad9-4e53-b067-3b00e4fb2631/r)
+> [卡][View example trace](https://smith.langchain.com/public/236bd038-a34a-4ea4-b20d-87eb37ce4d31/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 行为：
 
 * 该命令使用`update`更新状态。
-* 更新的状态可用于同一运行中的后续步骤。
+* 更新后的状态可用于同一运行中的后续步骤。
 * 对可能通过并行工具调用更新的字段使用缩减器。
 
 当工具不仅返回数据，而且还改变代理状态时，请使用此选项。
@@ -469,11 +469,11 @@ const result = await agent.invoke({
 // "Order 12345 is shipped and will arrive in 2 days."
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/af9aebfd-5866-47e4-8527-c3d6ba009b5c/r)
+> [卡][View example trace](https://smith.langchain.com/public/cfd0757b-3577-4f19-8fef-3d0732a58de6/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
-行为：* 该工具正常执行，其输出封装在 `ToolMessage` 中。
+行为：* 该工具正常执行，其输出包装在 `ToolMessage` 中。
 * 代理停止循环并返回工具的输出作为最终响应，绕过任何其他模型调用。
 * **多个并行工具调用：** 当模型一步调用多个工具时，所有工具都会首先执行。所有工具完成后，仅当该批次中的**每个**工具都有 `return_direct=True` 时，代理才会路由到 `END`。最终响应包括该步骤中调用的每个工具的 `ToolMessage` 输出。
 
@@ -489,7 +489,7 @@ const result = await agent.invoke({
 >
 > **混合并行调用：** 如果模型调用 `return_direct=True` 工具以及没有 `return_direct=True` 的工具，则代理在该步骤后 **不会** 退出。它会将批次中的每个`ToolMessage`路由回模型，因此模型可以推理所有结果。仅当步骤中的每个工具调用都有 `return_direct=True` 时，`return_direct` 才会短路循环。
 
-### 错误处理
+### Error handling
 
 使用 LangChain 代理 [middleware](/oss/javascript/langchain/middleware) 处理工具错误，以重试失败的工具调用或返回自定义错误消息：
 
@@ -661,7 +661,7 @@ const agent = createAgent({
 });
 ```
 
-### 状态注入
+### State injection
 
 工具通过[⟦T77⟧](https://reference.langchain.com/javascript/langchain/index/Runtime)访问图状态。有关状态、上下文、存储和流 API，请参阅[Access context](#access-context)。
 

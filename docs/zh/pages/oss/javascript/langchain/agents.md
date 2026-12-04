@@ -273,7 +273,7 @@ var agent = createAgent({
 
 ### 结构化输出
 
-使用 `response_format=` 从代理返回经过验证的架构。有关策略和示例，请参阅[Structured output](/oss/javascript/langchain/structured-output)。
+使用 `response_format=` 从代理返回经过验证的模式。有关策略和示例，请参阅[Structured output](/oss/javascript/langchain/structured-output)。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const Answer = z.object({ summary: z.string(), confidence: z.number() });
@@ -379,7 +379,7 @@ result.structuredResponse; // { summary: ..., confidence: ... }
 
 内置字段是：|领域 |类型 |描述 |
 | - | - | - |
-| `messages` | `BaseMessage[]` |当前线程的完整对话历史记录。仅追加：添加新消息，永不替换。 |
+| `messages` | `BaseMessage[]` |当前线程的完整对话历史记录。仅附加：添加新消息，从不替换。 |
 
 `AgentState` 也是传递给每个节点样式中间件挂钩的类型（`beforeModel`、`afterModel` 等）。钩子接收当前状态并可以返回更新对象以合并回其中。
 
@@ -757,7 +757,7 @@ result = await agent.invoke(
   { messages: [{ role: "user", content: "What about tomorrow?" }] },
   config,
 );
-```> [卡][View example trace](https://smith.langchain.com/public/e99cc93b-774e-487e-a8c3-9d1cc544f972/r)
+```> [卡][View example trace](https://smith.langchain.com/public/54f889de-9282-4a2e-931b-6c403472b83d/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -984,7 +984,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/244a3b07-ca93-427b-9957-951b014454fb/r)
+> [卡][View example trace](https://smith.langchain.com/public/a53e639a-85da-47c8-bf27-5bcdb2e53896/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1023,7 +1023,7 @@ for await (const snapshot of stream.values) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/4e0527e9-935e-4c1a-89bf-e7192be7d801/r)
+> [卡][View example trace](https://smith.langchain.com/public/4e127a43-f7df-4552-a616-917d6013dac1/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!提示]
 >

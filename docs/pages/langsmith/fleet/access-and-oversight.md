@@ -22,7 +22,7 @@ LangSmith includes three built-in Fleet roles. Each role includes everything in 
 * **Fleet Builder**: Also creates, edits, shares, and deletes agents and skills. Cannot see traces.
 * **Fleet Admin**: Also manages usage limits, integrations, MCP servers, OAuth providers, and workspace secrets. Can read every trace and change workspace settings.
 
-To see the exact permissions in each role, go to **Settings > Roles** or see [Fleet roles](/langsmith/rbac#fleet-roles). To build your own role instead, see [Configure a Fleet role](#configure-a-fleet-role).
+To see the exact permissions in each role, go to **Settings > Organization > Roles (RBAC)** or see [Fleet roles](/langsmith/rbac#fleet-roles). To build your own role instead, see [Configure a Fleet role](#configure-a-fleet-role).
 
 ### Configure a Fleet role
 
@@ -44,7 +44,7 @@ The `deployments:*` permissions also grant access to deployment resources outsid
 
 * **View Fleet usage and limits**: Add `fleet:read-admin-config` to view usage reports and usage limits.
 * **Manage Fleet limits**: Add `fleet:write-admin-config` to create, update, and delete usage limits. Grant both Fleet admin permissions to view and manage limits.
-* **Manage workspace settings**: Add `workspaces:manage` for workspace settings, integration access controls, and OAuth provider management in **Settings**.
+* **Manage workspace settings**: Add `workspaces:settings:manage` for workspace settings. Add `workspaces:integrations:manage` for integration access controls. The broad `workspaces:manage` grant remains supported for these actions.
 
 For more information, see [Workspace administration](/langsmith/fleet/workspace-admin).
 
@@ -115,7 +115,7 @@ Fleet provides layered access control for tools, covering both **custom MCP serv
 
 ### Role-based permissions
 
-Role-based access control (RBAC) grants or denies access to all MCP servers and integrations in a workspace based on a user's role. Configure roles in **Settings > Roles**.
+Role-based access control (RBAC) grants or denies access to all MCP servers and integrations in a workspace based on a user's role. Configure roles in **Settings > Organization > Roles (RBAC)**.
 
 The following permissions are available for MCP servers and integrations:
 
@@ -137,7 +137,7 @@ For more on RBAC, see [Role-based access control](/langsmith/rbac).
 
 **1. Open role settings**
 
-Navigate to **Settings > Roles** and click **Create role**.
+Navigate to **Settings > Organization > Roles (RBAC)** and click **Create role**.
 
 **2. Configure MCP Servers permissions**
 
@@ -172,7 +172,7 @@ If an integration is disabled at the workspace level, no user can access it rega
 
 > [!NOTE]
 >
-> The Access control page is only visible to admin users (requires `workspaces:manage` permission).
+> The Access control page requires `workspaces:integrations:manage` or `workspaces:manage`.
 
 ### Policy evaluation order
 

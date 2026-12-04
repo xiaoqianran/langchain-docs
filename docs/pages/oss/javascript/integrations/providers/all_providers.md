@@ -504,9 +504,9 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Fizzl checks transactions, signatures, tokens, wallet approvals, and x402 paid endpoints before AI agents sign or pay.
 
-> [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#readme)
+> [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader)
 >
-> GetYouTubeTranscript is an API for YouTube video transcripts (optionally with per-line timestamps) and YouTube search
+> GetYouTubeTranscriptLoader loads YouTube video transcripts as LangChain documents with metadata using the GetYouTubeTranscript API.
 
 > [card] [GloryCloud](https://github.com/GoProxyTeam/langchain-glorycloud#readme)
 >
@@ -751,6 +751,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [In-Memory](/oss/javascript/integrations/stores/in_memory)
 >
 > Fast in-memory storage for temporary data.
+
+> [card] [LoomStore](https://github.com/ClickHouse/loom/blob/v1.4.1/docs/features/integrations/frameworks.md#langgraphjs)
+>
+> LangGraph.js BaseStore backed by a self-hosted Loom server; uses the Python LoomStore key layout, so both read each other's items.
 
 ## Sandboxes
 

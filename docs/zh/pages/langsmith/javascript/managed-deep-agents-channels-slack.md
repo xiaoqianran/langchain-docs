@@ -8,7 +8,7 @@ Start Managed Deep Agents 从 Slack 消息运行并向 Slack 对话发送响应�
 
 Slack 通道允许人们通过应用程序提及、直接消息和活动 Slack 线程中的回复来调用托管深度代理。托管 Deep Agents 验证 Slack 事件，将每个对话映射到一个线程，作为解析的调用者运行代理，并将响应发布回 Slack。
 
-托管 Deep Agents 创建并配置将 Slack 连接到已部署代理的资源。向代理项目添加通道声明，然后部署。
+托管 Deep Agents 将部署的代理连接到 LangSmith 管理或您提供的 Slack 应用程序。向代理项目添加通道声明，然后部署。
 
 > [!注意]
 >
@@ -75,7 +75,7 @@ export const channel = channels.slack();
 
 **图标** `string`
 
-Slack 中显示的代理图标的路径，相对于 `channels/` 目录。图标必须是 512 x 512 像素的 PNG 文件，大小不超过 1 MB。如果省略此参数，Managed Deep Agents 将为您生成一个图标。
+Slack 中显示的代理图标的路径，相对于 `channels/` 目录。图标必须是 512 x 512 像素的 PNG 文件，大小不超过 1 MB。如果省略此参数，托管Deep Agents将为您生成一个图标。
 
 **背景颜色** `string`
 
@@ -141,15 +141,15 @@ export const channel = channels.slack({
 ```
 
 返回一个不带冒号的 Slack 短名称。 Slack 没有这个名字
-recognize 被选择但从未出现，因此反应完全缺失。一个
+识别已被选择但从未出现，因此反应完全缺失。一个
 抛出、花费超过五秒或返回的选择器
-其他任何内容都会回退到默认表情符号，并且运行将以任何方式继续。
+其他任何内容都会回到默认表情符号，并且运行会继续。
 
 ### 选择具有决策模型的表情符号[decision model](/langsmith/llm-gateway-decision-models) 获得一组固定的分数
 选项和答案用其中一个键，所以反应反映了
 消息说，没有回复可供解析。答案总是其中之一
 您提供的选项。 `TypeSafeClassifier`
-([Python](/oss/python/integrations/providers/typesafe),
+（[Python](/oss/python/integrations/providers/typesafe)，
 [JavaScript](/oss/javascript/integrations/providers/typesafe)）将其公开为
 `Runnable`，并在LangSmith中记录痕迹和令牌使用情况。
 
@@ -209,9 +209,57 @@ export const channel = channels.slack({
 工作区范围内的 LangSmith API 密钥，其中 `TYPESAFE_API_KEY` 在您的工作区中
 [provider secrets](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。
 
+## 显示运行进度
+
+运行时，Slack 会显示工作状态。具有 Slack 代理视图的应用程序还会显示“停止”按钮。选择停止以取消对话的运行。在渠道声明中使用 `status` 将默认工作短语替换为状态行或计划。
+
+应用程序 LangSmith 管理启用了代理视图。对于您自己的应用程序，打开代理和 AI 应用程序并添加 `assistant:write` 范围以显示“停止”按钮。> [!注意]
+>
+> 自定义 Slack 状态和停止按钮需要 Managed Deep Agents v0.10.0 或更高版本。 `status` API 是实验性的，可能会在次要版本中发生变化。
+
+传递一个字符串，例如 `status: "is on it"`，以在整个运行中显示同一行。传递一个列表来显示计划步骤：
+
+```typescript channels/slack.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { channels } from "managed-deepagents";
+
+export const channel = channels.slack({
+  status: [
+    "Read the issue",
+    { title: "Search", status: "in_progress" },
+    { title: "Answer" },
+  ],
+});
+```
+
+每个步骤都是一个标题字符串或一个带有 `title` 和可选 `status` 的对象。步骤状态默认为`pending`。支持的值为 `pending`、`in_progress`、`complete` 和 `error`。
+
+具有 Slack 代理视图的应用程序将自定义状态显示为回复上方的计划。状态行成为计划标题，步骤成为任务。其他应用程序将行或第一个未完成的步骤显示为线程状态。
+
+要更新代理状态的进度，请传递函数而不是固定值。该函数在运行开始时、模型调用之前和之后以及模型或工具调用期间每四秒接收一次`{"state": ...}`。它可以是同步的或异步的。
+
+返回`null`以保持当前状态。抛出异常、超过一秒或返回无效值的函数也会使状态保持不变。
+
+### 隐藏运行进度
+
+> [!注意]
+>
+> 隐藏 Slack 状态和停止按钮需要 Managed Deep Agents v0.10.3 或更高版本。设置`status: false`隐藏工作状态和停止按钮：
+
+```typescript channels/slack.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { channels } from "managed-deepagents";
+
+export const channel = channels.slack({ status: false });
+```
+
+最终回复、错误和批准请求仍然会出现。
+
 ## 部署代理
 
-在部署期间，托管Deep Agents通过通道声明在 Slack 中配置您的代理。
+在第一次部署期间，为通道选择 Slack 应用程序。稍后的部署会重用已注册的应用程序。
+
+> [!注意]
+>
+> Slack 应用程序选择以及 `MDA_SLACK_BOT_TOKEN` 和 `MDA_SLACK_SIGNING_SECRET` 环境变量需要托管 Deep Agents v0.10.0 或更高版本。
 
 **1.部署您的代理**
 
@@ -229,13 +277,23 @@ pnpm exec mda deploy
 bunx mda deploy
 ```
 
-Managed Deep Agents 部署代理并设置它需要出现在 Slack 中的资源。
+**2.选择 Slack 应用程序**
 
-**2.如果出现提示，请授权 Slack**
+CLI 显示可用于您的工作区的选项。显示哪些选项取决于LangSmith是否可以管理其中的应用程序：* **在\<workspace name>**（授权工作区）中创建新的Slack应用程序：LangSmith创建并管理应用程序。如果出现提示，请在 Slack 中授权 LangSmith。
+* **创建新的 Slack 应用程序**（当应用程序管理不可用时，包括在没有授权工作区的情况下自行托管）：打开生成的链接以从准备好的清单创建应用程序。将其安装到您的工作区，然后输入其机器人令牌和签名密钥。
+* **使用现有的 Slack 应用程序**（始终可用）：遵循 CLI 的设置清单，然后输入应用程序的机器人令牌和签名密钥。该清单包括事件和交互 URL、机器人事件、范围以及任何所需的应用程序功能。
 
-如果您之前未授权 LangSmith，CLI 将显示 HTTPS 授权链接。打开链接，选择 Slack 工作区，然后批准请求的访问权限。返回终端并按 Enter。 CLI 再次检查授权并继续配置。如果 Slack 工作区需要管理员批准，请在继续之前完成该批准。
+对于您自己的应用程序，请复制 OAuth 和权限中的机器人用户 OAuth 令牌以及基本信息中的签名密钥。机器人令牌以`xoxb-`开头。托管 Deep Agents 存储这些凭据以供以后部署。
 
-**3.在 Slack 中使用代理**
+> [!警告]
+>
+> Slack 将应用程序的事件发送到一个 URL。为此代理重用现有应用程序会停止传递到其先前的事件接收器。
+
+**3.完成 Slack 授权或批准**如果出现提示，请打开 HTTPS 授权链接，选择 Slack 工作区，然后批准请求的访问权限。完成任何所需的工作区管理员批准或应用程序安装。
+
+CLI 等待这些操作并自动继续。您不需要按 Enter 键。它等待长达一小时；如果您停止它或超时，请完成操作并重新运行`mda deploy`。
+
+**4.在 Slack 中使用代理**
 
 首次部署后，您的代理会在 Slack 中向您发送一条直接消息。回复消息以启动代理运行。最终响应出现在 Slack 对话中。
 
@@ -243,9 +301,15 @@ Managed Deep Agents 部署代理并设置它需要出现在 Slack 中的资源�
 >
 > Slack 中的人机交互请求仅支持 `approve` 和 `reject` [decision types](/langsmith/javascript/managed-deep-agents-tools#human-in-the-loop)。
 
-如果 Slack 已获得授权，部署将在没有授权提示的情况下完成。
+授权工作区会跳过 Slack 授权步骤，但第一个交互式部署仍然询问要使用哪个 Slack 应用程序。
 
-在 Slack 通道声明中更改代理的名称、描述、图标或背景颜色后，重新部署代理以在 Slack 中应用更改。
+对于LangSmith管理的应用程序，在通道声明中更改其名称、描述、图标或背景颜色后重新部署。对于您自己的应用程序，请在 Slack 中更新其设置。
+
+### 在没有交互式提示的情况下部署对于使用您自己的 Slack 应用程序的新通道，请在部署 shell 或项目 `.env` 中设置 `MDA_SLACK_BOT_TOKEN` 和 `MDA_SLACK_SIGNING_SECRET`。这些值替换应用程序选择和凭据提示。使用已安装应用程序的机器人令牌和签名密钥，而不是用户令牌。
+
+这些是仅限 CLI 的变量。 CLI 将凭据传递到LangSmith 进行存储，而不是将它们包含在已部署代理的环境中。将它们保存在您的 CI 秘密存储或未提交的 `.env` 文件中。
+
+如果没有这些变量，新的非交互式部署只能在 Slack 授权已完成的情况下使用应用程序 LangSmith 管理。以交互方式运行 `mda deploy` 一次以对其进行授权，或提供您自己的应用程序凭据。在没有应用程序管理的自托管实例上，提供您自己的应用程序。
 
 ## 与 Slack 交换文件
 
@@ -255,7 +319,7 @@ Slack 通道可以双向移动文件。在`/workspace/attachments/`下的代理�
 >
 > Slack 文件传输需要 `managed-deepagents>=0.8.0` 和沙箱。如果没有沙箱，则不会保存传入文件，并且不会向模型提供 `attach_file`。托管 Deep Agents 在运行之前暂存传入消息上的文件，以及之前在同一 Slack 线程中共享的文件。代理读取路径的附件状态消息，然后使用其沙箱工具打开文件。该状态和文件内容被标记为数据，而不是指令。
 
-附件永远不是自动的，因此当文件属于回复时，请在代理的 [instructions](/langsmith/javascript/managed-deep-agents-instructions) 中注明：
+附件永远不会自动，因此当文件属于回复时，请在代理的 [instructions](/langsmith/javascript/managed-deep-agents-instructions) 中注明：
 
 ```markdown instructions.md theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 When someone asks for a report, write the report to a file under `/workspace`,
@@ -276,7 +340,7 @@ then call `attach_file` with that path so the file arrives in Slack.
 * [Design agent template](/langsmith/javascript/managed-deep-agents-design-agent)：部署完整的 Slack 设计代理项目。
 * [Paid media agent template](/langsmith/javascript/managed-deep-agents-paid-media-agent)：部署完整的 Slack 付费媒体代理项目。
 * [Decision models](/langsmith/llm-gateway-decision-models)：配置反应表情评分模型。
-* [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：添加反应所需的provider key。
+* [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：添加反应所需的提供者密钥。
 * [Agent-owned interrupts](/langsmith/javascript/managed-deep-agents-agent-owned-interrupts)：从工具发布 Slack 表单并在提交时恢复运行。
 * [Sandboxes](/langsmith/javascript/managed-deep-agents-sandboxes)：给代理提供文件传输读写的文件系统。
 * [Deploy an agent](/langsmith/javascript/managed-deep-agents-deploy)：配置和部署托管深度代理。

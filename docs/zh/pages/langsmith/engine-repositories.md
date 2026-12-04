@@ -28,7 +28,7 @@
 
 > [!注意]
 >
-> 对于企业托管用户，连接组织拥有的存储库。 GitHub 不允许将此应用程序安装在托管用户的个人帐户上。请参阅 [Enterprise Managed Users](/langsmith/engine-self-hosted-github#enterprise-managed-users) 了解 GitHub.com 和 `ghe.com` 的要求。
+> 对于企业托管用户，连接组织拥有的存储库。 GitHub 不允许将此应用程序安装在托管用户的个人帐户上。有关 GitHub.com 和 `ghe.com` 的要求，请参阅[Enterprise Managed Users](/langsmith/engine-self-hosted-github#enterprise-managed-users)。
 
 对于修复，存储库必须允许引擎的分支和 PR。在测试修复之前查看[Repository policies](#repository-policies)。连接 GitHub 存储库：
 
@@ -46,7 +46,7 @@
 * **分支**：选择引擎应读取并用作修复基础的分支。将其留空以使用存储库的默认分支。
 * **子文件夹**：可以选择将引擎集中在包含代理的存储库部分。此设置不限制 GitHub 应用程序的存储库访问。
 
-引擎在连接的存储库中创建修复分支，并针对选定的基本分支打开拉取请求。在 LangSmith v0.17 中，拉取请求作为草稿打开。通过通常的 GitHub 流程查看并合并这些拉取请求。引擎不会为您合并它们。
+引擎在连接的存储库中创建修复分支，并针对选定的基础分支打开拉取请求。在 LangSmith v0.17 中，拉取请求作为草稿打开。通过通常的 GitHub 流程查看并合并这些拉取请求。引擎不会为您合并它们。
 
 #### 连接另一个组织或帐户
 
@@ -85,9 +85,9 @@
 | GitHub 未配置，或 GitHub 打开前连接失败 |在自托管 LangSmith 上，请让您的运营商检查 [deployment configuration](/langsmith/engine-self-hosted-github#configure-langsmith)。 |
 |您的组织不是安装目标 |确认您的 GitHub 角色、组织审批政策和应用程序的可见性。私人应用程序只能安装在其所属的帐户上。 |
 |您的管理用户帐户不是安装目标 |使用组织拥有的存储库。个人托管用户存储库无法使用此集成。 |
-| App已安装，但LangSmith无连接 |在 LangSmith 中启动 **连接 GitHub**，包括在管理员批准安装之后或您直接从 GitHub 安装之后。在自托管 LangSmith 上，如果授权未完成，请让您的运营商[check setup](/langsmith/engine-self-hosted-github#troubleshoot-setup)。 ||缺少安装或存储库 |检查您授权的 GitHub 帐户、应用程序选择的存储库以及安装是否连接到此 LangSmith 工作区。出现提示时完成组织的 SSO 授权。 |
+| App已安装，但LangSmith无连接 |在LangSmith中启动**连接 GitHub**，包括在管理员批准安装之后或您直接从 GitHub 安装之后。在自托管 LangSmith 上，如果授权未完成，请让您的运营商[check setup](/langsmith/engine-self-hosted-github#troubleshoot-setup)。 ||缺少安装或存储库 |检查您授权的 GitHub 帐户、应用程序选择的存储库以及安装是否连接到此 LangSmith 工作区。出现提示时完成组织的 SSO 授权。 |
 |授权成功，但无法读取仓库 |检查应用程序的存储库访问权限。在自托管 LangSmith 上，还请您的运营商检查 [GitHub API and sandbox network access](/langsmith/engine-self-hosted-github#allow-network-access)。浏览器登录不会测试这些连接。 |
-|无法推送修复|检查适用于新修复分支的规则，包括签名提交要求、分支限制和预接收挂钩。参见[Repository policies](#repository-policies)。 |
+|无法推送修复 |检查适用于新修复分支的规则，包括签名提交要求、分支限制和预接收挂钩。参见[Repository policies](#repository-policies)。 |
 
 ＃＃ GitLab
 
@@ -103,7 +103,7 @@
 
 * **版本**：GitLab.com，或运行 GitLab 16.10 或更高版本的自我管理实例。 LangSmith 使用 GitLab 的 token 自旋转 API 更新 token，这是早期版本所没有的。
 * **URL**：端口 443 上的 HTTPS，无路径。不支持安装在相对 URL 根目录下的 GitLab，例如 `https://example.com/gitlab`。
-* **网络访问**：LangSmith 通过互联网到达 GitLab，并拒绝解析为私有 IP 地址的 GitLab URL。该实例还必须能够将 webhook 传递到 LangSmith。在 BYOC 上，这些请求从您的数据平面发出，并且 Webhook 转到数据平面的 LangSmith URL。在自托管 LangSmith 上，请参阅 [Self-hosted network access](#self-hosted-network-access)。
+* **网络访问**：LangSmith 通过互联网到达 GitLab，并拒绝解析为私有 IP 地址的 GitLab URL。该实例还必须能够将 Webhook 传递到 LangSmith。在 BYOC 上，这些请求从您的数据平面发出，并且 Webhook 转到数据平面的 LangSmith URL。在自托管 LangSmith 上，请参阅 [Self-hosted network access](#self-hosted-network-access)。
 
 #### 自托管网络访问
 
@@ -208,7 +208,7 @@ GitLab 将 Webhook 传送到 **连接运行状况** 下显示的 **Webhook URL**
 * **修复验证**：[Validating fixes with preview deployments](/langsmith/engine-fix-validation) 需要 GitHub 存储库。
 * **红队**：[Red Teaming](/langsmith/engine-red-teaming) 仅使用具有只读凭据的 GitHub 存储库运行。 GitLab 访问令牌不能仅限于读取访问，因此红队永远不会收到令牌。
 * **由其他工具打开的合并请求**：引擎不会链接在引擎外部打开的合并请求，包括由[coding agent mentioned in Slack](/langsmith/engine-notifications#mention-a-coding-agent)打开的合并请求。
-* **线性**：引擎不跟踪链接到 [Linear issue](/langsmith/engine-issues#create-a-linear-issue) 的合并请求。
+* **线性**：引擎不跟踪链接到 [Linear issue](/langsmith/engine-recommendations#create-a-linear-issue) 的合并请求。
 
 #### GitLab 故障排除|症状|检查什么 |
 | - | - |
@@ -216,13 +216,13 @@ GitLab 将 Webhook 传送到 **连接运行状况** 下显示的 **Webhook URL**
 |连接失败并显示“GitLab 拒绝了访问令牌” |令牌错误、过期或已撤销。创建一个新令牌。 |
 |连接失败并显示“访问令牌需要 api 范围” |创建一个具有 `api` 范围的令牌。 |
 |连接失败并显示“LangSmith 需要 GitLab 16.10 或更高版本” |升级 GitLab 实例。 |
-|连接失败并显示“无法到达 GitLab” |检查网址。该实例必须可通过端口 443 上的 HTTPS 通过公共 IP 地址从 Internet 访问。 |
+|连接失败并显示“无法到达 GitLab” |检查网址。该实例必须可以通过端口 443 上的 HTTPS 通过公共 IP 地址从互联网访问。 |
 |连接失败并显示“无法保存 GitLab 连接” | GitLab 轮换了令牌，但LangSmith 无法存储新令牌，因此您粘贴的令牌不再有效。创建一个新令牌并再次连接。 |
 | GitLab 设置页面显示 **GitLab 拒绝了访问令牌** |令牌已被撤销或过期，或者续订未完成。创建一个新令牌，单击“**编辑连接**”，然后保存。 || GitLab 设置页面显示**令牌续订失败** | GitLab 拒绝了预定的续订。横幅显示了 GitLab 的原因。当前令牌将继续有效直至过期，并且LangSmith重试续订。 |
 |选择器中缺少一个项目 |检查 GitLab 帐户是否至少在项目中具有 **开发人员** 角色，如果选择器显示前 20 个匹配项，则优化搜索。 |
 |项目行显示一个警告图标，其工具提示要求**开发人员**角色 |至少为 GitLab 帐户授予项目的 **开发人员** 角色。在此之前，引擎运行将跳过该项目。 |
 |项目行显示一个警告图标，其工具提示显示合并的修复程序无法解决问题 |工具提示给出了原因，例如缺少 **Maintainer** 角色、合并请求事件已关闭或 GitLab 无法访问 **Webhook URL**。如果 GitLab 在交付失败后禁用了 Webhook，请在项目的 Webhook 设置中重新启用它。参见[Complete issues on merge](#complete-issues-on-merge)。 |
-|引擎设置显示 **引擎无法访问 GitLab** |工作区的 GitLab 连接有问题。单击 **打开 GitLab 设置** 以查看它。 ||无法推送修复|检查新修复分支的分支保护和推送规则。参见[Project policies](#project-policies)。 |
+|引擎设置显示 **引擎无法访问 GitLab** |工作区的 GitLab 连接有问题。单击 **打开 GitLab 设置** 以查看它。 ||无法推送修复 |检查新修复分支的分支保护和推送规则。参见[Project policies](#project-policies)。 |
 
 ## 自托管LangSmith
 

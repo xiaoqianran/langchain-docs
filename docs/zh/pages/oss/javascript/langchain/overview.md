@@ -10,13 +10,17 @@ LangChain 提供 create_agent：一个最小的、高度可配置的代理工具
 >
 > **LangChain 与 LangGraph 与 Deep Agents**
 >
-> 当您想要运行生产代理而无需管理基础设施时，请从 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 开始使用包含电池的工具（上下文压缩、虚拟文件系统、子代理）。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/javascript/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。 Deep Agents 构建于 LangChain [agents](/oss/javascript/langchain/agents/) 之上，您也可以直接使用。
+> 当您想要运行生产代理而无需管理基础设施时，请从 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 开始使用包含电池的工具（上下文压缩、虚拟文件系统、子代理）。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/javascript/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。 Deep Agents 是在 LangChain [agents](/oss/javascript/langchain/agents/) 的基础上构建的，您也可以直接使用。
 >
 > 使用 [LangChain](/oss/javascript/langchain/agents) (`create_agent`) 打造高度可定制的线束，轻松根据您的用例和数据进行定制。
 >
 > 使用我们的低级编排框架[LangGraph](/oss/javascript/langgraph/overview)来满足结合确定性和代理工作流程的高级需求。
 >
 > 使用 [LangSmith](/langsmith/observability) 跟踪、调试和评估使用任何这些框架构建的代理。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
+
+> [!提示]
+>
+> [⟦T11⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 创建代理
 
@@ -272,9 +276,9 @@ console.log(
     messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
   })
 );
-```
+```请参阅 [Installation instructions](/oss/javascript/langchain/install) 和 [Quickstart guide](/oss/javascript/langchain/quickstart) 开始使用 LangChain 构建您自己的代理和应用程序。
 
-请参阅 [Installation instructions](/oss/javascript/langchain/install) 和 [Quickstart guide](/oss/javascript/langchain/quickstart) 开始使用 LangChain 构建您自己的代理和应用程序。> [!提示]
+> [!提示]
 >
 > 使用 [LangSmith](/langsmith/observability) 跟踪请求、调试代理行为并评估输出。设置 `LANGSMITH_TRACING=true` 和您的 API 密钥即可开始。
 
@@ -288,7 +292,7 @@ console.log(
 >
 > 从 `create_agent` 作为最小的工具开始，并通过中间件逐步添加功能。仅编写您的用例所需的内容，从护栏和重试到路由和自定义工具策略。
 
-> [卡][Built on top of LangGraph](/oss/javascript/langgraph/overview)
+> [卡片][Built on top of LangGraph](/oss/javascript/langgraph/overview)
 >
 > LangChain 的代理构建在 LangGraph 之上。这使我们能够利用 LangGraph 的持久执行、人机交互支持、持久性等。
 

@@ -6,7 +6,7 @@
 
 为LangChain代理添加长期记忆，以跨对话和会话存储和调用数据
 
-长期记忆可让您的客服人员存储和回忆不同对话和会话中的信息。
+长期记忆让您的座席能够存储和回忆不同对话和会话中的信息。
 与仅限于单个线程的[short-term memory](/oss/javascript/langchain/short-term-memory)不同，长期记忆跨线程持续存在并且可以随时调用。
 
 长期记忆建立在[LangGraph stores](/oss/javascript/langgraph/stores)之上，它将数据保存为按命名空间和键组织的 JSON 文档。
@@ -780,7 +780,7 @@ LangGraph 将长期记忆作为 JSON 文档存储在 [store](/oss/javascript/lan
 >  */
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/a91c3b68-a1a6-47e6-bfe3-1babfa602975/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/15373551-5f38-42af-a11e-d2a942b98aee/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -1101,7 +1101,7 @@ LangGraph 将长期记忆作为 JSON 文档存储在 [store](/oss/javascript/lan
 > );
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/1fe07645-de57-48be-af24-f0f4b67c7cb8/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/cd6f5d14-3c7e-4359-892b-facf5876e035/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -1508,7 +1508,7 @@ LangGraph 将长期记忆作为 JSON 文档存储在 [store](/oss/javascript/lan
 > console.log(result?.value); // Output: { name: "John Smith" }
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/bba88277-4988-407b-a033-3068326a96da/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/57ea7f1e-16be-4d24-a31e-613041f6b86e/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -1822,7 +1822,7 @@ LangGraph 将长期记忆作为 JSON 文档存储在 [store](/oss/javascript/lan
 > console.log(result?.value);
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/2e0429e5-831f-4ecc-93ca-231f8c95b52a/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/580130cd-1cd8-486f-a904-aae65fdc579f/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 

@@ -22,7 +22,7 @@ LangSmith 包括三个内置舰队角色。每个角色都包含其之前的角�
 * **舰队生成器**：还创建、编辑、共享和删除代理和技能。看不到痕迹。
 * **队列管理员**：还管理使用限制、集成、MCP 服务器、OAuth 提供程序和工作区机密。可以读取每条轨迹并更改工作区设置。
 
-要查看每个角色的确切权限，请转至 **设置 > 角色** 或查看 [Fleet roles](/langsmith/rbac#fleet-roles)。要构建您自己的角色，请参阅[Configure a Fleet role](#configure-a-fleet-role)。
+要查看每个角色的确切权限，请转至 **设置 > 组织 > 角色 (RBAC)** 或参阅 [Fleet roles](/langsmith/rbac#fleet-roles)。要构建您自己的角色，请参阅[Configure a Fleet role](#configure-a-fleet-role)。
 
 ### 配置舰队角色
 
@@ -42,7 +42,7 @@ LangSmith 包括三个内置舰队角色。每个角色都包含其之前的角�
 
 * **查看队列使用情况和限制**：添加`fleet:read-admin-config`以查看使用报告和使用限制。
 * **管理车队限制**：添加`fleet:write-admin-config`以创建、更新和删除使用限制。授予两个队列管理员查看和管理限制的权限。
-* **管理工作区设置**：在 **设置** 中添加用于工作区设置、集成访问控制和 OAuth 提供程序管理的 `workspaces:manage`。
+* **管理工作区设置**：为工作区设置添加`workspaces:settings:manage`。添加 `workspaces:integrations:manage` 以进行集成访问控制。广泛的`workspaces:manage`拨款仍然支持这些行动。
 
 欲了解更多信息，请参阅[Workspace administration](/langsmith/fleet/workspace-admin)。
 
@@ -62,7 +62,7 @@ Fleet 在两个维度上对每个代理提供精细控制：**谁可以访问**�
 
 完全自托管的 LangSmith v0.17 安装可通过部署标志启用基于角色的队列访问控制 (RBAC)。云和混合 (BYOC) 部署不需要此步骤。
 
-在 v0.18 或更高版本中，Fleet RBAC 始终开启，不需要这些步骤。当您升级到 v0.18 时，自定义角色将获得舰队代理和技能权限，以匹配他们已有的提示权限。检查您的舰队用户持有的自定义角色是否也具有 [Configure a Fleet role](#configure-a-fleet-role) 中的其他权限。
+在 v0.18 或更高版本中，Fleet RBAC 始终处于开启状态，不需要这些步骤。当您升级到 v0.18 时，自定义角色将获得舰队代理和技能权限，以匹配他们已有的提示权限。检查您的舰队用户持有的自定义角色是否也具有 [Configure a Fleet role](#configure-a-fleet-role) 中的其他权限。
 
 > [!注意]
 >
@@ -107,27 +107,27 @@ Fleet 提供两种凭证模型来控制代理如何使用外部工具进行身�
 
 ### 基于角色的权限
 
-基于角色的访问控制 (RBAC) 根据用户的角色授予或拒绝对工作区中所有 MCP 服务器和集成的访问权限。在 **设置 > 角色** 中配置角色。
+基于角色的访问控制 (RBAC) 根据用户的角色授予或拒绝对工作区中所有 MCP 服务器和集成的访问权限。在 **设置 > 组织 > 角色 (RBAC)** 中配置角色。
 
 以下权限可用于 MCP 服务器和集成：
 
-|许可 |描述 |
+|许可|描述 |
 | - | - |
 | `mcp-servers:read` |发现并列出 MCP 服务器和集成 |
 | `mcp-servers:invoke` |从 MCP 服务器和集成执行工具 |
 | `mcp-servers:create` |创建新的 MCP 服务器配置 |
 | `mcp-servers:update` |修改MCP服务器配置|
-| `mcp-servers:delete` |删除 MCP 服务器配置 |
-
-> [!注意]
+| `mcp-servers:delete` |删除 MCP 服务器配置 |> [!注意]
 >
-> 具有 `mcp-servers:read` 和 `mcp-servers:invoke` 的角色可以查看和使用工作区中的所有 MCP 服务器和集成。有关 RBAC 的更多信息，请参阅[Role-based access control](/langsmith/rbac)。
+> 具有 `mcp-servers:read` 和 `mcp-servers:invoke` 的角色可以查看和使用工作区中的所有 MCP 服务器和集成。
+
+有关 RBAC 的更多信息，请参阅[Role-based access control](/langsmith/rbac)。
 
 #### 创建具有工具权限的角色
 
 **1.打开角色设置**
 
-导航到 **设置 > 角色**，然后单击 **创建角色**。
+导航到 **设置 > 组织 > 角色 (RBAC)**，然后单击 **创建角色**。
 
 **2.配置 MCP 服务器权限**
 
@@ -139,7 +139,7 @@ Fleet 提供两种凭证模型来控制代理如何使用外部工具进行身�
 
 ### 基于属性的访问控制
 
-基于属性的访问控制 (ABAC) 在 RBAC 之上添加了资源级粒度。管理员可以标记单个 MCP 服务器或集成，并创建基于这些标记授予或限制访问权限的策略。
+基于属性的访问控制 (ABAC) 在 RBAC 之上添加了资源级粒度。管理员可以标记各个 MCP 服务器或集成，并创建基于这些标签授予或限制访问权限的策略。
 
 ABAC 使用两种工具资源类型：
 
@@ -160,7 +160,7 @@ ABAC 使用两种工具资源类型：
 
 > [!注意]
 >
-> 访问控制页面仅对管理员用户可见（需要 `workspaces:manage` 权限）。
+> 访问控制页面需要`workspaces:integrations:manage`或`workspaces:manage`。
 
 ### 政策评估顺序
 
@@ -183,7 +183,7 @@ Workspace policy gate → ABAC deny → RBAC → ABAC allow
 3. **RBAC**：如果用户的角色授予所需的权限，则允许访问（除非需要步骤 4）。
 4. **ABAC 允许**：如果 RBAC 不授予访问权限，则允许策略仍然可以授予特定标记资源的访问权限。
 
-## 可观察性和审计追踪
+## 可观察性和审计跟踪
 
 Fleet 中的代理操作以结构化[LangSmith trace](/langsmith/observability) 的形式捕获，包括工具调用、决策和输出。您可以检查、搜索和导出跟踪。
 

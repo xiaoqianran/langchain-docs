@@ -4,12 +4,12 @@
 
 # 管理您帐户中的账单
 
-This page describes how to manage billing for your LangSmith organization:
+本页面介绍如何管理您的 LangSmith 组织的账单：
 
 * [Set up billing for your account](#set-up-billing-for-your-account)：完成 Developer 和 Plus 计划的计费设置流程，包括旧帐户的特殊说明。
 * [Track contract usage (Enterprise)](#track-contract-usage-enterprise)：查看预付费合约消费。
 * [Update your information](#update-your-information-paid-plans-only)：修改您组织的发票电子邮件地址、业务信息和税号。
-* [Enforce spend limits](#enforce-spend-limits): Learn how to manage your spend through usage limits and data retention.
+* [Enforce spend limits](#enforce-spend-limits)：了解如何通过使用限制和数据保留来管理您的支出。
 * [LangSmith Agent Server billing](#langsmith-deployment-billing)：了解部署费用，比较规模和每小时成本，降低部署成本。
 
 ## 为您的帐户设置账单
@@ -103,7 +103,7 @@ LangSmith 根据[workspace](/langsmith/administration-overview#workspaces) 测�
 
 > [!注意]
 >
-> 对于**仅具有多个工作空间**的组织：为简单起见，LangSmith 将免费跟踪纳入**仅第一个工作空间**的成本计算中。实际上，任何工作空间都可以“消耗”免费跟踪。因此，虽然多工作空间组织的工作区级别支出限制是近似值，但组织级别支出限制是绝对的。
+> 对于**仅具有多个工作空间**的组织：为简单起见，LangSmith 将免费跟踪纳入**仅第一个工作空间**的成本计算中。实际上，任何工作空间都可以“消耗”免费跟踪。因此，尽管多工作空间组织的工作区级别支出限制是近似值，但组织级别支出限制是绝对的。
 
 ### 配置跟踪层分布
 
@@ -115,7 +115,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 > [!注意]
 >
-> 一旦达到延长的数据保留限制，可能会导致跟踪以外的功能停止工作。如果您打算使用此功能，请阅读有关其[functionality and side effects](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)的更多信息。
+> 延长的数据保留限制一旦达到，可能会导致跟踪以外的功能停止工作。如果您打算使用此功能，请阅读有关其[functionality and side effects](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)的更多信息。
 
 ### 管理痕迹的其他方法
 
@@ -127,7 +127,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 您可以单独为每个[agent environment](/langsmith/agent-environments)设置默认保留层，选择基本或扩展。要为整个代理设置层，请在每个环境上设置它。要自定义延长的持续时间，请使用 [workspace-level configuration](/langsmith/data-purging-compliance#customize-extended-retention-policy)（仅限企业）。
 
-如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，新跟踪将使用基本保留，无论保存的环境默认值如何。当限制处于活动状态时，您无法将环境的默认设置从基本更改为扩展。
+如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则新跟踪将使用基本保留，无论保存的环境默认值如何。当限制处于活动状态时，您无法将环境的默认值从基本环境更改为扩展环境。
 
 要更改环境的默认保留：
 
@@ -141,7 +141,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 * 所有痕迹的 10%：用于一般分析或分析长期趋势。
 * 错误跟踪：彻底调查和调试问题。
-* 具有特定元数据的跟踪：用于特定功能或用户流的长期检查。
+* 具有特定元数据的跟踪：用于特定功能或用户流程的长期检查。
 
 要配置此：
 
@@ -241,7 +241,7 @@ flowchart LR
 
 GCP 中LangSmith 云上的专用数据库容量为：
 
-|数据库大小|产能 |每小时数据库成本|
+|数据库大小 |产能 |每小时数据库成本|
 | - | - | - |
 |小| 1 个 vCPU / 4 GiB | 0.277 路易斯安那州立大学 |
 |中等| 2 个 vCPU / 8 GiB | 0.554 路易斯安那州立大学 |
@@ -264,8 +264,8 @@ GCP 中LangSmith 云上的专用数据库容量为：
 部署费用基于每个部署请求的计算和数据库资源。要降低部署费用，请运行更少的部署，使用更小的规模，并缩小空闲部署的规模：* **使用无服务器且缩减时间较短**：无服务器部署在缩减时会停止计算费用。将**之后缩小**设置为`1 hour`，而不是默认的`1 week`。默认情况下，每周至少接收一次请求的部署永远不会缩小规模。无服务器部署具有冷启动并运行一个副本。无服务器尚不适用于 AWS 或 Azure 上的部署，也不适用于自托管和混合部署。
 * **在一个部署上运行多个代理**：费用适用于每个部署，而不是每个代理。 [Define multiple graphs](/langsmith/application-structure#define-multiple-graphs-in-one-deployment) 合二为一 `langgraph.json`，以便您的代理共享一组副本和一个数据库。这在 Dedicated 上节省了最多的时间，其中每个部署至少有 2 个 API 服务器副本、1 个队列工作线程和自己的数据库。
 * **使用有效的最小大小**：每个运行时副本和每个数据库均按其大小收费。在专用部署中，您可以单独设置计算大小和数据库大小。参见[Sizes](/langsmith/cloud-platform-features#sizes)。
-* **删除未使用的部署**：空闲的专用部署按其最小副本及其数据库收费。闲置的无服务器部署会被计费，直到其规模缩小为止。* **限制预览部署**：每个[preview deployment](/langsmith/preview-builds)都是一个单独的部署，并且像一次一样收费。降低**空闲 TTL** 和 **最大并发预览** 以限制运行预览部署的数量和时间。
-* **删除不需要的唤醒**：对缩小规模的无服务器部署的请求会再次启动它，包括自动运行状况检查。启用 [cron jobs](/langsmith/cron-jobs) 并安排运行，最多可在到期前 10 分钟启动部署。删除不需要的 cron 作业和运行状况检查。
+* **删除未使用的部署**：空闲的专用部署按其最小副本及其数据库收费。空闲的无服务器部署会被计费，直到其缩小规模为止。* **限制预览部署**：每个[preview deployment](/langsmith/preview-builds)都是一个单独的部署，并且像一次一样收费。降低**空闲 TTL** 和 **最大并发预览** 以限制运行预览部署的数量和时间。
+* **删除不需要的唤醒**：对缩小的无服务器部署的请求会再次启动它，包括自动运行状况检查。启用 [cron jobs](/langsmith/cron-jobs) 并安排运行，最多可在到期前 10 分钟启动部署。删除不需要的 cron 作业和运行状况检查。
 
 下图将三种专用部署与运行三个图表的一种专用部署进行了比较：
 
@@ -304,10 +304,10 @@ flowchart TB
 * **更短的缩减时间**：无服务器小型部署每个工作日、每月 22 天接收 2 小时的请求。
 * **多个图表**：三个代理在 GCP 上的专用小型部署上运行。
 
-|改变 |之前 |之后|
+|改变 |之前 |之后 |
 | - | - | - |
 |更短的缩减时间| `1 week`（默认）：720 小时正常运行时间，\~51.84 LSU 使用 | `1 hour`：\~66 小时的正常运行时间，\~4.75 LSU 使用量。节省约 47.09 LSU。 |
-|多个图表| 3 次部署：\~1,152 LSU | 1 个部署，包含 3 个图表：\~384 LSU。节省约 768 LSU。 |自动缩放会增加两种专用设置的运行时间成本。
+|多个图表 | 3 次部署：\~1,152 LSU | 1 个部署，包含 3 个图表：\~384 LSU。节省约 768 LSU。 |自动缩放会增加两种专用设置的运行时间成本。
 
 LangSmith 不支持创建部署后更改部署类型。要迁移到无服务器，请创建一个新的无服务器部署，并使用 [Agent Server API](/langsmith/server-api-ref) 从之前的部署复制数据。您还可以联系 [support](https://support.langchain.com) 寻求迁移帮助。
 

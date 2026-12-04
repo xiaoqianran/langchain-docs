@@ -33,8 +33,8 @@ The agent and the trace are unaffected. Only the evaluator stops producing score
 | [Evaluators page dashboard](#evaluators-page-dashboard) | **Evaluators** in the left sidebar | All workspace members |
 | [Evaluators table](#evaluators-table) (Spend, Spend Status) | **Evaluators** in the left sidebar | All workspace members |
 | [Environments & Datasets tab](#environments-%26-datasets-tab-on-an-evaluator) | Open an evaluator, **Environments & Datasets** | All workspace members |
-| [Organization default spend limit](#set-an-organization-default-spend-limit) | Organization **Settings** > **Usage Configuration** | `organization:manage` required to view and edit |
-| [Per-evaluator override](#override-the-default-for-an-attached-environment-or-dataset) | Edit evaluator > **Advanced** > **Spend limit** | All members can view, `organization:manage` required to edit |
+| [Organization default spend limit](#set-an-organization-default-spend-limit) | Organization **Settings** > **Usage Configuration** | `organization:read` to view; `organization:usage-controls:manage` to edit |
+| [Per-evaluator override](#override-the-default-for-an-attached-environment-or-dataset) | Edit evaluator > **Advanced** > **Spend limit** | All members can view, `organization:usage-controls:manage` required to edit |
 
 > [card] [Set your first limit](#set-an-organization-default-spend-limit)
 >
@@ -88,7 +88,7 @@ Organization admins set a single weekly cap that applies to every evaluator's at
 
 > [!NOTE]
 >
-> Setting and editing the organization default requires the `organization:manage`[permission](/langsmith/rbac).
+> Setting and editing the organization default requires the `organization:usage-controls:manage`[permission](/langsmith/rbac).
 
 1. Open organization **Settings** and navigate to **Usage Configuration**.
 2. For **Evaluator spend limit**, enter a USD amount. The unit is `/ week`. Leave blank for no limit.
@@ -111,7 +111,7 @@ Organization admins can override the default for a specific agent environment or
 
 The hint text below the field shows whether the current value is the organization default or a custom limit. To revert an override back to the organization default, click **Reset to organization default**.
 
-Members without `organization:manage` see the limit but cannot change it. The read-only view shows one of:
+Members without `organization:usage-controls:manage` see the limit but cannot change it. The read-only view shows one of:
 
 * `Unlimited / week (organization default)`
 * `$<amount> / week (organization default)`

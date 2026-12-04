@@ -6,7 +6,7 @@
 
 在 LangGraph 中配置每个节点的超时、重试、错误处理程序和恢复策略。
 
-当节点因缓慢的外部 API、瞬时网络错误或未处理的异常而发生故障时，LangGraph 为您提供三种可组合的响应机制：
+当节点因缓慢的外部 API、瞬态网络错误或未处理的异常而发生故障时，LangGraph 为您提供三种可组合的响应机制：
 
 * [**Retries**](#retries)：根据异常类型和退避设置自动重新运行失败的尝试
 * [**Timeouts**](#timeouts)：限制单次尝试可以运行的时间
@@ -59,9 +59,9 @@ const graph = new StateGraph(State)
   .compile();
 ```
 
-### 默认行为重试是可选的。仅当节点直接或通过使用 [⟦T34⟧](#graph-defaults) 配置了 `retryPolicy` 时，节点才会重试。一个空保单（`{}`）就足够了。如果没有策略，第一次失败就会结束尝试，并且 LangGraph 不会调用 `retryOn`。
+### 默认行为重试是可选的。仅当节点配置了 `retryPolicy` 时，节点才会重试，无论是直接重试还是通过使用 [⟦T34⟧](#graph-defaults) 的图形默认值重试。一个空保单（`{}`）就足够了。如果没有策略，第一次失败就会结束尝试，并且LangGraph不会调用`retryOn`。
 
-如果策略省略 `retryOn`，LangGraph 使用内置处理程序重试抛出的错误，但以下情况除外：
+如果策略省略 `retryOn`，则 LangGraph 使用内置处理程序重试抛出的错误，但以下情况除外：
 
 * 中止和取消错误：`error.name === "AbortError"`或`error.message`以`"Cancel"`或`"AbortError"`开头
 * `GraphValueError`，与 `error.name` 匹配
@@ -132,7 +132,7 @@ const graph = new StateGraph(State)
   .compile();
 ```
 
-`executionInfo`公开以下字段：|属性 |类型 |描述 |
+`executionInfo`公开以下字段：|属性|类型 |描述 |
 | - | - | - |
 | `nodeAttempt` | `number` |当前尝试次数（1-索引）。第一次尝试时为`1`，第一次重试时为`2`，等等 |
 | `nodeFirstAttemptTime` | `number \| undefined` |第一次尝试开始时的 Unix 时间戳（毫秒）。重试后保持不变。 |
@@ -314,9 +314,9 @@ const graph = new StateGraph(State)
 
 ### 节点超时错误
 
-当超时触发时，LangGraph会引发[⟦T119⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/NodeTimeoutError)，并带有关于哪个限制被击中的结构化上下文：
+当超时触发时，LangGraph会引发[⟦T119⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/NodeTimeoutError)，并带有有关达到哪个限制的结构化上下文：
 
-|属性 |类型 |描述 |
+|属性|类型 |描述 |
 | - | - | - |
 | `node` | `string` |执行超时的节点名称。 |
 | `elapsed` | `number` |在超时触发之前已经过去了几毫秒。 |
@@ -424,7 +424,7 @@ const myHandler = (state: typeof State.State, error: NodeError) => {
 
 [⟦T146⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/NodeError) 是一个具有两个字段的类：
 
-|属性 |类型 |描述 |
+|属性|类型 |描述 |
 | - | - | - |
 | `node` | `string` |执行失败的节点名称。 |
 | `error` | `Error` |失败节点抛出的异常。 |
@@ -507,7 +507,7 @@ const graph = new StateGraph(State)
 | - | - | - |
 |瞬态错误 |系统|节点上的[Retry policy](#retries) |
 |重试后可恢复的故障 |开发商 | [⟦T163⟧ / ⟦T164⟧](#error-handling)（传奇/补偿）|
-| LLM-可恢复错误|法学硕士 |将错误存储在状态中并使用 [⟦T165⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) | 路由返回
+| LLM-可恢复错误|法学硕士 |将错误存储在状态中并使用 [⟦T165⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) | 路由回来
 |用户可修复的错误 |人类 |使用 [⟦T166⟧](/oss/javascript/langgraph/interrupts) 暂停 |
 |意外错误 |开发商 |让异常冒泡并使运行失败 |
 
@@ -576,6 +576,10 @@ const sendReply: GraphNode<typeof EmailAgentState> = async (state) => {
   return state;
 };
 ```
+
+> [卡] [View example trace](https://smith.langchain.com/public/2e16cd35-4e8d-4f33-a316-41a257c81e40/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
 ## 图表默认值
 

@@ -19,7 +19,7 @@
 ＃＃ 内容|组织层面的运营 |工作区级操作 |
 | - | - |
 | **核心管理：** • [Organization settings](#organization-settings)：组织信息和配置 • [Workspaces](#workspaces)：工作区管理 • [Organization members](#organization-members)：成员管理 • [Roles and permissions](#roles-and-permissions)：自定义角色 | **核心资源：** • [Projects](#projects)：组织跟踪和运行 • [Runs](#runs)：单独执行跟踪 • [Datasets](#datasets)：用于评估的测试数据集 • [Examples](#examples)：单独数据集示例 • [Experiments](#experiments)：比较实验 |
-| **安全和身份验证：** • [SSO and authentication](#sso-and-authentication)​​：单点登录设置 • [SCIM](#scim)：身份配置 • [Access policies](#access-policies)：基于属性的访问控制 • [Organization user groups](#organization-user-groups)：用户组及其工作区访问 | **监控和分析：** • [Rules](#rules)：自动运行规则 • [Alerts](#alerts)：监控警报规则 • [Feedback](#feedback)：输出分数和标签 • [Annotation Queues](#annotation-queues)：人工审核队列 • [Charts](#charts)：自定义可视化 |
+| **安全和身份验证：** • [SSO and authentication](#sso-and-authentication)：单点登录设置 • [SCIM](#scim)：身份配置 • [Access policies](#access-policies)：基于属性的访问控制 • [Organization user groups](#organization-user-groups)：用户组及其工作区访问 | **监控和分析：** • [Rules](#rules)：自动运行规则 • [Alerts](#alerts)：监控警报规则 • [Feedback](#feedback)：输出分数和标签 • [Annotation Queues](#annotation-queues)：人工审核队列 • [Charts](#charts)：自定义可视化 |
 | **计费和帐户：** • [Billing and payments](#billing-and-payments)：订阅管理 • [API keys](#api-keys)：组织级别密钥 | **开发和配置：** • [Prompts](#prompts)：提示模板（LangChain 中心） • [Custom apps](#custom-apps)：用户编写的迷你 Web 应用程序 • [Deployments](#deployments)：部署配置 • [MCP Servers](#mcp-servers)：模型上下文协议服务器 • [Fleet](#fleet)：队列管理操作 • [LLM Gateway](#llm-gateway)：网关请求 || **分析：** • [Charts and dashboards](#organization-charts-and-dashboards)：组织级别可视化 • [Usage and analytics](#usage-and-analytics)：使用情况跟踪和 TTL 设置 | **工作区管理：** • [Model price map](#model-price-map)：每个代币模型价格 • [Workspace settings](#workspace-settings-and-management)：成员、设置 • [Workspace user groups](#workspace-user-groups)：此工作区的用户组成员和策略 • [Tags](#tags)：元数据标记系统 • [Bulk Exports](#bulk-exports)：数据导出操作 |
 
 **附加信息：**
@@ -32,25 +32,30 @@
 * ✓ **允许**：具有此角色的用户可以执行此操作
 * ✗ **不允许**：具有此角色的用户无法执行此操作
 * ⚠ **部分**：用户具有有限的访问权限（请参阅注释）
+* **`+`**：需要列出的所有权限。 **或**：接受任一许可。
 
-## 组织级运营
+角色列描述内置角色。自定义角色取决于其明确的授予。工作空间补助金适用于目标工作空间；组织补助金适用于组织。
+
+在自托管 LangSmith 上，此页面上的特定于操作的管理权限需要 Helm 图表版本 0.18.0 或更高版本。早期版本需要广泛的 `organization:manage` 和 `workspaces:manage` 拨款。详情请参见[Understand permission behavior](/langsmith/rbac#understand-permission-behavior)。
+
+## 组织级运营> [!注意]
+>
+> 组织角色控制组织级别的操作。下面的列显示内置角色。在企业计划中，[custom organization roles](/langsmith/rbac#custom-roles) 授予选定的组织权限，但须遵守委派保障措施。他们不授予工作空间访问权限。
 
 > [!注意]
 >
-> 组织级操作由组织角色控制，与 RBAC 功能分开。在 [Role-based access control](/langsmith/rbac#organization-roles) 指南中了解更多信息。
-
-> [!注意]
->
-> [Organization Restricted](/langsmith/rbac#organization-restricted) 适用于用户和工作区范围的服务密钥。它只保存`organization:read-metadata`，因此它只能执行需要该权限的操作。它仅列出用户或密钥分配到的工作区。
+> [Organization Restricted](/langsmith/rbac#organization-restricted) 适用于用户和工作区范围的服务密钥。它包括`organization:read-metadata`和`organization:charts:read`，而不是一般组织读取访问权限。仪表板定义是可读的，但渲染需要访问源工作区资源。它仅列出用户或密钥分配到的工作区。
 
 ### 组织设置|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
 |查看组织信息 | ✓ | ✓ | ✓ | ✓ | ✓ | `organization:read-metadata` |
 |查看组织仪表板 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|更新组织信息 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|更新组织信息 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:settings:manage`（姓名和安全联系人；其他字段需要各自的权限）|
 |查看账单信息 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|查看公司信息 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|设置公司信息 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|查看公司信息 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:read` |
+|设置公司信息 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
+|更新共享、API 密钥过期、IP 或模型提供商策略 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:security-policy:manage` |
+|查看审核日志 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:audit-logs:read` |
 
 ### 工作区
 
@@ -59,65 +64,68 @@
 |运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
 |列出所有工作区 | ✓ | ✓ | ✓ | ✓ | ⚠ | `organization:read-metadata` |
-|创建工作区 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|创建工作区 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:workspaces:manage` |
 
 ### 组织成员|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |笔记|
 | - | :-: | :-: | :-: | :-: | :-: | - | - |
 |查看组织成员 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` | |
 |查看活跃的组织成员 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` | |
 |查看待定的组织成员 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` | |
-|邀请成员加入组织 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:manage` |组织操作员只能邀请组织用户和组织查看者 |
-|邀请会员（批量）| ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:manage` |组织操作员只能邀请组织用户和组织查看者 |
-|添加基本​​授权成员 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:manage` |组织操作员只能添加组织用户和组织查看者 |
-|删除组织成员 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:manage` |组织操作员无法删除组织管理员 |
-|更新组织成员角色 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:manage` |组织操作员只能修改组织用户和组织查看者 |
-|删除待定的组织成员 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:manage` |组织操作员无法删除待处理的组织管理员邀请 |
+|邀请成员加入组织 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:members:manage` |组织运营商无法邀请组织管理员；受限角色和特权工作区分配也需要访问控制权限
+|邀请会员（批量）| ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:members:manage` |组织运营商无法邀请组织管理员；受限角色和特权工作区分配也需要访问控制权限
+|添加基本​​授权成员 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:members:manage` |组织操作员无法添加组织管理员；受限角色和特权工作区分配也需要访问控制权限
+|删除组织成员 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:members:manage` |组织操作员无法删除组织管理员 |
+|更新组织成员角色 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:members:manage` 或 `organization:access-control:manage` |组织操作员无法修改组织管理员；受限角色需要访问控制权限||删除待定的组织成员 | ✓ | ⚠ | ✗ | ✗ | ✗ | `organization:members:manage` |组织操作员无法删除待处理的组织管理员邀请 |
 
-### 角色和权限|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
-| - | :-: | :-: | :-: | :-: | :-: | - |
-|列出组织角色 | ✓ | ✓ | ✓ | ✓ | ✓ | `organization:read-metadata` |
-|列出可用权限 | ✓ | ✓ | ✓ | ✓ | ✓ |不适用（用户级）|
-|创建自定义角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|更新自定义角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|删除自定义角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+### 角色和权限
 
-### SSO 和身份验证
+自定义角色可以具有组织或工作区范围。这两个范围都是在组织内定义的。有关创建、分配和权限限制，请参阅[Custom roles](/langsmith/rbac#custom-roles)。
 
 |运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
+|列出组织角色 | ✓ | ✓ | ✓ | ✓ | ✓ | `organization:read-metadata` |
+|列出可用权限 | ✓ | ✓ | ✓ | ✓ | ✓ |不适用（用户级）|
+|创建自定义角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:access-control:manage` |
+|更新自定义角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:access-control:manage` |
+|删除自定义角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:access-control:manage` |
+
+### SSO 和身份验证|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
+| - | :-: | :-: | :-: | :-: | :-: | - |
 |查看 SSO 设置 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
 |创建 SSO 设置 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:authentication:manage` + `organization:access-control:manage` |
-|更新 SSO 设置 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:authentication:manage` |
+|更新 SSO 设置 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:authentication:manage`；角色默认值和组映射也需要 `organization:access-control:manage` |
 |删除 SSO 设置 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:authentication:manage` |
 |查看登录方式 | ✓ | ✓ | ✓ | ✓ | ✓ | `organization:read-metadata` |
-|更新允许的登录方式 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|更新允许的登录方式 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:authentication:manage` |
 |设置默认 SSO 规定 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:authentication:manage` |
 
 ### SCIM
 
-用于用户配置的跨域身份管理系统。有关设置说明，请参阅[SCIM setup guide](/langsmith/user-management#set-up-scim-for-your-organization)。|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
-| - | :-: | :-: | :-: | :-: | :-: | - |
-|列出 SCIM 代币 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|获取 SCIM 代币 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|创建 SCIM 令牌 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|更新 SCIM 令牌 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|删除 SCIM 令牌 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-
-### 访问策略
-
-基于属性的访问控制 (ABAC) 策略，实现细粒度的权限。
+用于用户配置的跨域身份管理系统。有关设置说明，请参阅[SCIM setup guide](/langsmith/user-management#set-up-scim-for-your-organization)。
 
 |运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
+|列出 SCIM 代币 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
+|获取 SCIM 代币 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
+|创建 SCIM 令牌 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:scim-tokens:manage` |
+|更新 SCIM 令牌 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:scim-tokens:manage` |
+|删除 SCIM 令牌 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:scim-tokens:manage` |
+
+### 访问策略
+
+基于属性的访问控制 (ABAC) 策略，实现细粒度的权限。|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
+| - | :-: | :-: | :-: | :-: | :-: | - |
 |列出访问策略 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
 |获取访问策略 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|创建访问策略 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|删除访问策略| ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|将访问策略附加到角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|创建访问策略 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:access-control:manage` |
+|删除访问策略| ✓ | ✓ | ✗ | ✗ | ✗ | `organization:access-control:manage` |
+|将访问策略附加到角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:access-control:manage` |
 
 ### 组织用户组
 
-[User Groups](/langsmith/user-groups) 及其工作空间访问权限。 `organization:manage`不允许这些操作。|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |所需权限 |
+[User Groups](/langsmith/user-groups) 及其工作空间访问权限。 `organization:manage`不允许这些操作。
+
+|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |所需权限 |
 | - | :-: | :-: | :-: | :-: | - |
 |列出并查看用户组、成员和访问策略 | ✓ | ✓ | ✓ | ✓ | `organization:user-groups:read` |
 |查看用户组的工作区访问权限 | ✓ | ✓ | ✓ | ✓ | `organization:user-groups:read` |
@@ -126,24 +134,22 @@
 |附加或分离访问策略 | ✓ | ✓ | ✗ | ✗ | `organization:user-groups:manage-policies` |
 |授予、更改或删除用户组的工作区访问权限 | ✓ | ✓ | ✗ | ✗ | `organization:user-groups:manage-grants` |
 
-### 账单和付款
-
-|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
+### 账单和付款|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
-|创建 Stripe 设置意图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|处理付款方式创建 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|更改付款计划 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|创建 Stripe 结账会话 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|确认结账完成 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|创建 Stripe 帐户链接 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|创建 Stripe 设置意图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
+|处理付款方式创建 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
+|更改付款计划 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
+|创建 Stripe 结账会话 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
+|确认结账完成 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
+|创建 Stripe 帐户链接 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
 
 ### API 密钥|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
 |列出组织范围的服务键 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
 |创建组织范围的服务密钥（工作空间范围）\* | ✓ | ✓ | ⚠ | ✗ | ✗ | `organization:pats:create` + `workspaces:manage-keys` |
-|创建组织范围的服务密钥（组织范围）\* | ✓ | ✗ | ✗ | ✗ | ✗ | `organization:pats:create` + `organization:manage` |
+|创建组织范围的服务密钥（组织范围）\* | ✓ | ✗ | ✗ | ✗ | ✗ | `organization:pats:create` + 内置组织管理员角色 |
 |删除组织范围的服务密钥（工作空间范围）\* | ✓ | ✓ | ⚠ | ✗ | ✗ | `organization:read` + `workspaces:manage-keys` |
-|更新服务关键角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|更新服务关键角色 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:access-control:manage` + 每个目标工作空间中的密钥管理和角色分配权限 |
 |列出自己的个人访问令牌 (PAT) | ✓ | ✓ | ✓ | ✗ | ✗ | `organization:read` |
 |列出每个成员的个人访问令牌 (PAT) | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:pats:read` |
 |创建个人访问令牌 (PAT) | ✓ | ✓ | ✓ | ✗ | ✗ | `organization:pats:create` |
@@ -154,28 +160,30 @@
 
 ### 组织结构图和仪表板
 
-|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
+仪表板定义使用组织权限。渲染还需要访问底层工作空间资源；仅组织读取访问权限并不授予源数据访问权限。|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
-|列出组织结构图 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|按 ID 获取组织结构图 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|创建组织结构图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|更新组织结构图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|删除组织结构图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|渲染组织结构图 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|获取组织结构图部分 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|创建组织结构图部分 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|更新组织结构图部分 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|删除组织结构图部分 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|渲染组织结构图部分 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
+|列出组织结构图 | ✓ | ✓ | ✓ | ✓ | ✓ | `organization:charts:read` |
+|按 ID 获取组织结构图 | ✓ | ✓ | ✓ | ✓ | ✓ | `organization:charts:read` |
+|创建组织结构图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:charts:manage` |
+|更新组织结构图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:charts:manage` |
+|删除组织结构图 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:charts:manage` |
+|渲染组织结构图 | ✓ | ✓ | ✓ | ✓ | ⚠ | `organization:charts:read` + 访问源工作区和资源 |
+|获取组织结构图部分 | ✓ | ✓ | ✓ | ✓ | ✓ | `organization:charts:read` |
+|创建组织结构图部分 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:charts:manage` |
+|更新组织结构图部分 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:charts:manage` |
+|删除组织结构图部分 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:charts:manage` |
+|渲染组织结构图部分 | ✓ | ✓ | ✓ | ✓ | ⚠ | `organization:charts:read` + 访问源工作区和资源 |
 
 ### 使用和分析|运营|组织管理员 |组织运营商|组织用户 |组织查看器 |组织限制 |所需权限 |
 | - | :-: | :-: | :-: | :-: | :-: | - |
+|查看合约使用情况 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:read` |
+|管理组织使用限制和评估者支出默认值 | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:usage-controls:manage` |
 |查看组织使用情况 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
 | [View granular billable usage](/langsmith/granular-usage) | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
 | [Export granular usage as CSV](/langsmith/granular-usage#csv-export) | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
 |查看工作区跟踪保留设置 | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
-|设置工作区默认跟踪层（基本/扩展） | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
-|设置工作区延长保留期限（企业） | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:manage` |
+|设置工作区默认跟踪层（基本/扩展） | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:retention:manage` |
+|设置工作区延长保留期限（企业） | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:retention:manage` |
 | [Disable extended trace retention for a workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention) | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:retention:manage` |
 
 ## 工作区级别的操作
@@ -192,7 +200,7 @@
 
 |运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需许可 |
 | - | :-: | :-: | :-: | - |
-|创建跟踪键 | ✓ | ✓ | ✗ | `workspaces:tracing-keys:create` 在每个选定的工作区 |自定义角色需要明确的创建授权。活跃创建者或组织密钥管理员可以删除跟踪密钥。工作区密钥管理器在每个剩余的选定工作区中都需要`workspaces:manage-keys`。
+|创建跟踪键 | ✓ | ✓ | ✗ | `workspaces:tracing-keys:create` 在每个选定的工作区 |自定义角色需要明确的创建授权。活跃创建者或组织密钥管理员可以删除跟踪密钥。工作区密钥管理器在每个剩余的选定工作区中都需要 `workspaces:manage-keys`。
 
 ### 项目
 
@@ -213,11 +221,11 @@
 |查看筛选视图 | ✓ | ✓ | ✓ | `projects:read` |
 |查看特定过滤器视图 | ✓ | ✓ | ✓ | `projects:read` |
 |更新过滤器视图 | ✓ | ✓ | ✗ | `projects:update` |
-|删除筛选视图 | ✓ | ✗ | ✗ | `projects:delete` |
-|删除项目 | ✓ | ✗ | ✗ | `projects:delete` ||删除多个项目 | ✓ | ✗ | ✗ | `projects:delete` |
+|删除筛选视图 | ✓ | ✗ | ✗ | `projects:delete` ||删除项目 | ✓ | ✗ | ✗ | `projects:delete` |
+|删除多个项目| ✓ | ✗ | ✗ | `projects:delete` |
 |获取洞察职位 | ✓ | ✓ | ✓ | `projects:read` |
 |获得具体的工作见解 | ✓ | ✓ | ✓ | `projects:read` |
-|创建洞察工作| ✓ | ✓ | ✓ | `projects:read` + `rules:create` |
+|创建洞察工作 | ✓ | ✓ | ✓ | `projects:read` + `rules:create` |
 |更新洞察工作 | ✓ | ✓ | ✗ | `projects:update` |
 |删除见解作业 | ✓ | ✗ | ✗ | `projects:delete` |
 |获取作业配置见解 | ✓ | ✓ | ✓ | `rules:read` |
@@ -230,7 +238,7 @@
 
 > [!注意]
 >
-> \* `projects:increase-trace-tier` 和 `projects:decrease-trace-tier` 是独立的，可以在自定义角色中单独授予。例如，您可以允许角色减少保留率，但不允许其增加保留率。如果用户缺乏这两种权限，则保留设置 UI 将完全隐藏。如果只有一个，则 UI 将部分启用（禁用不允许的方向）。> [!注意]
+> \* `projects:increase-trace-tier` 和 `projects:decrease-trace-tier` 是独立的，可以在自定义角色中单独授予。例如，您可以允许角色减少保留率，但不允许其增加保留率。如果用户缺乏这两种权限，则保留设置 UI 将完全隐藏。如果只有一个，则 UI 部分启用（禁止的方向被禁用）。> [!注意]
 >
 > 创建保存的过滤器视图会修改现有项目并需要 `projects:update`。比较实验创建需要`experiments:run`。仅授予`projects:create`的自定义角色需要相应的权限才能执行这些操作。跟踪键不支持这两种操作。
 
@@ -271,7 +279,7 @@
 |查看规则日志 | ✓ | ✓ | ✓ | `rules:read` |
 |获取最后应用的规则 | ✓ | ✓ | ✓ | `rules:read` |
 |手动触发规则 | ✓ | ✓ | ✗ | `rules:update` |
-|触发多个规则| ✓ | ✓ | ✗ | `rules:update` |
+|触发多个规则 | ✓ | ✓ | ✗ | `rules:update` |
 |配置每个操作的数据保留 | ✓ | ✗ | ✗ | `rules:configure-retention` |
 
 ### 警报
@@ -310,7 +318,7 @@
 |公开分享数据集 | ✓ | ✗ | ✗ | `datasets:share` |
 |取消共享数据集 | ✓ | ✗ | ✗ | `datasets:share` |
 |获取索引信息 | ✓ | ✓ | ✓ | `datasets:read` |
-|索引数据集 | ✓ | ✓ | ✗ | `datasets:update` |
+|索引数据集| ✓ | ✓ | ✗ | `datasets:update` |
 |同步数据集索引 | ✓ | ✓ | ✗ | `datasets:update` |
 |删除数据集索引 | ✓ | ✓ | ✗ | `datasets:update` |
 |搜索数据集 | ✓ | ✓ | ✓ | `datasets:read` |
@@ -330,7 +338,7 @@
 数据集中的单个示例。|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
 | - | :-: | :-: | :-: | - |
 |数个例子 | ✓ | ✓ | ✓ | `datasets:read` |
-|查看具体示例 | ✓ | ✓ | ✓ | `datasets:read` |
+|查看具体示例| ✓ | ✓ | ✓ | `datasets:read` |
 |列出示例 | ✓ | ✓ | ✓ | `datasets:read` |
 |创建一个新示例 | ✓ | ✓ | ✗ | `datasets:update` |
 |创建示例（批量）| ✓ | ✓ | ✗ | `datasets:update` |
@@ -377,7 +385,7 @@ LLM 输出的分数、标签和更正。
 
 > [!注意]
 >
-> 反馈公式操作已弃用，取而代之的是[composite evaluators](/langsmith/composite-evaluators-ui)，并计划于 2026 年 8 月 20 日删除。|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
+> 反馈公式运算已弃用，取而代之的是[composite evaluators](/langsmith/composite-evaluators-ui)，并计划于 2026 年 8 月 20 日删除。|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
 | - | :-: | :-: | :-: | - |
 |列出反馈公式（已弃用）| ✓ | ✓ | ✓ | `feedback:read` |
 |获取反馈公式（已弃用）| ✓ | ✓ | ✓ | `feedback:read` |
@@ -387,7 +395,7 @@ LLM 输出的分数、标签和更正。
 |查看具体反馈 | ✓ | ✓ | ✓ | `feedback:read` |
 |列出反馈 | ✓ | ✓ | ✓ | `feedback:read` |
 |创建反馈 | ✓ | ✓ | ✗ | `feedback:create` |
-|积极创建反馈| ✓ | ✓ | ✗ | `feedback:create` |
+|积极创建反馈 | ✓ | ✓ | ✗ | `feedback:create` |
 |更新反馈 | ✓ | ✓ | ✗ | `feedback:update` |
 |删除反馈 | ✓ | ✓ | ✗ | `feedback:delete` |
 |批量摄取反馈| ✓ | ✓ | ✗ | `feedback:create` |
@@ -417,7 +425,7 @@ LLM 输出的人工审核队列。|运营|工作区管理员 |工作区编辑器
 |将运行添加到队列 | ✓ | ✓ | ✗ | `annotation-queues:update` |
 |更新在队列中运行 | ✓ | ✓ | ✗ | `annotation-queues:update` |
 |从队列中删除运行 | ✓ | ✓ | ✗ | `annotation-queues:update` |
-|从队列中删除运行（批量） | ✓ | ✓ | ✗ | `annotation-queues:update` |
+|从队列中删除运行（批量）| ✓ | ✓ | ✗ | `annotation-queues:update` |
 |创建身份标注队列运行状态| ✓ | ✓ | ✗ | `annotation-queues:update` |
 |导出存档的运行 | ✓ | ✓ | ✓ | `annotation-queues:read` |
 
@@ -465,9 +473,9 @@ LangChain Hub 中的提示模板和链。|运营|工作区管理员 |工作区�
 |创建优化作业 | ✓ | ✓ | ✗ | `prompts:create` |
 |更新优化作业 | ✓ | ✓ | ✗ | `prompts:update` |
 |删除优化作业 | ✓ | ✓ | ✗ | `prompts:delete` ||调用提示画布 | ✓ | ✓ | ✗ | `prompts:update` |
-|列出快速行动 | ✓ | ✓ | ✓ | `prompts:read` |
+|列出快速行动| ✓ | ✓ | ✓ | `prompts:read` |
 |创建快速行动| ✓ | ✓ | ✓ | `prompts:read` |
-|删除快速行动 | ✓ | ✓ | ✓ | `prompts:read` |
+|删除快速行动| ✓ | ✓ | ✓ | `prompts:read` |
 |更新快动作| ✓ | ✓ | ✓ | `prompts:read` |
 
 > [!注意]
@@ -517,12 +525,14 @@ LangChain Hub 中的提示模板和链。|运营|工作区管理员 |工作区�
 >
 > 这些权限取代了 `runs:read` 和 `runs:create` 检查之前限制的型号价格。内置角色保留他们拥有的访问权限。此更改后创建的自定义角色需要显式授予 `model-price-map` 权限；它们在自定义角色编辑器中显示为自己的复选框。
 
-### 工作区设置和管理|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
+### 工作区设置和管理对于以 ** 或 ** 选项列出的历史工作区管理操作，接受特定于操作的权限或广泛的 `workspaces:manage` 授予。广泛的授予不会取代独立成员、密钥、秘密、模型配置或用户组权限。
+
+|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
 | - | :-: | :-: | :-: | - |
 |查看工作区信息 | ✓ | ✓ | ✓ | `workspaces:read` |
 |查看工作区统计信息 | ✓ | ✓ | ✓ | `workspaces:read` |
-|更新工作区（名称、描述）| ✓ | ✗ | ✗ | `workspaces:manage` |
-|删除工作区 | ✓ | ✗ | ✗ | `workspaces:manage` |
+|更新工作区名称 | ✓ | ✗ | ✗ | `workspaces:settings:manage` 或 `workspaces:manage` |
+|删除工作区 | ✓ | ✗ | ✗ | `workspaces:delete` 或 `workspaces:manage` |
 |查看工作区成员 | ✓ | ✓ | ✓ | `workspaces:read` |
 |查看活动工作区成员 | ✓ | ✓ | ✓ | `workspaces:read` |
 |查看待处理的工作区成员 | ✓ | ✓ | ✓ | `workspaces:read` |
@@ -532,50 +542,56 @@ LangChain Hub 中的提示模板和链。|运营|工作区管理员 |工作区�
 |删除工作区成员 | ✓ | ✗ | ✗ | `workspaces:manage-members` |
 |删除待处理的工作区成员 | ✓ | ✗ | ✗ | `workspaces:manage-members` |
 |查看工作区跟踪保留设置 | ✓ | ✓ | ✓ | `workspaces:read` |
-|更新工作区延长保留期限（企业）| ✓ | ✗ | ✗ | `workspaces:manage` |
-|查看使用限制 | ✓ | ✓ | ✓ | `workspaces:read` |
+|更新工作区延长保留期限（企业）| ⚠ | ✗ | ✗ | （`workspaces:retention:manage` 或 `workspaces:manage`）+ `organization:retention:manage` ||查看使用限制 | ✓ | ✓ | ✓ | `workspaces:read` |
+|创建、更新或删除使用限制 | ⚠ | ✗ | ✗ | (`workspaces:usage-controls:manage` 或 `workspaces:manage`) + `organization:usage-controls:manage` |
+|向成员分配受限工作区角色 | ✓ | ✗ | ✗ | `workspaces:manage-members` + (`workspaces:access-control:assign-restricted` 或 `workspaces:manage`) |
 |查看共享实体 | ✓ | ✓ | ✓ | `workspaces:read` |
-|批量取消共享实体 | ✓ | ✗ | ✗ | `workspaces:manage` |
+|批量取消共享实体 | ✓ | ✗ | ✗ | `workspaces:security-policy:manage` 或 `workspaces:manage` |
+
+> [!注意]
+>
+> 更新工作区保留和管理使用限制还需要工作区管理员角色不包括的组织权限：分别是`organization:retention:manage` 和`organization:usage-controls:manage`。组织管理员和组织操作员同时拥有两者。
 
 ### 工作区用户组
 
-用户组在此工作区中拥有的[Workspace-only members and access policies](/langsmith/user-groups#add-workspace-only-members-and-policies)。 `workspaces:manage` 不允许这些操作。|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
+用户组在此工作区中拥有的[Workspace-only members and access policies](/langsmith/user-groups#add-workspace-only-members-and-policies)。 `workspaces:manage`不允许这些操作。
+
+|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
 | - | :-: | :-: | :-: | - |
 |查看有权访问此工作区的用户组及其仅限工作区的成员和策略 | ✓ | ✓ | ✓ | `workspaces:user-groups:read` |
 |查看用户组在此工作区中的角色 | ✓ | ✓ | ✓ | `workspaces:user-groups:read` |
 |添加或删除仅限工作区的成员 | ✓ | ✗ | ✗ | `workspaces:user-groups:manage-members` |
 |附加或分离仅限工作区的访问策略 | ✓ | ✗ | ✗ | `workspaces:user-groups:manage-policies` |
 
-### 标签
+### 标签分配或删除 **代理** 或 **应用程序** 标签需要对目标资源的更新访问权限，而不是标签管理权限。标记请求还需要 `workspaces:read`。其他标签键需要下面列出的管理权限。
 
 |运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
 | - | :-: | :-: | :-: | - |
 |列表标签键 | ✓ | ✓ | ✓ | `workspaces:read` |
 |获取标签密钥 | ✓ | ✓ | ✓ | `workspaces:read` |
-|创建标签键 | ✓ | ✗ | ✗ | `workspaces:manage` |
-|更新标签键 | ✓ | ✗ | ✗ | `workspaces:manage` |
-|删除标签键 | ✓ | ✗ | ✗ | `workspaces:manage` |
+|创建标签键 | ✓ | ✗ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
+|更新标签键 | ✓ | ✗ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
+|删除标签键 | ✓ | ✗ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
 |列出标签值 | ✓ | ✓ | ✓ | `workspaces:read` |
 |获取标签值 | ✓ | ✓ | ✓ | `workspaces:read` |
-|创建标签值 | ✓ | ✗ | ✗ | `workspaces:manage` |
-|更新标签值 | ✓ | ✗ | ✗ | `workspaces:manage` |
-|删除标签值 | ✓ | ✗ | ✗ | `workspaces:manage` |
+|创建标签值 | ✓ | ✗ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
+|更新标签值 | ✓ | ✗ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
+|删除标签值 | ✓ | ✗ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
 |列表标签 | ✓ | ✓ | ✓ | `workspaces:read` |
 |列出资源标签 | ✓ | ✓ | ✓ | `workspaces:read` |
 |列出资源标签（批量）| ✓ | ✓ | ✓ | `workspaces:read` |
 |列表标签 | ✓ | ✓ | ✓ | `workspaces:read` |
-|创建标签 | ✓ | ✗ | ✗ | `workspaces:manage` ||删除标签 | ✓ | ✗ | ✗ | `workspaces:manage` |
+|创建标签 | ✓ | ⚠ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
+|删除标签 | ✓ | ⚠ | ✗ | `workspaces:resource-tags:manage` 或 `workspaces:manage` |
 
-### 批量导出
-
-|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
+### 批量导出|运营|工作区管理员 |工作区编辑器 |工作区查看器 |所需权限 |
 | - | :-: | :-: | :-: | - |
 |批量出口清单 | ✓ | ✓ | ✓ | `bulk-exports:read` |
 |获取批量导出 | ✓ | ✓ | ✓ | `bulk-exports:read` |
 |获取批量导出运行 | ✓ | ✓ | ✓ | `bulk-exports:read` |
 |获取批量导出运行 | ✓ | ✓ | ✓ | `bulk-exports:read` |
 |创建批量导出| ✓ | ✗ | ✗ | `bulk-exports:manage` |
-|取消批量导出 | ✓ | ✗ | ✗ | `bulk-exports:manage` |
+|取消批量导出 | ✓ | ✗ | ✗ | `bulk-exports:manage`​​ |
 |获取批量出口目的地 | ✓ | ✓ | ✓ | `bulk-exports:read` |
 |获取批量出口目的地 | ✓ | ✓ | ✓ | `bulk-exports:read` |
 |创建批量导出目的地 | ✓ | ✗ | ✗ | `bulk-exports:manage` |
@@ -593,7 +609,7 @@ LangChain Hub 中的提示模板和链。|运营|工作区管理员 |工作区�
 | - | :-: | :-: | :-: | - |
 |列出 MCP 服务器 | ✓ | ✓ | ✓ | `workspaces:read` |
 |获取 MCP 服务器 | ✓ | ✓ | ✓ | `workspaces:read` |
-|创建MCP服务器 | ✓ | ✓ | ✓ | `workspaces:read` |
+|创建MCP服务器| ✓ | ✓ | ✓ | `workspaces:read` |
 |更新MCP服务器| ✓ | ✓ | ✓ | `workspaces:read` |
 |删除 MCP 服务器 | ✓ | ✓ | ✓ | `workspaces:read` |
 
@@ -628,7 +644,7 @@ LangChain Hub 中的提示模板和链。|运营|工作区管理员 |工作区�
 * 创建新组织
 * 列出待处理的工作区邀请
 * 删除待处理的工作区邀请
-* 领取待处理的工作空间邀请
+* 领取待处理的工作区邀请
 * 列出待处理的组织邀请
 * 删除待处理的组织邀请
 * 领取待定组织邀请
@@ -646,7 +662,7 @@ LangChain Hub 中的提示模板和链。|运营|工作区管理员 |工作区�
 详细的角色定义请参考[Organization roles](/langsmith/rbac#organization-roles)和[Workspace roles](/langsmith/rbac#workspace-roles)。### 工作区角色独立性
 
 * 用户在不同的工作空间中可以拥有不同的工作空间角色。
-* 用户可能在一个工作空间中是 [Workspace Admin](/langsmith/rbac#workspace-admin)，在另一个工作空间中是 [Workspace Viewer](/langsmith/rbac#workspace-viewer)。
+* 用户可能在一个工作区中是 [Workspace Admin](/langsmith/rbac#workspace-admin)，在另一个工作区中是 [Workspace Viewer](/langsmith/rbac#workspace-viewer)。
 
 ***
 

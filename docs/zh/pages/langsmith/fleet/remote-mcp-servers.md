@@ -8,7 +8,7 @@
 
 您可以将 LangSmith Fleet 连接到远程 MCP 服务器，以通过其他工具和集成来扩展您的代理。本页面介绍如何添加自定义 MCP 服务器并提供流行远程服务器的配置详细信息。
 
-[MCP (Model Context Protocol) server](https://modelcontextprotocol.io/docs/getting-started/intro) 公开了代理可以在运行时调用的工具。
+[MCP (Model Context Protocol) server](https://modelcontextprotocol.io/docs/getting-started/intro)公开了代理可以在运行时调用的工具。
 
 远程 MCP 服务器：
 
@@ -52,7 +52,7 @@ sequenceDiagram
 
 **1.打开连接抽屉**
 
-打开您的代理，然后在侧边栏中展开 **连接** 抽屉。
+打开您的代理，然后在侧栏中展开 **连接** 抽屉。
 
 **2.添加 MCP 服务器**
 
@@ -105,7 +105,7 @@ Fleet 从您的 MCP 服务器发现可用工具，并使它们在此代理中可
 
   > [!注意]
   >
-  > 如果您的 MCP 服务器需要额外的身份验证或配置参数，您可以添加多个标头。每个标头键值对都会随每个请求一起发送到服务器。
+  > 如果您的 MCP 服务器需要额外的身份验证或配置参数，您可以添加多个标头。每个标头键值对随每个请求一起发送到服务器。
 
 * **OAuth 2.1（自动）**：为通过动态客户端注册 (DCR) 支持 OAuth 的服务器选择此选项。 Fleet 会为您注册一个客户端，并提示您使用该服务的帐户登录。无需设置，因此当服务器支持时首选此选项。* **OAuth 2.1（手动）**：为支持 OAuth 但不支持动态客户端注册的服务器选择此选项。选择您事先[registered](#register-an-oauth-provider) 使用您的客户端 ID 和密码的 OAuth 提供商。提供者使用两种资助类型之一：
   * **授权代码**：每个用户使用自己的帐户登录该服务。提供商必须启用 **PKCE**。
@@ -117,15 +117,15 @@ OAuth 提供程序在组织级别存储 OAuth 应用程序的客户端 ID、机�
 
 > [!注意]
 >
-> 管理 OAuth 提供程序需要 `workspaces:manage` 权限，包含在 [Workspace Admin](/langsmith/rbac#workspace-admin) 角色中。
-
-> [!注意]
+> 注册OAuth提供者需要`deployments:create`，编辑需要`deployments:update`，删除需要`deployments:delete`。在UI中，删除也需要`organization:integrations:manage`。 [Workspace Admin](/langsmith/rbac#workspace-admin) 和 [Workspace Editor](/langsmith/rbac#workspace-editor) 角色包括 `deployments:*` 权限。> [!注意]
 >
 > 在自托管 LangSmith v0.17 上，客户端凭证授予需要 v0.17.32 或更高版本（Helm Chart 0.17.5 或更高版本）。还要在 `hostBackend` 和 `platformBackend` 上设置 `FF_FLEET_OAUTH_CLIENT_CREDENTIALS_ENABLED=true`，例如通过 `hostBackend.deployment.extraEnv` 和 `platformBackend.deployment.extraEnv`。
 
 要注册 OAuth 提供程序：
 
-**1.使用您的身份提供商创建 OAuth 应用程序**在您的身份提供商（例如 GitHub 或 Google）中，创建 OAuth 应用程序。记下其客户端 ID 和客户端密钥。
+**1.使用您的身份提供商创建 OAuth 应用程序**
+
+在您的身份提供商（例如 GitHub 或 Google）中，创建 OAuth 应用程序。记下其客户端 ID 和客户端密钥。
 
 对于授权代码授予，将应用程序的重定向（回调）URL 设置为：
 
@@ -137,15 +137,15 @@ https://<your-langsmith-host>/host-oauth-callback/<provider-id>
 
 **2.在 LangSmith** 中注册提供商
 
-转至 **设置** > **OAuth 提供商**，然后单击 **OAuth 提供商**。填写每个提供商的字段：
-
-* **提供商 ID**：使用字母、数字、连字符和下划线的简短标识符（例如，`github`）。该值出现在重定向 URL 中。
+转至 **设置** > **OAuth 提供商**，然后单击 **OAuth 提供商**。填写每个提供商的字段：* **提供商 ID**：使用字母、数字、连字符和下划线的简短标识符（例如，`github`）。该值出现在重定向 URL 中。
 * **显示名称**：人类可读的名称（例如，`GitHub OAuth`）。
 * **客户端 ID** 和 **客户端密钥**：来自您创建的 OAuth 应用程序。
 * **授权类型**：**授权代码** 或 **客户凭证**。
 * **令牌 URL**：提供商的令牌端点（例如，`https://example.com/oauth/token`）。
 
-对于**授权码**，还设置：* **授权 URL**：提供商的授权端点（例如，`https://example.com/oauth/authorize`）。
+对于**授权码**，还设置：
+
+* **授权 URL**：提供商的授权端点（例如，`https://example.com/oauth/authorize`）。
 * **启用 PKCE**：打开此功能。添加手动 OAuth MCP 服务器时，仅显示启用了 PKCE 的提供程序。
 * **范围**（在**高级**下）：可选。覆盖发送到授权 URL 的 `scope` 参数。
 
@@ -155,15 +155,15 @@ https://<your-langsmith-host>/host-oauth-callback/<provider-id>
 * **范围**（在**高级**下）：可选。与令牌请求一起发送的以空格分隔的范围。
 * **观众**（在**高级**下）：可选。某些提供商（例如 Auth0）需要它。
 
-**3.添加服务器时选择提供商**
-
-当您[add the MCP server](#add-a-remote-mcp-server)时，选择**OAuth 2.1（手动）**并选择您注册的提供商。对于授权代码提供商，每个用户都连接他们的帐户。对于客户端凭据提供程序，Fleet 授权为代理，因此不会提示用户连接。
+**3.添加服务器时选择提供商**当您[add the MCP server](#add-a-remote-mcp-server)时，选择**OAuth 2.1（手动）**并选择您注册的提供商。对于授权代码提供商，每个用户都连接他们的帐户。对于客户端凭据提供程序，Fleet 授权为代理，因此不会提示用户连接。
 
 ## 更新您的 MCP 服务器 URL
 
 > [!警告]
 >
-> 更改自定义 MCP 服务器的 URL 将破坏使用该服务器工具的任何代理。Fleet 通过 MCP 服务器 URL 存储工具引用。如果您更新自定义 MCP 服务器的 URL，现有代理在尝试调用这些工具时将会失败，因为存储的 URL 不再匹配。
+> 更改自定义 MCP 服务器的 URL 将破坏使用该服务器工具的任何代理。
+
+Fleet 通过 MCP 服务器 URL 存储工具引用。如果您更新自定义 MCP 服务器的 URL，现有代理在尝试调用这些工具时将会失败，因为存储的 URL 不再匹配。
 
 要更新 MCP 服务器 URL：
 
@@ -179,6 +179,6 @@ https://<your-langsmith-host>/host-oauth-callback/<provider-id>
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/fleet/remote-mcp-servers.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

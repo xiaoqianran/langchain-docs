@@ -35,7 +35,10 @@
 ### 其他浏览器工具
 
 * **[Playwright MCP](https://github.com/microsoft/playwright-mcp)**：来自 Microsoft 的 MCP 服务器，可公开 Playwright 浏览器操作。通过MCP适配器连接，命令为`npx @playwright/mcp@latest`。参见[Model Context Protocol](/oss/javascript/langchain/mcp)。
-* **[agent-browser](https://github.com/vercel-labs/agent-browser)**：来自 Vercel Labs 的浏览器 CLI。将其安装在[sandbox](/oss/javascript/deepagents/sandboxes)中，代理通过`execute`工具运行`agent-browser open`和`agent-browser snapshot`等命令。
+  要重用正在运行的 Chromium 浏览器，请将 MCP 服务器环境中的 `PLAYWRIGHT_MCP_CDP_ENDPOINT` 设置为通道名称（例如 `chrome`）、HTTP CDP URL（例如`http://localhost:9222`）或提供商 CDP 端点。
+  让端点远离提示、工具输入和源代码控制。
+  有关连接选项，请参阅[Connecting to Browsers](https://playwright.dev/mcp/configuration/browser-extension)。
+* **[agent-browser](https://github.com/vercel-labs/agent-browser)**：来自 Vercel Labs 的浏览器 CLI。将其安装在[sandbox](/oss/javascript/deepagents/sandboxes)中，代理通过`execute`工具运行`agent-browser open`、`agent-browser snapshot`等命令。
 
 ## 将 Stagehand 与 Browserbase 结合使用
 
@@ -43,9 +46,7 @@
 
 Stagehand 的 MCP 服务器在其自己的 Python 环境中运行。即使代理是用 JavaScript 编写的，此设置也需要 [uv](https://docs.astral.sh/uv/)。
 
-安装服务器和代理包：
-
-```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+安装服务器和代理包：```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 git clone https://github.com/browserbase/stagehand.git
 cd stagehand/packages/integrations/deepagents
 uv sync --locked
@@ -115,7 +116,9 @@ try {
 } finally {
   await adapter.close();
 }
-```默认情况下，适配器会在每个工具名称前加上服务器名称前缀，因此代理会看到 `browser_run`、`browser_snapshot` 和 `browser_screenshot`。如果您想要使用无前缀名称 `run`、`snapshot` 和 `screenshot`，请设置 `prefixToolNameWithServerName: false`。更新系统提示符以匹配您的工具名称。
+```
+
+默认情况下，适配器会在每个工具名称前加上服务器名称前缀，因此代理会看到 `browser_run`、`browser_snapshot` 和 `browser_screenshot`。如果您想要使用无前缀名称 `run`、`snapshot` 和 `screenshot`，请设置 `prefixToolNameWithServerName: false`。更新系统提示符以匹配您的工具名称。
 
 服务器接收转发的`STAGEHAND_*`和`BROWSERBASE_*`变量，以及MCP客户端的安全默认值，例如`PATH`和`HOME`。您的模型 API 密钥保留在代理进程中。
 
@@ -130,7 +133,7 @@ try {
 ## 选择浏览器范围
 
 重复使用浏览器会保留 cookie 和网站登录信息，因此客服人员无需每次都登录。选择哪些对话共享该状态：* **线程范围**：每个对话保留一个浏览器。例如，使用测试帐户测试 Web 应用程序更改。当您在同一对话中迭代时，重复使用选项卡并登录。另一个对话将获得一个单独的浏览器，而无需这些 cookie 或登录信息。共享线程中的参与者可以使用其登录帐户。
-* **用户范围**：在同一经过身份验证的用户对话中重复使用浏览器登录状态。例如，某人登录预订网站一次，然后在新线程中请求另一次预订。
+* **用户范围**：在同一经过身份验证的用户的对话中重复使用浏览器登录状态。例如，某人登录预订网站一次，然后在新线程中请求另一次预订。
 
 不要在不相关的用户之间重复使用个人浏览器会话。其代理可以访问该浏览器的任何人都可以充当其登录帐户。使用应用程序身份验证层中经过验证的身份，而不是提示中提供的用户 ID。
 
@@ -233,9 +236,9 @@ try {
 
 ## 保护浏览器会话在浏览器中运行的代码可以使用会话登录的任何帐户以及浏览器可以访问的任何站点。在为代理提供浏览器之前：
 
-* 对于Stagehand，使用Browserbase 作为不受信任任务的隔离边界。 `run` 在浏览器内执行模型编写的 JavaScript。请参阅 Stagehand 的 [security boundary](https://docs.stagehand.dev/v4/integrations/agent-frameworks/overview#security-boundary)。
+* 对于Stagehand，使用Browserbase 作为不受信任任务的隔离边界。 `run` 在浏览器内执行模型编写的 JavaScript。请参阅舞台工作人员的[security boundary](https://docs.stagehand.dev/v4/integrations/agent-frameworks/overview#security-boundary)。
 * 对于[sandbox QA path](#test-an-app-with-chrome-in-a-langsmith-sandbox)，LangSmith沙箱是隔离边界。一次性沙箱将 Chrome 和应用程序与您的计算机隔离。
-* 使用测试帐户并测试付款方式进行结帐和表单流程，并在进行任何购买操作之前使用[require approval](/oss/javascript/deepagents/human-in-the-loop)。
+* 使用测试帐户并测试付款方式进行结账和表单流程，并在进行任何购买操作之前使用[require approval](/oss/javascript/deepagents/human-in-the-loop)。
 * 将页面内容视为不受信任的输入。页面可以包含用于重定向代理的文本。
 * 将凭据保存在您的应用程序环境中，而不是提示或浏览器工具输入中。使用 MCP 时，仅向服务器传递其所需的凭据。
 

@@ -22,7 +22,7 @@ You can manage resource tags through the [LangSmith UI](https://smith.langchain.
 >
 > > [!NOTE]
 > >
-> > To create resource tags, you must have the [`workspaces:manage` permission](/langsmith/organization-workspace-operations) (granted to the [workspace admin](/langsmith/rbac#workspace-admin) role by default). Editors can apply **Application** tags to resources they have update access to, but creating tag keys or applying other tag types requires this permission. For more on applying tags to resources, refer to the workspace operations [Tags section](/langsmith/organization-workspace-operations#tags).
+> > To create resource tags, you must have the [`workspaces:resource-tags:manage` permission](/langsmith/organization-workspace-operations) or `workspaces:manage` (granted to the [workspace admin](/langsmith/rbac#workspace-admin) role by default). Editors can apply **Application** tags to resources they have update access to, but creating tag keys or applying other tag types requires this permission. For more on applying tags to resources, refer to the workspace operations [Tags section](/langsmith/organization-workspace-operations#tags).
 >
 > To create a tag:
 >
@@ -71,7 +71,7 @@ You can manage resource tags through the [LangSmith UI](https://smith.langchain.
 >
 > > [!NOTE]
 > >
-> > Creating tag keys requires the [`workspaces:manage`](/langsmith/organization-workspace-operations) permission.
+> > Creating tag keys requires [`workspaces:resource-tags:manage`](/langsmith/organization-workspace-operations) or `workspaces:manage`.
 > > If you want to apply the default **Application** key, skip this step and list existing keys instead.
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -120,7 +120,7 @@ You can manage resource tags through the [LangSmith UI](https://smith.langchain.
 > > [!NOTE]
 > >
 > > **Permissions**: Assigning the **Agent** or **Application** tag only requires update access to the target resource,
-> > so editors can do this without `workspaces:manage`. Assigning any other tag key requires `workspaces:manage`.
+> > so editors can do this without tag-management permission. Assigning any other tag key requires `workspaces:resource-tags:manage` or `workspaces:manage`.
 >
 > **Applying existing tags**: If the key and value already exist (for example, the default **Application** key), retrieve their IDs first and go straight to the assign step:
 >
@@ -176,7 +176,7 @@ You can manage resource tags through the [LangSmith UI](https://smith.langchain.
 >
 > > [!NOTE]
 > >
-> > **Permissions**: Applying the **Agent** or **Application** tag at creation time requires only update access to the resource type. Applying any other tag key requires the [`workspaces:manage`](/langsmith/organization-workspace-operations) permission.
+> > **Permissions**: Applying the **Agent** or **Application** tag at creation time requires only update access to the resource type. Applying any other tag key requires [`workspaces:resource-tags:manage`](/langsmith/organization-workspace-operations) or `workspaces:manage`.
 >
 > > [!TIP]
 > >

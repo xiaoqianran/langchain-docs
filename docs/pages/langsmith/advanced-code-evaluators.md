@@ -4,15 +4,17 @@
 
 Install packages, make network requests, and authenticate with workspace secrets from an advanced code evaluator that runs in a LangSmith sandbox.
 
-Advanced code evaluators allow installing public packages, calling external services, authenticating with encrypted [workspace secrets](/langsmith/workspace-secrets), and longer run times on each evaluation. Advanced code evaluators run in an isolated [LangSmith sandbox](/langsmith/sandboxes) instead of the default [code evaluator](/langsmith/code-evaluator-ui) environment. Advanced features are available for Python and JavaScript code evaluators, whether you create them from a dataset, from the Playground, or as an [online evaluator](/langsmith/online-evaluations-code) that scores your traces.
+Advanced code evaluators allow installing public packages, calling external services, authenticating with encrypted [workspace secrets](/langsmith/workspace-secrets), and longer run times on each evaluation. Where Sandboxes are available, new Python and JavaScript code evaluators you create in the LangSmith UI are advanced code evaluators by default. They run in an isolated [LangSmith sandbox](/langsmith/sandboxes) for up to 120 seconds per evaluation.
 
 > [!NOTE]
 >
 > Advanced code evaluators are in [beta](/langsmith/release-stages#beta). They are available at no additional cost during the beta.
 
-## Compare advanced and default code evaluators
+On BYOC and self-hosted deployments, advanced code evaluators require [Sandboxes](/langsmith/enable-self-hosted-sandboxes). Existing evaluators created without advanced features keep their original runtime and cannot install packages, make network requests, use workspace secrets, or score threads. To use these features, create a new code evaluator.
 
-| | Default code evaluator | Advanced code evaluator |
+## Compare code evaluators with and without advanced features
+
+| | Without advanced features | Advanced code evaluator |
 | - | - | - |
 | Packages | The standard library, plus `numpy`, `pandas`, `jsonschema`, `scipy`, and `scikit-learn` for Python | Any public package from PyPI (Python) or npm (JavaScript) |
 | Network access | None | Outbound requests, subject to your organization's [egress policy](#make-network-requests) |
@@ -25,16 +27,15 @@ Advanced code evaluators allow installing public packages, calling external serv
 
 To create an advanced code evaluator:
 
-1. Create or open a code evaluator. For more information, see [Create the evaluator](/langsmith/code-evaluator-ui#step-1-create-the-evaluator) or [Configure online evaluators](/langsmith/online-evaluations-code#configure-online-evaluators).
+1. Create a code evaluator. For more information, see [Create the evaluator](/langsmith/code-evaluator-ui#step-1-create-the-evaluator) or [Configure online evaluators](/langsmith/online-evaluations-code#configure-online-evaluators).
 2. Select Python or JavaScript as the evaluator language.
-3. In the **Configure Evaluator** pane, select **Enable advanced features**. The package list appears.
-4. (Optional) [Add packages](#add-packages).
-5. (Optional) [Select workspace secrets](#authenticate-with-workspace-secrets) for authenticated requests.
-6. [Write your evaluator code](#write-the-evaluator-function), then click **Create** to save. Saving starts a [build](#build-and-test-the-evaluator).
+3. (Optional) [Add packages](#add-packages).
+4. (Optional) [Select workspace secrets](#authenticate-with-workspace-secrets) for authenticated requests.
+5. [Write your evaluator code](#write-the-evaluator-function), then click **Create** to save. Saving starts a [build](#build-and-test-the-evaluator).
 
-The following example shows a Python advanced code evaluator with `requests` added to `requirements.txt` and the `OPENAI_API_KEY` workspace secret selected:
+The following example shows an advanced code evaluator with the `OPENAI_API_KEY` workspace secret selected:
 
-![Configure Evaluator pane for a Python code evaluator with Enable advanced features selected, showing requirements.txt, the OPENAI_API_KEY workspace secret with its allowed host, and the Runs source settings.](https://mintcdn.com/langchain-5e9cc07a/Ktr_GBCraZD-Fabo/langsmith/images/advanced-code-evaluator-runs-light.png?fit=max\&auto=format\&n=Ktr_GBCraZD-Fabo\&q=85\&s=30d0aafcb8137adf7d1df7eabe5fb7f7)
+![Configure Evaluator pane for a Python advanced code evaluator, showing the selected OPENAI_API_KEY workspace secret with its allowed host, and the Runs source settings.](https://mintcdn.com/langchain-5e9cc07a/rBLwjShfedluRyaO/langsmith/images/advanced-code-evaluator-runs-light.png?fit=max\&auto=format\&n=rBLwjShfedluRyaO\&q=85\&s=f8bce245a3ab6b974899ed532b01a514)
 
 ## Add packages
 
@@ -170,7 +171,7 @@ To create a new evaluator with the key instead, use `POST /api/v1/platform/evalu
 
 ## Write the evaluator function
 
-Advanced code evaluators accept the same function as default code evaluators. A `perform_eval(run, example)` function in Python or a `performEval` function in JavaScript works unchanged. For the full contract, see [Write your evaluator code](/langsmith/code-evaluator-ui#step-2-write-your-evaluator-code).
+For run-level evaluations, define `perform_eval(run, example)` in Python or `performEval` in JavaScript. For the full contract, see [Write your evaluator code](/langsmith/code-evaluator-ui#step-2-write-your-evaluator-code).
 
 You can also define `evaluate(ctx)`, which LangSmith calls in preference to `perform_eval` or `performEval` when both exist. The `ctx` object exposes the run as `ctx.run` and the dataset example, when there is one, as `ctx.example`. Return the same dictionary of feedback keys and scores:
 
@@ -243,11 +244,11 @@ The evaluator returns a `score` and a `comment`, so LangSmith saves the score as
 
 Saving an advanced code evaluator starts a build that installs your packages and prepares the sandbox ahead of time, so each evaluation starts without installing them again. The **Building evaluator** banner shows while the build runs, which usually takes less than a minute. You cannot edit or delete the evaluator until the build finishes.
 
-When the build finishes, the evaluator status is **Ready** and **Test** becomes available. **Test** appears only after you attach the evaluator to a source with sample data: a dataset with at least one experiment or traces with at least one recent successful run. **Test** uses the last saved build, so save any edits before you test. Testing in the UI runs the evaluator as you, so a passing test does not confirm the service key has enough access. After saving with the service key, check for `403` errors when the evaluator runs on your data.
+When the build finishes, the pane header shows the **Ready** status and **Test** becomes available. **Test** appears only after you attach the evaluator to a source with sample data: a dataset with at least one experiment or traces with at least one recent successful run. **Test** uses the last saved build, so save any edits before you test. Testing in the UI runs the evaluator as you, so a passing test does not confirm the service key has enough access. After saving with the service key, check for `403` errors when the evaluator runs on your data.
 
-After a successful build, the pane shows the **Evaluator build ready** banner, and **Test** is available under **Sample data**:
+The following example shows a built evaluator with **Test** available under **Sample data**:
 
-![Configure Evaluator pane with the Evaluator build ready banner, Ready status, and the Test button available for a dataset source.](https://mintcdn.com/langchain-5e9cc07a/Ktr_GBCraZD-Fabo/langsmith/images/advanced-code-evaluator-build-light.png?fit=max\&auto=format\&n=Ktr_GBCraZD-Fabo\&q=85\&s=90b37fa5a93b1e63e291e2d2f8ef2484)
+![Configure Evaluator pane with the Ready status and the Test button available under Sample data.](https://mintcdn.com/langchain-5e9cc07a/rBLwjShfedluRyaO/langsmith/images/advanced-code-evaluator-build-light.png?fit=max\&auto=format\&n=rBLwjShfedluRyaO\&q=85\&s=7c5ace0635ee4f843e3c16d177e992e8)
 
 If the build fails, the **Evaluator build failed** banner shows the error. When a package fails to install, the error starts with `pip install failed:` or `npm install failed:`, followed by the installer output. Fix the package list or code, then save again to rebuild.
 
@@ -278,7 +279,7 @@ A thread evaluator scores a whole conversation [thread](/langsmith/threads) inst
 
 To create a thread evaluator:
 
-1. In the **Configure Evaluator** pane of an online evaluator, select **Enable advanced features**. The **Threads** option is unavailable until you do.
+1. Create an online code evaluator. For more information, see [Configure online evaluators](/langsmith/online-evaluations-code#configure-online-evaluators).
 2. In the **Runs** / **Threads** toggle, select **Threads**.
 3. Under **Evaluator input**, select the input your evaluator receives.
 4. Define an `evaluate(ctx)` function that reads the selected input from `ctx`. Thread evaluators do not support `perform_eval` or `performEval`.
@@ -287,7 +288,7 @@ To create a thread evaluator:
 
 The following example shows a thread evaluator with **Threads** selected and **All messages** as the evaluator input:
 
-![Configure Evaluator pane with Threads selected in the Runs and Threads toggle, showing the Evaluator input options: Thread, Trajectory, All messages, Human/AI pairs, and First human, last AI.](https://mintcdn.com/langchain-5e9cc07a/Ktr_GBCraZD-Fabo/langsmith/images/advanced-code-evaluator-threads-light.png?fit=max\&auto=format\&n=Ktr_GBCraZD-Fabo\&q=85\&s=5a7a7126c9eb27d267a7a181114e1462)
+![Configure Evaluator pane with Threads selected in the Runs and Threads toggle, showing the Evaluator input options: Thread, Trajectory, All messages, Human/AI pairs, and First human, last AI.](https://mintcdn.com/langchain-5e9cc07a/rBLwjShfedluRyaO/langsmith/images/advanced-code-evaluator-threads-light.png?fit=max\&auto=format\&n=rBLwjShfedluRyaO\&q=85\&s=68c340ec012cab9730c0a1585a201671)
 
 Each evaluation receives exactly one of the following inputs:
 

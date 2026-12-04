@@ -28,7 +28,7 @@ LangChain 流媒体可以实现什么：
 
 将以下一种或多种流模式作为列表传递给 [⟦T18⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/CompiledStateGraph/stream) 方法：|模式|描述 |
 | - | - |
-| `updates` |每个代理步骤后流状态更新。如果在同一步骤中进行多个更新（例如，运行多个节点），则这些更新将单独进行流式传输。 |
+| `updates` |每个代理步骤后流状态更新。如果在同一步骤中进行多个更新（例如，运行多个节点），则这些更新将单独流式传输。 |
 | `messages` |从调用 LLM 的任何图节点流式传输 `(token, metadata)` 的元组。 |
 | `custom` |使用流编写器从图形节点内部流式传输自定义数据。 |
 
@@ -415,7 +415,7 @@ const finalState = await stream.output;
 // According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/af521662-0974-433d-bc77-8eedf82863d2/r)
+> [卡][View example trace](https://smith.langchain.com/public/1a44de1f-817d-4511-9eaa-912b7c8a0053/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!注意]
 >
@@ -462,7 +462,7 @@ for await (const [token, metadata] of await agent.stream(
 
 ## 自定义更新
 
-要在工具执行时流式传输更新，您可以使用配置中的 `writer` 参数。
+要在执行工具时流式传输更新，您可以使用配置中的 `writer` 参数。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import z from "zod";
@@ -603,7 +603,7 @@ for await (const message of stream.messages) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/b1ae68c6-12fb-406c-91df-63364cf6dd7c/r)
+> [卡][View example trace](https://smith.langchain.com/public/8d0eb194-4ce1-4fed-bba4-09b321519ddf/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

@@ -67,7 +67,7 @@ config:
 
 > [!警告]
 >
-> LangSmith 通过身份提供商的主题 (`sub`) 声明将每个成员与其帐户进行匹配。仅当新身份提供商向他们发送与前一个身份提供商相同的 `sub` 时，成员才会保留其帐户。否则，他们将无法登录，直到重置其登录信息。
+> LangSmith 通过身份提供商的主题 (`sub`) 声明将每个成员与其帐户进行匹配。仅当新身份提供商向他们发送与前一个身份提供商相同的 `sub` 时，成员才会保留其帐户。否则，他们将无法登录，直到重置其登录名。
 
 ### 从损坏的身份提供商中恢复
 
@@ -108,7 +108,7 @@ platformBackend:
 > 在 `oauthIssuerUrl` 中包含 `/v2.0` 后缀。没有它，登录仍然有效，但[SSO Groups Sync](#sso-groups-sync)不会分配角色。
 
 #### 步骤 2. 创建客户端密钥1. 在应用程序注册中，转到 **证书和机密** > **客户端机密** > **新客户端机密**。
-2. 输入描述，选择到期时间，然后单击“**添加**”。
+2. 输入描述，选择过期时间，然后单击 **添加**。
 3. 立即复制秘密**值**。 Microsoft Entra ID 在您离开页面后隐藏此值。将其用作`oauthClientSecret`。
 
 在配置 Helm 之前，将客户端 ID、客户端密钥和颁发者 URL 存储在密钥存储中。
@@ -256,7 +256,7 @@ config:
    * 允许组织中的每个人访问。
    * 限制对选定组的访问。
    * 暂时跳过小组作业。
-10. 单击“**保存**”。
+10. Click **Save**.
 11. 在 **登录 > OpenID Connect ID 令牌** 下，将 **颁发者** 设置为 **Okta URL**。
 12. （可选）在**常规 > 登录**下，将 **登录发起者** 设置为 `Either Okta or App` 以启用 IdP 发起的登录。
 13.（推荐）在**常规 > 登录 > 电子邮件验证体验**下，使用 LangSmith URL 填写 **Callback URI**，例如 `https://langsmith.yourdomain.com`。
@@ -275,11 +275,11 @@ config:
     oauthScopes: "email,profile,openid"
 ```
 
-#### SP 发起的 SSO
+#### SP-initiated SSO
 
 用户可以使用LangSmith主页上的**通过SSO登录**按钮登录。
 
-## 高级选项
+## Advanced options
 
 ### 会话长度控制
 
@@ -423,7 +423,7 @@ config:
 
 然后，在 **企业应用程序** > 您的应用程序 > **用户和组** 中，分配映射到 LangSmith 角色的每个组。未分配给企业应用程序的组不会出现在令牌中。
 
-#### 为 SSO 组同步创建 Microsoft Entra ID 组用于 SSO 组同步的组必须遵循主用户管理页面上记录的 [group naming convention](/langsmith/user-management#group-naming-convention)（例如 `LS:Organization Admins`、`LS:Organization User:Production:Editor`）。组名称区分大小写，并且必须完全符合约定。
+#### 为 SSO 组同步创建 Microsoft Entra ID 组要通过 SSO 组同步分配角色，请遵循 [group naming convention](/langsmith/user-management#group-naming-convention)。例如，使用 `LS:Organization Admins` 或 `LS:Organization User:Production:Editor`。 LangSmith 匹配组名称中的角色和工作区名称，不考虑大小写。这与 LangSmith 用户组的成员资格同步不同，后者区分大小写地匹配 IdP 组名称。
 
 要在 Microsoft Entra ID 中创建组：
 

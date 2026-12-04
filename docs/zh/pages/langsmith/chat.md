@@ -10,30 +10,28 @@
 
 聊天可帮助您从跟踪、对话线程和提示中获得洞察，而无需手动挖掘数据。通过提出自然语言问题，您可以快速了解代理性能、调试问题并分析用户情绪。
 
-![LangSmith Chat icon](https://mintcdn.com/langchain-5e9cc07a/NVEcSyCXgAhfub1c/images/brand/polly-icon.png?fit=max\&auto=format\&n=NVEcSyCXgAhfub1c\&q=85\&s=d58c4caab502fcaa02864b5a8f833604) 聊天出现在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-chat) 内以下位置的右下角：
+要打开聊天，请单击页面右上角的 **聊天** 按钮。 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-chat) 中的以下位置可以进行聊天：
 
-\
-\
 **可观察性和调试：**
 
-* [Projects](#projects)：浏览和过滤项目中的运行。
+* [Projects](#projects)：浏览和过滤整个项目的运行。
 * [Trace pages](#trace-pages)：分析各个运行和执行跟踪。
 * [Thread views](#thread-views)：了解对话线程和用户交互。
-* [Engine](#engine)：调查检测到的问题及其链接的痕迹。
+* [Engine](#engine)：调查引擎的建议及其背后的痕迹。
 
 **及时工程：**
 
 * [Playground](#playground)：编辑优化提示。
 * [Prompt Hub pages](#prompt-hub-pages)：探索并理解共享提示。
 
-**评估与测试：**
-
-* [Dataset Experiments](#dataset-experiments)：分析实验结果并比较运行。
-* [Dataset Examples](#dataset-examples)：浏览并理解数据集结构。
+**评估与测试：*** [Dataset Experiments](#dataset-experiments)：分析实验结果并比较运行。
+* [Dataset Examples](#dataset-examples)：浏览并了解数据集结构。
 * [Annotation Queues](#annotation-queues)：审查运行并做出明智的注释决策。
 * [Evaluators](#evaluators)：在人工智能辅助下构建和完善评估器。
 
-![Chat in the sidebar on a dataset view.](https://mintcdn.com/langchain-5e9cc07a/Cd9j6FYj16b1asiM/langsmith/images/polly-datasets-light.png?fit=max\&auto=format\&n=Cd9j6FYj16b1asiM\&q=85\&s=771a678928374d181e5d9d5e33d16cb0)## 开始吧
+![Chat in the sidebar on a dataset view.](https://mintcdn.com/langchain-5e9cc07a/Cd9j6FYj16b1asiM/langsmith/images/polly-datasets-light.png?fit=max\&auto=format\&n=Cd9j6FYj16b1asiM\&q=85\&s=771a678928374d181e5d9d5e33d16cb0)
+
+## 开始吧
 
 在开始使用 Chat 之前，您需要为您使用的模型添加 API 密钥：
 
@@ -60,11 +58,11 @@ Chat 支持以下开箱即用的模型提供程序：
 * 米斯特拉尔
 * xAI
 * 深度搜索
-* 烟花人工智能
+* 烟花人工智能您还可以通过启用该配置上的 **在聊天中可用** 切换来使用您在 [Playground Settings](/langsmith/prompt-engineering-concepts#playground) 中配置的任何自定义模型。工作区管理员管理可用的自定义模型。
 
-您还可以通过启用该配置上的 **在聊天中可用** 切换来使用您在 [Playground Settings](/langsmith/prompt-engineering-concepts#playground) 中配置的任何自定义模型。工作区管理员管理哪些自定义模型可用。
+### 键盘快捷键
 
-### 键盘快捷键|行动|苹果电脑| Windows/Linux |
+|行动|苹果电脑| Windows/Linux |
 | - | - | - |
 |切换聊天打开/关闭 | `Cmd+I` | `Ctrl+I` |
 |清除当前线程 | `Cmd+Shift+O` | `Ctrl+Shift+O` |
@@ -86,14 +84,14 @@ Chat 支持以下开箱即用的模型提供程序：
 
 在单个[trace](/langsmith/observability-concepts#traces)上，Chat分析[run](/langsmith/observability-concepts#runs)数据和执行轨迹。 Chat 检查完整的跟踪上下文，包括 [run metadata](/langsmith/observability-concepts#metadata)、输入、输出、中间步骤和配置，以帮助您了解发生的情况并确定需要改进的领域。
 
-**问题示例：**
-
-*“代理有什么可以做得更好的地方吗？”
+**问题示例：***“代理有什么可以做得更好的地方吗？”
 *“为什么这次运行失败了？”
 *“在这个跟踪中什么花费了最多的时间？”
 *“总结一下这段跟踪中发生了什么”
 
-### 线程视图在 **Threads** 选项卡下，Chat 会分析对话 [threads](/langsmith/observability-concepts#threads)，以帮助您了解用户情绪、对话结果和交互模式。使用聊天来识别用户痛点并了解问题是否得到解决。
+### 线程视图
+
+在 **Threads** 选项卡下，Chat 会分析对话 [threads](/langsmith/observability-concepts#threads)，以帮助您了解用户情绪、对话结果和交互模式。使用聊天来识别用户痛点并了解问题是否得到解决。
 
 **问题示例：**
 
@@ -104,15 +102,15 @@ Chat 支持以下开箱即用的模型提供程序：
 
 ### 引擎
 
-在 [Engine](/langsmith/engine-issues) 页面上，打开聊天以调查检测到的问题及其链接的跟踪。聊天可以帮助您了解所选问题，或回答多个引擎问题的问题。例如：
+在[Engine](/langsmith/engine-recommendations)页面，打开Chat来调查Engine的推荐及其背后的痕迹。聊天可以解释所选的建议或回答有关建议的问题。
 
 **问题示例：**
 
-*“出了什么问题？”
+*“引擎发现了什么？”
 *“为什么会被标记？”
-*“解释建议的修复”
-*“我最紧迫的问题是什么？”
-*“我有多少新问题？”
+*“解释建议的修复方案。”
+*“哪些建议最需要关注？”
+*“有多少新的推荐是开放的？”
 
 ## 快速工程
 
@@ -186,11 +184,11 @@ Chat 支持以下开箱即用的模型提供程序：
 >
 > 了解有关跟踪和监控您的 LLM 申请的更多信息
 
-> [卡片][Threads](/langsmith/threads)
+> [卡][Threads](/langsmith/threads)
 >
-> 了解线程在LangSmith中的工作原理
+> 了解LangSmith中线程如何工作
 
-> [卡][Prompt Engineering](/langsmith/prompt-context-hub#prompts)
+> [卡片][Prompt Engineering](/langsmith/prompt-context-hub#prompts)
 >
 > 在 Playground 中创建并迭代提示
 

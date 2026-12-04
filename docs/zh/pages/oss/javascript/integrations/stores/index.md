@@ -37,9 +37,10 @@ LangChain 提供键值存储接口，用于通过键存储和检索数据。 Lan
 
 |整合 |下载 |
 | :- | :- |
-| [⟦T11⟧](https://github.com/flytomoon/al-buddy-memory/blob/main/docs/integrations/langchain.md) | [  ⟦T14⟧](https://www.npmjs.com/package/al-buddy-memory) |
-| [⟦T12⟧](/oss/javascript/integrations/stores/in_memory) |不适用 |
-| [⟦T13⟧](/oss/javascript/integrations/stores/file_system) |不适用 |
+| [⟦T11⟧](https://github.com/ClickHouse/loom/blob/v1.4.1/docs/features/integrations/frameworks.md#langgraphjs) | [  ⟦T15⟧](https://www.npmjs.com/package/@clickhouse/loom) |
+| [⟦T12⟧](https://github.com/flytomoon/al-buddy-memory/blob/main/docs/integrations/langchain.md) | [  ⟦T16⟧](https://www.npmjs.com/package/al-buddy-memory) |
+| [⟦T13⟧](/oss/javascript/integrations/stores/in_memory) |不适用 |
+| [⟦T14⟧](/oss/javascript/integrations/stores/file_system) |不适用 |
 
 ***
 

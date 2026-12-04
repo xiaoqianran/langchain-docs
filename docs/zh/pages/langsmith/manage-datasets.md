@@ -15,7 +15,7 @@ LangSmith 提供用于管理和使用 [*datasets*](/langsmith/evaluation-concept
 
 > [!提示]
 >
-> [LangSmith Engine](/langsmith/engine-issues#add-offline-examples) 可以根据您的生产轨迹自动生成真实数据集示例。
+> [LangSmith Engine](/langsmith/engine-recommendations#add-offline-examples) 可以根据您的生产轨迹自动生成真实数据集示例。
 
 > [!提示]
 >

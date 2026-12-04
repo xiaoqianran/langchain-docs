@@ -14,10 +14,11 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 | - | - | - | - |
 | [Usage graph](#usage-graph) | **企业**：设置 > 使用情况 > 使用情况图表 **自助服务**：设置 > 计费 > 使用情况图表 |所有组织成员 |所有计划|
 | [Granular usage](#granular-usage) | **企业**：设置 > 使用情况 > 精细使用情况 **自助服务**：设置 > 计费 > 精细使用情况 |所有组织成员 |所有计划|
-| [Contract usage](#contract-usage) | **企业**：设置 > 使用情况 > 合同使用情况 **自助服务**：设置 > 计费 > 合同使用情况 |仅限组织管理员 (`organization:manage`) |仅限企业|
+| [Contract usage](#contract-usage) | **企业**：设置 > 使用情况 > 合同使用情况 **自助服务**：设置 > 计费 > 合同使用情况 |具有 `organization:billing:read` 的成员（默认为组织管理员和操作员）|仅限企业|
 | [Invoices](#invoices) |设置 > 账单 > 发票 |所有组织成员 |仅自助云 |
-| [Evaluator spend](/langsmith/evaluator-spend) |评估者页面，评估者详细信息 |所有工作区成员 |每周跟踪一次，于周一上午 12 点（世界标准时间）重置，与下面的每月计费周期分开 |
-| [LLM Gateway spend](/langsmith/llm-gateway-monitoring) | LLM 网关 > 使用 |具有 `runs:read-stats` 和 `projects:read` 的工作区成员 | Plus 和 Enterprise |## 使用图
+| [Evaluator spend](/langsmith/evaluator-spend) |评估者页面，评估者详细信息 |所有工作区成员 |每周跟踪一次，于周一上午 12 点（世界标准时间）重置，与下面的每月计费周期分开 || [LLM Gateway spend](/langsmith/llm-gateway-monitoring) | LLM 网关 > 使用 |具有 `runs:read-stats` 和 `projects:read` 的工作区成员 | Plus 和 Enterprise |
+
+## 使用图
 
 使用情况图表显示 [organization](/langsmith/administration-overview#organizations) 的聚合跟踪消耗，按 [workspace](/langsmith/administration-overview#workspaces) 细分。它涵盖当前计费周期，并且不显示支出 - 有关支出，请参阅发票。
 
@@ -31,11 +32,11 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 | **LangSmith 跟踪（扩展数据保留升级）** |痕迹升级至[extended retention](/langsmith/usage-and-billing#retention-periods)。这些费用是在基本费用之外收取的。 |
 | **LangSmith 部署运行** |已部署的LangGraph代理的端到端调用。有关定价详情，请参阅[LangSmith Agent Server billing](/langsmith/billing#langsmith-deployment-billing)。 |
 | **LangSmith 舰队运行** | [Fleet](/langsmith/fleet) 代理的端到端调用。单独跟踪云托管和自托管部署。 |
-| **LangSmith 执行的部署节点** |跨部署代理的单独LangGraph节点执行。已部署代理图中的每个步骤都算作一个节点执行。单独跟踪云托管和自托管部署。 |
+| **LangSmith 执行的部署节点** |跨部署代理的单独LangGraph节点执行。已部署代理图中的每个步骤都算作一个节点执行。单独跟踪云托管和自托管部署。 |有关跟踪保留层的更多详细信息，请参阅[Data retention](/langsmith/usage-and-billing#data-retention)。
 
-有关跟踪保留层的更多详细信息，请参阅[Data retention](/langsmith/usage-and-billing#data-retention)。> [!注意]
+> [!注意]
 >
-> The usage graph uses the term `tenant_id` interchangeably with workspace ID.
+> 使用图表使用术语 `tenant_id` 与工作区 ID 互换。
 
 ## 合约使用
 
@@ -52,7 +53,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 
 > [!注意]
 >
-> Contract usage requires the [⟦T5⟧ permission](/langsmith/organization-workspace-operations) and is only available to Enterprise customers with prepaid commitments.> [!注意]
+> 合同使用需要[⟦T5⟧ permission](/langsmith/organization-workspace-operations)，并且仅适用于具有预付费承诺的企业客户。> [!注意]
 >
 > 如果您的合同跨越同一计费实体下的多个组织，则合同使用情况视图将显示所有这些组织中累计的**组合**使用情况，而不仅仅是您当前查看的组织。 [Granular usage](#granular-usage) 始终仅限于单个组织，因此要查看特定组织的精细使用情况，请切换到该组织并单独查看其精细使用情况。
 
@@ -107,7 +108,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 
 ### 自托管的聚合使用情况
 
-使用情况图表可在运行 Helm Chart 0.9.5 或更高版本的 [Self-hosted](/langsmith/self-hosted) 上获得。 LangSmith 自动生成并同步组织使用情况图表，可在**设置** > **使用情况和计费** > **使用情况图表**下找到：* **工作空间的使用情况**：每个工作空间的跟踪计数（根运行）
+使用情况图可在运行 Helm Chart 0.9.5 或更高版本的 [Self-hosted](/langsmith/self-hosted) 上获得。 LangSmith 自动生成并同步组织使用情况图表，可在**设置** > **使用情况和计费** > **使用情况图表**下找到：* **工作空间的使用情况**：每个工作空间的跟踪计数（根运行）
 * **组织使用情况**：整个组织的总跟踪计数
 
 图表每 5 分钟刷新一次以包含新工作区，并且不可编辑。

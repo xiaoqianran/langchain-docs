@@ -27,7 +27,7 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 
 ### 配置延长保留
 
-组织管理员和操作员 (`organization:manage`) 可以为任何工作区配置保留。工作区管理员可以配置自己的工作区 (`workspaces:manage`)。有关完整权限参考，请参阅[Organization and workspace operations](/langsmith/organization-workspace-operations)。
+组织保留变更需要`organization:retention:manage`，包含在组织管理员和操作员角色中。工作空间保留更改需要 `workspaces:retention:manage` 或 `workspaces:manage`，加上 `organization:retention:manage`。有关完整权限参考，请参阅[Organization and workspace operations](/langsmith/organization-workspace-operations)。
 
 > [选项卡] 用户界面
 >
@@ -37,19 +37,19 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 > 2. 从左侧菜单中选择**使用配置**。
 > 3. 在列表中找到您要配置的工作区。
 > 4. 单击该工作区的 **数据保留策略** 列下的值。
-> 5. 在 **工作空间使用配置** 模式中，使用 **扩展 - 保留所有跟踪** 选项的下拉菜单自定义扩展策略。下拉列表列出了 [durations available for your hosting option](/langsmith/usage-and-billing#retention-periods)。
+> 5. 在 **工作空间使用配置** 模式中，使用 **扩展 - 保留所有跟踪** 选项的下拉菜单自定义扩展策略。下拉列表列出了[durations available for your hosting option](/langsmith/usage-and-billing#retention-periods)。
 > 6. 选择**保存**。> [选项卡] API
 >
 > 读取当前设置：
 >
-> **组织级别** (`organization:manage`)
+> **组织级别** (`organization:read`)
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > curl -X GET "https://api.smith.langchain.com/api/v1/orgs/ttl-settings" \
 >   -H "x-api-key: YOUR_API_KEY"
 > ```
 >
-> **工作区级别** (`workspaces:manage`)
+> **工作区级别** (`workspaces:read`)
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > curl -X GET "https://api.smith.langchain.com/api/v1/ttl-settings" \
@@ -58,7 +58,7 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 >
 > 要更新保留期，请将跟踪的 `resource_type` 设置为 `"run"`，并将 `ttl_days` 设置为 [durations available for your hosting option](/langsmith/usage-and-billing#retention-periods) 之一。
 >
-> **组织级别** (`organization:manage`)
+> **组织级别** (`organization:retention:manage`)
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > curl -X PUT "https://api.smith.langchain.com/api/v1/orgs/ttl-settings" \
@@ -67,7 +67,7 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 >   -d '{"resource_type": "run", "ttl_days": 90}'
 > ```
 >
-> **工作区级别** (`workspaces:manage`)
+> **工作区级别**（`workspaces:retention:manage` 或 `workspaces:manage`，加上 `organization:retention:manage`）
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > curl -X PUT "https://api.smith.langchain.com/api/v1/ttl-settings" \
@@ -76,9 +76,9 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 >   -d '{"resource_type": "run", "ttl_days": 90}'
 > ```
 
-### 自托管的工作区级延长保留
+### 自托管的工作区级别延长保留
 
-自托管 [Enterprise](/langsmith/pricing-plans) 客户还可以使用工作区级别的扩展保留配置，而不是系统范围的 TTL 设置。这可以对不同工作区的数据保留进行更精细的控制，而无需更改环境变量。
+自托管 [Enterprise](/langsmith/pricing-plans) 客户还可以使用工作区级别的扩展保留配置，而不是系统范围的 TTL 设置。这可以更精细地控制不同工作区的数据保留，而无需更改环境变量。
 
 > [!警告]
 >
@@ -96,11 +96,11 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 
 当工作区[disables extended trace retention](#disable-extended-trace-retention)时，其代理环境中的新跟踪使用基本保留，即使环境有自己的延长周期也是如此。
 
-要设置它，请选择您的代理，转到 **跟踪**，然后选择环境。单击顶部栏中的“**保留**”，选择“**扩展**”，然后选择一个时间段，或“**工作空间默认**”以遵循工作空间。通过 API，将 `longlived_ttl_days` 设置为 `PATCH /api/v1/sessions/<tracer-session-id>`，使用环境的 `tracer_session_id`，或将其设置为 `null` 以再次跟随工作区。
+要设置它，请选择您的代理，转到 **跟踪**，然后选择环境。单击顶部栏中的“**保留**”，选择“**扩展**”，然后选择一个时间段，或“**工作空间默认**”以遵循工作空间。通过API，将`longlived_ttl_days`设置为`PATCH /api/v1/sessions/<tracer-session-id>`，使用环境的`tracer_session_id`，或将其设置为`null`以再次跟随工作区。
 
-延长环境的期限需要`projects:increase-trace-tier`许可。缩短它需要`projects:decrease-trace-tier`。将环境重置为工作区默认值可能需要其中之一，具体取决于工作区期限是更长还是更短。参见[RBAC permissions](/langsmith/rbac)。
+延长环境的期限需要`projects:increase-trace-tier`许可。缩短它需要`projects:decrease-trace-tier`。将环境重置为工作区默认值可能需要其中之一，具体取决于工作区时间是更长还是更短。参见[RBAC permissions](/langsmith/rbac)。
 
-新的期限仅适用于更改后摄入的痕迹。现有的痕迹保留了它们被书写的时期。在基础项目中，跟踪升级为延长保留时间，例如在反馈后，使用工作空间期限。 UI 不会为 Base 项目设置期限，但 API 可以。具有自己的 `longlived_ttl_days` 的 Base 项目会将该周期应用于其升级的跟踪。
+新时期仅适用于更改后摄入的痕迹。现有的痕迹保留了它们被书写的时期。在基础项目中，跟踪升级为延长保留期，例如在反馈后，使用工作区期限。 UI 不会为 Base 项目设置期限，但 API 可以。具有自己的 `longlived_ttl_days` 的 Base 项目会将该周期应用于其升级的跟踪。
 
 如果管理员在项目保存自己的期间后关闭每个项目的保留，则这些项目将再次使用工作区期间。
 
@@ -127,9 +127,9 @@ LangSmith 提供自动数据保留功能，以帮助合规性和存储管理。�
 * **现有扩展痕迹**：保留其到期日期。该限制不会缩短它们的保留时间或删除它们。
 * **保存的首选项**：规则和评估器的环境默认值和保留首选项保持不变。再次关闭开关即可应用这些设置。> [!警告]
 >
-> 更改需要一些时间才能通过缓存的设置传播。之前接受的升级（包括排队或重试的工作）在保存后仍可以完成。此设置不是立即或追溯删除控制。
+> 更改需要一些时间才能通过缓存的设置传播。之前接受的升级（包括排队或重试的工作）在保存后仍然可以完成。此设置不是立即或追溯删除控制。
 
-此限制独立于 [retention durations](#customize-extended-retention-policy)、[environment defaults](/langsmith/billing#change-default-retention-for-an-environment) 以及个人规则或评估者选择退出。与[extended-retention usage limit](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)不同，它可以让反馈和评估继续进行，而不会延长保留时间。
+此限制独立于 [retention durations](#customize-extended-retention-policy)、[environment defaults](/langsmith/billing#change-default-retention-for-an-environment) 以及个人规则或评估者选择退出。与[extended-retention usage limit](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)不同，它可以让反馈和评估继续进行，而无需延长保留时间。
 
 版本 0.16.0 及更高版本中的自托管部署 [do not track long-lived trace usage](/langsmith/granular-usage)。 **仅长期存在**过滤器始终显示零结果，因此它不验证此限制。
 

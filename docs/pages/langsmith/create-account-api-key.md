@@ -22,7 +22,7 @@ Navigate to the [**Settings** page](https://smith.langchain.com/settings) and se
 
 **2. Configure the key type**
 
-For service keys, choose **Full Organization** or **Specific Workspaces**. For **Specific Workspaces**, select the workspaces and choose the organization role: **Organization Viewer** (the default) or **Organization Restricted**. **Full Organization** keys retain their existing organization role options.
+For service keys, choose **Full Organization** or **Specific Workspaces**. For **Specific Workspaces**, select the workspaces and choose the organization role: **Organization Viewer** (the default) or **Organization Restricted**. **Full Organization** keys can use built-in organization roles and, on Enterprise plans, custom organization roles, subject to [role assignment restrictions](/langsmith/rbac#restrict-roles). A custom organization role does not itself grant access to workspace resources.
 
 [Enterprise](/langsmith/pricing-plans) users can also [assign specific workspace roles](/langsmith/administration-overview#workspace-roles) to service keys, which adjusts their permissions independently of any user.
 

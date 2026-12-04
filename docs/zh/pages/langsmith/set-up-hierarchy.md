@@ -54,7 +54,7 @@
 * 编辑用户的组织角色。
 * 从您的组织中删除用户。
 
-[Enterprise plan](/langsmith/pricing-plans) 上的组织可以在 **角色** 选项卡中设置自定义工作区角色。更多详情请参阅[access control setup guide](/langsmith/user-management)。
+[Enterprise plan](/langsmith/pricing-plans) 上的组织可以在 **设置** > **组织** > **角色 (RBAC)** 中创建自定义工作区角色。更多详情请参阅[access control setup guide](/langsmith/user-management)。
 
 #### 组织角色
 
@@ -63,7 +63,7 @@
 * **组织管理员** 授予管理所有组织配置、用户、计费和工作区的完全访问权限。任何组织管理员都拥有对组织中所有工作区的`Admin` 访问权限。
 * **组织用户**可以读取组织信息，但无法在组织级别执行任何写入操作。您可以像往常一样将组织用户添加到工作区子集并分配工作区角色（如果启用了[RBAC](/langsmith/rbac)），这指定了工作区级别的权限。> [!注意]
 >
-> [Organization User](/langsmith/rbac#organization-user) 和 [Organization Viewer](/langsmith/rbac#organization-viewer) 角色仅在[Plus and Enterprise plans](https://langchain.com/pricing) 上的组织中可用。在开发者组织（单个工作区）中，默认情况下为所有用户分配 [Organization Admin](/langsmith/rbac#organization-admin) 角色。自定义组织范围的角色不可用。
+> [Organization User](/langsmith/rbac#organization-user) 和 [Organization Viewer](/langsmith/rbac#organization-viewer) 角色仅在 [Plus and Enterprise plans](https://langchain.com/pricing) 上的组织中可用。在开发者组织（单个工作区）中，默认情况下为所有用户分配 [Organization Admin](/langsmith/rbac#organization-admin) 角色。自定义组织范围的角色不可用。
 
 有关与每个角色关联的权限的完整列表，请参阅 [Administration overview](/langsmith/administration-overview#organization-roles) 页面。
 

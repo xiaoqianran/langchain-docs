@@ -20,17 +20,19 @@
 
 分支和标签创建或删除事件不会触发修订。仅推送到现有分支会触发更新。
 
-当多次推送快速连续发生时，LangSmith 将更新排队。当前构建完成后，LangSmith构建最近的提交并跳过其他排队的提交。
+当多次推送快速连续发生时，LangSmith 将更新排队。当前构建完成后，LangSmith构建最近的提交并跳过其他排队的提交。在旧版本关闭之前，更新会耗尽或等待活动后台运行。有关恢复行为和推出指南，请参阅 [Update an Agent Server with active runs](/langsmith/agent-server-revisions#update-an-agent-server-with-active-runs)。
 
-### 更改存储库重命名后更改存储库、将其转移到另一个 GitHub 帐户或将代理移动到其他存储库。 LangSmith 检查 `hosted-langserve` GitHub 应用程序是否可以访问存储库，并且存储库在其 Git 分支上包含代理服务器的配置文件。保存不会创建修订；下一个修订版本是从新存储库构建的。
+### 更改存储库
+
+重命名后更改存储库、将其转移到另一个 GitHub 帐户或将代理移动到其他存储库。 LangSmith 检查 `hosted-langserve` GitHub 应用程序是否可以访问存储库，并且存储库在其 Git 分支上包含代理服务器的配置文件。保存不会创建修订；下一个修订版本是从新存储库构建的。
 
 如果您将存储库转移到另一个 GitHub 帐户，请先[give the app access to it](/langsmith/deploy-to-cloud#manage-github-repository-access)。
 
-要通过 API 更改存储库，请在 `PATCH /v2/deployments/{deployment_id}` 请求中发送 `source_config.repo_url`。有关更多信息，请参阅[Control plane API reference](/langsmith/api-ref-control-plane)。
+要通过 API 更改存储库，请在 `PATCH /v2/deployments/{deployment_id}` 请求中发送 `source_config.repo_url`。欲了解更多信息，请参阅[Control plane API reference](/langsmith/api-ref-control-plane)。
 
 ## 删除代理服务器
 
-> [标签] LangSmith 用户界面
+> [选项卡] LangSmith 用户界面
 >
 > 删除代理服务器：
 >

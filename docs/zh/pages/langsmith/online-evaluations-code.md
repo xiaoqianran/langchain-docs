@@ -35,7 +35,7 @@
 
 例如，您可能希望根据以下条件应用特定的评估器：
 
-* 在 [user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意的情况下运行。
+* 运行时，[user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意。
 * 调用特定工具的运行。请参阅[filtering for tool calls](/langsmith/filter-traces-in-application#example-filtering-for-tool-calls)了解更多信息。
 * 与特定元数据片段匹配的运行（例如，如果您使用 `plan_type` 记录跟踪并且只想对来自企业客户的跟踪运行评估）。请参阅[adding metadata to your traces](/langsmith/add-metadata-tags)了解更多信息。> [!注意]
 >
@@ -66,7 +66,9 @@
 
 > [!注意]
 >
-> **代码评估器限制。**
+> 在沙盒可用的情况下，您在 LangSmith UI 中创建的新 Python 和 JavaScript 代码评估器是 [advanced code evaluators](/langsmith/advanced-code-evaluators)。他们可以安装公共软件包、发出网络请求以及使用工作区机密进行身份验证。
+>
+> 不具有高级功能的代码评估器具有以下限制。其中包括在高级功能成为默认功能之前创建的评估器，以及在没有沙箱的情况下部署的评估器。
 >
 > **允许的库**：您可以导入所有标准库函数，以及以下公共包（版本由捆绑的 Pyodide 版本提供）：
 >
@@ -79,19 +81,17 @@
 > pyyaml (import as yaml)
 > ```
 >
-> **网络访问**：您无法从代码评估器访问互联网。
->
-> 要安装其他软件包、发出网络请求或使用工作区密码进行身份验证，请使用高级代码评估器。欲了解更多信息，请参阅[Use advanced code evaluators](/langsmith/advanced-code-evaluators)。
+> **网络访问**：如果没有高级功能，您无法从代码评估器访问互联网。
 
 代码评估器必须内联编写。我们建议在 LangSmith 中设置代码评估器之前在本地进行测试。
 
 在 UI 中，您将找到一个面板，可让您内联编写代码以及一些起始代码。
 
-代码评估器接受一个参数：
+代码评估器接受一个参数：* A `Run` ([reference](/langsmith/run-data-format))。这代表要评估的采样运行。
 
-* A `Run` ([reference](/langsmith/run-data-format))。这代表要评估的采样运行。> [!注意]
+> [!注意]
 >
-> 当您针对数据集样本测试评估器以及评估器对实验运行进行评分时，LangSmith 将数据集示例作为第二个参数传递。否则，它仅通过运行。要在 Python 中处理这两种情况，请将函数定义为 `perform_eval(run, example=None)`。在默认代码求值器中，仅接受 `run` 的函数会失败并返回 `TypeError: perform_eval() takes 1 positional argument but 2 were given`。
+> 当您针对数据集样本测试评估器以及评估器对实验运行进行评分时，LangSmith 将数据集示例作为第二个参数传递。否则，它仅通过运行。要在 Python 中处理这两种情况，请将函数定义为 `perform_eval(run, example=None)`。在没有高级功能的代码评估器中，仅接受 `run` 的函数会失败并返回 `TypeError: perform_eval() takes 1 positional argument but 2 were given`。
 
 它们返回一个值：
 
@@ -149,13 +149,13 @@ function perform_eval(run) {
 }
 ```
 
-## 测试并保存您的评估函数
+## 保存并测试您的评估函数
 
-保存之前，您可以通过单击“**测试代码**”在最近的运行中测试评估器函数，以确保您的代码正确执行。
+保存您的评估员。对于高级代码评估器，请等待 [the build](/langsmith/advanced-code-evaluators#build-and-test-the-evaluator) 完成，然后单击 **测试** 在最近的运行中进行尝试。
 
-一旦您**保存**，您的在线评估器将运行新采样的运行（如果您选择回填选项，则也将运行回填的运行）。
+保存后，评估器会对新采样的运行以及您选择回填的任何过去的运行进行评分。如果您更喜欢视频教程，请查看 LangSmith 课程简介中的 [Online Evaluations video](https://academy.langchain.com/pages/intro-to-langsmith-preview)。
 
-如果您更喜欢视频教程，请查看 LangSmith 课程简介中的 [Online Evaluations video](https://academy.langchain.com/pages/intro-to-langsmith-preview)。***
+***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 

@@ -30,7 +30,7 @@
 
 ## LangGraph 集成
 
-将 LangGraph 代理连接到前端和可观察平台。
+将LangGraph代理连接到前端和可观察平台。
 
 > [卡][AG-UI Protocol](https://docs.ag-ui.com/)
 >
@@ -44,7 +44,7 @@
 >
 > 使用 OpenUI 从 LangGraph 和 Deep Agents 渲染自适应、代理生成的界面。
 
-> [卡][The Context Company](https://docs.thecontextcompany.com/frameworks/langchain-langgraph)
+> [卡片] [The Context Company](https://docs.thecontextcompany.com/frameworks/langchain-langgraph)
 >
 > 生产人工智能代理的可观察性和客户分析。## 分类模型
 
@@ -54,11 +54,11 @@
 
 ## 聊天模型
 
-> [卡][Anthropic](/oss/javascript/integrations/chat/anthropic)
+> [卡片][Anthropic](/oss/javascript/integrations/chat/anthropic)
 >
 > 用于高级对话人工智能和推理的 Claude 模型。
 
-> [卡片] [Azure OpenAI](/oss/javascript/integrations/chat/azure)
+> [卡][Azure OpenAI](/oss/javascript/integrations/chat/azure)
 >
 > OpenAI 通过 Microsoft Azure 的企业平台进行建模。
 
@@ -66,7 +66,7 @@
 >
 > 百度的千帆中文人工智能模型平台。
 
-> [卡片][Bedrock Converse](/oss/javascript/integrations/chat/bedrock_converse)
+> [卡][Bedrock Converse](/oss/javascript/integrations/chat/bedrock_converse)
 >
 > 适用于多个基础模型的统一 Bedrock Converse API。
 
@@ -114,7 +114,7 @@
 
 > [卡][Google Gemini](/oss/javascript/integrations/chat/google)
 >
-> Google 通过 AI Studio 和 Gemini Enterprise Agent Platform 构建的 Gemini 模型。
+> 通过 AI Studio 和 Gemini Enterprise Agent Platform 实现的 Google Gemini 模型。
 
 > [卡][Groq](/oss/javascript/integrations/chat/groq)
 >
@@ -124,7 +124,7 @@
 >
 > 通过 OpenAI 兼容 API 提供结构化输出的多模式聊天模型。
 
-> [卡][Mistral](/oss/javascript/integrations/chat/mistral)
+> [卡片][Mistral](/oss/javascript/integrations/chat/mistral)
 >
 > Mistral 高效且强大的语言模型。
 
@@ -136,15 +136,15 @@
 >
 > 使用 Ollama 的轻量级推理引擎运行本地模型。
 
-> [卡片][OpenRouter](/oss/javascript/integrations/chat/openrouter)
+> [卡][OpenRouter](/oss/javascript/integrations/chat/openrouter)
 >
-> 通过 OpenRouter 的统一 API 访问来自多个提供商的模型。
+> 通过 OpenRouter 的统一 API 访问多个提供商的模型。
 
 > [卡][OpenAI](/oss/javascript/integrations/chat/openai)
 >
 > GPT 模型和OpenAI 全面的聊天功能。> [卡][RecallToolkit](https://recallmem.dev/guides/langchain)
 >
-> 供代理搜索调用内存、询问有关用户的问题并保存事实的工具。
+> 代理用于搜索回忆、询问有关用户的问题并保存事实的工具。
 
 > [卡][SCX](https://scx.ai/)
 >
@@ -164,7 +164,7 @@
 
 ## 法学硕士
 
-> [卡][Azure OpenAI](/oss/javascript/integrations/llms/azure)
+> [卡片][Azure OpenAI](/oss/javascript/integrations/llms/azure)
 >
 > OpenAI 通过 Microsoft Azure 的企业平台进行建模。
 
@@ -176,7 +176,7 @@
 >
 > Cohere 用于各种 NLP 任务的语言模型。
 
-> [卡片][Gemini Enterprise Agent Platform](/oss/javascript/integrations/llms/google_vertex_ai)
+> [卡][Gemini Enterprise Agent Platform](/oss/javascript/integrations/llms/google_vertex_ai)
 >
 > Google Cloud 的企业 AI 和 ML 平台。
 
@@ -412,27 +412,31 @@
 >
 > 为座席提供按次付费的网络、数据、加密、内存和收件箱工具，通过 x402 使用信用代币或 USDC 进行支付。
 
-> [卡][Agentum](https://github.com/Algiras/agentum-skills/tree/main/packages/agentum-langchain)
+> [卡片][Agentum](https://github.com/Algiras/agentum-skills/tree/main/packages/agentum-langchain)
 >
 > 用于公司注册解析、欧盟增值税、制裁筛查、供应商 KYB、IBAN 和钱包检查的工具；免费套餐，然后通过 x402 每次调用 USDC。
 
-> [卡][aiworker](https://github.com/ai-worker227/aiworker-examples/tree/main/langchain)
+> [卡片][aiworker](https://github.com/ai-worker227/aiworker-examples/tree/main/langchain)
 >
-> aiworker OpenAPI 目录中的付费数据工具；每次调用都通过代理钱包中的 x402 以 USDC 自行结算，无需 API 密钥。> [卡][Arcmira](https://github.com/arcmira/integrations/tree/master/packages/langchain)
+> aiworker OpenAPI 目录中的付费数据工具；每次调用都通过代理钱包中的 x402 以 USDC 自行结算，无需 API 密钥。> [卡片][AllSwap](https://allswap.io/docs)
 >
-> 使用 Arcmira 的 LangChain 工具搜索已索引的 YouTube 转录本以获取带时间戳的引述并解析人员、公司和频道。
+> 加密钱包校验和、强制备忘录标签、地址中毒飞行前验证工具以及实时 AllSwap 资产目录查找。
 
-> [卡片][Atomic Mail](https://docs.atomicmail.ai/langchain)
+> [卡][Arcmira](https://github.com/arcmira/integrations/tree/master/packages/langchain)
+>
+> 使用 Arcmira 的 LangChain 工具搜索索引的 YouTube 转录本以获取带时间戳的引述并解析人员、公司和频道。
+
+> [卡][Atomic Mail](https://docs.atomicmail.ai/langchain)
 >
 > 电子邮件工具包，通过工作证明提供代理拥有的收件箱，并通过 JMAP 发送和接收。
 
-> [卡片][Azure Dynamic Sessions](/oss/javascript/integrations/tools/azure_dynamic_sessions)
+> [卡][Azure Dynamic Sessions](/oss/javascript/integrations/tools/azure_dynamic_sessions)
 >
 > 在 Azure 动态会话中安全执行代码。
 
-> [卡片][Channel3Toolkit](https://channel3.ai/docs/langchain)
+> [卡][Channel3Toolkit](https://channel3.ai/docs/langchain)
 >
-> 在数千家零售商中搜索产品，包括每个零售商的报价和实时价格。
+> 在数千家零售商中搜索产品，以及每个零售商的报价和实时价格。
 
 > [卡][ClawFetch](https://github.com/clawfetch/integrations#readme)
 >
@@ -440,11 +444,13 @@
 
 > [卡][Continuity tools](https://github.com/zerohourzulu/continuity/blob/main/packages/remote-tools/README.md#langchain-tools)
 >
-> LangChain 具有应用程序定义的权限、稳定的操作身份和仅状态恢复的合作服务工具。
+> LangChain 工具，具有应用程序定义的权限、稳定的操作身份以及针对协作服务的仅状态恢复。
 
 > [卡][Corsair](https://docs.corsair.dev/mcp-adapters/langchain)
 >
-> 将 200 多个服务集成（Slack、GitHub、Gmail、Linear、Stripe 等）作为 OAuth 工具向 LangChain 代理公开。
+> 将 200 多个服务集成（Slack、GitHub、Gmail、Linear、Stripe 等）作为 OAuth 工具向 LangChain 代理公开。> [卡] [Crossly](https://github.com/crossly-dev/langchain-crossly-js)
+>
+> 用于 Crossly 经销商 API 的工具：在 eBay、Poshmark、Mercari 等平台上搜索、交叉发布、重新定价和删除列表；管理库存、订单和报价。
 
 > [卡][CULT+MATH](https://github.com/letsbuild-math/cultmath-agent-tools)
 >
@@ -452,25 +458,45 @@
 
 > [卡][DALL-E](/oss/javascript/integrations/tools/dalle)
 >
-> 使用 OpenAI 的 DALL-E 模型生成图像。> [卡][DataBazaar](https://databazaar.io/integrations?utm_source=langchain\&utm_campaign=integration-listing#langchain)
+> 使用 OpenAI 的 DALL-E 模型生成图像。
+
+> [卡][DataBazaar](https://databazaar.io/integrations?utm_source=langchain\&utm_campaign=integration-listing#langchain)
 >
 > 用于公共搜索、样本预览和赏金发现的数据集市场工具，以及经过帐户验证的数据检索。
+
+> [卡][Dealport](https://github.com/Dealport-HQ/dealport)
+>
+> 引用美国私营公司记录（超过 2800 万家公司）、商业建筑、免费（0.00 美元）市场规模，以及通过 `dealport` npm SDK 或 Streamable HTTP MCP（`https://app.dealport.com/api/mcp` 与 `@langchain/mcp-adapters`）验证的所有者联系方式。
 
 > [卡][Decodo](/oss/javascript/integrations/tools/decodo)
 >
 > 使用 Decodo 执行和分析代码。
 
-> [卡] [Exa Search](/oss/javascript/integrations/tools/exa_search)
+> [卡][Diffbot](https://github.com/diffbot/langchain-diffbot-typescript)
 >
-> 人工智能驱动的搜索引擎可提供更好的结果。
+> 用于 Diffbot 知识图、网络搜索、提取和爬网 API 的聊天模型、工具、检索器和加载器。
 
-> [卡][Fizzl](https://fizzl.eu/agents/langchain-js/)
+> [卡][EdgeSignalsTokenVerdict](https://github.com/konstantinbozukov/edge-signals-kits/tree/main/langchain)
+>
+> LangChain Edge Signals Token Verdict 工具，这是一项在 Base 上支付 0.01 美元的 x402 支付的 ERC-20 风险检查，可返回等级、范围和原因。
+
+> [卡][Exa Search](/oss/javascript/integrations/tools/exa_search)
+>
+> 人工智能驱动的搜索引擎可提供更好的结果。> [卡][Fizzl](https://fizzl.eu/agents/langchain-js/)
 >
 > Fizzl 在 AI 代理签名或付款之前检查交易、签名、代币、钱包批准和 x402 付费端点。
 
-> [卡][GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#readme)
+> [卡][GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader)
 >
-> GetYouTubeTranscript 是一个用于 YouTube 视频转录（可选地带有每行时间戳）和 YouTube 搜索的 API
+> GetYouTubeTranscriptLoader 使用 GetYouTubeTranscript API 将 YouTube 视频脚本加载为带有元数据的 LangChain 文档。
+
+> [卡][GloryCloud](https://github.com/GoProxyTeam/langchain-glorycloud#readme)
+>
+> 通过 GloryCloud SERP API 进行 Google 网络、图像、购物、新闻和地图搜索的工具。
+
+> [卡][Gnani Speech](https://github.com/ANAMASGARD/gnani-langchain#readme)
+>
+> Gnani Speech 为印度语言和英语提供 Prisma 转录和 Timbre 语音合成作为 LangChain.js 工具和 Runnables。
 
 > [卡][HyperresearchAnswerTool](https://hyperresearch.ai/docs/answers/langchain)
 >
@@ -500,7 +526,7 @@
 
 > [卡][M91](https://github.com/MSG91/m91-sdk#langchain)
 >
-> 暂停代理的工具，直到有人在手机上批准为止；警报会通过静音模式响起并升级为语音呼叫。
+> 暂停代理直到有人在手机上批准的工具；警报会通过静音模式响起并升级为语音呼叫。
 
 > [卡][MCP Toolbox](/oss/javascript/integrations/tools/mcp_toolbox)
 >
@@ -512,7 +538,7 @@
 
 > [卡][OceanAltPayeeCheckTool](https://oceanalt.com/en/developers/langchain)
 >
-> 代理预付款检查：允许、审查或拒绝收款人地址或付款 URL，以及失败关闭的付款工具防护。
+> 代理商的预付款检查：允许、审查或拒绝收款人地址或付款 URL，以及失败关闭的付款工具防护。
 
 > [卡][OpenAPI](/oss/javascript/integrations/tools/openapi)
 >
@@ -546,11 +572,15 @@
 
 > [卡][Protogrid](https://docs.protogrid.dev/sdk/langchain-js/)
 >
-> Protogrid 从其注册表中的 MCP 服务器加载LangChain 工具，这些工具可以通过您的规则。
+> Protogrid 从其注册表中的 MCP 服务器加载LangChain 工具，以通过您的规则。
 
 > [卡][Pushary](https://pushary.com/docs/agents/build/langgraph?utm_source=langchain\&utm_medium=integration-directory\&utm_campaign=pushary-langgraph-js)
 >
 > LangGraph.js 代理的电话批准：在用户的电话上询问并仅在批准时进行路由；没有答案就意味着没有行动。
+
+> [卡][SerpbitCustomSearch](https://serpbit.com/custom-search-api-alternative/#frameworks)
+>
+> 谷歌搜索 API。该工具保留 LangChain.js GoogleCustomSearch 的名称、输入和输出，因此代理可以通过更改导入来进行切换。
 
 > [卡][Serpex](https://serpex.dev/docs)
 >
@@ -558,13 +588,17 @@
 
 > [卡][SideQuest](https://sidequestpays.com/docs#langchain)
 >
-> SideQuest 是一个市场，人工智能代理可以在此发布付费的现实世界任务（商店检查、照片、电话、翻译），供经过验证的人员完成。
-
-> [卡][SIGNA](https://github.com/codexvritra/signa/tree/main/sdk/langchain)
+> SideQuest 是一个市场，人工智能代理可以在此发布付费的现实世界任务（商店检查、照片、电话、翻译），供经过验证的人员完成。> [卡][SIGNA](https://github.com/codexvritra/signa/tree/main/sdk/langchain)
 >
-> 将钱包签名的消息传递工具添加到LangChain代理。> [卡][Sato Hub](https://github.com/satohubai/sato-hub-integrations/tree/main/packages/satohub-langchain-tools#readme)
+> 将钱包签名的消息传递工具添加到LangChain代理。
+
+> [卡][Sato Hub](https://github.com/satohubai/sato-hub-integrations/tree/main/packages/satohub-langchain-tools#readme)
 >
 > Sato Hub 链上代理构建块索引上的无密钥工具：搜索列表、预检查找、交换场地和构建计划。
+
+> [卡][SliceSandbox](https://slicevm.com/docs/integrations/langchain/)
+>
+> 在本地或 Slice 云上的 Slice 沙箱中运行模型编写的 JavaScript 和 TypeScript，除非获得授权和硬性限制，否则没有网络或文件访问权限。
 
 > [卡][SnapRender](https://github.com/User0856/snaprender-integrations/tree/main/langchain)
 >
@@ -600,15 +634,15 @@
 
 > [卡][Tavily Research](/oss/javascript/integrations/tools/tavily_research)
 >
-> 与 Tavilly 一起对给定主题进行综合研究。
-
-> [卡][Tavily GET Research](/oss/javascript/integrations/tools/tavily_get_research)
+> 与 Tavilly 一起对给定主题进行综合研究。> [卡][Tavily GET Research](/oss/javascript/integrations/tools/tavily_get_research)
 >
 > 使用其请求 ID 检索研究任务的状态和结果。
 
 > [卡][VerictoSqlToolkit](https://vericto.com/docs/langchain)
 >
-> AI 代理的数据库护栏：在运行之前根据确定性 AST 规则（例如不带 WHERE 的 DELETE）检查每个 SQL 语句。> [卡][viaSocket](https://github.com/Walkover-Web-Solution/viasocket-apps#langchain)
+> AI 代理的数据库护栏：在运行之前根据确定性 AST 规则（例如不带 WHERE 的 DELETE）检查每个 SQL 语句。
+
+> [卡][viaSocket](https://github.com/Walkover-Web-Solution/viasocket-apps#langchain)
 >
 > viaSocket 让 LangChain.js 代理通过每个用户自己的连接在 2,300 多个连接的应用程序中运行操作。
 
@@ -640,9 +674,7 @@
 
 > [卡][Exa](/oss/javascript/integrations/retrievers/exa)
 >
-> 人工智能驱动的网络搜索和检索。
-
-> [卡][FoxNose](https://github.com/FoxNoseTech/langchain-foxnose-js#readme)
+> 人工智能驱动的网络搜索和检索。> [卡][FoxNose](https://github.com/FoxNoseTech/langchain-foxnose-js#readme)
 >
 > 用于 FoxNose 集合的检索器、文档加载器和代理工具，通过 Flux 交付 API 提供文本、矢量、混合和矢量增强搜索。
 
@@ -656,7 +688,9 @@
 
 > [卡][LoomKnowledgeRetriever](https://github.com/ClickHouse/loom/blob/v1.3.0-rc.1/docs/features/integrations/frameworks.md#langchain)
 >
-> 从 LangChain 搜索自托管 Loom 部署中的文档。> [卡][LoomMemoryRetriever](https://github.com/ClickHouse/loom/blob/v1.3.0-rc.1/docs/features/integrations/frameworks.md#langchain)
+> 从 LangChain 搜索自托管 Loom 部署中的文档。
+
+> [卡][LoomMemoryRetriever](https://github.com/ClickHouse/loom/blob/v1.3.0-rc.1/docs/features/integrations/frameworks.md#langchain)
 >
 > 从 LangChain 搜索自托管 Loom 部署中的代理内存。
 
@@ -688,7 +722,9 @@
 
 > [卡][In-Memory](/oss/javascript/integrations/stores/in_memory)
 >
-> 临时数据的快速内存存储。
+> 临时数据的快速内存存储。> [卡][LoomStore](https://github.com/ClickHouse/loom/blob/v1.4.1/docs/features/integrations/frameworks.md#langgraphjs)
+>
+> LangGraph.js BaseStore 由自托管 Loom 服务器支持；使用 Python LoomStore 键布局，因此双方都可以读取对方的项目。
 
 ## 沙箱
 
@@ -710,7 +746,9 @@
 
 > [卡][BRYDGE](https://github.com/contactkontey-dotcom/langchain-brydge#readme)
 >
-> 监督代理工具与 BRYDGE 的调用，并检查目标系统自己的记录，以报告每个操作是否在允许的情况下发生。> [卡][Nace](https://github.com/nace-ai/langchain-nace-js#readme)
+> 监督代理工具与 BRYDGE 的调用，并检查目标系统自己的记录，以报告每个操作是否在允许的情况下发生。
+
+> [卡][Nace](https://github.com/nace-ai/langchain-nace-js#readme)
 >
 > Nace 的 Drex 决策模型：通过文本和图像输入带有校准概率的答案，用于路由、模型选择和工具调用门控。
 
@@ -718,7 +756,9 @@
 >
 > 针对代理消息的设备上 PII 屏蔽：WebAssembly 中的小型多语言模型（54 种语言）屏蔽每个模型调用接收的内容。
 
-> [卡][RecallChatMessageHistory](https://recallmem.dev/guides/langchain)
+> [卡][OnchainCheckRecipientScreen](https://github.com/lx1112/token-safety-check#use-it-in-langchain-js)
+>
+> createAgent 中间件，可在汇款工具调用（OFAC、drainers）运行前筛选接收者，以及代币安全工具。> [卡][RecallChatMessageHistory](https://recallmem.dev/guides/langchain)
 >
 > 聊天消息历史记录存储在 Recall 会话中，因此 Recall 还可以从中了解用户。
 
@@ -742,7 +782,9 @@
 
 > [卡][Respan](https://www.respan.ai/docs)
 >
-> 跟踪 LangChain.js、LangGraph.js 和 Langflow 风格的回调在 Respan 中运行。> [卡][SafePrompt](https://safeprompt.dev/docs/langchain)
+> 跟踪 LangChain.js、LangGraph.js 和 Langflow 风格的回调在 Respan 中运行。
+
+> [卡][SafePrompt](https://safeprompt.dev/docs/langchain)
 >
 > 回调处理程序将每个提示和工具输出发送到 SafePrompt API，并在发现提示注入时停止运行。
 

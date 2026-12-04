@@ -69,7 +69,7 @@ async function main() {
 await main();
 ```
 
-> [卡片][View example trace](https://smith.langchain.com/public/dac3776d-6aa4-42b1-8563-e5ed0e8bbda6/r)
+> [卡片][View example trace](https://smith.langchain.com/public/9ae45279-1954-4758-97aa-e7c6055fceee/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [手风琴] LangChain 文档 MCP 服务器
 >
@@ -103,7 +103,7 @@ await main();
 > }
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/53109a09-d0eb-41ad-9e3a-e767b5464117/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/520bde61-62d9-4db2-be5e-bf7ef7b9a682/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 >
@@ -158,7 +158,7 @@ try {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/f9dfd71b-21e3-4cf5-a34c-f5b9e32ee0d8/r)
+> [卡][View example trace](https://smith.langchain.com/public/b6c76ac1-e6f6-4a44-9d07-68703e88f01b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

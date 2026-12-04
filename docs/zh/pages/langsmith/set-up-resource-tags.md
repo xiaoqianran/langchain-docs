@@ -8,7 +8,7 @@
 
 > [!注意]
 >
-> 资源标签适用于[Plus and Enterprise plans](/langsmith/pricing-plans)。
+> 资源标签可用于[Plus and Enterprise plans](/langsmith/pricing-plans)。
 
 [workspaces](/langsmith/administration-overview#workspaces) 有助于分隔信任边界和访问控制，而标签可帮助您组织工作区中的资源。标签是可以附加到资源的键值对。
 
@@ -22,7 +22,7 @@
 >
 >> [!注意]
 >>
->> 要创建资源标签，您必须拥有[⟦T11⟧ permission](/langsmith/organization-workspace-operations)（默认授予[workspace admin](/langsmith/rbac#workspace-admin)角色）。编辑者可以将**应用程序**标签应用到他们具有更新访问权限的资源，但创建标签键或应用其他标签类型需要此权限。有关将标签应用于资源的更多信息，请参阅工作区操作[Tags section](/langsmith/organization-workspace-operations#tags)。
+>> 要创建资源标签，您必须具有 [⟦T11⟧ permission](/langsmith/organization-workspace-operations) 或 `workspaces:manage`（默认授予 [workspace admin](/langsmith/rbac#workspace-admin) 角色）。编辑者可以将**应用程序**标签应用到他们具有更新访问权限的资源，但创建标签键或应用其他标签类型需要此权限。有关将标签应用于资源的更多信息，请参阅工作区操作[Tags section](/langsmith/organization-workspace-operations#tags)。
 >
 > 创建标签：
 >
@@ -68,7 +68,7 @@
 >
 >> [!注意]
 >>
->> 创建标签键需要[⟦T14⟧](/langsmith/organization-workspace-operations)权限。
+>> 创建标签键需要[⟦T15⟧](/langsmith/organization-workspace-operations)或`workspaces:manage`。
 >> 如果您想应用默认的 **Application** 密钥，请跳过此步骤并列出现有密钥。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -117,7 +117,7 @@
 >> [!注意]
 >>
 >> **权限**：分配**代理**或**应用程序**标签仅需要对目标资源的更新访问权限，
->> 因此编辑者可以在没有 `workspaces:manage` 的情况下完成此操作。分配任何其他标签键需要`workspaces:manage`。
+>> 因此编辑者无需标签管理权限即可执行此操作。分配任何其他标签键需要`workspaces:resource-tags:manage`或`workspaces:manage`。
 >
 > **应用现有标签**：如果键和值已经存在（例如默认的 **Application** 键），请先检索它们的 ID，然后直接进入分配步骤：
 >
@@ -128,9 +128,9 @@
 > ).json()
 > # tags is a list of {id, key, values: [{id, value}, ...]}
 > ```
+>> ### 在创建时标记资源
 >
-> ### 在创建时标记资源
->> 您可以在创建项目、数据集或提示（包括 fork 和克隆操作）时提供 `tag_value_ids`。标签在与资源创建相同的事务中以原子方式应用，因此资源永远不会短暂地取消标记——这在强制执行 [ABAC policies](/langsmith/abac) 时很重要。
+> 您可以在创建项目、数据集或提示（包括分叉和克隆操作）时提供`tag_value_ids`。标签在与资源创建相同的事务中以原子方式应用，因此资源永远不会短暂地取消标记——这在强制执行 [ABAC policies](/langsmith/abac) 时很重要。
 >
 > 标签值必须已存在。将其 UUID 作为列表传递（最多 100 个）：
 >
@@ -172,12 +172,12 @@
 >
 >> [!注意]
 >>
->> **权限**：在创建时应用**代理**或**应用程序**标记仅需要更新对资源类型的访问权限。应用任何其他标签密钥需要[⟦T35⟧](/langsmith/organization-workspace-operations)权限。
+>> **权限**：在创建时应用**代理**或**应用程序**标记仅需要更新对资源类型的访问权限。应用任何其他标签密钥需要[⟦T37⟧](/langsmith/organization-workspace-operations)或`workspaces:manage`。
 >
 >> [!提示]
->>
->> 如果您使用 LangSmith SDK 跟踪，并且项目是在跟踪提取期间自动创建的，则 `tag_value_ids` 参数在该自动创建路径上不可用。为了确保从一开始就执行 ABAC 策略，请在开始跟踪会话之前通过 `POST /api/v1/sessions` 使用所需的 `tag_value_ids` 预先创建项目。
->> ### 查询标签
+>>>> 如果您使用 LangSmith SDK 跟踪，并且项目是在跟踪提取期间自动创建的，则 `tag_value_ids` 参数在该自动创建路径上不可用。为了确保从一开始就执行 ABAC 策略，请在开始跟踪会话之前通过 `POST /api/v1/sessions` 使用所需的 `tag_value_ids` 预先创建项目。
+>
+> ### 查询标签
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # All tag keys and values in the workspace

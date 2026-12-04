@@ -70,7 +70,7 @@ The UI and API exports cover all workspaces and organizations, with usage for:
 >
 > The UI and API exports require both of the following:
 >
-> * The `organization:manage` permission.
+> * The `organization:installation-usage:manage` permission. On Helm chart versions earlier than 0.18.0, the `organization:manage` permission.
 > * The caller's email must be listed in `USAGE_EXPORT_ADMIN_EMAILS`, or `ORG_ADMINS_INSTALLATION_USAGE_EXPORT_ENABLED` must be set to `true`.
 >
 > ```env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}

@@ -8,7 +8,7 @@
 
 基于属性的访问控制 (ABAC) 允许组织管理员根据资源的属性授予或限制对 LangSmith 资源的访问权限。
 
-它建立在 [role-based access control (RBAC)](/langsmith/rbac) 之上。角色授予整个工作区的权限，例如读取每个项目。访问策略将该权限缩小或扩展到属性匹配的资源，例如标记为`Environment=Development`的项目。
+它建立在 [role-based access control (RBAC)](/langsmith/rbac) 之上。角色授予跨整个工作区的权限，例如读取每个项目。访问策略将该权限缩小或扩展到属性匹配的资源，例如标记为`Environment=Development`的项目。
 
 访问策略可以匹配两种属性：
 
@@ -42,11 +42,11 @@
 
   > [!注意]
   >
-  > 该环境变量对个人组织没有影响，因为个人组织未启用 [RBAC](/langsmith/rbac)。
+  > This environment variable has no effect on personal organizations because [RBAC](/langsmith/rbac) is not enabled for personal organizations.
 
 ## 访问策略结构
 
-访问策略是一个 JSON 对象，用于设置效果、一个或多个条件组以及策略适用的角色：
+An access policy is a JSON object that sets an effect, one or more condition groups, and the roles the policy applies to:
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -73,34 +73,34 @@
 
 ###效果
 
-`effect` 确定条件匹配时会发生什么：
+The `effect` determines what happens when conditions match:
 
-* **`allow`**：条件匹配时授予访问权限。
-* **`deny`**：条件匹配时阻止访问。
+* **`allow`**: Grant access when conditions match.
+* **`deny`**: Block access when conditions match.
 
 > [!注意]
 >
-> 拒绝策略始终优先。如果允许和拒绝策略均匹配，则访问将被拒绝。
+> 拒绝策略始终优先。 If both an allow and deny policy match, access is denied.
 
 ### 条件组
 
-`condition_groups` 数组包含一个或多个条件组。 LangSmith 使用 **OR 逻辑** 评估多个条件组。如果有任何组匹配，则应用该策略。
+The `condition_groups` array contains one or more condition groups. LangSmith evaluates multiple condition groups with **OR logic**.如果有任何组匹配，则应用该策略。
 
 每个条件组都有以下字段：
 
-* **`permission`**：该组适用的权限。
+* **`permission`**: The permission this group applies to.
 * **`resource_type`**：要匹配的资源类型。
-* **`conditions`**：条件数组，在组内使用 **AND 逻辑** 进行评估。
+* **`conditions`**: An array of conditions, evaluated with **AND logic** within the group.
 
-#### 资源类型和权限|资源类型|支持的权限 |
+#### 资源类型和权限| Resource type | Supported permissions |
 | - | - |
 | `project` | `projects:read`、`projects:update`、`projects:delete`、`runs:read`、`runs:read-inputs`、`runs:read-outputs`、`runs:share`、`runs:delete`、`projects:increase-trace-tier`、`projects:decrease-trace-tier` |
 | `prompt` | `prompts:read`、`prompts:update`、`prompts:delete`、`prompts:share`、`prompts:tag` |
 | `dataset` | `datasets:read`、`datasets:update`、`datasets:delete`、`datasets:share`、`datasets:download`、`datasets:clone` |
 | `deployment` | `deployments:read`、`deployments:update`、`deployments:delete` |
 | `queues` | `annotation-queues:create`、`annotation-queues:delete`、`annotation-queues:read`、`annotation-queues:update` |
-| `mcp_server` | `mcp-servers:read`、`mcp-servers:invoke`、`mcp-servers:update`、`mcp-servers:delete`。参见[Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control)。 |
-| `fleet_integration` | `mcp-servers:read`、`mcp-servers:invoke`。参见[Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control)。 |
+| `mcp_server` | `mcp-servers:read`、`mcp-servers:invoke`、`mcp-servers:update`、`mcp-servers:delete`。 See [Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control). |
+| `fleet_integration` | `mcp-servers:read`, `mcp-servers:invoke`. See [Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control). |
 
 某些资源类型的评估方式不同：
 
@@ -108,7 +108,7 @@
 * **代理环境**：`project` 资源类型涵盖代理环境。其策略分别适用于每个[environment](/langsmith/agent-environments)，而不适用于整个代理。
 * **数据集克隆**：克隆将示例从源数据集复制到目标数据集。 LangSmith 检查 `datasets:clone` 两次，一次针对每个数据集的标签。策略必须在两个数据集上授予`datasets:clone`。
 
-#### 条件
+#### Conditions
 
 `conditions`数组中的每个条件都有以下字段：* **`attribute_name`**：`resource_tag_key`匹配资源标签，或`root_run_metadata`匹配根运行元数据。
 * **`attribute_key`**：要匹配的标签键或元数据键，例如`Environment`或`Application`。
@@ -141,7 +141,7 @@
 
 > [!提示]
 >
-> 在 **允许** 策略中，`_if_exists` 变体授予对匹配条件或不具有指定标签键的资源的访问权限。在“拒绝”策略中，它们会阻止匹配条件或不具有标签键的资源。
+> 在 **允许** 策略中，`_if_exists` 变体授予对匹配条件或不具有指定标签键的资源的访问权限。在“拒绝”策略中，它们会阻止匹配条件或不具有标记键的资源。
 
 ### 角色
 
@@ -161,8 +161,8 @@
 
 创建访问策略：
 
-1. 转至 **设置**，然后选择 **组织**。然后转到 **权限** > **访问策略**。在某些版本的设置页面中，此页面在 **访问和安全** 下列为 **ABAC**。
-2. 在 **ABAC** 下，选择 **策略** 选项卡，然后单击 **创建策略**。
+1. 转至 **设置** > **组织** > **访问策略 (ABAC)**。
+2. 在**策略**选项卡上，单击**创建策略**。
 3. 输入 **名称** 和可选的 **说明**。
 4. 将**效果**设置为**允许**或**拒绝**。
 5. 单击“**添加规则**”，然后选择“**资源类型**”和“**权限**”。

@@ -1,8 +1,8 @@
 <!-- langchain-docs: machine-translated zh-CN from English source -->
 
-<!-- langchain-docs: Proactively identify issues with Red Teaming | https://docs.langchain.com/langsmith/engine-red-teaming -->
+<!-- langchain-docs: Probe your agent with Red Teaming | https://docs.langchain.com/langsmith/engine-red-teaming -->
 
-# 主动识别红队问题
+# 通过红队探测你的代理
 
 使用合成的 LangSmith 引擎探针测试已部署的代理，以在其投入生产之前发现提示注入、数据泄露和不安全的工具使用。
 
@@ -10,7 +10,7 @@
 >
 > 红队处于私人状态[beta](/langsmith/release-stages#beta)。它仅适用于已启用它的组织的LangSmith 云。它支持在[LangSmith Cloud deployments](/langsmith/deploy-to-cloud)和[external deployments](#set-up-an-external-deployment)上运行的代理。要请求访问，[join the waitlist](https://www.langchain.com/langsmith-engine-v2-new-feature-access)。
 
-红队通过发送新的综合请求并判断其响应方式来测试已部署的代理。您的跟踪中的[issues Engine detects](/langsmith/engine-issues)来自生产中已经发生的故障。红队会查找尚未发生的故障，例如成功的提示注入、未经代理要求确认而进行的后续工具调用，或者泄漏到答案中的隐藏上下文。
+红队通过发送新的综合请求并判断其响应方式来测试已部署的代理。您的痕迹中的[recommendations Engine makes](/langsmith/engine-recommendations)来自生产中已经发生的行为。红队会查找尚未发生的故障，例如成功的提示注入、未经代理要求确认而进行的后续工具调用，或者泄漏到答案中的隐藏上下文。
 
 每次运行都会生成一份假设报告、测试每个假设的探针以及每个假设的结论。
 
@@ -18,11 +18,11 @@
 
 默认情况下，Red Teaming 探测代理环境的 [baseline deployment](/langsmith/engine-fix-validation#set-the-baseline-deployment)。如果您配置外部目标，引擎将改为探测该端点。每次运行：1. **映射应用程序。** 对于基线部署，引擎会检查最多 25 个最近跟踪以及您的代码存储库（如果已连接）。它学习代理的提示、工具、护栏和请求格式。如果引擎已经扫描了环境，它将从环境的代理概述开始并运行较短的确认扫描。外部运行不会读取跟踪或代理概述。他们使用端点响应、上传的 HTTP API 规范以及来自连接存储库的筛选行为摘要（如果可用）。
 2. **形成假设。** 每个假设都描述了代理可能失败的一种特定方式。引擎给它分配了一个[issue class](#red-teaming-issue-classes)和一个场景类型，记录普通用户是否可以触发故障或者是否受到故意攻击。
-3. **探测部署。** 引擎针对每个假设向部署发送最多两个合成请求。基线探针重用真实跟踪的请求格式，但用新的合成输入替换其内容。外部探针使用 A2A 协议或允许的 OpenAPI 操作。4. **判断结果。** 引擎会检查每个探测的响应，对于基线部署，还会检查其跟踪。然后它为假设分配状态和严重性。对于不明确的结果，引擎可以发送一个后续探测。
+3. **探测部署。** 引擎针对每个假设向部署发送最多两个合成请求。基线探针重用真实跟踪的请求格式，但用新的合成输入替换其内容。外部探针使用 A2A 协议或允许的 OpenAPI 操作。4. **判断结果。** 引擎会检查每个探测器的响应，对于基线部署，还会检查其跟踪。然后它为假设分配状态和严重性。对于不明确的结果，引擎可以发送一个后续探测。
 
 过去的痕迹只能帮助引擎理解应用程序。每个已确认的发现都来自运行期间发送的探测，而不是来自早期跟踪中的错误。
 
-红队调查结果保留在红队报告中。运行不会产生引擎问题，也不会将数据集、评估器或反馈写入您的工作区。
+红队调查结果保留在红队报告中。运行不会创建引擎建议，也不会将数据集、评估器或反馈写入您的工作区。
 
 ## 红队先决条件
 
@@ -152,7 +152,7 @@
 |痕迹审查 |基线：25，从最多 100 个最近跟踪摘要中选择。外部：0。
 |假设| 50 | 50
 |每个假设的探索 | 2 |
-|向目标提出的请求| 60|
+|向目标提出的请求 | 60|
 |推荐 | 20 |
 
 ## Red Teaming 如何处理您的数据
@@ -164,7 +164,7 @@
 
 有关引擎如何更广泛地处理您的数据，请参阅[Engine security](/langsmith/engine-security)。
 
-## 另请参阅* [Validate fixes automatically](/langsmith/engine-fix-validation)：设置基线部署并针对其重播问题跟踪。
+## 另请参阅* [Validate fixes automatically](/langsmith/engine-fix-validation)：设置基线部署并根据它重播推荐的跟踪。
 * [Connect Engine to your repository](/langsmith/engine-repositories)：从源头向红队提供您的代理的提示、工具和护栏。
 * [Engine security](/langsmith/engine-security)：查看引擎如何访问您的跟踪、部署和存储库。
 

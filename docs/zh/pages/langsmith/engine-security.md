@@ -67,14 +67,14 @@ Access 使用 GitHub 的标准应用程序模型：每个操作都通过一个�
 
 ## 关键安全控制
 
-在LangSmith Cloud中，引擎在LangSmith的基线之上添加了以下控件：* **显式选择加入**：引擎默认情况下不会开启，只能由组织管理员启用。
-* **咨询输出，人工掌舵**：引擎不会自动合并、自动部署或对您的系统采取破坏性操作。每个提议的更改都是一个拉取请求，遵循您的分支保护、审查和合并策略。建议的提示更改将写入LangSmith中的单独建议记录中，并且在授权用户明确应用它们之前不会修改任何提示。在这两条路径中，由人类决定运送什么。
+在LangSmith Cloud中，引擎在LangSmith的基线之上添加了以下控件：* **显式选择加入**：引擎默认情况下不会打开，只能由组织管理员启用。
+* **建议输出，人工掌舵**：引擎不会自动合并、自动部署或对您的系统采取破坏性操作。每个提议的更改都是一个拉取请求，遵循您的分支保护、审查和合并策略。建议的提示更改将写入LangSmith中的单独建议记录中，并且在授权用户明确应用它们之前不会修改任何提示。在这两条路径中，由人类决定运送什么。
 * **每个引擎模型提供程序配置的零数据保留**：推理供应商不会在请求之外保留提示和完成。
 * **不使用客户数据来训练或微调任何模型**：每个提供商均受协议约束，不得使用客户内容进行培训。
-* **逻辑租户隔离**：引擎对数据的访问仅限于您的 LangSmith 租户。应用程序级控制可防止跨租户访问，这与 LangSmith Cloud 的租赁模型一致。每个分析运行都在其自己的隔离沙箱内执行。* **可审核性**：引擎将其工作显示为 GitHub 拉取请求或 GitLab 合并请求，并在 [Engine tab](/langsmith/engine-issues) 上的问题列表中提供支持上下文。代码更改流经您的分支保护、审查和自动构建控制，因此您的软件开发生命周期仍然是发布内容的记录系统。
+* **逻辑租户隔离**：引擎对数据的访问仅限于您的 LangSmith 租户。应用程序级控制可防止跨租户访问，这与 LangSmith Cloud 的租赁模型一致。每个分析运行都在其自己的隔离沙箱内执行。* **可审核性**：引擎将其工作显示为 GitHub 拉取请求或 GitLab 合并请求，并在 [Engine tab](/langsmith/engine-recommendations) 上的问题列表中提供支持上下文。代码更改流经您的分支保护、审查和自动构建控制，因此您的软件开发生命周期仍然是发布内容的记录系统。
 * **客户端 PII 清理**：LangSmith 的 [client libraries](/langsmith/mask-inputs-outputs) 可以在将痕迹发送到 LangSmith 之前从痕迹中删除敏感内容。建议处理受监管数据的客户使用。
 * **由LangChain** 管理的模型选择：LangChain 选择用于这些子处理器中每个引擎任务的特定模型，并且可能会更改该集中的选择，而无需单独通知。添加任何新的子处理者都遵循标准的子处理者更改通知流程。
-* **撤销和删除**：您可以随时通过卸载App来撤销GitHub访问权限，通过断开GitLab连接来撤销GitLab访问权限，并通过[Engine settings](/langsmith/engine-setup#pause-engine-or-delete-its-issues)中的**删除所有问题**删除引擎的发现结果。跟踪数据遵循您的 LangSmith [retention and purging](/langsmith/data-purging-compliance) 设置。
+* **撤销和删除**：您可以随时通过卸载App来撤销GitHub访问权限，通过断开GitLab连接来撤销GitLab访问权限，并通过[Engine settings](/langsmith/engine-setup#pause-engine-or-delete-its-recommendations)中的**删除所有问题**删除引擎的发现结果。跟踪数据遵循您的 LangSmith [retention and purging](/langsmith/data-purging-compliance) 设置。
 
 ## 合规姿态Engine 在LangSmith 的控制环境下运行，该环境每年根据 SOC 2 Type II 进行审核并通过 ISO 27001 认证。Engine 的模型子处理器列在[LangChain Trust Center](https://trust.langchain.com/) 上，这是采购和数据保护影响评估的权威来源。
 

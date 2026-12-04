@@ -4,7 +4,7 @@
 
 # 管理 SSO 组织中的用户访问
 
-LangSmith 提供灵活的控制，用于管理用户在使用 [Single Sign-On (SSO) authentication](/langsmith/authentication-methods) 时如何加入您的 [organization](/langsmith/administration-overview#organizations)。您可以独立启用或禁用即时 (JIT) 配置和用户邀请，以满足您组织的安全和入职要求。
+LangSmith 提供灵活的控制来管理用户在使用 [Single Sign-On (SSO) authentication](/langsmith/authentication-methods) 时如何加入您的 [organization](/langsmith/administration-overview#organizations)。您可以独立启用或禁用即时 (JIT) 配置和用户邀请，以满足您组织的安全和入职要求。
 
 启用 SSO 后，您有两个独立的设置：[JIT provisioning](#jit-provisioning) 在用户通过 SSO 登录时自动添加用户，而 [invites](#invites) 允许管理员在用户访问组织之前手动邀请用户。 [Configure these settings](#configuration-scenarios) 以任意组合来控制您的用户入门工作流程。
 
@@ -197,11 +197,11 @@ User billy@company.com signs in via SSO:
 
 ## SSO 组同步
 
-[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative) 是 SCIM 的替代方案，它在登录时从 SSO 令牌读取组成员身份，并使用 SCIM 命名约定分配组织和工作区角色。同步在每次登录时的 JIT 和邀请解析之后运行，并且仅拥有它创建的成员资格。
+[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative) 是 SCIM 的替代品。登录时，它从 SSO 令牌读取组成员身份，并使用 SCIM 命名约定分配组织和工作区角色。
 
-**JIT、邀请和 SCIM 的优先级：*** **源自 SCIM 的**成员资格绝不会被 SSO 组同步修改。
-* **SSO 组同步来源** 成员身份在每次登录时根据令牌的组成员身份完全替换。
-* **手动和 JIT 配置的**成员资格不会由 SSO 组同步修改。
+**JIT、邀请和 SCIM 的优先级：*** **SCIM 管理的分配**：SSO 组同步使这些分配保持不变。
+* **手动或 JIT 分配**：匹配的 IdP 角色组可以替换现有的组织或工作区角色。从那时起，SSO Groups Sync 将管理分配。
+* **SSO 组同步分配**：LangSmith 在登录时重新评估这些分配，并可以撤销组不再授予的访问权限。
 
 我们建议为每个组织选择 SCIM 或 SSO 组同步之一，而不是同时选择两者，以避免混淆优先行为。有关配置和权衡，请参阅[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)。
 

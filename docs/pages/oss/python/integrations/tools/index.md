@@ -49,6 +49,7 @@ The following table shows tools that execute online searches in some shape or fo
 | [Perplexity Search](/oss/python/integrations/tools/perplexity_search) | Paid (with monthly free tier) | URL, Title, Snippet, Date, Last Updated |
 | [Search1API Search](https://www.search1api.com/docs/integrations/langchain#search) | 100 free credits on sign up, no credit card | URL, Title, Snippet, Content, Images |
 | [SearchApi](https://www.searchapi.io/docs/google) | 100 free searches/month | URL, Snippet, Title, Answer Box, Knowledge Graph |
+| [Serpbit Search](https://serpbit.com/custom-search-api-alternative/#frameworks) | 1,000 free searches/month, no card | URL, Snippet, Title |
 | [Scavio](https://scavio.dev/docs/langchain) | 50 free credits to start | URL, Title, Snippet, Knowledge Graph, Products, Videos, Transcripts, Social posts and profiles, Job postings and salaries, Real-estate listings, Travel and hotel inventory, App-store listings, Ad-library creatives, Software reviews, Local business data, Regulatory filings, Extracted page content |
 | [TalorData SERP](https://docs.talordata.com/serp-api/integration/sdk-integration/how-to-set-up-talordata-with-langchain) | Paid | Title, URL, snippet, position, knowledge graph, answer box, AI overview |
 | [Tavily Search](/oss/python/integrations/tools/tavily_search) | 1000 free searches/month | URL, Content, Title, Images, Answer |
@@ -125,6 +126,7 @@ The following table shows tools that can be used to automate tasks in web browse
 | [ProxyHat](https://docs.proxyhat.com) | Paid | ❌ |
 | [Skim](https://skim402.com/docs) | Pay-per-use (\$0.002/read in USDC on Base) | ❌ |
 | [Search1API Crawl](https://www.search1api.com/docs/integrations/langchain#crawl) | 100 free credits on sign up, no credit card | ❌ |
+| [Serpbit Browser Toolkit](https://pypi.org/project/langchain-serpbit/) | 1 GB free to try, then pay per GB of traffic | ✅ |
 | [Spidra](https://docs.spidra.io) | Free trial available | ❌ |
 
 ## Database
@@ -607,6 +609,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`NodeRingsToolkit`](https://docs.noderings.com/docs/client-guides/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-noderings/month)](https://pypi.org/project/langchain-noderings/) |
 | [`WebciteToolkit`](https://github.com/strategyconnect/langchain-webcite#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-webcite/month)](https://pypi.org/project/langchain-webcite/) |
 | [`Channel3Toolkit`](https://channel3.ai/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-channel3/month)](https://pypi.org/project/langchain-channel3/) |
+| [`floo`](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo#deploy-a-weekly-sales-dashboard) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-floo/month)](https://pypi.org/project/langchain-floo/) |
 | [`StoreRouterToolkit`](https://github.com/octogen-ai/octogen-dev/tree/main/integrations/langchain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-storerouter/month)](https://pypi.org/project/langchain-storerouter/) |
 | [`TrezaToolkit`](https://www.trezalabs.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-treza/month)](https://pypi.org/project/langchain-treza/) |
 | [`CompanyStackToolkit`](https://github.com/CompanyStackLtd/langchain-companystack#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-companystack/month)](https://pypi.org/project/langchain-companystack/) |
@@ -620,8 +623,11 @@ The following table shows tools that generate video, image, or audio assets:
 | [`DatacircleToolkit`](https://github.com/waynehamadi/langchain-datacircle) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-datacircle/month)](https://pypi.org/project/langchain-datacircle/) |
 | [`Solvecha`](https://github.com/Solvecha/solvecha-skills/tree/main/python) | [  ![Downloads per month](https://static.pepy.tech/badge/solvecha/month)](https://pypi.org/project/solvecha/) |
 | [`StophyToolkit`](https://github.com/stophydotdev/stophy/tree/main/sdk/packages/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-stophy/month)](https://pypi.org/project/langchain-stophy/) |
+| [`VeilleEmailCheck`](https://github.com/veilleio/langchain-veille#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-veille/month)](https://pypi.org/project/langchain-veille/) |
+| [`HuntAPIMediaMetadata`](https://github.com/huntapi/langchain-huntapi#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huntapi/month)](https://pypi.org/project/langchain-huntapi/) |
 | [`BoscoToolkit`](https://github.com/Bosco-Labs/bosco-labs-data/tree/main/langchain-bosco) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-bosco/month)](https://pypi.org/project/langchain-bosco/) |
 | [`VideoGenToolkit`](https://github.com/video-gen/langchain-videogen#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-videogen/month)](https://pypi.org/project/langchain-videogen/) |
+| [`GetABrainAskTool`](https://github.com/Guitarmaniac24/langchain-getabrain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-getabrain/month)](https://pypi.org/project/langchain-getabrain/) |
 | [`CAEL provenance tool`](https://github.com/Vovala14/CAEL/tree/codex/agent-provenance/examples/agent_provenance) | [  ![Downloads per month](https://static.pepy.tech/badge/cael-provenance-bridge/month)](https://pypi.org/project/cael-provenance-bridge/) |
 | [`SocialScrapeToolkit`](https://socialscrape.dev/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-socialscrape/month)](https://pypi.org/project/langchain-socialscrape/) |
 | [`X402CleanWebTool`](https://github.com/nohosa001-pixel/x402-cleanweb-agent/tree/main/packages/langchain-x402-cleanweb#readme) | N/A |
@@ -634,6 +640,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Browserless`](https://browserless.io) | N/A |
 | [`CaptureKitPageContent`](https://github.com/capturekitdev/langchain-capturekit#readme) | N/A |
 | [`ChartQueryChart`](https://github.com/chartquery/langchain-chartquery#readme) | N/A |
+| [`Chordian Knowledge Memory`](https://github.com/SitaChopra/langchain-chordian-knowledge-memory#readme) | N/A |
 | [`CleaveToolkit`](https://cleave.fi/docs/agents/langchain) | N/A |
 | [`CrosslyToolkit`](https://github.com/crossly-dev/langchain-crossly) | N/A |
 | [`CrowdWisdomToolkit`](https://github.com/CrowdWisdomTradingx402/crowdwisdomtrading-python/tree/main/integrations/langchain#readme) | N/A |
@@ -644,8 +651,11 @@ The following table shows tools that generate video, image, or audio assets:
 | [`FrameScanTool`](https://github.com/Sandeep85Das/langchain-frame) | N/A |
 | [`HuangtingFlux`](https://huangtingflux.com/integrations/langchain) | N/A |
 | [`KaerSearch`](https://api.kaer.ai/docs/langchain) | N/A |
+| [`KnowAPIToolkit`](https://pypi.org/project/knowapi-langchain/?utm_source=chatgpt.com) | N/A |
 | [`KtemiaToolkit`](https://www.ktemia.com/docs/langchain/) | N/A |
 | [`MovoaVideoGenerator`](https://movoa.readthedocs.io/en/latest/integrations/langchain/) | N/A |
+| [`PandexSearch`](https://github.com/pandex-io/langchain-pandex) | N/A |
+| [`NumbersSGToolkit`](https://numbers.sg/developers/langchain/) | N/A |
 | [`PiloterrGoogleSearch`](https://github.com/piloterr/langchain-piloterr#readme) | N/A |
 | [`POPCORN`](https://github.com/violetclaire/popcorn-temporal-anchor/tree/main/langchain-popcorn) | N/A |
 | [`PopNowToolkit`](https://popnow.ai/docs/langchain) | N/A |

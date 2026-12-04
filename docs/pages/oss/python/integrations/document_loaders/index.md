@@ -113,6 +113,12 @@ The below document loaders allow you to load documents from your favorite cloud 
 | [Google Cloud Storage File](/oss/python/integrations/document_loaders/google_cloud_storage_file) | Load documents from GCS file object | ✅ | [`GCSFileLoader`](https://reference.langchain.com/python/langchain-google-community/gcs_file/GCSFileLoader) |
 | [Google Drive](/oss/python/integrations/document_loaders/google_drive) | Load documents from Google Drive (Google Docs only) | ✅ | [`GoogleDriveLoader`](https://reference.langchain.com/python/langchain-google-community/drive/GoogleDriveLoader) |
 
+### Databases
+
+| Document Loader | Description | Package/API |
+| - | - | - |
+| [`DuckDBLoader`](https://github.com/langchain-ai/langchain-community/blob/f425a3ed1933173fb3694b81359d1519c4f82d36/libs/community/langchain_community/document_loaders/duckdb_loader.py) | Deprecated. Load DuckDB query results as one document per row (`langchain-community`) | Community |
+
 ### Common file types
 
 The below document loaders allow you to load data from common data formats.
@@ -196,6 +202,7 @@ The below document loaders allow you to load data from common data formats.
 | [`Kinetica document loader`](https://github.com/kineticadb/langchain-kinetica) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-kinetica/month)](https://pypi.org/project/langchain-kinetica/) |
 | [`Google firestore in datastore mode`](/oss/python/integrations/document_loaders/google_datastore) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-datastore/month)](https://pypi.org/project/langchain-google-datastore/) |
 | [`AgentQLLoader`](https://docs.agentql.com/home) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agentql/month)](https://pypi.org/project/langchain-agentql/) |
+| [`ImportlyLoader`](https://www.importly.io/docs/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-importly/month)](https://pypi.org/project/langchain-importly/) |
 | [`CVFileLoader`](https://cvfile.org) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cvfile/month)](https://pypi.org/project/langchain-cvfile/) |
 | [`ProxyHatLoader`](https://docs.proxyhat.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxyhat/month)](https://pypi.org/project/langchain-proxyhat/) |
 | [`AirbyteLoader`](https://docs.airbyte.com/integrations/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-airbyte/month)](https://pypi.org/project/langchain-airbyte/) |
@@ -215,11 +222,13 @@ The below document loaders allow you to load data from common data formats.
 | [`XNSLoader`](https://docs.xns.tech) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-xns/month)](https://pypi.org/project/langchain-xns/) |
 | [`Google el carro for Oracle workloads`](https://github.com/googleapis/langchain-google-el-carro-python/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-el-carro/month)](https://pypi.org/project/langchain-google-el-carro/) |
 | [`PowerScaleDocumentLoader`](/oss/python/integrations/document_loaders/powerscale) | [  ![Downloads per month](https://static.pepy.tech/badge/powerscale-rag-connector/month)](https://pypi.org/project/powerscale-rag-connector/) |
+| [`GetYouTubeTranscriptLoader`](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-getyoutubetranscript/month)](https://pypi.org/project/langchain-getyoutubetranscript/) |
 | [`EasyTranscriberLoader`](https://www.easytranscriber.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-easytranscriber/month)](https://pypi.org/project/langchain-easytranscriber/) |
 | [`CellproseLoader`](https://cellprose.com/guide/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cellprose/month)](https://pypi.org/project/langchain-cellprose/) |
 | [`SectionAnythingLoader`](https://github.com/Omniwot/section-anything/tree/main/packages/langchain-section-anything) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-section-anything/month)](https://pypi.org/project/langchain-section-anything/) |
 | [`AgentReaderLoader`](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader) | N/A |
 | [`LangSmithLoader`](/oss/python/integrations/document_loaders/langsmith) | N/A |
+| [`ReadAnyDocLoader`](https://readanydoc.com/docs/guides/integrations/) | N/A |
 | [`TranscriptFetchLoader`](https://transcriptfetch.com/docs/langchain) | N/A |
 
 ***

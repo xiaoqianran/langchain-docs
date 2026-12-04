@@ -12,7 +12,7 @@
 
 LangSmith支持两种队列样式：
 
-* [**Single-run annotation queues**](#single-run-annotation-queues) 一次呈现一个队列项目，可以是一次运行，也可以是一个线程，并让审阅者提交您配置的任何标题反馈。对于 [LangSmith Engine proposed as offline examples](/langsmith/engine-issues#add-offline-examples) 的 **运行** 项目，单次运行队列还会显示 [assertions](/langsmith/assertions)，以便在保存它们进行离线评估之前进行查看。
+* [**Single-run annotation queues**](#single-run-annotation-queues) 一次呈现一个队列项目，可以是一次运行，也可以是一个线程，并让审阅者提交您配置的任何标题反馈。对于 [LangSmith Engine proposed as offline examples](/langsmith/engine-recommendations#add-offline-examples) 的 **运行** 项目，单次运行队列还会显示 [assertions](/langsmith/assertions)，以便在保存它们进行离线评估之前进行查看。
 * [**Pairwise annotation queues (PAQs)**](#pairwise-annotation-queues) 并排呈现两次运行，以便审阅者可以根据您定义的标题项目快速决定哪个输出更好（或者它们是否等效）。
 
 > [!提示]
@@ -26,11 +26,11 @@ LangSmith支持两种队列样式：
 |能力|运行项目 |主题项目 |
 | - | - | - |
 |评分标准反馈 |是的 |是的 |
-|审稿人笔记|是的 |没有 |
+|审稿人笔记 |是的 |没有 |
 |断言|仅限引擎建议的运行 |没有 |
-|添加到数据集|是的 |是的 |
+|添加到数据集 |是的 |是的 |
 |默认数据集 |是的 |没有 |
-|自动化规则|是的 |是的 |
+|自动化规则 |是的 |是的 |
 
 ### 创建单次运行队列
 
@@ -80,7 +80,7 @@ LangSmith支持两种队列样式：
 每个队列使用两种布局之一：* **默认视图**：在跑步的[trajectory](/langsmith/view-traces#trajectory-view)中打开跑步项目，滚动到正在评分的回合。审阅者按照跟踪中出现的方式阅读对话，而不是原始输入和输出。该视图是只读的。参考输出和附件移至运行的 [**Details**](/langsmith/view-traces#details-view) 面板。有关完整审核流程，请参阅[Review a single-run queue](#review-a-single-run-queue)。
 * **经典跟踪视图**：默认关闭。启用后，运行项目将以经典布局打开，审阅者可以在其中编辑运行的输入、输出和消息。启用它还会显示这些设置：
 
-  * 一个选择器，可隐藏运行输入和输出中选定的 JSON 路径。从样本运行构建的复选框中选择字段，或输入路径。保存队列后将出现选择器。
+  * 一个选择器，可隐藏运行输入和输出中选定的 JSON 路径。从示例运行构建的复选框中选择字段，或输入路径。保存队列后将出现选择器。
   * **显示反馈**：显示正在运行的反馈。
   * **显示元数据**：显示运行的元数据。
 
@@ -90,12 +90,12 @@ LangSmith支持两种队列样式：
 
 * **启用运行预订**：预订项目会将其锁定一段时间内供您审阅。当项目被保留时，其他审阅者可以查看它，但无法添加反馈或注释。如果所有工作区成员都查看每次运行，则预约将被禁用。
 
-  如果审阅者查看了某个项目然后离开而未将其标记为已完成，则预订将在指定的**预订长度**后过期。然后，该项目被释放回队列中，并可以由另一位审阅者保留。
+  如果审阅者查看了某个项目然后离开而未将其标记为已完成，则预订将在指定的**预订长度**后过期。然后，该项目将被释放回队列中，并可由另一位审阅者保留。
 
 * **每次运行的审阅者数量**：这决定了必须将项目标记为已完成才能从队列中删除的审阅者数量。
 
   * 审稿人无法查看其他审稿人留下的评分细则反馈。
-  * 只有当[**Let reviewers leave notes for each other**](#collaborator-settings)打开时，审稿人才能阅读彼此的笔记。
+  * 仅当[**Let reviewers leave notes for each other**](#collaborator-settings)打开时，审稿人才能阅读彼此的笔记。
 
   > [!注意]
   >
@@ -127,24 +127,24 @@ LangSmith支持两种队列样式：
 
 要复制标题：
 
-1. 在空白的**反馈评分细则**部分中，单击**复制现有评分细则**。选择器列出了工作区的其他单次运行队列，最近更新的最先列出。使用 **搜索队列...** 来过滤列表。
+1. 在空白的 **反馈评分细则** 部分中，单击 **复制现有评分细则**。选择器列出了工作区的其他单次运行队列，最近更新的最先列出。使用 **搜索队列...** 来过滤列表。
 2. 选择源队列。预览会列出每个项目的键、类型、要求和条件。
 3. 单击“**复制 *N* 个项目**”，其中 *N* 是要复制的项目数。
 
 每个复制的项目都保留其说明、类别描述、要求、条件、正则表达式验证器和反馈标签。复制链接现有标签而不是创建新标签。源队列不会改变。大多数标题都完整复制。如果源评分标准包含 LangSmith 无法复制的项目（例如在较旧的评分标准或通过 API 创建的评分标准中），预览会使这些项目变暗，并在 **条件** 列中显示原因：
 
-* **重复键**：源标题中的另一个项目具有相同的键，忽略大小写和间距。
-* **无反馈标签**：该项目没有反馈标签。
+* **Duplicate key**: Another item in the source rubric has the same key, ignoring case and spacing.
+* **No feedback tag**: The item has no feedback tag.
 * **断言项**：该项是一个断言。
-* **保留用于注释**：该项目使用 `note` 键，该键保留用于审阅者注释。
+* **Reserved for notes**: The item uses the `note` key, which is reserved for reviewer notes.
 
-如果复制的项目对未复制的项目有条件，LangSmith 会删除该条件并将其列在预览中。没有任何条件的项目将成为可选项目。
+If a copied item has a condition on an item that was not copied, LangSmith drops that condition and lists it in the preview. An item left with no conditions becomes optional.
 
 ### 向标题项目添加条件
 
-条件显示或要求基于先前项目的答案的标题项目，因此审阅者仅在申请时才能看到后续问题。例如，仅当审阅者将 `correctness` 标记为失败时才显示 `failure_reason` 项目。条件可用于单次运行队列。
+Conditions show or require a rubric item based on answers to earlier items, so reviewers see follow-up questions only when they apply. For example, show a `failure_reason` item only when a reviewer marks `correctness` as failing.条件可用于单次运行队列。
 
-条件只能引用标题中位于其上方的项目。第一个标题不能有条件。
+A condition can reference only items above it in the rubric.第一个标题不能有条件。
 
 添加条件：
 
@@ -178,7 +178,7 @@ LangSmith支持两种队列样式：
 有多种方法可以用项目填充单次运行队列：
 
 * **从详细信息视图**：在[agent environment](/langsmith/agent-environments)的**跟踪**页面上，单击任意行以打开[Details view](/langsmith/view-traces#details-view)中的侧面板。该面板提供两个操作，每个操作都有固定的范围：* **添加到** ：在运行标题中，打开此菜单并选择 **添加到注释队列**。这会将您选择的运行添加为运行项目。
-  * **将线程添加到注释队列** ：在 **轨迹**、**转弯** 和 **详细信息** 选项卡旁边，单击 图标。这会将整个线程添加为线程项。
+  * **将线程添加到注释队列**：在 **轨迹**、**转弯** 和 **详细信息** 选项卡旁边，单击 图标。这会将整个线程添加为线程项。
 
   这两个操作都会打开一个弹出窗口，您可以在其中选择现有队列或创建新队列。
 
@@ -200,13 +200,13 @@ LangSmith支持两种队列样式：
   >
   > 规则入队的内容取决于其[item type](/langsmith/rules#set-the-item-type-to-runs-or-threads)。项目类型为 **Runs** 的规则将运行项目排入队列。一旦线程空闲，项目类型为 **Threads** 的规则会将整个对话作为线程项目排队。
 
-* **数据集和实验**：在数据集中选择一个或多个[experiments](/langsmith/evaluation-concepts#experiment)，然后单击**注释**。选择 **添加到注释队列**，然后选择一个现有队列或创建一个新队列。实验注释流程添加运行项目。
+* **数据集和实验**：在数据集中选择一个或多个[experiments](/langsmith/evaluation-concepts#experiment)，然后单击**注释**。选择 **添加到注释队列**，然后选择现有队列或创建一个新队列。实验注释流程添加运行项目。
 
   ![Selected experiments with the Annotate button at the bottom of the page.](https://mintcdn.com/langchain-5e9cc07a/XAjVplP-0MXBU4mY/langsmith/images/annotate-experiment-light.png?fit=max\&auto=format\&n=XAjVplP-0MXBU4mY\&q=85\&s=12a78322893a51bb468f6da8b9f40d35)
 
 > [!注意]
 >
-> 您可以在单个操作中最多将 **100** 运行或线程添加到注释队列。要排队更多，请以 100 或更少的批次重复添加流程。手动将运行或线程添加到队列中不会更改跟踪保留。每个跟踪都会保留为其项目配置的保留，除非另一个操作将其扩展。
+> 您可以在单个操作中最多将 **100** 个运行或线程添加到注释队列。要排队更多，请以 100 或更少的批次重复添加流程。手动将运行或线程添加到队列中不会更改跟踪保留。每个跟踪都会保留为其项目配置的保留，除非另一个操作将其扩展。
 
 自动化规则的工作方式有所不同：**扩展数据保留**切换是[on by default](/langsmith/rules#configure-retention-for-rule-actions)，用于**添加到注释队列**操作。运行规则升级包含每个匹配运行的整个跟踪，线程规则升级匹配线程中的每个跟踪。如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，规则仍将项目添加到队列中而不升级跟踪。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
@@ -220,7 +220,7 @@ LangSmith支持两种队列样式：
 
    * **运行项目**：中心窗格在轨迹视图中显示运行。线程中的运行在分级转弯上打开，并加载较早和较晚的转弯。线程外的运行会显示其跟踪中的每条消息，并标记代理的轮次。单击 **查看项目** 打开运行的 **详细信息** 面板，其中包含运行详细信息、参考输出和附件。
 
-     子运行显示输入和输出而不是轨迹。轨迹不可用的运行会执行相同的操作，例如在没有 [query SmithDB](/langsmith/self-host-smithdb-features) 的自托管安装上。此视图将每个中间工具调用折叠成一行，并在输出下方列出参考输出和附件。填写评分细则的 [**Feedback**](/langsmith/observability-concepts#feedback) 项目，或将项目标记为已审核。如果队列已打开 [shared reviewer notes](#collaborator-settings)，请单击 **审阅者注释** 添加您的注释并阅读其他审阅者的注释。要构建数据集，请单击 **添加到数据集** 将运行保存为示例。对于 [LangSmith Engine proposed as offline examples](/langsmith/engine-issues#add-offline-examples) 的运行，审核侧面板还显示建议的 [**Assertions**](/langsmith/assertions)。在将它们保存为示例的预期输出之前，请检查并编辑它们。一旦运行有断言，中心窗格就会显示运行的输入，并将断言作为其参考输出。
+     子运行显示输入和输出而不是轨迹。轨迹不可用的运行会执行相同的操作，例如在没有 [query SmithDB](/langsmith/self-host-smithdb-features) 的自托管安装上。此视图将每个中间工具调用折叠成一行，并在输出下方列出参考输出和附件。填写评分细则的 [**Feedback**](/langsmith/observability-concepts#feedback) 项目，或将项目标记为已审核。如果队列已打开 [shared reviewer notes](#collaborator-settings)，请单击 **审阅者注释** 添加您的注释并阅读其他审阅者的注释。要构建数据集，请单击 **添加到数据集** 将运行保存为示例。对于 [LangSmith Engine proposed as offline examples](/langsmith/engine-recommendations#add-offline-examples) 的运行，审核侧面板还显示建议的 [**Assertions**](/langsmith/assertions)。在将它们保存为示例的预期输出之前，请检查并编辑它们。一旦运行有断言，中心窗格就会显示运行的输入，并将断言作为其参考输出。
 
      两种视图都是只读的。要在将运行添加到数据集之前编辑运行的输入和输出，请为队列启用 [**Classic Trace View**](#data-formatting)。
    * **话题项**：中心窗格显示话题的对话记录。阅读文字记录并对其标题 **反馈** 标准进行评分。单击“**查看项目**”以打开对话预览中的线程。作为示例，要将完整对话添加到数据集，请单击“**添加到数据集**”，然后选择一个数据集。要从选取器创建数据集，请单击“**新建数据集**”。要了解线程示例包含哪些内容，请参阅[Create and manage datasets in the UI](/langsmith/manage-datasets-in-application#manually-from-an-agent-environment)。
@@ -264,7 +264,7 @@ LangSmith支持两种队列样式：
 
 5. 提交表单以创建队列。 LangSmith 立即将两个实验的运行配对并填充队列。
 
-默认情况下，创建或填充成对注释队列不会更改跟踪保留。运行会保留添加到队列之前的 [retention tier](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+默认情况下，创建或填充成对注释队列不会更改跟踪保留。运行会保留添加到队列之前的[retention tier](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 PAQ 的主要区别：* **实验**：您必须预先提供两个实验会话。 LangSmith 自动按时间顺序配对它们的运行，并在创建过程中填充队列。
 * **Rubric**：成对的Rubric 项目仅需要反馈键和（可选）描述。注释者决定运行 A、运行 B 或两者对于每个标题项是否更好。
