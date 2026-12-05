@@ -2907,6 +2907,12 @@
           "rel": "langsmith/self-hosted-changelog.md"
         }
       ],
+      "self-hosted-deployment-identities": [
+        {
+          "title": "Configure per-deployment identities and SecretProviderClasses",
+          "rel": "langsmith/self-hosted-deployment-identities.md"
+        }
+      ],
       "self-hosted-deployment-namespaces": [
         {
           "title": "Deployment namespaces for self-hosted Agent Server",

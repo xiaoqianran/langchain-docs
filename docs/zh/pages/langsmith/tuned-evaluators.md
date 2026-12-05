@@ -4,11 +4,11 @@
 
 # 设置 LangChain 调整评估器
 
-使用由 LangChain 管理的专业评委将质量反馈附加到痕迹中。
+使用专门的 LangChain 管理的评委将质量反馈附加到痕迹上。
 
 > [!注意]
 >
-> LangChain 调整评估器位于 **[beta](/langsmith/release-stages)**。在全面上市之前，它们的界面和行为可能会发生变化。
+> LangChain Tuned Evaluator 仅在 LangSmith Cloud 的美国区域可用。它们在 BYOC 或自托管部署中不可用。
 
 LangChain 调整的评估器将反馈附加到您的痕迹中。每个评估员都会使用一位针对特定评估任务接受过培训的专业法官。 LangChain 编写、测试、版本和维护提示和判断模型，以便您可以专注于使用反馈来查找和修复代理中的问题。
 
@@ -80,7 +80,7 @@ LangSmith 将结果及其解释附加到线程作为反馈。
 
 可用性和定价因 LangChain Tuned Evaluator 而异。 LangSmith 仅针对附有反馈的评估运行向 LSU 收费。未附加反馈的跳过和失败的评估尝试不会被计费。
 
-与其他在线评估器一样，LangChain Tuned Evaluators 将评估的跟踪升级为延长保留时间。这可能会增加跟踪存储费用。 [workspace retention restriction](/langsmith/data-purging-compliance#disable-extended-trace-retention) 在不停止评估的情况下阻止新的升级。有关当前费率，请参阅[LangSmith pricing](/langsmith/pricing-plans)。有关保留升级和跟踪费用的详细信息，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+与其他在线评估器一样，LangChain Tuned Evaluators 将评估的跟踪升级为延长保留时间。这可能会增加跟踪存储费用。 [workspace retention restriction](/langsmith/data-purging-compliance#disable-extended-trace-retention) 在不停止评估的情况下阻止新的升级。有关当前汇率，请参阅[LangSmith pricing](/langsmith/pricing-plans)。有关保留升级和跟踪费用的详细信息，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 ## 对 LangChain 调整评估器进行故障排除
 

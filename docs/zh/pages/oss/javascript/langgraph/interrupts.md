@@ -153,7 +153,7 @@ Studio 将中断响应架构呈现为键入的输入字段而不是 JSON 编辑�
 * 通过`stream.interrupted`检测中断并从`stream.interrupts`读取中断负载
 * 通过使用`Command(resume=...)`再次调用`stream_events`来恢复执行，并重复直到`stream.interrupted`为假
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command } from "@langchain/langgraph";
 
 let streamInput: Record<string, unknown> | Command = initialInput;
@@ -183,7 +183,7 @@ while (true) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/2818dd63-f00f-459c-89de-f0a12e750ed1/r)
+> [卡][View example trace](https://smith.langchain.com/public/bf8692b2-5bcf-4e0f-adf6-6676095347b0/r)
 >
 > 为此示例打开公共 LangSmith 运行。* **`stream.messages`**：聊天模型输出为内容块；迭代 `message.text` 以获得代币增量。对于嵌套子图，从`stream.subgraphs[*].messages`读取消息块。
 * **`stream.values`**：每一步后的完整状态快照
@@ -587,7 +587,7 @@ const sendEmailTool = tool(
 3. 如果答案无效，则返回更新后的`pendingQuestion`，以便下次调用重新提示。
 4. 使用`addConditionalEdges`路由回节点，直到收集到有效值。
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { interrupt } from "@langchain/langgraph";
 
 const getAgeNode: typeof State.Node = (state) => {
@@ -607,7 +607,7 @@ const getAgeNode: typeof State.Node = (state) => {
 // );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/d4bdea8c-04d3-499b-af7c-14d35c5e9ee3/r)
+> [卡][View example trace](https://smith.langchain.com/public/8ad4ca81-0b27-4418-bd87-9a7806093f52/r)
 >
 > 为此示例打开公共 LangSmith 运行。在此示例中，无效答案会导致节点返回更新后的问题。在同一图运行期间，条件边再次调用该节点，并且此新调用在`interrupt()`处暂停。在稍后的恢复中，节点仍然从头开始重新启动，因此 `interrupt()` 之前的任何代码都会再次运行。参见[Rules of interrupts](#rules-of-interrupts)。
 
@@ -939,7 +939,8 @@ const nodeA: GraphNode<typeof State> = async (state) => {
 
 * 在一个节点中提交受管理的作业，并在单独的中断之前检查其标识符。
 * 在恢复时，观察外部系统中该作业的状态。如果仍待批准，请再次致电[⟦T135⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)，而不是提交新作业。
-* 将授权和请求编辑保留在自己的边界内。更改的请求需要新的受控作业，而不是重写原始请求的恢复有效负载。
+* 如果权限在暂停期间可能发生变化，请在执行批准的操作之前确认该权限仍然被授予。如果撤销必须立即生效，请在提交效果的位置强制执行该检查。
+* 如果请求发生变化，请提交新的受管作业，而不是通过恢复有效负载重写原始作业。
 
 ## 与称为函数的子图一起使用
 
@@ -984,9 +985,9 @@ async function nodeInSubgraph(state: State) {
 > };
 >
 > // Run the graph until the breakpoint
-> await graph.invoke(inputs, config);# [!code highlight]
+> await graph.invoke(inputs, config); // [!code highlight]
 >
-> await graph.invoke(null, config);  # [!code highlight]
+> await graph.invoke(null, config);  // [!code highlight]
 > ```
 >
 > 1. 断点在`compile`时间内设置。
@@ -997,24 +998,26 @@ async function nodeInSubgraph(state: State) {
 > 6. 通过传入 `null` 作为输入来恢复图表。这将运行图表直到遇到下一个断点。> [选项卡] 在运行时
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> // Run the graph until the breakpoint
-> graph.invoke(inputs, {
+> const config = {
 >     interruptBefore: ["node_a"],  // [!code highlight]
 >     interruptAfter: ["node_b", "node_c"],  // [!code highlight]
 >     configurable: {
 >         thread_id: "some_thread"
 >     }
-> });
+> };
 >
-> // Resume the graph
-> await graph.invoke(null, config);  // [!code highlight]
+> // Run the graph until the breakpoint
+> await graph.invoke(inputs, config);
+>
+> // Resume the graph. Pass the same interrupt settings again.
+> await graph.invoke(null, config);
 > ```
 >
-> 1. 使用`interruptBefore`和`interruptAfter`参数调用`graph.invoke`。这是一个运行时配置，可以针对每次调用进行更改。
+> 1. 在每次 `invoke` 调用时传递 `interruptBefore` 和 `interruptAfter`。这些是运行时设置，不会在调用过程中持续存在。
 > 2. `interruptBefore` 指定执行该节点之前应暂停执行的节点。
 > 3. `interruptAfter` 指定该节点执行完毕后应暂停执行的节点。
 > 4. 运行图表直至遇到第一个断点。
-> 5. 通过传入 `null` 作为输入来恢复图表。这将运行图表直到遇到下一个断点。
+> 5. 通过传递 `null` 作为输入和相同的中断设置来恢复。该图运行直到下一个断点。如果在恢复时忽略中断设置，则执行将在没有这些断点的情况下继续。
 
 > [!提示]
 >

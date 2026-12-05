@@ -25,7 +25,7 @@ graph TB
 
 > [!注意]
 >
-> 异步子代理可以在任何实现 [Agent Protocol](https://github.com/langchain-ai/agent-protocol) 的服务器上运行，例如 [LangSmith Agent Server](/langsmith/agent-server) 或自托管代理协议服务器。每个子代理独立于主管运行。 Supervisor通过SDK启动、检查、更新、取消。通知和 Webhook 需要 [Agent Server](/langsmith/agent-server)。
+> 异步子代理可以在任何实现 [Agent Protocol](https://github.com/langchain-ai/agent-protocol) 的服务器上运行，例如 [LangSmith Agent Server](/langsmith/agent-server) 或自托管代理协议服务器。每个子代理独立于主管运行。 Supervisor通过SDK启动、检查、更新、取消。通知和 Webhooks 需要 [Agent Server](/langsmith/agent-server)。
 
 ## 比较同步和异步子代理|尺寸|同步子代理 |异步子代理 |
 | - | - | - |
@@ -72,7 +72,7 @@ agent = create_deep_agent(
 | `url` | `str` |选修的。省略时，使用 ASGI 传输（进程中）。设置后，使用 HTTP 传输到远程代理协议服务器。 |
 | `headers` | `dict[str, str]` |选修的。用于向远程服务器发出请求的附加标头。用于使用自托管代理协议服务器进行自定义身份验证。 |
 | `mode` | `"isolated" \| "fork"` |选修的。控制子代理在启动时接收的对话上下文。默认为`"isolated"`。参见[Choose a launch mode](#choose-a-launch-mode)。 |
-| `update_strategy` | `"interrupt" \| "enqueue"` |选修的。 `update_async_task` 如何在跑步活动时发送后续信息。默认为`"interrupt"`。参见[Understand the lifecycle](#understand-the-lifecycle)。 |
+| `update_strategy` | `"interrupt" \| "enqueue"` |选修的。 `update_async_task` 如何在运行期间发送后续信息。默认为`"interrupt"`。参见[Understand the lifecycle](#understand-the-lifecycle)。 |
 | `webhook` | `str` |选修的。每当此子代理运行完成时，代理服务器都会调用 URL。参见[Deliver results through your app](#deliver-results-through-your-app)。 || `notify_parent` | `bool` |选修的。当子代理完成或在主管空闲时失败时，子代理是否可以唤醒主管。默认为`True`。 |
 
 对于基于 LangGraph 的部署，请在同一 `langgraph.json` 中注册所有图表以进行共同部署设置：
@@ -89,7 +89,7 @@ agent = create_deep_agent(
 
 ## 使用异步子代理工具
 
-配置异步子代理时，[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack)中包含的[⟦T44⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgentMiddleware)为主管提供了五种工具：
+配置异步子代理时，[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack) 中包含的 [⟦T44⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgentMiddleware) 为主管提供了五种工具：
 
 |工具|目的|返回|
 | - | - | - |
@@ -137,7 +137,7 @@ sequenceDiagram
 >
 > `update_strategy` 需要 `deepagents>=0.7.30`。位于[**beta**](/oss/python/versioning)； API 和行为可能会在版本之间发生变化。
 
-如果子代理暂停输入或批准，**检查**和**列表**将其报告为 `waiting`。更新 `waiting` 任务会删除其挂起的请求，而取消一个任务只会将其标记为 `"cancelled"`，因为它没有活动的运行。参见[Handle subagents waiting for input](#handle-subagents-waiting-for-input)。
+如果子代理因输入或批准而暂停，**检查**和**列表**将其报告为 `waiting`。更新 `waiting` 任务会删除其挂起的请求，而取消一个任务只会将其标记为 `"cancelled"`，因为它没有活动的运行。参见[Handle subagents waiting for input](#handle-subagents-waiting-for-input)。
 
 在[Agent Server](/langsmith/agent-server)，子代理在完成、失败或需要输入时通知主管。当主管忙碌时，它会在下一次模型调用之前收到这些通知。完成或失败的子代理会通过新的运行唤醒空闲的主管（如果两者都在[same deployment](#single-deployment)上）。只有深度代理的子代理才能唤醒空闲的主管。等待输入的子代理不会唤醒主管。主管在下次运行时会收到该通知。> [!注意]
 >
@@ -167,7 +167,7 @@ for message in state["messages"]:
 >
 > `webhook` 和 `notify_parent` 需要 `deepagents>=0.7.30`。 `notify_parent`在[**beta**](/oss/python/versioning)； API 和行为可能会在版本之间发生变化。
 
-设置 `webhook` 以使代理服务器在子代理运行完成时调用您的应用程序。该调用包括运行的线程 ID、运行 ID、状态和元数据，包括 `parent_thread_id` 和 `subagent_name`。要通过应用程序提供结果而不是唤醒主管，还要关闭家长通知。 Supervisor 在运行时仍会收到通知。
+设置 `webhook` 以使代理服务器在子代理运行完成时调用您的应用程序。该调用包括运行的线程 ID、运行 ID、状态和元数据，包括 `parent_thread_id` 和 `subagent_name`。要通过您的应用程序提供结果而不是唤醒主管，还要关闭家长通知。 Supervisor 在运行时仍会收到通知。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import AsyncSubAgent
@@ -298,7 +298,7 @@ async_subagents=[
 
 启动时，`start_async_task` 发送父级有效对话历史记录的快照，后跟任务描述。如果父级已压缩其历史记录，则快照包含该压缩上下文，而不是每条原始消息。来自父级的后续消息不会转发给子级。
 
-子代理在新的服务器线程上启动。 Fork模式发送对话消息作为运行输入；它不会复制父级的检查点历史记录或所有父级状态。元数据可以将新线程与其主管相关联，但该关联本身并不传输对话上下文。
+子代理在新的服务器线程上启动。 Fork模式发送对话消息作为运行输入；它不会复制父级的检查点历史记录或所有父级状态。元数据可以将新线程与其主管关联起来，但该关联本身并不传输对话上下文。
 
 **提示缓存重用。** 要获得对分叉对话前缀的缓存命中，请使用与父代理相同的模型、系统提示、工具和提示处理中间件来配置远程代理。 Fork模式复制对话历史记录；它不会同步这些设置。匹配配置是必要的，但还不够：呈现的前缀必须匹配，缓存命中取决于提供者。
 
@@ -334,9 +334,17 @@ async_subagents = [
 ]
 ```
 
+## 流异步子代理运行
+
+> [!注意]
+>
+> 异步子代理运行的流式传输需要 `deepagents>=0.7.39`。
+
+异步子代理工具在同一部署上启动，通知运行在任务完成时唤醒主管，现在像应用程序自己的运行一样进行流式传输。加入这些运行之一的应用程序（例如，在通知后显示子代理的线程或主管的线程）会逐个令牌查看回复令牌（包括来自子图的回复令牌），并且可以重播它错过的事件。运行模式为 `values`、`updates`、`messages-tuple` 和 `custom` 的流，并启用 `stream_subgraphs` 和 `stream_resumable`。具有 `url`（远程服务器）的子代理保留其服务器的默认设置。
+
 ## 最佳实践
 
-### 调整工人池规模以适应当地发展
+### 调整工人池规模以适应本地发展
 
 当使用 `langgraph dev` 在本地运行时，增加工作池以适应并发子代理运行。每个活动运行都会占用一个工作槽。具有 3 个并发子代理任务的主管需要 4 个插槽（1 个主管 + 3 个子代理）。配置不足会导致启动排队。
 
@@ -368,9 +376,9 @@ AsyncSubAgent(
 )
 ```
 
-### 跟踪子代理运行使用基于 LangGraph 的部署时，每个异步子代理运行都是标准 LangGraph 运行，在 LangSmith 中完全可见。主管的跟踪显示其 `start_async_task`、`check_async_task`、`update_async_task`、`cancel_async_task` 和 `list_async_tasks` 调用。默认情况下，每个子代理运行显示为单独的跟踪。使用线程 ID（任务 ID）将子代理的跟踪与主管的跟踪相匹配。
+### 跟踪子代理运行
 
-同一部署上的子代理还会接收主管的跟踪标头。要显示嵌套在主管跟踪下的子代理运行，请让子代理的图表采用这些跟踪标头。参见[distributed tracing on Agent Server](/langsmith/agent-server-distributed-tracing)。
+使用基于 LangGraph 的部署时，每个异步子代理运行都是标准 LangGraph 运行，在 LangSmith 中完全可见。主管的跟踪显示其 `start_async_task`、`check_async_task`、`update_async_task`、`cancel_async_task` 和 `list_async_tasks` 调用。默认情况下，每个子代理运行显示为单独的跟踪。使用线程 ID（任务 ID）将子代理的跟踪与主管的跟踪相匹配。同一部署上的子代理还会接收主管的跟踪标头。要显示嵌套在主管跟踪下的子代理运行，请让子代理的图表采用这些跟踪标头。参见[distributed tracing on Agent Server](/langsmith/agent-server-distributed-tracing)。
 
 ## 故障排除
 
@@ -393,11 +401,11 @@ agent = create_deep_agent(
 )
 ```
 
-### 主管报告过时状态**问题**：主管报告对话早期的任务状态，而不是再次检查任务。
+### 主管报告过时状态
 
-**解决方案**： `check_async_task` 和 `list_async_tasks` 工具描述告诉模型对话历史记录中的状态已过时。如果仍然出现这种情况，请添加指令以在报告任务状态之前调用`check_async_task`或`list_async_tasks`。打开通知后，主管无需检查即可了解每个状态变化。
+**问题**：主管报告对话早期的任务状态，而不是再次检查任务。
 
-### 任务 ID 查找失败
+**解决方案**： `check_async_task` 和 `list_async_tasks` 工具描述告诉模型对话历史记录中的状态已过时。如果仍然出现这种情况，请添加指令以在报告任务状态之前调用`check_async_task`或`list_async_tasks`。打开通知后，主管无需检查即可了解每个状态变化。### 任务 ID 查找失败
 
 **问题**：主管截断或重新格式化任务ID，导致`check_async_task`或`cancel_async_task`失败。
 
@@ -409,7 +417,9 @@ agent = create_deep_agent(
 
 **解决方案**：工作池可能已耗尽。使用 `--n-jobs-per-worker` 增加池大小。参见[Size the worker pool](#size-the-worker-pool-for-local-development)。
 
-## 参考实现[async-deep-agents](https://github.com/langchain-ai/async-deep-agents) 存储库包含部署到 LangSmith 代理服务器的 Python 和 TypeScript 工作示例。它演示了一个主管以及作为后台任务运行的研究员和编码员子代理。
+## 参考实现
+
+[async-deep-agents](https://github.com/langchain-ai/async-deep-agents) 存储库包含部署到 LangSmith 代理服务器的 Python 和 TypeScript 工作示例。它演示了一个主管以及作为后台任务运行的研究员和编码器子代理。
 
 ***
 

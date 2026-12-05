@@ -6,7 +6,7 @@ Use specialized LangChain-managed judges to attach quality feedback to traces.
 
 > [!NOTE]
 >
-> LangChain Tuned Evaluators are in **[beta](/langsmith/release-stages)**. Their interface and behavior may change before general availability.
+> LangChain Tuned Evaluators are available only in the US region of LangSmith Cloud. They are not available in BYOC or self-hosted deployments.
 
 LangChain Tuned Evaluators attach feedback to your traces. Each evaluator uses a specialized judge trained for a specific evaluation task. LangChain writes, tests, versions, and maintains the prompt and judge model so that you can focus on using the feedback to find and fix problems in your agent.
 

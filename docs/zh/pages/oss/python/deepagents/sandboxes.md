@@ -55,7 +55,7 @@ graph LR
 >
 > **如果您正在寻找 LangSmith 沙箱：** LangSmith 提供第一方托管沙箱，您可以直接从 LangSmith UI 或 SDK 使用，无需第三方帐户。有关托管沙箱资源、快照、服务 URL 和身份验证代理，请参阅[LangSmith Sandboxes](/langsmith/sandboxes)。
 
-## 基本用法这些示例假设您已经使用提供商的 SDK 创建了沙箱/开发箱并设置了凭据。有关注册、身份验证和特定于提供商的生命周期详细信息，请参阅[Available providers](#available-providers)。
+## 基本用法这些示例假设您已经使用提供商的 SDK 创建了沙箱/开发箱并设置了凭据。有关注册、身份验证和特定于提供商的生命周期详细信息，请参阅 [Available providers](#available-providers)。
 
 > [标签] LangSmith
 >
@@ -97,7 +97,7 @@ graph LR
 >     client.delete_sandbox(ls_sandbox.name)
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/a022336f-76c4-48fb-8735-862935c21196/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/cfde5f3f-3896-4398-90f1-241c8fa89216/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -141,7 +141,7 @@ graph LR
 >     sandbox.stop()
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/afa1361d-fb53-4d32-93bc-7c2434dc438a/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/214ce86b-6ea5-443e-8024-4ab084cc9c2a/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -1005,7 +1005,7 @@ finally:
     client.delete_sandbox(ls_sandbox.name)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/6ba53655-7a96-49d4-b1a3-b2434b056916/r)
+> [卡][View example trace](https://smith.langchain.com/public/a722282b-a800-462d-93d6-cf4065826b1c/r)
 >
 > 为此示例打开公共 LangSmith 运行。本文档中的示例使用沙箱作为工具模式。
 当您的提供商的 SDK 处理通信层并且您希望生产能够反映本地开发时，请选择沙箱模式中的代理。
@@ -1758,7 +1758,7 @@ deepagents 沙箱后端支持文件传输 API，用于在应用程序和沙箱�
 ### 一般最佳实践
 
 * 在应用程序中对沙箱输出进行操作之前先检查它们
-* 在不需要时阻止沙箱网络访问
+* 在不需要时阻止沙盒网络访问
 * 使用[middleware](/oss/python/langchain/middleware)过滤或编辑工具输出中的敏感模式
 * 将沙箱内产生的所有内容视为不可信输入
 

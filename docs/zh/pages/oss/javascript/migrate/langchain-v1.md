@@ -18,7 +18,7 @@
 6. **包命名空间**：遗留链、索引和社区重新导出移至`@langchain/classic`。安装 `@langchain/classic` 并更新这些导入。
 7. **标准内容块**：对于与提供商无关的内容，更喜欢 `message.contentBlocks`。现有`message.content`仍然有效。
 
-在代码库中搜索 `createReactAgent`、`@langchain/langgraph/prebuilts`、`preModelHook`、`postModelHook`，以及应移至 `@langchain/classic` 的旧版导入，并应用必要的更改。标记任何无法自动迁移的内容。本迁移指南概述了 LangChain v1 中的主要变化。要了解有关 v1 新功能的更多信息，请参阅[introductory post](/oss/javascript/releases/langchain-v1)。
+在代码库中搜索 `createReactAgent`、`@langchain/langgraph/prebuilts`、`preModelHook`、`postModelHook`，以及应移至 `@langchain/classic` 的旧版导入，并应用必要的更改。标记任何无法自动迁移的内容。本迁移指南概述了 LangChain v1 中的主要变化。要了解有关 v1 的新功能的更多信息，请参阅[introductory post](/oss/javascript/releases/langchain-v1)。
 
 要升级，
 
@@ -109,7 +109,7 @@ import { createReactAgent } from "@langchain/langgraph/prebuilts";
 const agent = createReactAgent({
   model,
   tools,
-  prompt: new SystemMessage(content: "You are a helpful assistant."), // [!code highlight]
+  prompt: new SystemMessage("You are a helpful assistant."), // [!code highlight]
 });
 ```
 
@@ -667,7 +667,7 @@ v1 包包括：
 | - | - | - |
 |代理| `createAgent`、`AgentState` |核心代理创建功能 |
 |留言 |消息类型、内容块、`trimMessages` |从`@langchain/core`转口|
-|工具| `tool`，工具类 |从`@langchain/core`复出口 |
+|工具| `tool`，工具类 |从`@langchain/core`复出口|
 |聊天模特| `initChatModel`、`BaseChatModel` |统一模型初始化|
 
 ### `@langchain/classic`

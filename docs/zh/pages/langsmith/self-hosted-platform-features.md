@@ -28,7 +28,7 @@ Redis Cluster 仅支持数据库`0`，因此部署无法按数据库编号共享
 
 ### 监听器版本要求在更改部署的 `resource_spec` 之前，请使侦听器保持最新状态。控制平面根据其自己版本的规则验证`PATCH`。然后，侦听器在应用修订版时，根据其自己版本的规则再次验证存储的 `resource_spec`。如果侦听器比控制平面旧，则 `PATCH` 可以返回 `200`，然后修订会失败并显示 `DEPLOY_FAILED`。
 
-The rejected value stays in the stored `resource_spec`, so every later revision of that deployment also fails, including image-only deploys, until you `PATCH` the deployment with a value the listener accepts.
+被拒绝的值保留在存储的 `resource_spec` 中，因此该部署的每个后续修订也会失败，包括仅图像部署，直到您使用侦听器接受的值进行 `PATCH` 部署。
 
 以下 `resource_spec` 字段取决于侦听器版本：
 
@@ -47,17 +47,19 @@ The rejected value stays in the stored `resource_spec`, so every later revision 
 
 部署资源没有默认的组织或工作区。您未设置的字段将回退为部署类型的默认值，因此在创建每个部署时发送完整的 `resource_spec`。请参阅[Configure Agent Server for scale](/langsmith/agent-server-scale) 获取调整指南。
 
-## 卷您可以将 Kubernetes 卷挂载到部署的 Pod 中。例如，挂载由 Amazon EFS、NFS 或其他 CSI 驱动程序支持的 PersistentVolumeClaim。已安装的卷可让您的代理读取和写入在重新启动后仍保留的文件或多个副本共享的文件。操作员将卷添加到 API 服务器和队列工作容器的主容器中。
+## 卷您可以将 Kubernetes 卷挂载到部署的 Pod 中。例如，挂载由 Amazon EFS、NFS 或其他 CSI 驱动程序支持的 PersistentVolumeClaim。已安装的卷允许您的代理读取和写入在重新启动后持续存在的文件或多个副本共享的文件。操作员将卷添加到 API 服务器和队列工作容器的主容器中。
 
 这些卷是代理运行时的存储。它们与LangSmith平台本身使用的存储分开，例如PostgreSQL、Redis和blob存储。 LangSmith 不配置存储或创建 PersistentVolumeClaim。您可以在集群中创建这两者，并且部署仅挂载它们。
 
 在两个位置之一设置音量：* **一次部署**：通过[control plane API](/langsmith/api-ref-control-plane)在部署的`resource_spec`中设置`volumes`和`volume_mounts`。这些字段需要侦听器 0.11.30 或更高版本。参见[Listener version requirements](#listener-version-requirements)。您无法在 LangSmith UI 中添加 PersistentVolumeClaims 或其他通用卷。在 UI 中保存部署设置会保留您通过 API 设置的卷和安装。
 * **每次部署**：将 `volumes` 和 `volumeMounts` 添加到 Helm 值中操作员的基本部署模板 (`operator.templates.deployment`)。有关编辑该模板的示例，请参阅[Configure authentication for private registries](/langsmith/enable-self-hosted-agent-server#configure-authentication-for-private-registries)。
 
-If the base template and the deployment's `resource_spec` both set a volume or volume mount with the same `name`, the deployment's `resource_spec` takes precedence.
+要使用捆绑操作员通过 UI 在完全自托管安装上安装云机密，请参阅[Per-deployment identities](/langsmith/self-hosted-deployment-identities)。
+
+如果基本模板和部署的 `resource_spec` 都设置了具有相同 `name` 的卷或卷挂载，则部署的 `resource_spec` 优先。
 
 要在一个部署上安装卷：1. 在运行部署的 Kubernetes 命名空间中创建 PersistentVolumeClaim。对于 Amazon EFS，安装 [Amazon EFS CSI driver](https://docs.aws.amazon.com/eks/latest/userguide/efs-csi.html)，并使用具有 `ReadWriteMany` 访问模式的 EFS StorageClass。 `ReadWriteMany` 让每个副本都挂载该卷。
-2. 使用卷及其在 `source_config.resource_spec` 中的安装来调用 `PATCH /v2/deployments/{deployment_id}`。 A `PATCH` that includes `resource_spec` replaces the whole object, so include your existing `min_scale`, `max_scale`, `cpu`, `memory_mb`, and other `resource_spec` values. Each `volumes` entry takes a `name` and exactly one volume source: `persistentVolumeClaim`, `csi`, `nfs`, `configMap`, `secret`, `emptyDir`, `projected`, or `downwardAPI`。控制平面将源对象原封不动地传递给 Kubernetes。使用 Kubernetes 驼峰命名法编写其密钥，例如 `claimName`：
+2. 使用卷及其在 `source_config.resource_spec` 中的安装来调用 `PATCH /v2/deployments/{deployment_id}`。包含 `resource_spec` 的 `PATCH` 会替换整个对象，因此请包含现有的 `min_scale`、`max_scale`、`cpu`、`memory_mb` 和其他 `resource_spec` 值。每个`volumes`条目采用一个`name`和一个卷源：`persistentVolumeClaim`、`csi`、`nfs`、`configMap`、`secret`、`emptyDir`、`projected`，或`downwardAPI`。控制平面将源对象原封不动地传递给 Kubernetes。使用 Kubernetes 驼峰命名法编写其密钥，例如 `claimName`：
 
    ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    {
@@ -81,9 +83,9 @@ If the base template and the deployment's `resource_spec` both set a volume or v
    }
    ```
 
-   卷名称必须是唯一的、有效的 DNS 标签：小写字母、数字和连字符，最多 63 个字符。每个`mountPath`必须是绝对路径。 `volume_mounts` 中的两个条目不能使用相同的 `mountPath`。For more information, see [Resource spec](/langsmith/api-ref-control-plane#resource-spec).
+   卷名称必须是唯一的、有效的 DNS 标签：小写字母、数字和连字符，最多 63 个字符。每个`mountPath`必须是绝对路径。 `volume_mounts` 中的两个条目不能使用相同的 `mountPath`。欲了解更多信息，请参阅[Resource spec](/langsmith/api-ref-control-plane#resource-spec)。
 3. 轮询新版本，直到其 `status` 为 `DEPLOYED`。
-4. 确认应用程序容器可以在 API 服务器和队列工作 Pod 中以 `mountPath` 读写。 `Bound` PersistentVolumeClaim 不保证容器的用户对卷具有写入权限。要检查写入访问权限，请对每个 Pod 运行以下命令：
+4. 确认应用程序容器可以在 API 服务器和队列工作 Pod 中以 `mountPath` 读写。 `Bound` PersistentVolumeClaim 不保证容器的用户对卷具有写入权限。要检查写入访问权限，请对每个 pod 运行以下命令：
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    kubectl exec <pod-name> -n <namespace> -- sh -c 'touch /mnt/shared/.write-test && rm /mnt/shared/.write-test'

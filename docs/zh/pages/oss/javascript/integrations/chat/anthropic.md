@@ -15,7 +15,7 @@
 ### 集成细节
 
 |班级 |套餐 |可串行化| [PY support](/oss/python/integrations/chat/anthropic) |下载 |版本 |
-| :-| :-| :-: | :-: | :-: | :-: |
+| :- | :- | :-: | :-: | :-: | :-: |
 | [⟦T36⟧](https://reference.langchain.com/javascript/langchain-anthropic/ChatAnthropic) | [⟦T37⟧](https://www.npmjs.com/package/@langchain/anthropic) | ✅ | ✅ | ![NPM - Downloads](https://img.shields.io/npm/dm/@langchain/anthropic?style=flat-square\&label=%20&) | ![NPM - Version](https://img.shields.io/npm/v/@langchain/anthropic?style=flat-square\&label=%20&) |
 
 ### 模型特点
@@ -77,7 +77,7 @@ const llm = new ChatAnthropic({
 
 ## 采样参数
 
-较新的 Claude 模型拒绝非默认采样参数。将 `temperature`、`topP` 或 `topK` 设置为 `claude-opus-5`、`claude-fable-5`、`claude-opus-4-8`、`claude-opus-4-7` 或 `claude-sonnet-5` 上的非默认值会返回 400 错误：
+较新的克劳德模型拒绝非默认采样参数。将 `temperature`、`topP` 或 `topK` 设置为 `claude-opus-5`、`claude-fable-5`、`claude-opus-4-8`、`claude-opus-4-7` 或 `claude-sonnet-5` 上的非默认值会返回 400 错误：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const model = new ChatAnthropic({ model: "claude-opus-5", temperature: 0 });
@@ -1152,7 +1152,7 @@ const llm = new ChatAnthropic({
     },
   },
   contextManagement: { edits: [{ type: "clear_tool_uses_20250919" }] },
-)
+});
 const llmWithTools = llm.bindTools([{ type: "web_search_20250305", name: "web_search" }]);
 const response = await llmWithTools.invoke("Search for recent developments in AI");
 ```

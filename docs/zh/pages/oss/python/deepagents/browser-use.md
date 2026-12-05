@@ -17,33 +17,34 @@
 
 代理需要两个组件才能使用网络：|组件|选项|
 | - | - |
-|浏览器 | <ul><li>**本地**：您的计算机上或 [sandbox](/oss/python/deepagents/sandboxes) 中的 Chrome 或 Chromium。自行访问应用程序 `localhost`，无需提供商帐户。您自行安装和更新 Chrome。</li><li>**远程**：来自 [Browserbase](https://www.browserbase.com) 等提供商的云浏览器。与您的机器隔离，需要 API 密钥，并且无法在您的机器或沙箱中访问 `localhost`。</li></ul> |
-|浏览器工具| [Stagehand v4](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)（推荐）、[Playwright MCP](https://github.com/microsoft/playwright-mcp) 或 [agent-browser](https://github.com/vercel-labs/agent-browser) CLI。 |
+| A browser | <ul><li>**本地**：您的计算机上或 [sandbox](/oss/python/deepagents/sandboxes) 中的 Chrome 或 Chromium。自行访问应用程序 `localhost`，无需提供商帐户。您自行安装和更新 Chrome。</li><li>**远程**：来自 [Browserbase](https://www.browserbase.com) 等提供商的云浏览器。与您的机器隔离，需要 API 密钥，并且无法在您的机器或沙箱中访问 `localhost`。</li></ul> |
+| Browser tools | [Stagehand v4](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)（推荐）、[Playwright MCP](https://github.com/microsoft/playwright-mcp) 或 [agent-browser](https://github.com/vercel-labs/agent-browser) CLI。 |
 
-### 通过本地或远程浏览器使用 Stagehand
+### Use Stagehand with local or remote browsers
 
 [Stagehand](https://docs.stagehand.dev/v4/first-steps/introduction) 提供可与本地 Chrome 和远程 Browserbase 会话配合使用的浏览器工具。选择浏览器的运行位置，而无需更改代理使用的工具。 Stagehand 在一个持久浏览器上公开了三种工具：
 
 |工具|描述 |
 | - | - |
 | `snapshot` |读取活动页面的辅助功能树并使用 ID 标记交互元素。 |
-| `run` |使用一批快照操作（`click`、`hover`、`fill`、`type`、`press`、`select`）或使用 Playwright 风格的 JavaScript `page`、`context` 和`browser` 物体。 |
-| `screenshot` |将渲染的页面捕获为 PNG 或 JPEG 格式。 |元素 ID 仅对活动页面的最新快照有效，因此代理在导航后会拍摄新快照。
+| `run` |使用一批快照操作（`click`、`hover`、`fill`、`type`、`press`、`select`）或使用 Playwright 风格的 JavaScript `page`、`context` 和 `browser` objects. |
+| `screenshot` | Captures the rendered page as a PNG or JPEG. |An element ID is valid only for the latest snapshot of the active page, so the agent takes a new snapshot after it navigates.
 
-使用 [langchain-stagehand](https://github.com/langchain-ai/langchain-browserbase) 中的 `StagehandMiddleware` 添加这些工具。将配置好的 Stagehand 客户端传递给中间件，然后将其包含在 `middleware` 中。不需要 MCP 服务器、自定义工具定义或浏览器系统提示。
+使用 [langchain-stagehand](https://github.com/langchain-ai/langchain-browserbase) 中的 `StagehandMiddleware` 添加这些工具。 Pass a configured Stagehand client to the middleware, then include it in `middleware`.不需要 MCP 服务器、自定义工具定义或浏览器系统提示。
 
-完整配置参考，请参见[Stagehand integration](/oss/python/integrations/tools/stagehand)。
+For the full configuration reference, see the [Stagehand integration](/oss/python/integrations/tools/stagehand).
 
 ### 其他浏览器工具
 
-* **[Playwright MCP](https://github.com/microsoft/playwright-mcp)**：来自 Microsoft 的 MCP 服务器，可公开 Playwright 浏览器操作。通过MCP适配器连接，命令为`npx @playwright/mcp@latest`。参见[Model Context Protocol](/oss/python/langchain/mcp)。
-* **[agent-browser](https://github.com/vercel-labs/agent-browser)**：来自 Vercel Labs 的浏览器 CLI。将其安装在[sandbox](/oss/python/deepagents/sandboxes)中，代理通过`execute`工具运行`agent-browser open`和`agent-browser snapshot`等命令。
+* **[Playwright MCP](https://github.com/microsoft/playwright-mcp)**: An MCP server from Microsoft that exposes Playwright browser actions. Connect it through an MCP adapter, with `npx @playwright/mcp@latest` as the command.参见[Model Context Protocol](/oss/python/langchain/mcp)。
+  要重用正在运行的 Chromium 浏览器，请将 MCP 服务器环境中的 `PLAYWRIGHT_MCP_CDP_ENDPOINT` 设置为通道名称（例如 `chrome`）、HTTP CDP URL（例如`http://localhost:9222`）或提供商 CDP 端点。
+  Keep the endpoint out of prompts, tool inputs, and source control.
+  有关连接选项，请参阅[Connecting to Browsers](https://playwright.dev/mcp/configuration/browser-extension)。
+* **[agent-browser](https://github.com/vercel-labs/agent-browser)**：来自 Vercel Labs 的浏览器 CLI。 Install it in a [sandbox](/oss/python/deepagents/sandboxes), and the agent runs commands such as `agent-browser open` and `agent-browser snapshot` through the `execute` tool.
 
 ## 将 Stagehand 与 Browserbase 结合使用
 
-此示例提供了驱动 Browserbase 浏览器的深层代理 Stagehand 工具。该代理在您的计算机上运行。浏览器在 Browserbase 上运行。
-
-> [!注意]
+This example gives a deep agent Stagehand tools that drive a Browserbase browser.该代理在您的计算机上运行。浏览器在 Browserbase 上运行。> [!注意]
 >
 > `langchain-stagehand` 需要 Python 3.11 或更高版本、LangChain 1.4.7 或更高版本以及 Stagehand 4.3.0 或更高版本。
 
@@ -94,7 +95,9 @@ async def main():
 
 
 asyncio.run(main())
-```使用`ainvoke`或`astream`：浏览器工具是异步的。您的应用程序拥有浏览器并在完成后将其关闭。在运行中保持其打开状态以重复使用选项卡和登录名。中间件使您的系统提示保持不变，并在工具描述中包含浏览器指南。
+```
+
+使用`ainvoke`或`astream`：浏览器工具是异步的。您的应用程序拥有浏览器并在完成后将其关闭。在运行中保持其打开状态以重复使用选项卡和登录名。中间件使您的系统提示保持不变，并在工具描述中包含浏览器指南。
 
 对于本地 Chrome、屏幕截图以及与 LangChain 的 `create_agent` 的使用，请参阅 [Stagehand integration](/oss/python/integrations/tools/stagehand)。
 

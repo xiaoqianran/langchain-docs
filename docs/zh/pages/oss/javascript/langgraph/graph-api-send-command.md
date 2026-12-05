@@ -1,18 +1,18 @@
-<!-- langchain-docs: translation failed; English fallback -->
+<!-- langchain-docs: machine-translated zh-CN from English source -->
 
 <!-- langchain-docs: Use Send and Command | https://docs.langchain.com/oss/javascript/langgraph/graph-api-send-command -->
 
-# Use Send and Command
+# 使用发送和命令
 
-Build map-reduce workflows with Send and combine state updates with routing using Command in LangGraph.
+使用 Send 构建映射缩减工作流程，并使用 LangGraph 中的命令将状态更新与路由结合起来。
 
-[`Send`](https://reference.langchain.com/javascript/langchain-langgraph/index/Send) runs the same node once per item with a custom input when the item count is known only at runtime (map-reduce). [`Command`](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) updates state and chooses the next node in one return. For ordinary sequences, branches, and loops, see [Control flow](/oss/javascript/langgraph/graph-api-control-flow). For concepts, see [Send](/oss/javascript/langgraph/graph-api#send) and [Command](/oss/javascript/langgraph/graph-api#command) on the Graph API overview.
+当项目计数仅在运行时已知时（map-reduce），[⟦T17⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Send) 使用自定义输入为每个项目运行一次相同的节点。 [⟦T18⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) 在一次返回中更新状态并选择下一个节点。对于普通序列、分支和循环，请参见[Control flow](/oss/javascript/langgraph/graph-api-control-flow)。有关概念，请参阅 Graph API 概述中的 [Send](/oss/javascript/langgraph/graph-api#send) 和 [Command](/oss/javascript/langgraph/graph-api#command)。
 
-## Use Send for map-reduce
+## 使用 Send 进行映射缩减
 
-Return one or more `Send` objects from a [conditional edge](/oss/javascript/langgraph/graph-api#conditional-edges). Each `Send` names a target node and passes that invocation's input. LangGraph runs those invocations in parallel. When workers write the same state key, use a [reducer](/oss/javascript/langgraph/graph-api#reducers) so updates merge (for example, concatenating lists).
+从 [conditional edge](/oss/javascript/langgraph/graph-api#conditional-edges) 返回一个或多个 `Send` 对象。每个`Send`命名一个目标节点并传递该调用的输入。 LangGraph 并行运行这些调用。当工作人员写入相同的状态键时，请使用 [reducer](/oss/javascript/langgraph/graph-api#reducers) 以便更新合并（例如，串联列表）。
 
-The worker below does not receive the full graph state. `Send` passes `{ "subject": ... }` as that run's input, so the worker schema includes `subject` even though the overall state does not.
+下面的工作人员没有收到完整的图状态。 `Send` 将 `{ "subject": ... }` 作为该运行的输入传递，因此工作器模式包含 `subject`，即使整体状态不包含。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -104,9 +104,9 @@ flowchart LR
     class startNode,endNode terminal
 ```
 
-Dashed edges are `Send` fan-out: one `generate_joke` invocation per subject.
+虚线边缘是`Send`扇出：每个主题一次`generate_joke`调用。
 
-Stream node updates (this example has no chat model, so there are no message tokens to iterate):
+流节点更新（此示例没有聊天模型，因此没有要迭代的消息令牌）：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const stream = await graph.stream(
@@ -126,11 +126,9 @@ for await (const chunk of stream) {
 { bestJoke: { bestSelectedJoke: 'penguins' } }
 ```
 
-## Combine control flow and state updates with Command
+## 将控制流和状态更新与 Command 结合起来当该步骤必须更新状态并选择下一步运行的内容时，从节点返回[Command](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)。对于单独的路由，首选[conditional edges](/oss/javascript/langgraph/graph-api#conditional-edges)。
 
-Return a [Command](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) from a node when that step must both update state and choose what runs next. For routing alone, prefer [conditional edges](/oss/javascript/langgraph/graph-api#conditional-edges).
-
-Shape of a `Command` return (full graph below):
+`Command` 返回的形状（完整图表如下）：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command } from "@langchain/langgraph";
@@ -145,7 +143,7 @@ const myNode = (state: typeof State.State) => {
 };
 ```
 
-The end-to-end example uses three nodes: A, then B or C. Node A updates state and picks the next node with `Command`, so the graph has no conditional edges between A, B, and C.
+端到端示例使用三个节点：A、B 或 C。节点 A 更新状态并使用 `Command` 选择下一个节点，因此该图在 A、B 和 C 之间没有条件边。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { StateGraph, StateSchema, GraphNode, Command, START } from "@langchain/langgraph";
@@ -180,7 +178,7 @@ const nodeC: GraphNode<typeof State> = (state) => {
 };
 ```
 
-Build the `StateGraph`. Control flow lives in `nodeA`, so there are no [conditional edges](/oss/javascript/langgraph/graph-api#conditional-edges) between A, B, and C.
+建造`StateGraph`。控制流存在于`nodeA`中，因此A、B和C之间不存在[conditional edges](/oss/javascript/langgraph/graph-api#conditional-edges)。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const graph = new StateGraph(State)
@@ -193,9 +191,9 @@ const graph = new StateGraph(State)
   .compile();
 ```
 
-> [!WARNING]
+> [!警告]
 >
-> Pass `ends` on `addNode` to list which nodes `nodeA` can navigate to. That declaration is required for graph rendering and tells LangGraph that `nodeA` can navigate to `nodeB` and `nodeC`.
+> 将 `ends` 传递给 `addNode` 以列出 `nodeA` 可以导航到哪些节点。该声明是图形渲染所必需的，并告诉 LangGraph `nodeA` 可以导航到 `nodeB` 和 `nodeC`。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as fs from "node:fs/promises";
@@ -222,7 +220,7 @@ flowchart LR
     class startNode,endNode terminal
 ```
 
-Dashed edges are `Command` routes from `nodeA`. Repeated invokes take different paths (A → B or A → C) based on the random choice in node A.
+虚线边是从 `nodeA` 出发的 `Command` 路线。根据节点 A 中的随机选择，重复调用采用不同的路径（A → B 或 A → C）。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const result = await graph.invoke({ foo: "" });
@@ -235,9 +233,9 @@ Called C
 { foo: 'cc' }
 ```
 
-### Navigate to a node in a parent graph
+### 导航到父图中的节点
 
-From a node inside a [subgraph](/oss/javascript/langgraph/use-subgraphs), route to a node in the parent graph with `graph=Command.PARENT`:
+从[subgraph](/oss/javascript/langgraph/use-subgraphs)内的节点，路由到父图中具有`graph=Command.PARENT`的节点：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const myNode = (state: { foo: string }) => {
@@ -249,12 +247,10 @@ const myNode = (state: { foo: string }) => {
 };
 ```
 
-The example below turns node A into a single-node subgraph and adds it to a parent graph that still contains B and C.
-
-> [!WARNING]
+下面的示例将节点 A 转换为单节点子图，并将其添加到仍包含 B 和 C 的父图。> [!警告]
 >
-> **State updates with `Command.PARENT`**
-> When a subgraph node updates a key that exists in both the parent and subgraph [state schemas](/oss/javascript/langgraph/graph-api#schema), define a [reducer](/oss/javascript/langgraph/graph-api#reducers) for that key on the parent. See the example below.
+> **使用 `Command.PARENT`** 进行状态更新
+> 当子图节点更新父图和子图[state schemas](/oss/javascript/langgraph/graph-api#schema)中都存在的键时，请在父图上为该键定义一个[reducer](/oss/javascript/langgraph/graph-api#reducers)。请参阅下面的示例。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -325,9 +321,9 @@ Called C
 { foo: 'bc' }
 ```
 
-### Use inside tools
+### 使用内部工具
 
-Return `Command(update=...)` from a tool to write graph state (for example, customer lookup results) during a turn. The fragment below assumes `get_user_info` / `getUserInfo` and a message history key named `messages`. Complete the imports and helpers in your app.
+从工具返回`Command(update=...)`，以在回合期间写入图形状态（例如，客户查找结果）。下面的片段假设 `get_user_info` / `getUserInfo` 和名为 `messages` 的消息历史记录密钥。完成应用程序中的导入和助手。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "@langchain/core/tools";
@@ -360,21 +356,23 @@ const lookupUserInfo = tool(
 );
 ```
 
-> [!WARNING]
+> [卡][View example trace](https://smith.langchain.com/public/e2d8acca-ba0c-4c2f-8ee0-5965be9e110b/r)
 >
-> When returning [`Command`](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) from a tool, include `messages` (or whichever state key holds the message history) in `Command.update`, and that list must contain a `ToolMessage`. LLM providers require an AI message with tool calls to be followed by tool result messages.
+> 为此示例打开公共 LangSmith 运行。
 
-For tools that return [`Command`](https://reference.langchain.com/javascript/langchain-langgraph/index/Command), prefer the prebuilt [`ToolNode`](https://reference.langchain.com/javascript/langchain-langgraph/prebuilt/ToolNode), which propagates those objects into graph state. In a custom tool-calling node, propagate [`Command`](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) returns from tools yourself.
+> [!警告]
+>
+> 从工具返回[⟦T44⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)时，在`Command.update`中包含`messages`（或保存消息历史记录的任何状态键），并且该列表必须包含`ToolMessage`。 LLM 提供商需要包含工具调用的 AI 消息，后跟工具结果消息。
 
-## Resume after an interrupt
+对于返回 [⟦T48⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) 的工具，更喜欢预构建的 [⟦T49⟧](https://reference.langchain.com/javascript/langchain-langgraph/prebuilt/ToolNode)，它将这些对象传播到图状态中。在自定义工具调用节点中，自行传播工具返回的[⟦T50⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)。
 
-Use `Command` as input to `invoke` / `stream` only to resume after an [interrupt](/oss/javascript/langgraph/interrupts) (`resume=...`, optionally with `update` while resuming). Do not pass `Command(update=...)` alone to continue a conversation: any `Command` as input resumes from the latest checkpoint, not from `START`. Pass a plain state update to start a new turn.
+## 中断后恢复使用 `Command` 作为 `invoke` / `stream` 的输入，仅在 [interrupt](/oss/javascript/langgraph/interrupts) 之后恢复（`resume=...`，恢复时可选择使用 `update`）。不要单独通过`Command(update=...)`继续对话：任何`Command`作为输入从最新的检查点恢复，而不是从`START`。通过简单的状态更新来开始新的回合。
 
-For the full anti-pattern example, see [Input to invoke or stream](/oss/javascript/langgraph/graph-api#input-to-invoke-or-stream). For interrupt patterns, see [Interrupts](/oss/javascript/langgraph/interrupts).
+有关完整的反模式示例，请参阅[Input to invoke or stream](/oss/javascript/langgraph/graph-api#input-to-invoke-or-stream)。有关中断模式，请参阅[Interrupts](/oss/javascript/langgraph/interrupts)。
 
-## See also
+## 另请参阅
 
-* [Send](/oss/javascript/langgraph/graph-api#send) and [Command](/oss/javascript/langgraph/graph-api#command) on the Graph API overview
+* Graph API 概述中的[Send](/oss/javascript/langgraph/graph-api#send) 和 [Command](/oss/javascript/langgraph/graph-api#command)
 * [Interrupts](/oss/javascript/langgraph/interrupts)
 * [Control flow](/oss/javascript/langgraph/graph-api-control-flow)
 * [Use subgraphs](/oss/javascript/langgraph/use-subgraphs)
@@ -382,6 +380,6 @@ For the full anti-pattern example, see [Input to invoke or stream](/oss/javascri
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/graph-api-send-command.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/graph-api-send-command.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

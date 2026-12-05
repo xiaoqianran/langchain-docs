@@ -6,13 +6,9 @@
 
 使用解释器从代码中调度和编排 Deep Agents 子代理
 
-动态子代理让代理从解释器代码中分派[subagents](/oss/python/deepagents/subagents)。代理可以使用 JavaScript 循环、分支和并行批处理来跨配置的子代理路由工作并综合结果，而不是要求模型一次选择一个子代理调用。
+动态子代理让代理从解释器代码中分派 [subagents](/oss/python/deepagents/subagents)。代理可以使用 JavaScript 循环、分支和并行批处理来跨配置的子代理路由工作并综合结果，而不是要求模型一次选择一个子代理调用。
 
-当工作跨越许多独立单元、需要多个视角或受益于递归分析时，请使用此模式。对于一般解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
-
-> [!警告]
->
-> 动态子代理使用解释器运行时，它位于 [**beta**](/oss/python/versioning) 中。 API 和生命周期行为可能会在版本之间发生变化。
+当工作跨越许多独立单元、需要多个视角或从递归分析中受益时，请使用此模式。对于一般解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
 
 > [!注意]
 >
@@ -127,7 +123,9 @@ agent = create_deep_agent(
 )
 ```
 
-有关安装步骤和解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters#quickstart)。对于专门工作，请使用自己的名称、描述和系统提示配置自定义 [subagents](/oss/python/deepagents/subagents)。子代理的名称和描述作为代理评估要达到哪个角色的信息。
+有关安装步骤和解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters#quickstart)。
+
+对于专门工作，请使用自己的名称、描述和系统提示配置自定义 [subagents](/oss/python/deepagents/subagents)。子代理的名称和描述作为代理评估要达到哪个角色的信息。
 
 要触发动态子代理，请使用单词“workflow”提示代理：
 
@@ -135,9 +133,7 @@ agent = create_deep_agent(
 result = agent.invoke({
     "messages": [{"role": "user", "content": "Run a workflow that reviews every file in src/routes/ and summarizes the top risks."}]
 })
-```
-
-> [!提示]
+```> [!提示]
 >
 > **“工作流”一词是一个有用的触发器。** 解释器系统提示将“工作流”视为通过解释器组织工作的信号，从代码中使用 `task()` 分派子代理，而不是一次遍历一个模型选择的工具调用的项目。将请求表述为“工作流”是一个有意的杠杆，您可以选择动态编排。对于单一的直接授权，请清楚地表达请求。
 
@@ -145,9 +141,9 @@ result = agent.invoke({
 >
 > 将动态子代理与 `dcode`、LangChain 终端编码代理一起使用？ `dcode` 附带启用的代码解释器，因此动态子代理可以开箱即用。有关设置和使用详细信息，请参阅[dcode subagents page](/oss/deepagents/code/subagents)。
 
-## 它是如何工作的当代理具有 [subagents](/oss/python/deepagents/subagents) 和解释器中间件时，解释器会公开一个内置的 `task()` 全局变量，用于从代码中分派子代理。跨越许多独立单元的任务（检查目录中的每个文件，对一批票进行分类）成为一个循环，使工作分散，因此它确定性地运行，而不是一次调用一个模型选择的工具。
+## 它是如何工作的
 
-子代理编排还支持递归语言模型（RLM）工作流程，即[Recursive Language Models paper](https://arxiv.org/abs/2512.24601)中描述的方法：将工作集保留在解释器变量中，选择切片，使用`task()`调用子代理，并综合结果。
+当代理具有 [subagents](/oss/python/deepagents/subagents) 和解释器中间件时，解释器会公开一个内置的 `task()` 全局变量，用于从代码中分派子代理。跨越许多独立单元的任务（检查目录中的每个文件，对一批票进行分类）成为一个循环，使工作分散，因此它确定性地运行，而不是一次调用一个模型选择的工具。子代理编排还支持递归语言模型（RLM）工作流程，即[Recursive Language Models paper](https://arxiv.org/abs/2512.24601)中描述的方法：将工作集保留在解释器变量中，选择切片，使用`task()`调用子代理，并综合结果。
 
 许多编排工作流程将动态子代理与[programmatic tool calling (PTC)](/oss/python/deepagents/interpreters#programmatic-tool-calling-ptc)相结合：使用解释器代码中的`tools.*`来发现或过滤输入，然后使用`task()`分派子代理。 PTC默认关闭；通过解释器中间件上的显式允许列表启用它。
 
@@ -155,7 +151,9 @@ result = agent.invoke({
 
 > [!注意]
 >
-> 使用`mode="thread"`（默认）时，多轮编排可以在代理轮次之间保留解释器变量。请参阅口译员页面上的[Persistence](/oss/python/deepagents/interpreters#persistence)。`task()` 采用以下输入：
+> 使用`mode="thread"`（默认）时，多轮编排可以在代理轮次之间保留解释器变量。请参阅口译员页面上的[Persistence](/oss/python/deepagents/interpreters#persistence)。
+
+`task()` 采用以下输入：
 
 * `description`：子代理的提示
 * `subagentType`：配置要运行的子代理
@@ -180,9 +178,7 @@ const review = await task({
 
 // With responseSchema, the result is already a typed value, so no JSON.parse is needed.
 const critical = review.issues.filter((issue) => issue.severity === "high");
-```
-
-当你传递`responseSchema`时，解析的值已经是一个类型化的JavaScript对象；仅当子代理有意返回 JSON 字符串时才调用 `JSON.parse`。
+```当你传递`responseSchema`时，解析的值已经是一个类型化的JavaScript对象；仅当子代理有意返回 JSON 字符串时才调用 `JSON.parse`。
 
 ## 模式
 
@@ -200,7 +196,9 @@ graph LR
     Classify --> |question| C[Agent C]
 ```
 
-**用例：** 对支持票证、错误日志、用户反馈或需要根据其类型进行不同处理的任何批次的项目进行分类。> [手风琴] 示例：分类和操作
+**用例：** 对支持票证、错误日志、用户反馈或需要根据其类型进行不同处理的任何批次的项目进行分类。
+
+> [手风琴] 示例：分类和操作
 >
 > **您配置的内容**
 >
@@ -412,9 +410,7 @@ graph LR
 > handled;
 > ```
 
-### 扇出和合成
-
-代理在许多项目上并行分派相同类型的工作，然后组合结果。
+### 扇出和合成代理在许多项目上并行分派相同类型的工作，然后组合结果。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -580,7 +576,9 @@ graph LR
     Vote --> Confirmed[Confirmed]
 ```
 
-**使用案例：**误报代价高昂的安全审计、合规性检查以及需要对结果具有高度信心的任何审查。> [手风琴] 示例：对抗性验证
+**使用案例：**误报代价高昂的安全审计、合规性检查以及需要对结果具有高度信心的任何审查。
+
+> [手风琴] 示例：对抗性验证
 >
 > **您配置的内容**
 >
@@ -763,9 +761,7 @@ graph LR
 > confirmed;
 > ```
 
-### 生成并过滤
-
-多个子代理针对同一问题生成独立的解决方案。代理在代码中对结果进行比较、评分和过滤，只保留最好的。
+### 生成并过滤多个子代理针对同一问题生成独立的解决方案。代理在代码中对结果进行比较、评分和过滤，只保留最好的。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -1109,16 +1105,16 @@ graph LR
 > bracket[0]; // the winning rewrite
 > ```
 
-### 循环直到完成该代理运行一个发现循环，对已发现的内容进行重复数据删除，直到没有新结果出现。当预先不知道工作范围时很有用。
+### 循环直到完成
+
+该代理运行一个发现循环，对已发现的内容进行重复数据删除，直到没有新结果出现。当预先不知道工作范围时很有用。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
     Agent[Agent] --> Check{New findings?}
     Check --> |yes| Agent
     Check --> |no| Done[Done]
-```
-
-**用例：** 详尽的搜索、死代码检测、依赖性审计、任何您想要完整性而不是固定数量结果的扫描。
+```**用例：** 详尽的搜索、死代码检测、依赖性审计、任何您想要完整性而不是固定数量结果的扫描。
 
 > [accordion] 示例：循环直到完成
 >
@@ -1334,12 +1330,12 @@ agent = create_deep_agent(
 )
 ```
 
-## 另请参阅* [Interpreters](/oss/python/deepagents/interpreters)：QuickJS 设置、编程工具调用、持久性、安全性和中间件配置
+## 另请参阅
+
+* [Interpreters](/oss/python/deepagents/interpreters)：QuickJS 设置、编程工具调用、持久性、安全性和中间件配置
 * [Subagents](/oss/python/deepagents/subagents)：配置子代理名称、描述和系统提示
 * [Event streaming](/oss/python/deepagents/event-streaming)：从协调器和委托子代理流式传输更新
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/dynamic-subagents.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

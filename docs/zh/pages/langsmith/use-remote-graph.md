@@ -133,8 +133,9 @@ const result = await remoteGraph.invoke({
 // stream outputs from the graph
 for await (const chunk of await remoteGraph.stream({
     messages: [{role: "user", content: "what's the weather in la"}]
-})):
-    console.log(chunk)
+})) {
+  console.log(chunk);
+}
 ```
 
 ### 同步

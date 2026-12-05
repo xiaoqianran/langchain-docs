@@ -190,7 +190,7 @@ result = baseline_agent.invoke(
 print(result["messages"][-1].text)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/0bf0e219-471d-4819-a556-103e0a8b8046/r)
+> [卡][View example trace](https://smith.langchain.com/public/336e11e6-9055-453f-8bfa-6c8e35da8075/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -485,7 +485,7 @@ Split documentation into 782 chunks.
 > )
 > ```
 
-> [标签] 奥拉玛
+> [标签] 奥拉马
 >
 > ```shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -qU langchain-ollama
@@ -1215,7 +1215,7 @@ agent = create_deep_agent(
     system_prompt=INSTRUCTIONS,
     subagents=[chunk_analyst_subagent],
 )
-```主代理保留`search_documentation`工具。 `chunk-analyst`子代理使用内置文件系统工具来读取块文件，但不直接搜索向量存储。
+```主代理保留`search_documentation`工具。 `chunk-analyst`子代理使用内置文件系统工具来读取块文件，但不直接搜索矢量存储。
 
 ## 运行代理
 
@@ -1443,7 +1443,7 @@ if __name__ == "__main__":
             print(msg.text)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/d3e90922-9eee-4f08-9644-83c44a684d0c/r)
+> [卡][View example trace](https://smith.langchain.com/public/271a39b5-4e81-4f82-a034-d5f3817a2393/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

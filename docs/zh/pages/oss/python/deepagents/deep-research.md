@@ -35,7 +35,7 @@ API 密钥用于：
 * [Tavily](https://www.tavily.com/) 用于网络搜索（可选；免费套餐就足够了）
 * [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-deep-research) 用于跟踪（如果您使用 SDK，则可选；对于托管 Deep Agents 是必需的）
 
-## 选择你的路径本指南展示了如何使用 [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview) 和 Deep Agnets SDK 构建此agenet。托管Deep Agents让您无需管理基础设施即可部署代理。 Deep Agents SDK 可让您在使用相同的 Deep Agents 工具时获得最大的灵活性，并且您可以自己托管代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
+## 选择你的路径本指南展示了如何使用 [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview) 和 Deep Agents SDK 构建此代理。托管 Deep Agents 让您无需管理基础设施即可部署代理。 Deep Agents SDK 可让您在使用相同的 Deep Agents 工具时获得最大的灵活性，并且您可以自己托管代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
 
 > [选项卡] 托管 Deep Agents
 >
@@ -157,9 +157,9 @@ API 密钥用于：
 >         result_texts
 >     )
 > ```
->> **2。添加协调器指令**
 >
-> 将研究工作流程和子代理协调指导放入`instructions.md`。 Managed Deep Agents 加载此文件作为 Orchestrator 系统提示：
+> **2。添加协调器指令**
+>> 将研究工作流程和子代理协调指导放入`instructions.md`。 Managed Deep Agents 加载此文件作为 Orchestrator 系统提示：
 >
 > ```markdown instructions.md expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Research Workflow
@@ -329,7 +329,7 @@ API 密钥用于：
 > >
 > > agent = define_deep_agent(
 > >     name="deep-research",
-> >     model="anthropic:claude-sonnet-4-5-20250929",
+> >     model="anthropic:claude-sonnet-5-5",
 > >     tools=[tavily_search],
 > >     subagents=[research_sub_agent],
 > >     middleware=[TodoListMiddleware()],
@@ -746,7 +746,7 @@ API 密钥用于：
 > >     "tools": [tavily_search],
 > > }
 > >
-> > model = init_chat_model(model="anthropic:claude-sonnet-4-5-20250929", temperature=0.0)
+> > model = init_chat_model(model="anthropic:claude-sonnet-5-5")
 > >
 > > agent = create_deep_agent(
 > >     model=model,

@@ -372,7 +372,7 @@ const transferToSales = tool(
 > // 6. Build the graph
 > const builder = new StateGraph(MultiAgentState)
 >   .addNode("sales_agent", callSalesAgent)
->   .addNode("support_agent", callSupportAgent);
+>   .addNode("support_agent", callSupportAgent)
 >   // Start with conditional routing based on initial activeAgent
 >   .addConditionalEdges(START, routeInitial, [
 >     "sales_agent",
@@ -411,7 +411,7 @@ const transferToSales = tool(
 
 #### 情境工程
 
-通过子图切换，您可以准确控制代理之间的消息流。这种精度对于维护有效的对话历史记录和避免可能使下游代理感到困惑的上下文膨胀至关重要。有关此主题的更多信息，请参阅[context engineering](/oss/javascript/langchain/context-engineering)。
+通过子图切换，您可以精确控制代理之间的消息流。这种精度对于维护有效的对话历史记录和避免可能使下游代理感到困惑的上下文膨胀至关重要。有关此主题的更多信息，请参阅[context engineering](/oss/javascript/langchain/context-engineering)。
 
 **切换期间处理上下文**
 

@@ -1424,7 +1424,7 @@ agent = create_deep_agent(
 
 > [!注意]
 >
-> 通过匹配 `.name` 覆盖默认中间件需要 `deepagents>=0.7`。传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T278⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
+> 通过匹配 `.name` 来覆盖默认中间件需要 `deepagents>=0.7`。传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T278⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -1448,7 +1448,7 @@ agent = create_deep_agent(
 
 > [!注意]
 >
-> 覆盖 **替换** 默认中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T287⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
+> 覆盖**替换**默认的中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T287⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
 
 Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents=`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T289⟧](/oss/python/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware=` 与主要代理的匹配方式相同。
 
@@ -1600,11 +1600,11 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > `{skills_list}`、`{skills_load_warnings}`) 在构建时提高 `ValueError`。> [手风琴] 抑制自动生成的技能目录
 >
 > 使用 `system_prompt=None` 覆盖 [⟦T326⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来加载技能，无需
-> 在系统提示中添加技能部分。技能保留在
-> `state["skills_metadata"]` 和技能文件通过文件系统保持可访问
-> 工具，因此喜欢编写自己的描述块的调用者（例如，
-> 紧凑的手写路由总结）在`create_deep_agent(system_prompt=...)`可以
-> 准确添加他们需要的指导，而无需内置指导。
+> appending a skills section to the system prompt at all.技能保留在
+> `state["skills_metadata"]` and skill files stay reachable through the filesystem
+> tools, so callers who prefer to write their own description block (for example, a
+> compact hand-written routing summary) in `create_deep_agent(system_prompt=...)` can
+> add exactly the guidance they need without the built-in one.
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1632,12 +1632,12 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > )
 > ```
 >
-> `create_deep_agent`的`system_prompt`中的技能名称、路径和任何手写提示
-> 当技能发生变化时，呼叫者有责任保持同步。
+> Skill names, paths, and any hand-written hints in `create_deep_agent`'s `system_prompt`
+> 呼叫者有责任在技能发生变化时保持同步。
 
 ### 口译员
 
-使用 [interpreters](/oss/python/deepagents/interpreters) 添加在作用域 QuickJS 运行时中运行 JavaScript 的 `eval` 工具。当代理需要以编程方式组合工具、批处理工作、处理代码中的错误或在没有完整 shell 环境的情况下转换结构化数据时，解释器非常有用。
+Use [interpreters](/oss/python/deepagents/interpreters) to add an `eval` tool that runs JavaScript in a scoped QuickJS runtime.当代理需要以编程方式组合工具、批处理工作、处理代码中的错误或在没有完整 shell 环境的情况下转换结构化数据时，解释器非常有用。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -1709,7 +1709,7 @@ agent = create_deep_agent(
 )
 ```
 
-有关设置、编程工具调用、子代理编排和限制，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
+For setup, programmatic tool calling, subagent orchestration, and limits, see [Interpreters](/oss/python/deepagents/interpreters).
 
 ## 子代理
 
@@ -4093,7 +4093,7 @@ print(result["structured_response"])
 # location='San Francisco, California' temperature=18.3 condition='Sunny' humidity=48 wind_speed=7.6 forecast='Pleasant sunny conditions expected to continue with temperatures around 64°F (18°C) during the day, dropping to around 52°F (11°C) at night. Clear skies with minimal precipitation expected.'
 ```
 
-> [卡] [View example trace](https://smith.langchain.com/public/16a3e30d-ebfc-49f4-93f4-d1a9a676403d/r)
+> [卡] [View example trace](https://smith.langchain.com/public/23bf51d1-28fa-45fc-b329-6fb32a1104f5/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

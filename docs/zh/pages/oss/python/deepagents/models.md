@@ -50,7 +50,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/python/langchain/models#tool-
 
 以 `provider:model` 格式将模型字符串传递给 [⟦T25⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent)，或传递已配置的模型实例以实现完全控制。在底层，模型字符串通过 [⟦T27⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 解析。
 
-要配置特定于模型的参数，请使用[⟦T28⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)或直接实例化提供程序模型类：
+要配置特定于模型的参数，请使用[⟦T28⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)或直接实例化提供者模型类：
 
 ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -82,7 +82,7 @@ agent = create_deep_agent(model=model)
 
 [⟦T29⟧](/oss/python/deepagents/profiles#provider-profiles) 封装了在创建深度代理时提供 `provider:model` 字符串时应用的初始化参数。当您通过[⟦T31⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)传递预配置模型时，它不适用。
 
-您可以在两个级别上注册，并且两者可以共存：* **提供商级别**：像`"openai"`这样的裸提供商密钥适用于`openai`提供商的每个模型。
+您可以在两个级别上注册，并且两者可以共存：* **提供商级别**：像 `"openai"` 这样的裸提供商密钥适用于 `openai` 提供商的每个模型。
 * **模型级别**：像 `"openai:gpt-5.4"` 这样的 `provider:model` 键仅适用于该特定模型，并合并在任何匹配的提供商级别配置文件之上。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -182,7 +182,7 @@ result = agent.invoke(
 )
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/75459b47-934f-45bd-8d85-79cdffbfc1b4/r)
+> [卡][View example trace](https://smith.langchain.com/public/347d9f96-2010-47dd-b08f-44a39818eb21/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

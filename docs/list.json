@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-04T17:31:24.761Z",
+  "fetchedAt": "2026-12-05T17:35:42.599Z",
   "method": "llms-full-split",
   "sources": {
     "llmsTxt": "https://docs.langchain.com/llms.txt",
     "llmsFull": "https://docs.langchain.com/llms-full.txt"
   },
   "tocLinks": 17,
-  "ok": 1847,
+  "ok": 1848,
   "failed": 0,
   "tracks": {
     "api-reference": {
@@ -19,7 +19,7 @@
     },
     "langsmith": {
       "name": "LangSmith",
-      "count": 567
+      "count": 568
     },
     "agent-server-api": {
       "name": "Agent Server API",
@@ -1380,7 +1380,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "agent-server-changelog",
-      "bytes": 230737
+      "bytes": 232172
     },
     {
       "rel": "langsmith/agent-server-distributed-tracing.md",
@@ -1443,7 +1443,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "annotate-code",
-      "bytes": 29633
+      "bytes": 30506
     },
     {
       "rel": "langsmith/annotate-traces-inline.md",
@@ -1488,7 +1488,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "api-ref-control-plane",
-      "bytes": 12070
+      "bytes": 12340
     },
     {
       "rel": "langsmith/application-structure.md",
@@ -2064,7 +2064,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "configure-iam-auth",
-      "bytes": 9389
+      "bytes": 9465
     },
     {
       "rel": "langsmith/configure-input-output-preview.md",
@@ -3306,7 +3306,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "harbor-integrations",
-      "bytes": 18157
+      "bytes": 18708
     },
     {
       "rel": "langsmith/human-in-the-loop-time-travel.md",
@@ -5889,7 +5889,16 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-hosted-changelog",
-      "bytes": 549046
+      "bytes": 549063
+    },
+    {
+      "rel": "langsmith/self-hosted-deployment-identities.md",
+      "title": "Configure per-deployment identities and SecretProviderClasses",
+      "url": "https://docs.langchain.com/langsmith/self-hosted-deployment-identities",
+      "track": "langsmith",
+      "trackName": "LangSmith",
+      "group": "self-hosted-deployment-identities",
+      "bytes": 14794
     },
     {
       "rel": "langsmith/self-hosted-deployment-namespaces.md",
@@ -5916,7 +5925,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-hosted-platform-features",
-      "bytes": 10789
+      "bytes": 10969
     },
     {
       "rel": "langsmith/semantic-search.md",
@@ -12864,7 +12873,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "use-remote-graph",
-      "bytes": 12548
+      "bytes": 12550
     },
     {
       "rel": "langsmith/use-studio.md",
@@ -13386,7 +13395,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "deepagents",
-      "bytes": 14280
+      "bytes": 14281
     },
     {
       "rel": "oss/javascript/deepagents/sandboxes.md",
@@ -13449,7 +13458,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "integrations",
-      "bytes": 46110
+      "bytes": 46112
     },
     {
       "rel": "oss/javascript/integrations/chat/azure.md",
@@ -14160,7 +14169,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "langchain",
-      "bytes": 19458
+      "bytes": 19457
     },
     {
       "rel": "oss/javascript/langchain/multi-agent/handoffs-customer-support.md",
@@ -14574,7 +14583,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "langgraph",
-      "bytes": 45478
+      "bytes": 45907
     },
     {
       "rel": "oss/javascript/langgraph/local-server.md",
@@ -14754,7 +14763,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "migrate",
-      "bytes": 26676
+      "bytes": 26667
     },
     {
       "rel": "oss/javascript/migrate/langgraph-v1.md",

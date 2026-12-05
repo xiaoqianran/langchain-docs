@@ -32,7 +32,7 @@ make install
 make dev
 ```
 
-这将在 `http://localhost:3000` 启动一个具有热重载的开发服务器。在 `src/` 中编辑文件并立即查看更改。> [!提示]
+这会在 `http://localhost:3000` 启动一个热重载的开发服务器。在 `src/` 中编辑文件并立即查看更改。> [!提示]
 >
 > **使用人工智能编码代理？**
 >
@@ -51,33 +51,38 @@ make dev
 >
 > * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下项目范围；仅当我要求全局访问时才使用`--scope user`）。
 > * Codex CLI：`codex mcp add` 以及每个服务器 URL。
-> * 光标、Deep Agents 代码、VS 代码或反重力：使用该页面上为我的客户显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
+> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 > * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 >
 > 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。> * 安装 [LangChain Skills](https://github.com/langchain-ai/langchain-skills) 以提高代理在 LangChain 生态系统任务上的性能，然后单击此页面右上角的 **复制页面** 按钮，并将原始内容粘贴到您的代理中，以使其自动设置您的环境。
 >
-> 安装LangChain技巧
+> 安装LangChain技能
 >
-> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph 和 Deep Agents 任务。
+> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
 >
-> 使用 [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) 中的代理技能安装程序：
+> 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
+>
+> 更喜欢该插件。它将技能与 LangChain 文档和 API 参考 MCP 服务器捆绑在一起：
+>
+> * 克劳德代码：运行`claude plugin install langchain-skills --marketplace langchain-ai/langchain-skills`。在 v2.1.292 之前的 Claude Code 版本上，在会话中运行 `/plugin marketplace add langchain-ai/langchain-skills`，然后运行 ​​`/plugin install langchain-skills@langchain-skills`。
+> * Codex：运行`codex plugin marketplace add langchain-ai/langchain-skills`，然后运行`codex plugin add langchain-skills@langchain-skills`。
+> * Deep Agents 代码：运行`dcode plugin marketplace add langchain-ai/langchain-skills`，然后运行`dcode plugin install langchain-skills@langchain-skills`。
+>
+> 对于支持代理技能的任何其他代理，仅安装技能：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >   npx skills add langchain-ai/langchain-skills --skill '*' --yes
 >   ```
 >
-> 如果我要求全局安装，请使用：
->
-> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
->   npx skills add langchain-ai/langchain-skills --skill '*' --yes --global
->   ```
->
-> 检测我正在使用哪个代理或编辑器。如果我使用 Claude Code 并且更喜欢插件路径，请按照该存储库自述文件中的市场安装（`/plugin marketplace add` 然后`/plugin install`）。不要发明备用技能包名称或安装 URL。安装后，确认代理可以使用该技能。
+> 如果我要求全局安装，请添加`--global`。如果我已经拥有已弃用的 `langsmith-skills` 存储库中的技能，请首先按照存储库自述文件中的迁移步骤删除它们。
+>> 不要发明备用技能包名称或安装 URL。安装后，告诉我启动新的代理会话，然后确认技能可用。
 > * 该存储库在 `.agents/skills/` 中提供了自己的创作技能，涵盖页面创建、导航放置和重定向。大多数代理直接读取该路径。对于 Claude Code，运行 `make skills` 来链接它们。
 
 > [!提示]
 >
-> 如果您的本地预览出现问题，请尝试运行 `mint update` 以确保您使用的是最新的 Mintlify 版本。> [手风琴] 先决条件
+> 如果您的本地预览出现问题，请尝试运行 `mint update` 以确保您使用的是最新的 Mintlify 版本。
+
+> [手风琴] 先决条件
 >
 > **推荐：**运行 `mise trust && mise install` 一次获取每个固定版本。 `.mise.toml` 是工具链的规范引脚，其安装后挂钩连接了预提交和预推送挂钩。
 >
@@ -94,13 +99,11 @@ make dev
 > * [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli) - `npm install -g markdownlint-cli`
 > * [Mintlify MDX VSCode extension](https://www.mintlify.com/blog/mdx-vscode-extension)
 
-## 编辑文档
-
-> [手风琴] GitHub 上的快速编辑
+## 编辑文档> [手风琴] GitHub 上的快速编辑
 >
 > 对于拼写错误或小的更改，直接在 GitHub 上编辑，无需本地设置：
 >
-> 1. 单击任意页面底部的 **在 GitHub 上编辑此页面**。
+> 1. 单击任意页面底部的**在 GitHub 上编辑此页面**。
 > 2. 分叉到您的个人账户。
 > 3. 在 GitHub 的 Web 编辑器中进行更改。
 > 4. 创建拉取请求。
@@ -115,7 +118,9 @@ make dev
 
 > [!注意]
 >
-> 所有拉取请求必须链接到维护者批准解决方案的问题或讨论。请参阅我们的[pull request requirements](/oss/python/contributing/overview#pull-request-requirements)。> [accordion] 创建可共享的预览版本（仅限LangChain团队）
+> 所有拉取请求必须链接到维护者批准解决方案的问题或讨论。请参阅我们的[pull request requirements](/oss/python/contributing/overview#pull-request-requirements)。
+
+> [accordion] 创建可共享的预览版本（仅限LangChain团队）
 >
 > 当您创建或更新 PR 时，会自动生成 [preview branch/ID](https://github.com/langchain-ai/docs/actions/workflows/create-preview-branch.yml)。将在带有 ID 的 PR 上留下评论。
 >
@@ -126,9 +131,7 @@ make dev
 >
 > 要使用最新更改重新部署，请单击仪表板上的 **重新部署**。
 
-### 运行质量检查
-
-在提交更改之前，请确保您的代码通过格式和 linting 检查：
+### 运行质量检查在提交更改之前，请确保您的代码通过格式和 linting 检查：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Check broken links and anchors
@@ -167,9 +170,11 @@ make test
 
 > [卡][Reference](#reference)
 >
-> API 的技术描述和实施细节。> [卡][Tutorials](#tutorials)
+> API 的技术描述和实施细节。
+
+> [卡][Tutorials](#tutorials)
 >
-> 指导用户通过实践活动建立理解的课程。
+> 指导用户通过实践活动来建立理解的课程。
 
 > [!注意]
 >
@@ -177,9 +182,7 @@ make test
 
 ### 操作指南
 
-操作指南是面向任务的说明，为那些知道自己想要完成什么任务的用户提供指导。操作指南的示例位于 [LangChain](/oss/python/langchain/overview) 和 [LangGraph](/oss/python/langgraph/overview) 选项卡上。
-
-> [手风琴] 特点
+操作指南是面向任务的说明，为那些知道自己想要完成什么任务的用户提供指导。操作指南的示例位于 [LangChain](/oss/python/langchain/overview) 和 [LangGraph](/oss/python/langgraph/overview) 选项卡上。> [手风琴] 特点
 >
 > * **以任务为中心**：专注于特定任务或问题
 > * **逐步**：将任务分解为更小的步骤
@@ -200,7 +203,9 @@ make test
 
 ### 概念指南
 
-概念指南抽象地涵盖了核心概念，提供了深刻的理解。> [手风琴] 特点
+概念指南抽象地涵盖了核心概念，提供了深刻的理解。
+
+> [手风琴] 特点
 >
 > * **以理解为中心**：解释事物为何如此运作
 > * **广阔的视角**：比其他类型更高、更宽的视野
@@ -213,9 +218,7 @@ make test
 > * 提供功能使用不一定需要的补充信息
 > * 可以使用类比和参考替代方案
 > * 避免混入过多参考内容
-> * 链接到相关教程和操作指南
-
-> [手风琴] 示例
+> * 链接到相关教程和操作指南> [手风琴] 示例
 >
 > * [Memory](/oss/python/concepts/memory)
 > * [Context](/oss/python/concepts/context)
@@ -234,17 +237,17 @@ make test
 
 * 描述存在的内容（所有参数、选项、返回值）
 * 全面、结构化，方便查找
-* 作为技术细节的权威来源> [手风琴] 贡献参考文献
+* 作为技术细节的权威来源
+
+> [手风琴] 贡献参考文献
 >
-> [reference.langchain.com](https://reference.langchain.com/python/) 处生成的 API 参考是在此存储库外部构建和部署的。要报告错误、丢失的包或损坏的页面，[open a reference documentation issue](https://github.com/langchain-ai/docs/issues/new?template=04-reference-docs.yml)。
+> [reference.langchain.com](https://reference.langchain.com/python/) 处生成的 API 参考是在此存储库之外构建和部署的。要报告错误、丢失的包或损坏的页面，[open a reference documentation issue](https://github.com/langchain-ai/docs/issues/new?template=04-reference-docs.yml)。
 
 > [手风琴] LangChain 参考最佳实践
 >
 > * **保持一致**；遵循特定于提供商的文档的现有模式
 > * 包括基本用法（代码片段）和常见的边缘情况/故障模式
-> * 当功能需要特定版本时请注意
-
-> [手风琴] 何时创建新的参考文档
+> * 当功能需要特定版本时请注意> [手风琴] 何时创建新的参考文档
 >
 > * 满足 [hosted-guide eligibility criteria](/oss/python/contributing/publish-langchain#eligibility-for-hosted-guides) 要求的新集成（每月下载量或精选次数超过 50,000 次）
 > * 复杂的配置选项需要详细解释
@@ -253,21 +256,21 @@ make test
 
 ### 教程
 
-教程是较长的分步指南，以自身为基础，引导用户通过特定的实践活动来建立理解。教程通常可以在 [Learn](/oss/python/learn) 选项卡上找到。> [!注意]
+教程是较长的分步指南，以自身为基础，引导用户通过特定的实践活动来建立理解。教程通常可以在 [Learn](/oss/python/learn) 选项卡上找到。
+
+> [!注意]
 >
-> 如果没有迫切需要，我们通常不会合并来自外部贡献者的新教程。如果您认为文档中缺少某个主题或未充分涵盖某个主题，请[open a new issue](https://github.com/langchain-ai/docs/issues)。
+> 如果没有迫切需要，我们通常不会合并来自外部贡献者的新教程。如果您觉得文档中缺少某个主题或未充分涵盖某个主题，请[open a new issue](https://github.com/langchain-ai/docs/issues)。
 
 > [手风琴] 特点
 >
 > * **实用**：注重实践活动以建立理解。
 > * **逐步**：将活动分解为更小的步骤。
 > * **动手**：提供连续的、可工作的代码片段。
-> * **补充**：提供功能使用不一定需要的附加上下文和信息。
-
-> [手风琴] 小贴士
+> * **补充**：提供功能使用不一定需要的附加上下文和信息。> [手风琴] 小贴士
 >
 > * 如果用户按顺序执行步骤，代码片段应该是连续的并且可以工作。
-> * 提供活动的一些背景信息，但链接到相关概念指南和参考以获取更详细的信息。
+> * 提供一些活动背景，但链接到相关概念指南和参考以获取更详细的信息。
 
 > [手风琴] 示例
 >
@@ -282,7 +285,9 @@ make test
 
 ### Mintlify 组件
 
-使用 [Mintlify components](https://mintlify.com/docs/text) 增强可读性：> [选项卡] 标注
+使用 [Mintlify components](https://mintlify.com/docs/text) 增强可读性：
+
+> [选项卡] 标注
 >
 > * `<Note>` 获取有用的补充信息
 > * `<Warning>` 重要注意事项和重大变更
@@ -294,18 +299,16 @@ make test
 >
 > * `<Steps>` 了解顺序过程的概述。 **不适用于**长的步骤或教程列表。
 > * `<Tabs>` 适用于特定于平台的内容。
-> * `<AccordionGroup>` 和 `<Accordion>` 用于默认可折叠的必备信息（例如完整的代码示例）。
-> * `<CardGroup>` 和 `<Card>` 用于突出显示内容。
-
-> [选项卡] 代码
+> * `<AccordionGroup>` 和 `<Accordion>` 用于默认情况下可折叠的必备信息（例如完整的代码示例）。
+> * `<CardGroup>` 和 `<Card>` 用于突出显示内容。> [选项卡] 代码
 >
 > * `<CodeGroup>` 用于多种语言示例。
-> * 始终在代码块上指定语言标签（例如，` ⟦T8⟧javascript`）。
+> * 始终在代码块上指定语言标签（例如，` ⟦T7⟧javascript`）。
 > * 代码块的标题（例如 `Success`、`Error Response`）
 
 ### 美人鱼图
 
-添加美人鱼图时，请使用 LangChain 品牌调色板进行节点样式设置。从任何现有图表复制`classDef`行，或使用[⟦T48⟧](https://github.com/langchain-ai/docs/blob/main/AGENTS.md#mermaid-diagram-styling)中的参考表。
+添加美人鱼图时，请使用 LangChain 品牌调色板进行节点样式设置。从任何现有图表复制`classDef`行，或使用[⟦T54⟧](https://github.com/langchain-ai/docs/blob/main/AGENTS.md#mermaid-diagram-styling)中的参考表。
 
 |角色 |填写 |行程|文字|
 | - | - | - | - |
@@ -314,7 +317,9 @@ make test
 |决定| `#FDF3FF` | `#7E65AE` | `#504B5F` |
 |输出| `#EBD0F0` | `#885270` | `#441E33` |
 |警报 | `#F8E8E6` | `#B27D75` | `#634643` |
-|中立 | `#F2FAFF` | `#40668D` | `#2F4B68` |请勿使用 Tailwind 默认值、Material Design 颜色或其他非品牌调色板。
+|中立 | `#F2FAFF` | `#40668D` | `#2F4B68` |
+
+请勿使用 Tailwind 默认值、Material Design 颜色或其他非品牌调色板。
 
 ### 页面结构
 
@@ -341,9 +346,7 @@ JavaScript/TypeScript-specific content. In real docs, the preceding backslash (b
 :::
 
 Content for both languages (not wrapped)
-```
-
-这将在`/oss/python/concepts/foo.mdx`和`/oss/javascript/concepts/foo.mdx`生成两个输出（每种语言一个）。每个输出的页面都需要添加到 `/src/docs.json` 文件中才能包含在导航中。
+```这将在`/oss/python/concepts/foo.mdx`和`/oss/javascript/concepts/foo.mdx`生成两个输出（每种语言一个）。每个输出的页面都需要添加到 `/src/docs.json` 文件中才能包含在导航中。
 
 > [!注意]
 >
@@ -353,15 +356,15 @@ Content for both languages (not wrapped)
 
 ## 质量标准
 
-### 一般准则> [手风琴] 避免重复
+### 一般准则
+
+> [手风琴] 避免重复
 >
 > 涵盖相同材料的多个页面难以维护并导致混乱。每个概念或功能应该只有一个规范页面。链接到其他指南而不是重新解释。
 
 > [手风琴] 链接频繁
 >
-> 文档部分并非凭空存在。经常链接到其他部分，让用户了解不熟悉的主题。这包括链接到 API 参考和概念部分。
-
-> [手风琴] 简洁
+> 文档部分并非凭空存在。经常链接到其他部分，让用户了解不熟悉的主题。这包括链接到 API 参考和概念部分。> [手风琴] 简洁
 >
 > 采取“少即是多”的方法。如果存在具有良好解释的另一个部分，请链接到它而不是重新解释，除非您的内容提出了新的角度。
 
@@ -385,13 +388,13 @@ Content for both languages (not wrapped)
 See @[`ChatAnthropic`] for all configuration options.
 
 The @[`bind_tools`][ChatAnthropic.bind_tools] method accepts...
-```构建管道根据当前语言范围（Python 或 JavaScript）将它们转换为正确的 Markdown 链接。例如，`@[ChatAnthropic]` 成为 Python 或 JS API 参考页面的链接，具体取决于正在构建的文档版本，**但前提是 `link_map.py` 文件中存在条目！** 有关详细信息，请参阅下文。
+```
 
-> [手风琴] 自动链接如何工作
+构建管道根据当前语言范围（Python 或 JavaScript）将它们转换为正确的 Markdown 链接。例如，`@[ChatAnthropic]` 成为 Python 或 JS API 参考页面的链接，具体取决于正在构建的文档版本，**但前提是 `link_map.py` 文件中存在条目！** 有关详细信息，请参阅下文。> [手风琴] 自动链接如何工作
 >
-> `@[]` 语法由[⟦T74⟧](https://github.com/langchain-ai/docs/blob/main/pipeline/preprocessors/handle_auto_links.py) 处理。它在 [⟦T75⟧](https://github.com/langchain-ai/docs/blob/main/pipeline/preprocessors/link_map.py) 中查找链接键，其中包含 Python 和 JavaScript 范围的字典映射。
+> `@[]` 语法由[⟦T80⟧](https://github.com/langchain-ai/docs/blob/main/pipeline/preprocessors/handle_auto_links.py) 处理。它在 [⟦T81⟧](https://github.com/langchain-ai/docs/blob/main/pipeline/preprocessors/link_map.py) 中查找链接键，其中包含 Python 和 JavaScript 范围的字典映射。
 >
-> **支持的格式：**
+> **Supported formats:**
 >
 > |语法 |结果 |
 > | - | - |
@@ -400,20 +403,19 @@ The @[`bind_tools`][ChatAnthropic.bind_tools] method accepts...
 > | `@[text][ChatAnthropic]` |以“text”为文本、以`ChatAnthropic`为链接映射中的键的链接 |
 > | `\@[ChatAnthropic]` |转义：呈现为文字 `@[ChatAnthropic]`（无链接 – 此页面上正在使用什么！） |
 >
-> **添加新链接：**
+> **Adding new links:**
 >
-> 如果在地图中找不到链接，它将在输出中保持不变。要添加新的自动链接：
+> 如果在地图中找不到链接，它将在输出中保持不变。 To add a new autolink:
 >
-> 1.打开`pipeline/preprocessors/link_map.py`
-> 2. 在`LINK_MAPS`中的适当范围（`python`或`js`）添加条目> 3. key是`@[key]`或`@[text][key]`中使用的链接名称，value是相对于引用主机的路径
+> 1. Open `pipeline/preprocessors/link_map.py`
+> 2. 将条目添加到`LINK_MAPS`中的适当范围（`python`或`js`）
+> 3. key是`@[key]`或`@[text][key]`中使用的链接名称，value是相对于引用主机的路径
 
 **从 API 参考存根到 OSS 文档：**
 
-已发布的 Python API 参考中的交叉链接和深度锚点是在此存储库之外生成的。如果从 reference.langchain.com 到 docs.langchain.com 的链接错误或过时，请使用 [open an issue](https://github.com/langchain-ai/docs/issues/new?template=04-reference-docs.yml) 以及源 URL 和目标 URL。
+已发布的 Python API 参考中的交叉链接和深度锚点是在此存储库之外生成的。如果从 Reference.langchain.com 到 docs.langchain.com 的链接错误或过时，请使用 [open an issue](https://github.com/langchain-ai/docs/issues/new?template=04-reference-docs.yml) 以及源 URL 和目标 URL。
 
-### 本地化
-
-如果两个 SDK 中都存在某个功能，请为 [Python and JavaScript/TypeScript together](#co-locate-python-and-javascript%2Ftypescript-content) 记录该功能。如果仅支持一种语言，请确保该功能及其引用仅对该语言可见。
+### Localization如果两个 SDK 中都存在某个功能，请为 [Python and JavaScript/TypeScript together](#co-locate-python-and-javascript%2Ftypescript-content) 记录该功能。如果仅支持一种语言，请确保该功能及其引用仅对该语言可见。
 
 ### 代码内文档
 

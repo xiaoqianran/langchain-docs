@@ -18,7 +18,7 @@ Deployments use the newest `stable` version by default and are automatically upd
 
 ## v0.20
 
-Latest version: `0.20.0rc3`
+Latest version: `0.20.0rc5`
 
 This minor line is still a release candidate. The last stable release is `0.19.3`.
 
@@ -40,6 +40,7 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Crons accept the `tools` and `lifecycle` stream modes, and `GET /info` reports `flags.cron_stream_lifecycle`.
 * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 * Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
+* Adds a `run_status` event to the thread stream (`lifecycle` and `run_modes` modes) for every run status change, keeps streaming to live subscribers when Redis reaches its memory limit, and fixes `langgraph dev` thread streams sometimes dropping an event.
 
 #### Fixes
 
@@ -61,6 +62,8 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Mitigates run-creation lock timeouts caused by large thread GIN pending lists with opt-in background cleanup (`LS_GIN_CLEANUP_ENABLED`).
 * Keeps a long thread history read from holding up other requests and running streams on the same server.
 * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
+* Fixes thread values and status after a state update that forks from a past checkpoint or updates a subgraph, which stored the forked-from or subgraph state on the thread.
+* Fixes thread history paging with `before` when `before` is a checkpoint config, which returned the newest checkpoints again on the in-memory runtime and failed with a 500 on the Postgres runtime's Python checkpointer.
 
 #### Security
 
@@ -81,6 +84,26 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Drops support for langgraph versions older than 1.2.6, which fixes nested subgraph checkpoints being saved under the parent's namespace.
 
 > [accordion] v0.20 releases
+>
+> **2026-12-04**
+>
+> ## v0.20.0rc5
+>
+> ### New Features
+>
+> * Adds a `run_status` event to the thread stream (`lifecycle` and `run_modes` modes) for every run status change, keeps streaming to live subscribers when Redis reaches its memory limit, and fixes `langgraph dev` thread streams sometimes dropping an event.
+>
+> ### Fixes
+>
+> * Fixes thread history paging with `before` when `before` is a checkpoint config, which returned the newest checkpoints again on the in-memory runtime and failed with a 500 on the Postgres runtime's Python checkpointer.
+>
+> **2026-12-04**
+>
+> ## v0.20.0rc4
+>
+> ### Fixes
+>
+> * Fixes thread values and status after a state update that forks from a past checkpoint or updates a subgraph, which stored the forked-from or subgraph state on the thread.
 >
 > **2026-12-02**
 >

@@ -40,7 +40,7 @@ Python 3.11 或更高版本。
 
 ## 选择你的路径
 
-从 [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview) 开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 工具时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。> [选项卡] 托管 Deep Agents
+从[Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 工具时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。> [选项卡] 托管 Deep Agents
 >
 >> [!注意]
 >>
@@ -617,7 +617,7 @@ Python 3.11 或更高版本。
 >
 > agent = define_deep_agent(
 >     name="content-builder",
->     model="anthropic:claude-sonnet-4-5-20250929",
+>     model="anthropic:claude-sonnet-5-5",
 >     tools=[generate_cover, generate_social_image],
 >     subagents=[researcher],
 > )

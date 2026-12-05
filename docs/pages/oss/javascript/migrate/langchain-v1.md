@@ -111,7 +111,7 @@ import { createReactAgent } from "@langchain/langgraph/prebuilts";
 const agent = createReactAgent({
   model,
   tools,
-  prompt: new SystemMessage(content: "You are a helpful assistant."), // [!code highlight]
+  prompt: new SystemMessage("You are a helpful assistant."), // [!code highlight]
 });
 ```
 

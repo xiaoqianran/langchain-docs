@@ -31,7 +31,7 @@
 
 ### 从检索到 RAG
 
-检索允许法学硕士在运行时访问相关上下文。但大多数现实世界的应用程序更进一步：它们**将检索与生成集成**以生成接地气的、上下文感知的答案。
+检索允许法学硕士在运行时访问相关上下文。但大多数现实世界的应用程序更进一步：它们**将检索与生成集成**以生成接地的、上下文感知的答案。
 
 这是**检索增强生成（RAG）**背后的核心思想。检索管道成为将搜索与生成相结合的更广泛系统的基础。
 
@@ -73,7 +73,7 @@ flowchart TB
 
 > [卡][Document loaders](/oss/javascript/integrations/document_loaders)
 >
-> 从外部源（Google Drive、Slack、Notion 等）提取数据，返回标准化的 [⟦T6⟧](https://reference.langchain.com/javascript/langchain-core/documents/Document) 对象。> [卡][Embedding models](/oss/javascript/integrations/embeddings)
+> 从外部源（Google Drive、Slack、Notion 等）获取数据，返回标准化的 [⟦T6⟧](https://reference.langchain.com/javascript/langchain-core/documents/Document) 对象。> [卡][Embedding models](/oss/javascript/integrations/embeddings)
 >
 > 嵌入模型将文本转换为数字向量，以便具有相似含义的文本在该向量空间中紧密结合在一起。
 
@@ -91,7 +91,7 @@ flowchart TB
 
 ## RAG 架构
 
-RAG 可以通过多种方式实施，具体取决于系统的需求。我们在下面的部分中概述了每种类型。|建筑|描述 |控制|灵活性 |延迟|示例用例 |
+RAG 可以通过多种方式实施，具体取决于您的系统需求。我们在下面的部分中概述了每种类型。|建筑|描述 |控制|灵活性 |延迟 |示例用例 |
 | - | - | - | - | - | - |
 | **2 步 RAG** |检索总是发生在生成之前。简单且可预测 | ✅ 高 | ❌低| ⚡ 快|常见问题解答、文档机器人 |
 | **代理RAG** |由 LLM 支持的代理决定在推理过程中“何时”和“如何”检索 | ❌低| ✅ 高 | ⏳ 变量 |可以使用多种工具的研究助理 |
@@ -230,7 +230,7 @@ Your answers should be clear, concise, and technically accurate.
 const tools = [fetchDocumentation];
 
 const agent = createAgent({
-  model: "claude-sonnet-4-6"
+  model: "claude-sonnet-4-6",
   tools,  // [!code highlight]
   systemPrompt,  // [!code highlight]
   name: "Agentic RAG",

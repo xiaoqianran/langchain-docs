@@ -376,7 +376,7 @@ const transferToSales = tool(
 > // 6. Build the graph
 > const builder = new StateGraph(MultiAgentState)
 >   .addNode("sales_agent", callSalesAgent)
->   .addNode("support_agent", callSupportAgent);
+>   .addNode("support_agent", callSupportAgent)
 >   // Start with conditional routing based on initial activeAgent
 >   .addConditionalEdges(START, routeInitial, [
 >     "sales_agent",

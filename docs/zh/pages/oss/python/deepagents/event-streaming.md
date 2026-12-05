@@ -32,7 +32,7 @@ for subagent in stream.subagents:
     subagent_names.append(subagent.name)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/cb99e8da-078c-4f7f-935f-cfee3499714d/r)
+> [卡][View example trace](https://smith.langchain.com/public/2ad4d97a-41c6-4391-9ee8-9828111bf02a/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -76,7 +76,7 @@ for subagent in stream.subagents:
         print(f"{subagent.name}: failed")
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/932aef21-4019-4767-9632-246873501b39/r)
+> [卡][View example trace](https://smith.langchain.com/public/76c89066-4b57-4288-adb0-f10983c7583d/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -97,7 +97,7 @@ for subagent in stream.subagents:
         print(f"[{subagent.name}]", message.text)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/64198e44-f030-46ae-9cfc-a469b038ac89/r)
+> [卡][View example trace](https://smith.langchain.com/public/8ea3e22d-ee46-4acd-82ca-b55b57ef8881/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -124,7 +124,7 @@ for subagent in stream.subagents:
             print(call.error)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/09b3ae28-a609-4281-af99-c66f8b27a579/r)
+> [卡][View example trace](https://smith.langchain.com/public/d65072b7-39c2-4605-a330-f3b0045413ab/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -150,7 +150,7 @@ for subagent in stream.subagents:
     subagent_names.append(subagent.name)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/126270dd-d295-4081-87a5-6a73d795f3d7/r)
+> [卡][View example trace](https://smith.langchain.com/public/1012b660-dd0e-4a39-a9c6-ae9328e1a9d1/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -190,7 +190,7 @@ for name, item in stream.interleave("messages", "subagents"):
             print(f"[{item.name}]", message.text)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/c640cc12-1348-4743-84f7-987613a000dc/r)
+> [卡][View example trace](https://smith.langchain.com/public/302e181f-4726-4449-9478-d2541d419be2/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -217,7 +217,7 @@ for event in stream:
         text_deltas.append(block["text"])
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/6613bc7a-0726-4fd7-bf4a-67c7ebe8664d/r)
+> [卡][View example trace](https://smith.langchain.com/public/8565aeb8-cdcf-493f-aa01-632d228fb6c8/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

@@ -47,7 +47,7 @@ Example scenarios to handle:
 * `Doc Search`：查询您的知识库以获取相关信息
 * `Bug Track`：在跟踪系统中创建或更新问题
 * `Draft Reply`：生成适当的响应，然后路由至人工审核或发送
-* `Human Review`：升级至人工代理以获得批准或处理
+* `Human Review`：升级至人工代理以供批准或处理
 * `Send Reply`：发送邮件回复
 
 > [!提示]
@@ -206,11 +206,15 @@ workflow.addNode("searchDocumentation", searchDocumentation, {
 });
 ```
 
-### 实现电子邮件代理节点将每个工作单元变成一个节点。 Each node reads the shared state, does one piece of work, and returns updates.当下一步取决于结果时，返回包含更新和目的地的`Command`。人工审查仍然是一个节点：它在函数内部调用`interrupt()`，而不是单独的图元。
+> [卡][View example trace](https://smith.langchain.com/public/02b01bdb-2912-418b-b4cc-486ee11e4fba/r)
+>
+> 为此示例打开公共 LangSmith 运行。### 实现电子邮件代理节点
 
-下面的存根显示了电子邮件代理的签名、状态更新和路由。将占位符主体替换为您真正的 LLM 调用和 API 集成。 Put these nodes in the same file as the state from Step 3.
+将每个工作单元变成一个节点。每个节点读取共享状态，执行一项工作，然后返回更新。当下一步取决于结果时，返回包含更新和目的地的`Command`。人工审查仍然是一个节点：它在函数内部调用`interrupt()`，而不是单独的图元。
 
-`read_email`是本演练中的一个穿越。 Keeping it as its own node still gives you a checkpoint before classification and a place to add real MIME parsing later.
+下面的存根显示了电子邮件代理的签名、状态更新和路由。将占位符主体替换为您真正的 LLM 调用和 API 集成。将这些节点放入与步骤 3 中的状态相同的文件中。
+
+`read_email`是本演练中的一个穿越。保留它作为自己的节点仍然可以在分类之前为您提供一个检查点，并在以后添加真正的 MIME 解析。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -330,11 +334,15 @@ const sendReply: GraphNode<typeof EmailAgentState> = async (state) => {
 };
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/68242259-2176-4c91-9df2-e267ce9c1675/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 您现在拥有节点功能。接下来，将它们连接到编译的图中。
 
 ## 步骤 5：将其连接在一起
 
-将节点连接成图表。 Because routing lives inside `Command` nodes, you only need a few fixed edges. Compile with a [checkpointer](/oss/javascript/langgraph/persistence), which is required for `interrupt()` to pause and resume.
+将节点连接成图表。因为路由位于 `Command` 节点内部，所以您只需要一些固定边。使用 [checkpointer](/oss/javascript/langgraph/persistence) 进行编译，这是 `interrupt()` 暂停和恢复所必需的。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { END, MemorySaver, START, StateGraph } from "@langchain/langgraph";
@@ -367,9 +375,9 @@ const app = new StateGraph(EmailAgentState)
   .compile({ checkpointer });
 ```
 
-当 TypeScript 节点返回 `Command` 时，将 `ends` 传递给 `addNode`，以便 LangGraph 知道有效的目的地。
+当 TypeScript 节点返回 `Command` 时，将 `ends` 传递给 `addNode`，以便 LangGraph 知道有效的目的地。### 试试你的代理
 
-### 试试你的代理After the graph is compiled, invoke it with a sample email.使用上面的占位符分类器，这条紧急计费消息被视为高度紧急，因此运行起草回复，点击`interrupt()`，然后您可以练习恢复。 Use the same `thread_id` for the first invoke and the resume invoke.
+编译图表后，使用示例电子邮件调用它。使用上面的占位符分类器，这条紧急计费消息被视为高度紧急，因此运行起草回复，点击`interrupt()`，然后您可以练习恢复。对于第一次调用和恢复调用使用相同的`thread_id`。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command } from "@langchain/langgraph";
@@ -398,50 +406,50 @@ await app.invoke(
 );
 ```
 
-该图在 `interrupt()` 暂停，将状态保存到检查指针，然后等待。 When you resume with `Command(resume=...)`, the `human_review` node re-runs from the start, `interrupt()` returns your resume value, and the graph continues. The `thread_id` keeps this conversation's state together.
+该图在`interrupt()`处暂停，将状态保存到检查指针，然后等待。当您使用 `Command(resume=...)` 恢复时，`human_review` 节点从头开始重新运行，`interrupt()` 返回您的恢复值，并且图表继续。 `thread_id` 将该对话的状态保持在一起。
 
-## Summary and next steps
+## 摘要和后续步骤
 
 ### 关键见解
 
-Building this email agent shows the Graph API way of thinking:
+构建这个电子邮件代理展示了 Graph API 的思维方式：
 
 > [卡][Break into discrete steps](#step-1-map-out-your-workflow-as-discrete-steps)
 >
-> Each node does one thing well. Node boundaries are where the graph checkpoints, so failures and resumes redo less work.
+> 每个节点只做好一件事。节点边界是图检查点的位置，因此故障和恢复重做的工作较少。
 
 > [卡][State is shared memory](#step-3-design-your-state)
 >
-> Store raw data, not formatted text. Different nodes can use the same information in different ways.
+> 存储原始数据，而不是格式化文本。不同的节点可以以不同的方式使用相同的信息。
 
 > [卡][Nodes are functions](#step-4-build-your-nodes)
 >
-> They take state, do work, and return updates. When they route, they return both the update and the next destination with `Command`.
+> 它们获取状态、工作并返回更新。当他们路由时，他们会返回更新和下一个目的地与`Command`。> [卡][Errors are part of the flow](#handle-errors-appropriately)
+>
+> 瞬时故障获取节点重试策略，用户可修复的问题会因 `interrupt()` 暂停，并且意外错误会导致运行失败。
 
-> [卡][Errors are part of the flow](#handle-errors-appropriately)
+> [卡][Human input is first-class](/oss/javascript/langgraph/interrupts)
 >
-> Transient failures get node retry policies, user-fixable problems pause with `interrupt()`, and unexpected errors fail the run.> [卡][Human input is first-class](/oss/javascript/langgraph/interrupts)
->
-> `interrupt()` pauses execution and saves state.恢复时，节点从头开始重新运行，因此请在 `interrupt()` 幂等之前保持工作。
+> `interrupt()` 暂停执行并保存状态。恢复时，节点从头开始重新运行，因此请在 `interrupt()` 幂等之前保持工作。
 
 > [卡][Graph structure stays minimal](#step-5-wire-it-together)
 >
-> You declare essential edges. Nodes that need dynamic routing return `Command`, which keeps control flow explicit and traceable.
+> 您声明必要的优势。需要动态路由的节点返回`Command`，这使得控制流保持明确且可追踪。
 
-### Node granularity trade-offs
+### 节点粒度权衡
 
-Most applications can use the breakdown above. Read this section when you are deciding whether to merge or split nodes.
+大多数应用程序都可以使用上面的细分。当您决定是否合并或拆分节点时，请阅读本节。
 
-LangGraph checkpoints at **node** boundaries. When a run resumes after an interrupt or failure, it restarts from the beginning of the node where execution stopped.较小的节点意味着更频繁的检查点和更少的重复工作。
+**节点**边界处的LangGraph检查点。当运行在中断或失败后恢复时，它将从执行停止的节点的开头重新启动。较小的节点意味着更频繁的检查点和更少的重复工作。
 
-为什么此细分适合电子邮件代理：
-
-* **外部服务的隔离：** 文档搜索和错误跟踪是单独的节点，因此重试的范围仅限于这些 API 调用。
-* **Visibility:** Classification is its own node, so you can inspect the structured result before the next action.
+为什么此细分适合电子邮件代理：* **外部服务的隔离：** 文档搜索和错误跟踪是单独的节点，因此重试的范围仅限于这些 API 调用。
+* **可见性：** 分类是它自己的节点，因此您可以在下一步操作之前检查结构化结果。
 * **不同的失败模式：** LLM 调用、查找和电子邮件发送获得不同的重试策略。
-* **测试：** 较小的节点更容易进行单元测试和重用。Merging `Read Email` and `Classify Intent` into one node is valid. You lose a checkpoint between them and repeat both on failure. For most agents, the observability benefit of separate nodes is worth it.
+* **测试：** 较小的节点更容易进行单元测试和重用。
 
-Caching search results is an application-level choice inside your node functions. LangGraph does not prescribe a cache API for that. More nodes do not necessarily mean slower runs: by default, checkpoints write in the background ([async durability mode](/oss/javascript/langgraph/checkpointers#durability-modes)).
+将`Read Email`和`Classify Intent`合并到一个节点是有效的。你会失去它们之间的一个检查点，并在失败时重复这两个检查点。对于大多数代理来说，单独节点的可观察性优势是值得的。
+
+缓存搜索结果是节点函数内的应用程序级选择。 LangGraph 没有为此规定缓存 API。更多节点并不一定意味着运行速度更慢：默认情况下，检查点在后台写入（[async durability mode](/oss/javascript/langgraph/checkpointers#durability-modes)）。
 
 ### 从这里到哪里去
 
@@ -449,27 +457,25 @@ Caching search results is an application-level choice inside your node functions
 
 > [卡][Build checklist](/oss/javascript/langgraph/use-graph-api)
 >
-> Decision guide for state, control flow, Send, Command, and nodes
+> 状态、控制流、发送、命令和节点的决策指南
 
 > [卡][Define and update state](/oss/javascript/langgraph/graph-api-state)
 >
-> Schemas, reducers, messages, and private channels
+> 模式、减速器、消息和私有通道
 
 > [卡][Control flow](/oss/javascript/langgraph/graph-api-control-flow)
 >
-> Sequences, branches, loops, and recursion limits
-
-> [卡][Send and Command](/oss/javascript/langgraph/graph-api-send-command)
+> 序列、分支、循环和递归限制> [卡][Send and Command](/oss/javascript/langgraph/graph-api-send-command)
 >
-> Map-reduce fan-out and update-and-route in one step
+> 一步完成映射减少扇出和更新及布线
 
 > [卡][Configure nodes](/oss/javascript/langgraph/graph-api-nodes)
 >
-> Retries, timeouts, runtime context, and caching
+> 重试、超时、运行时上下文和缓存
 
 > [卡][Human-in-the-loop patterns](/oss/javascript/langgraph/interrupts)
 >
-> Tool approval, batch approval, and other interrupt patterns
+> 刀具审批、批量审批以及其他中断模式
 
 > [卡][Add memory](/oss/javascript/langgraph/add-memory)
 >
@@ -477,11 +483,13 @@ Caching search results is an application-level choice inside your node functions
 
 > [卡][Fault tolerance](/oss/javascript/langgraph/fault-tolerance)
 >
-> Retries, timeouts, error handlers, and graph defaults
+> 重试、超时、错误处理程序和图表默认值
 
 > [卡][Subgraphs](/oss/javascript/langgraph/use-subgraphs)
 >
-> Nested graphs for complex multi-step operations> [卡][Streaming](/oss/javascript/langgraph/streaming)
+> 用于复杂多步骤操作的嵌套图
+
+> [卡][Streaming](/oss/javascript/langgraph/streaming)
 >
 > 为用户实时更新进度
 

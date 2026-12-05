@@ -6,7 +6,7 @@
 
 配置代理服务器以使用云工作负载身份进行 PostgreSQL 和 Redis 身份验证。
 
-代理服务器可以使用云工作负载身份在运行时生成短期 PostgreSQL 和 Redis 凭据。这将从部署配置中删除静态数据库和缓存密码。连接和池行为保持不变。
+代理服务器可以使用云工作负载身份在运行时生成短期 PostgreSQL 和 Redis 凭据。这将从您的部署配置中删除静态数据库和缓存密码。连接和池行为保持不变。
 
 > [!注意]
 >
@@ -14,9 +14,9 @@
 
 ## 支持的服务
 
-|供应商价值 | PostgreSQL | Redis |凭证来源|
+|供应商价值 | PostgreSQL | Redis |凭证来源 |
 | - | - | - | - |
-| `aws` | Amazon RDS 或 Aurora PostgreSQL | Amazon ElastiCache 预配置缓存集群或复制组 | AWS SDK默认凭证链|
+| `aws` | Amazon RDS 或 Aurora PostgreSQL | Amazon ElastiCache 预置缓存集群或复制组 | AWS SDK默认凭证链|
 | `azure` | Azure Database for PostgreSQL 灵活服务器 | Azure 托管 Redis 或 Azure Redis 缓存 |微软 Entra `DefaultAzureCredential` |
 | `gcp` | PostgreSQL 的云 SQL | Redis 集群的内存存储 | Google 应用程序默认凭据 (ADC) |
 
@@ -153,10 +153,11 @@ queue:
 * [Self-host standalone servers](/langsmith/deploy-standalone-server)
 * [Self-hosted Agent Server environment variables](/langsmith/env-var-self-hosted)
 * [Self-hosted platform features](/langsmith/self-hosted-platform-features)
+* [Per-deployment identities](/langsmith/self-hosted-deployment-identities)
 * [Configure Agent Server for scale](/langsmith/agent-server-scale)
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/configure-iam-auth.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

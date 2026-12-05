@@ -272,9 +272,9 @@ for chunk in agent.stream(
 
 ## 检查图节点
 
-`create_deep_agent` 返回已编译的 LangGraph 图。
+`create_deep_agent` 返回编译后的 LangGraph 图。
 
-使用 `stream_mode="updates"`，每个块都由节点名称作为键控，因此您需要这些名称来过滤或渲染进度。
+使用`stream_mode="updates"`，每个块都由节点名称作为键控，因此您需要这些名称来过滤或渲染进度。
 
 当您不需要原始更新密钥时，首选[event streaming](/oss/python/deepagents/event-streaming)。
 
@@ -291,7 +291,7 @@ print(list(agent.get_graph().nodes))
 
 每个深度代理都包含核心循环节点`model`和`tools`。实现 `before_agent`、`before_model`、`after_model` 或 `after_agent` 挂钩的中间件会添加名为 `{MiddlewareName}.{hook}` 的节点，例如 `PatchToolCallsMiddleware.before_agent`。
 
-确切的设置取决于线束的中间件和您的配置所附加的。
+确切的设置取决于线束和您的配置所附加的中间件。
 
 对于根据这些相同键进行过滤的LangChain代理进度流，请参阅[Agent progress](/oss/python/langchain/streaming#agent-progress)。
 
@@ -1380,7 +1380,11 @@ for namespace, mode, data in agent.stream(
     print(data)
 ```
 
-LangGraph 1.1 及更高版本还支持统一的 `version="v2"` `StreamPart` dict 格式。参见[Stream output format (v2)](/oss/python/langgraph/streaming#stream-output-format-v2)。本页的Deep Agents示例使用元组格式，与LangGraph当前依赖的LangGraph版本相匹配。
+> [卡][View example trace](https://smith.langchain.com/public/a034e641-1d54-4a33-90e2-77551893e9b6/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
+LangGraph 1.1 及更高版本还支持统一的 `version="v2"` `StreamPart` dict 格式。参见[Stream output format (v2)](/oss/python/langgraph/streaming#stream-output-format-v2)。本页中的Deep Agents示例使用元组格式，与LangGraph当前依赖的LangGraph版本相匹配。
 
 ## 相关
 

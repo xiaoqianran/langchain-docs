@@ -2076,7 +2076,7 @@ Review the [upgrade guide](/langsmith/self-host-upgrades) before upgrading.
 
 * A security fix addresses a Brotli decoder vulnerability (CVE-2026-111497) that compressed responses from user-controlled URLs, such as webhook destinations and custom model endpoints, can trigger.
 
-* Self-hosted deployments using the bundled operator support attaching `ServiceAccount` and `SecretProviderClass` resources through the deployment UI or `extra_manifests` API field, with deployment-update users able to view and edit saved resources in deployment settings, an editor showing the required deployment-resource-name-plus-`-` prefix, and `SecretProviderClass` resources restricted to pod workload identity and documented provider parameters. Enable this default-off feature with Helm `extraManifests.enabled`, and do not include credentials because manifests are stored in plaintext.
+* Self-hosted deployments using the bundled operator support attaching `ServiceAccount` and `SecretProviderClass` resources through the deployment UI or `extra_manifests` API field, with deployment-update users able to view and edit saved resources in deployment settings, an editor showing the required deployment-resource-name-plus-`-` prefix, and `SecretProviderClass` resources restricted to pod workload identity and documented provider parameters. Enable this default-off feature with Helm `config.deployment.extraManifestsEnabled`, and do not include credentials because manifests are stored in plaintext.
 
 * Creating or editing an MCP server with manual OAuth requires an OAuth provider. Failed saves show an inline error and retain entered values, while automatic per-user OAuth continues to work without a provider ID.
 
