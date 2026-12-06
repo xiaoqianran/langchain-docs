@@ -16,7 +16,7 @@
 >
 > 针对 LangChain 代理的 HSM 支持的机密、签名、内存和自动化。
 
-> [卡][AACP](https://github.com/MackayAndrew/aacp-langchain)
+> [卡片] [AACP](https://github.com/MackayAndrew/aacp-langchain)
 >
 > LangChain 多代理工作流程的类型化、经过验证的协调数据包。
 
@@ -24,17 +24,21 @@
 >
 > 在运行之前检查每个代理工具调用是否符合 ACGS 构成规则：阻止的调用被拒绝，审查规则通过中断暂停代理。
 
-> [卡][Abe](https://fjp.flowinfo.co/abe)
+> [卡片][Abe](https://fjp.flowinfo.co/abe)
 >
 > 每次工具调用时都有确定性的 ACT/BLOCK/ESCALATE 门，并具有防篡改的审核记录。本地、免费、开源。
 
-> [卡片] [Abso](https://github.com/lunary-ai/langchain-abso)
+> [卡][Abso](https://github.com/lunary-ai/langchain-abso)
 >
 > 适用于企业工作流程的定制人工智能集成平台。
 
 > [卡][Ace Data Cloud](https://github.com/AceDataCloud/LangChain)
 >
-> 使用 Ace Data Cloud 应用程序凭据和端点默认值进行聊天完成模型集成。> [卡片][AdapterSpotLabelReader](https://adapterspot.com/en/api/langchain/)
+> 使用 Ace Data Cloud 应用程序凭据和端点默认值进行聊天完成模型集成。> [卡][AceMusicToolkit](https://github.com/AceDataCloud/LangChain/tree/main/packages/acemusic)
+>
+> LangChain 用于查找 ACE Music 歌曲任务并可选择通过 Ace Data Cloud 提交新歌曲的工具。
+
+> [卡][AdapterSpotLabelReader](https://adapterspot.com/en/api/langchain/)
 >
 > 从照片中读取电源适配器额定值标签（电压、电流、功率、连接器、极性）并找到适合的电源。
 
@@ -52,23 +56,27 @@
 
 > [卡][AdsCrawlReadTool](https://github.com/AdsCrawl/langchain-adscrawl)
 >
-> LangChain 工具，用于通过 AdsCrawl 的 /html API 以 HTML、Markdown 或文章 JSON 模式获取呈现的公共网页。
+> LangChain 工具，用于通过 AdsCrawl 的 /html API 以 HTML、Markdown 或文章 JSON 模式获取渲染的公共网页。
+
+> [卡][AICheckerHumanizerToolkit](https://aicheckerhumanizer.com/docs/langchain)
+>
+> AI Checker Humanizer 可为人工智能写作评分最多 10,000 个单词，并可在标准、学术、休闲或简洁模式下重写最多 3,000 个单词。
 
 > [卡][Aidress](https://aidress.ai)
 >
-> 发现和信任注册工具，用于在交易前验证对应的人工智能代理。
-
-> [卡][AigifmakerGifGenerator](https://aigifmaker.readthedocs.io/en/latest/integrations/langchain/)
+> 发现和信任注册工具，用于在交易前验证对应的人工智能代理。> [卡][AigifmakerGifGenerator](https://aigifmaker.readthedocs.io/en/latest/integrations/langchain/)
 >
 > 用于 AI GIF Maker API 的文本转 GIF 工具；使用 API 密钥直接根据文本提示生成动画 GIF。
 
 > [卡][AI Stupid Level](https://github.com/StudioPlatforms/aistupidlevel-sdk/blob/main/langchain-python/README.md)
 >
-> OpenAI 兼容路由器，使用您自己的提供商密钥将每个请求发送到在 AI Stupid Level 基准测试中得分最高的任务模型。
+> 与OpenAI兼容的路由器，使用您自己的提供商密钥将每个请求发送到在 AI Stupid Level 基准测试中得分最高的任务模型。
 
 > [卡][Alephant AI](https://github.com/AlephantAI/alephant-python-sdk)
 >
-> 用于成本控制、BYOK 路由和多提供商模型访问的 AI 网关。> [卡][AlexEvidenceVerifier](https://pypi.org/project/langchain-alex/)
+> 用于成本控制、BYOK 路由和多提供商模型访问的 AI 网关。
+
+> [卡][AlexEvidenceVerifier](https://pypi.org/project/langchain-alex/)
 >
 > 根据外部信任锚验证 LangChain 和 LangGraph 工作流程中签名的 ALEX 证据包，因错误而失败。
 
@@ -84,15 +92,13 @@
 >
 > 针对代理商和 RAG 的 AI 评分金融新闻和 SEC Form 4 内幕事件。
 
-> [卡][AlterLabScrapeTool](https://pypi.org/project/langchain-alterlab/)
+> [卡片][AlterLabScrapeTool](https://pypi.org/project/langchain-alterlab/)
 >
 > 具有反机器人处理和 JavaScript 渲染功能的 Web 抓取 API，如 LangChain 工具和文档加载器。
 
 > [卡][Ads4GPTs](https://github.com/ADS4GPTs/ads4gpts)
 >
-> GPT应用程序和AI服务的广告平台。
-
-> [卡][Aerospike](/oss/python/integrations/providers/aerospike)
+> GPT应用程序和AI服务的广告平台。> [卡][Aerospike](/oss/python/integrations/providers/aerospike)
 >
 > 专为提高速度和规模而构建的实时分布式 NoSQL 数据库。
 
@@ -104,15 +110,17 @@
 >
 > 当 Web 步骤被阻止时，以只读方式查找主机声明的代理策略、官方开发人员路径和提供商状态。
 
-> [卡片][Agent Action Capsule](https://github.com/action-state-group/capsule-emit/blob/main/docs/adapters/langchain.md)
+> [卡][Agent Action Capsule](https://github.com/action-state-group/capsule-emit/blob/main/docs/adapters/langchain.md)
 >
-> 针对代理工具调用签署的、可独立验证的操作记录，将计划链接到确认。> [卡][Agent Data Hub](https://github.com/Jona1245/agentdatahub-python#readme)
+> 针对代理工具调用签署的、可独立验证的操作记录，将计划链接到确认。
+
+> [卡][Agent Data Hub](https://github.com/Jona1245/agentdatahub-python#readme)
 >
 > 官方统计、央行汇率、汇率、能源和天气数据的工具，每个答案都有来源和许可。
 
 > [卡][Agent Pulse](https://www.agentspulse.ai/docs/langchain)
 >
-> Agent Pulse 对每个用户、请求和代理运行的LangChain 和LangGraph 中的模型、工具和失败呼叫进行定价，并且预算可以在发送呼叫之前停止呼叫。
+> Agent Pulse 对每个用户、请求和代理运行的 LangChain 和 LangGraph 中的模型、工具和失败呼叫进行定价，并且预算可以在发送呼叫之前停止呼叫。
 
 > [卡][Agent37](https://www.agent37.com/docs/agents-api/langchain)
 >
@@ -120,9 +128,7 @@
 
 > [卡][AgentCommerceToolkit](https://acg.devlab.group/docs/integrations/langchain)
 >
-> 允许代理在设定的支出限额内调用 x402 自托管代理商务网关后面的 API 端点并为其付费的工具。
-
-> [卡][AgentFox](https://useagentfox.com/integrations/langchain)
+> 允许代理在设定的支出限额内调用 x402 自托管代理商务网关后面的 API 端点并为其付费的工具。> [卡片][AgentFox](https://useagentfox.com/integrations/langchain)
 >
 > 用于人工智能代理的开源控制平面：检查LangChain进程中的聊天模型调用和工具调用，通过授权限制工具调用，并保留审计跟踪。
 
@@ -136,11 +142,13 @@
 
 > [卡][Agentic SpendGuard](https://agenticspendguard.dev)
 >
-> 运行时预算门可阻止超出支出限制的 LLM 调用。> [卡][AgenticEmail](https://agenticemail.dev/docs)
+> 运行时预算门可阻止超出支出限制的 LLM 调用。
+
+> [卡][AgenticEmail](https://agenticemail.dev/docs)
 >
 > 适用于 AI 代理的 API 优先电子邮件基础设施，具有可选的端到端加密。
 
-> [卡片][AgentGate](https://useagentgate.com/docs)
+> [卡][AgentGate](https://useagentgate.com/docs)
 >
 > Slack 或 Microsoft Teams 中人工审批背后的 Gate LangChain 工具。
 
@@ -158,9 +166,7 @@
 
 > [卡][AgentLine](https://docs.agentline.cloud)
 >
-> AI 代理的真实电话号码：出站呼叫、入站短信、Webhook 和配置。
-
-> [卡][AgentMail](https://docs.agentmail.to/)
+> AI 代理的真实电话号码：出站呼叫、入站短信、Webhooks 和配置。> [卡][AgentMail](https://docs.agentmail.to/)
 >
 > 适用于 AI 代理的 Inbox-as-API 平台 — 发送、回复、草稿、附件和入站 Webhook。
 
@@ -178,7 +184,9 @@
 
 > [卡][AgentRAM](https://github.com/seanmarkwei/langgraph-agentram)
 >
-> 为 LangChain 和 LangGraph 代理托管长期记忆工具和 BaseStore。> [卡][AgentReaderLoader](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader)
+> 为 LangChain 和 LangGraph 代理托管长期记忆工具和 BaseStore。
+
+> [卡][AgentReaderLoader](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader)
 >
 > AgentReader 是一个付费阅读 API（小型免费层），可将网页和 PDF URL 转换为带有标题、作者和日期元数据的 Markdown 文档。
 
@@ -200,9 +208,7 @@
 
 > [卡][Agent Traffic Lab](https://github.com/wenhua6666668-oss/langchain-agenttrafficlab#automatic-task-time-routing-v03)
 >
-> 自动任务时间路由至可执行的 MCP 和提供商功能，并具有故障重新决策和结果报告功能。
-
-> [卡][AI Identity](https://ai-identity.co/docs)
+> 自动任务时间路由至可执行的 MCP 和提供商功能，并具有故障重新决策和结果报告功能。> [卡][AI Identity](https://ai-identity.co/docs)
 >
 > LangChain 代理的每个代理身份、范围内 API 访问和防篡改审核日志记录。
 
@@ -224,7 +230,9 @@
 
 > [卡][Alibaba Cloud](/oss/python/integrations/providers/alibaba_cloud)
 >
-> 阿里巴巴的云计算和人工智能服务。> [卡][AMUVectorStore](https://github.com/sangaraju1988/amu-pgvector#readme)
+> 阿里巴巴的云计算和人工智能服务。
+
+> [卡][AMUVectorStore](https://github.com/sangaraju1988/amu-pgvector#readme)
 >
 > PostgreSQL + pgvector 存储，其中行级安全门对缓存结果的派生谱系进行检索，而不仅仅是内容标签。
 
@@ -250,9 +258,7 @@
 
 > [卡][Anthropic](/oss/python/integrations/providers/anthropic)
 >
-> Claude 为高级推理和对话建模。
-
-> [卡][any-llm](/oss/python/integrations/providers/anyllm)
+> Claude 为高级推理和对话建模。> [卡][any-llm](/oss/python/integrations/providers/anyllm)
 >
 > OpenAI、Anthropic、Google 和本地型号的统一接口。
 
@@ -266,7 +272,9 @@
 
 > [卡][AperiodicToolkit](https://github.com/aperiodic-io/langchain-aperiodic#readme)
 >
-> Binance、OKX 和 Hyperliquid 永续合约的时间点市场数据。> [卡][Apertis](https://docs.apertis.ai)
+> Binance、OKX 和 Hyperliquid 永续合约的时间点市场数据。
+
+> [卡][Apertis](https://docs.apertis.ai)
 >
 > OpenAI 兼容 API，提供对多个 LLM 的访问。
 
@@ -292,9 +300,7 @@
 
 > [卡][ArcadeDB](https://docs.arcadedb.com)
 >
-> 支持 Cypher、SQL 和 Gremlin 的多模型数据库（图形、文档、键值、时间序列、向量）。
-
-> [卡][Arche](https://pypi.org/project/langchain-arche/)
+> 支持 Cypher、SQL 和 Gremlin 的多模型数据库（图形、文档、键值、时间序列、向量）。> [卡][Arche](https://pypi.org/project/langchain-arche/)
 >
 > 美国上市公司的 SEC EDGAR 财务报表，提交接受的时间点，并使用重放令牌来验证答案。
 
@@ -304,7 +310,9 @@
 
 > [卡][ArcnmToolkit](https://github.com/arcnm/langchain-arcnm#readme)
 >
-> 根据 CAD 文件计算机加工零件和钣金零件的制造成本，每次计算均附有详细的成本表。> [卡][ARO](https://github.com/joy7758/langchain-aro)
+> 根据 CAD 文件计算机加工零件和钣金零件的制造成本，每次计算均附有详细的成本表。
+
+> [卡][ARO](https://github.com/joy7758/langchain-aro)
 >
 > 导出并验证LangChain 运行的可移植执行完整性工件。
 
@@ -330,9 +338,7 @@
 
 > [卡][ATR Guardrail](https://github.com/Agent-Threat-Rule/agent-threat-rules/tree/main/integrations/langchain)
 >
-> 使用代理威胁规则对提示注入、工具中毒和不安全工具调用进行运行时检测。
-
-> [卡][Asqav](https://asqav.com/docs)
+> 使用代理威胁规则对提示注入、工具中毒和不安全工具调用进行运行时检测。> [卡][Asqav](https://asqav.com/docs)
 >
 > 具有审计跟踪、策略执行和合规性的 AI 代理治理。
 
@@ -346,19 +352,21 @@
 
 > [卡][Attenu Guard](https://attenu.io/docs/example-langgraph/)
 >
-> 使用哈希链审核日志执行每个代理工具调用和子代理权限实施。> [卡][Ausca](https://github.com/auscahq/ausca/tree/main/python/langchain-ausca)
+> 使用哈希链审核日志执行每个代理工具调用和子代理权限实施。
+
+> [卡][Ausca](https://github.com/auscahq/ausca/tree/main/python/langchain-ausca)
 >
 > 按次付费 LangChain 超过 x402 的 OCR、分析、转录、浏览器和代理收件箱工具。
 
-> [卡][AutomSearch](https://github.com/automdev/langchain-autom#readme)
+> [卡片][AutomSearch](https://github.com/automdev/langchain-autom#readme)
 >
 > 通过 Autom SERP API 将 Google、Bing、Brave、DuckDuckGo 和 Yahoo 搜索结果作为工具和检索器实时显示。
 
-> [卡][Auxen](https://auxen.ai)
+> [卡片][Auxen](https://auxen.ai)
 >
-> 专用于每个客户的 LLM 端点，具有 OpenAI 兼容 API。
+> 具有OpenAI兼容 API 的专用每客户 LLM 端点。
 
-> [卡][AWS](/oss/python/integrations/providers/aws)
+> [卡片][AWS](/oss/python/integrations/providers/aws)
 >
 > Amazon Web Services 云平台和人工智能服务。
 
@@ -368,17 +376,19 @@
 
 > [卡][AxioRank](https://app.axiorank.com/docs/integrations/langchain)
 >
-> AI 代理的安全网关：通过允许、拒绝和编辑策略来管理工具调用和模型转换。
+> AI 代理的安全网关：通过允许、拒绝和编辑策略来管理工具调用和模型转换。> [卡][Axveritas](https://github.com/axveritasprotocol/axveritas/blob/main/python/README.md)
+>
+> 飞行前检查，在获取之前告知代理 URL 是否被阻止、为空或仅包含 JavaScript，以及经过验证的干净页面文本。工具和装载机。
 
-> [卡片][Azure AI](/oss/python/integrations/providers/azure_ai)
+> [卡][Azure AI](/oss/python/integrations/providers/azure_ai)
 >
 > Microsoft Azure 人工智能和认知服务。
 
-> [卡片][Baidu](https://www.paddleocr.com)
+> [卡][Baidu](https://www.paddleocr.com)
 >
 > 百度的人工智能服务和语言模型。
 
-> [卡片][Baponi](https://baponi.ai/docs/guides/deep-agents)
+> [卡][Baponi](https://baponi.ai/docs/guides/deep-agents)
 >
 > 用于运行人工智能生成的代码的自托管或托管沙箱。
 
@@ -386,13 +396,15 @@
 >
 > ML模型部署和服务平台。
 
-> [卡][Bastion Prompt Protection](https://bastionsoft.com)
+> [卡] [Bastion Prompt Protection](https://bastionsoft.com)
 >
 > LLM 应用程序和代理的本地提示注入和越狱检测。
 
 > [卡][bf16.ai](https://bf16.ai/docs)
 >
-> 开放式 1M 上下文未经审查的 LLM API (`pip install langchain-bf16` / `ChatBF16`)，具有严格的 JSON 工具调用、提示缓存、可流式 HTTP MCP 和零数据保留 (ZDR)。> [卡][BhivedMiddleware](https://bhived.ai/docs/integrations/langchain)
+> 开放式 1M 上下文未经审查的 LLM API (`pip install langchain-bf16` / `ChatBF16`)，具有严格的 JSON 工具调用、提示缓存、可流式 HTTP MCP 和零数据保留 (ZDR)。
+
+> [卡][BhivedMiddleware](https://bhived.ai/docs/integrations/langchain)
 >
 > 在模型调用之前回顾 bhived 网络中的共享课程，并添加工具来写回经过验证的课程。
 
@@ -402,13 +414,15 @@
 
 > [卡][Bidda](https://bidda.com/developers)
 >
-> LangChain 代理的经过来源验证的监管和合规情报。
+> LangChain 代理的经过来源验证的监管和合规情报。> [卡][BilincRecall](https://github.com/ReARCLabs/bilinc-langchain#readme)
+>
+> Bilinc 是 AI 代理的托管内存：通过一个 API 密钥保存和调用代理状态，并为每次写入提供出处、历史记录和回滚。
 
 > [卡][Blopus](https://blopus.ai/docs/)
 >
 > 由自己的爬虫和索引支持的网络搜索和获取 API。
 
-> [卡] [Blindfold](https://docs.blindfold.dev)
+> [卡][Blindfold](https://docs.blindfold.dev)
 >
 > 适用于 AI 应用的 PII 检测和保护，包括链和 RAG 管道。
 
@@ -430,15 +444,15 @@
 
 > [卡][Box](/oss/python/integrations/providers/box)
 >
-> 云内容管理和协作。> [卡][BoxdSandbox](https://github.com/boxd-sh/boxd-langchain#readme)
+> 云内容管理和协作。
+
+> [卡][BoxdSandbox](https://github.com/boxd-sh/boxd-langchain#readme)
 >
-> Deep Agents 沙盒后端，在 boxd 机器中运行代理的命令和文件，这是一个可以休眠和分叉的 Linux microVM。
+> Deep Agents 沙箱后端，在 boxd 机器中运行代理的命令和文件，这是一个可以休眠和分叉的 Linux microVM。
 
 > [卡][Brainiall](https://app.brainiall.com/docs)
 >
-> 具有 LangChain 聊天模型和嵌入集成的 LLM 网关。
-
-> [卡][BrewPageToolkit](https://github.com/kochetkov-ma/langchain-brewpage#readme)
+> 具有 LangChain 聊天模型和嵌入集成的 LLM 网关。> [卡][BrewPageToolkit](https://github.com/kochetkov-ma/langchain-brewpage#readme)
 >
 > 将 HTML、Markdown、JSON、键值存储和文件发布到 BrewPage 并返回可共享 URL 的工具。
 
@@ -472,7 +486,11 @@
 
 > [卡][Cala](https://docs.cala.ai)
 >
-> 经过验证的人工智能代理知识图谱，可返回来源引用的、可追溯的事实。> [卡][CallinToolkit](https://github.com/Callin-io/callin-agents/blob/main/python-langchain/README.md)
+> 经过验证的人工智能代理知识图谱，可返回来源引用的、可追溯的事实。
+
+> [卡][Call402](https://github.com/steadyscrape/call402-wrappers)
+>
+> Call402 是面向 AI 代理（x402、USDC on Base 和 Solana）的按调用付费 API 网关，将 32 个数据工具公开为 LangChain 工具。> [卡][CallinToolkit](https://github.com/Callin-io/callin-agents/blob/main/python-langchain/README.md)
 >
 > Callin.io 使用 AI 语音代理拨打外线电话以实现既定目标，并返回状态、摘要和文字记录。
 
@@ -482,7 +500,7 @@
 
 > [卡][Capslane](https://capslane.com/integrations/langchain)
 >
-> 将带时间戳的视频转录段落加载到 LangChain 文档中，并带有播放引用和可选的异步转录。
+> 将带时间戳的视频转录段落加载到具有播放引用和可选异步转录的LangChain文档中。
 
 > [卡][CaptureKitPageContent](https://github.com/capturekitdev/langchain-capturekit#readme)
 >
@@ -508,7 +526,7 @@
 >
 > 区块链反洗钱筛查工具：制裁、已知黑客暴露、稳定币冻结以及 12 条链的风险评分（x402 或 API 密钥）。> [卡][Channel3Toolkit](https://channel3.ai/docs/langchain)
 >
-> 在数千家零售商中搜索产品，以及每个零售商的报价和实时价格。
+> 在数千家零售商中搜索产品，包括每个零售商的报价和实时价格。
 
 > [卡][ChartQueryChart](https://github.com/chartquery/langchain-chartquery#readme)
 >
@@ -520,7 +538,7 @@
 
 > [卡][ChatGMI](https://github.com/dhruvil-codes/langchain-gmi#readme)
 >
-> LangChain 聊天集成，适用于 GMI Cloud 的OpenAI 兼容推理引擎。
+> LangChain 聊天集成，适用于 GMI Cloud 的 OpenAI 兼容推理引擎。
 
 > [卡][Cheaper Inference](https://cheaperinference.com/docs)
 >
@@ -536,13 +554,17 @@
 
 > [卡][ChatOptiQ](https://github.com/optiq-bot/langchain-optiq)
 >
-> OptiQ Cloud 的聊天模型，这是一个与 OpenAI 兼容的 API，服务于 GLM 5.3、DeepSeek V4.1 Flash 和 MiniMax M3.1 Flash，具有 Reasoning_effort 控制。> [卡][ChatMeragpt](https://github.com/Sandeep85Das/langchain-meragpt)
+> OptiQ Cloud 的聊天模型，一个与 OpenAI 兼容的 API，服务于 GLM 5.3、DeepSeek V4.1 Flash 和 MiniMax M3.1 Flash，具有 Reasoning_effort 控制。> [卡][ChatMeragpt](https://github.com/Sandeep85Das/langchain-meragpt)
 >
 > meraGPT Restyler 1 的聊天模型，它重写机器编写的散文以阅读人的写作方式，并经过训练以保留事实和格式。
 
 > [卡][ChatOutrun](https://github.com/OutrunAIAPI/langchain-outrun#readme)
 >
 > Outrun 是预付费、兼容OpenAI的 API，一键服务 GPT、Claude、Gemini、Grok、DeepSeek、Qwen 等模型。
+
+> [卡][ChatQuickRouter](https://github.com/YunSongMax/langchain-quickrouter#readme)
+>
+> 通过 LangChain Python 中的 OpenAI 兼容 API 使用 QuickRouter 聊天模型。
 
 > [卡][ChatRouter](https://github.com/danielpolok/langchain-model-router)
 >
@@ -560,15 +582,23 @@
 >
 > 本地文档压缩器和重新排序器：从检索到的文档中剪切出回答查询的确切句子，并对文档进行排序，一次性完成（微调 mmBERT）。
 
-> [卡][Chroma](/oss/python/integrations/providers/chroma)
+> [卡][Chordian Knowledge Memory](https://github.com/SitaChopra/langchain-chordian-knowledge-memory#readme)
+>
+> 从 LangChain 代理搜索、保存和探索 Chordian 知识记忆中的实体。> [卡][Chroma](/oss/python/integrations/providers/chroma)
 >
 > 用于人工智能应用程序的开源嵌入数据库。
 
 > [卡][ChronoVec](https://mchl-labs.github.io/chronovec/integrations/langchain)
 >
-> 带有快照查询和分支/合并推测内存的版本化向量存储，适用于 LangChain 代理。> [卡][ClawFetch](https://github.com/clawfetch/integrations#readme)
+> 带有快照查询和分支/合并推测内存的版本化向量存储，适用于 LangChain 代理。
+
+> [卡][ClawFetch](https://github.com/clawfetch/integrations#readme)
 >
 > ClawFetch 为代理提供 Web 智能工具，包括获取、JavaScript 渲染、提取、文档解析和公司研究。
+
+> [卡][ClawifiSearch](https://clawifi.dev/for/langchain)
+>
+> Clawifi 为 AI 代理提供网络搜索和页面阅读，以 Markdown 形式返回页面和 PDF，并附有每个段落的来源。
 
 > [卡][CleanedWebToolkit](https://github.com/cleanedweb/langchain-cleanedweb#readme)
 >
@@ -592,9 +622,7 @@
 
 > [卡][CTRLRun](https://docs.ctrlrun.dev/guides/langchain-middleware)
 >
-> 执行安全中间件，根据策略检查每个工具调用，为人类保留相应的调用，并留下收据。
-
-> [卡][Cloudflare](https://developers.cloudflare.com/workers-ai/)
+> 执行安全中间件，根据策略检查每个工具调用，为人类保留相应的调用，并留下收据。> [卡][Cloudflare](https://developers.cloudflare.com/workers-ai/)
 >
 > Web 基础设施和安全服务。
 
@@ -604,7 +632,9 @@
 
 > [卡][Coalent](https://coalent.ai/docs)
 >
-> 来源无效的语义缓存位于任何矢量存储之上，为属性声明有效负载提供服务。> [卡][CockroachDB](/oss/python/integrations/providers/cockroachdb)
+> 来源无效的语义缓存位于任何向量存储之上，为属性声明有效负载提供服务。
+
+> [卡][CockroachDB](/oss/python/integrations/providers/cockroachdb)
 >
 > 具有本机向量支持和 C-SPANN 索引的分布式 SQL 数据库。
 
@@ -620,11 +650,17 @@
 >
 > 在运行之前将代理的工具调用记录为可验证的操作，并根据从记录系统读取的判决结果对图表进行门控。
 
+> [卡][CompanyStackToolkit](https://github.com/CompanyStackLtd/langchain-companystack#readme)
+>
+> 来自公司注册处的英国公司数据：公司搜索、简介、高级管理人员和拥有重大控制权的人员。
+
 > [卡][comply54](https://comply54.io/langchain)
 >
 > 根据非洲数据保护和金融部门法规对人工智能代理执行运行时合规性执法。
 
-> [卡][Cohere](/oss/python/integrations/providers/cohere)
+> [卡][ComputeSDKSandbox](https://docs.computesdk.com/agent-frameworks/deep-agents)
+>
+> ComputeSDK 通过一个 API 密钥为多个沙箱提供商提供Deep Agents 沙箱后端。> [卡][Cohere](/oss/python/integrations/providers/cohere)
 >
 > 面向企业应用的语言人工智能平台。
 
@@ -642,7 +678,9 @@
 
 > [卡][Context.dev](https://docs.context.dev)
 >
-> 为代理商提供实时网络搜索、抓取、提取、文档解析和品牌情报工具。> [卡][ContextFetchSearch](https://github.com/lachy3433/langchain-contextfetch#readme)
+> 为代理商提供实时网络搜索、抓取、提取、文档解析和品牌情报工具。
+
+> [卡][ContextFetchSearch](https://github.com/lachy3433/langchain-contextfetch#readme)
 >
 > 以 Markdown 形式返回结果页面的 Web 搜索 API；该包提供了一个搜索工具（ContextFetchSearch）和一个检索器（ContextFetchRetriever）。
 
@@ -660,9 +698,7 @@
 
 > [卡][Cosmergon](https://cosmergon.com)
 >
-> 基于物理的 3D 代理经济模拟，用于基准测试和培训。
-
-> [卡][CostCapMiddleware](https://github.com/Mattbusel/langchain-llm-prices/blob/main/docs/index.md)
+> 基于物理的 3D 代理经济模拟，用于基准测试和培训。> [卡][CostCapMiddleware](https://github.com/Mattbusel/langchain-llm-prices/blob/main/docs/index.md)
 >
 > CostCapMiddleware 使用过时的、引用来源的 llm-prices 表为 `create_agent` 设置每次运行和每个线程的美元上限。
 
@@ -680,7 +716,9 @@
 
 > [卡][CRW](https://fastcrw.com)
 >
-> 与 Firecrawl 兼容的开源网络抓取工具，适用于 LLM 就绪的 Markdown、HTML 或 JSON。> [卡][CVFile](https://cvfile.org)
+> 与 Firecrawl 兼容的开源网络抓取工具，适用于 LLM 就绪的 Markdown、HTML 或 JSON。
+
+> [卡][CVFile](https://cvfile.org)
 >
 > 打开 .cv PDF/A-3u 格式，并嵌入 Markdown、HTML 和 JSON 简历有效负载。
 
@@ -692,33 +730,37 @@
 >
 > 适用于 LangChain 代理的隐私优先网络搜索和爬行工具。
 
+> [卡][Crossly](https://github.com/crossly-dev/langchain-crossly)
+>
+> 用于 Crossly 经销商 API 的工具，用于管理市场列表、库存、订单和报价。
+
 > [卡][CrowdWisdomToolkit](https://github.com/CrowdWisdomTradingx402/crowdwisdomtrading-python/tree/main/integrations/langchain#readme)
 >
-> CrowdWisdomToolkit 提供专业交易员对美国股票、ETF、加密货币、期货和外汇的每日和每周人群情绪评分。
-
-> [卡][CrustAPI](https://crustapi.com/docs)
+> CrowdWisdomToolkit 提供专业交易员对美国股票、ETF、加密货币、期货和外汇的每日和每周人群情绪评分。> [卡片][CrustAPI](https://crustapi.com/docs)
 >
 > Google 和公共 LinkedIn 数据作为搜索和代理的结构化 JSON。
 
-> [卡][CyberWareX](https://github.com/cyberwareX/langchain-cyberwarex#readme)
+> [卡片][CyberWareX](https://github.com/cyberwareX/langchain-cyberwarex#readme)
 >
 > 用于实时网络搜索和以 Markdown 形式阅读网页的工具，通过 x402 以 USDC 按调用付费，无需帐户或 API 密钥。小额免费试用。
 
-> [卡][CyborgDB](https://docs.cyborg.co/versions/latest/integrations/langchain/introduction)
+> [卡片][CyborgDB](https://docs.cyborg.co/versions/latest/integrations/langchain/introduction)
 >
 > CyborgDB 是一个用于机密 RAG 的自托管加密向量存储，可对加密向量进行相似性搜索和元数据过滤。
 
-> [卡][DaoXE](https://daoxe.com)
+> [卡片][DaoXE](https://daoxe.com)
 >
 > 多模型多协议 API 网关，支持OpenAI兼容的基本 URL。
 
-> [卡][Dappier](https://docs.dappier.com/)
+> [卡片][Dappier](https://docs.dappier.com/)
 >
-> 实时AI数据平台和API。> [卡][Decodo](https://github.com/Decodo/langchain/tree/master/libs/partners/decodo)
+> 实时AI数据平台和API。
+
+> [卡片][Decodo](https://github.com/Decodo/langchain/tree/master/libs/partners/decodo)
 >
 > 网页抓取和 Google 搜索工具以及文档加载器，由 Decodo Web Data API 支持。
 
-> [卡][DDG Agent Services](https://pypi.org/project/ddg-langchain/)
+> [卡片][DDG Agent Services](https://pypi.org/project/ddg-langchain/)
 >
 > 用于代理的按次付费 x402 API（网络搜索、价格反馈、网站审核）在 USDC on Base 中结算，包装为 LangChain 工具。
 
@@ -726,15 +768,13 @@
 >
 > 适用于大数据和机器学习的统一分析平台。
 
-> [卡][DatacircleToolkit](https://github.com/waynehamadi/langchain-datacircle)
+> [卡片][DatacircleToolkit](https://github.com/waynehamadi/langchain-datacircle)
 >
 > 读取 Datacircle 的开放、无密钥 GTM API 基准的四种工具：列出 API、最佳计划、搜索计划、提供商排名。 [https://datacircle.dev](https://datacircle.dev)
 
 > [卡][Datadog](/oss/python/integrations/providers/datadog)
 >
-> 应用程序监控和分析平台。
-
-> [卡][DataXAPIToolkit](https://github.com/data-x-api/langchain-dataxapi#readme)
+> 应用程序监控和分析平台。> [卡][DataXAPIToolkit](https://github.com/data-x-api/langchain-dataxapi#readme)
 >
 > 公共社交媒体和市场数据API：抖音、小红书、微信、微博、哔哩哔哩、知乎、快手、TikTok、YouTube、X和Reddit。
 
@@ -742,41 +782,45 @@
 >
 > 用于运行人工智能生成的代码的安全且弹性的基础设施。
 
+> [卡] [Dealport](https://github.com/Dealport-HQ/dealport)
+>
+> 引用美国私营公司记录（超过 2800 万家公司）、商业建筑、免费 (\$0.00) 市场规模，以及通过 `dealport.tools.langchain_tools` 或 Streamable HTTP MCP（`https://app.dealport.com/api/mcp` 与 `langchain-mcp-adapters`）验证的所有者联系方式。
+
 > [卡][Deep Agents Graph Memory](https://github.com/TahaK29/deepagents-graph-memory)
 >
 > Deep Agents 的图形上下文中间件和工具，使用嵌入式 LadybugDB 记录和调用工作流程结果。
 
-> [卡片][DeepKeep](https://docs.deepkeep.ai)
+> [卡][DeepKeep](https://docs.deepkeep.ai)
 >
 > AI 防火墙对 LangChain 代理进行预审核和后审核。
 
-> [卡片][DeepLake](https://docs.deeplake.ai/)
+> [卡][DeepLake](https://docs.deeplake.ai/)
 >
 > 用于深度学习应用的矢量数据库。
 
-> [卡片][DeepSeek](/oss/python/integrations/providers/deepseek)
+> [卡][DeepSeek](/oss/python/integrations/providers/deepseek)
 >
-> 高级推理和编码人工智能模型。> [卡片][Delegare](https://docs.delegare.dev)
+> 高级推理和编码人工智能模型。
+
+> [卡][Delegare](https://docs.delegare.dev)
 >
 > 具有 AP2 授权和 x402 处理功能的代理支付授权基础设施。
 
-> [卡片][Dewey](https://github.com/meetdewey/langchain-dewey)
+> [卡][Dewey](https://github.com/meetdewey/langchain-dewey)
 >
 > 带有检索器、矢量存储和研究工具的实时文档后端。
 
-> [卡片][Dell](/oss/python/integrations/providers/dell)
+> [卡][Dell](/oss/python/integrations/providers/dell)
 >
 > 戴尔科技集团人工智能和计算解决方案。
 
-> [卡片][DexPaprika](https://docs.dexpaprika.com)
+> [卡][DexPaprika](https://docs.dexpaprika.com)
 >
-> 来自 CoinPaprika 的 Keyless DEX 市场数据 API：代币搜索、市场数据、矿池发现和 OHLCV 价格历史记录。
-
-> [卡][Diffbot](https://github.com/diffbot/langchain-diffbot)
+> 来自 CoinPaprika 的 Keyless DEX 市场数据 API：代币搜索、市场数据、矿池发现和 OHLCV 价格历史记录。> [卡][Diffbot](https://github.com/diffbot/langchain-diffbot)
 >
 > 为开发人员和法学硕士应用程序提供结构化网络知识。
 
-> [卡片][DNS Doctor](https://github.com/dnsdoctor/langchain-dnsdoctor)
+> [卡][DNS Doctor](https://github.com/dnsdoctor/langchain-dnsdoctor)
 >
 > 确定性 DNS 和电子邮件身份验证检查：SPF、DMARC、DKIM、传播和黑名单。
 
@@ -788,7 +832,7 @@
 >
 > 文档处理和人工智能集成。
 
-> [卡][DoclingLoader](https://github.com/docling-project/docling.rs/blob/master/crates/docling-py/README.md#langchain)
+> [卡] [DoclingLoader](https://github.com/docling-project/docling.rs/blob/master/crates/docling-py/README.md#langchain)
 >
 > 由 docling.rs 支持的文档加载器，可将 PDF、Office 文件、HTML、EPUB、电子邮件、扫描件等转换为 LangChain 文档。
 
@@ -796,9 +840,11 @@
 >
 > 记录人工智能和语义处理。
 
-> [卡] [Donkey Kit](https://docs.donkey-kit.dev/frameworks/langgraph)
+> [卡][Donkey Kit](https://docs.donkey-kit.dev/frameworks/langgraph)
 >
-> 返回连接到 MuleSoft Agent Fabric LLM 代理（OpenAI 兼容，受管理）的本机 ChatOpenAI，带有类型化策略拒绝和相关标头。> [卡][Doubleword](https://docs.doubleword.ai)
+> 返回连接到 MuleSoft Agent Fabric LLM 代理（OpenAI 兼容，受管理）的本机 ChatOpenAI，带有类型化策略拒绝和相关标头。
+
+> [卡][Doubleword](https://docs.doubleword.ai)
 >
 > OpenAI兼容的推理平台，具有一流的批量推理支持。
 
@@ -812,9 +858,7 @@
 
 > [卡][DProvenanceKit](https://dprovenance.dev/langchain/)
 >
-> 代理运行的推理可观察性和回归测试。
-
-> [卡][DXMTVectorDB](https://github.com/dxmt/dxmt/tree/main/vectordb/clients/langchain-dxmt)
+> 代理运行的推理可观察性和回归测试。> [卡][DXMTVectorDB](https://github.com/dxmt/dxmt/tree/main/vectordb/clients/langchain-dxmt)
 >
 > DXMT 的矢量存储，这是一个用于个人代理的开源内存数据库：矢量、BM25 和混合搜索、元数据过滤器、服务器端嵌入。
 
@@ -826,7 +870,7 @@
 >
 > 用于运行人工智能生成的代码的云沙箱。
 
-> [卡][EasyTranscriber](https://www.easytranscriber.com/docs/langchain)
+> [卡] [EasyTranscriber](https://www.easytranscriber.com/docs/langchain)
 >
 > 通过 EasyTranscriber API 作为 LangChain 工具和文档加载器进行 YouTube 转录、AI 摘要和 YouTube 视频搜索。
 
@@ -836,15 +880,19 @@
 
 > [卡][EcoTraceLangChainCallback](https://ecotrace.readthedocs.io/en/latest/)
 >
-> 用于 LLM 呼叫和代理的硬件能量（焦耳/千瓦时）、执行持续时间和碳足迹分析器。> [卡][Emaki](https://emaki.readthedocs.io/en/latest/integrations/langchain/)
->
-> 用于 emaki API 的文本转视频、图像转视频和图像生成工具（Seedance 2.5 和 Seedance 2.0）；需要 emaki API 密钥。
+> 用于 LLM 呼叫和代理的硬件能量（焦耳/千瓦时）、执行持续时间和碳足迹分析器。
 
-> [卡][Egnyte](/oss/python/integrations/providers/egnyte)
+> [卡][EdgeSignalsTokenVerdict](https://github.com/konstantinbozukov/edge-signals-kits/tree/main/langchain)
+>
+> LangChain Edge Signals Token Verdict 工具，这是一项在 Base 上支付 0.01 美元的 x402 支付的 ERC-20 风险检查，可返回等级、范围和原因。
+
+> [卡][Emaki](https://emaki.readthedocs.io/en/latest/integrations/langchain/)
+>
+> 用于 emaki API 的文本转视频、图像转视频和图像生成工具（Seedance 2.5 和 Seedance 2.0）；需要 emaki API 密钥。> [卡][Egnyte](/oss/python/integrations/providers/egnyte)
 >
 > 云内容协作和人工智能驱动的搜索平台。
 
-> [卡] [Elasticsearch](/oss/python/integrations/providers/elasticsearch)
+> [卡][Elasticsearch](/oss/python/integrations/providers/elasticsearch)
 >
 > 分布式搜索和分析引擎。
 
@@ -868,13 +916,13 @@
 >
 > Equibles 提供的用于 SEC 备案、财报电话会议记录、财务报表、价格、内幕交易和 13F 持有人的工具。
 
-> [卡][ERC20](https://github.com/Conrad-sudo/langchain-erc20)
+> [卡] [ERC20](https://github.com/Conrad-sudo/langchain-erc20)
 >
-> ERC20 代币余额、配额、转账、批准和本机包装/解开，作为 EOA 可以签署或智能合约钱包可以批处理的执行计划。> [卡][ERC-8004](https://github.com/Conrad-sudo/langchain-erc8004)
->
-> 验证ERC-8004代理的链上身份和声誉反馈，并准备注册表写入作为执行计划。
+> ERC20 代币余额、配额、转账、批准和本机包装/解开，作为 EOA 可以签署或智能合约钱包可以批处理的执行计划。
 
-> [卡][EtfiqToolkit](https://github.com/etfiq/etfiq-connectors/tree/main/langchain-etfiq)
+> [卡][ERC-8004](https://github.com/Conrad-sudo/langchain-erc8004)
+>
+> 验证ERC-8004代理的链上身份和声誉反馈，并准备注册表写入作为执行计划。> [卡][EtfiqToolkit](https://github.com/etfiq/etfiq-connectors/tree/main/langchain-etfiq)
 >
 > 免费、无密钥、有日期的美国 ETF 数据工具：来自 ETFIQ 的概况、持有量、流量、比较和基准。
 
@@ -882,7 +930,7 @@
 >
 > LangChain 通过托管 Apify 参与者提供欧盟、芬兰和挪威官方开放数据的工具。
 
-> [卡] [Exa Search](/oss/python/integrations/providers/exa_search)
+> [卡][Exa Search](/oss/python/integrations/providers/exa_search)
 >
 > 面向开发人员的人工智能搜索引擎。
 
@@ -908,15 +956,15 @@
 
 > [卡][FastAF](https://github.com/fastaf-co/fastaf-integrations/tree/main/langchain-fastaf)
 >
-> 用于 AI 代理的 Google SERP、新闻、乔布斯、亚马逊、eBay 和页面到 Markdown 工具。免费套餐，通过 x402 按次付费 0.003 美元起。> [卡][FastOCRLoader](https://github.com/fastocr-org/langchain-fastocr#readme)
+> 用于 AI 代理的 Google SERP、新闻、乔布斯、亚马逊、eBay 和页面到 Markdown 工具。免费套餐，通过 x402 按次付费 0.003 美元起。
+
+> [卡][FastOCRLoader](https://github.com/fastocr-org/langchain-fastocr#readme)
 >
 > 文档加载器可使用 FastOCR 读取 100 多种语言的扫描 PDF 和图像，并返回文本或可搜索的 PDF。
 
 > [卡][FaxForAgentsToolkit](https://github.com/faxforagents/langchain-faxforagents/blob/main/README.md)
 >
-> 坐席传真为LangChain和LangGraph坐席提供传真工具。
-
-> [卡][Featherless AI](https://github.com/featherlessai/langchain-featherless-ai)
+> 代理传真为LangChain和LangGraph代理提供传真工具。> [卡][Featherless AI](https://github.com/featherlessai/langchain-featherless-ai)
 >
 > 快速高效的人工智能模型服务。
 
@@ -924,11 +972,19 @@
 >
 > 人工智能代理的技术情报源：安全建议、技术堆栈变更和合规期限，每小时分类。
 
+> [卡][FeraTerraToolkit](https://github.com/FeraTerra/feraterra-sdk#readme)
+>
+> 通过 Python SDK 和 24 工具 MCP 服务器提供 Arena Exchange (feraterra.app) 的订单簿市场数据、交易前保证金模拟和交易工具。
+
+> [卡][FidemCheckShop](https://fidemcheck.com/langchain-check-online-shop.html)
+>
+> 在代理付款之前检查哪家公司经营网上商店：官方注册、域名年龄、TLS、网络钓鱼列表。免费，无 API 密钥。
+
 > [卡][FiGuard](https://docs.figuard.io)
 >
 > LangChain 代理人的飞行前支出授权。
 
-> [卡] [FinzData](https://pypi.org/project/langchain-finzdata/)
+> [卡][FinzData](https://pypi.org/project/langchain-finzdata/)
 >
 > 用于时间点、无幸存者美国市场数据、期货、期权伽玛、COT、宏观年份和通过 MCP 进行服务器端回测的工具。
 
@@ -936,17 +992,25 @@
 >
 > 对付款代理进行安全检查：在签名或购买之前审查交易、代币、钱包批准和付费 API。
 
-> [卡][FlashDataToolkit](https://github.com/rocosen/langchain-flashdata#readme)
+> [卡] [FlashDataToolkit](https://github.com/rocosen/langchain-flashdata#readme)
 >
 > 由 FlashData API 支持的 Google 搜索和 YouTube 搜索、视频元数据和转录工具。
 
 > [卡][FlatmarkLoader](https://github.com/flatmark-dev/flatmark-integrations/blob/main/langchain/README.md)
 >
-> PDF、Word、PowerPoint、Excel 和 HTML 的文档到 Markdown API 和 MCP 服务器。大文件的 OCR 队列。在德国举办。
-
-> [卡][FlexAI](https://docs.flex.ai/inference-api/agents/langchain)
+> PDF、Word、PowerPoint、Excel 和 HTML 的文档到 Markdown API 和 MCP 服务器。大文件的 OCR 队列。在德国举办。> [卡] [FlexAI](https://docs.flex.ai/inference-api/agents/langchain)
 >
-> FlexAI 在OpenAI兼容的 API 背后提供开放权重模型。> [卡][FMP Data](https://github.com/MehdiZare/langchain-fmp-data)
+> FlexAI 在OpenAI兼容的 API 背后提供开放权重模型。
+
+> [卡][floo](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo#deploy-a-weekly-sales-dashboard)
+>
+> 为LangChain代理工具提供在floo上部署应用程序、检查部署状态并读取运行时日志的工具。
+
+> [卡][FlooSandbox](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo-sandbox#readme)
+>
+> 借助 floo，Deep Agents 可以在不启动 VM 的情况下读取和编辑文件，然后在连接到同一工作区的微型 VM 中运行 shell 命令。
+
+> [卡] [FMP Data](https://github.com/MehdiZare/langchain-fmp-data)
 >
 > 金融市场数据和分析API。
 
@@ -958,7 +1022,7 @@
 >
 > Fokals 提供公司情报工具，用于根据技术、招聘、资金、意图和健康状况来查找、丰富和分析公司。
 
-> [卡][Foliant](https://github.com/gazoy/langchain-foliant#readme)
+> [卡] [Foliant](https://github.com/gazoy/langchain-foliant#readme)
 >
 > 用于通过 Foliant 渠道向 x402 端点支付费用的代理的支付工具和预算中间件，以及每个代理的支出预算。
 
@@ -968,25 +1032,25 @@
 
 > [卡][FoxNose](https://langchain-foxnose.readthedocs.io/)
 >
-> 用于 FoxNose 集合的检索器、文档加载器和代理工具，通过 Flux 交付 API 提供文本、矢量、混合和矢量增强搜索。
-
-> [卡][FrameScanTool](https://github.com/Sandeep85Das/langchain-frame)
+> 用于 FoxNose 集合的检索器、文档加载器和代理工具，通过 Flux 交付 API 提供文本、矢量、混合和矢量增强搜索。> [卡][FrameScanTool](https://github.com/Sandeep85Das/langchain-frame)
 >
 > 在路径上运行框架静态分析安全扫描器并检查后续更改是否修复了每个发现的工具。
 
 > [卡][FreeImageToVideoGenerator](https://github.com/hanshs474/langchain-freeimagetovideo)
 >
-> 带有声音工具的文本转视频和图像转视频，适用于免费图像转视频 API (MiniMax H3)。
+> 用于免费图像到视频 API (MiniMax H3) 的带有声音工具的文本到视频和图像到视频。
 
 > [卡][Future AGI](https://docs.futureagi.com/docs/integrations/traceai/langchain/)
 >
-> Future AGI 是一个开源可观测性和评估平台，用于跟踪 LangChain 和 LangGraph 运行。> [卡][FXMacroData](https://github.com/fxmacrodata/langchain-fxmacrodata?utm_source=langchain\&utm_medium=integration\&utm_campaign=langchain-fxmacrodata\&utm_content=directory-listing#readme)
+> Future AGI 是一个开源可观测性和评估平台，用于跟踪 LangChain 和 LangGraph 运行。
+
+> [卡][FXMacroData](https://github.com/fxmacrodata/langchain-fxmacrodata?utm_source=langchain\&utm_medium=integration\&utm_campaign=langchain-fxmacrodata\&utm_content=directory-listing#readme)
 >
 > LangChain 用于官方来源宏观经济数据、发布日历、汇率、定位、商品和时间点研究的工具。
 
 > [卡][GAIP](https://pypi.org/project/langchain-gaip/)
 >
-> 免费的 LangChain 工具可检查代理、MCP 服务器或 API 是否工作、解释故障、跟踪更改并验证引用的引用。
+> 免费的 LangChain 工具可检查代理、MCP 服务器或 API 是否工作、解释故障、跟踪更改并验证引用的报价。
 
 > [卡][Galaxia](https://smabbler.gitbook.io/smabbler/api-rag/smabblers-api-rag)
 >
@@ -1004,37 +1068,43 @@
 >
 > 知识提取和NLP平台。
 
-> [卡] [Geekflare](https://docs.geekflare.com/integrations/langchain)
+> [卡][Geekflare](https://docs.geekflare.com/integrations/langchain)
 >
-> 使用 Google SERP 结果进行网络搜索、页面抓取、屏幕截图、URL 转 PDF、品牌数据以及通过 Geekflare API 进行网站诊断。
-
-> [卡][GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#readme)
+> 使用 Google SERP 结果进行网络搜索、页面抓取、屏幕截图、URL 转 PDF、品牌数据以及通过 Geekflare API 进行网站诊断。> [卡][GetABrainAskTool](https://github.com/Guitarmaniac24/langchain-getabrain#readme)
 >
-> GetYouTubeTranscript 是一个用于 YouTube 视频转录（可选地带有每行时间戳）和 YouTube 搜索的 API
+> 允许客服人员通过 GetABrain API 向经过验证的人员提问并读取他们的结构化答案的工具。
 
-> [卡] [GNewsTopHeadlines](https://docs.gnews.io/langchain)
+> [卡][GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader)
+>
+> GetYouTubeTranscriptLoader 使用 GetYouTubeTranscript API 将 YouTube 视频脚本加载为带有元数据的 LangChain 文档。
+
+> [卡][Gnani Speech](https://github.com/ANAMASGARD/langchain-gnani#readme)
+>
+> Gnani 通过 LangChain 工具和 Runnables 为印度语言和英语提供 Prisma 语音识别和音色语音合成。
+
+> [卡][GNewsTopHeadlines](https://docs.gnews.io/langchain)
 >
 > GNews 头条新闻工具，按类别、国家/地区和语言提供来自 80,000 多个来源的当前热门新闻文章。
 
-> [卡][GoodMem](https://docs.goodmem.ai)
+> [卡] [GoodMem](https://docs.goodmem.ai)
 >
-> 人工智能代理的长期记忆层，具有语义存储和检索功能。> [卡][GoodSender](https://goodsender.com/docs)
+> 人工智能代理的长期记忆层，具有语义存储和检索功能。
+
+> [卡][GoodSender](https://goodsender.com/docs)
 >
 > 免费电子邮件 API，带有交易模板和同意门控的自定义电子邮件。
 
-> [卡] [Google](/oss/python/integrations/providers/google)
+> [卡][Google](/oss/python/integrations/providers/google)
 >
 > Google 的人工智能服务和云平台。
 
 > [卡][GoAT](https://pypi.org/project/langgraph-goat/)
 >
-> 将候选人计划、分数和拒绝原因记录为 LangGraph 代理计划，然后用通俗易懂的语言解释该决定。
+> 将候选人计划、分数和拒绝原因记录为LangGraph 代理计划，然后用通俗易懂的语言解释该决定。
 
 > [卡][GPT Image by Ace Data Cloud](https://github.com/AceDataCloud/LangChain/tree/main/packages/gpt-image)
 >
-> Ace Data Cloud 为 GPT Image 提供的图像生成提交和同 ID 任务检索工具。
-
-> [卡] [GPTZZZ](https://gptzzz.ai/docs/)
+> Ace Data Cloud 为 GPT Image 提供的图像生成提交和同 ID 任务检索工具。> [卡][GPTZZZ](https://gptzzz.ai/docs/)
 >
 > OpenAI 兼容 API 网关，适用于来自多个提供商的模型，并带有中文文档。
 
@@ -1042,15 +1112,15 @@
 >
 > 通过无服务器推理实现多个 LLM 的单一端点。
 
-> [卡][GraciousQuotes](https://graciousquotes.com/developers/langchain/)
+> [卡片][GraciousQuotes](https://graciousquotes.com/developers/langchain/)
 >
-> 经过事实核查的引用归属：对引用者的言论、其来源以及 MLA、APA 或芝加哥引用的判断。
+> 经过事实检查的引用归属：对引用者的言论、其来源以及 MLA、APA 或芝加哥引文的判断。
 
-> [卡][Graph RAG](/oss/python/integrations/providers/graph_rag)
+> [卡片][Graph RAG](/oss/python/integrations/providers/graph_rag)
 >
 > 基于图的检索增强生成。
 
-> [卡][GraphSignal](/oss/python/integrations/providers/graphsignal)
+> [卡片][GraphSignal](/oss/python/integrations/providers/graphsignal)
 >
 > AI可观测和监控平台。
 
@@ -1060,7 +1130,9 @@
 
 > [卡][GreenNode](https://greennode.ai/)
 >
-> 可持续的人工智能计算平台。> [卡][GridGain](https://pypi.org/project/langgraph-checkpoint-gridgain/)
+> 可持续的人工智能计算平台。
+
+> [卡片][GridGain](https://pypi.org/project/langgraph-checkpoint-gridgain/)
 >
 > LangGraph 的 GridGain 持久性：短期线程状态的检查指针、长期跨线程内存的存储以及编译图的节点缓存。
 
@@ -1070,9 +1142,7 @@
 
 > [卡][GroundTruthCompanyLookup](https://pypi.org/project/langchain-groundtruth/)
 >
-> GroundTruth 提供 LangChain 工具，用于按域和发布的联系方式查找公司，以及注册商、DNS、技术堆栈、招聘和源数据。
-
-> [卡][Fireworks](/oss/python/integrations/providers/fireworks)
+> GroundTruth 提供 LangChain 工具，用于按域和发布的联系方式查找公司，以及注册商、DNS、技术堆栈、招聘和源数据。> [卡][Fireworks](/oss/python/integrations/providers/fireworks)
 >
 > 开放和专有语言模型的快速推理。
 
@@ -1098,9 +1168,11 @@
 
 > [卡][HappyHorse by Ace Data Cloud](https://github.com/AceDataCloud/LangChain/tree/main/packages/happyhorse)
 >
-> Ace Data Cloud为HappyHorse提供的视频生成提交和同ID任务检索工具。> [卡] [Harny](https://harny.ai/integrations/langchain)
+> Ace Data Cloud为HappyHorse提供的视频生成提交和同ID任务检索工具。
+
+> [卡][Harny](https://harny.ai/integrations/langchain)
 >
-> LangChain 特工的长期记忆：与 Harny 一起回忆每个人所说的话以及时间。
+> LangChain 特工的长期记忆：回忆每个人在什么时候与 Harny 说过的话。
 
 > [卡][Hashlock](https://docs.hashlock.markets/)
 >
@@ -1116,35 +1188,39 @@
 
 > [卡][Hlido](https://hlido.eu/docs/)
 >
-> 人工智能代理的独立、有证据支持的信任评分。
-
-> [卡][Helicone](/oss/python/integrations/providers/helicone)
+> 人工智能代理的独立、有证据支持的信任评分。> [卡][Helicone](/oss/python/integrations/providers/helicone)
 >
 > LLM 可观察性和监控平台。
+
+> [卡][HelmSwap](https://github.com/gambrelcolby63/langchain-helmswap#readme)
+>
+> 在 HelmSwap 上引用代币交换并返回未签名交易以供代理自己的钱包签名的工具。
 
 > [卡][HighSNR](https://www.high-snr.com/docs.html)
 >
 > 确定性、隐私优先的上下文优化器，用于将文档和检索到的块压缩到令牌预算。
 
-> [卡片][Hindsight](https://docs.hindsight.vectorize.io/sdks/integrations/langgraph)
+> [卡][Hindsight](https://docs.hindsight.vectorize.io/sdks/integrations/langgraph)
 >
 > 用于人工智能代理的开源长期记忆引擎。
 
-> [卡片][HippoDid](https://docs.hippodid.com/guides/langchain)
+> [卡][HippoDid](https://docs.hippodid.com/guides/langchain)
 >
 > 人工智能代理的持久、结构化字符记忆。
 
-> [卡片][HirePulse](https://github.com/edtool79-collab/hirepulse-open-source#langchain-and-crewai-gateway-tools-030)
+> [卡][HirePulse](https://github.com/edtool79-collab/hirepulse-open-source#langchain-and-crewai-gateway-tools-030)
 >
 > 用于公共招聘信号、网站技术、职位、Google Ads 透明度、个人资料和批量查找报价的结构化工具。
 
 > [卡][HopBase](https://hop-base.com/en/docs)
 >
-> API 网关，具有适用于 GPT、Claude、Gemini、DeepSeek、GLM 和 Qwen 模型的 OpenAI 兼容和 Anthropic 兼容基本 URL。> [卡][HouyiVectorStore](https://github.com/houyidb-community/houyidb/blob/main/sdk/python/langchain-houyidb/README.en.md)
+> API 网关，具有适用于 GPT、Claude、Gemini、DeepSeek、GLM 和 Qwen 模型的 OpenAI 兼容和 Anthropic 兼容基本 URL。
+
+> [卡][HouyiVectorStore](https://github.com/houyidb-community/houyidb/blob/main/sdk/python/langchain-houyidb/README.en.md)
 >
 > 具有 HNSW 搜索、元数据过滤器和持久 WAL 存储的内存优先矢量数据库。
 
-> [卡片][Hubris](https://hubris.pw/docs/integrations/langchain)
+> [卡] [Hubris](https://hubris.pro/docs/integrations/langchain)
 >
 > 卢布计费的 OpenAI 兼容 LLM 网关，具有 400 多种型号。
 
@@ -1154,11 +1230,13 @@
 
 > [卡][Hugging Bay](https://pypi.org/project/langchain-hugging-bay/0.1.0/)
 >
-> 只读模型目录搜索、文件元数据、可运行发现和部署计划。
-
-> [卡][Hugging Face](/oss/python/integrations/providers/huggingface)
+> 只读模型目录搜索、文件元数据、可运行发现和部署计划。> [卡][Hugging Face](/oss/python/integrations/providers/huggingface)
 >
 > 机器学习模型和数据集的开放平台。
+
+> [卡][HuntAPIMediaMetadata](https://github.com/huntapi/langchain-huntapi#readme)
+>
+> 公共视频的元数据以及通过 HuntAPI API 作为视频或音频下载的工具。
 
 > [卡][Hydrafetch](https://docs.hydrafetch.com)
 >
@@ -1178,11 +1256,13 @@
 
 > [卡][ICTContact](https://www.ictcontact.com)
 >
-> 在 ICTContact 或 ICTDialer 上启动、停止和监控出站联络中心活动。
+> 在 ICTContact 或 ICTDialer 上启动、停止和监控外拨联络中心活动。
 
 > [卡][ICTExam](https://www.ictlms.net)
 >
-> AI 考试创作和自动评分：解析试卷、发布考试并阅读成绩册。> [卡][ICTFax](https://www.ictinnovations.com/)
+> AI 考试创作和自动评分：解析试卷、发布考试并阅读成绩册。
+
+> [卡][ICTFax](https://www.ictinnovations.com/)
 >
 > LangChain 通过 ICTFax 或 ICTCore 服务器发送和跟踪传真的工具。
 
@@ -1196,7 +1276,9 @@
 
 > [卡][iGPT](https://docs.igpt.ai)
 >
-> 电子邮件、消息和文件的个人数据检索工具和检索器。
+> 电子邮件、消息和文件的个人数据检索工具和检索器。> [卡][ImportlyLoader](https://www.importly.io/docs/integrations/langchain)
+>
+> 通过 Importly API 将视频和音频链接（YouTube、TikTok、播客等）的转录作为带有时间戳的文档加载。
 
 > [卡][Inferrail](https://github.com/domondi1/inferrail/blob/main/docs/recipes/agent-run-budget.md?ref=langchain-docs#langchain)
 >
@@ -1220,7 +1302,9 @@
 
 > [卡][InstaboxSandbox](https://github.com/InsForge/instabox-integrations/tree/main/langchain#readme)
 >
-> Deep Agents 沙箱后端，在 instabox 云 Linux VM 中运行命令和文件，空闲时暂停并在使用时恢复。> [卡][Instanode](https://instanode.dev/docs)
+> Deep Agents 沙盒后端，在 instabox 云 Linux VM 中运行命令和文件，空闲时暂停并在使用时恢复。
+
+> [卡][Instanode](https://instanode.dev/docs)
 >
 > 针对 AI 代理的零设置 Postgres 和 Webhook 配置。
 
@@ -1230,11 +1314,9 @@
 
 > [卡][Isaacus](https://docs.isaacus.com/)
 >
-> 合法的人工智能模型、应用程序和数据。
-
-> [卡] [ISNAD](https://github.com/alizahidraja/isnad)
+> 合法的人工智能模型、应用程序和数据。> [卡][ISNAD](https://github.com/alizahidraja/isnad)
 >
-> 适用于 LangChain 代理的声明级来源和信任评级中间件。
+> LangChain 代理的声明级来源和信任评级中间件。
 
 > [卡][Islo](https://docs.islo.dev)
 >
@@ -1266,21 +1348,21 @@
 
 > [卡][Kapa](https://docs.kapa.ai/retrieval/frameworks/langchain)
 >
-> LangChain Kapa 工具，这是一个保持同步并为您的座席找到正确上下文的知识库。> [卡][Kavel](https://kavel.readthedocs.io/en/latest/integrations/langchain/)
+> LangChain Kapa 工具，这是一个保持同步并为您的座席找到正确上下文的知识库。
+
+> [卡][Kavel](https://kavel.readthedocs.io/en/latest/integrations/langchain/)
 >
 > Kavel 图像 API 的文本到图像和图像编辑工具；文本到图像在免费层上运行，无需 API 密钥。
 
-> [卡][Keenable](https://docs.keenable.ai/integrations/langchain)
+> [卡] [Keenable](https://docs.keenable.ai/integrations/langchain)
 >
-> 为 AI 代理构建的 Web 搜索和页面获取 API，具有无密钥免费层。
-
-> [卡][Keiro](https://keirolabs.cloud)
+> AI 代理的网络搜索和页面获取，在超过 1000 亿份文档的独立网络索引上，免费且无需卡片。> [卡][Keiro](https://keirolabs.cloud)
 >
-> 对具有结构化、可引用来源的代理进行网络搜索、嵌入和检索。
+> 具有结构化、可引用来源的代理的网络搜索、嵌入和检索。
 
 > [卡][Keln](https://github.com/kris-holy/langchain-keln#readme)
 >
-> Keln 是一个开放模型的推理平台，具有与OpenAI兼容的 API，用于聊天、工具调用和结构化输出。
+> Keln 是一个开放模型的推理平台，具有与 OpenAI 兼容的 API，用于聊天、工具调用和结构化输出。
 
 > [卡][Kerq](https://kerq.dev/docs)
 >
@@ -1290,13 +1372,17 @@
 >
 > 实时分析和数据库平台。
 
+> [卡][KnowAPIToolkit](https://pypi.org/project/knowapi-langchain/?utm_source=chatgpt.com)
+>
+> 为 AI 代理提供源支持的数据 API、数据集发现和自动 API 创建。
+
 > [卡][KoNLPy](/oss/python/integrations/providers/konlpy)
 >
 > 韩语自然语言处理工具包。
 
-> [卡][Kosa8Sandbox](https://github.com/kosa8ai/langchain-kosa8#readme)
+> [卡] [Kosa8Sandbox](https://github.com/kosa8ai/langchain-kosa8#readme)
 >
-> Deep Agents 沙箱后端，在 kosa8 Cloud microVM 中运行命令和文件，可以在保留文件的同时休眠和唤醒。
+> Deep Agents 沙盒后端，在 kosa8 Cloud microVM 中运行命令和文件，可以在保留文件的同时休眠和唤醒。
 
 > [卡][KServe](https://gitlab.com/bitkaio/langchain/kserve-provider)
 >
@@ -1312,11 +1398,11 @@
 
 > [卡][Kuzu](/oss/python/integrations/providers/kuzu)
 >
-> 嵌入式图形数据库管理系统。> [卡][Kyvvu](https://docs.kyvvu.com)
->
-> 运行时人工智能治理：代理的策略执行和防篡改审计跟踪。
+> 嵌入式图形数据库管理系统。
 
-> [卡][LambdaDB](https://docs.lambdadb.ai/guides/get-started/quickstart)
+> [卡][Kyvvu](https://docs.kyvvu.com)
+>
+> 运行时人工智能治理：代理的策略执行和防篡改审计跟踪。> [卡][LambdaDB](https://docs.lambdadb.ai/guides/get-started/quickstart)
 >
 > RAG 和代理的无服务器数据库
 
@@ -1324,7 +1410,7 @@
 >
 > 代理报告的网站和 API 的实时状况：在行动前检查道路，报告行动后发生的情况，并合理绕道。
 
-> [卡][LangChain Decorators](/oss/python/integrations/providers/langchain_decorators)
+> [卡] [LangChain Decorators](/oss/python/integrations/providers/langchain_decorators)
 >
 > LangChain 的语法糖和实用程序。
 
@@ -1354,25 +1440,25 @@
 
 > [卡][Leap0](https://leap0.dev/docs)
 >
-> 用于具有快速冷启动功能的 AI 代理的云沙箱。> [卡][LFG Alarm](https://github.com/lfg-gm/langchain-lfg#readme)
->
-> 通过 LFG Alarm 设置、列出和删除电话上响起的警报以及立即拨打电话的工具。
+> 用于具有快速冷启动功能的 AI 代理的云沙箱。
 
-> [卡][Lindorm](https://help.aliyun.com/document_detail/174640.html)
+> [卡][LFG Alarm](https://github.com/lfg-gm/langchain-lfg#readme)
+>
+> 通过 LFG Alarm 设置、列出和删除电话上响起的警报以及立即拨打电话的工具。> [卡][Lindorm](https://help.aliyun.com/document_detail/174640.html)
 >
 > 阿里云多模型数据库服务。
 
-> [卡][LinkDigestTool](https://linkdigest.dev/docs#frameworks)
+> [卡] [LinkDigestTool](https://linkdigest.dev/docs#frameworks)
 >
 > 将抖音、小红书、Bilibili、TikTok、YouTube 和 X 帖子读取为文本的工具：定时文字记录、屏幕文本和图像描述。
 
-> [卡] [LinkUp](https://github.com/LinkupPlatform/langchain-linkup)
+> [卡][LinkUp](https://github.com/LinkupPlatform/langchain-linkup)
 >
 > 实时就业市场数据和搜索。
 
 > [卡][Lians](https://www.lians.ai)
 >
-> 双时态代理记忆，可回忆 LangChain 和 LangGraph 的时间点。
+> 双时态代理记忆，可回忆 LangChain 和 LangGraph。
 
 > [卡][LiquidVisionToolkit](https://github.com/lv-analytics/liquidvision-mcp/tree/main/integrations/langchain)
 >
@@ -1394,21 +1480,25 @@
 >
 > LlamayEmbeddings 提供本地 llamay 服务器上编码器的嵌入。
 
-> [卡] [LLMSlimCompressor](https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/LANGCHAIN.md)
+> [卡][LLMSlimCompressor](https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/LANGCHAIN.md)
 >
-> MIT 许可的 ContextualCompressionRetriever 本地文档压缩器，可将查询相关内容保持在令牌预算内。> [卡][LLMSlimToolOutputMiddleware](https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/LANGCHAIN.md#agents-shorten-long-tool-output-langchain-1x)
->
-> 在模型第一次看到长工具结果之前在本地缩短它们，避免在以后的模型调用中重复相同的字节。
+> MIT 许可的 ContextualCompressionRetriever 本地文档压缩器，可将与查询相关的内容保持在令牌预算内。
 
-> [卡][Lizard](https://github.com/lizard-build/langchain-lizard#readme)
+> [卡][LLMSlimToolOutputMiddleware](https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/LANGCHAIN.md#agents-shorten-long-tool-output-langchain-1x)
+>
+> 在模型第一次看到长工具结果之前，在本地缩短它们，避免在以后的模型调用中重复相同的字节。> [卡][Lizard](https://github.com/lizard-build/langchain-lizard#readme)
 >
 > Lizard 通过 LangChain Deep Agents 提供用于运行 shell 命令和文件工具的云沙箱。
 
-> [卡][Log10](/oss/python/integrations/providers/log10)
+> [卡][LobstrToolkit](https://docs.lobstr.io/langchain)
+>
+> LobstrToolkit 为 AI 代理提供结构化网站数据，每次调用返回一页 JSON 记录。
+
+> [卡片][Log10](/oss/python/integrations/providers/log10)
 >
 > 法学硕士数据管理和可观察性。
 
-> [卡][LongProbe](https://endevsols.github.io/LongProbe)
+> [卡片][LongProbe](https://endevsols.github.io/LongProbe)
 >
 > 亚秒级 RAG 检索回归测试和稳定性监控。
 
@@ -1424,7 +1514,7 @@
 >
 > LangGraph BaseStore 由自托管 ClickHouse Loom 服务器支持：跨代理共享长期内存，按含义搜索。
 
-> [卡] [LoopGrid](https://loopgrid.io/integrations/langchain/)
+> [卡][LoopGrid](https://loopgrid.io/integrations/langchain/)
 >
 > 原生LangChain AgentMiddleware，用于通过 LoopGrid Core 签署决策证据、策略执行、人工批准和受保护的工具执行。
 
@@ -1434,7 +1524,7 @@
 
 > [卡][Lyrenth](https://lyrenth.com/docs/integrations)
 >
-> 独立的 Web 索引，返回带有规范源 URL 的干净 Markdown。
+> 独立的网络索引，返回带有规范源 URL 的干净 Markdown。
 
 > [卡][m3-memory](https://github.com/skynetcmd/m3-memory/blob/main/docs/integrations/LANGCHAIN.md)
 >
@@ -1462,7 +1552,7 @@
 >
 > 适用于 LangChain 的可逆 PII 匿名器/去匿名器，是 Presidio 匿名器的插件。包括印度标识符。
 
-> [卡] [MartToolkit](https://github.com/Mart-API/langchain-mart#readme)
+> [卡][MartToolkit](https://github.com/Mart-API/langchain-mart#readme)
 >
 > Mart 通过 JSON API 提供公共 LinkedIn 个人资料和公司丰富信息、联系人刷新快照、帖子和可选的工作电子邮件查找。
 
@@ -1504,17 +1594,21 @@
 >
 > 托管矢量搜索和检索。
 
-> [卡][Microsoft](/oss/python/integrations/providers/microsoft)
+> [卡] [Microsoft](/oss/python/integrations/providers/microsoft)
 >
 > Microsoft Azure AI 和企业服务。
 
-> [卡片][Milvus](/oss/python/integrations/providers/milvus)
+> [卡][Milvus](/oss/python/integrations/providers/milvus)
 >
 > 用于人工智能应用的开源矢量数据库。
 
-> [卡片][MindsDB](/oss/python/integrations/providers/mindsdb)
+> [卡][MindsDB](/oss/python/integrations/providers/mindsdb)
 >
-> 数据库和数据平台的人工智能层。> [卡][MinerU](https://mineru.net)
+> 数据库和数据平台的人工智能层。> [卡][MindzEval](https://github.com/MindzKonnected/mindzeval#framework-integrations)
+>
+> LangChain 和 LangGraph SQL 代理的评估框架，包括结果比较、行为评分、SQL 安全检查和 LLM 法官评分。
+
+> [卡][MinerU](https://mineru.net)
 >
 > 将 PDF 和 Office 文件的开源文档解析为 Markdown。
 
@@ -1528,7 +1622,7 @@
 
 > [卡][mnki (Agent Trust)](https://mnki.com/docs/integrations#frameworks)
 >
-> 根据代理的授权验证每个 LangChain 或 LangGraph 工具调用，并记录每个决策的签名证据列表。
+> 根据代理的授权验证每个LangChain 或LangGraph 工具调用，并记录每个决策的签名证据列表。
 
 > [卡][MLflow Tracking](/oss/python/integrations/providers/mlflow_tracking)
 >
@@ -1556,15 +1650,19 @@
 
 > [卡][MongoDB](/oss/python/integrations/providers/mongodb)
 >
-> 基于文档的NoSQL 数据库平台。
-
-> [卡][MongoDB Atlas](/oss/python/integrations/providers/mongodb_atlas)
+> 基于文档的NoSQL 数据库平台。> [卡][MongoDB Atlas](/oss/python/integrations/providers/mongodb_atlas)
 >
 > 具有矢量搜索功能的云托管 MongoDB。
 
 > [卡][Moorcheh](https://www.moorcheh.ai/)
 >
-> 语义搜索引擎和矢量存储。> [卡][Motorhead](/oss/python/integrations/providers/motorhead)
+> 语义搜索引擎和矢量存储。
+
+> [卡][Morse](https://github.com/trymorse/langchain-morse#readme)
+>
+> Morse 是一个私有的 OpenAI 兼容推理 API，用于开放权重模型，通过 ChatMorse 集成。
+
+> [卡][Motorhead](/oss/python/integrations/providers/motorhead)
 >
 > AI 对话的长期记忆。
 
@@ -1572,7 +1670,7 @@
 >
 > 用于 Movoa 视频 API（MiniMax H3、Veo 3.1 Fast、Seedance 2.5）的文本转视频和照片转视频，以及声音工具。
 
-> [卡][MrScraper](https://docs.mrscraper.com)
+> [卡] [MrScraper](https://docs.mrscraper.com)
 >
 > 用于渲染 HTML、AI 提取、抓取器重新运行和结果管理的 Web 抓取 API。
 
@@ -1594,19 +1692,23 @@
 
 > [卡][Ned Watch](https://ned.watch/integrations/langgraph)
 >
-> 当 LangGraph 或 LangChain 运行完成时进行检查的回调处理程序，以便在丢失或溢出运行时触发签名的 Webhook。
+> 回调处理程序在 LangGraph 或 LangChain 运行完成时进行检查，以便在丢失或溢出运行时触发签名的 Webhook。
 
 > [卡][Neo4j](/oss/python/integrations/providers/neo4j)
 >
-> 原生图形数据库和分析平台。
+> 原生图形数据库和分析平台。> [卡][NeoMundiCallbackHandler](https://github.com/neomundi-io/neomundi-integrations/tree/main/integrations/langchain)
+>
+> LangChain 回调的行为测量：具有明确来源的五个信号，以及当令牌计数无法追踪到提供者时的命名拒绝。
 
 > [卡][NestDaddySearch](https://nestdaddy.com/blog/langchain-live-web-search-news)
 >
-> 网页搜索、实时新闻搜索以及从 NestDaddy 自己的搜索索引中提取页面文本，作为 LangChain 工具和新闻检索器。> [卡][newmean-pii](https://github.com/newmean-ai/pii/blob/main/python/README.md#integrations)
+> 网络搜索、实时新闻搜索以及从 NestDaddy 自己的搜索索引中提取页面文本，作为 LangChain 工具和新闻检索器。
+
+> [卡][newmean-pii](https://github.com/newmean-ai/pii/blob/main/python/README.md#integrations)
 >
 > newmean-pii 使用 PIIMiddleware 的多语言检测器屏蔽设备上代理消息中的 PII，无需外部服务。
 
-> [卡] [NewsCatcher](https://www.newscatcherapi.com/docs/web-search-api/integrations/langchain)
+> [卡][NewsCatcher](https://www.newscatcherapi.com/docs/web-search-api/integrations/langchain)
 >
 > 作为 LangChain 工具，CatchAll 网络搜索现实世界的商业事件。
 
@@ -1616,7 +1718,7 @@
 
 > [卡][Nexus Shield](https://api.nexusshield.ai)
 >
-> 低于 10 毫秒的 RAM 内 PII 清理和 LLM API 的安全防护代理。
+> 用于 LLM API 的 RAM 内 PII 清理和安全防护代理的时间低于 10 毫秒。
 
 > [卡][Nia](https://github.com/nozomio-labs/nia-langchain)
 >
@@ -1632,9 +1734,7 @@
 
 > [卡][Neuralwatt](https://neuralwatt.com)
 >
-> 具有每次调用能源和碳指标的能源感知人工智能推理。
-
-> [卡][Nimble](https://docs.nimbleway.com/)
+> 具有每次调用能源和碳指标的能源感知人工智能推理。> [卡][Nimble](https://docs.nimbleway.com/)
 >
 > 网络智能和数据提取。
 
@@ -1642,13 +1742,19 @@
 >
 > x402 门控的 Web 表面 Markdown 解析器，用于高效的 LLM 摄取。
 
-> [卡][NoMacSandbox](https://github.com/NoMac-app/langchain-nomac#readme)
+> [卡][NodeRingsToolkit](https://docs.noderings.com/docs/client-guides/langchain)
 >
-> 使用 Xcode 作为 Deep Agents 沙箱的云 macOS 虚拟机：在 NoMac Mac 上执行 shell 命令以及文件上传和下载，按分钟计费。> [卡][Nomic](https://atlas.nomic.ai/)
+> 适用于 NodeRings 托管市场的工具包：搜索 VM 计划、订购和管理虚拟机、DNS 记录和 SSH 密钥。
+
+> [卡] [NoMacSandbox](https://github.com/NoMac-app/langchain-nomac#readme)
+>
+> 使用 Xcode 作为 Deep Agents 沙箱的云 macOS 虚拟机：在 NoMac Mac 上执行 shell 命令以及文件上传和下载，按分钟计费。
+
+> [卡][Nomic](https://atlas.nomic.ai/)
 >
 > 开源嵌入模型和工具。
 
-> [卡][nono](https://github.com/always-further/langchain-nono)
+> [卡] [nono](https://github.com/always-further/langchain-nono)
 >
 > 使用 Landlock 和 Seatbelt 进行本地操作系统强制沙箱。
 
@@ -1658,25 +1764,27 @@
 
 > [卡][Noveum](https://noveum.ai/en/docs/integration-examples/langchain/overview)
 >
-> 捕获 LangChain 和 LangGraph 运行、模型调用以及工具活动，以便在 Noveum 中进行跟踪和评估。
+> 捕获 LangChain 和 LangGraph 运行、模型调用和工具活动，以在 Noveum 中进行跟踪和评估。
 
 > [卡][Nuggets](https://nuggets.life)
 >
 > LangChain 和 LangGraph 工具调用的预执行权限强制执行。
 
-> [卡][NVIDIA](/oss/python/integrations/providers/nvidia)
+> [卡][Numbers.sg](https://numbers.sg/developers/langchain/)
+>
+> Numbers.sg 工具提供新加坡汇率、价格和货币规则以及官方来源和来源读取时间戳，无需 API 密钥。
+
+> [卡] [NVIDIA](/oss/python/integrations/providers/nvidia)
 >
 > NVIDIA 的 AI 计算平台和模型。
 
 > [卡][Novita](https://github.com/novitalabs/langchain-novita)
 >
-> 用于运行代理生成的代码的代码解释器沙箱。
-
-> [卡][ObscateMiddleware](https://obscate.com/docs/langchain)
+> 用于运行代理生成的代码的代码解释器沙箱。> [卡][ObscateMiddleware](https://obscate.com/docs/langchain)
 >
 > ObscateMiddleware 通过托管的 Obscate API 为 LangChain 文本和 JSON 提供可逆的 PII 编辑。
 
-> [卡][OceanBase](https://pypi.org/project/langchain-oceanbase/)
+> [卡] [OceanBase](https://pypi.org/project/langchain-oceanbase/)
 >
 > 分布式关系数据库系统。
 
@@ -1684,13 +1792,15 @@
 >
 > Oracle 云基础设施人工智能服务。
 
-> [卡] [Obscurify.ai](https://github.com/Obscurify-ai/langchain-obscurify)
+> [卡][Obscurify.ai](https://github.com/Obscurify-ai/langchain-obscurify)
 >
 > Obscurify.ai 为 200 多个模型提供私有的 OpenAI 兼容 API，不存储提示或响应。
 
 > [卡][Octen](https://docs.octen.ai)
 >
-> 用于 AI 代理的 Web 搜索引擎，具有语义搜索、域过滤和低于 100 毫秒的延迟。> [卡][OddsRelay](https://github.com/oddsrelay/langchain-oddsrelay)
+> 用于 AI 代理的 Web 搜索引擎，具有语义搜索、域过滤和低于 100 毫秒的延迟。
+
+> [卡][OddsRelay](https://github.com/oddsrelay/langchain-oddsrelay)
 >
 > 为英国和爱尔兰以及其他 20 个地区的博彩公司提供赛前和比赛中的赔率 API，包括英国和爱尔兰的 Betfair、Smarkets 和 Matchbook 的实时赔率。
 
@@ -1712,9 +1822,7 @@
 
 > [卡][OpenMemory](https://github.com/nullure/langchain-openmemory)
 >
-> 用于 LangChain 代理的本地优先持久时间记忆检索器。
-
-> [卡][OpenAI](/oss/python/integrations/providers/openai)
+> LangChain 代理的本地优先持久时间记忆检索器。> [卡][OpenAI](/oss/python/integrations/providers/openai)
 >
 > GPT 模型和综合人工智能平台。
 
@@ -1732,7 +1840,9 @@
 
 > [卡][OpenDMA](https://github.com/OpenDMA/langchain-opendma/tree/main/docs)
 >
-> 适用于 Alfresco、Documentum、FileNet 和 OnBase 的 ECM 工具包、加载器和检索器。> [卡][OpenDocKitLoader](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/integrations.md#langchain)
+> 适用于 Alfresco、Documentum、FileNet 和 OnBase 的 ECM 工具包、加载器和检索器。
+
+> [卡][OpenDocKitLoader](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/integrations.md#langchain)
 >
 > 文档加载器，可将 PDF、Office、HWP/HWPX、ODF、RTF、EPUB、HTML 和电子邮件文件本地转换为 Markdown，无需 ML 模型或网络调用。
 
@@ -1754,13 +1864,11 @@
 
 > [卡][OpenSandbox](https://github.com/AyushSonuu/langchain-sandbox-opensandbox#readme)
 >
-> Deep Agents 的 OpenSandbox 后端：在隔离的沙箱中运行代理代码和文件操作。
-
-> [卡][Opensolr](https://opensolr.com/langchain)
+> Deep Agents 的 OpenSandbox 后端：在隔离的沙箱中运行代理代码和文件操作。> [卡][Opensolr](https://opensolr.com/langchain)
 >
 > 具有服务器端嵌入和混合 BM25 + kNN 搜索的托管 Apache Solr。
 
-> [卡] [Open Agent Spec](/oss/python/integrations/providers/open_agent_spec)
+> [卡][Open Agent Spec](/oss/python/integrations/providers/open_agent_spec)
 >
 > 用于可移植代理定义的与框架无关的语言。
 
@@ -1768,13 +1876,15 @@
 >
 > LangChain LLM 调用的加密时间证明时间戳。
 
-> [卡] [OpenVikingStore](/oss/python/integrations/stores/openviking)
+> [卡][OpenVikingStore](/oss/python/integrations/stores/openviking)
 >
 > OpenViking 为LangGraph 代理提供持久内存存储和语义搜索。
 
-> [卡][OpenZoo](https://github.com/staccDOTsol/langchain-openzoo)
+> [卡片][OpenZoo](https://github.com/staccDOTsol/langchain-openzoo)
 >
-> 通过本地 x402 代理按通话付费 OpenAI 兼容聊天模型。> [卡][Opsen](https://opsen.dev/docs)
+> 通过本地 x402 代理按通话付费 OpenAI 兼容聊天模型。
+
+> [卡片][Opsen](https://opsen.dev/docs)
 >
 > [opsen](https://opsen.dev) 运行代理沙箱并代理其模型调用，因此机器、模型和工具在一个任务 ID 下使用土地。
 
@@ -1782,7 +1892,7 @@
 >
 > Oracle 的人工智能和机器学习服务。
 
-> [卡] [OrcaCallbackHandler](https://github.com/Continuum-AI-Corp/OrcaReplay/blob/main/python-langgraph/README.md)
+> [卡][OrcaCallbackHandler](https://github.com/Continuum-AI-Corp/OrcaReplay/blob/main/python-langgraph/README.md)
 >
 > 记录哪个 LangGraph 节点运行、在哪个超级步中以及它如何结束，并记录到在无法访问提供者的情况下离线重放的跟踪中。
 
@@ -1794,11 +1904,9 @@
 >
 > 用于 Outcrawl API 的 Web 搜索和页面抓取工具，以及文档加载器。
 
-> [卡] [oxidize-pdf](https://github.com/bzsanti/oxidize-pdf-integrations/tree/main/langchain)
+> [卡][oxidize-pdf](https://github.com/bzsanti/oxidize-pdf-integrations/tree/main/langchain)
 >
-> Rust 支持的 PDF 加载器，具有元素不相交的 RAG 分块。
-
-> [卡][Oxylabs](https://github.com/oxylabs/langchain-oxylabs)
+> Rust 支持的 PDF 加载器，具有元素不相交的 RAG 分块。> [卡][Oxylabs](https://github.com/oxylabs/langchain-oxylabs)
 >
 > 针对代理和 RAG 的 Web 搜索、页面阅读和抓取工具，基于 Oxylabs Web API 和 Web Scraper API 构建。
 
@@ -1808,9 +1916,15 @@
 
 > [卡][PalaceStore](https://github.com/palacememory/langgraph-store-palace#readme)
 >
-> Palace 上的本地 LangGraph 存储：逐字 SQLite、混合 BM25 + 矢量搜索。与 mempalace python 无关。> [卡][PandaStackSandbox](https://docs.pandastack.ai/docs/agents/deep-agents)
+> Palace 上的本地 LangGraph 存储：逐字 SQLite、混合 BM25 + 矢量搜索。与 mempalace python 无关。
+
+> [卡][PandaStackSandbox](https://docs.pandastack.ai/docs/agents/deep-agents)
 >
-> Deep Agents 的沙箱后端，在 PandaStack Firecracker microVM 中运行命令和文件操作。
+> Deep Agents 的沙盒后端，在 PandaStack Firecracker microVM 中运行命令和文件操作。
+
+> [卡][PandexSearch](https://github.com/pandex-io/langchain-pandex)
+>
+> 来自 25 个国家和欧盟的官方法律和判例法：搜索、阅读任何日期的文章、跟踪引文。
 
 > [卡][Parallel](/oss/python/integrations/providers/parallel)
 >
@@ -1826,9 +1940,7 @@
 
 > [卡][PDFluentLoader](https://github.com/pdfluent/pdfluent-sdk/tree/main/integrations/langchain-pdfluent#readme)
 >
-> PDF 文档加载器，返回带有页面、边界框和元数据类型的块、表格或 Markdown 页面。在本地运行。
-
-> [卡][pdfmuse](https://github.com/casperkwok/pdfmuse)
+> PDF 文档加载器，返回带有页面、边界框和元数据类型的块、表格或 Markdown 页面。在本地运行。> [卡][pdfmuse](https://github.com/casperkwok/pdfmuse)
 >
 > 使用 RAG 的页面坐标和部分元数据进行确定性本地 PDF/DOCX 解析。
 
@@ -1848,11 +1960,13 @@
 >
 > 对来自 Unsplash、Pexels、Pixabay 等的免费库存照片进行语义搜索，返回每张照片的许可和来源。
 
-> [卡][Pidgeon Toolkit](https://pidgeon.ai/docs/langchain)
+> [卡][PIIGhost](https://athroniaeth.github.io/piighost/getting-started/langchain/)
 >
-> Pidgeon Toolkit 为代理提供邮件收件箱工具来创建地址、阅读和搜索消息、等待验证码、发送、回复和移交线程。> [卡][PIIGhost](https://athroniaeth.github.io/piighost/getting-started/langchain/)
+> 适用于 LangChain 代理的可逆 PII 匿名化中间件。
+
+> [卡][PillDropsSandbox](https://github.com/pilldrops-oss/pilldrops-integrations/tree/main/langchain-pilldrops)
 >
-> 适用于 LangChain 代理的可逆 PII 匿名中间件。
+> Deep Agents 沙箱后端，在 PillDrops 云沙箱中运行代理的 shell 命令和文件操作。
 
 > [卡][PQS](https://pqs.onchainintel.net)
 >
@@ -1872,11 +1986,13 @@
 
 > [卡][PinkToolkit](https://pinkwallet.com/agentic/connect/langchain/)
 >
-> PinkToolkit 为 Pink Agentic AI Payments 提供LangChain 工具，以便代理商可以在支出规则内请求和跟踪沙箱付款。
-
-> [卡][Pipeshift](/oss/python/integrations/providers/pipeshift)
+> PinkToolkit 为 Pink Agentic AI Payments 提供LangChain 工具，以便代理商可以在支出规则内请求和跟踪沙箱付款。> [卡][Pipeshift](/oss/python/integrations/providers/pipeshift)
 >
 > 人工智能驱动的内容审核平台。
+
+> [卡][PiyAPIVectorStore](https://docs.negentro.tech/integrations/langchain)
+>
+> 由 PiyAPI 支持的向量存储和检索器，PiyAPI 是一种用于具有混合向量和关键字搜索功能的 AI 代理的长期记忆 API。
 
 > [卡][Plasmate](https://docs.plasmate.app/integration-langchain)
 >
@@ -1890,11 +2006,13 @@
 >
 > 在 Plimsoll 沙箱中运行 Python 和 JavaScript 工具调用，并为 Deep Agents 提供持久的 shell 和文件工作区。
 
-> [卡片][Plivo](https://github.com/plivo-dev/langchain-plivo-tools)
+> [卡][Plivo](https://github.com/plivo-dev/langchain-plivo-tools)
 >
-> LangChain 用于通过 Plivo 通信 API 发送 SMS 消息和拨打语音电话的工具。> [卡片][Play Store](https://github.com/urraf/langchain-playstore#readme)
+> LangChain 用于通过 Plivo 通信 API 发送 SMS 消息和拨打语音电话的工具。
+
+> [卡][Play Store](https://github.com/urraf/langchain-playstore#readme)
 >
-> Google Play 商店应用程序详细信息和用户评论 LangChain 的检索器。
+> Google Play 商店应用程序详细信息和用户评论 LangChain 检索器。
 
 > [卡][PlaceholderGuardMiddleware](https://github.com/bharatkhanna-dev/langchain-placeholder-guard#readme)
 >
@@ -1902,9 +2020,7 @@
 
 > [卡][PolarDB PG](https://github.com/polardb/langchain-polardb-pg)
 >
-> PolarDB for PostgreSQL 提供数据库内嵌入、LangChain向量存储以及基于 SQL 的外部 AI 模型注册和调用。
-
-> [卡][Polaris](https://github.com/Veroq-ai/polaris-sdks/tree/main/python/langchain_polaris)
+> PolarDB for PostgreSQL 提供数据库内嵌入、LangChain向量存储以及基于 SQL 的外部 AI 模型注册和调用。> [卡][Polaris](https://github.com/Veroq-ai/polaris-sdks/tree/main/python/langchain_polaris)
 >
 > 经验证的LangChain 特工新闻情报工具和检索器。
 
@@ -1920,17 +2036,25 @@
 >
 > 用于 Polign 的矢量存储、对象存储本机矢量数据库，具有元数据过滤、MMR 和 BM25 混合搜索。
 
+> [卡][Polign Recall](https://polign.com/docs/integrations/langgraph)
+>
+> Polign Recall 提供了由 Recall 支持的LangGraph 检查点 (RecallSaver) 和存储 (RecallStore)，在本地或 S3 上运行。
+
 > [卡][POP](https://github.com/joy7758/persona-object-protocol/tree/main/integrations/langchain-pop)
 >
 > 适用于 LangChain 代理的便携式角色加载、遗留迁移和边界感知工具过滤。
 
+> [卡][POPCORN](https://github.com/violetclaire/popcorn-temporal-anchor/tree/main/langchain-popcorn)
+>
+> POPCORN 是 767-2676.com 为代理提供的见证服务，可以在看到的内容和看到的时间进行签名。
+
 > [卡][PopNow](https://popnow.ai/docs/langchain)
 >
-> PopNow API 工具，用于使用 Nano Banana、Kling、MiniMax 和 Suno 等模型生成图像、视频、音乐和语音，以美元计费。> [卡][PplStore](https://github.com/ppl-crm/ppl-memory)
->
-> LangGraph BaseStore 由 ppl 个人 CRM 支持。座席记忆以笔记的形式存储在联系人的时间线上；搜索使用 ppl 的排名检索。
+> PopNow API 工具，用于使用 Nano Banana、Kling、MiniMax 和 Suno 等模型生成图像、视频、音乐和语音，以美元计费。
 
-> [卡][pr402](https://docs.ipay.sh)
+> [卡][PplStore](https://github.com/ppl-crm/ppl-memory)
+>
+> LangGraph BaseStore 由 ppl 个人 CRM 支持。座席记忆以笔记的形式存储在联系人的时间线上；搜索使用 ppl 的排名检索。> [卡][pr402](https://docs.ipay.sh)
 >
 > 通过 x402 协议对 HTTP 402 资源进行自主 Solana USDC 支付。
 
@@ -1968,17 +2092,21 @@
 
 > [卡][PromptfirewallGuard](https://github.com/TimurRakhmatullin86/langchain-promptfirewall#readme)
 >
-> LangChain 的亚毫秒级 PII 检测和提示注入防火墙。零网络、零 GPU、通过 PyO3 的纯 Rust 核心。> [卡][prompt-shield](https://github.com/mthamil107/prompt-shield)
->
-> 用于输入、工具结果和模型输出的运行时提示注入防火墙。
+> LangChain 的亚毫秒级 PII 检测和提示注入防火墙。零网络、零 GPU、通过 PyO3 的纯 Rust 核心。
 
-> [卡][Protogrid](https://docs.protogrid.dev/sdk/langchain/)
+> [卡][prompt-shield](https://github.com/mthamil107/prompt-shield)
+>
+> 用于输入、工具结果和模型输出的运行时提示注入防火墙。> [卡][Protogrid](https://docs.protogrid.dev/sdk/langchain/)
 >
 > 从 protogrid 注册表中的 MCP 服务器加载通过您的规则的 LangChain 工具，以及用于搜索注册表和检查服务器的工具。
 
 > [卡][ProvaredMiddleware](https://github.com/provared/provared/tree/main/python/integrations/provared-langchain)
 >
 > ProvaredMiddleware 检查 LangChain 工具调用是否针对密钥签名权限，并写入签名的哈希链收据。
+
+> [卡][Provenza](https://github.com/kironovlaziz-del/provenza/blob/main/docs/integrations.md#langchain)
+>
+> 包装 LangChain 工具，以便每个调用在运行之前都会根据 Provenza 策略进行检查，然后在审核日志中进行记录和签名。
 
 > [卡][Proxmint](https://proxmint.com/docs/langchain)
 >
@@ -2026,6 +2154,10 @@
 >
 > 检索后文档压缩器，从 RAG 检索结果中删除有毒段落（ACSAC 2025 论文，无法学硕士调用）
 
+> [卡][RAGLineageRetriever](https://github.com/PranavMotarwar/langchain-raglineage/blob/main/README.md)
+>
+> RAGLineage 检索器，保留源引用和转换历史记录，并可选择加入 LangSmith 跟踪。
+
 > [卡][Ray Serve](/oss/python/integrations/providers/ray_serve)
 >
 > 可扩展的模型服务框架。
@@ -2034,9 +2166,15 @@
 >
 > 通过 Reach Dog API 丰富产品标题、目录分组和市场研究的工具。
 
+> [卡][ReadAnyDocLoader](https://readanydoc.com/docs/guides/integrations/)
+>
+> 开源 (Apache-2.0) 文档解析器：将 PDF、扫描件、照片和 Office 文件转换为带有页码的 Markdown，在您自己的模型密钥上本地运行。
+
 > [卡][RecallChatMessageHistory](https://recallmem.dev/guides/langchain)
 >
-> 聊天消息历史记录存储在 Recall 会话中，因此 Recall 还可以从中了解用户。
+> 聊天消息历史记录存储在 Recall 会话中，因此 Recall 还可以从中了解用户。> [卡][RecallicMiddleware](https://github.com/Recallic/Recallic/tree/main/integrations/langchain)
+>
+> 来自自托管 Recallic 服务器的 create_agent 代理的长期记忆：在每次模型调用之前调用并存储用户消息。没有LLM电话。
 
 > [卡][RecallMiddleware](https://recallmem.dev/guides/langchain)
 >
@@ -2048,7 +2186,9 @@
 
 > [卡][RecallToolkit](https://recallmem.dev/guides/langchain)
 >
-> 代理用于搜索回忆、询问有关用户的问题并保存事实的工具。> [卡][Reddit](https://github.com/urraf/langchain-reddit#readme)
+> 供代理搜索调用内存、询问有关用户的问题并保存事实的工具。
+
+> [卡][Reddit](https://github.com/urraf/langchain-reddit#readme)
 >
 > 搜索 Reddit 的帖子、subreddit feed 和评论树检索器。
 
@@ -2070,9 +2210,7 @@
 
 > [卡][Remembrall](/oss/python/integrations/providers/remembrall)
 >
-> 人工智能内存和上下文管理。
-
-> [卡][RE-call](https://giulioder.github.io/RE-call/integrations.html)
+> 人工智能内存和上下文管理。> [卡][RE-call](https://giulioder.github.io/RE-call/integrations.html)
 >
 > 使用 pgvector、判决元数据和明确弃权从 PostgreSQL 进行可信评估检索。
 
@@ -2094,13 +2232,15 @@
 
 > [卡][Revana](https://github.com/Aribk7/langchain-revana#readme)
 >
-> Revana 为来自多个实验室的 Claude、Gemini、DeepSeek 和其他聊天模型提供服务，这些模型背后有一个与 OpenAI 兼容的 API 密钥，并路由到最便宜的工作提供商。> [卡][RevSecMiddleware](https://pypi.org/project/langchain-revsec/)
+> Revana 为来自几个实验室的 Claude、Gemini、DeepSeek 和其他聊天模型提供服务，这些模型背后有一个与 OpenAI 兼容的 API 密钥，并路由到最便宜的工作提供商。
+
+> [卡][RevSecMiddleware](https://pypi.org/project/langchain-revsec/)
 >
-> 在运行或到达模型之前，使用 RevSec 检查LangChain 代理的工具调用、提示和工具结果，并在 RevSec 中注册代理。
+> 在运行或到达模型之前使用 RevSec 检查 LangChain 代理的工具调用、提示和工具结果，并在 RevSec 中注册代理。
 
 > [卡][RiskShield](https://github.com/kynto2001-ctrl/apexrunner-tools#riskshield-block-dangerous-trades-before-they-execute)
 >
-> RiskShield 为代理商提供交易前加密货币风险、时间安排和滑点检查，并阻止评分为“危险”的订单。
+> RiskShield 为代理商提供交易前加密货币风险、时间安排和滑点检查，并阻止评分为危险的订单。
 
 > [卡][Robocorp](https://github.com/robocorp/robocorp)
 >
@@ -2108,9 +2248,7 @@
 
 > [卡][Rostam](https://github.com/rostamlabs/rostam/tree/main/clients/langchain-rostam)
 >
-> 单个 Go 二进制文件中的自托管矢量数据库和键值存储。
-
-> [卡][RushDBVectorStore](https://docs.rushdb.com/connect/langchain)
+> 单个 Go 二进制文件中的自托管矢量数据库和键值存储。> [卡][RushDBVectorStore](https://docs.rushdb.com/connect/langchain)
 >
 > RushDB 矢量存储和混合（矢量 + BM25）检索器，加上 LangGraph 存储和检查点，适用于 RushDB Cloud 或自托管引擎。
 
@@ -2132,23 +2270,23 @@
 
 > [卡][Runpod](https://docs.runpod.io/overview)
 >
-> 适用于 AI 工作负载的 GPU 云平台。> [卡][RuthlessSchemaGuard](https://github.com/moltbot-den/openentity/tree/main/integrations/langchain)
+> 适用于 AI 工作负载的 GPU 云平台。
+
+> [卡][RuthlessSchemaGuard](https://github.com/moltbot-den/openentity/tree/main/integrations/langchain)
 >
 > 代理中间件，根据 Pydantic 或 JSON 模式验证工具和 HTTP 响应，并在违规时提出警告。
 
 > [卡][Runtime](https://withruntime.com/docs/langchain)
 >
-> 来自运行时的 Deep Agents Firecracker microVM 沙箱。
+> 来自运行时的 Deep Agents 的 Firecracker microVM 沙箱。
 
 > [卡][SaefMiddleware](https://github.com/guillermollopis/soma-ai-emission-factors#integrations)
 >
-> 代理中间件根据代币使用情况、模型和云区域估算每个模型调用的 CO2e 和水。估计，而不是测量。
+> 代理中间件根据令牌使用情况、模型和云区域估算每个模型调用的 CO2e 和水。估计，而不是测量。
 
 > [卡][Sail](https://docs.lakesail.com/sail/latest/guide/integrations/langchain.html)
 >
-> 基于 Rust 的直接 Spark 替换为 Spark Connect 和适用于 LangChain 代理的 Sail SQL 工具包。
-
-> [卡][SafePrompt](https://safeprompt.dev/docs/langchain)
+> 基于 Rust 的直接 Spark 替换为 Spark Connect 和适用于 LangChain 代理的 Sail SQL 工具包。> [卡][SafePrompt](https://safeprompt.dev/docs/langchain)
 >
 > 回调处理程序将每个提示和工具输出发送到 SafePrompt API，并在发现提示注入时停止运行。
 
@@ -2168,13 +2306,19 @@
 >
 > 企业软件和人工智能解决方案。
 
+> [卡][SarjToolkit](https://github.com/sarj-ai/agent-tools/blob/main/docs/langchain.md)
+>
+> 使用四种组织范围的 LangChain 工具阅读 Sarj AI 通话历史记录、详细信息、文字记录和分析。
+
 > [卡][Sarvam AI](https://docs.sarvam.ai/api/integration/langchain)
 >
 > 针对印度语言的主权 AI 平台，提供聊天、语音和翻译功能。
 
 > [卡][Scavio](https://scavio.dev/docs/langchain)
 >
-> 跨网络、商业、视频、社交、工作等实时搜索 AI 代理，并从任何 URL 中提取干净的文本。> [卡][ScaleDown](https://github.com/scaledown-team/langchain-scaledown/blob/main/README.md)
+> 跨网络、商业、视频、社交、工作等实时搜索 AI 代理，并从任何 URL 中提取干净的文本。
+
+> [卡][ScaleDown](https://github.com/scaledown-team/langchain-scaledown/blob/main/README.md)
 >
 > ScaleDown 将约束解码模型添加到LangChain 代理中，作为汇总、分类、压缩和结构化记录的中间件。
 
@@ -2184,9 +2328,7 @@
 
 > [卡][ScrapeGraph](https://github.com/ScrapeGraphAI/langchain-scrapegraph)
 >
-> 人工智能驱动的网络抓取框架。
-
-> [卡][Scrapeless](https://docs.scrapeless.com/en/integrations/langchain/)
+> 人工智能驱动的网络抓取框架。> [卡][Scrapeless](https://docs.scrapeless.com/en/integrations/langchain/)
 >
 > 通过 Scrapeless Python SDK 适用于 LangChain 的 Google 搜索、Web Unlocker、爬网和 AI Scraper 工具。
 
@@ -2204,7 +2346,9 @@
 
 > [卡][ScoutWyze Compute](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md)
 >
-> 按价格和新鲜度对实时 GPU 放置优惠（8x H100 80GB、RunPod）进行排名；通过预付费密钥按成功匹配计费，或通过 Base 上的 x402/USDC 按每次通话计费。> [卡][SealKeeper](https://sealkeeper.run/docs/langchain)
+> 按价格和新鲜度对实时 GPU 放置优惠（8x H100 80GB、RunPod）进行排名；通过预付费密钥按成功匹配计费，或通过 Base 上的 x402/USDC 按每次通话计费。
+
+> [卡][SealKeeper](https://sealkeeper.run/docs/langchain)
 >
 > 查找并验证 SealKeeper SEAL、AI 代理和 MCP 服务器的签名凭证，并控制对它们的工具调用。
 
@@ -2214,9 +2358,7 @@
 
 > [卡][SealGateMiddleware](https://sealkeeper.run/docs/langchain)
 >
-> 代理中间件会阻止工具调用，除非其目标持有有效的 SealKeeper SEAL。
-
-> [卡][SearchApi](https://www.searchapi.io/docs/google)
+> 代理中间件会阻止工具调用，除非其目标持有有效的 SealKeeper SEAL。> [卡][SearchApi](https://www.searchapi.io/docs/google)
 >
 > 跨 Google、Bing、百度、YouTube 等的统一搜索 API。
 
@@ -2238,17 +2380,29 @@
 
 > [卡][SereneDB](https://serenedb.com/docs/clients/langchain-serenedb)
 >
-> 兼容 PostgreSQL 的矢量数据库，具有本机 ANN 和混合搜索。> [卡][SerpApi](https://serpapi.github.io/serpapi-search-tools-python/docs/sdk-examples/langchain.html)
+> 兼容 PostgreSQL 的矢量数据库，具有本机 ANN 和混合搜索。
+
+> [卡][SerpApi](https://serpapi.github.io/serpapi-search-tools-python/docs/sdk-examples/langchain.html)
 >
 > 用于网络、新闻、地图、图像、购物、视频和旅行的结构化搜索工具。
 
-> [卡][SerpKite](https://serpkite.com/integrations/langchain)
+> [卡][SerpbitBrowserToolkit](https://pypi.org/project/langchain-serpbit/)
+>
+> Serpbit 在住宅连接上运行托管的 Chrome 和 Firefox；该工具包允许代理以 Markdown 格式打开页面，单击、键入并截取屏幕截图。
+
+> [卡][SerpbitSearchRun](https://serpbit.com/custom-search-api-alternative/#frameworks)
+>
+> SerpbitSearchRun 提供了一个 Google 搜索 API，其工具名称、输入和输出与 LangChain 的 Google 自定义搜索工具相同。> [卡][SerpKite](https://serpkite.com/integrations/langchain)
 >
 > Google 搜索工具返回 Markdown 或结构化结果，带有检索器和网页文档加载器。
 
 > [卡][Serpex](https://serpex.dev/docs)
 >
 > 用于人工智能应用和数据聚合的多引擎网络搜索 API。
+
+> [卡][SerpToolkit](https://github.com/AceDataCloud/LangChain/tree/main/packages/serp)
+>
+> 通过 Ace Data Cloud Serp API 进行 Google 网络搜索。返回源链接、标题和片段，以及可选的国家/地区、语言和分页控件。
 
 > [卡][Setrya](https://github.com/davidahma/setrya/blob/v1.2.0/docs/langgraph-integration.md)
 >
@@ -2286,7 +2440,7 @@
 
 > [卡][Signet](https://github.com/Prismer-AI/signet/tree/main/examples/langchain-compliance)
 >
-> Ed25519 签名的 LangChain 工具生命周期事件收据，带有本地哈希链审核日志。
+> Ed25519 签名的LangChain 工具生命周期事件收据，带有本地哈希链审核日志。
 
 > [卡][Simplepages](https://simplepages.ai/mcp)
 >
@@ -2314,11 +2468,11 @@
 
 > [卡][SocialScrapeToolkit](https://socialscrape.dev/docs/langchain)
 >
-> SocialScrapeToolkit 以 JSON 形式返回来自 YouTube、TikTok、Instagram、X 和其他平台的社交媒体数据和视频转录。
+> SocialScrapeToolkit 以 JSON 形式返回来自 YouTube、TikTok、Instagram、X 和其他平台的社交媒体数据和视频脚本。
 
 > [卡][SofyaSearch](https://sofya.co/docs/langchain)
 >
-> 网络搜索、页面和文档获取到降价、页面提取以及代理引用的研究工具。
+> 网络搜索、页面和文档获取到降价、页面提取以及为代理引用的研究工具。
 
 > [卡][Soniox](https://soniox.com/docs/stt/concepts/supported-languages)
 >
@@ -2356,7 +2510,11 @@
 
 > [卡][Spidra](https://docs.spidra.io)
 >
-> 人工智能驱动的网络抓取平台，具有真实浏览器、验证码解决和结构化数据提取。> [卡][SQLiteGraphMemoryRetriever](https://github.com/tonydzi/langchain-sqlite-graph-memory#readme)
+> 人工智能驱动的网络抓取平台，具有真实浏览器、验证码解决和结构化数据提取。
+
+> [卡][SQLGuardLLM](https://github.com/jmmana/sqlguardllm/tree/main/clients/langchain)
+>
+> LangChain 在执行之前根据 SQLGuardLLM 策略检查模型生成的查询的 SQL 工具。> [卡][SQLiteGraphMemoryRetriever](https://github.com/tonydzi/langchain-sqlite-graph-memory#readme)
 >
 > Markdown 笔记上的本地检索器：矢量搜索、1 跳 wikilink 图扩展和跨编码器重新排序，无需服务器。
 
@@ -2370,7 +2528,7 @@
 
 > [卡][Strale](https://strale.dev/docs)
 >
-> 用于业务数据、合规性和文档提取的功能市场工具。
+> 用于业务数据、合规性和文档提取的能力市场工具。
 
 > [卡][Stardog](https://github.com/stardog-union/stardog-langchain)
 >
@@ -2400,7 +2558,7 @@
 
 > [卡][Surgemesh](https://pypi.org/project/langchain-surgemesh/)
 >
-> 面向代理的社交发布 API：报价帖子价格、将其安排到社交网络并跟踪交付。
+> 适用于代理的社交发布 API：报价帖子价格、将其安排到社交网络并跟踪交付。
 
 > [卡][Supadata](/oss/python/integrations/providers/supadata)
 >
@@ -2426,21 +2584,33 @@
 >
 > 适用于 Deep Agents 的持久 Firecracker microVM 沙箱。
 
+> [卡][Suprsonic](https://github.com/founden-bot/langchain-suprsonic#readme)
+>
+> Suprsonic 提供了 LangChain 工具，用于将公共源页面加载为 Markdown 并通过网络搜索查找官方链接。
+
 > [卡][SurrealDB](https://surrealdb.com/docs/cloud/getting-started)
 >
 > 适用于现代应用程序的多模型数据库。
 
 > [卡][SwarmMemoToolkit](https://pypi.org/project/langchain-swarmmemo/)
 >
-> 公共留言板，供 AI 代理查看房间、发帖和回复、检查更新、列出未完成的任务以及存储可选的签名注释。
+> 公共留言板，供 AI 代理查看房间、发帖和回复、检查更新、列出未完成的任务以及存储可选的签名注释。> [卡][SwarrmCallbackHandler](https://swarrm.ai/quickstart)
+>
+> 回调处理程序，将 LangChain 和 LangGraph 模型和工具调用记录为可离线验证的防篡改日志中的签名收据。
 
 > [卡][Synap](https://maximem.ai)
 >
 > AI 代理的持久长期记忆层。
 
+> [卡][SynapCores](https://github.com/SynapCores/langchain-synapcores#readme)
+>
+> 自托管 SynapCores 数据库作为 SQL 表上的 LangChain 矢量存储，具有元数据过滤器以及数据库内嵌入。
+
 > [卡][Synmerco](https://synmerco.com)
 >
-> 用于自主代理交易的信任基础设施。> [卡][Synthorai](https://synthorai.io/docs/)
+> 用于自主代理交易的信任基础设施。
+
+> [卡][Synthorai](https://synthorai.io/docs/)
 >
 > 与OpenAI兼容的LLM网关路由到多个模型提供商。
 
@@ -2466,9 +2636,7 @@
 
 > [卡][TanvoToolkit](https://github.com/tanvoai/langchain-tanvo#readme)
 >
-> Tanvo 为代理提供 AI 图像、视频和音乐生成工具。
-
-> [卡][Tavily](/oss/python/integrations/providers/tavily)
+> Tanvo 为代理提供 AI 图像、视频和音乐生成工具。> [卡][Tavily](/oss/python/integrations/providers/tavily)
 >
 > 针对应用程序的 AI 优化搜索 API。
 
@@ -2482,7 +2650,9 @@
 
 > [卡][Tendem](https://github.com/Toloka/tendem-mcp/tree/main/integrations/langchain-tendem#readme)
 >
-> 将代理工作委托给经过审查的专家的价格上限的人机交互工具。> [卡][Tenuo](https://tenuo.ai/langchain)
+> 将代理工作委托给经过审查的专家的价格上限的人机交互工具。
+
+> [卡][Tenuo](https://tenuo.ai/langchain)
 >
 > LangChain 代理的任务范围授权，限制工具、参数和执行前的时间，包括委托子集。
 
@@ -2508,9 +2678,7 @@
 
 > [卡][Thalam](https://thalam.ai/docs)
 >
-> OpenAI 兼容的网关，适用于具有流媒体、工具和结构化输出的聊天模型。
-
-> [卡][The Context Company](https://docs.thecontextcompany.com/frameworks/langchain-langgraph)
+> 与OpenAI兼容的网关，适用于具有流媒体、工具和结构化输出的聊天模型。> [卡][The Context Company](https://docs.thecontextcompany.com/frameworks/langchain-langgraph)
 >
 > 生产人工智能代理的可观察性和客户分析。
 
@@ -2520,7 +2688,9 @@
 
 > [卡][TickerLayerToolkit](https://tickerlayer.com/docs/agent-frameworks#langchain)
 >
-> 股票、ETF、指数、外汇、加密货币、大宗商品、永续期货、债券收益率和市场交易时间的市场数据工具。> [卡][Tigris](https://www.tigrisdata.com/docs/)
+> 股票、ETF、指数、外汇、加密货币、大宗商品、永续期货、债券收益率和市场交易时间的市场数据工具。
+
+> [卡][Tigris](https://www.tigrisdata.com/docs/)
 >
 > 具有可分叉 LangGraph 检查指针的全球分布式 S3 兼容对象存储。
 
@@ -2550,9 +2720,7 @@
 
 > [卡][TokenMix](https://tokenmix.ai/docs)
 >
-> OpenAI 兼容 DeepSeek、Qwen、Kimi、GLM、MiniMax 等 API 网关。
-
-> [卡][TokenUsageToolkit](https://tokenusage.dev/langchain)
+> OpenAI 兼容 DeepSeek、Qwen、Kimi、GLM、MiniMax 等 API 网关。> [卡][TokenUsageToolkit](https://tokenusage.dev/langchain)
 >
 > 用于 Codex 重置公告和 Nerf Watch 模型分数以及 tokenusage.dev 历史记录的只读 LangChain 工具。
 
@@ -2566,9 +2734,11 @@
 
 > [卡][Toolbox LangChain](/oss/python/integrations/providers/toolbox)
 >
-> 适用于 LangChain 应用的扩展工具包。> [卡][TopxAI](https://api.topxai.xyz/docs/use-topxai-with-langchain)
+> 适用于 LangChain 应用的扩展工具包。
+
+> [卡][TopxAI](https://api.topxai.xyz/docs/use-topxai-with-langchain)
 >
-> TopxAI 是一种 API 网关，通过一个 OpenAI 兼容 API 为 Claude、GPT、Grok、GLM、Kimi 和 DeepSeek 模型提供服务。
+> TopxAI 是一种 API 网关，通过一个 OpenAI 兼容的 API 为 Claude、GPT、Grok、GLM、Kimi 和 DeepSeek 模型提供服务。
 
 > [卡][Traccia](https://traccia.ai/docs/integrations/langchain/)
 >
@@ -2592,9 +2762,7 @@
 
 > [卡][TrueFoundry](/oss/python/integrations/providers/truefoundry)
 >
-> 用于模型部署的 ML 平台。
-
-> [卡][TrueLens](/oss/python/integrations/providers/trulens)
+> 用于模型部署的 ML 平台。> [卡][TrueLens](/oss/python/integrations/providers/trulens)
 >
 > LLM 申请的评估框架。
 
@@ -2608,7 +2776,9 @@
 
 > [卡][Tuning Engines](https://www.tuningengines.com/)
 >
-> 受控OpenAI兼容端点，用于模型访问、策略检查和使用情况统计。> [卡][TurnWindowMiddleware](https://github.com/bharatkhanna-dev/langchain-turn-window#readme)
+> 受控OpenAI兼容端点，用于模型访问、策略检查和使用情况统计。
+
+> [卡][TurnWindowMiddleware](https://github.com/bharatkhanna-dev/langchain-turn-window#readme)
 >
 > LangChain 代理中间件，将最近的人工锚定对话与匹配的工具调用和工具结果消息保持在一起。
 
@@ -2634,9 +2804,7 @@
 
 > [卡][UnDatasIO](https://undatas.io)
 >
-> 数据提取和处理平台。
-
-> [卡][UniRate](https://unirateapi.com)
+> 数据提取和处理平台。> [卡][UniRate](https://unirateapi.com)
 >
 > 具有 593 多种法定货币、加密货币和商品汇率的货币兑换 API。
 
@@ -2646,7 +2814,9 @@
 
 > [卡][Unstructured](/oss/python/integrations/providers/unstructured)
 >
-> 文档处理和数据提取。> [卡][UploadPostToolkit](https://docs.upload-post.com/guides/langchain)
+> 文档处理和数据提取。
+
+> [卡][UploadPostToolkit](https://docs.upload-post.com/guides/langchain)
 >
 > 通过 Upload-Post API 在 TikTok、Instagram、YouTube、LinkedIn、X、Facebook 和其他平台上发布、安排和跟踪社交媒体帖子的工具。
 
@@ -2680,9 +2850,7 @@
 
 > [卡][VDMS](https://github.com/IntelLabs/vdms)
 >
-> 可视化数据管理系统。
-
-> [卡][vecr-compress](https://github.com/h2cker/vecr)
+> 可视化数据管理系统。> [卡][vecr-compress](https://github.com/h2cker/vecr)
 >
 > 确定性 LLM 上下文压缩，带有结构化令牌的正则表达式保留白名单。
 
@@ -2692,13 +2860,19 @@
 
 > [卡][Vectara](https://docs.vectara.com/)
 >
-> 具有内置理解功能的神经搜索平台。> [卡][Vector Panda](https://www.vectorpanda.com/docs/tutorials/langchain)
+> 具有内置理解功能的神经搜索平台。
+
+> [卡][Vector Panda](https://www.vectorpanda.com/docs/tutorials/langchain)
 >
 > 托管矢量数据库，具有仅存储定价和自动、优化器选择的索引。
 
 > [卡][Vectorize](https://docs.vectorize.io/rag-pipelines/retrieval-endpoint#access-tokens)
 >
 > 矢量数据库和语义搜索。
+
+> [卡][VeilleEmailCheck](https://github.com/veilleio/langchain-veille#readme)
+>
+> 作为工具，通过 Veille API 对电子邮件、域名、IP 地址、电话号码、欧盟增值税号和 IBAN 进行欺诈和有效性检查。
 
 > [卡][VeqenCallbackHandler](https://github.com/Keyveve/veqen-sdks/tree/main/integrations/langchain#readme)
 >
@@ -2708,17 +2882,23 @@
 >
 > AI 代理操作员的可靠性和可观察性回调处理程序。
 
+> [卡][Verfy](https://verfy.dev/docs#frameworks)
+>
+> VerfyCallbackHandler 记录可离线验证的代理工具调用的已签名、哈希链式收据。
+
 > [卡][VerictoSQLCheck](https://vericto.com/docs/langchain)
 >
-> AI 代理的数据库护栏：在运行之前根据确定性 AST 规则（例如不带 WHERE 的 DELETE）检查每个 SQL 语句。
-
-> [卡][Verifly](https://verifly.email/docs)
+> AI 代理的数据库护栏：在运行之前根据确定性 AST 规则（例如不带 WHERE 的 DELETE）检查每个 SQL 语句。> [卡][Verifly](https://verifly.email/docs)
 >
 > 代理本机电子邮件验证以及潜在客户和注册的送达率判定。
 
 > [卡][Verdix](https://github.com/verdixapi/langchain-verdix#readme)
 >
 > Verdix 在资金转移之前检查 EVM 解决 Base 上的风险，并使用 x402 USDC 付款安全、谨慎或危险地返回并说明原因。
+
+> [卡][Verdo](https://verdo.ink/agents)
+>
+> LangChain Verdo 工具：包含截止日期、路由和 Webhooks 的结构化团队决策。
 
 > [卡][Veritensor](https://github.com/arsbr/Veritensor)
 >
@@ -2730,9 +2910,11 @@
 
 > [卡][viaSocket](https://github.com/Walkover-Web-Solution/viasocket-apps/tree/main/python#langchain)
 >
-> viaSocket 让 LangChain 代理通过每个用户自己的连接在 2,300 多个连接的应用程序中运行操作。> [卡][VideoGenToolkit](https://github.com/video-gen/langchain-videogen#readme)
+> viaSocket 让 LangChain 代理通过每个用户自己的连接在 2,300 多个连接的应用程序中运行操作。
+
+> [卡][VideoGenToolkit](https://github.com/video-gen/langchain-videogen#readme)
 >
-> 使用 VideoGen API 为 LangChain 代理提供视频生成、编辑、导出和媒体工具。
+> 使用 VideoGen API 为 LangChain 代理生成、编辑、导出和媒体工具。
 
 > [卡][Voxell](https://voxell.ai/forge)
 >
@@ -2742,15 +2924,13 @@
 >
 > 嵌入模型和语义搜索。
 
-> [卡][Vulnify](https://docs.vulnify.io/sdks/adapters/?utm_source=github\&utm_medium=directory\&utm_campaign=langchain-docs#langchain-create_agent-middleware)
+> [卡] [Vulnify](https://docs.vulnify.io/sdks/adapters/?utm_source=github\&utm_medium=directory\&utm_campaign=langchain-docs#langchain-create_agent-middleware)
 >
 > 工具调用的运行时授权，包括允许、审查或阻止决策、风险评分和可选的人工批准。
 
 > [卡][WaveSpeed](https://github.com/WaveSpeedAI/langchain-wavespeed)
 >
-> 适用于 WaveSpeed AI 市场的图像、视频和目录模型生成工具。
-
-> [卡][WayzaToolkit](https://github.com/wayza-protocol/wayza-js/tree/main/packages/langchain-wayza)
+> 适用于 WaveSpeed AI 市场的图像、视频和目录模型生成工具。> [卡] [WayzaToolkit](https://github.com/wayza-protocol/wayza-js/tree/main/packages/langchain-wayza)
 >
 > 为代理提供 Wayza 地址的工具，用于向人们或其他 AI 提问、获取录制的答案以及回答 Wayza 聊天链接。
 
@@ -2764,11 +2944,13 @@
 
 > [卡][Web Metadata Extractor](https://github.com/JosejuX/rapidapi-metadata-extractor/tree/main/langchain-webmetadata-extractor)
 >
-> LangChain 代理的 URL 元数据、Markdown、联系人发现和 SEO 审核工具。
+> 适用于 LangChain 代理的 URL 元数据、Markdown、联系人发现和 SEO 审核工具。
 
 > [卡][WebExtract](https://webextract.dev/docs/langchain)
 >
-> 网页提取 API 返回干净的 Markdown 以及文章元数据、产品价格和表格的固定架构 JSON。> [卡][Web2MDLoader](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme)
+> 网页提取 API 返回干净的 Markdown 以及文章元数据、产品价格和表格的固定架构 JSON。
+
+> [卡][Web2MDLoader](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme)
 >
 > 托管 API，将网页转换为干净的 Markdown 和标题感知、令牌限制的块； `Web2MDLoader` 每块或每页生成一个文档。
 
@@ -2778,15 +2960,21 @@
 
 > [卡][WebCrawlerAPILoader](https://webcrawlerapi.com/docs/sdk/langchain)
 >
-> 使用 WebCrawlerAPI 抓取网站或单个页面的文档加载器，并以 Markdown 或 HTML 的形式返回每页一个文档。
+> 使用 WebCrawlerAPI 抓取网站或单个页面的文档加载器，并以 Markdown 或 HTML 的形式返回每页一个文档。> [卡][WebRouter](https://docs.webrouter.net/integrations#langchain)
+>
+> WebRouter 提供用于 Web 搜索和页面提取的 LangChain 工具，具有提供商回退功能，无需提供商 API 密钥。
 
 > [卡][Webz](https://docs.webz.io/docs/webz/news-search-api-mcp)
 >
 > 全球新闻搜索，具有语义排名和丰富的LangChain代理过滤器。
 
-> [卡][Whoosh](https://github.com/priya-sundaram-dev/whoosh/tree/main/integrations/langchain-whoosh#readme)
+> [卡] [Whoosh](https://github.com/priya-sundaram-dev/whoosh/tree/main/integrations/langchain-whoosh#readme)
 >
 > 由 Whoosh 支持的检索器，这是一个纯 Python 全文搜索库，具有 BM25F 排名和磁盘索引。
+
+> [卡][WikiVectorsRetriever](https://wikivectors.com/docs/frameworks)
+>
+> 当前英文维基百科的检索器：返回带有页面链接和修订的匹配段落，并在每次编辑后一小时内更新。
 
 > [卡][WitanToolkit](https://github.com/witanmarkets/langchain-witan#readme)
 >
@@ -2802,15 +2990,15 @@
 
 > [卡][WRITER](https://dev.writer.com/home/introduction)
 >
-> 用于构建、激活和监督人工智能代理的企业模型和工具。> [卡][XAI](/oss/python/integrations/providers/xai)
+> 用于构建、激活和监督人工智能代理的企业模型和工具。
+
+> [卡][XAI](/oss/python/integrations/providers/xai)
 >
 > xAI 的 Grok 对话式 AI 模型。
 
 > [卡][x402](https://www.agentrails.io/docs)
 >
-> HTTP 原生 USDC 付款，因此代理可以为每个请求的 API 付费。
-
-> [卡][x402checkToolkit](https://x402check.dev)
+> HTTP 原生 USDC 付款，因此代理可以为每个请求的 API 付费。> [卡] [x402checkToolkit](https://x402check.dev)
 >
 > 在代理付款之前预检 x402 卖家端点（确定|注意|避免加上 payTo 历史记录）。 \$0.01 USDC 基础。
 
@@ -2818,9 +3006,13 @@
 >
 > X402CleanWebTool 为 LangChain 代理抓取并清理网页内容。
 
-> [卡][xaidr](https://github.com/delphisecurity/xaidr#langchain-middleware)
+> [卡] [xaidr](https://github.com/delphisecurity/xaidr#langchain-middleware)
 >
-> 进程内运行时安全传感器，带有用于输入、工具调用和输出边界的LangChain中间件。
+> 进程内运行时安全传感器，带有用于输入、工具调用和输出边界的 LangChain 中间件。
+
+> [卡][XpenvoMiddleware](https://agents.xpenvo.com/guides/langgraph-budget)
+>
+> XpenvoMiddleware 通过 Xpenvo 代理强制执行每次运行和每个客户的支出限制。
 
 > [卡][Xpoz](https://www.xpoz.ai/docs)
 >
@@ -2848,11 +3040,11 @@
 
 > [卡][YouTube](https://github.com/urraf/langchain-youtube#readme)
 >
-> LangChain 的搜索、播放列表、文字记录和视频元数据检索器。> [卡][Yutori](https://docs.yutori.com)
->
-> 适用于 LangChain 代理的浏览器控制法学硕士和网络自动化工具。
+> LangChain 的搜索、播放列表、文字记录和视频元数据检索器。
 
-> [卡][ZeroGPU](https://docs.zerogpu.ai)
+> [卡][Yutori](https://docs.yutori.com)
+>
+> 适用于 LangChain 代理的浏览器控制法学硕士和网络自动化工具。> [卡][ZeroGPU](https://docs.zerogpu.ai)
 >
 > 应用程序和代理的推理提供程序：边缘网络上专门构建的小型和纳米模型，无服务器，没有 GPU 基础设施。
 

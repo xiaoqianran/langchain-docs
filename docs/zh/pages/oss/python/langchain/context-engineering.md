@@ -4,18 +4,18 @@
 
 ## 概述
 
-构建代理（或任何法学硕士申请）的困难部分是使它们足够可靠。虽然它们可能适用于原型，但在现实用例中经常会失败。
+构建代理（或任何法学硕士申请）的困难部分是使它们足够可靠。虽然它们可能适用于原型，但在现实世界的用例中经常会失败。
 
 ### 为什么代理会失败？
 
-当代理失败时，通常是因为代理内部的 LLM 调用采取了错误的操作/没有执行我们预期的操作。法学硕士因以下两个原因之一失败：
+当代理失败时，通常是因为代理内部的 LLM 调用采取了错误的操作/没有执行我们期望的操作。法学硕士因以下两个原因之一失败：
 
 1. 底层LLM能力不够
 2.“正确”的背景没有传递给法学硕士
 
 通常情况下，这实际上是导致代理商不可靠的第二个原因。
 
-**背景工程**是以正确的格式提供正确的信息和工具，以便法学硕士能够完成任务。这是人工智能工程师的首要工作。缺乏“正确”上下文是更可靠代理的首要障碍，LangChain 的代理抽象经过独特设计，旨在促进上下文工程。
+**情境工程**是以正确的格式提供正确的信息和工具，以便法学硕士能够完成任务。这是人工智能工程师的首要工作。缺乏“正确”上下文是更可靠代理的首要障碍，LangChain 的代理抽象经过独特设计，旨在促进上下文工程。
 
 > [!提示]
 >
@@ -58,7 +58,7 @@
 
 ### 它是如何工作的
 
-LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程对于使用 LangChain 的开发人员变得实用的底层机制。
+LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程对于使用 LangChain 的开发人员来说变得实用的机制。
 
 中间件允许您连接到代理生命周期中的任何步骤，并且：
 
@@ -73,9 +73,9 @@ LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程�
 
 > [卡][System Prompt](#system-prompt)
 >
-> 开发人员向法学硕士发出的基本指示。> [卡片][Messages](#messages)
+> 开发人员向法学硕士发出的基本指示。> [卡][Messages](#messages)
 >
-> 发送给法学硕士的消息（对话历史记录）的完整列表。
+> 发送给 LLM 的消息（对话历史记录）的完整列表。
 
 > [卡][Tools](#tools)
 >
@@ -90,6 +90,10 @@ LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程�
 > 模型最终响应的架构规范。
 
 所有这些类型的模型上下文都可以从**状态**（短期记忆）、**存储**（长期记忆）或**运行时上下文**（静态配置）中获取。
+
+> [!注意]
+>
+> `ModelRequest[Context]` 需要 `langchain>=1.2.9`。
 
 ###系统提示
 
@@ -176,7 +180,7 @@ LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程�
 >     deployment_env: str
 >
 > @dynamic_prompt
-> def context_aware_prompt(request: ModelRequest) -> str:
+> def context_aware_prompt(request: ModelRequest[Context]) -> str:
 >     # Read from Runtime Context: user role and environment
 >     user_role = request.runtime.context.user_role
 >     env = request.runtime.context.deployment_env
@@ -198,6 +202,12 @@ LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程�
 >     tools=[...],
 >     middleware=[context_aware_prompt],
 >     context_schema=Context
+> )
+>
+> # Invoke with runtime context
+> result = agent.invoke(
+>     {"messages": [{"role": "user", "content": "What can I do?"}]},
+>     context=Context(user_role="viewer", deployment_env="production")
 > )
 > ```
 
@@ -324,8 +334,8 @@ LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程�
 >
 > @wrap_model_call
 > def inject_compliance_rules(
->     request: ModelRequest,
->     handler: Callable[[ModelRequest], ModelResponse]
+>     request: ModelRequest[Context],
+>     handler: Callable[[ModelRequest[Context]], ModelResponse]
 > ) -> ModelResponse:
 >     """Inject compliance constraints from Runtime Context."""
 >     # Read from Runtime Context: get compliance requirements
@@ -363,6 +373,16 @@ LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程�
 >     middleware=[inject_compliance_rules],
 >     context_schema=Context
 > )
+>
+> # Invoke with runtime context
+> result = agent.invoke(
+>     {"messages": [{"role": "user", "content": "Summarize this customer record"}]},
+>     context=Context(
+>         user_jurisdiction="EU",
+>         industry="healthcare",
+>         compliance_frameworks=["GDPR", "HIPAA"],
+>     )
+> )
 > ```
 
 > [!注意]
@@ -373,7 +393,7 @@ LangChain [middleware](/oss/python/langchain/middleware) 是使上下文工程�
 >
 > 对于修改状态的**持久**更新，您可以：
 >
-> * 从 `wrap_model_call` 返回一个 [⟦T24⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/ExtendedModelResponse) 和 [⟦T25⟧](https://reference.langchain.com/python/langgraph/types/Command)，以从模型调用层注入状态更新。
+> * 从 `wrap_model_call` 返回一个 [⟦T26⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/ExtendedModelResponse) 和 [⟦T27⟧](https://reference.langchain.com/python/langgraph/types/Command)，以从模型调用层注入状态更新。
 > * 使用生命周期挂钩，如 `before_model`、`after_model` 或 `wrap_tool_call`（用于工具返回）来更新对话历史记录。更多详情请参阅[middleware documentation](/oss/python/langchain/middleware)。
 >
 > 请参阅[State updates](/oss/python/langchain/middleware/custom#state-updates) 了解更多信息。
@@ -509,8 +529,8 @@ def search_orders(
 >
 > @wrap_model_call
 > def context_based_tools(
->     request: ModelRequest,
->     handler: Callable[[ModelRequest], ModelResponse]
+>     request: ModelRequest[Context],
+>     handler: Callable[[ModelRequest[Context]], ModelResponse]
 > ) -> ModelResponse:
 >     """Filter tools based on Runtime Context permissions."""
 >     # Read from Runtime Context: get user role
@@ -535,6 +555,12 @@ def search_orders(
 >     tools=[read_data, write_data, delete_data],
 >     middleware=[context_based_tools],
 >     context_schema=Context
+> )
+>
+> # Invoke with runtime context
+> result = agent.invoke(
+>     {"messages": [{"role": "user", "content": "Delete the records"}]},
+>     context=Context(user_role="viewer")
 > )
 > ```
 
@@ -662,8 +688,8 @@ def search_orders(
 >
 > @wrap_model_call
 > def context_based_model(
->     request: ModelRequest,
->     handler: Callable[[ModelRequest], ModelResponse]
+>     request: ModelRequest[Context],
+>     handler: Callable[[ModelRequest[Context]], ModelResponse]
 > ) -> ModelResponse:
 >     """Select model based on Runtime Context."""
 >     # Read from Runtime Context: cost tier and environment
@@ -689,6 +715,12 @@ def search_orders(
 >     tools=[...],
 >     middleware=[context_based_model],
 >     context_schema=Context
+> )
+>
+> # Invoke with runtime context
+> result = agent.invoke(
+>     {"messages": [{"role": "user", "content": "Write a summary"}]},
+>     context=Context(cost_tier="budget", environment="production")
 > )
 > ```
 
@@ -854,8 +886,8 @@ class CustomerSupportTicket(BaseModel):
 >
 > @wrap_model_call
 > def context_based_output(
->     request: ModelRequest,
->     handler: Callable[[ModelRequest], ModelResponse]
+>     request: ModelRequest[Context],
+>     handler: Callable[[ModelRequest[Context]], ModelResponse]
 > ) -> ModelResponse:
 >     """Select output format based on Runtime Context."""
 >     # Read from Runtime Context: user role and environment
@@ -876,6 +908,12 @@ class CustomerSupportTicket(BaseModel):
 >     tools=[...],
 >     middleware=[context_based_output],
 >     context_schema=Context
+> )
+>
+> # Invoke with runtime context
+> result = agent.invoke(
+>     {"messages": [{"role": "user", "content": "What is the system status?"}]},
+>     context=Context(user_role="admin", environment="production")
 > )
 > ```
 
@@ -1133,7 +1171,7 @@ agent = create_agent(
 ## 最佳实践1. **从简单开始** - 从静态提示和工具开始，仅在需要时添加动态
 2. **增量测试** - 一次添加一项上下文工程功能
 3. **监控性能** - 跟踪模型调用、令牌使用情况和延迟
-4. **使用内置中间件** - 利用[⟦T31⟧](/oss/python/langchain/middleware#summarization)、[⟦T32⟧](/oss/python/langchain/middleware#llm-tool-selector)等。
+4. **使用内置中间件** - 利用[⟦T33⟧](/oss/python/langchain/middleware#summarization)、[⟦T34⟧](/oss/python/langchain/middleware#llm-tool-selector)等。
 5. **记录你的上下文策略** - 明确正在传递的上下文以及原因
 6. **了解瞬态与持久性**：模型上下文更改是瞬态的（每次调用），而生命周期上下文更改会持续到状态
 

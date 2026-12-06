@@ -44,7 +44,7 @@ async def main():
         return await agent.ainvoke({"messages": [{"role": "user", "content": "..."}]})
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/a94096e8-5b52-4550-89f4-d4c40cff2834/r)
+> [卡][View example trace](https://smith.langchain.com/public/40c9d96b-1205-4e22-bc2d-9df190039f5a/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [手风琴] LangChain 文档 MCP 服务器
 >

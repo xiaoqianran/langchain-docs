@@ -12,13 +12,13 @@
 * **`thread_id` 是你的指针：** 设置 `config={"configurable": {"thread_id": ...}}` 告诉检查指针要加载哪个状态。
 * **通过`stream.interrupts`表面中断负载：**使用[event streaming](/oss/python/langgraph/event-streaming)（`graph.stream_events(..., version="v3")`）时，传递给`interrupt()`的值出现在`stream.interrupts`上，当运行暂停输入时，`stream.interrupted`是`True`。
 
-您选择的 `thread_id` 实际上是您的持久光标。 Reusing it resumes the same checkpoint;使用新值启动一个处于空状态的全新线程。
+您选择的 `thread_id` 实际上是您的持久光标。重用它会恢复相同的检查点；使用新值启动一个处于空状态的全新线程。
 
-## Pause using `interrupt`
+## 使用 `interrupt` 暂停
 
 [⟦T46⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 函数暂停图形执行并向调用者返回一个值。当您在节点内调用 [⟦T47⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 时，LangGraph 会保存当前图形状态并等待您通过输入恢复执行。
 
-To use [⟦T48⟧](https://reference.langchain.com/python/langgraph/types/interrupt), you need:
+要使用[⟦T48⟧](https://reference.langchain.com/python/langgraph/types/interrupt)，您需要：
 
 1. 用于持久化图形状态的**检查点**（在生产中使用持久检查点）
 2. 配置中的 **线程 ID**，以便运行时知道从哪个状态恢复
@@ -35,7 +35,7 @@ def approval_node(state: State):
     return {"approved": approved}
 ```
 
-When you call [⟦T50⟧](https://reference.langchain.com/python/langgraph/types/interrupt), here's what happens:
+当您拨打 [⟦T50⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 时，会发生以下情况：
 
 1. **图形执行在调用 [⟦T51⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 的确切位置暂停**2. **使用检查指针保存状态**，以便稍后可以恢复执行，在生产中，这应该是一个持久的检查指针（例如由数据库支持）
 
@@ -47,7 +47,7 @@ When you call [⟦T50⟧](https://reference.langchain.com/python/langgraph/types
 
 ## 恢复中断
 
-中断暂停执行后，您可以通过使用包含恢复值的 `Command` 再次调用它来恢复图表。恢复值被传回`interrupt`调用，允许节点继续使用外部输入执行。
+中断暂停执行后，您可以通过使用包含恢复值的 `Command` 再次调用它来恢复图表。恢复值被传递回`interrupt`调用，允许节点继续使用外部输入执行。
 
 对于 `version="v2"`，`graph.invoke(...)` 返回 [⟦T61⟧](https://reference.langchain.com/python/langgraph/types/GraphOutput)。它的 `interrupts` 字段保存传递给 `interrupt()` 的有效负载，其 `value` 字段保存图状态。
 
@@ -69,7 +69,7 @@ print(result.interrupts)
 resumed = graph.invoke(Command(resume=True), config=config, version="v2")
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/cd7406ad-294e-4d98-b0ae-d9ed7930e117/r)
+> [卡][View example trace](https://smith.langchain.com/public/d852b0de-f1f3-413e-a644-951b363c14a3/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -78,17 +78,17 @@ resumed = graph.invoke(Command(resume=True), config=config, version="v2")
 > 如果没有 `version="v2"`，`graph.invoke(...)` 表面会在 `result["__interrupt__"]` 下中断。
 
 **恢复要点：*** 恢复时必须使用与中断发生时使用的**相同的线程 ID**
-* 传递给`Command(resume=...)`的值成为[⟦T69⟧](https://reference.langchain.com/python/langgraph/types/interrupt)调用的返回值
+* The value passed to `Command(resume=...)` becomes the return value of the [⟦T69⟧](https://reference.langchain.com/python/langgraph/types/interrupt) call
 * 节点从恢复时调用[⟦T70⟧](https://reference.langchain.com/python/langgraph/types/interrupt)的节点开始重新启动，因此[⟦T71⟧](https://reference.langchain.com/python/langgraph/types/interrupt)之前的任何代码都会再次运行
-* 您可以传递任何 JSON 可序列化值作为恢复值，当您指定类型化 `response_schema` 时需要进行验证
+* You can pass any JSON-serializable value as the resume value, subject to validation when you specify a typed `response_schema`
 
 > [!警告]
 >
-> `Command(resume=...)` 是**唯一** `Command` 模式，旨在作为 `invoke()`/`stream()`/`stream_events()` 的输入。其他`Command`参数（`update`、`goto`、`graph`）是为[returning from node functions](/oss/python/langgraph/graph-api#command)设计的。不要传递 `Command(update=...)` 作为输入来继续多轮对话 - 而是传递一个简单的输入字典。
+> `Command(resume=...)` is the **only** `Command` pattern intended as input to `invoke()`/`stream()`/`stream_events()`. The other `Command` parameters (`update`, `goto`, `graph`) are designed for [returning from node functions](/oss/python/langgraph/graph-api#command). Do not pass `Command(update=...)` as input to continue multi-turn conversations—pass a plain input dict instead.
 
 ## 定义中断响应模式
 
-[⟦T84⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 的 `response_schema` 参数描述了恢复图表时预期的输入。客户端可以使用该架构来呈现键入的输入表单。
+The `response_schema` argument to [⟦T84⟧](https://reference.langchain.com/python/langgraph/types/interrupt) describes the input expected when you resume the graph.客户端可以使用该架构来呈现键入的输入表单。
 
 > [!注意]
 >
@@ -148,7 +148,7 @@ Studio 将中断响应架构呈现为键入的输入字段而不是 JSON 编辑�
 ## 常见模式中断解锁的关键是能够暂停执行并等待外部输入。这对于各种用例都很有用，包括：
 
 * [Approval workflows](#approve-or-reject)：在执行关键操作（API 调用、数据库更改、金融交易）之前暂停
-* [Handling multiple interrupts](#handling-multiple-interrupts)：在单次调用中恢复多个中断时，将中断 ID 与恢复值配对
+* [Handling multiple interrupts](#handling-multiple-interrupts)：在单次调用中恢复多个中断时将中断 ID 与恢复值配对
 * [Review and edit](#review-and-edit-state)：让人们在继续之前检查和修改LLM输出或工具调用
 * [Interrupting tool calls](#interrupts-in-tools)：执行工具调用前暂停，以在执行前查看和编辑工具调用
 * [Validating human input](#validating-human-input)：在继续下一步验证人工输入之前暂停
@@ -185,7 +185,7 @@ while True:
     stream_input = Command(resume=user_response)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/acab7c09-a2a5-46f3-96fb-15bd36c8df80/r)
+> [卡][View example trace](https://smith.langchain.com/public/2989c7ee-e76f-420f-90a6-1aa416a13a69/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -253,7 +253,7 @@ print("Final state:", resumed.output)
 # Final state: {'vals': ['a:answer for question_a', 'b:answer for question_b']}
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/abe5fd52-e2d3-41fc-ab1d-c812bc885c3e/r)
+> [卡][View example trace](https://smith.langchain.com/public/f3b6dc4a-40f2-4f55-9edd-d8209f641ad8/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -349,13 +349,13 @@ graph.stream_events(Command(resume=False), config=config, version="v3").output
 > print(resumed.output["status"])
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/125fbf83-2cf8-4dc7-a148-94f39bc31b8a/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/8c291315-dc32-4b0b-b8a0-478fd91595bb/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
 ### 查看和编辑状态
 
-有时您希望在继续之前让人工检查并编辑部分图形状态。这对于纠正法学硕士、添加缺失的信息或进行调整非常有用。
+有时，您希望在继续之前让人工检查并编辑部分图形状态。这对于纠正法学硕士、添加缺失的信息或进行调整非常有用。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.types import interrupt
@@ -430,7 +430,7 @@ graph.stream_events(
 > print(final_state.output["generated_text"])  # -> "Improved draft after review"
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/0698f1a4-d39f-459b-be4c-1d189f830d06/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/064614fb-e203-4435-b1e4-46cd11db898b/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -920,7 +920,8 @@ def node_a(state: State):
 
 * 在一个节点中提交受管理的作业，并在单独的中断之前检查其标识符。
 * 在恢复时，观察外部系统中该作业的状态。如果仍在等待批准，请再次致电[⟦T150⟧](https://reference.langchain.com/python/langgraph/types/interrupt)，而不是提交新作业。
-* 将授权和请求编辑保留在自己的边界内。更改的请求需要新的受管理作业，而不是重写原始请求的恢复负载。
+* 如果权限在暂停期间可能发生变化，请在执行批准的操作之前确认该权限仍然被授予。如果撤销必须立即生效，请在提交效果的位置强制执行该检查。
+* 如果请求发生变化，请提交新的受管作业，而不是通过恢复有效负载重写原始作业。
 
 ## 与称为函数的子图一起使用
 
@@ -991,15 +992,20 @@ def node_in_subgraph(state: State):
 >     config=config,
 > )
 >
-> # Resume the graph
-> graph.invoke(None, config=config)  # [!code highlight]
+> # Resume the graph. Pass the same interrupt settings again.
+> graph.invoke(
+>     None,
+>     interrupt_before=["node_a"],  # [!code highlight]
+>     interrupt_after=["node_b", "node_c"],  # [!code highlight]
+>     config=config,
+> )
 > ```
 >
-> 1. 使用`interrupt_before`和`interrupt_after`参数调用`graph.invoke`。这是一个运行时配置，可以针对每次调用进行更改。
+> 1. 在每次 `invoke` 调用时传递 `interrupt_before` 和 `interrupt_after`。这些是运行时设置，不会在调用过程中持续存在。
 > 2. `interrupt_before` 指定执行该节点之前应暂停执行的节点。
 > 3. `interrupt_after` 指定该节点执行完毕后应暂停执行的节点。
 > 4. 运行图表直至遇到第一个断点。
-> 5. 通过传入 `None` 作为输入来恢复图表。这将运行图表直到遇到下一个断点。
+> 5. 通过传递 `None` 作为输入和相同的中断设置来恢复。该图运行直到下一个断点。如果在恢复时忽略中断设置，则执行将在没有这些断点的情况下继续。
 
 > [!提示]
 >

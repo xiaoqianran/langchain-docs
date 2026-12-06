@@ -3713,8 +3713,8 @@
       "translatedAt": "2026-08-09T09:03:16.493Z"
     },
     "langsmith/self-hosted-changelog.md": {
-      "hash": "2361152e94819ac84e9f2d79188847a7a5c6ebc2",
-      "translatedAt": "2026-11-21T16:32:34.067Z"
+      "hash": "596c601804bb82f94a05d7b48f0129b3bbf4dadd",
+      "translatedAt": "2026-12-06T17:38:37.439Z"
     },
     "langsmith/smith-api/sandboxes/list-registries.md": {
       "hash": "8713473d6cd906873a7e55200be3f7eae7fe03f5",
@@ -5577,8 +5577,8 @@
       "translatedAt": "2026-12-05T17:41:20.740Z"
     },
     "oss/python/integrations/providers/all_providers.md": {
-      "hash": "c1bb1776ff08ab1566a7b6a39503c638bd19fdab",
-      "translatedAt": "2026-11-27T18:35:03.130Z"
+      "hash": "9887eb9dc0ca5044aaee2ccc490161b402b25875",
+      "translatedAt": "2026-12-06T17:33:18.448Z"
     },
     "oss/python/integrations/providers/ollama.md": {
       "hash": "f559a6c9bd201b665d41c8f58bc7df64e718493d",
@@ -5625,8 +5625,8 @@
       "translatedAt": "2026-12-05T17:42:08.145Z"
     },
     "oss/python/langchain/context-engineering.md": {
-      "hash": "aff7db066665b297665cba3bde87e56118bcc0bc",
-      "translatedAt": "2026-11-16T19:05:54.483Z"
+      "hash": "335c2d72322f76ec40dbe157a9ae417e40abb577",
+      "translatedAt": "2026-12-06T17:32:01.848Z"
     },
     "oss/python/langchain/deploy.md": {
       "hash": "e6cde0a66bfc8cd635b86afd2f50fd04f8176530",
@@ -5733,16 +5733,16 @@
       "translatedAt": "2026-12-05T17:41:49.205Z"
     },
     "oss/python/langchain/install.md": {
-      "hash": "45b1833afb49134fc2f35fa36030233460fbf415",
-      "translatedAt": "2026-10-26T15:38:19.664Z"
+      "hash": "89e04f436102258bc3c59068ee6066653da529fd",
+      "translatedAt": "2026-12-06T17:32:03.319Z"
     },
     "oss/python/langchain/guardrails.md": {
       "hash": "5ffce340f5e07c86a460735047a1d4b42e9f41d8",
       "translatedAt": "2026-11-16T19:06:14.349Z"
     },
     "oss/python/langchain/long-term-memory.md": {
-      "hash": "190e36e29aa17bd7ab000f19ce8a09a92aa2f10e",
-      "translatedAt": "2026-11-16T19:06:15.831Z"
+      "hash": "009013423f21900fe781a1a80e0dbe8cc0635b24",
+      "translatedAt": "2026-12-06T17:32:06.550Z"
     },
     "oss/python/langchain/knowledge-base.md": {
       "hash": "5c4376800ea84119545ecaef61d363abad87040c",
@@ -5821,8 +5821,8 @@
       "translatedAt": "2026-08-09T09:07:35.688Z"
     },
     "oss/python/langchain/middleware/built-in.md": {
-      "hash": "10d6a4bcc8b86287e8b080adcf5f9f68bf88f163",
-      "translatedAt": "2026-11-25T18:57:40.213Z"
+      "hash": "c1c54ea4ea0012a9d1c3afc84413a771c61d6034",
+      "translatedAt": "2026-12-06T17:33:05.623Z"
     },
     "oss/python/langchain/runtime.md": {
       "hash": "cedd26a24e12345b61003d6c94946ce671c03826",
@@ -5833,12 +5833,12 @@
       "translatedAt": "2026-11-27T18:34:26.724Z"
     },
     "oss/python/langchain/quickstart.md": {
-      "hash": "f105e86585723acb35cf4b3eee09682daa2ada33",
-      "translatedAt": "2026-11-22T16:52:03.650Z"
+      "hash": "0ca895a55f9ce96d0b68bf8199926271297cdafb",
+      "translatedAt": "2026-12-06T17:33:22.573Z"
     },
     "oss/python/langchain/short-term-memory.md": {
-      "hash": "0bc0d8a18f692bf35b3eebcabc8f49c1b54099f2",
-      "translatedAt": "2026-11-18T17:44:13.388Z"
+      "hash": "18aa1c8dd211880402800145c73fb1c9279882c7",
+      "translatedAt": "2026-12-06T17:33:25.784Z"
     },
     "oss/python/langchain/studio.md": {
       "hash": "d4a4b3c1d9e4edd076c8f7a8c7637e86940fbc8c",
@@ -5869,16 +5869,16 @@
       "translatedAt": "2026-11-09T19:23:08.750Z"
     },
     "oss/python/langchain/ui.md": {
-      "hash": "14d137acdf87f6e47ed6d94550db8686da19c62e",
-      "translatedAt": "2026-10-26T15:39:41.268Z"
+      "hash": "738277dd0c2a442934773ea46543cc4155a8315b",
+      "translatedAt": "2026-12-06T17:33:34.756Z"
     },
     "oss/python/langchain/streaming.md": {
-      "hash": "3b06c5515fab5ffb1b1694768e99393101eec7f2",
-      "translatedAt": "2026-11-23T20:46:04.906Z"
+      "hash": "5e3077af9985475aa05bac9f35c4f7478a8a6f2b",
+      "translatedAt": "2026-12-06T17:33:32.703Z"
     },
     "oss/python/langgraph/add-memory.md": {
-      "hash": "116c91efd2d8c87eea060d7519c1554e6f6db661",
-      "translatedAt": "2026-11-08T15:43:27.454Z"
+      "hash": "19f4212cbf799b3171910732d53dfbabaa4952b5",
+      "translatedAt": "2026-12-06T17:33:44.080Z"
     },
     "oss/python/langgraph/agentic-rag.md": {
       "hash": "5f917df0bec6b5095921ab9c43bf93beec0255df",
@@ -5945,8 +5945,8 @@
       "translatedAt": "2026-11-18T17:44:48.558Z"
     },
     "oss/python/langgraph/interrupts.md": {
-      "hash": "1c7ceeaefcdf68fdd066753ccd1e7707c67b4dfd",
-      "translatedAt": "2026-11-23T20:46:34.435Z"
+      "hash": "6fb6ef6e742c6f8e88d7eb231d75e3b205edc538",
+      "translatedAt": "2026-12-06T17:34:02.589Z"
     },
     "oss/python/langgraph/local-server.md": {
       "hash": "2270a592d912436db1d46f111ab8aa40d5a18fa3",
@@ -5965,12 +5965,12 @@
       "translatedAt": "2026-10-26T15:40:34.165Z"
     },
     "oss/python/langgraph/overview.md": {
-      "hash": "b52df8dc8a417014f1cde007214e1501a7795edd",
-      "translatedAt": "2026-11-18T17:44:57.173Z"
+      "hash": "42cf6f96386155db6a74526114f13e0328540d48",
+      "translatedAt": "2026-12-06T17:33:56.901Z"
     },
     "oss/python/langgraph/quickstart.md": {
-      "hash": "dde0230931874148ad21e692d5380d11797e24ad",
-      "translatedAt": "2026-11-18T17:45:02.122Z"
+      "hash": "917006612860ac406281f82eae652f06b2f711b4",
+      "translatedAt": "2026-12-06T17:34:04.238Z"
     },
     "oss/python/langgraph/pregel.md": {
       "hash": "ade616cc346bfabb2ab72bbc27cb17da0823f3e6",
@@ -5993,12 +5993,12 @@
       "translatedAt": "2026-10-26T15:40:58.142Z"
     },
     "oss/python/langgraph/ui.md": {
-      "hash": "4b4d6e3b6cefccde9100c6e923ec75f225135cee",
-      "translatedAt": "2026-10-26T15:40:59.058Z"
+      "hash": "cdf480315906e1aee92a9c250ffb2c9a3a763700",
+      "translatedAt": "2026-12-06T17:34:04.286Z"
     },
     "oss/python/langgraph/streaming.md": {
-      "hash": "1b933e22e6593b6125a1e286d75c6f104ec2ec2e",
-      "translatedAt": "2026-11-23T20:46:43.162Z"
+      "hash": "ba50594b8bacc2165c20c83419eee870c67c66c8",
+      "translatedAt": "2026-12-06T17:34:10.755Z"
     },
     "oss/python/langgraph/use-functional-api.md": {
       "hash": "2d1ebdeef4df666dd7be3ddf793dc20cd0b16d88",
@@ -6013,12 +6013,12 @@
       "translatedAt": "2026-11-08T15:44:48.109Z"
     },
     "oss/python/langgraph/workflows-agents.md": {
-      "hash": "313070d22531f9ef163450b7112f62179f1660a0",
-      "translatedAt": "2026-11-18T17:45:07.606Z"
+      "hash": "064fd9e38f4a9679f6c78f8b0c1660ed35865747",
+      "translatedAt": "2026-12-06T17:34:18.483Z"
     },
     "oss/python/langgraph/use-subgraphs.md": {
-      "hash": "c971e3364224a815407370c101c51bdc9e803912",
-      "translatedAt": "2026-11-23T20:46:47.785Z"
+      "hash": "3c0ca83fe585f2164da93d5eced941b7af1d6788",
+      "translatedAt": "2026-12-06T17:34:16.695Z"
     },
     "oss/python/learn.md": {
       "hash": "06d7d1a485e047d8f9c33acd98c5fb4858cefa40",
@@ -6045,8 +6045,8 @@
       "translatedAt": "2026-10-05T17:36:43.723Z"
     },
     "oss/python/migrate/langgraph-v1.md": {
-      "hash": "858d8a060fcebe0ff3561c4d5d1c5bc5a0f38a5d",
-      "translatedAt": "2026-10-26T15:41:36.727Z"
+      "hash": "d50f4995def4c1a25cda1401ac276b215ef9e3a3",
+      "translatedAt": "2026-12-06T17:34:20.737Z"
     },
     "oss/python/reference/langgraph-python.md": {
       "hash": "abe69429d717e884f950c2f1b085362b3751328d",
@@ -6057,12 +6057,12 @@
       "translatedAt": "2026-11-08T15:44:55.738Z"
     },
     "oss/python/langchain/tools.md": {
-      "hash": "136d1a5eee384c5a89562c135f63bdec64afd393",
-      "translatedAt": "2026-11-18T17:44:38.286Z"
+      "hash": "d12b2b3491401f0a4085527a1c6f18b21a768dde",
+      "translatedAt": "2026-12-06T17:33:45.403Z"
     },
     "oss/python/release-policy.md": {
-      "hash": "d3d500b778e2f2cc61350910ad3d8e377ba5d9a6",
-      "translatedAt": "2026-11-08T15:45:03.218Z"
+      "hash": "e8df460f472568f55126650c19be667836827037",
+      "translatedAt": "2026-12-06T17:34:30.462Z"
     },
     "oss/python/releases/langgraph-v1.md": {
       "hash": "2ec3b517474392aa429df46870eb0a14d6dcb69d",
@@ -6089,8 +6089,8 @@
       "translatedAt": "2026-11-18T17:45:33.028Z"
     },
     "oss/python/migrate/langchain-v1.md": {
-      "hash": "c2bbef3583b49d08f30d3b3aa062eea253a2eb8f",
-      "translatedAt": "2026-11-08T15:45:06.055Z"
+      "hash": "523c575374c6064de9a7c3790cf634e6cd2f8cf2",
+      "translatedAt": "2026-12-06T17:34:30.294Z"
     },
     "index.md": {
       "hash": "6cd1a563fa4130ba85c49b0b6535881370da86b7",
@@ -6253,8 +6253,8 @@
       "translatedAt": "2026-11-19T17:49:47.393Z"
     },
     "oss/python/langchain/overview.md": {
-      "hash": "d822669ef00986a8e1baf27351644bbace65ee5f",
-      "translatedAt": "2026-11-18T17:44:06.665Z"
+      "hash": "b05c0996590e41e9b427e70e62c957e64f765acf",
+      "translatedAt": "2026-12-06T17:33:09.857Z"
     },
     "langsmith/javascript/managed-deep-agents-mcp-connectors.md": {
       "hash": "9083de1b027ebdf02e775ae913884fb18eb33e53",
@@ -6719,16 +6719,16 @@
       "translatedAt": "2026-11-16T19:06:18.326Z"
     },
     "oss/python/langchain/mcp/connections.md": {
-      "hash": "dd91e916599c78364a44fbc5048854b777933805",
-      "translatedAt": "2026-11-16T19:06:26.457Z"
+      "hash": "fd25171691a110e573a766f2e10f47999bf171fe",
+      "translatedAt": "2026-12-06T17:32:15.276Z"
     },
     "oss/python/langchain/mcp/index.md": {
-      "hash": "b4153b4d235c75e94b1709cb96af5b098d0070e0",
-      "translatedAt": "2026-11-08T15:40:58.540Z"
+      "hash": "7207f082f659cab5cde894be3b119e53d7c42fec",
+      "translatedAt": "2026-12-06T17:32:20.184Z"
     },
     "oss/python/langchain/mcp/tools.md": {
-      "hash": "e88be30f9d53c1fc1939277d3365ca7ae00315fa",
-      "translatedAt": "2026-11-08T15:41:03.331Z"
+      "hash": "596a437bdf6d9f9d08222676cbbb5c87ea250958",
+      "translatedAt": "2026-12-06T17:32:28.004Z"
     },
     "oss/python/migrate/langchain-mcp-adapters.md": {
       "hash": "3190dfccc2d5828838204e2a29405cfe3655bafd",
@@ -7337,13 +7337,12 @@
       "failed": true
     },
     "oss/python/langgraph/graph-api-state.md": {
-      "hash": "03019387cb1cbe06af97848e349c31365c990cae",
-      "translatedAt": "2026-11-09T19:23:14.972Z"
+      "hash": "6bde50f0b4a4b1eb63d2a61de866d39238e3ff66",
+      "translatedAt": "2026-12-06T17:33:54.215Z"
     },
     "oss/python/langgraph/graph-api-visualize.md": {
-      "hash": "7c2ecfc9e7d0d82dd38cf3428fb844fd61c624d6",
-      "translatedAt": "2026-11-03T16:55:07.231Z",
-      "failed": true
+      "hash": "76e7d85ef40b5aab52f2e5a0518b943a2269485d",
+      "translatedAt": "2026-12-06T17:33:46.204Z"
     },
     "oss/python/langgraph/thinking-in-functional-api.md": {
       "hash": "4892129527374c51caa34b278fd4fe9da4759f99",
@@ -8095,11 +8094,11 @@
       "translatedAt": "2026-12-05T17:36:09.555Z"
     }
   },
-  "updatedAt": "2026-12-05T17:43:18.368Z",
+  "updatedAt": "2026-12-06T17:38:37.439Z",
   "stats": {
-    "translated": 55,
-    "skipped": 1766,
-    "failed": 28,
+    "translated": 28,
+    "skipped": 1821,
+    "failed": 0,
     "total": 1849
   }
 }

@@ -14,7 +14,7 @@
 
 本页介绍了该桥的具体内容：识别 MCP 工具、控制其执行、处理其输出以及在调用期间服务器需要输入时进行响应。有关可运行的发现和代理示例，请参阅[MCP quickstart](/oss/python/langchain/mcp)。
 
-## 在代理中使用 MCP 工具
+## Use MCP tools in an agent
 
 使用[⟦T14⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter/list_tools)发现服务器的目录，然后将返回的工具交给[⟦T15⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)。从代理的角度来看，它们的行为类似于 LangChain 工具：模型选择一个工具，LangChain 调用它，并将生成的 [⟦T16⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) 返回给模型。
 
@@ -39,9 +39,9 @@ async def run_agent(server) -> dict:
         )
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/d1f0e6b6-32e7-430e-a167-919f6427d4e2/r)
+> [卡][View example trace](https://smith.langchain.com/public/e43e63a9-4db3-4743-9efb-d389796deeef/r)
 >
-> 为此示例打开公共 LangSmith 运行。
+> Open a public LangSmith run for this example.
 
 有关定义、绑定和使用 LangChain 工具的一般指南，请参阅 [Tools](/oss/python/langchain/tools)。有关多个 MCP 服务器及其命名空间工具目录，请参阅[Connections](/oss/python/langchain/mcp/connections#multiple-servers)。
 
@@ -81,7 +81,7 @@ async def access_multimodal_tool_content(server) -> dict:
     return result
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/e5bd94b5-4592-41c4-816b-265630c4af6d/r)
+> [卡][View example trace](https://smith.langchain.com/public/3280e915-e9f6-46f3-9ba9-7f8a9f19c0eb/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -113,7 +113,7 @@ async def run_agent_structured(server) -> dict:
     return result
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/bc364aff-d6df-4849-99b2-c943fd21cf75/r)
+> [卡][View example trace](https://smith.langchain.com/public/3eaf6c36-68d3-4c16-8d50-fdf28bd0aa8d/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

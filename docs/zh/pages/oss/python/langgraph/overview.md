@@ -4,7 +4,7 @@
 
 # LangGraph 概述
 
-用于长时间运行、有状态代理的低级编排框架和运行时
+用于长期运行、有状态代理的低级编排框架和运行时
 
 LangGraph 是一个低级编排框架和运行时，适用于长时间运行的有状态代理。您将工作流程定义为共享状态、节点和边的图，并且可以在同一图中混合确定性步骤与 LLM 驱动的步骤。
 
@@ -22,6 +22,10 @@ LangGraph专注于[durable execution](/oss/python/langgraph/persistence)、[stre
 * [LangSmith Fleet](/langsmith/fleet/index) 是用于模板、集成和例程自动化的无代码代理构建器。
 
 有关开源堆栈的比较，请参阅[Frameworks, runtimes, and harnesses](/oss/python/concepts/products)。
+
+> [!提示]
+>
+> [⟦T3⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 安装
 
@@ -54,15 +58,15 @@ graph.invoke({"messages": [{"role": "user", "content": "hi!"}]})
 
 ## 能力
 
-LangGraph 为有状态、长时间运行的工作流程提供运行时原语。它不会抽象提示或强制采用固定的代理架构。* **确定性和代理步骤**：将手工编码的节点与模型驱动的节点组合在一个图中。
+LangGraph 为有状态、长时间运行的工作流程提供运行时原语。它不会抽象提示或强制采用固定的代理架构。* **确定性和代理步骤**：将手工编码的节点与模型驱动的节点组合在一张图中。
 * [**Persistence**](/oss/python/langgraph/persistence)：检查点状态并在失败或暂停后恢复。
 * [**Human-in-the-loop**](/oss/python/langgraph/interrupts)：暂停执行，检查或编辑状态，然后继续。
-* [**Memory**](/oss/python/concepts/memory)：跨会话的短期线程状态和长期记忆。
+* [**Memory**](/oss/python/concepts/memory)：短期线程状态和跨会话的长期记忆。
 * [**Streaming**](/oss/python/langgraph/streaming)：在图表运行时流式传输令牌、状态更新和其他事件。
 
 ## 集成、部署和可观察性
 
-LangGraph 可以独立工作。但是，您也可以将其与其他LangChain产品配对：
+LangGraph 可以独立工作。不过，您也可以将其与其他LangChain产品配对：
 
 > [卡][LangChain](/oss/python/langchain/overview)
 >

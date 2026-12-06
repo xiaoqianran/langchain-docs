@@ -6,18 +6,18 @@
 
 将代码库迁移到 LangChain v1。
 
-将此代码库迁移到 LangChain v1（需要 `langchain>=1.0.0`、`langchain-core>=1.0.0` 和 Python 3.10+）。
+将此代码库迁移到 LangChain v1（`langchain>=1.0.0` 和 `langchain-core>=1.0.0`）。对于 `langchain` 1.5 和 `langchain-core` 1.8 及以上版本，请使用 Python 3.11 或更高版本。
 
 主要变化：
 
 1. **包命名空间缩减**：`langchain`包专注于代理、消息、工具、聊天模型和嵌入。旧链、检索器、索引、集线器、嵌入助手（例如`CacheBackedEmbeddings`）和社区重新导出已移至`langchain-classic`。安装 `langchain-classic` 并将这些导入更新为 `langchain_classic.*`。直接安装提供程序包（例如`langchain-openai`），而不是依赖社区集成的`langchain`重新导出。
 2. **`create_react_agent`→`create_agent`**：将`from langgraph.prebuilt import create_react_agent`替换为`from langchain.agents import create_agent`。将 `prompt=` 重命名为 `system_prompt=`。使用 `agent.invoke({"messages": [...]})` / `agent.stream(...)` 调用。优先使用 `langchain.agents.AgentState` 而不是已弃用的 `langgraph.prebuilt` 代理状态助手。
-3. **Hooks 成为中间件**：将 `pre_model_hook=`、`post_model_hook=`、`state_modifier=` 自定义替换为 `create_agent` 中间件（`before_model`、`after_model`、`@wrap_model_call`、`@wrap_tool_call`）。对于人机交互工具审批，请使用 `langchain.agents.middleware` 中的 `HumanInTheLoopMiddleware(interrupt_on={...})`。
+3. **Hooks 成为中间件**：用 `create_agent` 中间件（`before_model`、`after_model`、`@wrap_model_call`、`@wrap_tool_call`）替换`pre_model_hook=`、`post_model_hook=`、`state_modifier=` 自定义。对于人机交互工具审批，请使用 `langchain.agents.middleware` 中的 `HumanInTheLoopMiddleware(interrupt_on={...})`。
 4. **结构化输出**：保留`response_format=`，但使用`langchain.agents.structured_output`中的`ToolStrategy` / `ProviderStrategy`。删除`response_format=("please generate ...", Schema)`等提示输出形式。
 5. **流媒体节点名称**：按节点名称过滤或匹配流媒体事件时，将`"agent"`重命名为`"model"`。6. **运行时上下文**：通过 `context=` 参数将静态上下文传递给 `invoke` / `stream`（以及 `create_agent` 上的 `context_schema=`），而不仅仅是 `config["configurable"]`。
 7. **标准内容块**：对于与提供商无关的内容，更喜欢 `message.content_blocks`。现有`message.content`仍然有效。
 
-在代码库中搜索 `create_react_agent`、`pre_model_hook`、`post_model_hook`、`state_modifier`，从 `langgraph.prebuilt` 导入，以及旧版 `langchain` 模块，例如 `langchain.chains`、`langchain.retrievers`、`langchain.indexes` 和`langchain.hub`，并应用必要的更改。标记任何无法自动迁移的内容。
+在代码库中搜索 `create_react_agent`、`pre_model_hook`、`post_model_hook`、`state_modifier`、从 `langgraph.prebuilt` 导入以及旧版 `langchain` 模块，例如 `langchain.chains`、`langchain.retrievers`、`langchain.indexes` 和`langchain.hub`，并应用必要的更改。标记任何无法自动迁移的内容。
 
 本指南概述了 [LangChain v1](/oss/python/releases/langchain-v1) 与之前版本之间的主要变化。
 
@@ -29,20 +29,20 @@ v1 中的 `langchain` 包命名空间已显着减少，以专注于代理的基�
 
 |模块|有什么可用的 |笔记|
 | - | - | - |
-| [⟦T97⟧](https://reference.langchain.com/python/langchain/agents) | [⟦T98⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)、[⟦T99⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) |核心代理创建功能 |
-| [⟦T100⟧](https://reference.langchain.com/python/langchain/messages) |消息类型，[content blocks](https://reference.langchain.com/python/langchain-core/messages/content/ContentBlock)，[⟦T101⟧](https://reference.langchain.com/python/langchain-core/messages/utils/trim_messages) |从`langchain-core`转口|
-| [⟦T103⟧](https://reference.langchain.com/python/langchain/tools) | [⟦T104⟧](https://reference.langchain.com/python/langchain-core/tools/convert/tool)、[⟦T105⟧](https://reference.langchain.com/python/langchain-core/tools/base/BaseTool)、注射助手 |从`langchain-core`复出口|
-| [⟦T107⟧](https://reference.langchain.com/python/langchain/models) | [⟦T108⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)、[⟦T109⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel) |统一模型初始化|
-| [⟦T110⟧](https://reference.langchain.com/python/langchain/embeddings) | [⟦T111⟧](https://reference.langchain.com/python/langchain/embeddings/base/init_embeddings)、[⟦T112⟧](https://reference.langchain.com/python/langchain-core/embeddings/embeddings/Embeddings) |嵌入模型|
+| [⟦T99⟧](https://reference.langchain.com/python/langchain/agents) | [⟦T100⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)、[⟦T101⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) |核心代理创建功能 |
+| [⟦T102⟧](https://reference.langchain.com/python/langchain/messages) |消息类型，[content blocks](https://reference.langchain.com/python/langchain-core/messages/content/ContentBlock)，[⟦T103⟧](https://reference.langchain.com/python/langchain-core/messages/utils/trim_messages) |从`langchain-core`转口|
+| [⟦T105⟧](https://reference.langchain.com/python/langchain/tools) | [⟦T106⟧](https://reference.langchain.com/python/langchain-core/tools/convert/tool)、[⟦T107⟧](https://reference.langchain.com/python/langchain-core/tools/base/BaseTool)、注射助手 |从`langchain-core`转口|
+| [⟦T109⟧](https://reference.langchain.com/python/langchain/models) | [⟦T110⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)、[⟦T111⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel) |统一模型初始化|
+| [⟦T112⟧](https://reference.langchain.com/python/langchain/embeddings) | [⟦T113⟧](https://reference.langchain.com/python/langchain/embeddings/base/init_embeddings)、[⟦T114⟧](https://reference.langchain.com/python/langchain-core/embeddings/embeddings/Embeddings) |嵌入模型|
 
-### `langchain-classic`如果您使用 `langchain` 包中的以下任何一项，则需要安装 [⟦T115⟧](https://pypi.org/project/langchain-classic/) 并更新您的导入：
+### `langchain-classic`如果您使用 `langchain` 软件包中的以下任何一项，则需要安装 [⟦T117⟧](https://pypi.org/project/langchain-classic/) 并更新您的导入：
 
 * 旧链（`LLMChain`、`ConversationChain`等）
 * 检索器（例如 `MultiQueryRetriever` 或之前的 `langchain.retrievers` 模块中的任何内容）
 * 索引API
 * hub模块（用于以编程方式管理提示）
 * 嵌入模块（例如 `CacheBackedEmbeddings` 和社区嵌入）
-* [⟦T121⟧](https://pypi.org/project/langchain-community) 转口
+* [⟦T123⟧](https://pypi.org/project/langchain-community) 转口
 * 其他已弃用的功能
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -87,15 +87,15 @@ uv add langchain-classic
 
 ## 迁移到`create_agent`
 
-在 v1.0 之前，我们建议使用 [⟦T123⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent) 来构建代理。现在，我们推荐您使用[⟦T124⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)来构建代理。
+在 v1.0 之前，我们建议使用 [⟦T125⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent) 来构建代理。现在，我们推荐您使用[⟦T126⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)来构建代理。
 
-下表概述了从 [⟦T125⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent) 到 [⟦T126⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 的功能更改：|部分| TL;DR - 发生了什么变化 |
+下表概述了从 [⟦T127⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent) 到 [⟦T128⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 的功能更改：|部分| TL;DR - 发生了什么变化 |
 | - | - |
 | [Import path](#import-path) |包裹从`langgraph.prebuilt`移至`langchain.agents` |
-| [Prompts](#prompts) |参数重命名为[⟦T129⟧](https://reference.langchain.com/python/langchain/agents/#langchain.agents.create_agent\(system_prompt\))，动态提示使用中间件 |
+| [Prompts](#prompts) |参数重命名为[⟦T131⟧](https://reference.langchain.com/python/langchain/agents/#langchain.agents.create_agent\(system_prompt\))，动态提示使用中间件|
 | [Pre-model hook](#pre-model-hook) |被中间件替换为`before_model`方法 |
 | [Post-model hook](#post-model-hook) |被中间件替换为`after_model`方法 |
-| [Custom state](#custom-state) |仅`TypedDict`，可以通过[⟦T133⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema)或中间件定义|
+| [Custom state](#custom-state) |仅`TypedDict`，可以通过[⟦T135⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema)或中间件定义|
 | [Model](#model) |通过中间件动态选择，不支持预绑定模型 |
 | [Tools](#tools) |工具错误处理通过 `wrap_tool_call` 转移到中间件 |
 | [Structured output](#structured-output) |提示输出已删除，请使用`ToolStrategy`/`ProviderStrategy` |
@@ -106,20 +106,20 @@ uv add langchain-classic
 ### 导入路径
 
 预构建代理的导入路径已从 `langgraph.prebuilt` 更改为 `langchain.agents`。
-函数名称已从[⟦T144⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent)更改为[⟦T145⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
+函数名称已从 [⟦T146⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent) 更改为 [⟦T147⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.prebuilt import create_react_agent # [!code --]
 from langchain.agents import create_agent # [!code ++]
 ```
 
-欲了解更多信息，请参阅[Agents](/oss/python/langchain/agents)。
+有关更多信息，请参阅[Agents](/oss/python/langchain/agents)。
 
 ### 提示
 
 #### 静态提示重命名
 
-`prompt`参数已重命名为[⟦T147⟧](https://reference.langchain.com/python/langchain/agents/#langchain.agents.create_agent\(system_prompt\)）：
+`prompt`参数已重命名为[⟦T149⟧](https://reference.langchain.com/python/langchain/agents/#langchain.agents.create_agent\(system_prompt\)）：
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -143,7 +143,7 @@ agent = create_react_agent(
 
 #### `SystemMessage` 转为字符串
 
-如果在系统提示符中使用[⟦T149⟧](https://reference.langchain.com/python/langchain-core/messages/system/SystemMessage)对象，则提取字符串内容：
+如果在系统提示符中使用[⟦T151⟧](https://reference.langchain.com/python/langchain-core/messages/system/SystemMessage)对象，则提取字符串内容：
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -166,7 +166,7 @@ agent = create_react_agent(
 )
 ```
 
-####动态提示动态提示是一种核心上下文工程模式——它们根据当前对话状态调整您告诉模型的内容。为此，请使用 [⟦T150⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/dynamic_prompt) 装饰器：
+####动态提示动态提示是一种核心上下文工程模式——它们根据当前对话状态调整您告诉模型的内容。为此，请使用 [⟦T152⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/dynamic_prompt) 装饰器：
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from dataclasses import dataclass
@@ -341,18 +341,18 @@ agent = create_react_agent(
 
 ### 自定义状态
 
-自定义状态通过附加字段扩展了默认代理状态。您可以通过两种方式定义自定义状态：1. **通过[⟦T153⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) on [⟦T154⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)** - 最适合工具中使用的状态
+自定义状态通过附加字段扩展了默认代理状态。您可以通过两种方式定义自定义状态：1. **通过[⟦T155⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) on [⟦T156⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)** - 最适合工具中使用的状态
 2. **通过中间件** - 最适合由特定中间件挂钩和附加到所述中间件的工具管理的状态
 
 > [!注意]
 >
-> 通过中间件定义自定义状态优于通过 [⟦T156⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 上的 [⟦T155⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 定义它，因为它允许您在概念上将状态扩展保持在相关中间件和工具的范围内。
+> 通过中间件定义自定义状态优于通过 [⟦T158⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 上的 [⟦T157⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 定义自定义状态，因为它允许您在概念上将状态扩展保持在相关中间件和工具的范围内。
 >
 > 仍支持 `state_schema` 以向后兼容 `create_agent`。
 
 #### 通过 `state_schema` 定义状态
 
-当您的自定义状态需要通过工具访问时，请使用 [⟦T160⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 参数：
+当您的自定义状态需要通过工具访问时，请使用 [⟦T162⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 参数：
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool, ToolRuntime
@@ -402,7 +402,7 @@ agent = create_react_agent(
 
 #### 通过中间件定义状态
 
-中间件还可以通过设置 [⟦T161⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 属性来定义自定义状态。
+中间件还可以通过设置 [⟦T163⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 属性来定义自定义状态。
 这有助于将状态扩展概念性地限定在相关中间件和工具的范围内。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -436,7 +436,7 @@ agent = create_agent(
 
 #### 状态类型限制
 
-[⟦T162⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 仅支持`TypedDict` 状态模式。不再支持 Pydantic 模型和数据类。
+[⟦T164⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 仅支持`TypedDict` 状态模式。不再支持 Pydantic 模型和数据类。
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import AgentState, create_agent
@@ -475,7 +475,7 @@ agent = create_react_agent(
 只需继承`langchain.agents.AgentState`而不是`BaseModel`或用`dataclass`装饰即可。
 如果您需要执行验证，请在中间件挂钩中处理它。
 
-＃＃＃ 模型动态模型选择允许您根据运行时上下文（例如任务复杂性、成本约束或用户偏好）选择不同的模型。 [⟦T168⟧](https://pypi.org/project/langgraph-prebuilt) v0.6 中发布的[⟦T167⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent) 支持通过传递给 `model` 参数的可调用动态模型和工具选择。
+＃＃＃ 模型动态模型选择允许您根据运行时上下文（例如任务复杂性、成本约束或用户偏好）选择不同的模型。 [⟦T170⟧](https://pypi.org/project/langgraph-prebuilt) v0.6 中发布的[⟦T169⟧](https://reference.langchain.com/python/langchain-classic/agents/react/agent/create_react_agent) 支持通过传递给`model` 参数的可调用动态模型和工具选择。
 
 此功能已在 v1 中移植到中间件接口。
 
@@ -533,7 +533,7 @@ agent = create_react_agent(
 
 #### 预绑定模型
 
-为了更好地支持结构化输出，[⟦T170⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)不再接受通过工具或配置预先绑定的模型：
+为了更好地支持结构化输出，[⟦T172⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)不再接受通过工具或配置预先绑定的模型：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # No longer supported
@@ -550,13 +550,13 @@ agent = create_agent("gpt-5.4-mini", tools=[some_tool])
 
 ### 工具
 
-[⟦T172⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 的 [⟦T171⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 参数接受以下列表：
+[⟦T174⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 的 [⟦T173⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 参数接受以下列表：
 
-* LangChain [⟦T173⟧](https://reference.langchain.com/python/langchain-core/tools/base/BaseTool)实例（用[⟦T174⟧](https://reference.langchain.com/python/langchain-core/tools/convert/tool)修饰的函数）
+* LangChain [⟦T175⟧](https://reference.langchain.com/python/langchain-core/tools/base/BaseTool)实例（用[⟦T176⟧](https://reference.langchain.com/python/langchain-core/tools/convert/tool)修饰的函数）
 * 具有正确类型提示和文档字符串的可调用对象（函数）
 * `dict` 代表内置提供者工具
 
-该参数将不再接受 [⟦T176⟧](https://reference.langchain.com/python/langgraph/agents/#langgraph.prebuilt.tool_node.ToolNode) 实例。
+该参数将不再接受 [⟦T178⟧](https://reference.langchain.com/python/langgraph/agents/#langgraph.prebuilt.tool_node.ToolNode) 实例。
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -640,8 +640,8 @@ agent = create_react_agent(
 
 在 v1 中，有两种新的结构化输出策略：
 
-* `ToolStrategy` 使用人工工具调用生成结构化输出
-* `ProviderStrategy` 使用提供者本地结构化输出生成
+* `ToolStrategy`使用人工工具调用生成结构化输出
+* `ProviderStrategy` 使用提供商原生结构化输出生成
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -752,12 +752,12 @@ result = agent.invoke(
 
 ## 标准内容
 
-在 v1 中，消息获得与提供商无关的标准内容块。通过 [⟦T188⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.messages.BaseMessage.content_blocks) 访问它们，以获得跨提供商的一致的类型化视图。对于字符串或提供者本机结构，现有的 [⟦T189⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) 字段保持不变。
+在 v1 中，消息获得与提供商无关的标准内容块。通过 [⟦T190⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.messages.BaseMessage.content_blocks) 访问它们，以获得跨提供商的一致的类型化视图。对于字符串或提供者本机结构，现有的 [⟦T191⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) 字段保持不变。
 
 ### 发生了什么变化
 
-* 规范化内容消息的新 [⟦T190⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) 属性
-*标准化块形状，记录在[Messages](/oss/python/langchain/messages#standard-content-blocks)中
+* 规范化内容消息的新 [⟦T192⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) 属性
+* 标准化块形状，记录在[Messages](/oss/python/langchain/messages#standard-content-blocks)中
 * 通过 `LC_OUTPUT_VERSION=v1` 或 `output_version="v1"` 将标准块可选序列化为 `content`
 
 ### 阅读标准化内容
@@ -852,13 +852,13 @@ model = init_chat_model(
 
 ***
 
-## 重大变更### 放弃了 Python 3.9 支持
+## 重大变更### 提高了最低 Python 版本
 
-所有 LangChain 软件包现在都需要 **Python 3.10 或更高版本**。 Python 3.9 将于 2025 年 10 月达到[end of life](https://devguide.python.org/versions/)。
+`langchain` 1.0 和 `langchain-core` 1.0 需要 Python 3.10 或更高版本。 `langchain` 1.5 和 `langchain-core` 1.8 中最低版本升至 Python 3.11。 Python 3.9 于 2025 年 10 月达到[end of life](https://devguide.python.org/versions/)。
 
 ### 更新了聊天模型的返回类型
 
-聊天模型调用的返回类型签名已从 [⟦T197⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) 修复为 [⟦T198⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage)。实现 [⟦T199⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/bind_tools) 的自定义聊天模型应更新其返回签名：
+聊天模型调用的返回类型签名已从 [⟦T203⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) 修复为 [⟦T204⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage)。实现 [⟦T205⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/bind_tools) 的自定义聊天模型应该更新其返回签名：
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 def bind_tools(
@@ -874,22 +874,22 @@ def bind_tools(
 
 ### OpenAI 响应 API 的默认消息格式
 
-与响应 API 交互时，`langchain-openai` 现在默认将响应项存储在消息 `content` 中。要恢复以前的行为，请将 `LC_OUTPUT_VERSION` 环境变量设置为 `v0`，或在实例化 [⟦T205⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) 时指定 `output_version="v0"`。
+与响应 API 交互时，`langchain-openai` 现在默认将响应项存储在消息 `content` 中。要恢复以前的行为，请将 `LC_OUTPUT_VERSION` 环境变量设置为 `v0`，或在实例化 [⟦T211⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) 时指定 `output_version="v0"`。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Enforce previous behavior with output_version flag
 model = ChatOpenAI(model="gpt-5.4-mini", output_version="v0")
 ```
 
-### `langchain-anthropic` 中默认`max_tokens`
+### `langchain-anthropic` 中的默认`max_tokens`
 
 `langchain-anthropic` 中的 `max_tokens` 参数现在根据所选模型默认为更高的值，而不是之前的默认值 `1024`。如果您依赖旧的默认值，请显式设置 `max_tokens=1024`。
 
 ### 旧代码移至`langchain-classic`
 
-标准接口和代理焦点之外的现有功能已移至 [⟦T213⟧](https://pypi.org/project/langchain-classic) 包。请参阅 [Simplified namespace](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `langchain-classic` 的内容的详细信息。
+标准接口和代理焦点之外的现有功能已移至 [⟦T219⟧](https://pypi.org/project/langchain-classic) 包。请参阅 [Simplified namespace](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `langchain-classic` 的内容的详细信息。### 删除已弃用的 API
 
-### 删除已弃用的 API已被弃用并计划在 1.0 中删除的方法、函数和其他对象已被删除。
+已被弃用并计划在 1.0 中删除的方法、函数和其他对象已被删除。
 
 ### 文本属性
 
@@ -905,19 +905,19 @@ text = response.text()
 
 现有的使用模式（即`.text()`）将继续发挥作用，但现在会发出警告。方法形式将在 v2 中删除。
 
-### `example` 参数已从 `AIMessage` 中删除
+### `example` 参数已从 `AIMessage` 中移除
 
-`example` 参数已从 [⟦T221⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 对象中删除。我们建议迁移到使用`additional_kwargs`来根据需要传递额外的元数据。
+`example` 参数已从 [⟦T227⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 对象中删除。我们建议迁移到使用`additional_kwargs`来根据需要传递额外的元数据。
 
 ## 小改动
 
 * `AIMessageChunk` 对象现在包含一个 `chunk_position` 属性，其位置为 `'last'` 来指示流中的最终块。这允许更清晰地处理流消息。如果该块不是最后一个块，则`chunk_position`将是`None`。
-* `LanguageModelOutputVar` 现在输入为 [⟦T229⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 而不是 [⟦T230⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage)。
+* `LanguageModelOutputVar` 现在输入为 [⟦T235⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 而不是 [⟦T236⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage)。
 * 合并消息块 (`AIMessageChunk.add`) 的逻辑已更新，对合并块的最终 id 进行了更复杂的选择处理。它优先考虑提供商分配的 ID，而不是 LangChain 生成的 ID。
-* 我们现在默认打开使用`utf-8`编码的文件。
-* 标准测试现在使用多模式内容块。
+* 现在我们默认打开使用`utf-8`编码的文件。
+* 标准测试现在使用多模式内容块。## 存档文档
 
-## 存档文档旧文档存档以供参考：
+旧文档存档以供参考：
 
 * [v0.3 docs content](https://github.com/langchain-ai/langchain/tree/v0.3/docs/docs)
 * [v0.3 API reference](https://reference.langchain.com/v0.3/python/)

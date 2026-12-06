@@ -42,7 +42,7 @@ def search_database(query: str, limit: int = 10) -> str:
 
 > [!警告]
 >
-> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。某些模型提供者对包含空格或特殊字符的名称存在问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
+> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。一些模型提供者对包含空格或特殊字符的名称有问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
 
 ### 自定义工具属性
 
@@ -72,7 +72,7 @@ def calc(expression: str) -> str:
 
 ### 高级模式定义
 
-使用 Pydantic 模型或 JSON 模式定义复杂输入：
+使用 Pydantic 模型或 JSON 模式定义复杂的输入：
 
 ```python Pydantic model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from pydantic import BaseModel, Field
@@ -136,14 +136,14 @@ def get_weather(location: str, units: str = "celsius", include_forecast: bool = 
 
 当工具可以访问运行时信息（例如对话历史记录、用户数据和持久内存）时，它们是最强大的。本节介绍如何从您的工具中访问和更新此信息。
 
-工具可以通过[⟦T49⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime)参数访问运行时信息，该参数提供：|组件|描述 |使用案例 |
+工具可以通过[⟦T49⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime)参数访问运行时信息，该参数提供：|组件|描述 |使用案例|
 | - | - | - |
 | **状态** |短期记忆 - 当前对话中存在的可变数据（消息、计数器、自定义字段）|访问对话历史记录、跟踪工具调用计数 |
 | **背景** |调用时传递的不可变配置（用户 ID、会话信息）|根据用户身份个性化响应 |
 | **商店** |长期记忆 - 在对话中保存的持久数据 |保存用户偏好，维护知识库|
 | **流作家** |在工具执行期间发出实时更新 |显示长时间运行的操作的进度 |
 | **执行信息** |当前执行的标识和重试信息（线程 ID、运行 ID、尝试次数）|访问线程/运行 ID，根据重试状态调整行为 |
-| **服务器信息** |在 LangSmith 代理服务器上运行时的服务器特定元数据（助理 ID、图形 ID、经过身份验证的用户） |访问助手 ID、图形 ID 或经过身份验证的用户信息 |
+| **服务器信息** |在 LangSmith 代理服务器上运行时的服务器特定元数据（助理 ID、图形 ID、经过身份验证的用户）|访问助手 ID、图形 ID 或经过身份验证的用户信息 |
 | **配置** | [⟦T50⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 执行 |访问回调、标签和元数据 |
 | **工具调用 ID** |当前工具调用的唯一标识符 |将日志和模型调用的工具调用关联起来```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -265,7 +265,7 @@ def set_user_name(new_name: str, runtime: ToolRuntime[None, CustomState]) -> Com
     )
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/d29da0cb-a0f6-4a14-b976-9f4154e46c4c/r)
+> [卡][View example trace](https://smith.langchain.com/public/26387724-2be8-4c5a-94e1-d7e292c68648/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -355,13 +355,13 @@ result = agent.invoke(
 print(result["messages"][-1].content_blocks)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/71fda0a0-84cc-4eb8-83a1-611ebbd675a5/r)
+> [卡][View example trace](https://smith.langchain.com/public/0acb5865-ba79-4434-8623-57927638d445/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 ### 长期记忆（存储）
 
-[⟦T66⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 提供可在对话中保存的持久存储。与状态（短期记忆）不同，保存到存储中的数据在未来的会话中仍然可用。
+[⟦T66⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 提供跨对话持续存在的持久存储。与状态（短期记忆）不同，保存到存储中的数据在未来的会话中仍然可用。
 
 通过`runtime.store`进入商店。存储使用名称空间/键模式来组织数据：
 
@@ -521,7 +521,7 @@ def get_assistant_scoped_data(runtime: ToolRuntime) -> str:
 您可以为您的工具选择不同的返回值：
 
 * 返回 `string` 以获得人类可读的结果。
-* 返回 `object` 以获得模型应解析的结构化结果。
+* 返回模型应解析的结构化结果的`object`。
 * 当您需要写入状态时，返回带有可选消息的`Command`。
 
 #### 返回一个字符串
@@ -538,7 +538,7 @@ def get_weather(city: str) -> str:
     return f"It is currently sunny in {city}."
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/9c20937f-20e4-4ed2-adfa-eeda6fd63997/r)
+> [卡][View example trace](https://smith.langchain.com/public/05c87d5d-fe68-4f4e-8c29-05c4fc0966d4/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -566,7 +566,7 @@ def get_weather_data(city: str) -> dict:
         "temperature_c": 22,
         "conditions": "sunny",
     }
-```> [卡][View example trace](https://smith.langchain.com/public/2f82d8ae-bcf6-4b6d-94ee-0d724c30fa98/r)
+```> [卡][View example trace](https://smith.langchain.com/public/2bc4b3d2-af5c-428d-bbbd-58be361d7fee/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -670,7 +670,7 @@ result = agent.invoke({
 # "Order 12345 is shipped and will arrive in 2 days."
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/0a2f53f6-eaea-4092-b86b-c4e0a41998bc/r)
+> [卡片][View example trace](https://smith.langchain.com/public/50a0b563-b620-4375-b80b-3ed67734bf8f/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1049,11 +1049,18 @@ def get_message_count(runtime: ToolRuntime) -> str:
 >>
 >> 根据运行时上下文中的用户权限过滤工具：
 >>
+>> `user_role` 是 `Context` 数据类上的字段，而不是内置 LangChain 字段。
+>>
+> > > [！注意]
+>>>
+> > > `ModelRequest[Context]` 需要`langchain>=1.2.9`。
+>>
 >> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > from collections.abc import Callable
 > > from dataclasses import dataclass
+> >
 > > from langchain.agents import create_agent
-> > from langchain.agents.middleware import wrap_model_call, ModelRequest, ModelResponse
-> > from typing import Callable
+> > from langchain.agents.middleware import ModelRequest, ModelResponse, wrap_model_call
 > >
 > > @dataclass
 > > class Context:
@@ -1061,8 +1068,8 @@ def get_message_count(runtime: ToolRuntime) -> str:
 > >
 > > @wrap_model_call
 > > def context_based_tools(
-> >     request: ModelRequest,
-> >     handler: Callable[[ModelRequest], ModelResponse]
+> >     request: ModelRequest[Context],
+> >     handler: Callable[[ModelRequest[Context]], ModelResponse]
 > > ) -> ModelResponse:
 > >     """Filter tools based on Runtime Context permissions."""
 > >     # Read from Runtime Context: get user role
@@ -1091,6 +1098,12 @@ def get_message_count(runtime: ToolRuntime) -> str:
 > >     tools=[read_data, write_data, delete_data],
 > >     middleware=[context_based_tools],
 > >     context_schema=Context
+> > )
+> >
+> > # Invoke with runtime context
+> > result = agent.invoke(
+> >     {"messages": [{"role": "user", "content": "Delete the records"}]},
+> >     context=Context(user_role="viewer")
 > > )
 > > ```
 >
@@ -1194,11 +1207,11 @@ def get_message_count(runtime: ToolRuntime) -> str:
 
 LangChain 提供了大量预构建工具和工具包，用于执行 Web 搜索、代码解释、数据库访问等常见任务。这些即用型工具可以直接集成到您的代理中，无需编写自定义代码。
 
-请参阅 [tools and toolkits](/oss/python/integrations/tools) 集成页面，获取按类别组织的可用工具的完整列表。
+请参阅 [tools and toolkits](/oss/python/integrations/tools) 集成页面，了解按类别组织的可用工具的完整列表。
 
 ## 来自 MCP 服务器的工具[Model Context Protocol (MCP)](https://modelcontextprotocol.io) 是一种开放协议，它标准化了应用程序如何向语言模型公开工具。您无需手动编写工具，而是连接到 MCP 服务器并将其广告的工具改编为LangChain 工具，准备好像任何其他工具一样传递给代理。
 
-[⟦T155⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 发现服务器的工具并将其转换为LangChain 工具。打开适配器，调用`list_tools()`，并将结果交给[⟦T157⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
+[⟦T159⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 发现服务器的工具并将其转换为LangChain 工具。打开适配器，调用`list_tools()`，并将结果交给[⟦T161⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent

@@ -6,7 +6,7 @@
 
 为LangChain代理添加长期记忆，以跨对话和会话存储和调用数据
 
-长期记忆可让您的客服人员存储和回忆不同对话和会话中的信息。
+长期记忆让您的座席能够存储和回忆不同对话和会话中的信息。
 与仅限于单个线程的[short-term memory](/oss/python/langchain/short-term-memory)不同，长期记忆跨线程持续存在，并且可以随时调用。
 
 长期记忆建立在[LangGraph stores](/oss/python/langgraph/stores)之上，它将数据保存为按命名空间和键组织的 JSON 文档。
@@ -555,7 +555,7 @@
 > )
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/3d5a77cf-c12e-449d-b76a-ecbf309338e7/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/5946cae1-60bb-419a-abb2-702803b9193a/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -601,7 +601,7 @@
 >     )
 > ```
 >
->>【卡片】[View example trace](https://smith.langchain.com/public/2b3509b3-1566-442b-8db0-a9084656b78f/r)
+>>【卡片】[View example trace](https://smith.langchain.com/public/23b38cfc-f6f7-478b-a7a6-9cf35c6cd775/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -987,7 +987,7 @@
 > item = store.get(("users",), "user_123")
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/86a270f5-9c40-46c8-bccc-12595155f5bd/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/97b910b3-993e-40e1-b2b2-fd440b5c2421/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -1037,7 +1037,7 @@
 >     )
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/956e0e6e-14b8-47ba-b8e8-41eefe462f17/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/91fa8f98-cc76-4f78-977e-31e6524bc822/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 

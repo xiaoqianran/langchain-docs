@@ -256,7 +256,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/84968318-b031-4e9f-8728-b794b8a2955b/r)
+> [卡][View example trace](https://smith.langchain.com/public/1e462c1f-f8ae-47be-b667-242686a90211/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -417,7 +417,7 @@ If you'd like me to call you a nickname or use a different name, just say the wo
 
 要从图形状态中删除消息，您可以使用`RemoveMessage`。
 
-为了使 `RemoveMessage` 工作，您需要将状态密钥与 [⟦T39⟧](https://reference.langchain.com/python/langgraph/graph/message/add_messages) [reducer](/oss/python/langgraph/graph-api#reducers) 一起使用。
+要使 `RemoveMessage` 工作，您需要将状态密钥与 [⟦T39⟧](https://reference.langchain.com/python/langgraph/graph/message/add_messages) [reducer](/oss/python/langgraph/graph-api#reducers) 一起使用。
 
 默认的 [⟦T40⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 提供了这一点。
 

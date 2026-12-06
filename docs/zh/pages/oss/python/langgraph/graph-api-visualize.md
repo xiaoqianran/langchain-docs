@@ -1,16 +1,16 @@
-<!-- langchain-docs: translation failed; English fallback -->
+<!-- langchain-docs: machine-translated zh-CN from English source -->
 
 <!-- langchain-docs: Visualize your graph | https://docs.langchain.com/oss/python/langgraph/graph-api-visualize -->
 
-# Visualize your graph
+# 可视化你的图表
 
-Render LangGraph graphs as Mermaid diagrams or PNG images for debugging and documentation.
+将 LangGraph 图形渲染为 Mermaid 图或 PNG 图像以进行调试和记录。
 
-Render a compiled graph as Mermaid text or a PNG image to inspect topology and debug routing. For an interactive UI, use [LangSmith Studio](/langsmith/studio) with a [local server](/oss/python/langgraph/local-server).
+将编译后的图形渲染为 Mermaid 文本或 PNG 图像，以检查拓扑和调试路由。对于交互式 UI，请将 [LangSmith Studio](/langsmith/studio) 与 [local server](/oss/python/langgraph/local-server) 结合使用。
 
-You can visualize any compiled graph that exposes `get_graph()`, including [`StateGraph`](https://reference.langchain.com/python/langgraph/graph/state/StateGraph). See the [Graph](https://reference.langchain.com/python/langgraph/graphs/) reference.
+您可以可视化公开 `get_graph()` 的任何编译图，包括 [⟦T7⟧](https://reference.langchain.com/python/langgraph/graph/state/StateGraph)。请参阅[Graph](https://reference.langchain.com/python/langgraph/graphs/)参考。
 
-The examples below use the same small graph in both languages: two nodes, a conditional edge from `node1`, and a loop back from `node2`.
+下面的示例在两种语言中使用相同的小图：两个节点、来自 `node1` 的条件边以及来自 `node2` 的循环。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from typing import Literal
@@ -49,9 +49,9 @@ app = (
 )
 ```
 
-## Mermaid
+## 美人鱼
 
-Call `draw_mermaid()` on the drawable graph to get Mermaid syntax. Paste the string into any Mermaid renderer, or keep it in docs and PRs.
+在可绘制图上调用 `draw_mermaid()` 以获得 Mermaid 语法。将字符串粘贴到任何 Mermaid 渲染器中，或将其保留在文档和 PR 中。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 print(app.get_graph().draw_mermaid())
@@ -79,15 +79,15 @@ graph TD;
 
 ## PNG
 
-Render the same graph as a `.png` with one of three approaches:
+使用以下三种方法之一渲染与 `.png` 相同的图形：
 
-* Mermaid.ink API (default; no extra packages)
-* Mermaid + Pyppeteer (`pip install pyppeteer`)
-* Graphviz (`pip install pygraphviz`, plus the system [Graphviz](https://graphviz.org/download/) binary)
+* Mermaid.ink API（默认；没有额外的包）
+* 美人鱼 + Pyppeteer (`pip install pyppeteer`)
+* Graphviz（`pip install pygraphviz`，加上系统[Graphviz](https://graphviz.org/download/)二进制）
 
-**Using Mermaid.ink**
+**使用 Mermaid.ink**
 
-By default, `draw_mermaid_png()` uses the Mermaid.ink API to generate the diagram.
+默认情况下，`draw_mermaid_png()` 使用 Mermaid.ink API 生成图表。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from IPython.display import Image, display
@@ -97,7 +97,7 @@ display(Image(app.get_graph().draw_mermaid_png()))
 
 ![Simple graph visualization](https://mintcdn.com/langchain-5e9cc07a/AYevcpCoSD_dyIjm/oss/images/graph_api_image_10.png?fit=max\&auto=format\&n=AYevcpCoSD_dyIjm\&q=85\&s=c980c58f22863551d738293283e64e65)
 
-**Using Mermaid + Pyppeteer**
+**使用 Mermaid + Pyppeteer**
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import nest_asyncio
@@ -110,7 +110,7 @@ display(
     Image(
         app.get_graph().draw_mermaid_png(
             curve_style=CurveStyle.LINEAR,
-            node_colors=NodeStyles(first="#ffdfba", last="#baffc9", default="#fad7de"),
+            node_colors=NodeStyles(first="fill:#ffdfba", last="fill:#baffc9", default="fill:#fad7de"),
             wrap_label_n_words=9,
             output_file_path=None,
             draw_method=MermaidDrawMethod.PYPPETEER,
@@ -121,7 +121,7 @@ display(
 )
 ```
 
-**Using Graphviz**
+**使用Graphviz**
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from IPython.display import Image, display
@@ -135,7 +135,7 @@ except ImportError:
     )
 ```
 
-## See also
+## 另请参阅
 
 * [Graph API overview](/oss/python/langgraph/graph-api)
 * [Use the Graph API](/oss/python/langgraph/use-graph-api)
@@ -144,6 +144,6 @@ except ImportError:
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/graph-api-visualize.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/graph-api-visualize.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

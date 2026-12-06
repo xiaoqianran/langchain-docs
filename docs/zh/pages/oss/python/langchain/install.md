@@ -10,12 +10,12 @@
 
 ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 pip install -U langchain
-# Requires Python 3.10+
+# Requires Python 3.11+
 ```
 
 ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 uv add langchain
-# Requires Python 3.10+
+# Requires Python 3.11+
 ```
 
 LangChain 提供与数百个法学硕士和数千个其他集成的集成。这些位于独立提供商包中。

@@ -58,7 +58,7 @@ LangChain 为常见用例提供预构建的中间件。每个中间件均可投�
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
-from langchain.agents.middleware import ToolErrorMiddleware
+from langchain.agents.middleware import ToolErrorMiddleware, ToolCallRequest
 
 
 def on_error(exc: Exception, request: ToolCallRequest) -> str | None:
@@ -92,7 +92,7 @@ agent = create_agent(
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.agents import create_agent
-> from langchain.agents.middleware import ToolErrorMiddleware, ToolRetryMiddleware
+> from langchain.agents.middleware import ToolErrorMiddleware, ToolRetryMiddleware, ToolCallRequest
 >
 >
 > def on_error(exc: Exception, request: ToolCallRequest) -> str | None:
@@ -915,7 +915,7 @@ agent = create_agent(
 
 **创建自定义检测器的三种方法：**
 
-1. **正则表达式模式字符串** - 简单模式匹配
+1. **Regex模式字符串** - 简单模式匹配
 
 2. **自定义函数** - 带验证的复杂检测逻辑
 

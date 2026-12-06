@@ -275,7 +275,7 @@ for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlig
 final_state = stream.output  # [!code highlight]
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/16eb839b-dd05-461e-9f4f-563852f198e0/r)
+> [卡][View example trace](https://smith.langchain.com/public/d03fd07d-595e-403a-9ac0-9aed4b9d5e6d/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -563,7 +563,7 @@ for message in stream.messages:
         print(token, end="", flush=True)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/e729edb4-e67d-4418-85b3-e1ce4663e8e5/r)
+> [卡][View example trace](https://smith.langchain.com/public/bd79ab0d-e2eb-4775-838a-7404d3c8a453/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

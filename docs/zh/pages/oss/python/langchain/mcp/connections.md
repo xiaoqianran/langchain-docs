@@ -28,7 +28,7 @@ LangChain 中的连接生命周期、多服务器、部署扩展、协议时代�
 
 **连接寿命**|情况|图案|前往 |
 | - | - | - |
-|脚本、笔记本或大多数代理|探索`async with`内部，然后退出| [Connection lifecycle](#connection-lifecycle) |
+|脚本、笔记本或大多数代理|探索`async with`内部，然后退出 | [Connection lifecycle](#connection-lifecycle) |
 |在一次运行中跨多个工具调用保持一个会话 |在座席呼叫期间保持适配器打开 | [One session per invocation](#one-session-per-invocation) |
 |部署中的许多并发运行 |每次运行发现；重复使用 [shared pool](#shared-connection-pool) 和 [cache](#caching) | [Scale a deployment](#scale-a-deployment) |
 
@@ -83,7 +83,7 @@ async def fleet_agent(config):
         return create_agent("claude-sonnet-5", tools)
 ```
 
-每个后端都是独立寻址的，因此队列可以混合传输：一台服务器通过 stdio，另一台服务器通过 HTTP。不过，`MCPConfig` 队列在每个后端共享单个协商的 [protocol era](#protocol-eras)：添加仅旧版服务器，整个队列就会下降到旧版时代。
+每个后端都是独立寻址的，因此队列可以混合传输：一台服务器通过 stdio，另一台服务器通过 HTTP。不过，`MCPConfig` 队列在每个后端共享一个协商的 [protocol era](#protocol-eras)：添加一个仅旧版服务器，整个队列就会下降到旧版时代。
 
 ### 与`ClientGroup`的独立连接
 
@@ -112,7 +112,7 @@ async def agent_from_group(legacy_url: str, modern_url: str):
         return create_agent("claude-sonnet-5", tools)
 ```
 
-## 扩展部署为多次运行提供服务的部署应该发现每次运行，但在下面重用其连接，而不是在每次请求时重新连接。在 [⟦T23⟧](/oss/python/langgraph/local-server) 图工厂内构建代理，以便每次运行都会获取当前工具目录，并让 [shared connection pool](#shared-connection-pool) 和 [response cache](#caching) 吸收成本：
+## 扩展部署为多次运行提供服务的部署应在每次运行时发现 MCP 工具并在运行之间重用连接。下面的`make_graph`函数是图工厂。当[⟦T24⟧](/oss/python/langgraph/local-server)调用它时，该函数会发现当前的工具目录并返回代理。使用[shared connection pool](#shared-connection-pool)和[response cache](#caching)降低发现成本。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 SERVERS = {
@@ -136,7 +136,7 @@ async def make_graph():
 >
 > 在`langgraph dev`图工厂中，带注释的参数类型和返回类型必须在运行时可导入，而不仅仅是在`TYPE_CHECKING`下。 `langgraph-api`将工厂分类为`typing.get_type_hints()`；如果注释无法解析，它会注入配置字典而不是运行时。
 
-在 [Agent Server](/langsmith/agent-server) 上，在 `langgraph.json` 中注册该工厂，而不是导出静态编译图。适配器上下文退出后，`list_tools()` 中的工具仍可调用，因此在发现后返回代理对于大多数 MCP 设置来说就足够了。当您需要围绕运行进行拆卸时，或者当您使用 `execution_runtime` 跳过昂贵的 MCP 模式和状态读取工作时，请使用 [context manager factory](/langsmith/graph-rebuild#context-manager-factory)。
+对于[Agent Server](/langsmith/agent-server)，将`langgraph.json`中的`graphs`条目指向`make_graph`，例如，如果函数位于`my_project.agents`中，则指向`my_project.agents:make_graph`。适配器上下文退出后，`list_tools()` 中的工具仍可调用，因此在发现后返回代理对于大多数 MCP 设置来说就足够了。当您需要围绕运行进行拆卸时，或者当您使用 `execution_runtime` 跳过昂贵的 MCP 模式和状态读取工作时，请使用 [context manager factory](/langsmith/graph-rebuild#context-manager-factory)。
 
 有关完整工作的部署示例，包括为每个调用者创建令牌的每用户身份验证，请参阅[Authentication](/oss/python/langchain/mcp/auth#per-user-authentication)。
 
@@ -180,7 +180,7 @@ async def load_over_shared_pool(servers: dict[str, str]) -> list:
         return await adapter.list_tools()
 ```
 
-由于每个客户端都借用`_POOL`，因此部署会为整个队列打开一组 HTTP 连接，而不是为每个服务器打开一个。
+由于每个客户端都借用`_POOL`，因此部署会为整个队列打开一组 HTTP 连接，而不是为每个服务器打开一组 HTTP 连接。
 
 ## 缓存
 
@@ -200,7 +200,7 @@ tools = await adapter.list_tools(cache_mode="refresh")
 
 MCP 改变了客户端和服务器就各自支持的内容达成一致的方式。 **传统**时代每次连接都以`initialize`握手开始； **现代**时代（协议版本`2026-07-28`及更高版本）通过探测服务器的`server/discover`端点来发现支持。 FastMCP 会协商每个连接的纪元，因此LangChain 端无需知道给定的服务器正在讲话。
 
-要将来自不同时代服务器的工具保存在一个代理中，请为每个代理提供自己的连接，以便它通过 [⟦T43⟧](#independent-connections-with-clientgroup) 或每台服务器一个适配器保持其服务器支持的最佳时代。预构建的 `fastmcp.Client` 使用其 `mode` 参数选择时代：
+要将来自不同时代服务器的工具保存在一个代理中，请为每个代理提供自己的连接，以便它通过[⟦T48⟧](#independent-connections-with-clientgroup)或每台服务器一个适配器保持其服务器支持的最佳时代。预构建的 `fastmcp.Client` 使用其 `mode` 参数选择时代：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from fastmcp.client import Client
@@ -221,7 +221,7 @@ async def agent_across_eras(legacy_target, modern_target):
         return create_agent("claude-sonnet-5", tools)
 ```
 
-相反，将两台服务器作为单个 `MCPConfig` 机群传递，将为机群所拥有的所有内容协商一个时代，从而将每台服务器降至任何成员所需的最旧时代。
+相反，将两台服务器作为单个`MCPConfig`舰队传递将为舰队所拥有的一切协商一个时代，从而将每台服务器降至任何成员所需的最旧时代。
 
 有关完整的协商规则，请参阅 FastMCP 文档中的[Protocol negotiation](https://gofastmcp.com/clients/client#protocol-negotiation)。
 
