@@ -4,7 +4,9 @@
 
 # LangSmith 安装的镜像
 
-默认情况下，LangSmith将从我们的公共 Docker 注册表中提取镜像。但是，如果您在无法访问 Internet 的环境中运行 LangSmith，或者您想使用私有 Docker 注册表，则可以将映像镜像到您自己的注册表，然后配置 LangSmith 安装以使用这些映像。
+将 LangSmith 容器映像镜像到私有注册表，并配置您的自托管 Helm 安装以从中提取。
+
+默认情况下，LangSmith将从我们的公共 Docker 注册表中提取镜像。但是，如果您在无法访问 Internet 的环境中运行 LangSmith，或者您想使用私有 Docker 注册表，则可以将映像镜像到您自己的注册表，然后配置您的 LangSmith 安装以使用这些映像。
 
 > [!提示]
 >
@@ -18,9 +20,11 @@
 
 ## 镜像图像> [!注意]
 >
-> **从 LangSmith 0.16.21（图表 `0.16.0-rc.17`）开始，镜像数量减少。** 平台后端、playground、主机后端以及 Fleet 工具和触发器服务器现在都从单个 `langsmith-backend` 镜像运行，因此您不再需要镜像 `langsmith-go-backend`、`langsmith-playground`， `hosted-langserve-backend`、`agent-builder-tool-server` 或 `agent-builder-trigger-server`（或其 `-fips` 变体）。对应的`values.yaml`键：`platformBackendImage`、`playgroundImage`、`hostBackendImage`、`fleetToolServerImage`和`fleetTriggerServerImage`已从图表中删除；您仍然为它们设置的任何值都将被忽略。
+> **从 LangSmith 0.16.21（图表 `0.16.0-rc.17`）开始，镜像数量减少。** `langsmith-backend` 镜像现在运行平台后端、playground、主机后端、Fleet 工具服务器和 Fleet 触发器服务器。
 >
-> 如果您要安装 **早期** 版本，请继续镜像这些映像并像以前一样设置这些密钥。
+> 图表不再具有这些服务的 `values.yaml` 键：`images.platformBackendImage`、`images.playgroundImage`、`images.hostBackendImage`、`images.fleetToolServerImage` 和 `images.fleetTriggerServerImage`。如果设置了其中任何一个，图表将无法呈现。在升级到 0.16.21 或更高版本之前，将它们从 `values.yaml` 中删除。
+>
+> 您不再需要镜像 `langsmith-go-backend`、`langsmith-playground`、`hosted-langserve-backend`、`agent-builder-tool-server` 或 `agent-builder-trigger-server` 或其 `-fips` 变体。如果您安装**早期**版本，请继续镜像这些映像并设置这些密钥。
 
 [LangSmith Helm chart repository](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/scripts/mirror_langsmith_images.sh) 包含一个镜像图像的脚本。
 
@@ -113,7 +117,7 @@ images:
     tag: "2.2.354"
 ```
 
-图 0.17 默认情况下打开 Polly (`polly.enabled`) 和 Insights (`insights.enabled`)，因此默认安装还会拉动 `langsmith-polly` 和 `langsmith-insights-engine`。镜像两者，除非您关闭这些功能。仅当您启用这些功能时才镜像 Fleet 和 SmithDB 映像。 Presidio 分析器图像来自`mcr.microsoft.com/presidio-analyzer`。
+图 0.17 默认情况下打开 Polly (`polly.enabled`) 和 Insights (`insights.enabled`)，因此默认安装还会拉动 `langsmith-polly` 和 `langsmith-insights-engine`。镜像两者，除非您关闭这些功能。仅当您启用这些功能时才镜像 Fleet 和 SmithDB 映像。 Presidio 分析仪图像来自`mcr.microsoft.com/presidio-analyzer`。
 
 ## 沙箱的附加图像
 
@@ -135,7 +139,7 @@ images:
 
 `sandbox-host` 镜像包含用于生成默认沙箱快照的压缩 ext4 文件系统。请参见[Inspect the default snapshot filesystem](/langsmith/sandbox-snapshots#inspect-the-default-snapshot-filesystem-in-self-hosted-deployments)独立提取和扫描。
 
-如果您的镜像注册表需要身份验证，请配置`images.imagePullSecrets`。沙盒运行时使用与其他 LangSmith 图像相同的图像拉取机密。`--include-sandboxes` 标志镜像 LangSmith 拥有的沙箱运行时映像。在图表 0.17 上，这是唯一要镜像的沙箱映像：`sandbox-host` 挂载 JuiceFS 本身，JuiceFS 格式作业运行相同的映像。
+如果您的镜像注册表需要身份验证，请配置`images.imagePullSecrets`。沙箱运行时使用与其他 LangSmith 图像相同的图像拉取机密。`--include-sandboxes` 标志镜像 LangSmith 拥有的沙箱运行时映像。在图表 0.17 上，这是唯一要镜像的沙箱映像：`sandbox-host` 挂载 JuiceFS 本身，JuiceFS 格式作业运行相同的映像。
 
 ### JuiceFS CSI 图像在图表 0.16 上
 
@@ -181,13 +185,13 @@ images:
     tag: "0.17.29"
 ```> [!注意]
 >
-> 请勿使用`langsmith-clio`。如果您要升级指向此已停用的仅 Insights 映像的现有安装，请替换映像存储库。仓库名称必须以`langsmith-insights-engine`结尾；该图表验证了这一要求。
+> 请勿使用`langsmith-clio`。如果您要升级指向此已停用的仅 Insights 映像的现有安装，请替换映像存储库。存储库名称必须以`langsmith-insights-engine`结尾；该图表验证了这一要求。
 
 镜像镜像不会消除 Engine 的 LangSmith 智能出口要求，因此完全气隙安装无法运行 Engine。参见[LangSmith Intelligence for Engine](/langsmith/self-host-egress#langsmith-intelligence-for-engine)。
 
 ## 舰队的附加图片
 
-如果您使用的是 Fleet，LangGraph 运算符会为每个部署动态创建 Redis 和 PostgreSQL (pgvector) Pod。这些 Pod 使用在需要单独配置的操作员模板中定义的映像。
+如果您使用 Fleet，LangGraph 运算符会为每个部署动态创建 Redis 和 PostgreSQL (pgvector) Pod。这些 Pod 使用在需要单独配置的操作员模板中定义的映像。
 
 您必须镜像这些附加图像：
 
@@ -283,7 +287,7 @@ operator:
 
 配置完成后，您将需要更新您的 LangSmith 安装。您可以在这里遵循我们的升级指南：[Upgrading LangSmith](/langsmith/self-host-upgrades)。如果升级成功，您的 LangSmith 实例现在应该使用 Docker 注册表中的镜像。## 用于代理服务器构建的附加映像
 
-[LangGraph CLI](/langsmith/cli) 在公共基础映像之上构建每个代理服务器映像。当您的构建机器无法到达 Docker Hub 时，镜像基础镜像并将 `langgraph.json` 指向镜像。有关构建设置的其余部分，请参阅[Set up a build machine on a restricted network](/langsmith/self-host-restricted-network-build)。
+[LangGraph CLI](/langsmith/cli) 在公共基础映像之上构建每个代理服务器映像。当您的构建机器无法到达 Docker Hub 时，镜像基础镜像并将 `langgraph.json` 中的 `base_image` 指向镜像。有关构建设置的其余部分，请参阅[Set up a build machine on a restricted network](/langsmith/self-host-restricted-network-build)。
 
 基础镜像存储库取决于项目语言：
 
@@ -314,21 +318,21 @@ docker push <your-registry>/langchain/langgraph-api:3.12
 }
 ```
 
-* CLI 附加标签本身，因此包含标签的 `base_image` 值会产生无效的图像引用。
+* CLI 会附加标签本身，因此包含标签的 `base_image` 值会产生无效的图像引用。
 * 将 `api_version` 设置为精确版本，例如 `0.8.1`。版本范围使 CLI 在构建时查询 pypi.org 来解决它。当 `base_image` 中的注册表包含端口时，范围也会失败并显示 `Compatible api_version ranges cannot be used with a tagged base_image`，因为 CLI 将该端口的冒号读取为标签。
 
 ## 验证图像签名> [!注意]
 >
-> 图像签名可用 **从 v15 开始**（LangSmith 应用程序版本 `0.15.x` 及更高版本）。 `v14-stable` 和旧频道上的早期版本未签名，无法通过以下步骤进行验证。
+> 图像签名可用 **从 v15** 开始（LangSmith 应用程序版本 `0.15.x` 及更高版本）。 `v14-stable` 和旧频道上的早期版本未签名，无法通过以下步骤进行验证。
 
-`docker.io/langchain/*` 上的稳定通道LangSmith 镜像在发布时使用发布工作流程中的无密钥 [Sigstore/Cosign](https://docs.sigstore.dev/cosign/signing/overview/) 进行签名。签名身份绑定到特定的 GitHub Actions 工作流程、运行和提交，因此签名证明图像是真实的，并且稳定分支发布管道使其在 `langchain-ai/langchainplus` 中运行。您可以在拉取或镜像镜像之前验证签名，并在镜像之后再次验证签名，以确认镜像的摘要与签名的摘要匹配。
+`docker.io/langchain/*` 上的稳定通道LangSmith 图像在发布时使用发布工作流程中的无密钥 [Sigstore/Cosign](https://docs.sigstore.dev/cosign/signing/overview/) 进行签名。签名身份绑定到特定的 GitHub Actions 工作流程、运行和提交，因此签名证明图像是真实的，并且稳定分支发布管道使其在 `langchain-ai/langchainplus` 中运行。您可以在拉取或镜像镜像之前验证签名，并在镜像之后再次验证签名，以确认镜像的摘要与签名的摘要匹配。
 
 安装`cosign` ([installation guide](https://docs.sigstore.dev/cosign/system_config/installation/))，然后验证任何标签：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/v[0-9]+-stable' \
+  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/(v[0-9]+-stable|langsmith/stable-0\.[0-9]+)' \
   docker.io/langchain/langsmith-backend:<tag>
 ```
 
@@ -336,7 +340,9 @@ cosign verify \
 
 * 签名上的联署声明有效。
 * 证书链接到 Sigstore 根并记录在 [Rekor](https://docs.sigstore.dev/rekor/overview/) 透明度日志中。
-* 签名证书通过 GitHub Actions OIDC 颁发给稳定分支发布工作流程。相同的命令通过替换存储库（`langsmith-frontend`、`langsmith-go-backend`、`agent-builder-deep-agent`、`langsmith-insights-engine`、`langsmith-polly`、`agent-builder-tool-server`、`agent-builder-trigger-server`、`hosted-langserve-backend`）来对任何已发布的镜像起作用。 `langsmith-playground`、`langsmith-ace-backend`，以及它们的 `*-fips` 变体）。
+* 签名证书通过 GitHub Actions OIDC 颁发给稳定分支发布工作流程。要验证另一个签名图像，请在同一命令中替换其存储库：`langsmith-frontend`、`langsmith-ace-backend`、`langsmith-insights-engine`、`langsmith-polly`、`agent-builder-deep-agent`或`sandbox-host`。除 `sandbox-host` 之外的每个签名图像也都有一个签名的 `-fips` 变体。
+
+在 0.16.21 之前的版本中，该版本还签署了 `langsmith-go-backend`、`langsmith-playground`、`hosted-langserve-backend`、`agent-builder-tool-server` 和 `agent-builder-trigger-server` 及其 `-fips` 变体。
 
 ### 固定到特定版本
 
@@ -349,6 +355,8 @@ cosign verify \
   docker.io/langchain/langsmith-backend:0.15.9
 ```
 
+从 0.18 开始，发布工作流程在 `langsmith/stable-0.<minor>` 分支上运行，因此 0.18 镜像的标识以 `@refs/heads/langsmith/stable-0.18` 结尾。
+
 要检查证书的声明（工作流运行、提交、运行程序），请下载证明并解码嵌入的证书：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -357,17 +365,17 @@ cosign download attestation docker.io/langchain/langsmith-backend:<tag>
 
 ### 验证 SBOM 证明
 
-发布的映像还带有签名的 CycloneDX 软件物料清单 (SBOM) 证明，映像索引中的每个架构都有一个证明。
-
-每个架构的 SBOM 也附加到多架构索引摘要中，因此您可以直接针对裸标签进行验证：
+发布的映像还带有签名的 CycloneDX 软件物料清单 (SBOM) 证明，映像索引中的每个架构都有一个证明。每个架构的 SBOM 也附加到多架构索引摘要中，因此您可以直接针对裸标签进行验证：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 cosign verify-attestation \
   --type cyclonedx \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/v[0-9]+-stable' \
+  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/(v[0-9]+-stable|langsmith/stable-0\.[0-9]+)' \
   docker.io/langchain/langsmith-backend:<tag>
-```该命令为每个架构返回一个经过验证的语句。成功的验证提供与图像签名相同的保证：证明是由稳定分支发布工作流程生成的，其声明记录在[Rekor](https://docs.sigstore.dev/rekor/overview/)透明度日志中。
+```
+
+该命令为每个架构返回一个经过验证的语句。成功的验证提供与图像签名相同的保证：证明是由稳定分支发布工作流程生成的，其声明记录在[Rekor](https://docs.sigstore.dev/rekor/overview/)透明度日志中。
 
 ### 获取 SBOM
 
@@ -386,14 +394,12 @@ docker buildx imagetools inspect --raw docker.io/langchain/langsmith-backend:<ta
 cosign verify-attestation \
   --type cyclonedx \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/v[0-9]+-stable' \
+  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/(v[0-9]+-stable|langsmith/stable-0\.[0-9]+)' \
   docker.io/langchain/langsmith-backend@<digest> \
   | jq -r '.payload' | base64 -d | jq '.predicate' > langsmith-backend.cdx.json
 ```
 
-您可以将生成的`langsmith-backend.cdx.json`直接传递给扫描仪，例如[Grype](https://github.com/anchore/grype)（`grype sbom:langsmith-backend.cdx.json`）或[Trivy](https://trivy.dev/)（`trivy sbom langsmith-backend.cdx.json`）。
-
-> [!注意]
+您可以将生成的`langsmith-backend.cdx.json`直接传递给扫描仪，例如[Grype](https://github.com/anchore/grype)（`grype sbom:langsmith-backend.cdx.json`）或[Trivy](https://trivy.dev/)（`trivy sbom langsmith-backend.cdx.json`）。> [!注意]
 >
 > 通过`cosign verify-attestation`而不是`cosign download attestation`提取SBOM，可确保您仅使用签名和签名身份已验证的SBOM。
 

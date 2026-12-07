@@ -120,12 +120,13 @@ langsmith-observability-collector-gateway-collector-7746fb8pzbg   1/1     Runnin
 commonPodAnnotations:
   # E.g.: "langsmith-observability/langsmith-observability-collector-sidecar"
   sidecar.opentelemetry.io/inject: "${LANGSMITH_OBS_NAMESPACE}/${LANGSMITH_OTEL_CRD_NAME}"
-observability:
-  tracing:
-    enabled: true
-    # Replace this with the endpoint of your trace collector.
-    # E.g.: "http://langsmith-observability-collector-gateway-collector.langsmith-observability.svc.cluster.local:4318/v1/traces"
-    endpoint: "http://${GATEWAY_COLLECTOR_SERVICE_NAME}.${LANGSMITH_OBS_NAMESPACE}.svc.cluster.local:4318/v1/traces"
+config:
+  observability:
+    tracing:
+      enabled: true
+      # Replace this with the endpoint of your trace collector.
+      # E.g.: "http://langsmith-observability-collector-gateway-collector.langsmith-observability.svc.cluster.local:4318/v1/traces"
+      endpoint: "http://${GATEWAY_COLLECTOR_SERVICE_NAME}.${LANGSMITH_OBS_NAMESPACE}.svc.cluster.local:4318/v1/traces"
 ```
 
 > [!注意]
@@ -135,7 +136,7 @@ observability:
 
 现在运行 `helm upgrade langsmith langchain/langsmith --values langsmith_config.yaml --version <version> -n <langsmith-namespace> --wait --debug`，将 `<version>` 替换为您已经运行的图表版本。如果没有 `--version`，Helm 会升级到最新的图表，这可以将安装移动到新的主要版本。
 
-升级后，如果您运行`kubectl get pods -n <langsmith-namespace>`，您应该会看到以下内容（注意边车收集器的 2/2）：
+升级后，如果运行`kubectl get pods -n <langsmith-namespace>`，您应该会看到以下内容（注意边车收集器的 2/2）：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith-ace-backend-7dc85f7dff-xjbkj         2/2     Running     0               7m53slangsmith-backend-566b66979c-rgcfh             2/2     Running     1               7m53slangsmith-clickhouse-0                         2/2     Running     0               7m49slangsmith-frontend-7cf8549885-vpkns            2/2     Running     0               7m53slangsmith-platform-backend-5d46db7d9d-f6gh7    2/2     Running     0               7m52slangsmith-platform-backend-5d46db7d9d-lrr4d    2/2     Running     1               7m41slangsmith-platform-backend-5d46db7d9d-pcp27    2/2     Running     0               7m28slangsmith-playground-65d4c9699c-h656r          2/2     Running     0               7m52slangsmith-postgres-0                           2/2     Running     0               7m51slangsmith-queue-bdcd45bd6-htssd                2/2     Running     0               7m52slangsmith-queue-bdcd45bd6-pwdx4                2/2     Running     0               6m31slangsmith-queue-bdcd45bd6-xqrb8                2/2     Running     0               5m11slangsmith-redis-0                              2/2     Running     0               7m51s

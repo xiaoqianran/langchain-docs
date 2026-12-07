@@ -153,7 +153,7 @@ Studio 将中断响应架构呈现为键入的输入字段而不是 JSON 编辑�
 * 通过`stream.interrupted`检测中断并从`stream.interrupts`读取中断负载
 * 通过使用`Command(resume=...)`再次调用`stream_events`来恢复执行，并重复直到`stream.interrupted`为假
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command } from "@langchain/langgraph";
 
 let streamInput: Record<string, unknown> | Command = initialInput;
@@ -354,7 +354,7 @@ await graph.invoke(new Command({ resume: false }), config);
 > console.log(resumed.status); // -> "approved"
 > ```
 
-### 查看和编辑状态有时您希望在继续之前让人工检查并编辑部分图形状态。这对于纠正法学硕士、添加缺失的信息或进行调整非常有用。
+### 查看和编辑状态有时，您希望在继续之前让人工检查并编辑部分图形状态。这对于纠正法学硕士、添加缺失的信息或进行调整非常有用。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { interrupt } from "@langchain/langgraph";
@@ -574,20 +574,20 @@ const sendEmailTool = tool(
 > console.log(resumed.messages.at(-1)); // -> Tool result returned by send_email
 > ```
 
-### 验证人工输入有时您需要验证人类的输入并重新提示该值是否无效。推荐的方法是调用`interrupt()` **每次节点调用一次**，从状态中存储错误消息的节点返回，并使用**条件边**循环回节点，直到提供有效值。
+### 验证人工输入有时您需要验证人类的输入并重新提示该值是否无效。 The recommended approach is to call `interrupt()` **once per node invocation**, return from the node with the error message stored in state, and use a **conditional edge** to loop back to the node until a valid value is provided.
 
-> [!警告]
+> [!WARNING]
 >
-> **避免 `while True` + `interrupt()` 在单个节点内循环。** 因为节点在每次恢复时都从头重新运行（请参阅 [Rules of interrupts](#rules-of-interrupts)），所以多次调用 `interrupt()` 的循环会导致每个恢复重播所有先前的迭代：第一个恢复重播 1 次迭代，第二次重播 2 次迭代，依此类推。
+> **Avoid `while True` + `interrupt()` loops inside a single node.** Because the node re-runs from the beginning on every resume (see [Rules of interrupts](#rules-of-interrupts)), a loop that calls `interrupt()` multiple times causes each resume to replay all previous iterations: the first resume replays 1 iteration, the second replays 2, and so on.
 
-正确的模式：
+The correct pattern:
 
 1. 将重新提示的问题存储在状态中（例如`pendingQuestion`）。
 2. 在节点中，调用`interrupt()` **恰好一次**，从状态传递当前问题。
 3. 如果答案无效，则返回更新后的`pendingQuestion`，以便下次调用重新提示。
 4. 使用`addConditionalEdges`路由回节点，直到收集到有效值。
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { interrupt } from "@langchain/langgraph";
 
 const getAgeNode: typeof State.Node = (state) => {
@@ -607,9 +607,9 @@ const getAgeNode: typeof State.Node = (state) => {
 // );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/8ad4ca81-0b27-4418-bd87-9a7806093f52/r)
+> [card] [View example trace](https://smith.langchain.com/public/8ad4ca81-0b27-4418-bd87-9a7806093f52/r)
 >
-> 为此示例打开公共 LangSmith 运行。在此示例中，无效答案会导致节点返回更新后的问题。在同一图运行期间，条件边再次调用该节点，并且此新调用在`interrupt()`处暂停。在稍后的恢复中，节点仍然从头开始重新启动，因此 `interrupt()` 之前的任何代码都会再次运行。参见[Rules of interrupts](#rules-of-interrupts)。
+> Open a public LangSmith run for this example.在此示例中，无效答案会导致节点返回更新后的问题。在同一图运行期间，条件边再次调用该节点，并且此新调用在`interrupt()`处暂停。在稍后的恢复中，节点仍然从头开始重新启动，因此 `interrupt()` 之前的任何代码都会再次运行。参见[Rules of interrupts](#rules-of-interrupts)。
 
 > [手风琴] 完整示例
 >
@@ -962,7 +962,7 @@ async function nodeInSubgraph(state: State) {
 }
 ```
 
-## 使用中断进行调试要调试和测试图表，您可以使用静态中断作为断点，一次单步执行一个节点的图表执行。静态中断在节点执行之前或之后的定义点触发。您可以在编译图表时通过指定 `interruptBefore` 和 `interruptAfter` 来设置这些。
+## 使用中断进行调试要调试和测试图形，您可以使用静态中断作为断点，一次单步执行一个节点的图形执行。静态中断在节点执行之前或之后的定义点触发。您可以在编译图表时通过指定 `interruptBefore` 和 `interruptAfter` 来设置这些。
 
 > [!注意]
 >

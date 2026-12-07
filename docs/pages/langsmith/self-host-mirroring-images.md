@@ -2,6 +2,8 @@
 
 # Mirror images for your LangSmith installation
 
+Mirror LangSmith container images to a private registry and configure your self-hosted Helm installation to pull from it.
+
 By default, LangSmith will pull images from our public Docker registry. However, if you are running LangSmith in an environment that does not have internet access, or if you would like to use a private Docker registry, you can mirror the images to your own registry and then configure your LangSmith installation to use those images.
 
 > [!TIP]
@@ -18,9 +20,11 @@ By default, LangSmith will pull images from our public Docker registry. However,
 
 > [!NOTE]
 >
-> **Fewer images from LangSmith 0.16.21 (chart `0.16.0-rc.17`) onward.** The platform backend, playground, host backend, and the Fleet tool and trigger servers now all run from the single `langsmith-backend` image, so you no longer need to mirror `langsmith-go-backend`, `langsmith-playground`, `hosted-langserve-backend`, `agent-builder-tool-server`, or `agent-builder-trigger-server` (or their `-fips` variants). The corresponding `values.yaml` keys: `platformBackendImage`, `playgroundImage`, `hostBackendImage`, `fleetToolServerImage`, and `fleetTriggerServerImage`, have been removed from the chart; any values you still set for them are ignored.
+> **Fewer images from LangSmith 0.16.21 (chart `0.16.0-rc.17`) onward.** The `langsmith-backend` image now runs the platform backend, the playground, the host backend, the Fleet tool server, and the Fleet trigger server.
 >
-> If you are installing an **earlier** version, keep mirroring those images and setting those keys as before.
+> The chart no longer has the `values.yaml` keys for those services: `images.platformBackendImage`, `images.playgroundImage`, `images.hostBackendImage`, `images.fleetToolServerImage`, and `images.fleetTriggerServerImage`. If any of them is set, the chart fails to render. Remove them from your `values.yaml` before you upgrade to 0.16.21 or later.
+>
+> You no longer need to mirror `langsmith-go-backend`, `langsmith-playground`, `hosted-langserve-backend`, `agent-builder-tool-server`, or `agent-builder-trigger-server`, or their `-fips` variants. If you install an **earlier** version, keep mirroring those images and setting those keys.
 
 The [LangSmith Helm chart repository](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/scripts/mirror_langsmith_images.sh) includes a script that mirrors the images.
 
@@ -340,7 +344,7 @@ Install `cosign` ([installation guide](https://docs.sigstore.dev/cosign/system_c
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 cosign verify \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/v[0-9]+-stable' \
+  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/(v[0-9]+-stable|langsmith/stable-0\.[0-9]+)' \
   docker.io/langchain/langsmith-backend:<tag>
 ```
 
@@ -350,7 +354,9 @@ A successful verification confirms:
 * The certificate chains to the Sigstore root and is logged in the [Rekor](https://docs.sigstore.dev/rekor/overview/) transparency log.
 * The signing certificate was issued to the stable-branch release workflow via GitHub Actions OIDC.
 
-The same command works against any of the released images by substituting the repository (`langsmith-frontend`, `langsmith-go-backend`, `agent-builder-deep-agent`, `langsmith-insights-engine`, `langsmith-polly`, `agent-builder-tool-server`, `agent-builder-trigger-server`, `hosted-langserve-backend`, `langsmith-playground`, `langsmith-ace-backend`, plus their `*-fips` variants).
+To verify another signed image, substitute its repository in the same command: `langsmith-frontend`, `langsmith-ace-backend`, `langsmith-insights-engine`, `langsmith-polly`, `agent-builder-deep-agent`, or `sandbox-host`. Every signed image except `sandbox-host` also has a signed `-fips` variant.
+
+On versions earlier than 0.16.21, the release also signs `langsmith-go-backend`, `langsmith-playground`, `hosted-langserve-backend`, `agent-builder-tool-server`, and `agent-builder-trigger-server`, and their `-fips` variants.
 
 ### Pinning to a specific release
 
@@ -362,6 +368,8 @@ cosign verify \
   --certificate-identity 'https://github.com/langchain-ai/langchainplus/.github/workflows/release_self_hosted_on_version_bump.yaml@refs/heads/v15-stable' \
   docker.io/langchain/langsmith-backend:0.15.9
 ```
+
+From 0.18, the release workflow runs on `langsmith/stable-0.<minor>` branches, so the identity for a 0.18 image ends in `@refs/heads/langsmith/stable-0.18`.
 
 To inspect the certificate's claims (workflow run, commit, runner), download the attestation and decode the embedded certificate:
 
@@ -379,7 +387,7 @@ The per-architecture SBOMs are also attached to the multi-architecture index dig
 cosign verify-attestation \
   --type cyclonedx \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/v[0-9]+-stable' \
+  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/(v[0-9]+-stable|langsmith/stable-0\.[0-9]+)' \
   docker.io/langchain/langsmith-backend:<tag>
 ```
 
@@ -402,7 +410,7 @@ Then verify that digest and save the decoded predicate to a file. The predicate 
 cosign verify-attestation \
   --type cyclonedx \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/v[0-9]+-stable' \
+  --certificate-identity-regexp 'https://github\.com/langchain-ai/langchainplus/\.github/workflows/release_self_hosted_on_version_bump\.yaml@refs/heads/(v[0-9]+-stable|langsmith/stable-0\.[0-9]+)' \
   docker.io/langchain/langsmith-backend@<digest> \
   | jq -r '.payload' | base64 -d | jq '.predicate' > langsmith-backend.cdx.json
 ```

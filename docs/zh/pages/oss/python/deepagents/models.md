@@ -50,7 +50,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/python/langchain/models#tool-
 
 以 `provider:model` 格式将模型字符串传递给 [⟦T25⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent)，或传递已配置的模型实例以实现完全控制。在底层，模型字符串通过 [⟦T27⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 解析。
 
-要配置特定于模型的参数，请使用[⟦T28⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)或直接实例化提供者模型类：
+要配置特定于模型的参数，请使用[⟦T28⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)或直接实例化提供程序模型类：
 
 ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -110,11 +110,11 @@ register_provider_profile(
 
 ### OpenAI 和响应 API
 
-当您传递 `openai:...` 字符串作为模型时，Deep Agents 默认使用内置 OpenAI [provider profile](/oss/python/deepagents/profiles#provider-profiles) 启用 [Responses API](/oss/python/integrations/chat/openai#responses-api)。该路径支持OpenAI会话状态及相关功能；有关当前 API 选项，请参阅 [OpenAI provider](/oss/python/integrations/providers/openai) 和 [chat model](/oss/python/integrations/chat/openai) 文档。
+当您传递 `openai:...` 字符串作为模型时，Deep Agents 应用内置 OpenAI [provider profile](/oss/python/deepagents/profiles#provider-profiles)，这会设置 `use_responses_api=True`。然后，代理默认调用 [Responses API](/oss/python/integrations/chat/openai#responses-api) 而不是聊天完成。该路径支持OpenAI会话状态及相关功能；有关当前 API 选项，请参阅 [OpenAI provider](/oss/python/integrations/providers/openai) 和 [chat model](/oss/python/integrations/chat/openai) 文档。
 
 > [!注意]
 >
-> 内置 OpenAI 提供商配置文件仅适用于模型字符串。要设置 `use_responses_api`、`store` 或 `include` 等 kwargs，请传递已配置的模型实例，或者在 Python 中，通过 [provider profile](/oss/python/deepagents/profiles#provider-profiles) `init_kwargs` 对它们进行分层。使用 [⟦T41⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) (Python) 或 `initChatModel` / `ChatOpenAI` (TypeScript) 构建实例。
+> 内置 OpenAI 提供商配置文件仅适用于模型字符串。要设置诸如`use_responses_api`、`store`或`include`之类的kwargs，请使用[⟦T41⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)构建模型实例并将其传递给[⟦T42⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent)，或者通过[provider profile](/oss/python/deepagents/profiles#provider-profiles)`init_kwargs`对它们进行分层。
 
 要使用 [Chat Completions](https://platform.openai.com/docs/guides/responses-vs-chat-completions) 而不是 Responses API，请使用 `use_responses_api=False` 传递预初始化模型：
 
@@ -188,7 +188,7 @@ result = agent.invoke(
 
 > [!提示]
 >
-> 有关更多动态模型模式（例如，基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/python/langchain/models#dynamic-model-selection)。
+> 有关更多动态模型模式（例如基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/python/langchain/models#dynamic-model-selection)。
 
 ## 了解更多
 

@@ -29,7 +29,7 @@
 `{"version": 1, "limits": [{"metric": "requests"|"tokens", "window": "minute"|"hour", "value": <integer>}]}`
 `limits` 必须非空；每个 `metric`/`window` 对最多只能出现一次。 `value` 是 1..1000000000000000。**subject_matchers** 是 `{key, value}` 对的列表。内置
 键是 `organization_id`、`user_group_id`、`workspace_id`、`agent_uuid`、
-`agent_environment`、`user_id`、`api_key_id`、`run_rule_id`。
+`agent_environment`、`obo_user_id`、`user_id`、`api_key_id`、`run_rule_id`。
 同一键下的值进行 OR 运算；不同的键进行 AND 运算。
 `user_group_id` 必须是组织级用户组 UUID，而不是工作区子用户组 UUID。
 工作区子用户组中的成员身份与其组织父用户组 ID 匹配。不检查用户组 ID 是否存在。
@@ -39,16 +39,19 @@
 这些环境中的每个代理，并且都共同针对这些环境
 这些环境中的代理。 `agent_uuid` 不能与
 `workspace_id`； `agent_environment`单独可加1个`workspace_id`。
-代理密钥是
-默认策略不支持。默认策略使用空的内置匹配器值，因此
-运行时为其看到的每个主题具体化一个子对象。一个
-`default_spend_cap` 和 `default_rate_limit` 可以添加一个空自定义
+代理默认为每个用户提供一个代理，代表他们自己的限制（OBO）：一个`agent_uuid`，
+`obo_user_id` 具有空值，以及可选的一个 `agent_environment` 和一个自定义
+元数据键以及请求必须发送的值。 `obo_user_id` 是代理用户
+代表 (OBO) 行事。每个孩子为其用户命名；编辑子项使其成为用户的
+覆盖。 `obo_user_id` 仅在代理支出上限和费率限制中有效。默认策略使用空的内置匹配器值，因此运行时为其看到的每个主题具体化一个子对象。一个
+`default_spend_cap`和`default_rate_limit`可添加一个空自定义
 元数据键将每个主题按相应的
 `X-Gateway-*`请求头；物化的孩子存储这两个值。
 使用自定义标头，内置值可以命名一个主题（例如，一个
-`api_key_id`) 仅存储该主题的请求。它取代了组织范围内的同类默认值由相同标头分割。
+`api_key_id`) 仅存储该主题的请求。它取代了
+组织范围内的同类默认值由相同标头分割。
 
-**动作**目前始终是`block`。支出上限拒绝
+**动作**目前始终为`block`。支出上限拒绝
 达到限制时使用 402 请求；速率限制拒绝
 超过限制时为 429（带有 `Retry-After` 提示）；守卫
 策略在转发到上游之前就地编辑匹配的内容。

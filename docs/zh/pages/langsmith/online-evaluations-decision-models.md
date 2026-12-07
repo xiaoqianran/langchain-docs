@@ -25,7 +25,7 @@
 
 > [!注意]
 >
-> 您只能在LangSmith UI 中创建决策模型评估器。 LangSmith SDK 尚不支持创建它们。要从您自己的应用程序通过 LLM 网关调用决策模型，请参阅[Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models)。
+> 您可以在LangSmith UI 中或使用[LangSmith REST API or SDKs](/langsmith/decision-model-evaluator#create-the-evaluator-with-the-api) 创建决策模型评估器。要从您自己的应用程序通过 LLM 网关调用决策模型，请参阅[Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models)。
 
 ### 问题类型
 
@@ -48,7 +48,7 @@ LangSmith 对决策模型问题强制执行以下限制：
 | - | - | - |
 |谓词或Noul | `score` | 0 到 1 之间的数字 |
 |选择| `value` |所选选项的名称 |
-|分数 | `score` |从 0 到最高级别索引的数字。例如，具有四个级别的问题返回从 0 到 3 的分数。反馈仅存储分数或值。模型的完整答案（包括用于选择和评分问题的 `probabilities` 和 `confidence`）出现在评估者的轨迹中。仅当您打开评估器的跟踪时，LangSmith 才会记录此跟踪。新的评估者从关闭跟踪开始。要打开跟踪并打开跟踪，请参阅[Trace evaluator runs](/langsmith/evaluators#trace-evaluator-runs)。由于每个答案都是标准反馈，因此您可以对其进行筛选、绘制图表和发出警报，并从中触发 [automations](/langsmith/rules)，就像处理任何其他评估者的反馈一样。
+|分数 | `score` |从 0 到最高级别索引的数字。例如，具有四个级别的问题返回从 0 到 3 的分数。反馈仅存储分数或值。模型的完整答案（包括用于选择和评分问题的 `probabilities` 和 `confidence`）出现在评估者的轨迹中。仅当您打开评估器的跟踪时，LangSmith 才会记录此跟踪。新的评估者从关闭跟踪开始。要打开跟踪并打开跟踪，请参阅[Trace evaluator runs](/langsmith/evaluators#trace-evaluator-runs)。因为每个答案都是标准反馈，所以您可以对其进行过滤、绘制图表和警报，并从中触发 [automations](/langsmith/rules)，就像处理任何其他评估者的反馈一样。
 
 问题名称遵循与其他反馈键相同的限制，并且在评估器中必须是唯一的。
 
@@ -57,11 +57,11 @@ LangSmith 对决策模型问题强制执行以下限制：
 决策模型评估器需要 LangSmith Plus 或 Enterprise [plan](/langsmith/pricing-plans)。它们在 [BYOC](/langsmith/byoc) 部署中不可用。
 
 要添加决策模型在线评估器：1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-online-evaluations-decision-models)中，选择您的代理，转到**跟踪**，然后选择环境。
-2. 单击**在线评估器**选项卡。
+2. 单击“**在线评估器**”选项卡。
 3. 单击**+ 评估器** 打开**配置评估器** 面板。
 4. 在 **从头开始创建** 下，选择 **决策模型评估器**，然后命名您的评估器。
 5. 选择决策模型，将运行或线程变量映射到 **状态**，然后添加问题。对于每个设置，请参阅[How to define a decision model evaluator](/langsmith/decision-model-evaluator)。
-6. （可选）应用 [filter](/langsmith/online-evaluations-llm-as-judge#apply-a-filter-to-runs-that-trigger-the-evaluator)、设置 [sampling rate](/langsmith/online-evaluations-llm-as-judge#configure-a-sampling-rate) 或 [apply the rule to past runs or threads](/langsmith/online-evaluations-llm-as-judge#apply-a-rule-to-past-runs-or-threads)。这些设置的工作方式与 LLM-as-a-judge 在线评估器的工作方式相同。
+6. （可选）应用 [filter](/langsmith/online-evaluations-llm-as-judge#apply-a-filter-to-runs-that-trigger-the-evaluator)、设置 [sampling rate](/langsmith/online-evaluations-llm-as-judge#configure-a-sampling-rate) 或 [apply the rule to past runs or threads](/langsmith/online-evaluations-llm-as-judge#apply-a-rule-to-past-runs-or-threads)。这些设置的工作方式与 LLM 法官在线评估员的工作方式相同。
 
    如果 **Trigger On** 设置为 **Threads**，则不要添加 [search bar](/langsmith/online-evaluations-llm-as-judge#filter-with-the-search-bar) 过滤器。在线程上运行的决策模型评估器无法使用搜索栏过滤器保存。
 7. 要保存评估器，请单击“**创建**”或“**保存**”。

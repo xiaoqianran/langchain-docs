@@ -207,6 +207,12 @@
           "rel": "api-reference/deployments-v2/get-deployment.md"
         }
       ],
+      "get-deployment-presence": [
+        {
+          "title": "Get Deployment Presence",
+          "rel": "api-reference/deployments-v2/get-deployment-presence.md"
+        }
+      ],
       "get-domain": [
         {
           "title": "Get Domain",
@@ -1273,6 +1279,12 @@
         {
           "title": "Deploy with control plane",
           "rel": "langsmith/deploy-with-control-plane.md"
+        }
+      ],
+      "deployment-ip-allowlist": [
+        {
+          "title": "Restrict inbound access to an Agent Server",
+          "rel": "langsmith/deployment-ip-allowlist.md"
         }
       ],
       "deployment-quickstart": [

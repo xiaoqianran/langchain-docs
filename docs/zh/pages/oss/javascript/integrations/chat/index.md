@@ -199,25 +199,25 @@
 
 |型号|流 | [Tool Calling](/oss/javascript/langchain/tools/) | [⟦T30⟧](/oss/javascript/langchain/models#structured-output) | [⟦T31⟧](/oss/javascript/langchain/messages#multimodal) |下载 |
 | :- | :- | :- | :- | :- | :- |
-| [⟦T32⟧](/oss/javascript/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T87⟧](https://www.npmjs.com/package/@langchain/openai) |
-| [⟦T33⟧](/oss/javascript/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T88⟧](https://www.npmjs.com/package/@langchain/anthropic) |
-| [⟦T34⟧](/oss/javascript/integrations/chat/bedrock_converse) | ✅ | ✅ | ✅ | ✅ | [  ⟦T89⟧](https://www.npmjs.com/package/@langchain/aws) |
-| [⟦T35⟧](/oss/javascript/integrations/chat/google) | ✅ | ✅ | ✅ | ✅ | [  ⟦T90⟧](https://www.npmjs.com/package/@langchain/google) |
-| [⟦T36⟧](/oss/javascript/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T91⟧](https://www.npmjs.com/package/@langchain/ollama) |
-| [⟦T37⟧](/oss/javascript/integrations/chat/groq) | ✅ | ✅ | ✅ | ❌ | [  ⟦T92⟧](https://www.npmjs.com/package/@langchain/groq) |
-| [⟦T38⟧](/oss/javascript/integrations/chat/mistral) | ✅ | ✅ | ✅ | ✅ | [  ⟦T93⟧](https://www.npmjs.com/package/@langchain/mistralai) |
-| [⟦T39⟧](/oss/javascript/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T94⟧](https://www.npmjs.com/package/@langchain/xai) |
-| [⟦T40⟧](/oss/javascript/integrations/chat/cohere) | ✅ | ✅ | ✅ | ❌ | [  ⟦T95⟧](https://www.npmjs.com/package/@langchain/cohere) |
-| [⟦T41⟧](/oss/javascript/integrations/chat/cloudflare_workersai) | ✅ | ❌ | ❌ | ✅ | [  ⟦T96⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
-| [⟦T42⟧](/oss/javascript/integrations/chat/fireworks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T97⟧](https://www.npmjs.com/package/@langchain/fireworks) |
-| [⟦T43⟧](/oss/javascript/integrations/chat/togetherai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T98⟧](https://www.npmjs.com/package/@langchain/together-ai) |
-| [⟦T44⟧](/oss/javascript/integrations/chat/perplexity) | ✅ | ❌ | ✅ | ❌ | [  ⟦T99⟧](https://www.npmjs.com/package/@langchain/perplexity) |
+| [⟦T32⟧](/oss/javascript/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T88⟧](https://www.npmjs.com/package/@langchain/openai) |
+| [⟦T33⟧](/oss/javascript/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T89⟧](https://www.npmjs.com/package/@langchain/anthropic) |
+| [⟦T34⟧](/oss/javascript/integrations/chat/bedrock_converse) | ✅ | ✅ | ✅ | ✅ | [  ⟦T90⟧](https://www.npmjs.com/package/@langchain/aws) |
+| [⟦T35⟧](/oss/javascript/integrations/chat/google) | ✅ | ✅ | ✅ | ✅ | [  ⟦T91⟧](https://www.npmjs.com/package/@langchain/google) |
+| [⟦T36⟧](/oss/javascript/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T92⟧](https://www.npmjs.com/package/@langchain/ollama) |
+| [⟦T37⟧](/oss/javascript/integrations/chat/groq) | ✅ | ✅ | ✅ | ❌ | [  ⟦T93⟧](https://www.npmjs.com/package/@langchain/groq) |
+| [⟦T38⟧](/oss/javascript/integrations/chat/mistral) | ✅ | ✅ | ✅ | ✅ | [  ⟦T94⟧](https://www.npmjs.com/package/@langchain/mistralai) |
+| [⟦T39⟧](/oss/javascript/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T95⟧](https://www.npmjs.com/package/@langchain/xai) |
+| [⟦T40⟧](/oss/javascript/integrations/chat/cohere) | ✅ | ✅ | ✅ | ❌ | [  ⟦T96⟧](https://www.npmjs.com/package/@langchain/cohere) |
+| [⟦T41⟧](/oss/javascript/integrations/chat/cloudflare_workersai) | ✅ | ❌ | ❌ | ✅ | [  ⟦T97⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
+| [⟦T42⟧](/oss/javascript/integrations/chat/fireworks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T98⟧](https://www.npmjs.com/package/@langchain/fireworks) |
+| [⟦T43⟧](/oss/javascript/integrations/chat/togetherai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T99⟧](https://www.npmjs.com/package/@langchain/together-ai) |
+| [⟦T44⟧](/oss/javascript/integrations/chat/perplexity) | ✅ | ❌ | ✅ | ❌ | [  ⟦T100⟧](https://www.npmjs.com/package/@langchain/perplexity) |
 
 有关更多选项，请参阅下面的[full list of chat model integrations](#all-chat-models)。
 
-## 路由器和代理路由器和代理使您可以通过单个 API 和凭证访问多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退等功能。
+## 路由器和代理路由器和代理使您可以通过单个 API 和凭证访问来自多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退等功能。
 
-|供应商|整合|描述 |
+|供应商|整合 |描述 |
 | - | - | - |
 | [OpenRouter](https://openrouter.ai/) | [⟦T45⟧](/oss/javascript/integrations/chat/openrouter) |统一访问来自OpenAI、Anthropic、Google、Meta 等的模型 |
 
@@ -227,41 +227,42 @@
 
 ## 所有聊天模型|型号|流 | [Tool Calling](/oss/javascript/langchain/tools/) | [⟦T49⟧](/oss/javascript/langchain/models#structured-output) | [⟦T50⟧](/oss/javascript/langchain/messages#multimodal) |下载 |
 | :- | :- | :- | :- | :- | :- |
-| [⟦T51⟧](/oss/javascript/integrations/chat/azure) | ✅ | ✅ | ✅ | ✅ | [  ⟦T100⟧](https://www.npmjs.com/package/@langchain/openai) |
-| [⟦T52⟧](/oss/javascript/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T101⟧](https://www.npmjs.com/package/@langchain/openai) |
-| [⟦T53⟧](/oss/javascript/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T102⟧](https://www.npmjs.com/package/@langchain/anthropic) |
-| [⟦T54⟧](/oss/javascript/integrations/chat/bedrock_converse) | ✅ | ✅ | ✅ | ✅ | [  ⟦T103⟧](https://www.npmjs.com/package/@langchain/aws) |
-| [⟦T55⟧](/oss/javascript/integrations/chat/google_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T104⟧](https://www.npmjs.com/package/@langchain/google-genai) |
-| [⟦T56⟧](/oss/javascript/integrations/chat/google_vertex_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T105⟧](https://www.npmjs.com/package/@langchain/google-vertexai) |
-| [⟦T57⟧](/oss/javascript/integrations/chat/google) | ✅ | ✅ | ✅ | ✅ | [  ⟦T106⟧](https://www.npmjs.com/package/@langchain/google) |
-| [⟦T58⟧](/oss/javascript/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T107⟧](https://www.npmjs.com/package/@langchain/ollama) |
-| [⟦T59⟧](/oss/javascript/integrations/chat/groq) | ✅ | ✅ | ✅ | ❌ | [  ⟦T108⟧](https://www.npmjs.com/package/@langchain/groq) |
-| [⟦T60⟧](/oss/javascript/integrations/chat/mistral) | ✅ | ✅ | ✅ | ✅ | [  ⟦T109⟧](https://www.npmjs.com/package/@langchain/mistralai) |
-| [⟦T61⟧](/oss/javascript/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T110⟧](https://www.npmjs.com/package/@langchain/xai) |
-| [⟦T62⟧](/oss/javascript/integrations/chat/cohere) | ✅ | ✅ | ✅ | ❌ | [  ⟦T111⟧](https://www.npmjs.com/package/@langchain/cohere) |
-| [⟦T63⟧](/oss/javascript/integrations/chat/openrouter) | ✅ | ✅ | ✅ | ✅ | [  ⟦T112⟧](https://www.npmjs.com/package/@langchain/openrouter) |
-| [⟦T64⟧](/oss/javascript/integrations/chat/deepseek) | ✅ | ✅ | ✅ | ❌ | [  ⟦T113⟧](https://www.npmjs.com/package/@langchain/deepseek) |
-| [⟦T65⟧](/oss/javascript/integrations/chat/cerebras) | ✅ | ✅ | ✅ | ❌ | [  ⟦T114⟧](https://www.npmjs.com/package/@langchain/cerebras) |
-| [⟦T66⟧](/oss/javascript/integrations/chat/cloudflare_workersai) | ✅ | ❌ | ❌ | ✅ | [  ⟦T115⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
-| [⟦T67⟧](/oss/javascript/integrations/chat/baidu_qianfan) | | | | | [  ⟦T116⟧](https://www.npmjs.com/package/@langchain/baidu-qianfan) |
-| [⟦T68⟧](/oss/javascript/integrations/chat/fireworks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T117⟧](https://www.npmjs.com/package/@langchain/fireworks) |
-| [⟦T69⟧](/oss/javascript/integrations/chat/togetherai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T118⟧](https://www.npmjs.com/package/@langchain/together-ai) |
-| [⟦T70⟧](/oss/javascript/integrations/chat/ibm) | ✅ | ✅ | ✅ | ✅ | [  ⟦T119⟧](https://www.npmjs.com/package/@langchain/ibm) |
-| [⟦T71⟧](/oss/javascript/integrations/chat/perplexity) | ✅ | ❌ | ✅ | ❌ | [  ⟦T120⟧](https://www.npmjs.com/package/@langchain/perplexity) |
-| [⟦T72⟧](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-ts) | ✅ | ✅ | ✅ | ❌ | [  ⟦T121⟧](https://www.npmjs.com/package/langchain-exaone) |
-| [⟦T73⟧](https://github.com/ykoh42/web-llm-adapters/blob/main/packages/langchain-web-llm/README.md) | ✅ | ✅ | ✅ | | [  ⟦T122⟧](https://www.npmjs.com/package/langchain-web-llm) |
-| [⟦T74⟧](/oss/javascript/integrations/chat/yandex) | | | | | [  ⟦T123⟧](https://www.npmjs.com/package/@langchain/yandex) |
-| [⟦T75⟧](https://github.com/profullstack/langchain-c0mpute#readme) | ✅ | ✅ | ❌ | ❌ | [  ⟦T124⟧](https://www.npmjs.com/package/@profullstack/langchain-c0mpute) |
-| [⟦T76⟧](https://github.com/terracore-kr/belcore-integrations#langchainjs) | | ❌ | ❌ | | [  ⟦T125⟧](https://www.npmjs.com/package/@belcore/langchain) |
-| [⟦T77⟧](https://interfaze.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T126⟧](https://www.npmjs.com/package/@interfaze-ai/langchain) |
-| [⟦T78⟧](https://github.com/diffbot/langchain-diffbot-typescript) | ✅ | ❌ | | | [  ⟦T127⟧](https://www.npmjs.com/package/@diffbot/langchain) |
-| [⟦T79⟧](https://github.com/Obscurify-ai/langchain-obscurify) | ✅ | ✅ | ✅ | | [  ⟦T128⟧](https://www.npmjs.com/package/@obscurify/langchain) |
-| [⟦T80⟧](https://docs.empiriolabs.ai/integrations#langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T129⟧](https://www.npmjs.com/package/@empiriolabs/langchain) |
-| [⟦T81⟧](https://gitlab.com/bitkaio/langchain/kserve-provider) | ✅ | ✅ | ✅ | ✅ | [  ⟦T130⟧](https://www.npmjs.com/package/@bitkaio/langchain-kserve) || [⟦T82⟧](https://scx.ai/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T131⟧](https://www.npmjs.com/package/@scx-ai/langchain) |
-| [⟦T83⟧](https://recallmem.dev/guides/langchain) | | | | | [  ⟦T132⟧](https://www.npmjs.com/package/@recall-memory/langchain) |
-| [⟦T84⟧](https://auxen.ai) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T85⟧](/oss/javascript/integrations/chat/fake) | | | | |不适用 |
-| [⟦T86⟧](https://www.tuningengines.com/) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T51⟧](/oss/javascript/integrations/chat/azure) | ✅ | ✅ | ✅ | ✅ | [  ⟦T101⟧](https://www.npmjs.com/package/@langchain/openai) |
+| [⟦T52⟧](/oss/javascript/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T102⟧](https://www.npmjs.com/package/@langchain/openai) |
+| [⟦T53⟧](/oss/javascript/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T103⟧](https://www.npmjs.com/package/@langchain/anthropic) |
+| [⟦T54⟧](/oss/javascript/integrations/chat/bedrock_converse) | ✅ | ✅ | ✅ | ✅ | [  ⟦T104⟧](https://www.npmjs.com/package/@langchain/aws) |
+| [⟦T55⟧](/oss/javascript/integrations/chat/google_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T105⟧](https://www.npmjs.com/package/@langchain/google-genai) |
+| [⟦T56⟧](/oss/javascript/integrations/chat/google_vertex_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T106⟧](https://www.npmjs.com/package/@langchain/google-vertexai) |
+| [⟦T57⟧](/oss/javascript/integrations/chat/google) | ✅ | ✅ | ✅ | ✅ | [  ⟦T107⟧](https://www.npmjs.com/package/@langchain/google) |
+| [⟦T58⟧](/oss/javascript/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T108⟧](https://www.npmjs.com/package/@langchain/ollama) |
+| [⟦T59⟧](/oss/javascript/integrations/chat/groq) | ✅ | ✅ | ✅ | ❌ | [  ⟦T109⟧](https://www.npmjs.com/package/@langchain/groq) |
+| [⟦T60⟧](/oss/javascript/integrations/chat/mistral) | ✅ | ✅ | ✅ | ✅ | [  ⟦T110⟧](https://www.npmjs.com/package/@langchain/mistralai) |
+| [⟦T61⟧](/oss/javascript/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T111⟧](https://www.npmjs.com/package/@langchain/xai) |
+| [⟦T62⟧](/oss/javascript/integrations/chat/cohere) | ✅ | ✅ | ✅ | ❌ | [  ⟦T112⟧](https://www.npmjs.com/package/@langchain/cohere) |
+| [⟦T63⟧](/oss/javascript/integrations/chat/openrouter) | ✅ | ✅ | ✅ | ✅ | [  ⟦T113⟧](https://www.npmjs.com/package/@langchain/openrouter) |
+| [⟦T64⟧](/oss/javascript/integrations/chat/deepseek) | ✅ | ✅ | ✅ | ❌ | [  ⟦T114⟧](https://www.npmjs.com/package/@langchain/deepseek) |
+| [⟦T65⟧](/oss/javascript/integrations/chat/cerebras) | ✅ | ✅ | ✅ | ❌ | [  ⟦T115⟧](https://www.npmjs.com/package/@langchain/cerebras) |
+| [⟦T66⟧](/oss/javascript/integrations/chat/cloudflare_workersai) | ✅ | ❌ | ❌ | ✅ | [  ⟦T116⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
+| [⟦T67⟧](/oss/javascript/integrations/chat/baidu_qianfan) | | | | | [  ⟦T117⟧](https://www.npmjs.com/package/@langchain/baidu-qianfan) |
+| [⟦T68⟧](/oss/javascript/integrations/chat/fireworks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T118⟧](https://www.npmjs.com/package/@langchain/fireworks) |
+| [⟦T69⟧](/oss/javascript/integrations/chat/togetherai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T119⟧](https://www.npmjs.com/package/@langchain/together-ai) |
+| [⟦T70⟧](/oss/javascript/integrations/chat/ibm) | ✅ | ✅ | ✅ | ✅ | [  ⟦T120⟧](https://www.npmjs.com/package/@langchain/ibm) |
+| [⟦T71⟧](/oss/javascript/integrations/chat/perplexity) | ✅ | ❌ | ✅ | ❌ | [  ⟦T121⟧](https://www.npmjs.com/package/@langchain/perplexity) |
+| [⟦T72⟧](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-ts) | ✅ | ✅ | ✅ | ❌ | [  ⟦T122⟧](https://www.npmjs.com/package/langchain-exaone) |
+| [⟦T73⟧](https://github.com/ykoh42/web-llm-adapters/blob/main/packages/langchain-web-llm/README.md) | ✅ | ✅ | ✅ | | [  ⟦T123⟧](https://www.npmjs.com/package/langchain-web-llm) |
+| [⟦T74⟧](/oss/javascript/integrations/chat/yandex) | | | | | [  ⟦T124⟧](https://www.npmjs.com/package/@langchain/yandex) |
+| [⟦T75⟧](https://github.com/profullstack/langchain-c0mpute#readme) | ✅ | ✅ | ❌ | ❌ | [  ⟦T125⟧](https://www.npmjs.com/package/@profullstack/langchain-c0mpute) |
+| [⟦T76⟧](https://github.com/terracore-kr/belcore-integrations#langchainjs) | | ❌ | ❌ | | [  ⟦T126⟧](https://www.npmjs.com/package/@belcore/langchain) |
+| [⟦T77⟧](https://interfaze.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T127⟧](https://www.npmjs.com/package/@interfaze-ai/langchain) |
+| [⟦T78⟧](https://github.com/diffbot/langchain-diffbot-typescript) | ✅ | ❌ | | | [  ⟦T128⟧](https://www.npmjs.com/package/@diffbot/langchain) |
+| [⟦T79⟧](https://leanroute.dev/docs/integrations/langchain) | ✅ | ✅ | ✅ | | [  ⟦T129⟧](https://www.npmjs.com/package/@leanroute/langchain) |
+| [⟦T80⟧](https://github.com/Obscurify-ai/langchain-obscurify) | ✅ | ✅ | ✅ | | [  ⟦T130⟧](https://www.npmjs.com/package/@obscurify/langchain) |
+| [⟦T81⟧](https://docs.empiriolabs.ai/integrations#langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T131⟧](https://www.npmjs.com/package/@empiriolabs/langchain) || [⟦T82⟧](https://gitlab.com/bitkaio/langchain/kserve-provider) | ✅ | ✅ | ✅ | ✅ | [  ⟦T132⟧](https://www.npmjs.com/package/@bitkaio/langchain-kserve) |
+| [⟦T83⟧](https://scx.ai/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T133⟧](https://www.npmjs.com/package/@scx-ai/langchain) |
+| [⟦T84⟧](https://recallmem.dev/guides/langchain) | | | | | [  ⟦T134⟧](https://www.npmjs.com/package/@recall-memory/langchain) |
+| [⟦T85⟧](https://auxen.ai) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T86⟧](/oss/javascript/integrations/chat/fake) | | | | |不适用 |
+| [⟦T87⟧](https://www.tuningengines.com/) | ✅ | ✅ | ✅ | ❌ |不适用 |
 
 > [!注意]
 >

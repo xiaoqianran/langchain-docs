@@ -10,7 +10,7 @@
 
 * [Access control](#set-up-access-control)：创建自定义组织和工作区角色，并将角色分配给成员。
 * [SAML SSO](#set-up-saml-sso-for-your-organization) 或 [OIDC SSO](#set-up-oidc-sso-for-your-organization)：让用户通过LangSmith 云上的身份提供商 (IdP) 登录。自托管部署使用 [OAuth2.0 and OIDC](/langsmith/self-host-sso) 代替。
-* [SCIM provisioning](#set-up-scim-for-your-organization)：从 IdP 自动添加、更新和删除用户及其角色。
+* [SCIM provisioning](#set-up-scim-for-your-organization)：从您的 IdP 自动添加、更新和删除用户及其角色。
 
 要使用全部三个，请按列出的顺序进行设置。 SCIM 组名称引用角色名称。在云上，SCIM 需要 SAML 或 OIDC SSO。
 
@@ -18,11 +18,11 @@
 
 > [!注意]
 >
-> RBAC（基于角色的访问控制）是一项仅适用于企业客户的功能。如果您对此功能感兴趣，[contact our sales team](https://www.langchain.com/contact-sales)。其他计划默认为所有用户使用 [⟦T6⟧ role](/langsmith/administration-overview)。
+> RBAC（基于角色的访问控制）是一项仅适用于企业客户的功能。如果您对此功能感兴趣，[contact our sales team](https://www.langchain.com/contact-sales)。其他计划默认为所有用户使用[⟦T6⟧ role](/langsmith/administration-overview)。
 
 > [!提示]
 >
-> 您可能会发现在设置访问控制之前阅读[Administration overview](/langsmith/administration-overview)页面很有帮助。LangSmith 依赖 RBAC 来管理 [workspace](/langsmith/administration-overview#workspaces) 中的用户权限。这使您可以控制谁可以访问您的 LangSmith 工作区以及他们可以在其中执行哪些操作。具有 `workspaces:settings:manage` 或 `workspaces:manage` 的用户可以更改工作区设置。独立的`workspaces:manage-members`权限允许添加、删除和更新工作区成员。内置工作区管理员角色包含这些权限。其他行政行为有其自己的细粒度拨款。
+> 您可能会发现在设置访问控制之前阅读[Administration overview](/langsmith/administration-overview)页面很有帮助。LangSmith 依赖 RBAC 来管理 [workspace](/langsmith/administration-overview#workspaces) 中的用户权限。这使您可以控制谁可以访问您的LangSmith工作区以及他们可以在其中执行哪些操作。具有 `workspaces:settings:manage` 或 `workspaces:manage` 的用户可以更改工作区设置。独立的`workspaces:manage-members`权限允许添加、删除和更新工作区成员。内置工作区管理员角色包含这些权限。其他行政行为有其自己的细粒度拨款。
 
 有关工作区角色及其权限的完整参考，请参阅 [Role-based access control](/langsmith/rbac#workspace-roles) 指南。每个角色可以执行的具体操作请参考[Organization and workspace operations reference](/langsmith/organization-workspace-operations)。
 
@@ -34,7 +34,7 @@
 * `Viewer`：对工作区中的所有资源具有只读访问权限。
 * `Editor`：拥有除工作区管理之外的全部权限（添加/删除用户、更改角色、配置服务密钥）。
 
-[Organization Admins and Organization Operators](/langsmith/rbac#organization-roles)​​ 可以创建具有组织或工作空间范围的自定义角色。组织角色授予组织级别的权限。工作区角色控制工作区内的资源。自定义组织角色不授予工作区访问权限。要创建角色，请转至 **设置** > **组织** > **角色 (RBAC)**，单击 **创建角色**，然后选择 **范围**。输入角色名称和描述，选择权限，然后单击**创建**。创建后范围不能更改。
+[Organization Admins and Organization Operators](/langsmith/rbac#organization-roles)​​ 可以创建具有组织或工作空间范围的自定义角色。组织角色授予组织级别的权限。工作空间角色控制工作空间内的资源。自定义组织角色不授予工作区访问权限。要创建角色，请转至 **设置** > **组织** > **角色 (RBAC)**，单击 **创建角色**，然后选择 **范围**。输入角色名称和描述，选择权限，然后单击**创建**。创建后范围不能更改。
 
 有关权限排除和默认值，请参阅[Custom roles](/langsmith/rbac#custom-roles)。
 
@@ -260,9 +260,9 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
 ### Entra ID (Azure)
 
-有关更多信息，请参阅 Microsoft 的 [documentation](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso)。
+有关其他信息，请参阅 Microsoft 的 [documentation](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso)。
 
-**第 1 步：创建新的 Entra ID 应用程序集成**
+**步骤 1：创建新的 Entra ID 应用程序集成**
 
 1. 使用特权角色（例如`Global Administrator`）登录[Azure portal](https://portal.azure.com/#home)。在左侧导航栏选择`Entra ID`服务。
 
@@ -561,7 +561,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
       1. 在左侧选择组织单位，然后选择`On`。
       2. 如果服务状态设置为`Inherited`，并且您想要保留更新的设置，即使父设置发生更改，请单击`Override`。
-      3. 如果服务状态设置为 `Overridden`，请单击 `Inherit` 恢复为其父级相同的设置，或单击 `Save` 保留新设置，即使父级设置发生更改也是如此。3. 要为跨组织部门或组织部门内的一组用户启用服务，请选择访问组。详情请参阅[Use groups to customize service access](https://support.google.com/a/answer/9050643)。
+      3. 如果服务状态设置为 `Overridden`，请单击 `Inherit` 恢复为其父级相同的设置，或单击 `Save` 保留新设置，即使父级设置发生更改也是如此。3. 要为组织部门内或跨组织部门的一组用户启用服务，请选择一个访问组。详情请参阅[Use groups to customize service access](https://support.google.com/a/answer/9050643)。
 
 4. 确保您的用户用于登录 LangSmith 的电子邮件地址与他们用于登录您的 Google 域的电子邮件地址匹配。
 
@@ -656,7 +656,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
    <table>
      <thead>
        <tr>
-         <th>LangSmith区域</th>
+         <th>LangSmith地区</th>
 
          <th>
            主持人
@@ -1126,7 +1126,9 @@ SCIM 运行后，LangSmith 应用以下规则： 角色优先级决定用户在�
 
 对于同一范围内的多个自定义角色，不区分大小写的显示名称按 A-Z 排序，最小的角色 ID 打破平局。组创建时间不影响优先级。组织管理员仍然在每个工作区中授予工作区管理员权限。
 
-重命名自定义角色可以更改下次同步时获胜的角色。角色重命名后，现有 SCIM 组保留其存储的角色映射。对于 SSO 组同步，更新 IdP 组名称以匹配新的角色名称。> [!注意]
+重命名自定义角色可以更改下次同步时获胜的角色。角色重命名后，现有 SCIM 组保留其存储的角色映射。对于 SSO 组同步，更新 IdP 组名称以匹配新的角色名称。
+
+在 v0.18 之前的自托管 LangSmith 版本中，SCIM 从最近创建的组中选择自定义角色，并且 SSO 组同步使用令牌声明中的组顺序。> [!注意]
 >
 > 当删除组或从组中删除用户时，他们的访问权限将根据其剩余的组成员身份并遵循优先规则进行更新。
 >
@@ -1280,7 +1282,7 @@ curl -X POST $LANGCHAIN_ENDPOINT/v1/platform/orgs/current/scim/tokens \
 
      * 自托管：`<langsmith_url>/scim/v2`
 
-   * **秘密令牌**：输入在步骤 3 中生成的 SCIM 承载令牌。
+   * **秘密令牌**：输入步骤 3 中生成的 SCIM 承载令牌。
 
 2. 单击“**测试连接**”以验证配置。
 
@@ -1475,7 +1477,7 @@ SSO Groups Sync 和 SCIM 在技术上可以共存，但两者都不限于其创�
    | - | - |
    | **启用 SSO 组同步** |根据 SSO 令牌中的组成员身份自动分配工作区角色。 |
    | **组声明字段**（默认`groups`）|包含组成员资格的 SSO 令牌中的声明名称。 |
-   | **同步工作区/角色分配** |在每次 SSO 登录时根据组名称更新工作区成员身份和角色。 |
+   | **同步工作区/角色分配** |在每次 SSO 登录时根据组名称更新工作区成员资格和角色。 |
    | **需要匹配的组才能登录** |如果 SSO 令牌不包含与命名约定匹配的组，则阻止登录。 |
 
 3. 对于云上的 SAML SSO：在同一设置页面上，向[SAML Attribute Mapping](#saml-attribute-mapping) 添加一行，其**属性名称**与**组声明字段**值匹配，并选中**数组**。如果没有此行，LangSmith 会在登录时删除组属性，因此不会同步组分配，也不会出现错误。
@@ -1561,7 +1563,7 @@ curl -X PATCH $LANGCHAIN_ENDPOINT/api/v1/orgs/current/sso-settings/$SSO_PROVIDER
 * **角色冲突**：组织和工作区角色使用与 SCIM 相同的[role precedence](#role-precedence)，包括自定义角色。
 * **组织管理员传播**：如果用户从其组收到组织管理员角色，他们将被授予所有工作区中的工作区管理员权限（与 SCIM 行为相同）。
 
-#### 注意事项* **取消配置滞后**：与 SCIM（主动推送）不同，SSO 组同步仅在登录时更新。从 IdP 组中删除的用户将保留其现有工作区访问权限，直到下次 LangSmith 登录。 **需要匹配组才能登录** 门通过在下次登录时完全阻止用户来缓解这种情况。
+#### 注意事项* **取消配置滞后**：与 SCIM（主动推送）不同，SSO 组同步仅在登录时更新。从 IdP 中的组中删除的用户将保留其现有工作区访问权限，直到下次 LangSmith 登录。 **需要匹配组才能登录** 门通过在下次登录时完全阻止用户来缓解这种情况。
 * **无追溯同步**：更改角色映射或启用该功能不会更新现有用户，直到他们再次登录。
 * **需要命名约定**：客户必须按照 SCIM 约定命名其 IdP 组。如果您的 IdP 组遵循不同的命名策略，则具有基于 `description` 的映射（请参阅 [Group attributes](#group-attributes)）的 SCIM 可能更适合。
 

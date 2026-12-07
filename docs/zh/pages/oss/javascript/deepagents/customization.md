@@ -2,13 +2,13 @@
 
 <!-- langchain-docs: Customize Deep Agents | https://docs.langchain.com/oss/javascript/deepagents/customization -->
 
-# 定制Deep Agents
+# 自定义Deep Agents
 
 了解如何使用系统提示、工具、子代理等自定义 Deep Agents
 
 围绕您的目标构建安全带。 `create_deep_agent` 为您提供生产就绪的基础：将其连接到您的数据，塑造其行为，并添加您的用例所需的功能。
 
-`createDeepAgent` 附带预组装的工具：默认情况下文件系统、摘要、子代理和提示缓存。 The parameters below let you define the agent's persona, connect it to your data and tools, and extend the [Deep Agents stack](#deep-agents-stack) with additional middleware.
+`createDeepAgent` 附带预组装的工具：默认情况下文件系统、摘要、子代理和提示缓存。下面的参数可让您定义代理的角色，将其连接到您的数据和工具，并使用附加中间件扩展 [Deep Agents stack](#deep-agents-stack)。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -105,17 +105,18 @@ const agent = await createDeepAgent({
 | `middleware` |附加到 [Deep Agents stack](#deep-agents-stack) | 的额外中间件
 | `interruptOn` |在工具请求人工批准之前暂停 |
 | `responseFormat` |结构化输出模式|
-| [⟦T160⟧](/oss/javascript/deepagents/context-engineering#runtime-context) |每次运行的运行时上下文架构（用户 ID、API 密钥、功能标志）|
+| [⟦T160⟧](/oss/javascript/deepagents/context-engineering#custom-state-schema) |自定义图状态模式 |
+| [⟦T161⟧](/oss/javascript/deepagents/context-engineering#runtime-context) |每次运行的运行时上下文架构（用户 ID、API 密钥、功能标志）|
 
-有关完整参数列表，请参阅 [⟦T161⟧](https://reference.langchain.com/javascript/deepagents/types/CreateDeepAgentParams) API 参考。要从头开始构建完全自定义的线束，请参阅 [Configure the harness](/oss/javascript/langchain/agents#configure-the-harness) 或按照分步 [Build a deep agent from scratch](/oss/javascript/langchain/deep-agent-from-scratch) 指南进行操作。
+有关完整参数列表，请参阅 [⟦T162⟧](https://reference.langchain.com/javascript/deepagents/types/CreateDeepAgentParams) API 参考。要从头开始构建完全自定义的线束，请参阅 [Configure the harness](/oss/javascript/langchain/agents#configure-the-harness) 或按照分步 [Build a deep agent from scratch](/oss/javascript/langchain/deep-agent-from-scratch) 指南进行操作。
 
 > [!提示]
 >
-> 添加工具、子代理和后端时，使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-customization) 跟踪每个部分的行为方式。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
+> 当您添加工具、子代理和后端时，使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-customization) 来跟踪每个部分的行为方式。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
 >
 > 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
-＃＃ 模型传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。有关所有提供商，请参阅 [supported models](/oss/javascript/deepagents/models#supported-models)；有关经过测试的建议，请参阅 [suggested models](/oss/javascript/deepagents/models#suggested-models)。
+＃＃ 模型传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。请参阅[supported models](/oss/javascript/deepagents/models#supported-models)了解所有提供商，并参阅[suggested models](/oss/javascript/deepagents/models#suggested-models)了解经过测试的建议。
 
 > [!提示]
 >
@@ -763,7 +764,7 @@ const agent = createDeepAgent({
 
 > [!提示]
 >
-> Deep Agents 完全支持[Model Context Protocol (MCP)](/oss/javascript/langchain/mcp)工具。您可以从任何 MCP 服务器（数据库、API、文件系统等）加载工具，并将它们直接传递到 `create_deep_agent`。
+> Deep Agents完全支持[Model Context Protocol (MCP)](/oss/javascript/langchain/mcp)工具。您可以从任何 MCP 服务器（数据库、API、文件系统等）加载工具，并将它们直接传递到 `create_deep_agent`。
 
 安装`@langchain/mcp-adapters`以连接到MCP服务器：
 
@@ -1045,11 +1046,11 @@ const agent = createDeepAgent({
 
 > [!注意]
 >
-> 除了字符串之外，主代理还接受具有结构化[content blocks](/oss/javascript/langchain/messages#standard-content-blocks)的[⟦T171⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage)； Deep Agents 保留这些块（[subagent](/oss/javascript/deepagents/subagents) 字典规范保留字符串）。
+> 除了字符串之外，主代理还接受带有结构化[content blocks](/oss/javascript/langchain/messages#standard-content-blocks)的[⟦T172⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage)； Deep Agents 保留这些块（[subagent](/oss/javascript/deepagents/subagents) 字典规范保留字符串）。
 
 > [手风琴] 子代理提示
 >
-> 声明式 [subagents](/oss/javascript/deepagents/subagents) 根据自己的模型解析配置文件覆盖，然后将解析的配置文件的 `base_system_prompt` / `system_prompt_suffix` 应用到子代理编写的 `system_prompt`。仅附带 `system_prompt_suffix`（内置 Anthropic / OpenAI 配置文件的常见情况）的配置文件会附加到编写的提示中。设置 `base_system_prompt` 的配置文件会完全取代它。> [accordion] 通用子代理提示符
+> 声明式 [subagents](/oss/javascript/deepagents/subagents) 根据自己的模型解析配置文件覆盖，然后将解析的配置文件的 `base_system_prompt` / `system_prompt_suffix` 应用到子代理编写的 `system_prompt`。仅附带 `system_prompt_suffix`（内置 Anthropic / OpenAI​​ 配置文件的常见情况）的配置文件会附加到编写的提示中。设置 `base_system_prompt` 的配置文件会完全取代它。> [accordion] 通用子代理提示符
 >
 > 自动添加的 [general-purpose subagent](/oss/javascript/deepagents/subagents#the-general-purpose-subagent) 将其基本提示解析为 **`general_purpose_subagent.system_prompt`（如果设置）-> `HarnessProfile.base_system_prompt`（如果设置）-> SDK 通用默认**，配置文件后缀位于顶部。当两个覆盖字段都被设置时，通用特定的字段获胜，因此调整这两个字段的调用者永远不会看到他们的 GP 覆盖被默默地丢弃：
 >
@@ -1081,61 +1082,61 @@ const agent = createDeepAgent({
 
 Deep Agents 支持任何 [middleware](/oss/javascript/langchain/middleware/overview)，包括下面列出的内置中间件、来自 LangChain 的预构建中间件、特定于提供商的中间件以及您自己编写的自定义中间件。
 
-将中间件传递给 `createDeepAgent` 的 `middleware` 参数。每个实例都通过其 `.name` 合并到 [Deep Agents stack](#deep-agents-stack) 中。名称与内置条目匹配的实例会就地替换该条目。其他任何内容都插入在[⟦T184⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)之后。
+将中间件传递给 `createDeepAgent` 的 `middleware` 参数。每个实例都通过其 `.name` 合并到 [Deep Agents stack](#deep-agents-stack) 中。名称与内置条目匹配的实例会就地替换该条目。其他任何内容都插入在[⟦T185⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)之后。
 
 ### Deep Agents 堆栈
 
-`createDeepAgent` 以固定的顺序构建中间件。 [bare stack](#bare-stack) 只需一个模型即可获得。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/javascript/deepagents/profiles) 贡献它们时才出现的槽。
+`createDeepAgent` 以固定的顺序构建中间件。只需一个模型即可获得 [bare stack](#bare-stack)。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/javascript/deepagents/profiles) 提供它们时才出现的槽。
 
 #### 裸栈只有一个`model`（没有其他可选参数），主代理通常包括：
 
-1.[⟦T187⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)
-2. [⟦T188⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（因为 [general-purpose subagent](/oss/javascript/deepagents/subagents#default-subagent) 是自动添加的，除非线束配置文件禁用它）
-3.[⟦T189⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)
-4.[⟦T190⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)
+1.[⟦T188⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)
+2. [⟦T189⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（因为 [general-purpose subagent](/oss/javascript/deepagents/subagents#default-subagent) 是自动添加的，除非线束配置文件禁用它）
+3.[⟦T190⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)
+4.[⟦T191⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)
 5. **提示缓存**中间件（为受支持的提供程序添加；其他地方无操作）
 6. **线束配置文件附加**，如果解析的模型配置文件定义了它们
-7. [⟦T191⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)
+7. [⟦T192⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)
 8. **排除工具过滤**，如果解析的模型配置文件定义了它们
-9. [⟦T192⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)
+9. [⟦T193⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)
 
 #### 全栈
 
 从第一个到最后一个：
 
-1. [⟦T193⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)：处理文件系统操作，例如读取、写入和导航目录。当您通过`permissions`时，文件系统权限强制执行包含在此处，因此它可以评估代理可能调用的每个工具。
+1. [⟦T194⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)：处理文件系统操作，例如读取、写入和导航目录。当您通过`permissions`时，文件系统权限强制执行包含在此处，因此它可以评估代理可能调用的每个工具。
 
-2. [⟦T195⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)：仅当至少有一个同步子代理可用时。生成并协调子代理来委派任务。包含在[bare stack](#bare-stack)中，因为默认情况下会自动添加通用子代理；通过禁用该子代理并不传递同步`subagents`来省略它。参见[Running without subagents](/oss/javascript/deepagents/subagents#running-without-subagents)。
+2. [⟦T196⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)：仅当至少有一个同步子代理可用时。生成并协调子代理来委派任务。包含在[bare stack](#bare-stack)中，因为默认情况下会自动添加通用子代理；通过禁用该子代理并不传递同步`subagents`来省略它。参见[Running without subagents](/oss/javascript/deepagents/subagents#running-without-subagents)。
 
-3. [⟦T197⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)：当对话变长时，压缩消息历史记录以保持在上下文限制内（通过[createSummarizationMiddleware](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)）。4. [⟦T198⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)：当运行在中断后恢复或收到格式错误的工具调用参数时，修复消息历史记录中悬空的工具调用。 **在** Anthropic 提示符缓存和下面的尾堆栈之前运行。
+3. [⟦T198⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)：当对话时间较长时，压缩消息历史记录以保持在上下文限制内（通过[createSummarizationMiddleware](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)）。4. [⟦T199⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)：当运行在中断后恢复或收到格式错误的工具调用参数时，修复消息历史记录中悬空的工具调用。 **在** Anthropic 提示符缓存和下面的尾堆栈之前运行。
 
-5. [⟦T199⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)：仅当您配置异步子代理时。
+5. [⟦T200⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)：仅当您配置异步子代理时。
 
-6. **您的中间件参数**：作为 `middleware` 参数传递的可选中间件在 Patch 之后、堆栈的其余部分之前合并。 `.name` 与内置条目匹配的实例会就地替换该条目，而不是复制它。其他任何东西都会落到这里。
+6. **您的中间件参数**：作为 `middleware` 参数传递的可选中间件在 Patch 之后、堆栈的其余部分之前合并。 `.name` 与内置条目匹配的实例会就地替换该条目，而不是复制它。 Anything else lands here.
 
 7. **利用配置文件附加**：来自解析的模型配置文件的特定于提供商的中间件（如果有）。
 
-8. [⟦T202⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware)：仅当您传递`skills`，或者在`middleware`中传递`createSkillsMiddleware`实例时。无论哪种方式，它都在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。
+8. [⟦T203⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware)：仅当您传递`skills`，或者在`middleware`中传递`createSkillsMiddleware`实例时。无论哪种方式，它都在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。
 
-9. **提示缓存**（[⟦T206⟧](https://reference.langchain.com/javascript/langchain/index/anthropicPromptCachingMiddleware) 和 [⟦T207⟧](https://reference.langchain.com/javascript/langchain/index/bedrockPromptCachingMiddleware)）：分别为 Anthropic 型号和 Amazon Bedrock Converse 型号自动添加。两者都在** Patch 之后和中间件之后运行，因此缓存的前缀与实际发送到模型的内容相匹配。
+9. **提示缓存**（[⟦T207⟧](https://reference.langchain.com/javascript/langchain/index/anthropicPromptCachingMiddleware) 和 [⟦T208⟧](https://reference.langchain.com/javascript/langchain/index/bedrockPromptCachingMiddleware)）：分别为 Anthropic 型号和 Amazon Bedrock Converse 型号自动添加。两者都在** Patch 之后和中间件之后运行，因此缓存的前缀与实际发送到模型的内容相匹配。
 
-10. [⟦T208⟧](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware)：仅当您通过`memory`时。> [!注意]
+10. [⟦T209⟧](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware): Only when you pass `memory`.> [!注意]
     >
     > `MemoryMiddleware` 放置在配置文件附加功能和提示缓存中间件的**之后，因此对注入内存的更新不太可能使缓存前缀无效。 `createDeepAgent` 实现注释中也提出了相同的排序问题。
 
 11. `HumanInTheLoopMiddleware`：仅当您通过`interruptOn`时。在配置的工具调用时暂停以供人工批准或输入。
 
-12. [⟦T214⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)：当模型拒绝时抛出[⟦T215⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T216⟧](https://reference.langchain.com/javascript/langchain/index/modelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解回应方式。
+12. [⟦T215⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)：当模型拒绝时抛出[⟦T216⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T217⟧](https://reference.langchain.com/javascript/langchain/index/modelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
 
 13. **排除工具过滤**：当线束配置文件列出排除工具时，中间件将从代理中删除这些工具。
 
-14. [⟦T217⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
+14. [⟦T218⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
 
 > [!注意]
 >
-> 内置Deep Agents中间件将`tracePolicy`设置为`{ processInputs: omitPayload }`，因此LangSmith记录生命周期挂钩跨度的空输入，而不是完整的代理状态。仍会跟踪挂钩输出、模型调用和工具调用。 `langchain` 中的中间件（例如提示缓存和人机交互）和 [⟦T221⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware) 不受影响。需要`deepagents>=1.16.3`。
+> 内置Deep Agents中间件将`tracePolicy`设置为`{ processInputs: omitPayload }`，因此LangSmith记录生命周期挂钩跨度的空输入，而不是完整的代理状态。仍会跟踪挂钩输出、模型调用和工具调用。 `langchain` 中的中间件（例如提示缓存和人机交互）和 [⟦T222⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware) 不受影响。需要`deepagents>=1.16.3`。
 
-### 同步子代理堆栈内置的**通用**子代理和每个声明性同步`SubAgent`图使用`createDeepAgent`在代码中构建的堆栈。它与大体上的主代理匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T225⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（只有父代理公开`task`工具）。
+### 同步子代理堆栈内置的**通用**子代理和每个声明性同步`SubAgent`图使用`createDeepAgent`在代码中构建的堆栈。它与大体上的主代理匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T226⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（只有父代理公开`task`工具）。
 
 当声明性子代理设置 `interruptOn` 时，该值将转发到子代理的 `createAgent`，从而为已配置的工具调用连接人机交互处理。
 
@@ -1143,7 +1144,7 @@ Deep Agents 支持任何 [middleware](/oss/javascript/langchain/middleware/overv
 
 LangChain 公开了额外的预构建中间件，让您可以添加各种功能，例如重试、回退或 PII 检测。更多信息请参见[Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)。
 
-`deepagents` 包还为相同的工作流程公开了 [⟦T230⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)。欲了解更多详情，请参阅[Summarization](/oss/javascript/deepagents/context-engineering#summarization)。
+`deepagents` 包还为相同的工作流程公开了 [⟦T231⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)。欲了解更多详情，请参阅[Summarization](/oss/javascript/deepagents/context-engineering#summarization)。
 
 ### 特定于提供商的中间件
 
@@ -1529,7 +1530,7 @@ const agent = await createDeepAgent({
 >
 > 如果必须在自定义中间件中使用突变，请考虑当子代理、并行工具或并发代理调用同时运行时会发生什么情况。
 
-### 覆盖默认中间件实例传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T235⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
+### 覆盖默认中间件实例传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T236⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
 
 ```js theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -1555,15 +1556,15 @@ const agent = createDeepAgent({
 
 > [!注意]
 >
-> 覆盖**替换**默认的中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给`createFilesystemMiddleware`，因为它不会继承传递给`createDeepAgent`的`backend`和`permissions`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T245⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware) 实例；参见[Virtual filesystem access](/oss/javascript/deepagents/overview#virtual-filesystem-access)。
+> 覆盖 **替换** 默认中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给`createFilesystemMiddleware`，因为它不会继承传递给`createDeepAgent`的`backend`和`permissions`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T246⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware) 实例；参见[Virtual filesystem access](/oss/javascript/deepagents/overview#virtual-filesystem-access)。
 
-Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。Declarative subagents defined via `subagents` do not inherit the main agent's middleware customization.直接在该子代理自己的 [⟦T247⟧](/oss/javascript/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware` 与主代理的匹配方式相同。
+Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T248⟧](/oss/javascript/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，就像 `middleware` 与主要代理的匹配一样。
 
 #### 示例
 
 > [accordion] 将二进制文件内容保留在检查点历史记录之外
 >
-> 使用 `offloadBinaryContent: true` 覆盖 [⟦T249⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)，以将二进制 `read_file` 有效负载和内联 `HumanMessage` 媒体存储在后端的 `/blobs` 下，而不是存储在检查点消息历史记录中。状态保留一个小的参考；模型请求从每次运行的缓存或后端重新水化。当代理跨轮读取许多二进制文件时，这可以使检查点大小保持较小。
+> 使用 `offloadBinaryContent: true` 覆盖 [⟦T250⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)，以将二进制 `read_file` 有效负载和内联 `HumanMessage` 媒体存储在后端的 `/blobs` 下，而不是存储在检查点消息历史记录中。状态保留一个小的参考；模型请求从每次运行的缓存或后端重新水化。当代理跨轮读取许多二进制文件时，这可以使检查点大小保持较小。
 >
 >> [!注意]
 >>
@@ -2066,9 +2067,9 @@ const agent = createDeepAgent({
 
 ## 后端
 
-深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T262⟧](https://reference.langchain.com/javascript/deepagents/backends/StateBackend)。
+深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T263⟧](https://reference.langchain.com/javascript/deepagents/backends/StateBackend)。
 
-如果您使用的是[skills](#skills)或[memory](#memory)，则必须在创建代理之前将所需的技能或内存文件添加到后端。
+如果您使用[skills](#skills)或[memory](#memory)，则必须在创建代理之前将所需的技能或内存文件添加到后端。
 
 > [选项卡] 状态后端
 >
@@ -2094,7 +2095,7 @@ const agent = createDeepAgent({
 >>
 >> 该后端授予代理直接文件系统读/写访问权限。
 >> 请谨慎使用，并且仅在适当的环境中使用。
->> 更多信息请参见[⟦T264⟧](/oss/javascript/deepagents/backends#filesystembackend-local-disk)。
+>> 更多信息请参见[⟦T265⟧](/oss/javascript/deepagents/backends#filesystembackend-local-disk)。
 >
 > ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, FilesystemBackend } from "deepagents";
@@ -2171,7 +2172,7 @@ const agent = createDeepAgent({
 >>
 >> 该后端授予代理直接文件系统读/写访问权限**和**在您的主机上不受限制的 shell 执行。
 >> 请极其谨慎地使用，并且仅在适当的环境中使用。
->> 更多信息请参见[⟦T268⟧](/oss/javascript/deepagents/backends#localshellbackend-local-shell)。
+>> 更多信息请参见[⟦T269⟧](/oss/javascript/deepagents/backends#localshellbackend-local-shell)。
 >
 > ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, LocalShellBackend } from "deepagents";
@@ -2383,7 +2384,7 @@ const agent = createDeepAgent({
 >
 > LangSmith Hub 存储库中的持久文件系统存储。
 >
-> 更多详情请参见[⟦T271⟧](/oss/javascript/deepagents/backends#contexthubbackend)。
+> 更多详情请参见[⟦T272⟧](/oss/javascript/deepagents/backends#contexthubbackend)。
 
 > [选项卡] 复合后端
 >
@@ -2655,13 +2656,13 @@ const agent = createDeepAgent({
 });
 ```
 
-您可以在工具调用时以及工具调用内为代理和子代理配置中断。
+您可以在工具调用时以及工具调用内部为代理和子代理配置中断。
 有关更多信息，请参阅[Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)。
 
 ## 技能
 
 您可以使用[skills](/oss/javascript/deepagents/overview)为您的深度代理提供新的功能和专业知识。
-While [tools](/oss/javascript/deepagents/customization#tools) tend to cover lower level functionality like native file system actions, skills can contain detailed instructions on how to complete tasks, reference info, and other assets, such as templates.
+虽然 [tools](/oss/javascript/deepagents/customization#tools) 倾向于涵盖较低级别的功能，例如本机文件系统操作，但技能可以包含有关如何完成任务、参考信息和其他资产（例如模板）的详细说明。
 仅当代理确定该技能对当前提示有用时，代理才会加载这些文件。
 这种渐进式披露减少了代理在启动时必须考虑的令牌和上下文的数量。
 
@@ -2808,7 +2809,7 @@ While [tools](/oss/javascript/deepagents/customization#tools) tend to cover lowe
 
 ## 内存
 
-使用 [⟦T275⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
+使用 [⟦T276⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
 
 > [!提示]
 >
@@ -3707,9 +3708,9 @@ While [tools](/oss/javascript/deepagents/customization#tools) tend to cover lowe
 
 ## 结构化输出
 
-Deep Agents支持[structured output](/oss/javascript/langchain/structured-output)。You can set a desired structured output schema by passing it as the `responseFormat` argument to the call to `createDeepAgent()`.
-Wrap the schema in a strategy such as `toolStrategy()` or `providerStrategy()` from `langchain`.
-When the model generates the structured data, it's captured, validated, and returned in the 'structuredResponse' key of the agent's state.
+Deep Agents支持[structured output](/oss/javascript/langchain/structured-output)。您可以通过将其作为`responseFormat`参数传递给`createDeepAgent()`调用来设置所需的结构化输出模式。
+将模式包装在策略中，例如来自 `langchain` 的 `toolStrategy()` 或 `providerStrategy()`。
+当模型生成结构化数据时，它会被捕获、验证并在代理状态的“structedResponse”键中返回。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool, toolStrategy } from "langchain";
@@ -3790,16 +3791,16 @@ console.log(result.structuredResponse);
 
 > [卡][View example trace](https://smith.langchain.com/public/16bcfecc-e513-4bcc-b810-4e326042e7e3/r)
 >
-> Open a public LangSmith run for this example.
+> 为此示例打开公共 LangSmith 运行。
 
 有关更多信息和示例，请参阅[response format](/oss/javascript/langchain/structured-output#response-format)。
 
 ## 高级
 
-`createDeepAgent` pre-assembles a middleware stack on top of `createAgent`. To build a fully custom agent—choosing exactly which capabilities to include—see [Configure the harness](/oss/javascript/langchain/agents#configure-the-harness).
+`createDeepAgent` 在`createAgent` 之上预组装中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/javascript/langchain/agents#configure-the-harness)。
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/customization.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/customization.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

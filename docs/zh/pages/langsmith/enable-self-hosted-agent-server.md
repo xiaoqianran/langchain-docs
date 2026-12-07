@@ -84,18 +84,18 @@ config:
 
 **2. （可选）配置镜像**
 
-如果您需要将镜像镜像到私有注册表，请在 [⟦T32⟧](/langsmith/kubernetes#configure-your-helm-charts) 中配置 `hostBackendImage` 和 `operatorImage` 选项。使用[latest LangSmith Helm chart release](https://github.com/langchain-ai/helm/releases)中指定的图像标签。
+如果您将映像镜像到私有注册表，请在 [⟦T31⟧](/langsmith/kubernetes#configure-your-helm-charts) 中配置 `images.operatorImage`。使用[latest LangSmith Helm chart release](https://github.com/langchain-ai/helm/releases)中指定的图像标签。
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-hostBackendImage:
-  repository: "docker.io/langchain/hosted-langserve-backend"
-  pullPolicy: IfNotPresent
-operatorImage:
-  repository: "docker.io/langchain/langgraph-operator"
-  pullPolicy: IfNotPresent
-```
+images:
+  operatorImage:
+    repository: "docker.io/langchain/langgraph-operator"
+    pullPolicy: IfNotPresent
+```从 LangSmith 0.16.21 开始，`host-backend` 在 `images.backendImage` 上运行。设置`images.hostBackendImage`会导致图表无法渲染。在 0.16.21 之前的版本上，还将 `images.hostBackendImage` 设置为 `docker.io/langchain/hosted-langserve-backend` 的镜像。有关完整镜像说明，请参阅[Mirror images for your installation](/langsmith/self-host-mirroring-images)。
 
-**3. （可选）配置基本代理模板**如果您需要自定义 Operator 创建代理 Kubernetes 资源的方式，请覆盖 [base agent templates in ⟦T33⟧](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/values.yaml#L1428)。最常见的用例是添加 `imagePullSecrets` 以使用私有容器注册表进行身份验证。详情请参阅[Configure authentication for private registries](#configure-authentication-for-private-registries)。要将卷（例如 Amazon EFS）装载到代理 Pod 中，请参阅 [Volumes](/langsmith/self-hosted-platform-features#volumes)。
+**3. （可选）配置基本代理模板**
+
+如果您需要自定义 Operator 创建代理 Kubernetes 资源的方式，请覆盖 [base agent templates in ⟦T37⟧](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/values.yaml#L1428)。最常见的用例是添加 `imagePullSecrets` 以使用私有容器注册表进行身份验证。详情请参阅[Configure authentication for private registries](#configure-authentication-for-private-registries)。要将卷（例如 Amazon EFS）装载到代理 Pod 中，请参阅 [Volumes](/langsmith/self-hosted-platform-features#volumes)。
 
 **4.应用更改**
 
@@ -115,11 +115,11 @@ kubectl get pods -n <namespace>
 
 ## 可选配置
 
-### 配置额外的数据平面
-
-> [!警告]
+### 配置额外的数据平面> [!警告]
 >
-> **不推荐；已计划弃用。** 不推荐通过控制平面配置其他数据平面，并且将在未来版本中弃用。相反，部署 [standalone Agent Servers](/langsmith/deploy-standalone-server) 并将其配置为跟踪您的自托管 LangSmith 实例。除了上面创建的数据平面之外，您还可以在不同的 Kubernetes 集群或不同命名空间下的同一集群中创建更多数据平面。有多种方法可以实现此目的，因此请实施最适合您的用例的解决方案。
+> **不推荐；已计划弃用。** 不推荐通过控制平面配置其他数据平面，并且将在未来版本中弃用。相反，部署 [standalone Agent Servers](/langsmith/deploy-standalone-server) 并将其配置为跟踪您的自托管 LangSmith 实例。
+
+除了上面创建的数据平面之外，您还可以在不同的 Kubernetes 集群或不同命名空间下的同一集群中创建更多数据平面。有多种方法可以实现此目的，因此请实施最适合您的用例的解决方案。
 
 #### 先决条件
 
@@ -129,7 +129,7 @@ kubectl get pods -n <namespace>
 
 **2.验证混合先决条件**
 
-验证新集群的 [hybrid section](/langsmith/hybrid-legacy#prerequisites) 中的先决条件。在[prerequisites](/langsmith/hybrid-legacy#prerequisites)的步骤5中，配置到[self-hosted LangSmith instance](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)的出口，而不是`https://api.host.langchain.com`和`https://api.smith.langchain.com`。
+验证新集群的 [hybrid section](/langsmith/hybrid-legacy#prerequisites) 中的先决条件。在 [prerequisites](/langsmith/hybrid-legacy#prerequisites) 的步骤 5 中，将出口配置为 [self-hosted LangSmith instance](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)，而不是 `https://api.host.langchain.com` 和 `https://api.smith.langchain.com`。
 
 **3.在 Postgres 中启用该功能**
 
@@ -142,21 +142,21 @@ update tenants set config = config || '{"langgraph_remote_reconciler_enabled": t
 
 #### 部署到不同的集群
 
-**1.遵循混合设置指南**
-
-按照 [hybrid setup guide](/langsmith/hybrid-legacy#setup) 中的步骤 2 至 6 进行操作。将 `config.langsmithWorkspaceId` 设置为上一步中的工作区 ID。
+**1.遵循混合设置指南**按照 [hybrid setup guide](/langsmith/hybrid-legacy#setup) 中的步骤 2 至 6 进行操作。将 `config.langsmithWorkspaceId` 设置为上一步中的工作区 ID。
 
 **2. （可选）向同一集群添加更多数据平面**
 
 要将多个数据平面添加到同一集群，请按照[configuring additional data planes in the same cluster](/langsmith/hybrid-legacy#configuring-additional-data-planes-in-the-same-cluster)的说明进行操作。
 
-#### 部署到同一集群中的不同命名空间> [!提示]
+#### 部署到同一集群中的不同命名空间
+
+> [!提示]
 >
 > 要将部署放置在同一集群上的专用 Kubernetes 命名空间中，而不部署额外的数据平面或侦听器，请改为配置 `config.deployment.namespaces`。参见[Deployment namespaces](/langsmith/self-hosted-deployment-namespaces)。
 
 **1.更新您的配置**
 
-在您的[⟦T41⟧](/langsmith/kubernetes#configure-your-helm-charts)中，进行以下修改：
+在您的[⟦T45⟧](/langsmith/kubernetes#configure-your-helm-charts)中，进行以下修改：
 
 * 将 `operator.watchNamespaces` 设置为您的自托管 LangSmith 实例运行所在的当前命名空间。这可以防止与新数据平面添加的运算符发生冲突。
 * 使用 [Gateway API](/langsmith/self-host-ingress#option-2%3A-gateway-api) 或 [Istio Gateway](/langsmith/self-host-ingress#option-3%3A-istio-gateway)。相应地调整您的`langsmith_config.yaml`。
@@ -173,11 +173,11 @@ helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --v
 
 **4. （可选）配置日志访问**
 
-配置控制平面的访问权限以从新命名空间读取代理服务器部署日志。参见[Read Agent Server logs from other namespaces](#read-agent-server-logs-from-other-namespaces)。
+配置控制平面的访问权限以从新命名空间读取代理服务器部署日志。参见[Read Agent Server logs from other namespaces](#read-agent-server-logs-from-other-namespaces)。### 配置私有注册表的身份验证
 
-### 配置私有注册表的身份验证
+如果您的 [Agent Server deployments](/langsmith/agent-server) 将使用私有容器注册表（例如 AWS ECR、Azure ACR 或 GCP Artifact Registry）中的映像，请配置映像拉取密钥。此配置自动应用于所有部署，允许它们通过您的私有注册表进行身份验证。
 
-如果您的 [Agent Server deployments](/langsmith/agent-server) 将使用私有容器注册表（例如 AWS ECR、Azure ACR 或 GCP Artifact Registry）中的映像，请配置映像拉取密钥。此配置自动应用于所有部署，允许它们通过您的私有注册表进行身份验证。**1.创建 Kubernetes 镜像拉取机密**
+**1.创建 Kubernetes 镜像拉取机密**
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl create secret docker-registry langsmith-registry-secret \
@@ -255,11 +255,11 @@ helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --v
 
 有关注册表特定的身份验证方法，请参阅[Kubernetes documentation on pulling images from private registries](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/)。
 
-### 从其他命名空间读取代理服务器日志
-
-> [!警告]
+### 从其他命名空间读取代理服务器日志> [!警告]
 >
-> 对于控制平面（`host-backend`）和数据平面（`listener`）部署在不同 Kubernetes 集群中的自托管部署，不支持检索服务器日志。对于控制平面和数据平面位于同一集群中的部署，请确保控制平面 Kubernetes 部署 (`host-backend`) 具有 `get`、`list` 和 `watch` Kubernetes `deployments`、`pods`、`replicasets` 和 `logs` 的权限代理服务器部署所在的命名空间。有不同的方法可以实现这一目标。以下示例使用 Kubernetes RBAC，但请使用最适合您的用例的方法：
+> 对于控制平面（`host-backend`）和数据平面（`listener`）部署在不同 Kubernetes 集群中的自托管部署，不支持检索服务器日志。
+
+对于控制平面和数据平面位于同一集群中的部署，请确保控制平面 Kubernetes 部署 (`host-backend`) 具有 `get`、`list` 和 `watch` Kubernetes `deployments`、`pods`、`replicasets` 和 `logs` 的权限代理服务器部署所在的命名空间。有不同的方法可以实现这一目标。以下示例使用 Kubernetes RBAC，但请使用最适合您的用例的方法：
 
 **1.创建具有所需权限的角色**
 
@@ -320,9 +320,7 @@ EOF
 >
 > 在此示例中，Role 和 RoleBinding 在与 Agent Server 部署相同的 Kubernetes 命名空间中定义。您可以为 Role 和 RoleBinding 分配任何名称，并根据需要自定义它们。
 
-## 后续步骤
-
-启用代理服务器托管后，请参阅[Deploy with control plane](/langsmith/deploy-with-control-plane)通过LangSmith UI 构建和部署应用程序。
+## 后续步骤启用代理服务器托管后，请参阅[Deploy with control plane](/langsmith/deploy-with-control-plane)通过LangSmith UI 构建和部署应用程序。
 
 ***
 

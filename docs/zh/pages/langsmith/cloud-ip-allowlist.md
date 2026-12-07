@@ -29,7 +29,7 @@ LangSmith 云的静态出口和入口 IP 地址，以及将其列入防火墙或
 
 当连接到您自己的 AzureOpenAI 服务或 Playground 或在线评估所需的其他端点时，将这些 IP 地址列入白名单可能会很有用。#### 允许 Vertex AI 访问
 
-对于来自 GCP 上的LangSmith SaaS 的 Vertex AI 连接，单独的公共出口 IP 许可名单可能无法满足 VPC 服务控制。专用 Google 访问将 Google API 流量保留在 Google 网络内，而不是使用 NAT 网关的公共 IP 地址。请参阅 Google 的 [source IP access guidance](https://docs.cloud.google.com/vpc-service-controls/docs/access-level-design#granting_access_based_on_source_ip)。
+对于来自 GCP 上的LangSmith SaaS 的 Vertex AI 连接，单独的公共出口 IP 允许列表可能无法满足 VPC 服务控制。专用 Google 访问将 Google API 流量保留在 Google 网络内，而不是使用 NAT 网关的公共 IP 地址。请参阅 Google 的 [source IP access guidance](https://docs.cloud.google.com/vpc-service-controls/docs/access-level-design#granting_access_based_on_source_ip)。
 
 为您的 LangSmith SaaS 区域对应的源项目配置 VPC Service Controls 入口规则：
 
@@ -68,6 +68,8 @@ LangChain 端点映射到以下静态 IP 地址。流量终止于 **GCP 负载�
 将您所在区域列中的每个地址列入白名单，以便您的专用网络可以访问 LangSmith 云（`api.smith.langchain.com`、`smith.langchain.com`、`beacon.langchain.com`、`eu.api.smith.langchain.com`、`eu.smith.langchain.com`、`eu.beacon.langchain.com`、`apac.api.smith.langchain.com`、`apac.smith.langchain.com`、 `apac.beacon.langchain.com`、`azure.smith.langchain.com`、`azure.api.smith.langchain.com`、`beacon.azure.langchain.com`、`aws.api.smith.langchain.com`、`aws.smith.langchain.com`）。
 
 GCP 美国、欧盟和亚太地区正在移至最后一行中的其他地址（`34.56.47.75`、`34.32.254.168` 和 `34.151.160.163`）。现在添加这些地址。当前的 GCP 地址将继续为这些主机名提供服务，直至 2027 年 2 月 10 日。在此日期之后，主机名仅使用其他地址。仅当主机名不再解析为当前 GCP 地址时，才将其从允许列表中删除。 AWS US 和 Azure 地址没有变化。此列表仅适用于LangSmith云。 BYOC 或自托管部署在您自己的环境中使用负载均衡器。如果您的专用网络通过公共互联网（包括通过 BYOC 控制平面连接）到达云，请将您所在区域的云地址列入白名单。 AWS PrivateLink、GCP Private Service Connect 和 Azure Private Link 不使用这些地址。
+
+要限制哪些地址可以到达您在LangSmith云上部署的代理服务器，请参阅[Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist)。
 
 ***
 

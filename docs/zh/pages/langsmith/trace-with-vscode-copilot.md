@@ -33,7 +33,7 @@ export COPILOT_OTEL_PROTOCOL=http
 export COPILOT_OTEL_ENDPOINT=https://api.smith.langchain.com/otel/v1/traces
 export COPILOT_OTEL_CAPTURE_CONTENT=true
 export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true
-export OTEL_EXPORTER_OTLP_HEADERS="x-api-key=<your_langsmith_api_key>,Langsmith-Agent-Id=<your-agent-id>,Langsmith-Agent-Environment=local"
+export OTEL_EXPORTER_OTLP_HEADERS="x-api-key=<your_langsmith_api_key>,Langsmith-Agent-Id=<your-agent-id>,Langsmith-Agent-Environment=production"
 ```
 
 |变量|描述 |
@@ -43,7 +43,7 @@ export OTEL_EXPORTER_OTLP_HEADERS="x-api-key=<your_langsmith_api_key>,Langsmith-
 | `COPILOT_OTEL_ENDPOINT` | LangSmith OTLP 端点。在 Local 线束上，它优先于 `OTEL_EXPORTER_OTLP_ENDPOINT`，而在 Copilot 线束上，它仅在未设置该变量时使用。 |
 | `COPILOT_OTEL_CAPTURE_CONTENT` |捕获本地线束上跨度上的完整提示、响应、工具参数和工具结果。默认关闭。 |
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` |副驾驶安全带上捕获的内容相同。默认关闭。 |
-| `OTEL_EXPORTER_OTLP_HEADERS` | OTLP 导出器的身份验证标头。使用 `x-api-key=<your_langsmith_api_key>` 和 `Langsmith-Agent-Id=<your-agent-id>,Langsmith-Agent-Environment=local` 将跟踪路由到已注册的 [agent and environment](/langsmith/log-traces-to-agent)。 |
+| `OTEL_EXPORTER_OTLP_HEADERS` | OTLP 导出器的身份验证标头。使用 `x-api-key=<your_langsmith_api_key>` 和 `Langsmith-Agent-Id=<your-agent-id>,Langsmith-Agent-Environment=production` 将跟踪路由到已注册的 [agent and environment](/langsmith/log-traces-to-agent)。 |
 
 该端点用于 Copilot 线束，它完全按照写入的方式发送到 URL。本地线束自行添加 `/v1/traces`，因此请改用 `https://api.smith.langchain.com/otel`。VS Code 必须继承这些环境变量，因此在启动编辑器之前，请在启动 VS Code 的 shell 会话中导出它们（例如，通过将它们添加到 `~/.zshrc`、`~/.bashrc` 或 shell 配置文件）。
 
@@ -85,7 +85,7 @@ LangSmith 添加了与 Claude Code、Codex 和 Cursor 插件发送的相同的 [
 ## 故障排除
 
 * **LangSmith 中没有出现任何痕迹。** 确认 `COPILOT_OTEL_ENABLED=true` 以及 VS Code 是从导出变量的 shell 启动的。验证 `OTEL_EXPORTER_OTLP_HEADERS` 包含 `x-api-key=<your_langsmith_api_key>` 并且 API 密钥属于您要跟踪的工作区。更改环境变量后重新启动 VS Code。
-* **在错误的环境中追踪着陆。** 将 `Langsmith-Agent-Id=<your-agent-id>,Langsmith-Agent-Environment=local` 设置为 `OTEL_EXPORTER_OTLP_HEADERS`。使用注册的代理 ID 和预期环境。使用代理标头时删除 `Langsmith-Project`。
+* **在错误的环境中追踪着陆。** 将 `Langsmith-Agent-Id=<your-agent-id>,Langsmith-Agent-Environment=production` 设置为 `OTEL_EXPORTER_OTLP_HEADERS`。使用注册的代理 ID 和预期环境。使用代理标头时删除 `Langsmith-Project`。
 * **Copilot 线束没有任何痕迹。** 其端点必须以 `/otel/v1/traces` 结尾，因为它本身不添加路径。
 * **缺少提示和响应。** 内容捕获是可选的。在本地安全带上设置 `COPILOT_OTEL_CAPTURE_CONTENT=true`（或启用 `github.copilot.chat.otel.captureContent`），在副驾驶安全带上设置 `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true`（或启用 `chat.agentHost.otel.captureContent`）。
 

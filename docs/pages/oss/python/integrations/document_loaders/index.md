@@ -76,6 +76,7 @@ The below document loaders allow you to load webpages.
 | [CRW](https://fastcrw.com) | Open-source Firecrawl-compatible web scraper via local binary or fastcrw.com cloud | Package |
 | [Plasmate](https://docs.plasmate.app/integration-langchain) | Agent-native headless browser with Set of Mark (SOM) structured UI extraction | Package |
 | [Spidra](https://docs.spidra.io) | AI-powered web scraper with real browsers, CAPTCHA solving, and structured data extraction | API |
+| [`ScrapflyLoader`](https://github.com/langchain-ai/langchain-community/blob/f425a3ed1933173fb3694b81359d1519c4f82d36/libs/community/langchain_community/document_loaders/scrapfly.py) | Deprecated. Load web pages as Markdown or text through the Scrapfly API (`langchain-community`) | Community |
 
 > [!NOTE]
 >

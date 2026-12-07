@@ -6,7 +6,7 @@
 
 从终端或编码代理查询和管理代理跟踪、运行、数据集、评估器、实验、见解和线程
 
-LangSmith CLI 是一个用于查询和管理 LangSmith 数据的命令行工具。它是为开发人员和 AI 编码代理设计的，默认情况下输出人类可读的表格，并带有用于脚本编写的 `--format json` 选项。当您需要对 LangSmith 数据进行脚本化访问时，例如批量导出、自动化或让编码代理直接访问您的 [traces, runs, and datasets](/langsmith/observability-concepts)，请使用它。
+LangSmith CLI 是一个用于查询和管理 LangSmith 数据的命令行工具。它是为开发人员和 AI 编码代理设计的，默认情况下输出人类可读的表格，并带有 `--format json` 脚本选项。当您需要对 LangSmith 数据进行脚本化访问时，例如批量导出、自动化或让编码代理直接访问您的 [traces, runs, and datasets](/langsmith/observability-concepts)，请使用它。
 
 ## 安装
 
@@ -77,13 +77,13 @@ langsmith self-update
 
 ## 验证
 
-CLI 通过`--project` 或`LANGSMITH_PROJECT` 选择代理环境。 [Retrieve that environment's ⟦T74⟧](/langsmith/create-an-agent#use-an-environment-project) 并将其用于这些选项。名为 `project` 的命令（例如 `project list`）与每个代理环境背后的 [trace storage](/langsmith/observability-concepts#agents-and-environments) 一起使用，而不是与代理一起使用。
+CLI 通过`--project` 或`LANGSMITH_PROJECT` 选择代理环境。 [Retrieve that environment's ⟦T75⟧](/langsmith/create-an-agent#use-an-environment-project) 并将其用于这些选项。名为 `project` 的命令（例如 `project list`）与每个代理环境后面的 [trace storage](/langsmith/observability-concepts#agents-and-environments) 一起使用，而不是与代理一起使用。
 
 `langsmith auth login` 需要 LangSmith CLI `v0.2.30` 或更高版本。 `langsmith profile` 命令需要 LangSmith CLI `v0.2.26` 或更高版本。
 
 推荐的本地设置是使用 OAuth 进行身份验证：> [!注意]
 >
-> `langsmith auth login` 也适用于来自 LangSmith CLI `v0.2.46` 及更新版本的自托管实例，前提是部署位于 LangSmith `0.16` 或更高版本上并启用了 OAuth 授权服务器（需要配置签名 JWKS）。参见[Self-hosted instances](#self-hosted-instances)。在早期部署中，或者没有签名 JWKS，请使用 API 密钥进行身份验证或创建 API 密钥配置文件。
+> `langsmith auth login` 也适用于来自 LangSmith CLI `v0.2.46` 及更高版本的自托管实例，前提是部署位于 LangSmith `0.16` 或更高版本上并启用了 OAuth 授权服务器（需要配置签名 JWKS）。参见[Self-hosted instances](#self-hosted-instances)。在早期部署中，或者没有签名 JWKS，请使用 API 密钥进行身份验证或创建 API 密钥配置文件。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith auth login
@@ -161,7 +161,7 @@ langsmith --api-key lsv2_... trace list --project "<environment-tracer-session-n
 
 > [选项卡] API 密钥
 >
-> 适用于所有 LangSmith 版本。
+> 适用于每个 LangSmith 版本。
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > export LANGSMITH_ENDPOINT="https://langsmith.example.com"
@@ -177,7 +177,7 @@ langsmith --api-key lsv2_... trace list --project "<environment-tracer-session-n
 >   --api-url https://langsmith.example.com --set-current
 > ```> [!警告]
 >
-> `LANGSMITH_ENDPOINT` 优先于配置文件的 `api_url`。如果在您的 shell 中进行了设置，则您选择的每个配置文件都会解析到该端点 - 这是在自托管配置文件处于活动状态时命令意外到达 LangSmith 云的常见原因。使用配置文件时取消设置它，或显式传递 `--api-url`。
+> `LANGSMITH_ENDPOINT` 优先于配置文件的 `api_url`。如果在您的 shell 中进行了设置，则您选择的每个配置文件都会解析到该端点 - 这是在自托管配置文件处于活动状态时命令意外到达LangSmith 云的常见原因。使用配置文件时取消设置它，或显式传递 `--api-url`。
 
 ## 设置编码代理
 
@@ -185,7 +185,7 @@ langsmith --api-key lsv2_... trace list --project "<environment-tracer-session-n
 
 > [!注意]
 >
-> `langsmith setup` 需要 LangSmith CLI `v0.5.0` 或更高版本。从 `v0.6.0` 开始，它安装 [⟦T109⟧](https://github.com/langchain-ai/langchain-skills) 插件，并替换之前从已弃用的 `langsmith-skills` 软件包中安装的技能。
+> `langsmith setup` 需要 LangSmith CLI `v0.5.0` 或更高版本。从 `v0.6.0` 开始，它安装 [⟦T110⟧](https://github.com/langchain-ai/langchain-skills) 插件，并替换之前从已弃用的 `langsmith-skills` 软件包中安装的技能。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith setup                        # detect agents, preview, confirm
@@ -196,7 +196,7 @@ langsmith setup --no-skills            # MCP server only (or --no-mcp for skills
 
 |代理|技能 | MCP服务器|
 | - | - | - |
-|克劳德·代码 | `langchain-skills`插件 | `langsmith`，用户范围 |
+|克劳德·代码 | `langchain-skills` 插件 | `langsmith`，用户范围 |
 |光标| `~/.cursor/skills/<skill>` | `langsmith` 于 `~/.cursor/mcp.json` |
 |法典| `~/.codex/skills/<skill>` | `[mcp_servers.langsmith]` 于 `~/.codex/config.toml` |
 
@@ -297,14 +297,14 @@ langsmith trace list --project "<environment-tracer-session-name>" -o traces.jso
 
 ## 使用脚本和代理中的 CLI
 
-CLI 永远不会等待脚本或代理无法回答的提示，并且它的错误会说明如何修复它们。* **破坏性命令需要`--yes`。**删除或覆盖数据的命令要求在终端中确认。没有终端，通过`--yes`。从 `v0.6.0` 到 `v1.0.0`，仅当命令之前从未提示过或 stdin 提供 `y` 时，没有终端且没有 `--yes` 的运行才会继续并出现弃用警告；否则它会拒绝。从`v1.0.0`开始，它总是拒绝。代理应与用户确认，然后使用 `--yes` 重新运行。
+CLI 永远不会等待脚本或代理无法回答的提示，并且它的错误会说明如何修复它们。* **破坏性命令需要`--yes`。**删除或覆盖数据的命令要求在终端中确认。没有终端，通过`--yes`。从 `v0.6.0` 到 `v1.0.0`，仅当命令之前从未提示或标准输入提供 `y` 时，不使用终端且不使用 `--yes` 的运行才会继续并发出弃用警告；否则它会拒绝。从`v1.0.0`开始，它总是拒绝。代理应与用户确认，然后使用 `--yes` 重新运行。
 * **重试安全创建。** 从 `v0.6.0`、`dataset create`、`prompt create` 和 `agents create` 接受 `--if-not-exists`，它返回现有资源，而不是在资源已存在时失败。
 * **错误命名修复。** 从 `v0.6.0` 开始，未知子命令失败并显示建议，未找到、工作区和权限错误命名接下来要运行的命令，例如 `langsmith workspaces list`。
 * **退出代码。** 每次失败都会退出 `1` 直到 `v1.0.0`。从`v0.6.0`开始，设置`LANGSMITH_EXIT_CODES=detailed`现在使用详细代码：
 
 |代码|意义|
 | - | - |
-| `1` |输入错误 |
+| `1` |输入错误|
 | `2` |认证|
 | `3` |没有找到|
 | `4` |冲突或计划限制 |
@@ -318,7 +318,7 @@ CLI 永远不会等待脚本或代理无法回答的提示，并且它的错误�
 
 ### 列出跟踪存储目的地
 
-旧版 `project list` 命令列出了后备跟踪存储目标，包括与代理环境关联的目标。默认情况下最多返回 20 个，按最近的活动排序。使用[⟦T184⟧](#view-experiments)列出评估实验。
+旧版 `project list` 命令列出了后备跟踪存储目标，包括与代理环境关联的目标。默认情况下最多返回 20 个，按最近的活动排序。使用[⟦T185⟧](#view-experiments)列出评估实验。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith project list
@@ -362,7 +362,7 @@ langsmith thread list --project "<environment-tracer-session-name>" --last-n-min
 langsmith thread get <thread-id> --project "<environment-tracer-session-name>" --full
 ```
 
-### 调查故障并验证修复
+### 调查、重放并验证修复
 
 > [!注意]
 >
@@ -375,7 +375,20 @@ langsmith investigate --project "<environment-tracer-session-name>"
 langsmith investigate --project "<environment-tracer-session-name>" --last-n-minutes 60 --baseline 24h --format json
 ```
 
-`verify` 检查修复后故障是否停止。通过修复上线时间的`--since`，并使用`--match`缩小目标故障范围。每个目标均报告为 `fixed`、`still_failing`、`inconclusive`（运行次数太少无法分辨）或 `no_traffic`，仅在修复后出现的错误列为 `new_failures`。
+`replay` 在发布之前检查修复。它需要 LangSmith CLI `v0.7.0` 或更高版本。它获取窗口发现的证据痕迹，编号为同一窗口的`investigate`（`--finding`选择一个），或者来自您通过`--trace-ids`传递的项目的痕迹。它在 shell 外部为每个跟踪运行一次 `--` 后的命令，跟踪的根输入在标准输入上为 JSON，在其环境中为 `LANGSMITH_REPLAY=1` 和 `LANGSMITH_REPLAY_TRACE_ID`。
+
+* 当跟踪的根运行在生产中失败时，退出 `0` 算作 `fixed`，或者当只有子运行失败且应用程序恢复时，退出 `passes` 算作 `fixed`。
+* 当输出的最后一行指定生产故障的异常类型或可能原因时，非零退出计为 `still_failing`，否则计为 `fails_differently`。
+
+总体结论是`fixed`、`partially_fixed`、`not_fixed`或`not_run`。对于 CI，当判决很糟糕或更糟时，`--fail-on partially_fixed`（或`not_fixed`）退出`1`。重播会真实运行您的应用程序，因此请首先使用 `--dry-run` 检查案例。重播的运行仅追踪到`--trace-project`；否则，命令的跟踪将被关闭，因此它们永远不会到达导出的`LANGSMITH_PROJECT`。
+
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+langsmith replay --project "<environment-tracer-session-name>" --finding 1 --dry-run
+langsmith replay --project "<environment-tracer-session-name>" --finding 1 -- python replay.py
+langsmith replay --project "<environment-tracer-session-name>" --trace-ids <trace-id>,<trace-id> --fail-on not_fixed -- python replay.py
+```
+
+`verify` 检查修复后故障是否停止。将 `--since` 与修复生效的时间一起传递，并使用 `--match` 缩小目标故障范围。每个目标都报告为 `fixed`、`still_failing`、`inconclusive`（运行次数太少无法分辨）或 `no_traffic`，仅在修复后出现的错误列为 `new_failures`。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith verify --project "<environment-tracer-session-name>" --since 2026-11-30T14:00:00Z --match RateLimitError
@@ -408,7 +421,9 @@ langsmith example create --dataset my-dataset \
   --outputs '{"answer": "A platform for LLM observability"}' \
   --split test
 langsmith example delete <example-id> --yes
-```从 `v0.6.0`，`--from-run` 将运行变成示例。每个示例都会复制运行的输入、输出和附件，并将运行保留为其源。 `--from-run` 是可重复的，`--from-run -` 从标准输入读取运行 ID，`--skip-duplicates` 跳过其输入已与数据集中的示例匹配的运行。对于聊天和 LLM 数据集，服务器将每次运行转换为数据集的格式。
+```
+
+从 `v0.6.0`，`--from-run` 将运行变成示例。每个示例都会复制运行的输入、输出和附件，并将运行保留为其源。 `--from-run` 是可重复的，`--from-run -` 从标准输入读取运行 ID，`--skip-duplicates` 跳过其输入已与数据集中的示例匹配的运行。对于聊天和 LLM 数据集，服务器将每次运行转换为数据集的格式。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith example create --dataset regressions --from-run <run-id> --skip-duplicates
@@ -416,9 +431,7 @@ langsmith run list --project "<environment-tracer-session-name>" --error --jq '.
   | langsmith example create --dataset regressions --from-run - --skip-duplicates
 ```
 
-### 管理评估者
-
-评估器可以离线（在实验期间针对数据集运行）或在线（针对代理环境运行）。使用 `--sampling-rate` 仅评估生产运行的一小部分，并使用 `--replace` 按名称覆盖现有评估器。
+### 管理评估者评估器可以离线（在实验期间针对数据集运行）或在线（针对代理环境运行）。使用 `--sampling-rate` 仅评估生产运行的一小部分，并使用 `--replace` 按名称覆盖现有评估器。
 
 从 `v0.6.0` 开始，`evaluator upload` 发送整个文件不变，因此保留导入和帮助程序。该文件必须定义 `perform_eval` (Python) 或 `performEval`（JavaScript 或 TypeScript）。早期版本需要`--function`。
 
@@ -437,17 +450,17 @@ langsmith evaluator delete <evaluator-id> --delete-rules --yes
 
 ### 运行并比较实验
 
-`experiment list`展示了评估实验。使用 [⟦T229⟧](#list-projects) 作为与代理环境关联的跟踪存储目标。
+`experiment list`展示评估实验。使用 [⟦T253⟧](#list-projects) 作为与代理环境关联的跟踪存储目标。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith experiment list
 langsmith experiment list --dataset my-eval-set
 langsmith experiment get my-experiment-2024-01-15
-```> [!注意]
->
-> `experiment run` 和 `experiment compare` 需要 LangSmith CLI `v0.6.0` 或更高版本。
+```
 
-`experiment run` 在数据集中的每个示例上运行您的应用程序，并将结果记录为实验。 `--` 之后的命令每个示例在 shell 外部运行一次。它将示例的输入作为标准输入上的 JSON 对象读取，在其环境中获取 `LANGSMITH_EXAMPLE_ID` 和 `LANGSMITH_RUN_ID`，并且必须将其输出作为标准输出上的一个 JSON 值打印。非零退出、超时（`--timeout`，默认 5 分钟）或输出不是 JSON 记录，该示例出现错误，而其他示例仍然运行。
+> [!注意]
+>
+> `experiment run` 和 `experiment compare` 需要 LangSmith CLI `v0.6.0` 或更高版本。`experiment run` 在数据集中的每个示例上运行您的应用程序，并将结果记录为实验。 `--` 之后的命令每个示例在 shell 外部运行一次。它将示例的输入作为标准输入上的 JSON 对象读取，在其环境中获取 `LANGSMITH_EXAMPLE_ID` 和 `LANGSMITH_RUN_ID`，并且必须将其输出作为标准输出上的一个 JSON 值打印。非零退出、超时（`--timeout`，默认 5 分钟）或输出不是 JSON 记录，该示例出现错误，而其他示例仍然运行。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith experiment run --dataset my-eval-set --name baseline -- python app.py
@@ -464,7 +477,7 @@ langsmith experiment compare baseline candidate --jq '.feedback.correctness.delt
 
 ### 管理见解
 
-`insights` 命令创建、运行和读取 [Insights](/langsmith/insights) 配置及其作业，这些配置及其作业将代理环境的跟踪分为显示使用模式和代理失败位置的类别。使用 `--project` 或 `LANGSMITH_PROJECT` 选择环境，设置为其 [⟦T250⟧](/langsmith/create-an-agent#use-an-environment-project)​​，或者使用 `--project-id`，设置为其 [⟦T252⟧](/langsmith/resolve-an-agent)。
+`insights` 命令创建、运行和读取 [Insights](/langsmith/insights) 配置及其作业，这些配置及其作业将代理环境的跟踪分为显示使用模式和代理失败位置的类别。使用 `--project` 或 `LANGSMITH_PROJECT` 选择环境，设置为其 [⟦T274⟧](/langsmith/create-an-agent#use-an-environment-project)，或者使用 `--project-id`，设置为其 [⟦T276⟧](/langsmith/resolve-an-agent)。
 
 在 LangSmith 云上以及在 [run continuous Insights](/langsmith/self-host-insights-chat#check-whether-insights-runs-continuously) 的自托管安装上，配置是一种洞察力，可在新跟踪到达时对其进行分类。每个工作都会构建或刷新其类别。在其他自托管安装中，每个作业都会生成一个[batch report](/langsmith/insights-batch-reports)。
 
@@ -486,7 +499,7 @@ langsmith experiment compare baseline candidate --jq '.feedback.correctness.delt
 ```* **`name`** 和 **`summary_prompt`**：必填。 [summary prompt](/langsmith/insights-batch-reports#summary-prompt) 是 Mustache 模板，必须至少引用 `{{run.inputs}}`、`{{run.outputs}}`、`{{run.error}}`、`{{run.feedback}}` 或 `{{all_thread_messages}}` 之一。 CLI 不支持自动模式，因此请说明 Insights 应在此提示中查找的内容。
 * **`last_n_hours`**，或 **`start_time`** 和 **`end_time`**：采样迹线的时间范围。使用一种形式，而不是同时使用两种形式。
 * **`model`**：`openai`（默认）或`anthropic`。要选择特定型号，请将 **`cluster_model`** 和 **`summary_model`** 设置在一起，分别设置为 `openai`、`anthropic` 或 [model configuration](/langsmith/model-configurations) UUID。不接受显示名称。
-* **`schedule_cron`**：用于循环批处理报告的 cron 表达式。第一个作业立即开始，后面的作业按照时间表进行。对于一次性报告，请忽略它。通过连续的 Insights，计划的作业不会运行。
+* **`schedule_cron`**：循环批处理报告的 cron 表达式。第一个作业立即开始，后面的作业按照时间表进行。对于一次性报告，请忽略它。通过连续的 Insights，计划的作业不会运行。
 
 该文件还接受 `filter`、`sample`、`hierarchy`、`partitions`、`attribute_schemas` 和 `description`。未知字段会导致错误。`insights create` 将文件保存为作业配置并开始第一个作业。作业异步运行并产生模型成本。通过持续的洞察，洞察还会为其分类的每个对话带来模型成本。工作区需要所选模型的机密。通过 `--wait` 进行轮询，直到作业成功或失败，最长持续 30 分钟。通过 `--config -` 从标准输入读取文件。
 
@@ -521,7 +534,7 @@ langsmith insights config delete <config-id> --project "<environment-tracer-sess
 
 沙箱命令允许您构建快照、创建沙箱、执行命令、打开交互式控制台以及将 TCP 端口隧道传输到沙箱内运行的服务。
 
-有关完整的沙箱命令参考，请参阅[Sandbox CLI](/langsmith/sandbox-cli)。
+有关完整的沙箱命令参考，请参阅 [Sandbox CLI](/langsmith/sandbox-cli)。
 
 ### 跟踪 MCP 服务器
 
@@ -529,12 +542,12 @@ langsmith insights config delete <config-id> --project "<environment-tracer-sess
 >
 > 需要 LangSmith CLI `v0.6.0` 或更高版本。
 
-`langsmith mcp proxy` 跟踪 MCP 服务器处理的每个工具调用，而不对服务器进行任何更改。向您的代理注册代理来代替服务器。代理通过 stdio 与代理通信，代理启动服务器，或使用`--url`转发到远程服务器，并通过不变地传递 MCP 消息。每个 `tools/call` 都成为一个工具，以其参数运行并产生 `--project`（默认值：`LANGSMITH_PROJECT`，然后是 `default`）。
+`langsmith mcp proxy` 跟踪 MCP 服务器处理的每个工具调用，而不对服务器进行任何更改。向您的代理注册代理来代替服务器。代理通过stdio与代理对话，代理启动服务器，或者使用`--url`转发到远程服务器，并通过不变地传递MCP消息。每个 `tools/call` 都成为一个工具，使用其参数运行并产生 `--project`（默认值：`LANGSMITH_PROJECT`，然后是 `default`）。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 claude mcp add everything -- langsmith mcp proxy --project my-mcp -- npx -y @modelcontextprotocol/server-everything
 langsmith mcp proxy --project my-mcp --url https://mcp.example.com/mcp --header "Authorization: Bearer $TOKEN"
-````--header` 值仅转到 `--url`，永远不会转到 LangSmith，并且 LangSmith 凭证永远不会转到 `--url`。除非主机是 `localhost`，否则`--url` 必须使用 HTTPS，并且拒绝重定向到其他主机。跟踪永远不会阻塞服务器：如果没有 LangSmith 凭据，代理会在 stderr 上发出警告并以不跟踪的方式运行服务器。
+````--header` 值仅转到 `--url`，从不转到 LangSmith，并且 LangSmith 凭证永远不会转到 `--url`。 `--url` 必须使用 HTTPS，除非主机是 `localhost`，并且重定向到其他主机将被拒绝。跟踪永远不会阻塞服务器：如果没有 LangSmith 凭据，代理会在 stderr 上发出警告并以不跟踪的方式运行服务器。
 
 > [!警告]
 >
@@ -552,7 +565,7 @@ langsmith mcp proxy --project my-mcp --url https://mcp.example.com/mcp --header 
 >
 > 需要 LangSmith CLI `v0.5.1` 或更高版本。
 
-为自托管[recovery admin login](/langsmith/self-host-sso-recovery)生成密码哈希，完全离线：
+为自托管的[recovery admin login](/langsmith/self-host-sso-recovery)生成密码哈希，完全离线：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith auth hash-password
@@ -608,11 +621,11 @@ langsmith api sessions -H "Accept: text/csv"
 | `--field` | `-F` | — |输入 JSON 字段为 `key=value`。可重复。使用 `@<path>` 或 `@-` 作为文件/标准输入值。 |
 | `--raw-field` | `-f` | — |字符串 JSON 字段为 `key=value`。可重复。 |
 | `--input` | — | — |用作请求正文的文件（`-` 对于标准输入）|
-| `--body` | — | — |原始请求正文（JSON 字符串、`@file` 或标准输入的 `@-`）|
+| `--body` | — | — |原始请求正文（JSON 字符串、`@file` 或 `@-` 对于标准输入）|
 | `--header` | `-H` | — |附加标头为 `Key:Value`。可重复。 |
 | `--include` | `-i` | `false` |在正文之前打印响应状态行和标题 |
 
-`--input` 和 `--body` 是互斥的。子命令 `langsmith api ls` 和 `langsmith api info` 浏览并描述缓存的 OpenAPI 规范中的端点 — 传递 `--refresh` 进行重新获取。
+`--input` 和 `--body` 是互斥的。子命令 `langsmith api ls` 和 `langsmith api info` 浏览并描述缓存的 OpenAPI 规范中的端点 — 传递 `--refresh` 以重新获取。
 
 ## 过滤标志大多数 `trace` 和 `run` 命令共享这些过滤器：
 
@@ -637,7 +650,7 @@ langsmith api sessions -H "Accept: text/csv"
 |旗帜|添加 |
 | - | - |
 | `--include-metadata` |状态、持续时间、代币、成本 |
-| `--include-io` |输入、输出、错误 |
+| `--include-io`​​ |输入、输出、错误 |
 | `--include-feedback` |反馈统计 |
 | `--full` |以上全部|
 | `--show-hierarchy` |完整运行树（仅跟踪）|

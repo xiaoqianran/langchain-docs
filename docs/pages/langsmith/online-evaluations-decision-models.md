@@ -25,7 +25,7 @@ LangSmith supports OpenAI and TypeSafe decision models for evaluators, on both a
 
 > [!NOTE]
 >
-> You can create decision model evaluators only in the LangSmith UI. The LangSmith SDKs do not support creating them yet. To call a decision model through the LLM Gateway from your own application, see [Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models).
+> You can create decision model evaluators in the LangSmith UI, or with the [LangSmith REST API or SDKs](/langsmith/decision-model-evaluator#create-the-evaluator-with-the-api). To call a decision model through the LLM Gateway from your own application, see [Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models).
 
 ### Question types
 

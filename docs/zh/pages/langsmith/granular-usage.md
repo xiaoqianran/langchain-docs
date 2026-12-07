@@ -10,21 +10,23 @@
 >
 > **跟踪使用情况：** 对于 LangSmith [Cloud](/langsmith/cloud)，精细的可计费跟踪数据收集于 2026 年 1 月 5 日开始。在此日期之前提取的跟踪数据不可用。
 >
-> 对于[Self-hosted](/langsmith/self-hosted)实例，当通过以下环境变量启用该功能时或在[upgrading to a version with it enabled by default](/langsmith/self-hosted-changelog#langsmith-0-13-12)之后，跟踪数据收集开始。
+> 对于 [Self-hosted](/langsmith/self-hosted) 实例，精细跟踪收集需要 Helm 图表版本 0.12.35 或更高版本。 Helm 图表版本 0.12.36 及更高版本默认启用收集。在图表版本 0.12.35 上，在 `commonEnv` 中设置这些环境变量以启用收集和**粒度使用**选项卡：
 >
 > ```env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > DEFAULT_ORG_FEATURE_ENABLE_GRANULAR_USAGE_REPORTING=true
 > GRANULAR_USAGE_TABLE_ENABLED=true
 > ```
 >
+> LangSmith 不会回填启用收集之前的细粒度跟踪使用情况。
+>
 > 从自托管版本 0.16.0 开始，不再跟踪 [Self-hosted](/langsmith/self-hosted) 部署的长期跟踪使用情况。对于这些部署，**仅限长期**保留过滤器始终显示零结果。
 >
-> **代理服务器使用** 使用单独的数据源。更多详情请参阅[Agent Server usage section](/langsmith/granular-usage#langsmith-deployment-usage-kind%3Dlangsmith_deployments)。
-
-LangSmith 提供精细的计费使用 API，可让您检索按工作区、项目、用户或 API 密钥细分的详细使用数据。同一端点支持两个计费域，通过 `kind` 查询参数选择：
+> **代理服务器使用** 使用单独的数据源。欲了解更多详情，请参阅[Agent Server usage section](/langsmith/granular-usage#langsmith-deployment-usage-kind%3Dlangsmith_deployments)。LangSmith 提供精细的计费使用 API，可让您检索按工作区、项目、用户或 API 密钥细分的详细使用数据。同一端点支持两个计费域，通过 `kind` 查询参数选择：
 
 * **跟踪使用**（`kind=traces`，默认）：摄取的跟踪数量。
-* **代理服务器使用情况** (`kind=langsmith_deployments`)：[LangSmith Agent Server](/langsmith/billing) 执行的节点、代理运行和代理正常运行时间。两种类型共享相同的查询参数（时间范围、工作区过滤器、分组维度）并返回相同的时间桶形状。数据源是独立的，因此一种返回的记录不会出现在另一种中。
+* **代理服务器使用情况** (`kind=langsmith_deployments`)：[LangSmith Agent Server](/langsmith/billing) 执行的节点、代理运行和代理正常运行时间。
+
+两种类型共享相同的查询参数（时间范围、工作区过滤器、分组维度）并返回相同的时间桶形状。数据源是独立的，因此一种返回的记录不会出现在另一种中。
 
 这些 API 使您能够：
 
@@ -47,8 +49,8 @@ LangSmith 提供精细的计费使用 API，可让您检索按工作区、项目
    * 选择时间范围（最近 7 天、30 天、3 个月、6 个月、1 年或自定义）
    * 按工作区、项目、用户或 API 密钥分组
    * 过滤到特定工作区
-   * 在 **LangSmith 跟踪** 选项卡上，可以选择按保留层筛选 (`All Retention` / `Long-lived only` / `Short-lived only`)
-5. 单击 **导出 CSV** 以下载活动选项卡的数据。
+   * 在 **LangSmith 跟踪** 选项卡上，可选择按保留层 (`All Retention` / `Long-lived only` / `Short-lived only`) 进行筛选
+5. 单击 **导出 CSV** 下载活动选项卡的数据。
 
 时间范围和工作区过滤器在两个子选项卡之间共享，切换选项卡会保留您选择的内容。 **代理服务器** 选项卡显示三张统计数据卡（执行的节点总数/代理运行总数/代理运行时间总计（秒））以及垂直堆叠的每个指标一张图表，因为这三个指标使用不同的单位。
 
@@ -203,13 +205,9 @@ for record in data["usage"]:
 >
 > **代理服务器使用情况**与跟踪使用情况分开获取，并且可用于代理服务器使用情况的完整保留窗口。
 >
-> 对于自托管实例，代理服务器使用端点是可选的。通过以下方式启用它：
+> 对于自托管实例，[Helm chart version 0.16.0](/langsmith/self-hosted-changelog#langsmith-0-16-0) 是第一个支持精细代理服务器使用的稳定版本。 LangSmith 默认启用使用情况汇总。 Helm Chart 版本 0.16.0-rc.2 是第一个支持 API 并默认启用汇总的候选版本。
 >
-> ```env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> REMOTE_METRICS_ROLLUP_ENABLED=true
-> ```
->
-> 或者升级到默认启用它的LangSmith版本（请参阅[self-hosted changelog](/langsmith/self-hosted-changelog)）。
+> 如果您的 Helm 值覆盖默认值，请在 `commonEnv` 中设置 `REMOTE_METRICS_ROLLUP_ENABLED=true` 以启用汇总。
 
 #### 回应
 
@@ -234,7 +232,7 @@ for record in data["usage"]:
 }
 ```
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `nodes_executed` |该时间段内总共执行了LangGraph个节点。 |
 | `agent_runs` |时间段内代理运行总数（图形调用）。 |
@@ -304,11 +302,11 @@ group_by=workspace" \
 
 ```
 GET /api/v1/orgs/current/billing/granular-usage/export
-```
+```与数据端点相同的查询参数，包括`kind`。返回每个（时间段、维度）元组一行的 CSV 文件。所有维度列始终存在；仅填充与所选 `group_by` 匹配的列。
 
-与数据端点相同的查询参数，包括`kind`。返回每个（时间段、维度）元组一行的 CSV 文件。所有维度列始终存在；仅填充与所选 `group_by` 匹配的列。
+对于 `kind=traces`，值列是 `Traces`。对于 `kind=langsmith_deployments`，值列为 `Nodes Executed`、`Agent Runs` 和 `Agent Uptime (seconds)`。
 
-对于`kind=traces`，值列是`Traces`。对于 `kind=langsmith_deployments`，值列为 `Nodes Executed`、`Agent Runs` 和 `Agent Uptime (seconds)`。|专栏 |出现时间 |
+|专栏 |出现时间 |
 | - | - |
 |时间桶开始|永远 |
 |时间桶结束|永远 |
@@ -350,16 +348,16 @@ group_by=workspace" \
 
 ## 分组选项
 
-`group_by` 参数决定如何聚合使用数据：
-
-|价值|描述 |返回尺寸 |适用于 |
+`group_by` 参数决定如何聚合使用数据：|价值|描述 |返回尺寸 |适用于 |
 | - | - | - | - |
-| `workspace` |按工作区分组| `workspace_id`、`workspace_name` |两种 |
-| `project` |按项目分组 | `project_id`、`project_name` |两种 |
-| `user` |按用户分组| `user_id`、`user_email` |两种 |
+| `workspace` |按工作区分组 | `workspace_id`、`workspace_name` |两种 |
+| `project` |按项目分组| `project_id`、`project_name` |两种 |
+| `user` |按用户分组 | `user_id`、`user_email` |两种 |
 | `api_key` |按 API 密钥分组 | `api_key_short_key` |两种 |
 
-对于跟踪使用，“项目”指的是[LangSmith tracer session](/langsmith/observability-concepts)。对于代理服务器用法，“项目”是指代理服务器（已部署的代理）。按项目分组是导出最接近代理的分组，因为没有代理或环境维度。每个跟踪使用情况行覆盖一个代理的一个 [environment](/langsmith/agent-environments)，因此合计代理的使用情况意味着对其环境行进行求和。 LangSmith 将其为环境创建的跟踪项目命名为 `<agent>-<environment>`，例如 `support-triage-production`，而早于代理的项目则保留其已有的名称。
+对于跟踪使用，“项目”指的是[LangSmith tracer session](/langsmith/observability-concepts)。对于代理服务器用法，“项目”是指代理服务器（已部署的代理）。
+
+按项目分组是导出最接近代理的分组，因为没有代理或环境维度。每个跟踪使用情况行覆盖一个代理的一个 [environment](/langsmith/agent-environments)，因此合计代理的使用情况意味着对其环境行进行求和。 LangSmith 将其为环境创建的跟踪项目命名为 `<agent>-<environment>`，例如 `support-triage-production`，而早于代理的项目则保留其已有的名称。
 
 ## 相关资源
 

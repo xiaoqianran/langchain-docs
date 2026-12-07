@@ -16,11 +16,11 @@
 
 > [!提示]
 >
-> 背景工程新手？请参阅[conceptual overview](/oss/javascript/concepts/context)了解不同类型的上下文以及何时使用它们。
+> 背景工程新手？请参阅 [conceptual overview](/oss/javascript/concepts/context) 了解不同类型的上下文以及何时使用它们。
 
 ## 上下文类型|上下文类型 |你控制什么 |范围 |
 | - | - | - |
-| **[Input context](#input-context)** |代理启动时的提示包含哪些内容（系统提示、内存、技能）|静态，每次运行均应用 |
+| **[Input context](#input-context)** |代理启动时的提示包含哪些内容（系统提示、内存、技能） |静态，每次运行均应用 |
 | **[Runtime context](#runtime-context)** |调用时传递的静态配置（用户元数据、API 密钥、连接）|每次运行，传播到子代理 |
 | **[Context compression](#context-compression)** |内置卸载和摘要，可将上下文保持在窗口限制内 |当接近极限时自动 |
 | **[Context isolation](#context-isolation-with-subagents)** |使用子代理隔离繁重的工作，仅将结果返回给主代理 |每个子代理，当被委托时 |
@@ -118,7 +118,7 @@ const agent = await createDeepAgent({
 });
 ```
 
-`systemPrompt` 参数是静态的，这意味着它在每次调用时都不会改变。
+`systemPrompt` 参数是静态的，这意味着每次调用它都不会改变。
 对于某些用例，您可能需要动态提示：例如，告诉模型“您具有管理员访问权限”与“您具有只读访问权限”，或者注入用户首选项，例如来自 [long-term memory](#long-term-memory) 的“用户更喜欢简洁的响应”。
 如果您的提示取决于上下文或 `runtime.store`，请使用 `dynamicSystemPromptMiddleware` 构建上下文感知指令。
 您的中间件可以读取`request.runtime.context`和`request.runtime.store`。
@@ -128,9 +128,9 @@ const agent = await createDeepAgent({
 
 > [!提示]
 >
-> 要调整特定提供商或模型的组装系统提示符，请使用 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles)： `base_system_prompt` 完全替换基本提示符，并附加 `system_prompt_suffix`。
+> 要调整特定提供商或模型的组装系统提示符，请使用 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles)：`base_system_prompt` 完全替换基本提示符，并附加 `system_prompt_suffix`。
 
-＃＃＃ 记忆内存文件 ([⟦T50⟧](https://agents.md/)) 提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
+＃＃＃ 记忆内存文件 ([⟦T51⟧](https://agents.md/)) 提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -319,7 +319,7 @@ order status. Always filter by the provided status.`,
 >
 > 请参阅[Harness profiles](/oss/javascript/deepagents/profiles#harness-profiles) 和[Running without the default filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access)。
 >
-> 如果工具与技能相关，您可以将该工具的架构保留在提示之外，直到技能需要为止。欲了解更多信息，请参阅[Add tools to skills](/oss/javascript/deepagents/skills#add-tools-to-skills)。
+> 如果工具与技能相关，您可以将该工具的架构保留在提示之外，直到技能需要为止。有关更多信息，请参阅[Add tools to skills](/oss/javascript/deepagents/skills#add-tools-to-skills)。
 
 有关内置功能，请参阅[Overview](/oss/javascript/deepagents/overview#execution-environment)；有关直接传递工具的信息，请参阅[Customization](/oss/javascript/deepagents/customization#tools)。
 
@@ -585,9 +585,60 @@ const result = await agent.invoke(
 );
 ```
 
-Runtime context **propagates to all subagents**.当子代理运行时，它会接收与父代理相同的运行时上下文。有关每个子代理上下文（命名空间键），请参阅 [Subagents](/oss/javascript/deepagents/subagents#context-management)。
+运行时上下文**传播到所有子代理**。当子代理运行时，它会接收与父代理相同的运行时上下文。有关每个子代理上下文（命名空间键），请参阅 [Subagents](/oss/javascript/deepagents/subagents#context-management)。
 
-## Context compression
+## 自定义状态模式
+
+> [!注意]
+>
+> 自定义状态模式需要`deepagents>=1.10.4`。
+
+当您的代理或中间件需要跟踪必须在整个代理生命周期中持续存在并在检查点中幸存的数据时，请使用自定义状态架构。自定义状态可以让您：
+
+* **跟踪整个运行过程中的状态**：维护在模型调用和工具调用中存活的计数器、标志或累积值
+* **在工具和中间件之间共享数据**：工具可以将值写入状态，中间件挂钩可以读取它，反之亦然
+* **实现横切关注点**：添加速率限制、使用跟踪或审核日志记录等功能，而无需修改核心代理逻辑
+* **在调用时传递初始值**：每次运行开始时种子状态字段，然后让代理在执行期间更新它们当数据必须是代理可变图状态的一部分、通过线程设置检查点或通过 `runtime.state` 可用时，请使用 `stateSchema`。对于不可变的每次运行输入，例如用户 ID、凭据或功能标志，首选 [runtime context](#runtime-context)。
+
+将 Zod 对象模式或 `StateSchema` 传递给 `stateSchema`。 `createDeepAgent`用`deepAgentStateSchema()`包裹它，保留了`messages`内置的`MessagesDeltaValue`减速器。如果您的架构声明了自己的 `messages` 字段，则该字段将替换增量通道，并且消息不会存储为增量。有关增量存储的工作原理，请参阅[Delta message storage](#delta-message-storage)。
+
+```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { z } from "zod";
+import { createDeepAgent } from "deepagents";
+
+const agent = createDeepAgent({
+  model: "anthropic:claude-sonnet-4-6",
+  stateSchema: z.object({
+    requestCount: z.number().default(0),
+  }),
+});
+```
+
+该模式与中间件贡献的状态模式合并。传递给 `subagents` 的声明性子代理规范不会继承父级 `stateSchema`。要为子代理提供相同的字段，请通过中间件在该子代理的 `middleware` 上使用 `stateSchema` 添加它们。 `CompiledSubAgent` 可运行对象和远程异步子代理规范也不会继承它，因为它们的图已经单独编译或托管。如果这些图需要相同的状态字段，请使用兼容的模式编译这些图。
+
+## Delta 消息存储Deep Agents 将 `messages` 通道存储为每步增量，每 50 次更新一次完整副本，而不是将整个值复制到每个检查点。这使得长时间运行的会话的检查点变得更小。读取线程状态返回相同的完整值。
+
+> [!注意]
+>
+> Delta 消息存储需要`deepagents>=1.17.0`。
+
+`createDeepAgent` 用 `deepAgentStateSchema()` 包装`stateSchema`（或默认值），这会应用 `MessagesDeltaValue` 和 `snapshotFrequency: 50`。自定义 `stateSchema` 保留此增量通道，除非它声明 `messages` 本身。
+
+现有线程继续原地不动。删除 ID 不在状态中的消息将被忽略，而不是抛出。
+
+**检查点包要求：**
+
+* `@langchain/langgraph-checkpoint` `1.2.0` 或更高版本
+* Postgres：将`@langchain/langgraph-checkpoint-postgres`升级到1.1.3或更高版本，它会读取一些分页查询中的增量
+* SQLite：使用 `@langchain/langgraph-checkpoint-sqlite` 1.1.0 或更高版本，以便并行工具结果按调用顺序重新加载
+
+升级 Postgres saver 后，在服务流量之前从单个进程调用 `setup()` 一次，以便检查点迁移运行。
+
+> [!警告]
+>
+> 仅当 `@langchain/langgraph` 保持在 1.5.1 或更高版本时，在保存增量编码线程后降级 `deepagents` 才是安全的。早期版本将这些线程视为没有消息。由规范定义的子代理仍然存储完整副本，而作为子代理的 `runnable` 传递的深度代理存储增量。
+
+## 上下文压缩
 
 每个 `create_deep_agent` 调用都包含内置上下文压缩。您无需添加中间件即可进行卸载或汇总工作。
 
@@ -595,17 +646,17 @@ Runtime context **propagates to all subagents**.当子代理运行时，它会�
 上下文压缩可以减少代理工作记忆中的信息大小，同时保留与任务相关的细节。
 以下技术是确保传递给 LLM 的上下文保持在其上下文窗口限制内的内置机制：
 
-> [card] [Offloading](#offloading)
+> [卡][Offloading](#offloading)
 >
 > 大型工具输入和结果存储在文件系统中并替换为引用。
 
-> [card] [Summarization](#summarization)
+> [卡][Summarization](#summarization)
 >
 > 当接近限制时，旧消息会被压缩到 LLM 生成的摘要中。
 
-要在压缩运行之前缩小每轮发送的工具模式，请通过 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles) (`excluded_tools`) 排除未使用的内置工具。 See [Tool prompts](#tool-prompts).
+要在压缩运行之前缩小每次发送的工具模式，请通过 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles) (`excluded_tools`) 排除未使用的内置工具。参见[Tool prompts](#tool-prompts)。
 
-### OffloadingDeep Agents 使用 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) 自动卸载内容并根据需要搜索和检索卸载的内容。
+### 卸载Deep Agents 使用 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) 自动卸载内容并根据需要搜索和检索卸载的内容。
 当工具调用输入或结果超过令牌阈值（默认 20,000）时，就会发生内容卸载：
 
 1. **工具调用输入超过 20,000 个令牌**：文件写入和编辑操作会在代理的对话历史记录中留下包含完整文件内容的工具调用。
@@ -626,7 +677,7 @@ Runtime context **propagates to all subagents**.当子代理运行时，它会�
 >
 > 当前的汇总行为（通过`wrapModelCall`进行模型内汇总、准确的令牌计数和自动`ContextOverflowError`回退）需要`deepagents>=1.6.0`。
 
-每个 `create_deep_agent` 调用都会在 [bare stack](/oss/javascript/deepagents/customization#bare-stack) 中包含 [⟦T86⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
+每个 `create_deep_agent` 调用都会在 [bare stack](/oss/javascript/deepagents/customization#bare-stack) 中包含 [⟦T119⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
 
 这个过程有两个组成部分：
 
@@ -637,9 +688,9 @@ Runtime context **propagates to all subagents**.当子代理运行时，它会�
 
 摘要以 `HumanMessage` 和 [notification metadata](/oss/javascript/langchain/messages#notifications) 的形式到达模型，其来源为 `"summarization"`。前端可以读取它以显示与用户消息不同的摘要。
 
-![An example of summarization showing an agent's conversation history, where several steps get compacted](https://mintcdn.com/langchain-5e9cc07a/0G7fpRWZQ2tFN1wL/oss/images/deepagents/summarization.png?fit=max\&auto=format\&n=0G7fpRWZQ2tFN1wL\&q=85\&s=a8fea59d4365dd688e49ce118e706e76)
+![An example of summarization showing an agent's conversation history, where several steps get compacted](https://mintcdn.com/langchain-5e9cc07a/0G7fpRWZQ2tFN1wL/oss/images/deepagents/summarization.png?fit=max\&auto=format\&n=0G7fpRWZQ2tFN1wL\&q=85\&s=a8fea59d4365dd688e49ce118e706e76)**配置：**
 
-**配置：*** 在模型 `max_input_tokens` 的 [model profile](/oss/javascript/langchain/models#model-profiles) 的 85% 处触发
+* 在模型 `max_input_tokens` 的 [model profile](/oss/javascript/langchain/models#model-profiles) 的 85% 处触发
 * 保留 10% 的 token 作为最近的上下文
 * 如果模型配置文件不可用，则回落至 170,000 个令牌触发/保留 6 条消息
 * 如果任何模型调用提出标准[ContextOverflowError](https://reference.langchain.com/javascript/langchain-core/errors/ContextOverflowError)，深度代理会立即回退到摘要并使用摘要+最近保留的消息重试
@@ -666,10 +717,10 @@ Runtime context **propagates to all subagents**.当子代理运行时，它会�
 
 子代理解决了**上下文膨胀问题**。当主代理使用具有大量输出的工具（网络搜索、文件读取、数据库查询）时，上下文窗口很快就会填满。子代理隔离了这项工作——主代理仅接收最终结果，而不是产生该结果的数十个工具调用。您还可以独立于主代理配置每个子代理（例如，模型、工具、系统提示和技能）。
 
-**它是如何工作的：*** 主代理拥有`task`工具来委派工作
-* 子代理以自己的新上下文运行
+**它是如何工作的：*** 主代理有一个`task`工具来委派工作
+* 子代理以其自己的新上下文运行
 * 子代理自主执行直至完成
-* 子代理返回一份最终报告给主代理
+* 子代理向主代理返回一份最终报告
 * 主要代理的上下文保持干净
 
 **最佳实践：**
@@ -864,7 +915,7 @@ const agent = await createDeepAgent({
 ## 最佳实践1. **从正确的输入上下文开始**：为始终相关的约定保持最小的内存；使用专注技能来实现特定任务的能力。
 2. **利用子代理完成繁重的工作**：委派多步骤、输出繁重的任务，以保持主代理的上下文干净。
 3. **在配置中调整子代理输出**：如果您在调试时注意到子代理生成长输出，您可以向子代理的 `system_prompt` 添加指导以创建摘要和综合结果。
-4. **使用文件系统**：将大量输出持久保存到文件中（例如子代理写入或[automatic offloading](#offloading)），以便活动上下文保持较小；当模型需要细节时，可以使用`read_file`和`grep`拉取片段。
+4. **使用文件系统**：将大量输出保留到文件中（例如子代理写入或[automatic offloading](#offloading)），以便活动上下文保持较小；当模型需要细节时，可以使用`read_file`和`grep`拉取片段。
 5. **记录长期记忆结构**：告诉代理`/memories/`里有什么以及如何使用它。
 6. **传递工具的运行时上下文**：使用 `context` 来获取用户元数据、API 密钥和工具所需的其他静态配置。
 

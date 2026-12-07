@@ -31,12 +31,12 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 | **LangSmith 痕迹（基本电荷）** |在计费期间发送到LangSmith的每个跟踪，无论数据保留层如何。 |
 | **LangSmith 跟踪（扩展数据保留升级）** |痕迹升级至[extended retention](/langsmith/usage-and-billing#retention-periods)。这些费用是在基本费用之外收取的。 |
 | **LangSmith 部署运行** |已部署的LangGraph代理的端到端调用。有关定价详情，请参阅[LangSmith Agent Server billing](/langsmith/billing#langsmith-deployment-billing)。 |
-| **LangSmith 舰队运行** | [Fleet](/langsmith/fleet) 代理的端到端调用。单独跟踪云托管和自托管部署。 |
+| **LangSmith 车队运行** | [Fleet](/langsmith/fleet) 代理的端到端调用。单独跟踪云托管和自托管部署。 |
 | **LangSmith 执行的部署节点** |跨部署代理的单独LangGraph节点执行。已部署代理图中的每个步骤都算作一个节点执行。单独跟踪云托管和自托管部署。 |有关跟踪保留层的更多详细信息，请参阅[Data retention](/langsmith/usage-and-billing#data-retention)。
 
 > [!注意]
 >
-> 使用图表使用术语 `tenant_id` 与工作区 ID 互换。
+> 使用情况图表使用术语 `tenant_id` 与工作区 ID 互换。
 
 ## 合约使用
 
@@ -53,7 +53,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 
 > [!注意]
 >
-> 合同使用需要[⟦T5⟧ permission](/langsmith/organization-workspace-operations)，并且仅适用于具有预付费承诺的企业客户。> [!注意]
+> 合同使用需要[⟦T4⟧ permission](/langsmith/organization-workspace-operations)，并且仅适用于预付费承诺的企业客户。> [!注意]
 >
 > 如果您的合同跨越同一计费实体下的多个组织，则合同使用情况视图将显示所有这些组织中累计的**组合**使用情况，而不仅仅是您当前查看的组织。 [Granular usage](#granular-usage) 始终仅限于单个组织，因此要查看特定组织的精细使用情况，请切换到该组织并单独查看其精细使用情况。
 
@@ -77,38 +77,24 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 
 ### 记录使用情况时
 
-粒度使用按**插入时间**（当LangSmith接收和存储跟踪时）记录跟踪，而不是按其在应用程序中运行的时间记录。实际上，这种差异通常可以忽略不计，但以显着延迟发送的跟踪（例如，缓冲的 SDK 上传）可能会出现在比预期更晚的时间段中。
+粒度使用按**插入时间**（当LangSmith接收并存储跟踪时）记录跟踪，而不是按它在应用程序中运行的时间记录。实际上，这种差异通常可以忽略不计，但以显着延迟发送的跟踪（例如，缓冲的 SDK 上传）可能会出现在比预期更晚的时间段中。
 
 有关分组选项、时间段大小和 API 参考，请参阅[Granular billable usage](/langsmith/granular-usage)。
 
 ## 自托管限制
 
-由于计费基础设施的差异，与 [Cloud](/langsmith/cloud) 相比，[Self-hosted](/langsmith/self-hosted) LangSmith 具有一组不同的可用使用视图。| **功能** | **自托管可用性** |
+由于计费基础设施的差异，自托管 LangSmith 与 [Cloud](/langsmith/cloud) 相比具有一组不同的可用使用视图。| **功能** | **自托管可用性** |
 | - | - |
-|细化使用（追踪归因）|可用于功能标志或版本 ≥ 0.13.12 |
-|使用图（聚合痕迹）|适用于 Helm Chart 0.9.5 及更高版本 |
-|合约使用 |启用 Beacon 回拨功能后可用 |
+|细化使用（追踪归因）|可用的。版本要求请参见[Granular billable usage](/langsmith/granular-usage)。 |
+|使用图（聚合痕迹）|可用的。版本要求请参见[Aggregate usage on Self-hosted](#aggregate-usage-on-self-hosted)。 |
+|合约使用 |除非在离线（气隙）模式下运行，否则可用。参见[Billing telemetry](/langsmith/self-host-egress#billing-telemetry)。 |
 |发票和付款管理 |不可用（计费在LangSmith外部处理）|
-
-### 自托管的粒度使用
-
-[Self-hosted](/langsmith/self-hosted) 上提供粒度使用，但需要明确选择加入：
-
-* 在 **LangSmith 0.13.12 及更高版本**，默认启用精细使用情况收集。
-* 在 **早期版本** 上，通过设置以下两个环境变量来启用它：
-
-  ```env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-  DEFAULT_ORG_FEATURE_ENABLE_GRANULAR_USAGE_REPORTING=true
-  GRANULAR_USAGE_TABLE_ENABLED=true
-  ```
-
-> [!警告]
->
-> 数据收集从该功能启用的那一刻开始。在启用之前不会回填历史使用数据。选择何时启用此功能时，请做出相应计划。
 
 ### 自托管的聚合使用情况
 
-使用情况图可在运行 Helm Chart 0.9.5 或更高版本的 [Self-hosted](/langsmith/self-hosted) 上获得。 LangSmith 自动生成并同步组织使用情况图表，可在**设置** > **使用情况和计费** > **使用情况图表**下找到：* **工作空间的使用情况**：每个工作空间的跟踪计数（根运行）
+使用情况图表可在自托管运行的 Helm Chart 0.9.5 或更高版本上使用。 LangSmith 自动生成并同步组织使用情况图表，可在**设置** > **使用情况和计费** > **使用情况图表**下找到：
+
+* **工作空间的使用情况**：每个工作空间的跟踪计数（根运行）
 * **组织使用情况**：整个组织的总跟踪计数
 
 图表每 5 分钟刷新一次以包含新工作区，并且不可编辑。

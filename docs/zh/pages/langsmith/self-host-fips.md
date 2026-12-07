@@ -26,19 +26,19 @@
 | `langchain/langgraph-operator` | `langchain/langgraph-operator-fips` |
 | `langchain/smithdb` | `langchain/smithdb-fips` |> [!注意]
 >
-> **从LangSmith 0.16.21（图表`0.16.0-rc.17`）开始，图像数量减少。** 平台后端、playground、主机后端以及舰队工具和触发器服务器现在都从单个`langsmith-backend`图像运行，因此`langsmith-go-backend-fips`、`langsmith-playground-fips`、`hosted-langserve-backend-fips`、不再需要`agent-builder-tool-server-fips`和`agent-builder-trigger-server-fips`。对应的`values.yaml`键：`platformBackendImage`、`playgroundImage`、`hostBackendImage`、`fleetToolServerImage`和`fleetTriggerServerImage`已从图表中删除；您仍然为它们设置的任何值都将被忽略。
+> **从 LangSmith 0.16.21（图表 `0.16.0-rc.17`）开始，镜像数量减少。** `langsmith-backend` 镜像现在运行平台后端、playground、主机后端、Fleet 工具服务器和 Fleet 触发器服务器。
 >
-> 在 **早期** 版本中，这五个图像也与 `-fips` 对应项一起发布在同一标签上；将每个密钥也指向其 `-fips` 存储库。
+> 图表不再具有这些服务的 `values.yaml` 键：`images.platformBackendImage`、`images.playgroundImage`、`images.hostBackendImage`、`images.fleetToolServerImage` 和 `images.fleetTriggerServerImage`。如果设置了其中任何一个，图表将无法呈现。在升级到 0.16.21 或更高版本之前，将它们从 `values.yaml` 中删除。
+>
+> 您不再需要 `langsmith-go-backend-fips`、`langsmith-playground-fips`、`hosted-langserve-backend-fips`、`agent-builder-tool-server-fips` 或 `agent-builder-trigger-server-fips`。在 **早期** 版本中，这五个映像与非 FIPS 映像使用相同的标签发布。将每个密钥指向其 `-fips` 存储库。
 
 PostgreSQL、Redis 和 ClickHouse 并未由 LangChain 发布为 FIPS 变体。如果您的部署需要这些组件使用 FIPS，请自带 FIPS 模式服务并通过 [external Postgres](/langsmith/self-host-external-postgres)、[external Redis](/langsmith/self-host-external-redis) 或 [external ClickHouse](/langsmith/self-host-external-clickhouse) 连接。
 
-### ACE 后端 FIPS 边界注释
+### ACE 后端 FIPS 边界注释`langsmith-ace-backend-fips` 与所有其他 `-fips` 镜像构建在相同的 Chainguard FIPS 基础上，但其代码执行运行时（Deno 和 Pyodide/WebAssembly）捆绑了自己的加密库，并且不动态链接系统 FIPS 验证的 OpenSSL，因此执行运行时本身在技术上不属于 FIPS 140 模块边界。
 
-`langsmith-ace-backend-fips` 与所有其他 `-fips` 镜像构建在相同的 Chainguard FIPS 基础上，但其代码执行运行时（Deno 和 Pyodide/WebAssembly）捆绑了自己的加密库，并且不动态链接系统 FIPS 验证的 OpenSSL，因此执行运行时本身在技术上不属于 FIPS 140 模块边界。我们认为这对于受监管的环境来说是可以接受的：FIPS 管理平台对敏感数据的加密操作，而 ACE 不执行任何操作。它不会向用户代码注入任何秘密，不保留任何数据，也不执行静态数据加密，并且其执行子进程没有网络访问权限。 ACE是由LangSmith后端调用的集群内HTTP服务；当 TLS 由 FIPS 验证的网格或入口终止于上游时，ACE 不执行范围内的加密操作。
+我们认为这对于受监管的环境来说是可以接受的：FIPS 管理平台对敏感数据的加密操作，而 ACE 不执行任何操作。它不会向用户代码注入任何秘密，不保留任何数据，也不执行静态数据加密，并且其执行子进程没有网络访问权限。 ACE是一个集群内HTTP服务，由LangSmith后端调用；当 TLS 由 FIPS 验证的网格或入口终止于上游时，ACE 不执行范围内的加密操作。
 
-### SmithDB FIPS 边界注释
-
-`langchain/smithdb-fips` 中的 SmithDB 服务通过 `aws-lc-fips-sys` 加密模块，使用 `rustls` `aws-lc-rs` 加密提供程序（而不是系统 OpenSSL FIPS 提供程序）执行其安全关键型加密和散列。除了标准 `openssl-fips-test` 检查之外，`smithdb` 二进制文件还包含一个 `check-fips` 子命令，用于确认该提供商处于活动状态并且 AWS-LC 在 FIPS 模式下运行。参见[Verify the SmithDB image](#verify-the-smithdb-image)。
+### SmithDB FIPS 边界注释`langchain/smithdb-fips` 中的 SmithDB 服务通过 `aws-lc-fips-sys` 加密模块，使用 `rustls` `aws-lc-rs` 加密提供程序（而不是系统 OpenSSL FIPS 提供程序）执行其安全关键型加密和散列。除了标准 `openssl-fips-test` 检查之外，`smithdb` 二进制文件还包含一个 `check-fips` 子命令，用于确认该提供商处于活动状态并且 AWS-LC 在 FIPS 模式下运行。参见[Verify the SmithDB image](#verify-the-smithdb-image)。
 
 ## 使用 FIPS 图像
 
@@ -70,7 +70,9 @@ images:
 
 按照 [Upgrading LangSmith](/langsmith/self-host-upgrades) 指南应用更改和升级。
 
-## 验证 FIPS 模式Chainguard 在每个 FIPS 映像中都附带了 `openssl-fips-test` 工具。针对 Pod 运行它会打印 FIPS 自测试、活动 FIPS 提供程序版本以及适用的 CMVP 证书的链接。
+## 验证 FIPS 模式
+
+Chainguard 在每个 FIPS 映像中都附带了 `openssl-fips-test` 工具。针对 Pod 运行它会打印 FIPS 自测试、活动 FIPS 提供程序版本以及适用的 CMVP 证书的链接。
 
 检查正在运行的 Pod：
 
@@ -105,11 +107,20 @@ docker run --rm --entrypoint openssl-fips-test langchain/langsmith-backend-fips:
 
 有关解释输出的更多详细信息，请参阅[Chainguard's FIPS verification guide](https://edu.chainguard.dev/chainguard/fips/verify-fips/)。
 
-### 验证 SmithDB 映像
+### 验证 SmithDB 映像每个 SmithDB FIPS 映像都带有 CycloneDX 格式的签名 SBOM（软件物料清单）。 SBOM 列出了依赖关系树，包括执行加密的 crate，因此您可以确认已构建经过 FIPS 验证的 crate。
 
-每个 SmithDB FIPS 映像都带有 CycloneDX 格式的签名 SBOM（软件物料清单）。 SBOM 列出了依赖关系树，包括执行加密的 crate，因此您可以确认已构建经过 FIPS 验证的 crate。
+安装[⟦T53⟧](https://docs.sigstore.dev/cosign/system_config/installation/)，然后验证标签。 SBOM 证明附加到多平台索引和每个平台清单，因此验证标签会检查每个平台并为每个平台返回一个证明。
 
-安装[⟦T52⟧](https://docs.sigstore.dev/cosign/system_config/installation/)，然后验证标签。 SBOM 证明附加到多平台索引和每个平台清单，因此验证标签会检查每个平台并为每个平台返回一个证明：
+0.18.2026120500 之后的版本使用与 LangSmith 映像相同的工作流程身份对 SmithDB FIPS 映像进行签名。将 `<tag>` 替换为图像标签：
+
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+cosign verify-attestation --type cyclonedx \
+    --certificate-identity-regexp '^https://github.com/langchain-ai/langchainplus/.github/workflows/release_self_hosted_on_version_bump.yaml@refs/heads/(main|.+-stable|langsmith/stable-0\.[1-9][0-9]*)$' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    docker.io/langchain/smithdb-fips:<tag>
+```
+
+0.18.2026120500 及更早版本的图像保留其原始签名身份：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 cosign verify-attestation --type cyclonedx \
@@ -118,7 +129,7 @@ cosign verify-attestation --type cyclonedx \
     docker.io/langchain/smithdb-fips:0.18.2026112100
 ```
 
-该命令打印每个证明的验证结果，后跟 JSON 格式的证明本身：
+这两个命令都会打印每个证明的验证结果，后跟 JSON 格式的证明本身。例如，验证 `0.18.2026112100` 打印：
 
 ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 Verification for docker.io/langchain/smithdb-fips:0.18.2026112100 --
@@ -139,16 +150,16 @@ GitHub Workflow Ref: refs/heads/main
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # List the digest of each platform-specific image
-docker manifest inspect docker.io/langchain/smithdb-fips:0.18.2026112100 \
+docker manifest inspect docker.io/langchain/smithdb-fips:<tag> \
   | jq -r '.manifests[] | select(.platform.os != "unknown") | "\(.platform.os)/\(.platform.architecture) \(.digest)"'
 
 # Verify one platform's attestation and extract its SBOM
 cosign verify-attestation --type cyclonedx \
-    --certificate-identity-regexp '^https://github\.com/langchain-ai/smithdb/\.github/workflows/promote-self-hosted-release\.yml@refs/heads/main$' \
+    --certificate-identity-regexp '^https://github.com/langchain-ai/langchainplus/.github/workflows/release_self_hosted_on_version_bump.yaml@refs/heads/(main|.+-stable|langsmith/stable-0\.[1-9][0-9]*)$' \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
     docker.io/langchain/smithdb-fips@<platform-digest> \
   | jq '.payload | @base64d | fromjson | .predicate' > sbom.json
-```将第一个命令中的 `<platform-digest>` 替换为 `sha256:...` 摘要。 `sbom.json` 然后包含该平台的 CycloneDX SBOM。
+```将 `<tag>` 替换为图像标签，将 `<platform-digest>` 替换为第一个命令中的 `sha256:...` 摘要。对于 0.18.2026120500 及更早版本，请使用上面显示的原始签名身份。 `sbom.json` 然后包含该平台的 CycloneDX SBOM。
 
 除了 `openssl-fips-test` 之外，SmithDB FIPS 映像还包含一个 `smithdb check-fips` 命令。它会打印活动的加密提供程序并以非零值退出，除非 rustls 提供程序已获得 FIPS 批准并且 AWS-LC 在经过认证的模块版本上以 FIPS 模式运行。
 

@@ -12,11 +12,11 @@
 
 > [!注意]
 >
-> 您可以在LangSmith UI 或使用[LangSmith REST API](#create-the-evaluator-with-the-api) 创建决策模型评估器。 LangSmith SDK 尚不支持创建它们。
+> 您可以在LangSmith UI 中或使用[LangSmith REST API or SDKs](#create-the-evaluator-with-the-api) 创建决策模型评估器。
 
 > [!注意]
 >
-> 决策模型评估器需要LangSmith Plus 或Enterprise [plan](/langsmith/pricing-plans)。它们在 [BYOC](/langsmith/byoc) 部署上不可用。
+> 决策模型评估器需要 LangSmith Plus 或 Enterprise [plan](/langsmith/pricing-plans)。它们在 [BYOC](/langsmith/byoc) 部署上不可用。
 
 ## 步骤 1. 创建评估器
 
@@ -27,7 +27,7 @@
 1. 为您的决策模型提供程序添加 API 密钥。 [Open the workspace secrets page](/langsmith/workspace-secrets#open-the-secrets-page) 然后点击**+秘密**：* 对于 OpenAI，选择 **OpenAI** 并粘贴您的 OpenAI API 密钥。 LangSmith 将其存储为工作空间秘密`OPENAI_API_KEY`。
    * 对于 TypeSafe，选择 **TypeSafe** 并粘贴您的 TypeSafe 帐户中的密钥。 LangSmith 将其存储为工作空间秘密`TYPESAFE_API_KEY`。
 
-   要将密钥存储在不同的名称下，请选择 **自定义** 并输入您自己的秘密名称。欲了解更多信息，请参阅[Add a secret](/langsmith/workspace-secrets#add-a-secret)。
+   要将密钥存储在不同的名称下，请选择 **自定义** 并输入您自己的秘密名称。有关更多信息，请参阅[Add a secret](/langsmith/workspace-secrets#add-a-secret)。
 2. 在 LangSmith UI 中，打开 **数据集和实验** 中数据集的 **Evaluators** 选项卡或 **Tracing** 页面上代理环境的 **Online Evaluators** 选项卡，然后单击 **+ Evaluator**。
 3. 在 **配置评估器** 面板中，选择 **从头开始创建** 下的 **决策模型评估器**。
 4. 指定您的评估员。
@@ -79,7 +79,9 @@
 
 ## 使用 API 创建评估器
 
-要创建决策模型评估器并在一个请求中将其附加到数据集或代理环境，请将 `POST` 请求发送到 `/api/v1/runs/rules/decision-models` 端点。端点支持 Jev、SemIf 和 OpenAI 决策模型。每个问题的关键都成为反馈关键。在发送请求之前，将提供商的 API 密钥添加为工作区机密，如 [Step 1](#step-1-create-the-evaluator) 中所述。
+要创建决策模型评估器并在一个请求中将其附加到数据集或代理环境，请将 `POST` 请求发送到 `/api/v1/runs/rules/decision-models` 端点。端点支持 Jev、SemIf 和 OpenAI 决策模型。每个问题的关键成为反馈关键。LangSmith SDK 使用 Python 中的 `evaluators.create_decision_model()`（`langsmith>=0.14.16`，在 `Langsmith` 客户端）和 TypeScript 中的`evaluators.createDecisionModel()` (`langsmith@>=0.11.5`) 调用相同的端点。它们采用与请求正文相同的字段。
+
+在发送请求之前，将提供商的 API 密钥添加为工作区机密，如 [Step 1](#step-1-create-the-evaluator) 中所述。
 
 以下请求在数据集上创建 Jev 评估器。将 `LANGSMITH_API_KEY` 设置为您的 LangSmith API 密钥，将 `LANGSMITH_WORKSPACE_ID` 设置为包含数据集的工作区的 ID，并将 `<your-dataset-id>` 替换为要评估的数据集的 ID：
 
@@ -116,24 +118,22 @@ curl -X POST 'https://api.smith.langchain.com/api/v1/runs/rules/decision-models'
   }'
 ```
 
-请求正文接受以下字段：
-
-* **`display_name`**：评估者姓名。必需的。
-* **`dataset_id`** 或 **`session_id`**：要评估其实验的数据集，或要评估其运行的代理环境的 `tracer_session_id`。
+请求正文接受以下字段：* **`display_name`**：评估者姓名。必需的。
+* **`dataset_id`** 或 **`session_id`**：要评估其实验的数据集，或要评估运行的代理环境的 `tracer_session_id`。要获取它，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。
 * **`prompt`**：决策模型将[state](#state)读取为`[role, template]`对的列表。必需的。
 * **`template_format`**：`mustache`（默认）或`f-string`。
-* **`variable_mapping`**：将每个提示变量映射到运行或示例字段，例如 `input` 或 `output`。映射提示中的每个变量。 API 接受没有映射的请求，但LangSmith UI 无法测试或保存评估器，直到每个变量都被映射。
+* **`variable_mapping`**：将每个提示变量映射到运行或示例字段，例如 `input` 或 `output`。映射提示中的每个变量。 API 接受没有映射的请求，但 LangSmith UI 无法测试或保存评估器，直到每个变量都被映射。
 * **`questions`**：[questions](#questions)，按反馈键键入，按顺序询问。必需的。每个问题都有一个 `type` 和 `instructions`：
-  * **`noul`**：是或否问题，得分为 0 到 1。可以选择同时设置 `yes` 和 `no` 来描述每个答案的含义。* **`choice`**：2 到 255 `options` 之一，以名称列表或映射到描述的名称形式给出。
-  * **`score`**：2到10个`levels`之一，首先列出最低的并按位置评分。
+  * **`noul`**：是或否问题，得分为 0 到 1。可以选择同时设置 `yes` 和 `no` 来描述每个答案的含义。
+  * **`choice`**：2 到 255 `options` 之一，以名称列表或映射到描述的名称形式给出。
+  * **`score`**：2到10个`levels`之一，首先列出最低的，并按位置评分。
 * **`provider`**：`typesafe`（默认）用于 Jev 和 SemIf，`typesafe_compatible` 用于 TypeSafe 兼容端点，或 `openai_decisions`。
-* **`model`**：`typesafe` 默认为 `jev-latest`，`openai_decisions` 默认为 `gpt-6-luna`。对于 SemIf，使用 `semif-qwen3.5-4b`。
-* **`base_url`**：使用工作区的 `TYPESAFE_API_KEY` 或 `OPENAI_API_KEY` 秘密直接调用模型端点，而不是通过 LangSmith 网关。 `typesafe_compatible` 所需。
+* **`model`**：`typesafe` 默认为 `jev-latest`，`openai_decisions` 默认为 `gpt-6-luna`。对于 SemIf，使用 `semif-qwen3.5-4b`。* **`base_url`**：使用工作区的 `TYPESAFE_API_KEY` 或 `OPENAI_API_KEY` 秘密直接调用模型端点，而不是通过 LangSmith 网关。 `typesafe_compatible` 所需。
 * **`model_headers`**：每次模型调用时发送的标头，例如`TypeSafe-Danger-Zone-Long-Context`。 LangSmith 将它们保存在给定的评估器提示中，因此不要将 API 密钥放入其中。
 * **`timeout_seconds`**：每次模型调用等待的秒数。仅适用于`openai_decisions`。
-* **`max_retries`**：失败的模型调用重试多少次。仅适用于`openai_decisions`。
+* **`max_retries`**：重试失败的模型调用的次数。仅适用于`openai_decisions`。
 
-有关完整架构，包括采样率、滤波器和保存的模型配置，请参阅 API 参考中的 [Create decision model rule](/langsmith/smith-api/run/create-decision-model-rule)。
+有关完整架构，包括采样率、滤波器和保存的模型配置，请参阅 API 参考中的[Create decision model rule](/langsmith/smith-api/run/create-decision-model-rule)。
 
 ## 另请参阅
 
@@ -141,6 +141,8 @@ curl -X POST 'https://api.smith.langchain.com/api/v1/runs/rules/decision-models'
 * [Connect to a compatible decision model provider](/langsmith/compatible-decision-model-provider)：基本 URL 格式和示例端点。
 * [Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models)：从您自己的应用程序通过LLM网关调用决策模型。
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/decision-model-evaluator.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
