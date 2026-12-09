@@ -73,7 +73,7 @@ await sandbox.delete();
 
 ## 运行命令
 
-每个 `run()` 调用都会返回一个 `ExecutionResult`，其中包含 `stdout`、`stderr`、`exit_code` 和 `success`。
+每个 `run()` 调用都会返回一个 `ExecutionResult` 以及 `stdout`、`stderr`、`exit_code` 和 `success`。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 with client.sandbox() as sb:
@@ -317,7 +317,7 @@ console.log(link.download_url);
 
 安装 [Context Hub](/langsmith/use-the-context-hub) 存储库，为沙盒代码文件系统提供对您的代理和技能的访问权限。存储库的最新提交树被镜像到挂载路径中，并在沙箱的生命周期内保持同步，因此新的提交会显示在正在运行的沙箱中，而无需重新启动。> [!警告]
 >
-> Context Hub 安装是**只读**。同步是单向的，从存储库到沙箱：代理在挂载路径下写入的文件永远不会被推回到存储库，并且下一次同步会覆盖它们。将沙箱输出写入挂载外部的路径，如果它属于存储库，则将其写入[push it with the SDK](/langsmith/manage-contexts-sdk)。
+> Context Hub 安装是**只读**。同步是单向的，从存储库到沙箱：代理在挂载路径下写入的文件永远不会被推回到存储库，并且下一次同步会覆盖它们。将沙箱输出写入挂载外部的路径，以及 [push it with the SDK](/langsmith/manage-contexts-sdk)（如果它属于存储库）。
 
 将安装座穿过`mount_config`。创建沙箱的 API 密钥必须有权访问存储库，否则创建会失败并显示 `403`。
 
@@ -397,9 +397,9 @@ const sb = await client.createSandbox({
   memBytes: 17_179_869_184,        // 16 GiB
   fsCapacityBytes: 34_359_738_368, // 32 GiB
 });
-```|资源 |默认 |范围 |
+```|资源 |默认|范围 |
 | - | - | - |
-|中央处理器 | 0.5 个 vCPU | 0.05 至 16 个 vCPU。使用`cpu_millicores`进行子核请求（`500`为0.5 vCPU）；它优先于`vcpus`。 |
+|中央处理器| 0.5 个 vCPU | 0.05 至 16 个 vCPU。使用`cpu_millicores`进行子核请求（`500`为0.5 vCPU）；它优先于`vcpus`。 |
 |内存|每个 vCPU 4 GiB |高达 64 GiB。必须保持在每个 vCPU 目标的 50% 以内，因此 1 个 vCPU 沙箱可接受 2 到 6 GiB。设定内存不带CPU与CPU是相同比例得出的。 |
 |文件系统 |快照容量|高达 64 GiB，并且永远不会小于其启动的快照。 |
 
@@ -407,11 +407,118 @@ const sb = await client.createSandbox({
 
 > [!注意]
 >
-> 可以在创建时通过 REST API 设置自由格式 `labels`（每个沙箱最多 128 个，每个键 256 字节，每个值 4096 字节）。除非被覆盖，否则沙箱会继承其快照的标签。 `langsmith.sandbox` 客户端尚未公开此字段。
+> 可以在创建时通过 REST API 设置自由格式 `labels`（每个沙箱最多 128 个，每个键 256 字节，每个值 4096 字节）。沙箱继承其快照的标签，除非被覆盖。 `langsmith.sandbox` 客户端尚未公开此字段。
 
-## 创建一个非持久沙箱非持久性沙箱仅在运行时保留文件系统写入。将其用于一次性代码执行或停止后不需要文件的评估。非持久性沙箱不产生存储费用；计算使用仍然适用。
+## 选择CPU架构沙箱在 `amd64` (x86-64) 或 `arm64` 主机上运行。创建沙箱时设置`architecture`来选择一个。省略时，沙箱将在其快照架构上运行。默认运行时和其他[system snapshots](/langsmith/sandbox-snapshots#understand-system-snapshots)使用部署的默认架构，即LangSmith云上的`amd64`。
 
-默认情况下启用持久性。创建沙箱时将 `persistent` 设置为 `false` 以选择退出。此设置适用于新沙箱，而不适用于现有沙箱。
+> [!注意]
+>
+> 在 LangSmith 云上，`arm64` 沙盒仅在 AWS 美国区域 (`aws.api.smith.langchain.com`) 可用。其他所有云区域仅运行 `amd64` 沙箱并拒绝对 `arm64` 的请求，[BYOC](/langsmith/byoc) 数据平面也是如此。在自托管部署中，可用的架构取决于您运行的沙箱主机。
+>
+> `architecture` 需要 Python `langsmith` 版本 0.16.9 或更高版本、TypeScript `langsmith` 版本 0.14.6 或更高版本、Go `github.com/langchain-ai/langsmith-go` v0.35.1 或更高版本、或者 Java `com.langchain.smith:langsmith-java` 版本 0.1.0-beta.31 或更高版本。
+
+以下示例请求`arm64`。在 LangSmith 云上，使用该区域的 API 密钥针对 AWS 美国区域运行它们：
+
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+export LANGSMITH_ENDPOINT="https://aws.api.smith.langchain.com"
+```
+
+在自托管部署中，将 `LANGSMITH_ENDPOINT` 设置为您的实例 URL。
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith.sandbox import SandboxClient
+
+client = SandboxClient()
+with client.sandbox(architecture="arm64") as sandbox:
+    result = sandbox.run("uname -m")
+    print(result.stdout)  # aarch64
+```
+
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { SandboxClient } from "langsmith/sandbox";
+
+const client = new SandboxClient();
+const sandbox = await client.createSandbox({ architecture: "arm64" });
+try {
+  const result = await sandbox.run("uname -m");
+  console.log(result.stdout); // aarch64
+} finally {
+  await sandbox.delete();
+}
+```
+
+```go Go theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	langsmith "github.com/langchain-ai/langsmith-go"
+)
+
+func main() {
+	ctx := context.Background()
+	client := langsmith.NewClient()
+	sandbox, err := client.Sandboxes.Boxes.NewSandbox(ctx, langsmith.SandboxBoxNewParams{
+		Architecture: langsmith.F(langsmith.SandboxBoxNewParamsArchitectureArm64),
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer sandbox.Delete(ctx)
+
+	result, err := sandbox.Run(ctx, langsmith.SandboxBoxRunParams{
+		Command: langsmith.F("uname -m"),
+	})
+	if err != nil {
+		log.Print(err)
+		return
+	}
+	fmt.Print(result.Stdout) // aarch64
+}
+```
+
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import com.langchain.smith.client.okhttp.OkHttpClient;
+import com.langchain.smith.core.ClientOptions;
+import com.langchain.smith.models.sandboxes.boxes.BoxCreateParams;
+import com.langchain.smith.sandbox.Sandbox;
+import com.langchain.smith.sandbox.SandboxClient;
+
+public class Arm64Sandbox {
+    public static void main(String[] args) {
+        ClientOptions options = ClientOptions.builder()
+            .fromEnv()
+            .httpClient(OkHttpClient.builder().build())
+            .build();
+        try {
+            SandboxClient client = SandboxClient.of(options);
+            Sandbox sandbox = client.create(
+                BoxCreateParams.builder()
+                    .architecture(BoxCreateParams.Architecture.ARM64)
+                    .build()
+            );
+            try {
+                System.out.print(sandbox.run("uname -m").stdoutString()); // aarch64
+            } finally {
+                sandbox.delete();
+            }
+        } finally {
+            options.close();
+        }
+    }
+}
+```系统快照针对部署运行的每种架构都有一个构建，因此沙箱会为您请求的架构启动构建。任何其他快照都是为单一架构构建的，对不同架构的请求会失败并出现 `422` 错误。在 `arm64`、[build a snapshot for that architecture](/langsmith/sandbox-snapshots#build-for-a-cpu-architecture) 上运行您自己的映像。
+
+不运行所请求架构的主机的部署也会返回 `422`，就像除 AWS US 之外的每个云区域和每个 BYOC 数据平面都会返回 `arm64` 一样。
+
+沙盒和快照响应报告`architecture`。对于在 LangSmith 记录的架构之前构建的快照、从它们创建的沙箱以及快照已删除的沙箱，它可能不存在。不报告体系结构的快照仅接受没有体系结构的创建请求。嵌套虚拟化 (`nested_virtualization`) 仅在 `amd64` 沙箱上可用。
+
+## 创建一个非持久沙箱
+
+非持久性沙箱仅在运行时保留文件系统写入。将其用于一次性代码执行或停止后不需要文件的评估。非持久性沙箱不产生存储费用；计算使用仍然适用。默认情况下启用持久性。创建沙箱时将 `persistent` 设置为 `false` 以选择退出。此设置适用于新沙箱，而不适用于现有沙箱。
 
 > [!注意]
 >
@@ -507,27 +614,29 @@ public class NonPersistentSandbox {
 }
 ```
 
-当块退出时，Python 上下文管理器会删除沙箱。对于手动清理，请使用 `client.create_sandbox(persistent=False)` 并在完成后调用 `sandbox.delete()`。即使命令失败，TypeScript `finally` 块也会删除沙箱。
+当块退出时，Python 上下文管理器会删除沙箱。对于手动清理，请使用`client.create_sandbox(persistent=False)`并在完成后调用`sandbox.delete()`。即使命令失败，TypeScript `finally` 块也会删除沙箱。
 
 > [!警告]
 >
-> 空闲超时和显式停止丢弃文件系统写入。下次启动将从快照中全新启动。在停止之前将输出保存在沙箱外部。设置 `delete_after_stop_seconds` 不会保留这些写入。非持久性沙箱无法在停止时保留内存或捕获其文件系统作为快照。从其他沙箱捕获的某些快照无法启动非持久沙箱。使用默认快照或兼容的[custom snapshot](/langsmith/sandbox-snapshots)。每个 vCPU 的磁盘容量限制为 16 GiB。
+> 空闲超时和显式停止丢弃文件系统写入。下次启动将从快照中全新启动。在停止之前将输出保存在沙箱外部。设置 `delete_after_stop_seconds` 不会保留这些写入。
 
-## 沙盒寿命和保留
+非持久性沙箱无法在停止时保留内存或捕获其文件系统作为快照。从其他沙箱捕获的某些快照无法启动非持久沙箱。使用默认快照或兼容的[custom snapshot](/langsmith/sandbox-snapshots)。每个 vCPU 的磁盘容量限制为 16 GiB。## 沙盒寿命和保留
 
 沙箱由固定于**空闲的两阶段保留模型控制
 活动**和**`stopped`**状态。
 
-|领域|它控制什么 |当它发生时|
+|领域 |它控制什么 |当它发生时 |
 | - | - | - |
 | `idle_ttl_seconds` |在闲置这么多秒后，启动器会停止沙箱。任何命令执行或文件 I/O 都会重置计时器。 `0` 禁用怠速停止。 |省略时默认为 `600`（10 分钟）。 |
 | `delete_after_stop_seconds` |一旦沙箱进入`stopped`状态，该计时器就会启动。过了一段时间后，沙箱行+文件系统克隆将被服务器端扫描永久删除。 `0` 禁用停止锚定删除（需要手动清理）。 |如果省略，服务器将应用其配置的默认值（通常为 14 天）。 |
 
-这两个值都必须是 60（分钟分辨率）的倍数，并且 `delete_after_stop_seconds` 上限为 7776000（90 天）。完整的生命周期是：
+两个值都必须是 60（分钟分辨率）的倍数，并且 `delete_after_stop_seconds` 上限为 7776000（90 天）。完整的生命周期是：
 
 ```
 running ──(idle for idle_ttl_seconds)──▶ stopped ──(delete_after_stop_seconds)──▶ deleted
-```您还可以显式调用 `stop_sandbox` / `stopSandbox` 在空闲超时触发之前释放资源；它还会填充`stopped_at`并启动删除计时器。之后您无需再次启动它：停止的沙箱会在下一个命令、文件操作或服务 URL 请求时唤醒。
+```
+
+您还可以显式调用 `stop_sandbox` / `stopSandbox` 在空闲超时触发之前释放资源；它还会填充`stopped_at`并启动删除计时器。之后您无需再次启动它：停止的沙箱会在下一个命令、文件操作或服务 URL 请求时唤醒。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Default retention (server defaults: 10-min idle stop, 14-day delete)
@@ -577,9 +686,7 @@ await client.updateSandbox(sb.name, {
 });
 ```
 
-## 命令生命周期和 TTL
-
-沙箱守护进程使用两种超时机制来管理命令会话生命周期：
+## 命令生命周期和 TTL沙箱守护进程使用两种超时机制来管理命令会话生命周期：
 
 * **会话 TTL（已完成的命令）**：命令完成后，其会话会在内存中保留一段 TTL 时间（默认值：5 分钟）。在此窗口期间，您可以重新连接以检索输出。 TTL 过期后，会话将被清除。将 `ttl_seconds` 设置为 `-1` 以无限期地保持会话。
 * **空闲超时（运行命令）**：在空闲超时（默认值：1 小时）后，没有连接客户端的运行命令将被终止。每次客户端连接时，空闲计时器都会重置。将 `idle_timeout` 设置为 `-1` 即可无空闲超时。
@@ -630,9 +737,11 @@ try {
 }
 ```
 
-设置 `kill_on_disconnect=True` (Python) 或 `killOnDisconnect: true` (TypeScript) 以在最后一个客户端断开连接时立即终止命令，而不是等待空闲超时。
+设置 `kill_on_disconnect=True` (Python) 或 `killOnDisconnect: true` (TypeScript) 以在最后一个客户端断开连接时立即终止该命令，而不是等待空闲超时。
 
-## 服务 URL (Python)通过经过身份验证的 URL 访问沙箱内运行的 HTTP 服务。您可以在浏览器中打开它，从代码中调用它，或者与团队成员共享它。
+## 服务 URL (Python)
+
+通过经过身份验证的 URL 访问在沙箱内运行的 HTTP 服务。您可以在浏览器中打开它，从代码中调用它，或者与团队成员共享它。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 with client.sandbox() as sb:
@@ -650,9 +759,7 @@ with client.sandbox() as sb:
 
 有关更多详细信息，包括用例、REST API 访问和完整的 FastAPI 示例，请参阅 [Service URLs](/langsmith/sandbox-service-urls)。
 
-## TCP 隧道 (Python)
-
-访问沙箱内运行的任何 TCP 服务，就好像它是本地服务一样。隧道打开本地 TCP 端口，并通过 WebSocket 将连接转发到沙箱内的目标端口。
+## TCP 隧道 (Python)访问沙箱内运行的任何 TCP 服务，就好像它是本地服务一样。隧道打开本地 TCP 端口，并通过 WebSocket 将连接转发到沙箱内的目标端口。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import psycopg2
@@ -769,15 +876,15 @@ try {
 } finally {
   await sandbox.delete();
 }
-```在沙箱内，任何 LangSmith 检测代码（`@traceable`、LangChain、LangGraph）都会自动从注入的环境变量中获取跟踪配置。
+```
+
+在沙箱内，任何 LangSmith 检测代码（`@traceable`、LangChain、LangGraph）都会自动从注入的环境变量中获取跟踪配置。
 
 > [!警告]
 >
 > 始终在沙箱进程退出之前调用 `flush()` — Python 中的 `langsmith.Client().flush()` 或 TypeScript 中的 `await new Client().flush()`。如果没有它，跟踪可能会丢失，因为命令完成时容器会被破坏。
 
-## 错误处理
-
-这两个 SDK 都提供了用于特定错误处理的类型化异常：
+## 错误处理这两个 SDK 都提供了用于特定错误处理的类型化异常：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.sandbox import (

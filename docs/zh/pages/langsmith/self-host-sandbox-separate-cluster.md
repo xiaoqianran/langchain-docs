@@ -12,14 +12,14 @@
 
 > [!注意]
 >
-> 单独的沙盒集群需要 v0.18 预览版中的 LangSmith Helm 图表版本 0.18.0-rc.51 或更高版本，以及 appVersion 与您的 `langsmith` 图表匹配的 `langsmith-sandbox` 图表。早期的图表忽略`sandboxes.external.enabled`并部署嵌入式运行时。要列出运行时图表版本及其应用程序版本，请运行 `helm search repo langchain/langsmith-sandbox --versions --devel`。
+> 单独的沙箱集群需要 v0.18 预览版中的 LangSmith Helm 图表版本 0.18.0-rc.51 或更高版本，以及 appVersion 与您的 `langsmith` 图表匹配的 `langsmith-sandbox` 图表。早期的图表忽略`sandboxes.external.enabled`并部署嵌入式运行时。要列出运行时图表版本及其应用程序版本，请运行 `helm search repo langchain/langsmith-sandbox --versions --devel`。
 
 ## 决定何时使用单独的集群
 
 在以下情况下使用单独的集群：* **您的 LangSmith 集群无法托管沙箱节点**：沙箱运行时需要支持 KVM 的节点和特权 Pod。例如，GKE Autopilot 集群无法运行运行时，因此 Autopilot 上的 LangSmith 安装需要一个单独的 GKE Standard 集群用于沙箱。
 * **您想要隔离沙箱工作负载**：沙箱在特权主机上运行用户代码。单独的集群使这些节点远离运行LangSmith的集群并保存其应用程序机密。运行时仅接收它需要的两个秘密值。
 
-否则，保留默认的嵌入式运行时。然后，Helm 版本会一起安装和升级控制平面和运行时，无需维护集群之间的网络路径。
+否则，保留默认的嵌入式运行时。然后，一个 Helm 版本会一起安装和升级控制平面和运行时，无需维护集群之间的网络路径。
 
 ## 理解拓扑
 
@@ -29,11 +29,11 @@ LangSmith 集群保留沙箱 API 和控制平面：PostgreSQL 中的身份验证
 
 LangSmith集群保存API、放置和沙箱记录。沙箱集群运行主机，保存两个秘密的副本，并到达沙箱存储。将其与 [default architecture](/langsmith/self-host-sandbox-architecture#understand-the-deployment-model) 进行比较，其中 `sandbox-host` 在 LangSmith 集群中运行。
 
-| | LangSmith集群|沙盒集群|
+| | LangSmith集群 |沙盒集群 |
 | - | - | - |
 |头盔释放 | `langsmith`，与 `sandboxes.external.enabled: true` | `langsmith-sandbox`，与 `sandboxHost.enabled: true` |
-|运行| `platform-backend`、`ingest-queue` 以及 LangSmith 的其余部分 | `sandbox-host` 在支持 KVM 的节点上、JuiceFS 格式化程序作业和可选的主机入口 |
-|持有|沙箱记录、回调签名 JWK 和沙箱服务身份验证密钥 |包含这两个值的副本的最小 Secret 以及出口代理 CA |
+|运行 | `platform-backend`、`ingest-queue` 以及 LangSmith 的其余部分 | `sandbox-host` 在支持 KVM 的节点上，JuiceFS 格式化作业和可选的主机入口 |
+|持有 |沙箱记录、回调签名 JWK 和沙箱服务身份验证密钥 |包含这两个值的副本的最小 Secret 以及出口代理 CA |
 
 对于外部运行时，`langsmith` 版本不会渲染 `sandbox-host`、JuiceFS 格式化程序、JuiceFS 配置 Secret 或代理 CA。沙箱集群到达JuiceFS Redis元数据存储和对象存储； LangSmith集群不需要它们。
 
@@ -55,27 +55,27 @@ LangSmith集群保存API、放置和沙箱记录。沙箱集群运行主机，�
 
 ### 每朵云
 
-* **节点**：支持 KVM 的 `linux/amd64` 节点，受污染 `sandbox.langsmith.com/host=true:NoSchedule` 并标记为匹配 `sandboxHost.deployment.nodeSelector`。节点选择器没有默认值，如果没有它，图表将无法渲染。默认的容忍度与上面的污点相匹配；对于其他污点，覆盖`sandboxHost.deployment.tolerations`。节点级要求请参见[Enable Sandboxes prerequisites](/langsmith/enable-self-hosted-sandboxes#prerequisites)和[Node requirements for bare-metal and on-premises clusters](/langsmith/enable-self-hosted-sandboxes#node-requirements-for-bare-metal-and-on-premises-clusters)。
+* **节点**：支持 KVM 的 `linux/amd64` 或 `linux/arm64` 节点，受污染的 `sandbox.langsmith.com/host=true:NoSchedule` 并标记为匹配 `sandboxHost.deployment.nodeSelector`。节点选择器没有默认值，如果没有它，图表将无法渲染。默认的容忍度与上面的污点相匹配；对于其他污点，覆盖`sandboxHost.deployment.tolerations`。节点级要求请参见[Enable Sandboxes prerequisites](/langsmith/enable-self-hosted-sandboxes#prerequisites)和[Node requirements for bare-metal and on-premises clusters](/langsmith/enable-self-hosted-sandboxes#node-requirements-for-bare-metal-and-on-premises-clusters)。要运行多种节点，例如两种架构或两代 CPU，请在运行时图表（0.19.0-rc.2 或更高版本）中的`sandboxHost.pools`下添加主机池，并在`langsmith`版本中设置`sandboxes.guestArchitecture`。池采用[Run Arm64 hosts or host pools](/langsmith/enable-self-hosted-sandboxes#optional-run-arm64-hosts-or-host-pools)中描述的设置，在`sandboxHost`而不是`sandboxes.sandboxHost`下。
 * **JuiceFS 元数据 Redis**：使用 `maxmemory-policy noeviction`。只要其他集群可以访问它，就需要 AUTH、TLS 或 IAM 身份验证。启用沙箱先决条件中的存储后端和存储桶格式适用于 `juicefs.storage` 和 `juicefs.bucket`。
-* **LangSmith主机名**：将`langsmith`版本中的`config.hostname`设置为沙盒集群可以到达的地址。对于外部运行时，图表无法在没有外部运行时、环回或集群内服务地址的情况下呈现。
-* **`config.endpoint`**：将运行时图表的`config.endpoint`设置为`https://<LangSmith hostname>[/<base path>]/api`，外部可访问的LangSmith API，包括`/api`前缀。
-* **私有 CA**：如果私有 CA 签署了 LangSmith API 证书、主机入口证书或 HTTPS 出口代理证书，请将该 CA 添加到运行时图表的 `config.customCa`。* **网络**：打开[Configure the network](#configure-the-network)中的路径。
+* **LangSmith主机名**：将`langsmith`版本中的`config.hostname`设置为沙盒集群可以到达的地址。对于外部运行时，图表无法在没有外部运行时、环回或集群内服务地址的情况下呈现。* **`config.endpoint`**：将运行时图表的`config.endpoint`设置为`https://<LangSmith hostname>[/<base path>]/api`，外部可访问的LangSmith API，包括`/api`前缀。
+* **私有 CA**：如果私有 CA 签署了 LangSmith API 证书、主机入口证书或 HTTPS 出口代理证书，请将该 CA 添加到运行时图表的 `config.customCa`。
+* **网络**：打开[Configure the network](#configure-the-network)中的路径。
 * **Secrets**：在[Create the runtime Secret](#create-the-runtime-secret)中创建Secret。
+
+要将池添加到现有安装，请先升级 `langsmith` 版本，并将 `sandboxes.guestArchitecture` 设置为当前主机的体系结构。然后升级 `langsmith-sandbox`，并等待每个现有主机在新版本上准备就绪，然后再启用池。
 
 如果沙盒集群无法从公共注册表中拉取，请按照[Additional images for Sandboxes](/langsmith/self-host-mirroring-images#additional-images-for-sandboxes)中的说明镜像`sandbox-host`镜像，并将运行时图表中的`images.sandboxHostImage.repository`设置为镜像存储库。将镜像的发布标签保留在镜像中并将 `images.sandboxHostImage.tag` 留空，以便镜像遵循图表的 appVersion。升级图表时，固定标签不会更改。
 
-### 亚马逊 EKS
-
-* **身份**：沙箱集群的 IAM OIDC 提供商，以及信任 `system:serviceaccount:<namespace>:<service-account-name>` 的 IAM 角色。设置`sandboxHost.serviceAccount.name`，使拍摄对象保持稳定。设置`workloadIdentity.provider: aws`和`workloadIdentity.aws.roleArn`。
-* **存储补助**：`arn:aws:s3:::<bucket>/<juicefs.name>/*` 上的 `s3:GetObject`、`s3:PutObject`、`s3:DeleteObject` 和 `s3:AbortMultipartUpload`，以及 `arn:aws:s3:::<bucket>` 上的 `s3:ListBucket`，条件为 `s3:prefix`，与 `<juicefs.name>/*` 类似。仅 JuiceFS 使用的存储桶不需要任何条件。
-* **节点**：暴露KVM的实例类型，例如裸机实例。
+### 亚马逊 EKS* **身份**：沙盒集群的 IAM OIDC 提供商，以及信任 `system:serviceaccount:<namespace>:<service-account-name>` 的 IAM 角色。设置`sandboxHost.serviceAccount.name`，使拍摄对象保持稳定。设置`workloadIdentity.provider: aws`和`workloadIdentity.aws.roleArn`。
+* **存储补助**：`arn:aws:s3:::<bucket>/<juicefs.name>/*` 上的`s3:GetObject`、`s3:PutObject`、`s3:DeleteObject` 和`s3:AbortMultipartUpload`，以及`arn:aws:s3:::<bucket>` 上的`s3:ListBucket`，条件为`s3:prefix`，与`<juicefs.name>/*` 类似。仅 JuiceFS 使用的存储桶不需要任何条件。
+* **节点**：暴露KVM的实例类型，例如裸机实例。对于 Arm64 主机，请使用 Graviton 裸机 (`.metal`) 实例。
 * **缓存**：JuiceFS 缓存默认为根卷上的`/var/cache/juicefs`。在具有本地 NVMe 的实例类型（例如 `m5d.metal`）上，安装驱动器并将 `juicefs.hostMount.cacheDirs` 指向它们。
 
-### 谷歌 Kubernetes 引擎* **集群**：标准集群，非 Autopilot，在 `UBUNTU_CONTAINERD` 上具有节点池和嵌套虚拟化（N2、N1、C3 或 C4）。将节点池的 OAuth 范围设置为`cloud-platform`，以便 IAM 授予决定访问权限。
-* **身份**：设置`workloadIdentity.provider: gcp`。 `sandbox-host` 使用主机网络，图表也在那里运行 JuiceFS 格式化程序，因此两者都以节点池的服务帐户身份进行身份验证，并且不需要 Workload Identity 绑定。将 `juicefsFormatJob.nodeSelector` 留空，以便格式化程序在沙箱节点池上运行。
-* **存储授权**：使用仅 JuiceFS 使用的存储桶，具有统一的存储桶级别访问权限，并在其上授予节点池的服务帐户`roles/storage.objectAdmin`。如果 JuiceFS 必须共享一个存储桶，请开启统一存储桶级别的访问并使用条件`resource.name.startsWith("projects/_/buckets/<bucket>/objects/<juicefs.name>/") || resource.type == "storage.googleapis.com/Bucket"`。仅前缀条件会阻止 JuiceFS 进行的列表调用。第二个子句让沙箱节点列出存储桶中每个对象的名称和元数据。
+### 谷歌 Kubernetes 引擎* **集群**：标准集群，非 Autopilot，在 `UBUNTU_CONTAINERD` 上具有节点池和嵌套虚拟化（N2、N1、C3 或 C4）。 Arm VM 无法使用嵌套虚拟化，因此 GKE 上的沙箱主机仅在 `amd64` 上运行。将节点池的 OAuth 范围设置为`cloud-platform`，以便 IAM 授予决定访问权限。
+* **身份**：设置`workloadIdentity.provider: gcp`。 `sandbox-host` 使用主机网络，图表也在那里运行 JuiceFS 格式化程序，因此两者都以节点池的服务帐户身份进行身份验证，并且不需要工作负载身份绑定。将 `juicefsFormatJob.nodeSelector` 留空，以便格式化程序在沙箱节点池上运行。
+* **存储授权**：使用仅 JuiceFS 使用的存储桶，具有统一的存储桶级别访问权限，并在其上授予节点池的服务帐户`roles/storage.objectAdmin`。如果 JuiceFS 必须共享存储桶，请开启统一存储桶级别访问并使用条件`resource.name.startsWith("projects/_/buckets/<bucket>/objects/<juicefs.name>/") || resource.type == "storage.googleapis.com/Bucket"`。仅前缀条件会阻止 JuiceFS 进行的列表调用。第二个子句让沙箱节点列出存储桶中每个对象的名称和元数据。
 * **Redis**：使用`juicefs.redis.iamAuthProvider: gcp`，使用Memorystore for Redis Cluster，并授予节点池的服务帐户`roles/redis.dbConnectionUser`。
-* **缓存**：将`juicefs.hostMount.cacheDirs`指向节点本地SSD。* **命名空间**：如果沙箱集群与 LangSmith 集群共享 Google Cloud 项目并启用了 Workload Identity，请将运行时安装在LangSmith 以外的命名空间中。 Workload Identity 信任项目中每个集群的命名空间和 ServiceAccount 名称。
+* **缓存**：将`juicefs.hostMount.cacheDirs`指向节点本地SSD。* **命名空间**：如果沙盒集群与 LangSmith 集群共享 Google Cloud 项目并启用了 Workload Identity，请将运行时安装在LangSmith 以外的命名空间中。 Workload Identity 信任项目中每个集群的命名空间和 ServiceAccount 名称。
 
 ### Azure Kubernetes 服务
 
@@ -91,7 +91,7 @@ LangSmith集群保存API、放置和沙箱记录。沙箱集群运行主机，�
 | - | - | - | - |
 | LangSmith `platform-backend` 和 `ingest-queue` 吊舱 |沙盒节点 | TCP `19190` |沙箱放置、生命周期调用、执行、文件和其他沙箱流量 |
 |其他沙盒节点 |沙盒节点 | TCP `19190` |转发的入口请求、沙箱链接和实时迁移流 |
-|主机入口控制器或负载均衡器（启用后） |沙盒节点 | TCP `19190` |通过 [host ingress](#use-the-host-ingress) 到达的请求 |
+|主机入口控制器或负载均衡器（启用后）|沙盒节点 | TCP `19190` |通过 [host ingress](#use-the-host-ingress) 到达的请求 |
 |沙盒节点 | `config.endpoint` |端点的端口，通常为 `443` |主机报告、生命周期回调以及从沙箱内部调用LangSmith API |
 |沙盒节点 | JuiceFS Redis 和对象存储 |商店的端口 |沙箱存储|
 
@@ -125,10 +125,10 @@ flowchart TB
 
 > [!警告]
 >
-> 端口 `19190` 上的流量是纯 HTTP，并携带沙箱命令、文件和凭据。将其保存在您信任的专用网络上。如果集群没有路由专用网络，或者流量将离开您信任的网络，请使用带有 TLS 的 [host ingress](#use-the-host-ingress)。从沙箱节点到`config.endpoint`的路径是此拓扑中的新路径。使用嵌入式运行时，`sandbox-host`通过集群内服务DNS达到LangSmith。使用外部运行时，它通过网络调用`config.endpoint`，因此调用必须传递该地址前面的每个控件：
+> 端口 `19190` 上的流量是纯 HTTP，并携带沙箱命令、文件和凭据。将其保存在您信任的专用网络上。如果集群没有路由专用网络，或者流量将离开您信任的网络，请使用带有 TLS 的 [host ingress](#use-the-host-ingress)。从沙箱节点到`config.endpoint`的路径是此拓扑中的新路径。使用嵌入式运行时，`sandbox-host`通过集群内服务DNS到达LangSmith。使用外部运行时，它通过网络调用`config.endpoint`，因此调用必须传递该地址前面的每个控件：
 
 * **负载均衡器白名单**：如果LangSmith负载均衡器限制源地址，则允许沙箱节点流量来自的地址。对于内部负载均衡器，这通常是沙箱节点的私有地址。对于面向互联网的，通常是沙箱节点使用的 NAT 网关的公共地址。
-* **出口过滤**：如果防火墙过滤沙箱集群的出口，则允许 LangSmith 主机名。
+* **出口过滤**：如果防火墙过滤来自沙箱集群的出口，则允许 LangSmith 主机名。
 * **DNS**：沙箱节点必须解析 LangSmith 主机名。仅在 LangSmith 集群的私有 DNS 中解析的地址不起作用。对于内部负载均衡器，请在安装运行时之前将记录添加到沙盒网络使用的私有 DNS 区域：启动时失败的查找可能会缓存几分钟。
 
 ### 使用主机入口运行时图表可以在`sandbox-host`前面创建一个Ingress。当 LangSmith 集群无法到达沙箱节点 IP 时，或者当纯 HTTP 流量将离开您信任的专用网络时，请使用它。
@@ -162,7 +162,7 @@ TLS 在入口处结束。在沙盒集群内部，从入口到主机以及主机�
 Ingress 仅路由`/internal/SandboxHost/`（主机调用）和`/guest-operation/`（执行、文件、隧道、沙箱链接以及浏览器和服务 URL）。它不路由`/metrics`或`/readyz`；在端口 `19190` 的每个 `sandbox-host` pod 上刮擦并探测它们。在依赖 ingress 之前，请检查：* **客户端**：LangSmith `platform-backend` 和 `ingest-queue` Pod 连接到入口，沙箱主机也连接到入口，沙箱主机拨入沙箱链接。如果入口限制源地址，则允许两者。沙箱主机还必须解析入口主机名并信任其证书。如果私有 CA 对其进行签名，请将 CA 添加到运行时图表的 `customCa` 和`langsmith` 图表的 `config.customCa`。
 * **运行状况检查**：负载均衡器直接检查 `sandbox-host` Pod，许多负载均衡器默认检查 `/` 或 Ingress 路径，返回 `404`。设置健康检查路径为`/readyz`。使用 AWS 负载均衡器控制器，将 `alb.ingress.kubernetes.io/healthcheck-path: /readyz` 和 `alb.ingress.kubernetes.io/target-type: ip` 添加到 `sandboxHost.ingress.annotations`，因为服务是 `ClusterIP`。在 GKE 上，将 `ingressClassName` 留空，设置 `kubernetes.io/ingress.class: gce` 注释，并附加 `BackendConfig` 以及 `healthCheck.requestPath: /readyz` 和 `healthCheck.port: 19190` 到 `sandboxHost.ingress.service.annotations` (`cloud.google.com/backend-config`)。
 * **超时**：LangSmith 等待执行请求最多 310 秒。 Exec 流、隧道、沙箱链接和浏览器会话是长期存在的 WebSocket 或服务器发送的事件连接。将控制器的读取、空闲和后端超时设置为 310 秒以上，如果长时间会话必须保持打开状态，则设置更高。默认值 30 到 60 秒会切断它们。在 GKE 上，将 `timeoutSec` 设置为相同的 `BackendConfig`。* **请求大小**：文件上传通过入口。将控制器的主体大小限制提高到至少您最大的上传速度。在 ingress-nginx 上，设置`nginx.ingress.kubernetes.io/proxy-body-size`，默认为`1m`。
-* **WebSockets**：控制器必须允许 Ingress 路由上的 WebSocket 升级。 Azure 应用程序网关容器仅通过网关 API 支持 WebSocket，因此它无法为此入口提供服务。使用另一个控制器，或禁用 `sandboxHost.ingress` 并使用您自己的服务和网关 API `HTTPRoute` 将两条路径路由到 `sandbox-host` Pod 的端口 `19190`。
+* **WebSockets**：控制器必须允许 Ingress 路由上的 WebSocket 升级。 Azure 应用程序网关容器仅通过网关 API 支持 WebSocket，因此它无法为此入口提供服务。使用另一个控制器，或者禁用 `sandboxHost.ingress` 并使用您自己的服务和网关 API `HTTPRoute` 将两条路径路由到 `sandbox-host` Pod 的端口 `19190`。
 
 ## 创建运行时 Secret
 
@@ -171,12 +171,12 @@ Ingress 仅路由`/internal/SandboxHost/`（主机调用）和`/guest-operation/
 * **沙箱服务身份验证秘密**：对控制平面和沙箱主机之间的调用进行签名。将其存储在`sandbox_service_auth_secret`下，或`serviceAuth.secretKey`命名的密钥下。
 * **回调签名 JWK**：签署沙箱回调的 Ed25519 私有 JWK。将其存储在`sandbox_callback_signing_jwk`下，或`config.callbackSigningJwkSecretKey`命名的密钥下。
 
-两个值必须等于控制平面的值。在LangSmith应用程序Secret中找到它们：|价值|与图表管理的秘密|与 `config.existingSecretName` |
+两个值必须等于控制平面的值。在 LangSmith​​ 应用程序 Secret 中找到它们：|价值|与图表管理的秘密|与 `config.existingSecretName` |
 | - | - | - |
-|服务授权秘密 |钥匙`sandbox_service_auth_secret`，从`sandboxes.serviceAuth.secret`设置 | `sandboxes.serviceAuth.secretKey`命名的钥匙 |
+|服务授权秘密 |钥匙`sandbox_service_auth_secret`，从`sandboxes.serviceAuth.secret`开始设置 | `sandboxes.serviceAuth.secretKey`命名的钥匙 |
 |回调签名JWK |钥匙`sandbox_callback_signing_jwk`，从`sandboxes.callbackSigningJwk`开始设置 |钥匙`sandbox_callback_signing_jwk`|
 
-使用外部运行时，`langsmith` 版本的 Helm 安装说明会打印您的配置的键名称。
+使用外部运行时，`langsmith` 版本的 Helm 安装说明会打印配置的键名称。
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 apiVersion: v1
@@ -196,9 +196,9 @@ stringData:
 >
 > 仅复制这两个值。切勿将整个LangSmith应用程序 Secret 复制到沙箱集群中。
 
-服务验证秘密必须是它自己的随机值。不要重用 `api_key_salt`：该值还会加盐 LangSmith API 密钥并签署其他 LangSmith 服务调用，因此它不得离开 LangSmith 集群。使用外部运行时，如果没有专用值，`langsmith` 图表将拒绝渲染。生成一个，例如使用`openssl rand -hex 32`，并将其设置在控制平面上：
+服务验证秘密必须是它自己的随机值。不要重复使用 `api_key_salt`：该值还会加盐 LangSmith API 密钥并签署其他 LangSmith 服务调用，因此它不得离开 LangSmith 集群。使用外部运行时，如果没有专用值，`langsmith` 图表将拒绝渲染。生成一个，例如使用`openssl rand -hex 32`，并将其设置在控制平面上：
 
-* **图表管理的秘密**：设置`sandboxes.serviceAuth.secret`。它必须与`config.apiKeySalt`不同。
+* **图表管理的秘密**：设置`sandboxes.serviceAuth.secret`。它必须与 `config.apiKeySalt` 不同。
 * **`config.existingSecretName`**：将具有新值的密钥添加到您的 Secret 中，并将其命名为 `sandboxes.serviceAuth.secretKey`。不要更改 `api_key_salt` 本身的值：这会使每个现有的 API 密钥失效。要更改正在运行的安装的 service-auth 值，请按照 [Rotate the service-auth secret](#rotate-the-service-auth-secret) 操作。
 
 ### 生成回调签名 JWK
@@ -363,7 +363,7 @@ kubectl --context <sandbox-context> apply -f langsmith-sandbox-runtime-secret.ya
 >       sandbox.langsmith.com/host: "true"
 > ```
 
-将 `images.sandboxHostImage.tag` 留空。然后，图表运行其 appVersion 的 `sandbox-host` 映像，即与其配对的 LangSmith 版本。
+将 `images.sandboxHostImage.tag` 留空。然后，图表为其 appVersion 运行 `sandbox-host` 映像，即与之配对的 LangSmith 版本。
 
 **4.安装运行时图表**
 
@@ -416,47 +416,57 @@ kubectl --context <sandbox-context> -n langsmith-sandbox rollout status deployme
 kubectl --context <sandbox-context> -n langsmith-sandbox get pods
 ```
 
-然后在[Verify the installation](/langsmith/enable-self-hosted-sandboxes#verify-the-installation)中运行沙箱冒烟测试。如果创建沙箱失败并显示`NoSandboxHostsAvailable`，则控制平面没有就绪的主机。检查沙箱节点是否到达主机用来注册的`config.endpoint`，以及[Configure the network](#configure-the-network)中的其他路径。
+启用主机池后，对每个池的部署运行相同的 `rollout status` 检查，`langsmith-sandbox-sandbox-host-<pool>`。要检查每个配置的架构，请使用该架构创建一个沙箱并在其中运行`uname -m`，这会在`amd64`主机上打印`x86_64`，在`arm64`主机上打印`aarch64`。例如，使用 LangSmith CLI `v0.7.1` 或更高版本：
 
-当两个版本持有不同的服务身份验证密钥时，会出现相同的错误：LangSmith，并且沙箱主机会拒绝彼此的调用。通过校验和比较两个值，而不打印它们：
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+langsmith sandbox create smoke-arm64 --architecture arm64
+langsmith sandbox exec smoke-arm64 -- uname -m
+langsmith sandbox delete smoke-arm64
+```
+
+从LangSmith应用程序版本0.19.7rc1开始，沙箱的`architecture`字段也会在`langsmith sandbox get`和API响应中报告它。详情请参见[Choose a CPU architecture](/langsmith/sandbox-sdk#choose-a-cpu-architecture)。
+
+然后在[Verify the installation](/langsmith/enable-self-hosted-sandboxes#verify-the-installation)中运行沙箱冒烟测试。如果创建沙箱失败并显示`NoSandboxHostsAvailable`，则控制平面没有就绪的主机。检查沙盒节点是否到达主机用来注册的`config.endpoint`，以及[Configure the network](#configure-the-network)中的其他路径。当两个版本持有不同的服务身份验证密钥时，会出现相同的错误：LangSmith，并且沙箱主机会拒绝彼此的调用。通过校验和比较两个值，而不打印它们：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl --context <langsmith-context> -n <langsmith-namespace> get secret <langsmith-app-secret> \
   -o jsonpath='{.data.<service-auth-key>}' | base64 -d | openssl dgst -sha256
 kubectl --context <sandbox-context> -n langsmith-sandbox get secret langsmith-sandbox-runtime \
   -o jsonpath='{.data.sandbox_service_auth_secret}' | base64 -d | openssl dgst -sha256
-````<langsmith-app-secret>` 是图表管理的 Secret（`langsmith-secrets` 对于名为 `langsmith` 的版本）或您的 `config.existingSecretName`，`<service-auth-key>` 是 `sandbox_service_auth_secret` 或 `sandboxes.serviceAuth.secretKey` 命名的密钥。两个校验和必须匹配。更正某个值后，请重新启动在该侧读取该值的 Deployments（如[Rotate the service-auth secret](#rotate-the-service-auth-secret) 中列出），因为当 Secret 数据更改时 Kubernetes 不会重新启动 Pod。之前的秘密设置仅涵盖计划的[rotation](#rotate-the-service-auth-secret)，而不是偏离的值。
+```
+
+`<langsmith-app-secret>` 是图表管理的 Secret（`langsmith-secrets` 对于名为 `langsmith` 的版本）或您的 `config.existingSecretName`，`<service-auth-key>` 是 `sandbox_service_auth_secret` 或 `sandboxes.serviceAuth.secretKey` 命名的密钥。两个校验和必须匹配。更正某个值后，请重新启动在该侧读取该值的 Deployments（如[Rotate the service-auth secret](#rotate-the-service-auth-secret) 中列出），因为当 Secret 数据发生更改时 Kubernetes 不会重新启动 Pod。之前的秘密设置仅涵盖计划的[rotation](#rotate-the-service-auth-secret)，而不是偏离的值。
 
 ## 每次安装运行一个运行时
 
 对于每个 LangSmith 安装，仅运行一个 `langsmith-sandbox` 版本，并且仅当 `langsmith` 版本设置 `sandboxes.external.enabled: true` 时。不支持在同一安装的多个集群中运行沙箱。
 
-LangSmith 一次接受来自一个沙箱运行时的主机报告，将 `langsmith` 版本的嵌入式运行时计为 1。当一个运行时报告时，LangSmith拒绝任何其他运行时：被拒绝的运行时的主机永远不会加入主机池，并且接受的运行时的沙箱继续运行。被拒绝的运行时出现在三个地方：* 它选出的`sandbox-host` Pod 在第一次拒绝报告后约 30 秒变为未就绪，并保持未就绪状态。在第一秒内完成的 `helm install --wait` 或 `kubectl rollout status` 仍然可以报告成功，因此请在一分钟后再次检查 pod。
-* 其`sandbox-host`日志重复`the platform refused this sandbox runtime because another runtime already reports to the same LangSmith install`，错误代码为`sandbox_runtime_conflict`，每15秒一次。
+LangSmith 一次接受来自一个沙箱运行时的主机报告，将 `langsmith` 版本的嵌入式运行时计为 1。当一个运行时报告时，LangSmith拒绝任何其他运行时：被拒绝的运行时的主机永远不会加入主机池，并且接受的运行时的沙箱继续运行。被拒绝的运行时出现在三个地方：* 它选出的`sandbox-host` Pod 在第一次拒绝报告后约 30 秒变为未就绪，并保持未就绪状态。在前几秒内完成的 `helm install --wait` 或 `kubectl rollout status` 仍然可以报告成功，因此请在一分钟后再次检查 pod。
+* 其 `sandbox-host` 日志重复 `the platform refused this sandbox runtime because another runtime already reports to the same LangSmith install`，错误代码为 `sandbox_runtime_conflict`，每 15 秒一次。
 * LangSmith 记录 `refused host report from a second sandbox runtime`，包含接受和拒绝运行时的实例 ID。
 
-删除额外的运行时间。一旦接受的运行时在 6 分钟内没有发送报告，LangSmith 就会接受不同的运行时，因此在重新安装或移动到另一个集群后，新的运行时在其主机加入之前最多可以等待 6 分钟。它自行继续。
+删除额外的运行时间。一旦接受的运行时在 6 分钟内没有发送报告，LangSmith 就会接受不同的运行时，因此在重新安装或移动到另一个集群后，新的运行时最多可以等待 6 分钟，然后其主机才会加入。它自行继续。
 
 仅在首次安装沙箱时设置`sandboxes.clusterName`。稍后重命名会隐藏现有沙箱、[private registries](/langsmith/sandbox-snapshots#private-registries) 和主机记录。
 
 ## 注意版本不匹配
 
-LangSmith 将其自己的版本与其沙箱托管报告的版本进行比较。当它们分开时，它会在 LangSmith UI 侧边栏中的 **通知** 下警告 [Organization Admins](/langsmith/rbac#organization-admin) 和 [Organization Operators](/langsmith/rbac#organization-operator)：|警告|当它出现时 |
+LangSmith 将其自己的版本与其沙箱托管报告的版本进行比较。当它们分开时，它会在 LangSmith UI 侧边栏中的 **通知** 下发出警告 [Organization Admins](/langsmith/rbac#organization-admin) 和 [Organization Operators](/langsmith/rbac#organization-operator)：|警告|当它出现时 |
 | - | - |
 |沙盒运行时落后于LangSmith |在 LangSmith 首次运行新版本 72 小时后，主机仍在运行旧版本。当主机落后两个或多个次要版本时，它会立即显示为错误。未报告发布计数落后的主机。 |
-|沙箱运行时比LangSmith更新 |主机已运行比 LangSmith 更新的版本超过 30 分钟。当该版本是较新的次要版本时，它会显示为错误。 |
+|沙箱运行时比 LangSmith 新 |主机已运行比 LangSmith 更新的版本超过 30 分钟。当该版本是较新的次要版本时，它会显示为错误。 |
 |沙箱主机推出不完整 |一些主机运行 LangSmith 的版本，但其他主机在 LangSmith 第一次运行较新版本 72 小时后仍然运行旧版本，或者当它们落后两个或更多次要版本时立即运行。如果部署没有进展，请参阅[Diagnose a stalled rollout](/langsmith/self-host-sandbox-operations#diagnose-a-stalled-rollout)。 |
 |沙盒主机停止报告 |以前有主机报告过，但现在没有报告。 |除了 **沙盒主机停止报告** 之外，在 LangSmith 转移到新版本后的前 15 分钟内不会出现任何警告，而其自身的推出也已完成。每个警告都会指定要安装的版本。要采取行动，请将 [upgrade](/langsmith/self-host-upgrades#upgrade-separate-sandbox-clusters) `langsmith-sandbox` 版本发布到与您的 `langsmith` 版本配对的图表，或者在主机较新时发布 `langsmith` 版本。忽略警告会将其隐藏 24 小时，或直到版本发生更改。
 
 ## 将现有安装移动到单独的集群
 
-要将安装从嵌入式运行时移动到单独的集群，请先切换 `langsmith` 版本，然后针对相同的 JuiceFS 元数据存储和存储桶安装运行时。按照相反的顺序，LangSmith​​[refuses the new runtime](#run-one-runtime-per-installation)，而嵌入式仍然报告。两个步骤之间沙箱不可用。此后，现有的沙箱和快照将继续工作。
+要将安装从嵌入式运行时移动到单独的集群，请先切换`langsmith`版本，然后针对相同的 JuiceFS 元数据存储和存储桶安装运行时。按照相反的顺序，LangSmith[refuses the new runtime](#run-one-runtime-per-installation)，而嵌入式仍然报告。两个步骤之间沙箱不可用。此后，现有的沙箱和快照将继续工作。
 
-**1.准备沙箱集群**遇见[requirements](#check-the-requirements)并打开[network paths](#configure-the-network)。沙箱集群必须到达现有的 JuiceFS Redis 和存储桶，并拥有它们的存储授权。使用专用的服务身份验证密钥和控制平面当前使用的回调签名 JWK 创建 [runtime Secret](#create-the-runtime-secret)。如果控制平面仍然使用`api_key_salt`作为其服务身份验证密钥，则生成一个新值。如果它已经使用了专用值，请保留该值。
+**1.准备沙箱集群**遇见[requirements](#check-the-requirements)并打开[network paths](#configure-the-network)。沙盒集群必须到达现有的 JuiceFS Redis 和存储桶，并拥有它们的存储授权。使用专用的服务身份验证密钥和控制平面当前使用的回调签名 JWK 创建 [runtime Secret](#create-the-runtime-secret)。如果控制平面仍然使用`api_key_salt`作为其服务身份验证密钥，则生成一个新值。如果它已经使用了专用值，请保留该值。
 
 **2.复制代理 CA**
 
-从保存的内存恢复的沙箱继续信任它们开始时使用的出口代理 CA。为了让身份验证代理凭据注入继续为它们工作，请使用相同的 CA 运行新的运行时。将代理 CA Secret（默认为`smithbox-proxy-ca`，密钥为`tls.crt`和`tls.key`）复制到沙箱命名空间中，并在运行时值中设置`proxyCa.mode: existingSecret`和`proxyCa.existingSecretName`。在下一步之前复制它，这将删除 `langsmith` 图表生成的 CA Secret：
+从保存的内存恢复的沙箱继续信任它们开始时使用的出口代理 CA。为了使身份验证代理凭据注入继续为它们工作，请使用相同的 CA 运行新的运行时。将代理 CA Secret（默认为`smithbox-proxy-ca`，密钥为`tls.crt`和`tls.key`）复制到沙箱命名空间中，并在运行时值中设置`proxyCa.mode: existingSecret`和`proxyCa.existingSecretName`。在下一步之前复制它，这将删除 `langsmith` 图表生成的 CA Secret：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl --context <langsmith-context> -n <langsmith-namespace> get secret smithbox-proxy-ca -o json \
@@ -464,18 +474,18 @@ kubectl --context <langsmith-context> -n <langsmith-namespace> get secret smithb
   | kubectl --context <sandbox-context> apply -f -
 ```
 
-**3.切换LangSmith版本**设置 `sandboxes.external.enabled: true`，设置与运行时 Secret 中相同的专用服务身份验证密钥（`sandboxes.serviceAuth.secret`，或在 `sandboxes.serviceAuth.secretKey` 中命名的密钥），然后升级 `langsmith` 版本。保持`sandboxes.clusterName`不变。该版本删除了嵌入式 `sandbox-host` 部署，并且每个主机在关闭时都会挂起其沙箱。耗尽主机首先尝试将每个正在运行的 Sandbox 实时迁移到另一个准备就绪的主机，但在此步骤中没有其他主机准备就绪，因此每个正在运行的 Sandbox 都会暂停。等到旧主机 Pod 消失：
+**3.切换LangSmith版本**设置 `sandboxes.external.enabled: true`，设置与运行时 Secret 中相同的专用服务身份验证密钥（`sandboxes.serviceAuth.secret`，或在 `sandboxes.serviceAuth.secretKey` 中命名的密钥），然后升级 `langsmith` 版本。保持`sandboxes.clusterName`不变。该版本删除了嵌入式 `sandbox-host` 部署，并且每个主机在关闭时都会暂停其沙箱。耗尽主机首先尝试将每个正在运行的 Sandbox 实时迁移到另一个准备就绪的主机，但在此步骤中没有其他主机准备就绪，因此每个正在运行的 Sandbox 都会暂停。等到旧主机 Pod 消失：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl --context <langsmith-context> -n <langsmith-namespace> wait --for=delete pod \
   -l app.kubernetes.io/component=langsmith-sandbox-host --timeout=15m
 ```
 
-该标签采用版本名称`langsmith`。使用比主机的 `terminationGracePeriodSeconds` 更长的超时。
+标签采用版本名称`langsmith`。使用比主机的 `terminationGracePeriodSeconds` 更长的超时。
 
 **4.安装运行时**
 
-按照 [Install with Helm](#install-with-helm) 的方式安装 `langsmith-sandbox`，其中 `juicefs` 设置指向与之前相同的元数据 Redis URL、存储桶和 `juicefs.name`。 LangSmith 在嵌入式主机停止报告后约 6 分钟接受新的运行时。在此之前，它拒绝新的运行时，并且新主机在启动后不久就变得未准备好，即使 `helm --wait` 已经返回。等到主机准备好，然后[verify the installation](#verify-the-installation)。当用户或 API 操作启动或唤醒已停止的沙箱时，它们会在新主机上重新启动。之后LangSmith集群的KVM节点池不再运行`sandbox-host`。当您不再需要它时，请将其连同 `sandboxes.juicefs.existingSecretName` 中命名的 JuiceFS 配置 Secret（如果您已创建）一起删除。
+按照 [Install with Helm](#install-with-helm) 的方式安装 `langsmith-sandbox`，其中 `juicefs` 设置指向与之前相同的元数据 Redis URL、存储桶和 `juicefs.name`。 LangSmith 在嵌入式主机停止报告后约 6 分钟接受新的运行时。在此之前，它会拒绝新的运行时，并且新主机在启动后不久就会变得未准备好，即使 `helm --wait` 已经返回。等到主人准备好，然后[verify the installation](#verify-the-installation)。当用户或 API 操作启动或唤醒已停止的沙箱时，它们会在新主机上重新启动。此后，LangSmith集群的KVM节点池不再运行`sandbox-host`。当您不再需要它时，请将其连同 `sandboxes.juicefs.existingSecretName` 中命名的 JuiceFS 配置 Secret（如果您已创建）一起删除。
 
 ## 轮换 service-auth 密钥
 
@@ -485,7 +495,7 @@ kubectl --context <langsmith-context> -n <langsmith-namespace> wait --for=delete
 2. 在双方上，将新值设置为当前值，将旧值设置为以前的秘密。如果您就地编辑现有 Secret，此步骤不会更改图表值，因此请重新启动读取 Secret 的部署，而不是应用版本。
 3. 两边去掉之前的秘密。对于现有 Secret，首先取消设置先前的密钥设置并应用版本，然后从 Secret 中删除该密钥：引用已删除密钥的 Pod 无法启动。
 
-对于嵌入式运行时，每个步骤仅适用于 `langsmith` 版本。当现有 Secret 中的数据发生变化时，Kubernetes 不会重新启动 Pod。就地编辑 Secret 后，重新启动读取它的 Deployment，例如使用 `kubectl rollout restart`。在LangSmith集群中，`<release>-backend`、`<release>-platform-backend`、`<release>-queue`和`<release>-ingest-queue`读取service-auth密钥；在沙盒集群中，`<runtime release>-sandbox-host` 可以。重新启动 `sandbox-host` 会暂停其沙箱，就像滚动升级一样。推出完成后，创建沙盒可能会失败并出现 `No sandbox hosts are available. Retry shortly.` 几秒钟，直到新主机向 LangSmith 报告。
+对于嵌入式运行时，每个步骤仅适用于 `langsmith` 版本。当现有 Secret 中的数据发生变化时，Kubernetes 不会重新启动 Pod。就地编辑 Secret 后，重新启动读取它的 Deployments，例如使用 `kubectl rollout restart`。在LangSmith集群中，`<release>-backend`、`<release>-platform-backend`、`<release>-queue`和`<release>-ingest-queue`读取service-auth密钥；在沙盒集群中，`<runtime release>-sandbox-host` 可以。重新启动 `sandbox-host` 会暂停其沙盒，就像滚动升级一样。推出完成后，创建沙盒可能会失败并出现 `No sandbox hosts are available. Retry shortly.` 几秒钟，直到新主机向 LangSmith 报告。
 
 回调签名 JWK 没有 previous-key 设置。保持稳定：在正在运行的安装上更改它会使回调失败，直到双方都使用新值。
 

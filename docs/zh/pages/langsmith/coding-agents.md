@@ -6,7 +6,7 @@
 
 跟踪您团队的编码代理的成本并将支出链接到他们打开的 GitHub 或 GitLab 拉取请求。
 
-发送来自团队编码代理（例如 Claude Code、Codex 和 Cursor）的跟踪，以了解每个编码代理的成本。连接 GitHub 或 GitLab 将每个[thread](/langsmith/threads)链接到它打开的拉取请求，这样您就可以看到每个拉取请求背后的支出。当图表显示拉取请求或用户的支出非常突出时，请打开该支出背后的线程以查看编码代理做了什么。
+发送来自团队编码代理（例如 Claude Code、Codex 和 Cursor）的跟踪，以了解每个编码代理的成本。连接 GitHub 或 GitLab，将每个 [thread](/langsmith/threads) 链接到它打开的拉取请求，这样您就可以看到每个拉取请求背后的支出。当图表显示拉取请求或用户的支出非常突出时，请打开该支出背后的线程以查看编码代理做了什么。
 
 > [!注意]
 >
@@ -33,10 +33,11 @@
 |克劳德·代码 | [Install the plugin](/langsmith/trace-claude-code#install-the-plugin) |
 | OpenAI 法典 | [Install the plugin](/langsmith/trace-with-codex#install-the-plugin) |
 |光标| [Install the plugin](/langsmith/trace-with-cursor#install-the-plugin) |
+|德文 | [Install the plugin](/langsmith/trace-with-devin#install-the-plugin) |
 | GitHub 副驾驶 | [Configure tracing](/langsmith/trace-with-vscode-copilot#configure-tracing) |
 | Deep Agents 代码 | [Trace with LangSmith](/oss/deepagents/code/quickstart#trace-with-langsmith) |
 
-要跟踪每个工程师的会话，管理员可以使用移动设备管理 (MDM) 工具安装 Claude Code、Codex 和 Cursor 插件，并锁定跟踪所在的代理和工作区。有关托管文件和您可以锁定的设置，请参阅 [Claude Code](/langsmith/trace-claude-code#lock-settings)、[Codex](/langsmith/trace-with-codex#lock-settings) 和 [Cursor](/langsmith/trace-with-cursor#lock-settings) 的锁定设置。
+要跟踪每个工程师的会话，管理员可以使用移动设备管理 (MDM) 工具安装 Claude Code、Codex 和 Cursor 插件，并锁定跟踪所在的代理和工作区。有关托管文件和可以锁定的设置，请参阅 [Claude Code](/langsmith/trace-claude-code#lock-settings)、[Codex](/langsmith/trace-with-codex#lock-settings) 和 [Cursor](/langsmith/trace-with-cursor#lock-settings) 的锁定设置。
 
 ### 连接 GitHub 或 GitLab拉取请求跟踪使用与 [LangSmith Engine](/langsmith/engine) 相同的 GitHub 和 GitLab 连接。要连接帐户，您需要更新所有代理环境的权限。每个提供商都会添加自己的要求：
 
@@ -78,15 +79,16 @@
 
 到目前为止，每个新回合都会发送对话，因此长线程每回合的成本更高。如果您要求工程师更频繁地启动新线程，请使用**按会话长度计算的成本**来检查长线程是否变得不那么常见。
 
-### 比较模型
+### 比较型号
 
-当您的团队切换模型时，按模型对一段时间内的成本进行分组，以比较前后的支出。检查同一时间范围内“合并时间”卡上的合并率，以查看拉取请求是否仍会被合并。
+当您的团队切换模型时，请按模型对一段时间内的成本进行分组，以比较前后的支出。检查同一时间范围内“合并时间”卡上的合并率，以查看拉取请求是否仍会被合并。
 
 ## 另请参阅
 
 * [Trace Claude Code sessions](/langsmith/trace-claude-code)
 * [Trace OpenAI Codex](/langsmith/trace-with-codex)
 * [Trace Cursor](/langsmith/trace-with-cursor)
+* [Trace Devin sessions](/langsmith/trace-with-devin)
 * [Trace GitHub Copilot](/langsmith/trace-with-vscode-copilot)
 * [Trace Deep Agents Code](/oss/deepagents/code/quickstart#trace-with-langsmith)
 * [Route coding agents through the LLM Gateway](/langsmith/llm-gateway-coding-agents)

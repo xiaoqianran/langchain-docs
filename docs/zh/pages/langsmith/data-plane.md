@@ -19,7 +19,7 @@
 
 数据平面侦听器应用程序定期调用 [control plane APIs](/langsmith/control-plane#control-plane-api) 来：
 
-* 确定是否应创建新的部署。
+* 确定是否应创建新部署。
 * 确定是否应更新现有部署（即新修订版）。
 * 确定是否应删除现有部署。
 
@@ -49,9 +49,9 @@
 
 在自托管数据平面上，自动缩放取决于安装的操作员版本和配置。当前算子使用CPU进行HPA缩放。启用 KEDA 后，单独的队列工作线程还可以根据需要更多副本的指标在挂起和运行的[runs](/langsmith/runs)上进行扩展。两条路径均不使用内存作为缩放触发器。
 
-CPU 目标是 CPU 限制的 50%：`queue_cpu_limit` 对于队列工作线程，`cpu_limit` 对于 API 服务器。 CPU 请求不会影响目标。例如，`queue_cpu: 0.3` 和 `queue_cpu_limit: 1.8` 为队列工作人员提供了每个 pod 900m 的目标。 KEDA 积压目标是每个工作人员已配置作业的 75%，向下舍入至少为 1。
+默认情况下，CPU 目标是 CPU 限制的 50%：对于队列工作线程为 `queue_cpu_limit`，对于 API 服务器为 `cpu_limit`。使用 [autoscaling overrides](/langsmith/self-hosted-autoscaling-overrides)，您可以更改该百分比或禁用 CPU 触发器。当容器没有 CPU 限制时，该百分比将应用于其 CPU 请求。使用默认百分比，`queue_cpu: 0.3`和`queue_cpu_limit: 1.8`为队列工作人员提供每个 Pod 900m 的目标。 KEDA 积压目标是每个工作人员已配置作业的 75%，向下舍入至少为 1。要降低 CPU 请求而不更改部署扩展时间，请在 `resource_spec` 中发送请求和限制。除非您明确禁用 CPU 限制，否则忽略它默认为请求的 2 倍，因此降低请求也会降低扩展目标。参见[Resource spec](/langsmith/api-ref-control-plane#resource-spec)。
 
-要降低 CPU 请求而不更改部署扩展时间，请在 `resource_spec` 中发送请求和限制。如果忽略限制，则默认为请求的 2 倍，因此降低请求也会降低扩展目标。参见[Resource spec](/langsmith/api-ref-control-plane#resource-spec)。缩小行为取决于自动缩放器和运算符版本。有关自托管配置的详细信息，请参阅[Configure Agent Server for scale](/langsmith/agent-server-scale)。
+缩小行为取决于自动缩放器和运算符版本。有关自托管配置的详细信息，请参阅[Configure Agent Server for scale](/langsmith/agent-server-scale)。
 
 ### MongoDB 检查点
 
@@ -71,9 +71,9 @@ CPU 目标是 CPU 限制的 50%：`queue_cpu_limit` 对于队列工作线程，`
 | - | - | - |
 |需要跟踪LangSmith SaaS。 |可选禁用跟踪或跟踪LangSmith SaaS。 |可选禁用跟踪，跟踪到LangSmith SaaS，或跟踪到自托管LangSmith。 |
 
-### 遥测
+### 遥测代理服务器会自动配置为报告遥测元数据以用于计费目的。有关每个部署选项的详细信息，请参阅下表。
 
-代理服务器会自动配置为报告遥测元数据以用于计费目的。有关每个部署选项的详细信息，请参阅下表。|云|混合动力|自托管 |
+|云|混合动力|自托管 |
 | - | - | - |
 |遥测数据发送至LangSmith SaaS。 |遥测数据发送至LangSmith SaaS。 |自我报告气隙许可证密钥的使用情况（审核）。遥测数据发送至 LangSmith SaaS 以获取 LangSmith 许可证密钥。 |
 

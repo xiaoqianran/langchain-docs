@@ -10,9 +10,9 @@
 
 ## 许可名单涵盖的内容
 
-允许列表适用于对代理服务器 URL 的每个请求，包括其自定义域（如果有）。它匹配到达LangSmith的连接地址。 LangSmith 忽略 `X-Forwarded-For` 标头，因此代理、VPN 或 NAT 网关后面的客户端必须获得其公共出口地址的允许。
+允许列表适用于对代理服务器 URL 的每个请求，包括其 [custom domain](/langsmith/agent-server-custom-domain)（如果有）。它匹配到达LangSmith的连接地址。 LangSmith 忽略 `X-Forwarded-For` 标头，因此代理、VPN 或 NAT 网关后面的客户端必须获得其公共出口地址的允许。
 
-LangSmith自身的服务，例如部署健康检查，始终可以到达Agent Server。这些 LangSmith 地址由所有 LangSmith 组织共享，因此白名单无法区分您组织的 LangSmith 流量与其他组织的流量。允许名单不会取代身份验证。在代理服务器上保持[authentication](/langsmith/auth)启用。> [!警告]
+LangSmith自身的服务，例如部署健康检查，始终可以到达Agent Server。这些 LangSmith 地址由所有 LangSmith 组织共享，因此许可名单无法区分您组织的 LangSmith 流量与其他组织的流量。允许名单不会取代身份验证。在代理服务器上保持[authentication](/langsmith/auth)启用。> [!警告]
 >
 > [Studio](/langsmith/studio) 从浏览器连接到代理服务器。要将 Studio 与具有白名单的代理服务器结合使用，请允许浏览器连接的地址。来自其他地址的请求在 Studio 中失败，并出现网络或 CORS 错误。
 

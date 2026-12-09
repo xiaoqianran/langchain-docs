@@ -34,7 +34,7 @@ pip install "harbor[langsmith]"
 
 ### 验证
 
-Harbor 使用您的 LangSmith 凭证进行身份验证。设置 API 密钥以及该密钥所属的端点：
+Harbor 使用您的 LangSmith 凭证进行身份验证。设置API密钥和该密钥所属的端点：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 export LANGSMITH_API_KEY="<LANGSMITH_API_KEY>"
@@ -66,7 +66,7 @@ harbor run -d "terminal-bench@2.0" \
 
 ## LangSmith 评价LangSmith插件将每个Harbor作业记录到LangSmith，因此您可以在数据集和实验下查看和比较结果。该插件适用于任何 Harbor 代理，而不仅仅是 Deep Agents。使用`--plugin langsmith`启用它。 [Quickstart](#quickstart)展示了基本的调用，本节介绍了插件记录的内容以及如何配置它。
 
-选择一个可追踪到 LangSmith 的代理，以在实验过程中捕获完整的代理追踪。如果代理没有跟踪到LangSmith，插件仍然会创建数据集和带有结果和反馈的实验，而无需代理跟踪。
+选择一个可追踪到 LangSmith 的代理，以在实验过程中捕获完整的代理跟踪。如果代理没有跟踪到LangSmith，插件仍然会创建数据集和带有结果和反馈的实验，而无需代理跟踪。
 
 当您需要消除歧义时，传递完整的导入路径而不是简短的插件名称：
 
@@ -278,7 +278,7 @@ harbor run -d "<org/name>" \
 
 ## 另请参阅
 
-* [Evaluate Managed Deep Agents](/langsmith/python/managed-deep-agents-evals)
+* [Evaluate LangSmith Managed Agents](/langsmith/python/managed-agents-evals)
 * [Deep Agents documentation](/oss/python/deepagents/overview)
 * [Datasets & Experiments](/langsmith/manage-datasets)
 * [Analyze an experiment](/langsmith/analyze-an-experiment)

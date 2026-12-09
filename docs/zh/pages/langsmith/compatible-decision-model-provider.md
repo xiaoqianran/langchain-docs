@@ -6,7 +6,7 @@
 
 将 LangSmith 决策模型评估器指向任何实现 OpenAI Decisions API 或 TypeSafe System One API 的服务器，例如 OpenRouter 或自托管模型。
 
-兼容端点是保存的[model configuration](/langsmith/model-configurations)，它将决策模型评估器的请求发送到您选择的服务器。使用兼容的端点，您可以通过其他提供程序（例如 OpenRouter）调用决策模型，或调用您自己托管的决策模型。 LangSmith支持两种：
+兼容端点将决策模型评估器的请求发送到您选择的服务器。使用兼容的端点，您可以通过其他提供程序（例如 OpenRouter）调用决策模型，或调用您自己托管的决策模型。 LangSmith支持两种：
 
 * **OpenAI-决策兼容端点**：使用服务器服务的任何模型名称来调用实现 [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) 的任何服务器。
 * **TypeSafe 兼容端点**：调用任何实现 [TypeSafe System One API](https://docs.typesafe.ai) 的服务器。
@@ -28,16 +28,16 @@
 
 ## 在评估器中使用端点
 
-仅当您将端点保存为模型配置后，评估器才能使用兼容端点。
+您可以直接在评估器上设置兼容端点。您还可以将 TypeSafe 兼容端点保存为 [model configuration](/langsmith/model-configurations) 以在其他评估器中重用它。 OpenAI-与决策兼容的端点无法保存为模型配置，因此它们不会出现**另存为预设**。
 
-要在评估器中使用兼容端点：
-
-1. 添加服务器的 API 密钥作为工作区密钥。 [Open the workspace secrets page](/langsmith/workspace-secrets#open-the-secrets-page)，点击**+ Secret**，选择**自定义**，输入自己的Secret名称。要使用默认名称，请选择 **OpenAI** 或 **TypeSafe**。
+要在评估器中使用兼容端点：1. 添加服务器的 API 密钥作为工作区密钥。 [Open the workspace secrets page](/langsmith/workspace-secrets#open-the-secrets-page)，点击**+ Secret**，选择**自定义**，输入自己的Secret名称。要使用默认名称，请选择 **OpenAI** 或 **TypeSafe**。
 2. 在评估器中的 **提示和模型** 下，打开 **模型配置**。
 3. 对于 **Provider**，选择 **OpenAI Decisions Compatible Endpoint** 或 **TypeSafe Compatible Endpoint**。两者都出现在**其他**下。
 4. 输入**型号**、**API 密钥名称**和**基本 URL**。
-5. 单击**另存为预设**并命名配置。
-6. 选择保存的配置作为评估器的模型。当评估器运行时，它会使用存储在 **API 密钥名称** 中输入的密钥中的 API 密钥来调用端点。接下来，添加问题并保存评估器，如[How to define a decision model evaluator](/langsmith/decision-model-evaluator)中所述。
+5. 可选，仅限 TypeSafe 兼容端点：要在其他评估器中重用端点，请单击 **另存为预设** 并命名配置。
+6. 单击“**应用**”。
+
+当评估器运行时，它会使用存储在 **API 密钥名称** 中输入的密钥中的 API 密钥来调用端点。接下来，添加问题并保存评估器，如[How to define a decision model evaluator](/langsmith/decision-model-evaluator)中所述。
 
 ## 基本 URL 格式
 
@@ -50,9 +50,7 @@ LangSmith 将 `/v1/decisions` 附加到基本 URL，因此请勿包含它。
 |供应商|型号|示例基本 URL |
 | - | - | - |
 | [OpenAI](https://developers.openai.com/api/docs/guides/decisions) | `gpt-6-luna` | `https://api.openai.com` |
-|自托管（远程）|您的型号 ID | `https://decisions.example.com` |
-
-### TypeSafe 兼容端点
+|自托管（远程）|您的型号 ID | `https://decisions.example.com` |### TypeSafe 兼容端点
 
 LangSmith 将 `/v1/systemone` 附加到基本 URL，因此请勿包含它。要完全按照输入的内容调用 URL（包括其路径），请清除 **Append /v1/systemone**。
 

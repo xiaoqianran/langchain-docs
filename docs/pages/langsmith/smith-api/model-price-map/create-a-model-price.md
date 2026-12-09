@@ -13,3 +13,9 @@ Costs are in US dollars per token.
 Returns 409 if the workspace already has an entry with the same name,
 match pattern, match path, provider, start time, and prompt token
 threshold.
+
+To price one saved model configuration instead of a model name, set
+`model_config_id` and leave out `match_pattern`. The configuration must
+belong to this workspace, and the caller also needs permission to edit
+it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple
+configuration.

@@ -58,6 +58,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tool for fetching rendered public webpages via AdsCrawl’s /html API in HTML, Markdown, or article-JSON mode.
 
+> [card] [Agnost AI](https://pypi.org/project/langchain-agnost/)
+>
+> Conversation analytics and evals for AI agents. AgnostCallbackHandler records each LangChain or LangGraph run with its model and tool calls.
+
 > [card] [AICheckerHumanizerToolkit](https://aicheckerhumanizer.com/docs/langchain)
 >
 > AI Checker Humanizer can score up to 10,000 words for AI writing and rewrite up to 3,000 words in standard, academic, casual or concise mode.
@@ -506,6 +510,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Headless browser automation platform.
 
+> [card] [Browz](https://gobrowz.com/integrations/ai-agents/langchain)
+>
+> MCP server and Python helpers for Browz, a desktop browser that keeps a separate persistent profile for each agent or account.
+
 > [card] [CAEL provenance tool](https://github.com/Vovala14/CAEL/tree/codex/agent-provenance/examples/agent_provenance)
 >
 > Local logical-premise tool with source quotes, replayable proofs and explicit unknown/conflicting results; separately licensed CAEL engine.
@@ -565,6 +573,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ChartQueryChart](https://github.com/chartquery/langchain-chartquery#readme)
 >
 > Charts from data or a plain-language description, diagrams and QR codes, returned as image links, through the ChartQuery API.
+
+> [card] [ChatAtmoRouter](https://github.com/atmorouterdev/langchain-atmorouter)
+>
+> AtmoRouter is a prepaid, pay-per-token gateway with an OpenAI-compatible API for GLM, DeepSeek, Grok and other hosted models.
 
 > [card] [ChatEXAONE](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-py)
 >
@@ -802,6 +814,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Google and public LinkedIn data as structured JSON for search and agents.
 
+> [card] [CutoffGuardMiddleware](https://github.com/canblmz1/prefix-safe-json/blob/main/python/README.md)
+>
+> CutoffGuardMiddleware moves streamed tool calls without confirmed completion to `invalid_tool_calls` before tool execution.
+
 > [card] [CyberWareX](https://github.com/cyberwareX/langchain-cyberwarex#readme)
 >
 > Tools for live web search and reading web pages as Markdown, paid per call in USDC via x402 with no account or API key. Small free trial.
@@ -1013,6 +1029,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Exa Search](/oss/python/integrations/providers/exa_search)
 >
 > AI-powered search engine for developers.
+
+> [card] [Execlave](https://www.execlave.com/docs/integrations/langchain)
+>
+> Runtime policy enforcement for LangChain agents: checks each tool call before it runs and can monitor, warn, block, or route it for human approval.
 
 > [card] [Findcheap](https://github.com/llmbender/findcheap-sdks/tree/main/langchain#readme)
 >
@@ -1329,6 +1349,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [HouyiVectorStore](https://github.com/houyidb-community/houyidb/blob/main/sdk/python/langchain-houyidb/README.en.md)
 >
 > Memory-first vector database with HNSW search, metadata filters, and persistent WAL storage.
+
+> [card] [HROTSTransformer](https://github.com/hallymgitoslab/langchain-h-rots#readme)
+>
+> Deterministic preprocessing of complex and nested HTML tables into hierarchical semantic text for RAG without LLM calls.
 
 > [card] [Hubris](https://hubris.pro/docs/integrations/langchain)
 >
@@ -2082,6 +2106,18 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > AI-powered web search and content extraction for LLMs.
 
+> [card] [PastDevRecallTool](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-agent-tools)
+>
+> Recall and Ingest tools for past.dev, a long-term memory API for AI agents.
+
+> [card] [PastDevMemoryMiddleware](https://github.com/pastdotdev/langchain-pastdotdev#readme)
+>
+> PastDevMemoryMiddleware gives create_agent agents long-term memory from past.dev and ingests each finished turn.
+
+> [card] [PastDevRetriever](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-a-retriever)
+>
+> Recalls memories from past.dev, a long-term memory API for AI agents, as Documents: one per memory, with its date, rank, and the source quotations it came from.
+
 > [card] [PaymosToolkit](https://paymos.io/docs/server-sdks)
 >
 > Stablecoin payment gateway toolkit for Paymos (invoices, payment channels, refunds, balances, and scoped payouts across 13 networks).
@@ -2646,6 +2682,14 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Distributed database with vector capabilities.
 
+> [card] [SitelasToolkit](https://github.com/sitelas-hq/sitelas-agent-tools/tree/main/langchain-sitelas)
+>
+> Tools to create Sitelas websites, ask its assistant to edit a site's pages and copy, and read the site's form submissions.
+
+> [card] [SkewtapeToolkit](https://github.com/skewtape/langchain-skewtape#readme)
+>
+> SkewtapeToolkit provides prediction-market data and live feeds across venues in one schema, with a cross-venue backtest tool.
+
 > [card] [SkillLite](https://github.com/EXboys/langchain-skilllite)
 >
 > Sandboxed skill execution for LangChain agents.
@@ -2825,6 +2869,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [TableJourney](https://tablejourney.com/agents/#langchain)
 >
 > Tools for verified places to eat, food festivals with dates, and bookable food tours and stays in 224 cities, from TableJourney's public MCP server.
+
+> [card] [TablewiseLoader](https://github.com/lfpalomaresg/tablewise-integrations/tree/main/langchain-tablewise)
+>
+> Document loader that converts PDF, Excel and Office files to Markdown via the Tablewise API, keeping table rows and cells intact.
 
 > [card] [Taiga](https://github.com/Shikenso-Analytics/langchain-taiga)
 >

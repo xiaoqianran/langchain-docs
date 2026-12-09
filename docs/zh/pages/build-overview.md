@@ -4,7 +4,7 @@
 
 # 构建
 
-使用 Managed Deep Agents、Deep Agents、LangChain、LangGraph 和 Studio 构建代理。
+使用 LangSmith 托管代理、Deep Agents、LangChain 和 LangGraph 构建代理。
 
 # 构建
 
@@ -12,13 +12,11 @@ LangChain 开源堆栈提供了设计、测试和发布代理所需的构建块�
 
 ## 选择你的起点
 
-托管 Deep Agents、Deep Agents、LangChain 和 LangGraph 共享相同的开源堆栈，因此请根据您需要的控制程度进行选择。对于托管或无代码，请从 Managed Deep Agents 或 Studio 开始：> [选项卡] Python
+LangSmith 托管代理、Deep Agents、LangChain 和 LangGraph 共享相同的开源堆栈，因此请根据您需要的控制程度进行选择。对于托管托管，请从托管代理开始：> [选项卡] Python
 >
->>【卡牌】[Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)
+>>【卡牌】[Managed Agents](/langsmith/python/managed-agents-overview)
 >>
->> 使用托管部署基础架构构建深度代理，以执行复杂、长时间运行的任务。完整的代理线束
->> 时间表、子代理、虚拟文件系统和内置的长期内存。
->> 撰写代理的最快方式； LangSmith 运行线束和运行时。
+>> 在 Studio 或代码中构建代理，同时 LangSmith 运行工具和运行时。从工作室开始；当您需要自定义工具、中间件或其他纯代码功能时，请使用代码。
 >
 >>【卡牌】[Deep Agents](/oss/python/deepagents/overview)
 >>
@@ -34,13 +32,11 @@ LangChain 开源堆栈提供了设计、测试和发布代理所需的构建块�
 >
 >>【卡牌】[Prefer no-code?](/langsmith/build-an-agent)
 >>
->> 使用 LangSmith Studio 构建并运行代理，无需编写代码。> [选项卡] TypeScript
+>> 在 Studio UI 中构建托管代理。> [选项卡] TypeScript
 >
->>【卡牌】[Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)
+>>【卡牌】[Managed Agents](/langsmith/javascript/managed-agents-overview)
 >>
->> 使用托管部署基础架构构建深度代理，以执行复杂、长时间运行的任务。完整的代理线束
->> 时间表、子代理、虚拟文件系统和内置的长期内存。
->> 撰写代理的最快方式； LangSmith 运行线束和运行时。
+>> 在 Studio 或代码中构建代理，同时 LangSmith 运行工具和运行时。从工作室开始；当您需要自定义工具、中间件或其他纯代码功能时，请使用代码。
 >
 >>【卡牌】[Deep Agents](/oss/javascript/deepagents/overview)
 >>
@@ -56,13 +52,13 @@ LangChain 开源堆栈提供了设计、测试和发布代理所需的构建块�
 >
 >>【卡牌】[Prefer no-code?](/langsmith/build-an-agent)
 >>
->> 使用 LangSmith Studio 构建并运行代理，无需编写代码。
+>> 在 Studio UI 中构建托管代理。
 
 ## 使用现成的代理
 
 > [卡片] [Deep Agents Code](/oss/deepagents/code/overview)
 >
-> 基于Deep Agents SDK 构建的开源终端编码代理 (`dcode`)。在会话中切换模型、自定义技能和内存，并从 CLI 批准 shell 执行。
+> 基于Deep Agents SDK 构建的开源终端编码代理 (`dcode`)。在会话中切换模型、自定义技能和内存，并批准从 CLI 执行 shell。
 
 ＃＃ 探索> [选项卡] Python
 >

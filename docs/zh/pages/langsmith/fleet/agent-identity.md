@@ -6,7 +6,7 @@
 
 选择您的舰队代理是使用自己的凭据还是每个用户的凭据进行身份验证。
 
-代理身份控制代理在与应用程序和服务交互时使用的[credentials](/langsmith/fleet/workspace-admin)。
+代理身份控制代理与应用程序、服务和 [computer access profiles](/langsmith/fleet/computer-use#whose-credentials-are-used) 交互时使用的 [credentials](/langsmith/fleet/workspace-admin)。
 
 > [!警告]
 >
@@ -20,7 +20,7 @@
 
 * 代理作为共享服务运行（例如，团队 Slack 机器人或每日简报代理）。
 * 您需要为所有用户提供一组经过身份验证的帐户。
-* 代理需要在[channels](/langsmith/fleet/channels)或[schedules](/langsmith/fleet/schedules)上运行，这需要固定凭据。 Microsoft Teams 是个例外：它还使用用户凭据运行代理。参见[Who the agent runs as](/langsmith/fleet/teams-app#who-the-agent-runs-as)。
+* 您希望共享 [channel](/langsmith/fleet/channels) 或 [schedule](/langsmith/fleet/schedules) 始终使用一个帐户。
 
 使用固定凭据，代理执行的所有操作（发送电子邮件、发布消息、阅读日历）都使用代理所有者在设置期间连接的帐户。
 
@@ -32,7 +32,7 @@
 * 您需要每个用户的访问控制，以便代理只能看到该用户有权查看的内容。
 * 审计跟踪需要反映执行每个操作的用户。
 
-通过用户凭据，每个用户在第一次与代理交互时单独进行身份验证。代理使用该用户的令牌来执行其线程中的所有后续操作。
+通过用户凭据，每个用户在第一次与代理交互时单独进行身份验证。代理使用该用户的令牌来执行其线程中的所有后续操作。触发和计划的运行解析凭据，如[Whose credentials are used](/langsmith/fleet/computer-use#whose-credentials-are-used)中所述。对于 Microsoft Teams，请参阅 [Who the agent runs as](/langsmith/fleet/teams-app#who-the-agent-runs-as)。
 
 ## 设置代理身份
 

@@ -230,6 +230,7 @@ The below document loaders allow you to load data from common data formats.
 | [`AgentReaderLoader`](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader) | N/A |
 | [`LangSmithLoader`](/oss/python/integrations/document_loaders/langsmith) | N/A |
 | [`ReadAnyDocLoader`](https://readanydoc.com/docs/guides/integrations/) | N/A |
+| [`TablewiseLoader`](https://github.com/lfpalomaresg/tablewise-integrations/tree/main/langchain-tablewise) | N/A |
 | [`TranscriptFetchLoader`](https://transcriptfetch.com/docs/langchain) | N/A |
 
 ***

@@ -807,7 +807,7 @@ Notes:
 
 Binary content offloading stores inline media in the backend instead of keeping base64 payloads in message history. This reduces checkpoint size for agents that read binary files or receive inline media in user messages. Offloading is opt-in and disabled by default.
 
-Set `offloadBinaryContent: true` in `createFilesystemMiddleware` and pass the middleware in the `middleware` array to `createDeepAgent`. Use the same backend for the agent and the middleware.
+Set `offloadBinaryContent: true` in `createFilesystemMiddleware` and pass the middleware in the `middleware` array to `createDeepAgent`. Use the same backend for the agent and the middleware. Only `read_file` results and inline human-message media are offloaded.
 
 Payloads are stored under `/blobs/<sha256>`.
 

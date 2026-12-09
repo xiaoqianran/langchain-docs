@@ -77,6 +77,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Protogrid`](https://docs.protogrid.dev/sdk/langchain-js/) | [  ![Downloads per month](https://img.shields.io/npm/dm/@protogrid/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@protogrid/langchain) |
 | [`Precleared`](https://precleared.dev/docs/langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/precleared?style=flat-square\&label=%20&)](https://www.npmjs.com/package/precleared) |
 | [`Respan`](https://www.respan.ai/docs/documentation/overview) | [  ![Downloads per month](https://img.shields.io/npm/dm/@respan/instrumentation-langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@respan/instrumentation-langchain) |
+| [`check402Tool`](https://github.com/agent402-dev/agent402-toolkit/tree/main/packages/langchain-tools#readme) | [  ![Downloads per month](https://img.shields.io/npm/dm/@agent402-dev/langchain-tools?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@agent402-dev/langchain-tools) |
 | [`KtemiaToolkit`](https://www.ktemia.com/docs/langchain/) | [  ![Downloads per month](https://img.shields.io/npm/dm/@ktemia/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@ktemia/langchain) |
 | [`CULT+MATH`](https://github.com/letsbuild-math/cultmath-agent-tools) | [  ![Downloads per month](https://img.shields.io/npm/dm/@cultmath/agent-tools?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@cultmath/agent-tools) |
 | [`SafePromptCallbackHandler`](https://safeprompt.dev/docs/langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/@safeprompt.dev/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@safeprompt.dev/langchain) |
@@ -131,10 +132,12 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Agent with AWS lambda`](/oss/javascript/integrations/tools/lambda_agent) | N/A |
 | [`AllSwap`](https://allswap.io/docs) | N/A |
 | [`Browserless`](https://browserless.io) | N/A |
+| [`Cite42`](https://www.cite42.dev/docs/guides/langchain) | N/A |
 | [`Crossly`](https://github.com/crossly-dev/langchain-crossly-js) | N/A |
 | [`GloryCloud`](https://github.com/GoProxyTeam/langchain-glorycloud#readme) | N/A |
 | [`Gnani Speech`](https://github.com/ANAMASGARD/gnani-langchain#readme) | N/A |
 | [`JSON agent toolkit`](/oss/javascript/integrations/tools/json) | N/A |
+| [`MIND`](https://github.com/theastraway/mind-langchainjs#readme) | N/A |
 | [`NotteBrowserToolkit`](https://docs.notte.cc/integrations/langchain) | N/A |
 | [`SQLToolkit`](/oss/javascript/integrations/tools/sql) | N/A |
 | [`VectorStoreToolkit`](/oss/javascript/integrations/tools/vectorstore) | N/A |

@@ -4,12 +4,12 @@
 
 # 在代码中使用舰队代理
 
-通过 LangGraph SDK 或 REST API 调用 Fleet 代理，或使用舰队-deepagents-export 包在本地下载并运行它们。
+通过 LangGraph SDK 或 REST API 调用队列代理，或将其导出为 LangSmith 托管代理项目或独立 Python 项目。
 
 以编程方式使用 Fleet 代理的主要方法有两种：
 
 * **[Call from code](#call-from-code)**：通过LangGraph SDK 或 REST API 远程调用您的代理，无需下载任何内容。
-* **[Export to code](#export-to-code)**：下载代理的配置并使用 `fleet-deepagents-export` 包将其作为独立的 Python 项目在本地运行。
+* **[Export to code](#export-to-code)**：启动 Python 或 TypeScript LangSmith 托管代理项目，或下载独立的 Python 项目。
 
 要从 MCP 客户端（例如 Claude Code）或通过 A2A 从另一个代理呼叫代理，请参阅[Call Fleet agents over MCP and A2A](/langsmith/fleet/mcp-a2a-endpoints)。
 
@@ -33,11 +33,11 @@ pip install langgraph-sdk python-dotenv
 yarn add @langchain/langgraph-sdk
 ```
 
-### 身份验证要对代理的队列部署进行身份验证，请在实例化 LangGraph SDK 客户端时或通过 `X-API-Key` 标头向 `api_key` 参数提供 LangSmith [Personal Access Token (PAT)](/langsmith/create-account-api-key)。如果使用 `X-API-Key`，还必须将 `X-Auth-Scheme` 标头设置为 `langsmith-api-key`。
+### 身份验证要对代理的队列部署进行身份验证，请在实例化 LangGraph SDK 客户端时或通过 `X-API-Key` 标头向 `api_key` 参数提供 LangSmith [Personal Access Token (PAT)](/langsmith/create-account-api-key)。如果使用 `X-API-Key`，您还必须将 `X-Auth-Scheme` 标头设置为 `langsmith-api-key`。
 
 如果您传递的 PAT 与代理所有者无关，您的请求将被拒绝，并出现 `404 Not Found` 错误。
 
-如果您尝试调用的代理是工作区代理（与LangSmith工作区的所有成员共享的代理。私有代理仅对创建者可见。）并且您不是所有者，则可以执行与在 UI 中执行的所有相同操作（只读）。
+如果您尝试调用的代理是工作区代理（与 LangSmith 工作区的所有成员共享的代理。私有代理仅对创建者可见。）并且您不是所有者，则可以执行与在 UI 中执行的所有相同操作（只读）。
 
 ### 1.获取代理ID和URL
 
@@ -466,7 +466,7 @@ LANGGRAPH_API_KEY=your-personal-access-token
 
 下表总结了关键终点。将 `<API_URL>` 替换为代理的部署 URL。
 
-|运营|方法|端点|
+|运营|方法|端点 |
 | - | - | - |
 | [Get agent info](/langsmith/agent-server-api/assistants/get-assistant) | `GET` | `<API_URL>/assistants/<AGENT_ID>` |
 | [Create a thread](/langsmith/agent-server-api/threads/create-thread) | `POST` | `<API_URL>/threads` |
@@ -521,7 +521,7 @@ curl --request POST \
 
 以下队列 API 端点转发标头。将 `<FLEET_API_URL>` 替换为您的舰队 API 基本 URL。
 
-|运营|方法|端点|
+|运营|方法|端点 |
 | - | - | - |
 |创建一个线程并运行它 | `POST` | `<FLEET_API_URL>/threads/runs` |
 |在现有线程上运行 | `POST` | `<FLEET_API_URL>/threads/<THREAD_ID>/runs` |
@@ -535,22 +535,24 @@ curl --request POST \
 
 ## 导出到代码
 
-**导出到代码** 功能允许您将 Fleet 代理下载为独立的 Python 项目并在本地运行。当您想要执行以下操作时，这很有用：
+要从 Studio 中的 **Continue in code** 窗格启动 Python 或 TypeScript [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 项目，请参阅 [Export a Studio agent](/langsmith/python/managed-agents-export-from-fleet)。该工作流程使用 `mda init --from` 并保持现有的 Fleet 代理不变。
 
-* 在您自己的基础设施中运行代理，无需调用 Fleet API
+下面的 **导出到代码** 工作流程可让您将 Fleet 代理下载为独立的 Python 项目并在本地运行。当您想要执行以下操作时，这很有用：* 在您自己的基础设施中运行代理，无需调用 Fleet API
 * 扩展或自定义超出 Fleet UI 支持范围的代理（添加自定义工具、中间件或技能）
 * 检查或版本控制完整的代理实现
-* 使用LangGraph Studio进行本地开发和图形检查[⟦T81⟧](https://pypi.org/project/fleet-deepagents-export/) 包 ([GitHub](https://github.com/langchain-ai/fleet-deepagents-export)) 负责读取导出的配置并使用 MCP 工具、子代理和技能连接代理。
+* 使用LangGraph Studio进行本地开发和图形检查
+
+[⟦T81⟧](https://pypi.org/project/fleet-deepagents-export/) 包 ([GitHub](https://github.com/langchain-ai/fleet-deepagents-export)) 负责读取导出的配置并使用 MCP 工具、子代理和技能连接代理。
 
 ### 先决条件
 
 * Python 3.11+
 * [⟦T82⟧](https://docs.astral.sh/uv/getting-started/installation/)（推荐）用于依赖管理
-* 代理出口LangSmith车队
+* 代理LangSmith车队出口
 
 ### 1.复制起始项目
 
-[⟦T83⟧](https://github.com/langchain-ai/fleet-deepagents-export/tree/main/examples/template-agent) 的入门项目是推荐的起点。克隆存储库并复制启动器：
+[⟦T83⟧](https://github.com/langchain-ai/fleet-deepagents-export/tree/main/examples/template-agent) 的起始项目是推荐的起点。克隆存储库并复制启动器：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 git clone https://github.com/langchain-ai/fleet-deepagents-export.git
@@ -578,9 +580,7 @@ unzip path/to/my-export.zip -d fleet/
 * `subagents/`（可选）- 子代理定义
 * `skills/`（可选）——技能说明
 
-### 3. 配置您的环境
-
-复制示例 env 文件并填写所需的值：
+### 3. 配置您的环境复制示例 env 文件并填写所需的值：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 cp .env.example .env
@@ -615,7 +615,9 @@ make dev    # LangGraph Studio — browser UI for chat and graph inspection
 make run    # terminal REPL via cli.py — text-only chat
 ```
 
-### 5.自定义代理启动器将舰队拥有的文件与您拥有的文件分开，并且可以自由编辑：
+### 5.自定义代理
+
+启动器将舰队拥有的文件与您拥有的文件分开，并且可以自由编辑：
 
 |文件/目录|业主|目的|
 | - | - | - |
@@ -691,13 +693,13 @@ async def graph(runtime: Any):
 rm -rf fleet && unzip path/to/my-new-export.zip -d fleet/
 ```
 
-### 支持的模型提供者
-
-入门版附带 `langchain-anthropic`、`langchain-openai` 和 `langchain-google-genai`。对于任何其他提供程序（例如 `bedrock`、`fireworks`），请将匹配的 `langchain-<provider>` 包添加到 `pyproject.toml`。
+### 支持的模型提供者入门版附带 `langchain-anthropic`、`langchain-openai` 和 `langchain-google-genai`。对于任何其他提供程序（例如 `bedrock`、`fireworks`），请将匹配的 `langchain-<provider>` 包添加到 `pyproject.toml`。
 
 ### MCP 身份验证
 
-启动时，每个工具的 `mcp_server_url` 都会根据 LangSmith 的 MCP 服务器注册表进行解析：* **内置 LangSmith 工具**（Gmail、日历、GitHub）— 通过您的 `LANGSMITH_API_KEY` 进行身份验证。
+启动时，每个工具的 `mcp_server_url` 都会根据 LangSmith 的 MCP 服务器注册表进行解析：
+
+* **内置 LangSmith 工具**（Gmail、日历、GitHub）— 通过您的 `LANGSMITH_API_KEY` 进行身份验证。
 * **静态凭证服务器** (`auth_type: "headers"`) — 凭证来自注册表记录。需要`mcp-servers:invoke`许可。
 * **OAuth 服务器** (`auth_type: "oauth"`) — 从 LangSmith 的 OAuth 代理获取的不记名令牌。对于尚未授权的任何每用户服务器，首次运行时会打开一个浏览器窗口。
 

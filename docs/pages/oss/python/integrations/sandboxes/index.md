@@ -49,6 +49,7 @@ Arrows show a typical retrieval flow. The highlighted component is the one this 
 | [`InstaboxSandbox`](https://github.com/InsForge/instabox-integrations/tree/main/langchain#readme) | N/A |
 | [`Kosa8Sandbox`](https://github.com/kosa8ai/langchain-kosa8#readme) | N/A |
 | [`LangSmith sandbox`](/oss/python/integrations/sandboxes/langsmith) | N/A |
+| [`MXCSandbox`](/oss/python/integrations/sandboxes/mxc) | N/A |
 | [`NoMacSandbox`](https://github.com/NoMac-app/langchain-nomac#readme) | N/A |
 | [`PandaStackSandbox`](https://docs.pandastack.ai/docs/agents/deep-agents) | N/A |
 | [`PillDropsSandbox`](https://github.com/pilldrops-oss/pilldrops-integrations/tree/main/langchain-pilldrops) | N/A |

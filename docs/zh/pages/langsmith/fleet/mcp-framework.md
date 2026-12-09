@@ -6,7 +6,7 @@
 
 LangSmith 工具服务器是一个独立的 MCP 框架，用于构建和部署具有内置身份验证和授权的工具。当您想要执行以下操作时，请使用工具服务器：
 
-* [Create custom tools](#create-a-custom-toolkit) 与 LangSmith 的 [Agent Auth](/langsmith/agent-auth) 集成以进行 OAuth 身份验证
+* [Create custom tools](#create-a-custom-toolkit) 使用[OAuth](#oauth-for-third-party-apis)调用第三方API
 * [Build an MCP gateway](#use-as-an-mcp-gateway) 适用于您自己构建的代理（在舰队之外）
 
 > [!注意]
@@ -124,9 +124,9 @@ args = ["-m", "mcp_server_math"]
 
 ### 第三方 API 的 OAuth
 
-对于需要访问第三方 API 的工具（如 Google、GitHub、Slack 等），可以使用 [Agent Auth](/langsmith/agent-auth) 进行 OAuth 身份验证。
+对于需要访问第三方API（如Google、GitHub、Slack等）的工具，您可以使用OAuth身份验证和Agent Auth。
 
-在工具中使用 OAuth 之前，您需要在 LangSmith 工作区设置中配置 OAuth 提供程序。请参阅 [Agent Auth documentation](/langsmith/agent-auth) 了解设置说明。
+在工具中使用 OAuth 之前，您需要在 LangSmith 工作区设置中配置 OAuth 提供程序。请参阅 [Register an OAuth provider](/langsmith/fleet/remote-mcp-servers#register-an-oauth-provider) 了解设置说明。
 
 配置完成后，在工具装饰器中指定 `auth_provider`：
 

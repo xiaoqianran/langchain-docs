@@ -623,7 +623,7 @@ To compute cost automatically from token usage, you need to provide **token coun
 
    > [!NOTE]
    >
-   > The table comes with pricing information for most OpenAI, Anthropic, and Gemini models. You can create a new model price entry or overwrite pricing for default models if you have custom pricing.
+   > The table comes with pricing information for most OpenAI, Anthropic, and Gemini models. You can create a new model price entry or overwrite pricing for default models if you have custom pricing. Self-hosted instances with an online license also pull updated defaults every hour. For more information, refer to [Model price sync](/langsmith/self-host-egress#model-price-sync).
 
    For models that have different pricing for different token types (e.g., multimodal or cached tokens), you can specify a breakdown of prices for each token type. Hovering over the **...** next to the **Input price** and **Output price** entries shows you the price breakdown by token type.
 

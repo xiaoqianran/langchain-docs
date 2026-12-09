@@ -2,7 +2,7 @@
 
 # Build a content builder agent
 
-Build a content writing agent with brand voice, skills, subagents, and image generation using Managed Deep Agents or the Deep Agents SDK
+Build a content writing agent with brand voice, skills, subagents, and image generation using LangSmith Managed Agents or the Deep Agents SDK
 
 ## Overview
 
@@ -21,7 +21,7 @@ For the full runnable SDK project, see the [content-builder-agent](https://githu
 
 This tutorial covers:
 
-* Brand instructions ([instructions](/langsmith/javascript/managed-deep-agents-instructions) on Managed Deep Agents, or [memory](/oss/javascript/deepagents/memory) files on the SDK) for always-on voice and research rules
+* Brand instructions ([instructions](/langsmith/javascript/managed-agents-instructions) on LangSmith Managed Agents, or [memory](/oss/javascript/deepagents/memory) files on the SDK) for always-on voice and research rules
 * [Skills](/oss/javascript/deepagents/skills) for blog and social playbooks
 * [Subagents](/oss/javascript/deepagents/subagents) for research before writing
 * [Filesystem backends](/oss/javascript/deepagents/backends) on the SDK path for file read and write
@@ -34,21 +34,21 @@ API keys:
 * Anthropic (Claude) or another chat model provider
 * Google (Gemini) for image generation with `gemini-2.5-flash-image`
 * [Tavily](https://www.tavily.com/) for web search (free tier)
-* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-content-builder) for tracing (optional on the SDK path; required for Managed Deep Agents)
+* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-content-builder) for tracing (optional on the SDK path; required for LangSmith Managed Agents)
 
 Node.js 18 or later.
 
 ## Choose your path
 
-Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the Deep Agents SDK and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
+Start with [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the Deep Agents SDK and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
 
-> [tab] Managed Deep Agents
+> [tab] Managed Agents
 >
 > > [!NOTE]
 > >
-> > Managed Deep Agents is in [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud) and [Bring Your Own Cloud (BYOC)](/langsmith/byoc). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> > LangSmith Managed Agents is in [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud), [Bring Your Own Cloud (BYOC)](/langsmith/byoc), and [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 >
-> Managed Deep Agents scaffolds a project and hosts the runtime. Brand voice goes in `instructions.md`, skills stay under `skills/`, and you declare tools and the researcher subagent in code. Image tools write under the project directory during `mda dev`.
+> Managed Agents scaffolds a project and hosts the runtime. Brand voice goes in `instructions.md`, skills stay under `skills/`, and you declare tools and the researcher subagent in code. Image tools write under the project directory during `mda dev`.
 >
 > ### Setup
 >
@@ -226,7 +226,7 @@ Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overv
 >
 > **2. Add brand instructions**
 >
-> Put always-on brand voice and research requirements in `instructions.md`. Managed Deep Agents loads this file as the main agent system prompt (this is the SDK `AGENTS.md` / `memory=` role, not durable [memory](/langsmith/javascript/managed-deep-agents-memory)):
+> Put always-on brand voice and research requirements in `instructions.md`. Managed Agents loads this file as the main agent system prompt (this is the SDK `AGENTS.md` / `memory=` role, not durable [memory](/langsmith/javascript/managed-agents-memory)):
 >
 > ```markdown expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Content Writer Agent
@@ -273,11 +273,11 @@ Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overv
 > 4. Find concrete examples or case studies to illustrate concepts
 > ```
 >
-> When you deploy, Managed Deep Agents syncs these instructions to [Context Hub](/langsmith/javascript/managed-deep-agents-context-hub).
+> When you deploy, Managed Agents syncs these instructions to [Context Hub](/langsmith/javascript/managed-agents-context-hub).
 >
 > **3. Add skills**
 >
-> Create a `skills/` directory. Each skill is a folder with a `SKILL.md`. Managed Deep Agents discovers skills automatically; you do not pass a `skills=` argument.
+> Create a `skills/` directory. Each skill is a folder with a `SKILL.md`. Managed Agents discovers skills automatically; you do not pass a `skills=` argument.
 >
 > Create `skills/blog-post/SKILL.md`:
 >
@@ -684,7 +684,7 @@ Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overv
 > Write a blog post about how AI agents are transforming software development
 > ```
 >
-> You should see the agent load skills, delegate to `researcher`, write markdown, and call image tools. For more information, see [Develop locally with LangSmith Studio](/langsmith/javascript/managed-deep-agents-local-development).
+> You should see the agent load skills, delegate to `researcher`, write markdown, and call image tools. For more information, see [Develop locally with LangSmith Studio](/langsmith/javascript/managed-agents-local-development).
 >
 > **2. Deploy (optional)**
 >
@@ -700,7 +700,7 @@ Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overv
 > bunx mda deploy
 > ```
 >
-> See [Deploy](/langsmith/javascript/managed-deep-agents-deploy).
+> See [Deploy](/langsmith/javascript/managed-agents-deploy).
 
 > [tab] Deep Agents SDK
 >
@@ -1473,11 +1473,11 @@ Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overv
 
 ## Next steps
 
-* Edit brand rules in `instructions.md` (Managed Deep Agents) or `AGENTS.md` (SDK)
+* Edit brand rules in `instructions.md` (LangSmith Managed Agents) or `AGENTS.md` (SDK)
 * Add skills under `skills/<name>/SKILL.md` for new content types
-* On the SDK path, add subagents in `subagents.yaml` and register tools in `load_subagents`; on Managed Deep Agents, edit the inline `researcher` in `agent.py` or `agent.ts`
+* On the SDK path, add subagents in `subagents.yaml` and register tools in `load_subagents`; on Managed Agents, edit the inline `researcher` in `agent.py` or `agent.ts`
 * Read [Subagents](/oss/javascript/deepagents/subagents), [Skills](/oss/javascript/deepagents/skills), and [Customization](/oss/javascript/deepagents/customization)
-* [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) and [Move from Deep Agents](/langsmith/javascript/managed-deep-agents-migrate)
+* [Managed Agents](/langsmith/javascript/managed-agents-overview) and [Move from Deep Agents](/langsmith/javascript/managed-agents-migrate)
 
 ***
 

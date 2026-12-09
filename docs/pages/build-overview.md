@@ -2,7 +2,7 @@
 
 # Build
 
-Build agents with Managed Deep Agents, Deep Agents, LangChain, LangGraph, and Studio.
+Build agents with LangSmith Managed Agents, Deep Agents, LangChain, and LangGraph.
 
 # Build
 
@@ -10,15 +10,13 @@ The LangChain open source stack provides the building blocks you need to design,
 
 ## Choose your starting point
 
-Managed Deep Agents, Deep Agents, LangChain, and LangGraph share the same open source stack, so choose based on how much control you need. For managed hosting or no-code, start with Managed Deep Agents or Studio:
+LangSmith Managed Agents, Deep Agents, LangChain, and LangGraph share the same open source stack, so choose based on how much control you need. For managed hosting, start with Managed Agents:
 
 > [tab] Python
 >
-> > [card] [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)
+> > [card] [Managed Agents](/langsmith/python/managed-agents-overview)
 > >
-> > Build deep agents with managed deployment infrastructure for complex, long-running tasks. A complete agent harness with
-> > schedules, subagents, a virtual filesystem, and long-term memory built in.
-> > The fastest way to write your agent; LangSmith runs the harness and runtime.
+> > Build agents in Studio or in code while LangSmith runs the harness and runtime. Start in Studio; use code when you need custom tools, middleware, or other code-only capabilities.
 >
 > > [card] [Deep Agents](/oss/python/deepagents/overview)
 > >
@@ -34,15 +32,13 @@ Managed Deep Agents, Deep Agents, LangChain, and LangGraph share the same open s
 >
 > > [card] [Prefer no-code?](/langsmith/build-an-agent)
 > >
-> > Build and run agents without writing code using LangSmith Studio.
+> > Build managed agents in the Studio UI.
 
 > [tab] TypeScript
 >
-> > [card] [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)
+> > [card] [Managed Agents](/langsmith/javascript/managed-agents-overview)
 > >
-> > Build deep agents with managed deployment infrastructure for complex, long-running tasks. A complete agent harness with
-> > schedules, subagents, a virtual filesystem, and long-term memory built in.
-> > The fastest way to write your agent; LangSmith runs the harness and runtime.
+> > Build agents in Studio or in code while LangSmith runs the harness and runtime. Start in Studio; use code when you need custom tools, middleware, or other code-only capabilities.
 >
 > > [card] [Deep Agents](/oss/javascript/deepagents/overview)
 > >
@@ -58,7 +54,7 @@ Managed Deep Agents, Deep Agents, LangChain, and LangGraph share the same open s
 >
 > > [card] [Prefer no-code?](/langsmith/build-an-agent)
 > >
-> > Build and run agents without writing code using LangSmith Studio.
+> > Build managed agents in the Studio UI.
 
 ## Use a ready-made agent
 

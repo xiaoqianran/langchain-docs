@@ -10,13 +10,18 @@
 
 迁移历史 ClickHouse 数据是可选的。除非迁移，否则无法通过 SmithDB 支持的查询访问 ClickHouse 中留下的历史记录。
 
-## 开始之前* 在开始之前通过 [Support Portal](https://support.langchain.com/) 联系 LangChain，以便团队可以审查您的基础设施计划。
+## 开始之前
+
+> [!警告]
+>
+> 在开始将现有安装迁移到 SmithDB 之前，请完成 [SDK and API migration](/langsmith/smithdb-sdk-migration)。在 ClickHouse 仍在使用的情况下，升级 SDK 并替换已弃用的 SDK 方法和直接 API 调用。
+>
+> 在 LangSmith v0.18 或更高版本上，管理员可以 [identify callers and contact their owners](/langsmith/smithdb-sdk-migration#find-callers-of-deprecated-endpoints)。* 在开始之前通过 [Support Portal](https://support.langchain.com/) 联系 LangChain，以便团队可以审查您的基础设施计划。
 * 在开始之前设置[SmithDB observability](/langsmith/self-host-smithdb-observability)。以下步骤使用指标来验证每个阶段。
-* 从 Kubernetes 上运行的 LangSmith 安装开始。对于LangSmith 0.17 上的新安装，请参阅[Install without ClickHouse](#install-without-clickhouse)。
-* 一次升级一个主要版本，直到安装满足 [cloud support](/langsmith/self-host-smithdb#cloud-support) 最低要求：AWS (EKS) 和 GCP (GKE) 上使用 Helm 图表 `0.16.14` 或更高版本的 LangSmith 0.16，或 Azure (AKS) 上的 LangSmith 0.17。沿[upgrade guide](/langsmith/self-host-upgrades)行驶。
+* 从 Kubernetes 上正在运行的 LangSmith 安装开始。对于LangSmith 0.17 上的新安装，请参阅[Install without ClickHouse](#install-without-clickhouse)。
+* 一次升级一个主要版本，直到安装满足 [cloud support](/langsmith/self-host-smithdb#cloud-support) 最低要求：AWS (EKS) 和 GCP (GKE) 上使用 Helm 图表 `0.16.14` 或更高版本的 LangSmith 0.16，或 Azure (AKS) 上的 LangSmith 0.17。遵循[upgrade guide](/langsmith/self-host-upgrades)。
 * 保留当前安装的 Helm 值。本指南向其中添加 SmithDB 配置。
 * 确认您可以直接或通过 GitOps 工作流程将 LangSmith Helm 版本应用到集群。
-* 查看 [SDK migration guide](/langsmith/smithdb-sdk-migration) 并规划您的 SDK 升级以及此安装。
 
 您可以稍后禁用 SmithDB。要将查询和摄取流量返回到 ClickHouse 并禁用 SmithDB 服务，请参阅[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting#disable-or-reset-smithdb)。
 

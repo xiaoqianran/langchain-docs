@@ -2,11 +2,11 @@
 
 # Deep Agents overview
 
-Agent harness for planning, subagents, and file-system context, available as Managed Deep Agents or the Deep Agents SDK
+Agent harness for planning, subagents, and file-system context, available as LangSmith Managed Agents or the Deep Agents SDK
 
-Deep Agents is the [agent harness](/oss/javascript/concepts/products#agent-harnesses-like-the-deep-agents-sdk) for complex, multi-step work. It adds planning, a virtual filesystem for context, subagent spawning, and long-term memory on top of LangChain and LangGraph.
+Deep Agents is the [agent harness](/oss/javascript/concepts/products#agent-harnesses-like-the-deep-agents-sdk) for complex, multi-step work. It adds planning, a virtual filesystem for context, subagent spawning, and long-term memory on top of LangChain and LangGraph. On popular benchmarks, Deep Agents is competitive with each frontier model's native harness, often at a lower cost. For results, see [Benchmarks](/oss/javascript/deepagents/benchmarks).
 
-Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
+Start with [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
 
 > [!TIP]
 >
@@ -14,7 +14,7 @@ Start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overv
 
 ## Choose how to run Deep Agents
 
-> [card] [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)
+> [card] [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)
 >
 > Build deep agents with managed deployment infrastructure for complex, long-running tasks. LangSmith runs the harness, Agent Server, sandboxes, and schedules.
 
@@ -35,7 +35,7 @@ Optional capabilities such as [task planning](#task-planning) and [skills](#skil
 
 ## Self-host with the SDK
 
-Use the open source SDK when you run the agent in your own process or container, need a custom [backend](/oss/javascript/deepagents/backends), store, or checkpointer, or want an [Agent Server](/langsmith/agent-server) you configure yourself. For managed deployment instead, see [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview).
+Use the open source SDK when you run the agent in your own process or container, need a custom [backend](/oss/javascript/deepagents/backends), store, or checkpointer, or want an [Agent Server](/langsmith/agent-server) you configure yourself. For managed deployment instead, see [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview).
 
 ### Try it
 
@@ -132,7 +132,7 @@ The backends support the following file system operations:
 | Tool | Description |
 | - | - |
 | `ls` | List files in a directory with metadata (size, modified time) |
-| `read_file` | Read file contents with line numbers, supports offset/limit for large files. Also supports returning multimodal content blocks for non-text files (images, video, audio, and documents). See supported extensions below. |
+| `read_file` | Read file contents with line numbers (default limit: 1,000 lines in `deepagents>=1.17.2`; 100 lines before that), supports offset/limit for large files. Also supports returning multimodal content blocks for non-text files (images, video, audio, and documents). See supported extensions below. |
 | `write_file` | Create new files |
 | `edit_file` | Perform exact string replacements in files (with global replace mode) |
 | `glob` | Find files matching patterns (e.g., `**/*.py`) |
@@ -388,7 +388,7 @@ For more information, see [Human-in-the-loop](/oss/javascript/deepagents/human-i
 
 ## Get started
 
-> [card] [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)
+> [card] [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)
 >
 > Build deep agents with managed deployment infrastructure
 

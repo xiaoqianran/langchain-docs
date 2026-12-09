@@ -16,6 +16,7 @@ To configure Agent Server settings:
 4. Update **Git Ref (Branch or Tag)** as needed. Enter a branch name or a full tag ref such as `refs/tags/v1.0.0`.
 5. For a branch, enable or disable **Deploy on push**. This option is unavailable for tags.
 6. (Optional) To limit which IP addresses can reach the Agent Server, add them under **Network Access**. For details, see [Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist).
+7. (Optional) To use a subdomain you own, [set up a custom domain](/langsmith/agent-server-custom-domain).
 
 Branch and tag creation or deletion events do not trigger revisions. Only pushes to an existing branch trigger an update.
 

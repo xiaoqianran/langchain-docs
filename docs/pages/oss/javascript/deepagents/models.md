@@ -47,6 +47,8 @@ The [Deep Agents eval suite](https://github.com/langchain-ai/deepagents/tree/mai
 
 For more information, see the [Eval runs](https://github.com/langchain-ai/deepagents/actions/workflows/evals.yml).
 
+To see how Deep Agents compares with other harnesses on the same models, see [Benchmarks](/oss/javascript/deepagents/benchmarks).
+
 ## Configure model parameters
 
 Pass a model string to [`createDeepAgent`](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) in `provider:model` format, or pass a configured model instance for full control. Under the hood, model strings are resolved via [`init_chat_model`](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel).

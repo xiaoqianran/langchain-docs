@@ -23,7 +23,7 @@ New SDK methods are required to query your traces with SmithDB. This guide helps
 * Queries run up to 12x faster on SmithDB. See the [benchmarks](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs#performance).
 * On LangSmith Cloud, the new query endpoints have higher rate limits than the deprecated ones.
 * Dedicated methods for [traces](/langsmith/smithdb-sdk-migration-traces) and [threads](/langsmith/smithdb-sdk-migration-threads) replace filtering runs by hand.
-* The deprecated methods stop working on January 31, 2027 on LangSmith Cloud, and when ClickHouse is turned off on self-hosted, at the latest with v0.19. Migrating early avoids a last-minute rush.
+* The deprecated methods stop working on February 15, 2027 on LangSmith Cloud, and when ClickHouse is turned off on self-hosted, at the latest with v0.19. Migrating early avoids a last-minute rush.
 
 ## Migrate with an AI agent
 
@@ -31,7 +31,7 @@ Copy the following prompt into your coding agent. It first sums up the change in
 
 Migrate off deprecated LangSmith endpoints
 
-Help me migrate this codebase off deprecated LangSmith API endpoints. On LangSmith Cloud they stop working on January 31, 2027. On self-hosted they stop working when ClickHouse is turned off, at the latest with the upgrade to v0.19. Calls may go through a LangSmith SDK (Python, TypeScript/JavaScript, Go or Java) or straight over HTTP; handle all of them.
+Help me migrate this codebase off deprecated LangSmith API endpoints. On LangSmith Cloud they stop working on February 15, 2027. On self-hosted they stop working when ClickHouse is turned off, at the latest with the upgrade to v0.19. Calls may go through a LangSmith SDK (Python, TypeScript/JavaScript, Go or Java) or straight over HTTP; handle all of them.
 
 Work in 4 phases, in order. Stop only where a phase says STOP, and wait for my go. Do not edit any file before I approve phase 2.
 
@@ -106,7 +106,7 @@ Each SDK method and its underlying endpoint share the same deprecation date.
 
 | Deployment | Deprecation | Removal |
 | - | - | - |
-| All Cloud regions | End of July 2026 | 31 Jan 2027 |
+| All Cloud regions | End of July 2026 | 15 Feb 2027 |
 | Self-Hosted | `v0.16` | `v0.19` |
 
 For details on how LangSmith deprecates and removes API endpoints and SDK methods, see [API and SDK deprecation policy](/langsmith/endpoint-deprecation).
@@ -127,8 +127,21 @@ The [LangSmith CLI](/langsmith/langsmith-cli) queries the same SmithDB-backed en
 
 ## About self-hosted
 
+* Complete the SDK and API migration before you [start migrating an existing installation to SmithDB](/langsmith/self-host-smithdb-install#before-you-begin).
 * The deprecated methods stop working once ClickHouse is disabled.
 * Where possible, the SDK raises a warning or error identifying the version to upgrade to, instead of failing without explanation.
+
+## Find callers of deprecated endpoints
+
+The **Deprecated API Usage** report shows which API keys recently called deprecated endpoints and who owns those keys. Use it to identify the teams that need to migrate.
+
+On self-hosted LangSmith, this report requires v0.18 or later. Organization admins can open it in organization settings, and workspace admins can open it in workspace settings.
+
+To contact the owners:
+
+1. Go to **Settings** > **Deprecated API Usage**.
+2. Select **Reach owners** > **Export for mail merge** to download a CSV with owner email addresses and draft messages.
+3. Send the messages to the owners and ask their teams to replace the deprecated calls. Check the report again to confirm that new calls have stopped.
 
 ## Methods by area
 

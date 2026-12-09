@@ -19,7 +19,7 @@
 
 > [!注意]
 >
-> `runs.query` 替换已弃用的 `list_runs` / `listRuns` 和 `read_run` / `readRun`。 LangSmith Cloud 于 2027 年 1 月 31 日删除它们，自托管 LangSmith 在 v0.19 中删除它们。新方法需要 `langsmith>=0.10.15` (Python) 或 `langsmith>=0.8.9` (TypeScript)，以及自托管的 LangSmith v0.16 或更高版本。有关更改的完整列表，请参阅[migration guide](/langsmith/smithdb-sdk-migration-query-runs)。> [!注意]
+> `runs.query` 替换已弃用的 `list_runs` / `listRuns` 和 `read_run` / `readRun`。 LangSmith Cloud 于 2027 年 2 月 15 日删除它们，自托管 LangSmith 在 v0.19 中删除它们。新方法需要 `langsmith>=0.10.15` (Python) 或 `langsmith>=0.8.9` (TypeScript)，以及自托管的 LangSmith v0.16 或更高版本。有关更改的完整列表，请参阅[migration guide](/langsmith/smithdb-sdk-migration-query-runs)。> [!注意]
 >
 > 要查询代理环境、实验或评估器的踪迹，[resolve it](/langsmith/resolve-an-agent) 并将返回的`session_id` 作为`project_ids` 中的项目传递。解决需要最新的 SDK 和LangSmith 版本，并且在 BYOC 数据平面上不可用。有关要求和 BYOC 替代方案，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。
 
@@ -902,7 +902,7 @@ for await (const candidate of client.runs.query({
 
 为了优化查询，示例：
 
-1、查询工具运行时只选择必要的字段，以减少查询时间。
+1. 查询工具运行时只选择必要的字段，以减少查询时间。
 2. 批量获取根运行 ID。根运行的 ID 是其跟踪 ID。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}

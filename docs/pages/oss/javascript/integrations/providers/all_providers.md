@@ -460,6 +460,14 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Product search across thousands of retailers, with each retailer's offer and live price.
 
+> [card] [check402Tool](https://github.com/agent402-dev/agent402-toolkit/tree/main/packages/langchain-tools#readme)
+>
+> check402Tool checks x402 paid APIs with one request without a payment header and reports problems in the 402 response without signing or paying.
+
+> [card] [Cite42](https://www.cite42.dev/docs/guides/langchain)
+>
+> Tools for AI search visibility and SEO data: brand mentions and citations in ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews, plus keyword data.
+
 > [card] [ClawFetch](https://github.com/clawfetch/integrations#readme)
 >
 > ClawFetch provides web intelligence tools for agents, including fetch, JavaScript rendering, extraction, document parsing, and company research.
@@ -563,6 +571,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Mercedes-Benz Service Reminder](https://github.com/gentlegiant96202/mercedes-benz-service-reminder-mcp#readme)
 >
 > MCP tools from SilberArrows for Mercedes-Benz Service A/B reminders, service explanations, and warning-light guidance.
+
+> [card] [MIND](https://github.com/theastraway/mind-langchainjs#readme)
+>
+> MIND long-term memory and knowledge graph for agents: tools to store, search and load context and manage to-dos, plus a retriever.
 
 > [card] [OceanAltPayeeCheckTool](https://oceanalt.com/en/developers/langchain)
 >
@@ -793,6 +805,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [BRYDGE](https://github.com/contactkontey-dotcom/langchain-brydge#readme)
 >
 > Supervises an agent's tool calls with BRYDGE and checks the destination system's own records to report whether each action happened as permitted.
+
+> [card] [guardChatOpenAI](https://github.com/canblmz1/prefix-safe-json#langchainjs--langgraphjs)
+>
+> Refuses streamed ChatOpenAI tool calls in LangGraph.js agents before ToolNode runs them when the stream does not confirm completion.
 
 > [card] [Nace](https://github.com/nace-ai/langchain-nace-js#readme)
 >

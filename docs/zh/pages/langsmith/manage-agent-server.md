@@ -18,6 +18,7 @@
 4. 根据需要更新 **Git Ref（分支或标签）**。输入分支名称或完整标签引用，例如 `refs/tags/v1.0.0`。
 5. 对于分支，启用或禁用**推送时部署**。此选项对标签不可用。
 6. （可选）要限制哪些 IP 地址可以访问代理服务器，请将它们添加到 **网络访问** 下。详情请参见[Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist)。
+7.（可选）要使用您拥有的子域，[set up a custom domain](/langsmith/agent-server-custom-domain)。
 
 分支和标签创建或删除事件不会触发修订。仅推送到现有分支会触发更新。当多次推送快速连续发生时，LangSmith 将更新排队。当前构建完成后，LangSmith构建最近的提交并跳过其他排队的提交。
 
@@ -29,7 +30,7 @@
 
 如果您将存储库转移到另一个 GitHub 帐户，请先[give the app access to it](/langsmith/deploy-to-cloud#manage-github-repository-access)。
 
-要通过 API 更改存储库，请在 `PATCH /v2/deployments/{deployment_id}` 请求中发送 `source_config.repo_url`。有关更多信息，请参阅[Control plane API reference](/langsmith/api-ref-control-plane)。
+要通过 API 更改存储库，请在 `PATCH /v2/deployments/{deployment_id}` 请求中发送 `source_config.repo_url`。欲了解更多信息，请参阅[Control plane API reference](/langsmith/api-ref-control-plane)。
 
 ## 删除代理服务器
 

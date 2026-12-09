@@ -353,6 +353,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`UploadPostToolkit`](https://docs.upload-post.com/guides/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-upload-post/month)](https://pypi.org/project/langchain-upload-post/) |
 | [`Mixpeek`](https://mixpeek.com/docs/agent-integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mixpeek/month)](https://pypi.org/project/langchain-mixpeek/) |
 | [`KavelImageGenerator`](https://kavel.readthedocs.io/en/latest/integrations/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-kavel/month)](https://pypi.org/project/langchain-kavel/) |
+| [`Browz`](https://gobrowz.com/integrations/ai-agents/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/browz-mcp/month)](https://pypi.org/project/browz-mcp/) |
 | [`AigifmakerGifGenerator`](https://aigifmaker.readthedocs.io/en/latest/integrations/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-aigifmaker/month)](https://pypi.org/project/langchain-aigifmaker/) |
 | [`PinkToolkit`](https://pinkwallet.com/agentic/connect/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pink/month)](https://pypi.org/project/langchain-pink/) |
 | [`MartToolkit`](https://github.com/Mart-API/langchain-mart#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mart/month)](https://pypi.org/project/langchain-mart/) |
@@ -667,11 +668,14 @@ The following table shows tools that generate video, image, or audio assets:
 | [`MovoaVideoGenerator`](https://movoa.readthedocs.io/en/latest/integrations/langchain/) | N/A |
 | [`PandexSearch`](https://github.com/pandex-io/langchain-pandex) | N/A |
 | [`NumbersSGToolkit`](https://numbers.sg/developers/langchain/) | N/A |
+| [`PastDevRecallTool`](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-agent-tools) | N/A |
 | [`PiloterrGoogleSearch`](https://github.com/piloterr/langchain-piloterr#readme) | N/A |
 | [`POPCORN`](https://github.com/violetclaire/popcorn-temporal-anchor/tree/main/langchain-popcorn) | N/A |
 | [`PopNowToolkit`](https://popnow.ai/docs/langchain) | N/A |
 | [`ScrapeUnblockerToolkit`](https://docs.scrapeunblocker.com/sdks/langchain) | N/A |
 | [`SideQuest`](https://sidequestpays.com/docs#langchain) | N/A |
+| [`SitelasToolkit`](https://github.com/sitelas-hq/sitelas-agent-tools/tree/main/langchain-sitelas) | N/A |
+| [`SkewtapeToolkit`](https://github.com/skewtape/langchain-skewtape#readme) | N/A |
 | [`Stagehand`](/oss/python/integrations/tools/stagehand) | N/A |
 | [`WarToolsAI`](https://github.com/jmmana/WarToolsAI/tree/main/packages/langchain) | N/A |
 

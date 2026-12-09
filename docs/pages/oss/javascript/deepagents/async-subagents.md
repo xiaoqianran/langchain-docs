@@ -8,7 +8,7 @@ Async subagents let a supervisor agent launch background tasks that return immed
 
 This builds on [subagents](/oss/javascript/deepagents/subagents), which run synchronously and block the supervisor until completion. Use async subagents when tasks are long-running, parallelizable, or need mid-flight steering.
 
-To run async subagents in a managed agent, enable them with `async: true`. See [Async subagents in Managed Deep Agents](/langsmith/javascript/managed-deep-agents-subagents#async-subagents).
+To run async subagents in a managed agent, enable them with `async: true`. See [Async subagents in LangSmith Managed Agents](/langsmith/javascript/managed-agents-subagents#async-subagents).
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph TB

@@ -13,3 +13,6 @@ recorded on existing runs are not recomputed.
 Returns 404 if the workspace has no entry with this ID, including
 LangSmith default entries. Returns 409 if the change would duplicate
 another entry's match conditions.
+
+A model config's price keeps its `model_config_id`, and updating it also
+needs permission to edit that configuration.

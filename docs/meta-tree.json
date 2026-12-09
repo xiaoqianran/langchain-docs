@@ -477,12 +477,6 @@
           "rel": "langsmith/aes-encryption.md"
         }
       ],
-      "agent-auth": [
-        {
-          "title": "Set up Agent Auth",
-          "rel": "langsmith/agent-auth.md"
-        }
-      ],
       "agent-auth-verify-page": [
         {
           "title": "Build a verify page for connect links",
@@ -511,6 +505,12 @@
         {
           "title": "Agent Server changelog",
           "rel": "langsmith/agent-server-changelog.md"
+        }
+      ],
+      "agent-server-custom-domain": [
+        {
+          "title": "Set up a custom domain for an Agent Server",
+          "rel": "langsmith/agent-server-custom-domain.md"
         }
       ],
       "agent-server-distributed-tracing": [
@@ -677,7 +677,7 @@
       ],
       "build-an-agent": [
         {
-          "title": "Build an agent with LangSmith Studio",
+          "title": "Get started with Studio",
           "rel": "langsmith/build-an-agent.md"
         }
       ],
@@ -747,6 +747,12 @@
           "rel": "langsmith/byoc-data-plane-cost-gcp.md"
         }
       ],
+      "byoc-deploy-from-github": [
+        {
+          "title": "Deploy from GitHub on BYOC",
+          "rel": "langsmith/byoc-deploy-from-github.md"
+        }
+      ],
       "byoc-faq": [
         {
           "title": "BYOC FAQ",
@@ -757,6 +763,18 @@
         {
           "title": "Migrate to BYOC",
           "rel": "langsmith/byoc-migration.md"
+        }
+      ],
+      "byoc-monitoring-logs": [
+        {
+          "title": "Monitoring and logs on BYOC",
+          "rel": "langsmith/byoc-monitoring-logs.md"
+        }
+      ],
+      "byoc-namespaces-identities": [
+        {
+          "title": "Kubernetes namespaces and identities on BYOC",
+          "rel": "langsmith/byoc-namespaces-identities.md"
         }
       ],
       "byoc-networking-gcp": [
@@ -793,6 +811,18 @@
         {
           "title": "BYOC operations on Azure",
           "rel": "langsmith/byoc-operations-azure.md"
+        }
+      ],
+      "byoc-optional-features": [
+        {
+          "title": "Optional features for BYOC deployments",
+          "rel": "langsmith/byoc-optional-features.md"
+        }
+      ],
+      "byoc-serverless-dedicated": [
+        {
+          "title": "Serverless and dedicated deployments on BYOC",
+          "rel": "langsmith/byoc-serverless-dedicated.md"
         }
       ],
       "byoc-shared-responsibility": [
@@ -1249,6 +1279,12 @@
         {
           "title": "Deploy to an agent environment",
           "rel": "langsmith/deploy-to-agent-environment.md"
+        }
+      ],
+      "deploy-to-byoc": [
+        {
+          "title": "Deploy to BYOC",
+          "rel": "langsmith/deploy-to-byoc.md"
         }
       ],
       "deploy-to-cloud": [
@@ -2595,6 +2631,12 @@
           "rel": "langsmith/self-host-insights-chat.md"
         }
       ],
+      "self-host-instance-health": [
+        {
+          "title": "Built-in observability",
+          "rel": "langsmith/self-host-instance-health.md"
+        }
+      ],
       "self-host-mirroring-images": [
         {
           "title": "Mirror images for your LangSmith installation",
@@ -2911,6 +2953,12 @@
         {
           "title": "Agent Server metrics",
           "rel": "langsmith/self-hosted-agent-server-metrics.md"
+        }
+      ],
+      "self-hosted-autoscaling-overrides": [
+        {
+          "title": "Customize Agent Server autoscaling",
+          "rel": "langsmith/self-hosted-autoscaling-overrides.md"
         }
       ],
       "self-hosted-changelog": [
@@ -3477,6 +3525,12 @@
         {
           "title": "Trace Cursor sessions",
           "rel": "langsmith/trace-with-cursor.md"
+        }
+      ],
+      "trace-with-devin": [
+        {
+          "title": "Trace Devin sessions",
+          "rel": "langsmith/trace-with-devin.md"
         }
       ],
       "trace-with-google-adk": [
@@ -4227,232 +4281,244 @@
     "id": "langsmith-js",
     "name": "LangSmith · JS",
     "groups": {
-      "managed-deep-agents-agent-definition": [
+      "managed-agents-agent-definition": [
         {
-          "title": "Define a Managed Deep Agent",
-          "rel": "langsmith/javascript/managed-deep-agents-agent-definition.md"
+          "title": "Define a Managed Agent",
+          "rel": "langsmith/javascript/managed-agents-agent-definition.md"
         }
       ],
-      "managed-deep-agents-agent-owned-interrupts": [
+      "managed-agents-agent-owned-interrupts": [
         {
           "title": "Prompt Slack users with agent-owned interrupts",
-          "rel": "langsmith/javascript/managed-deep-agents-agent-owned-interrupts.md"
+          "rel": "langsmith/javascript/managed-agents-agent-owned-interrupts.md"
         }
       ],
-      "managed-deep-agents-browser-use": [
+      "managed-agents-browser-use": [
         {
           "title": "Browser use",
-          "rel": "langsmith/javascript/managed-deep-agents-browser-use.md"
+          "rel": "langsmith/javascript/managed-agents-browser-use.md"
         }
       ],
-      "managed-deep-agents-channels": [
+      "managed-agents-channels": [
         {
-          "title": "Connect Managed Deep Agents to channels",
-          "rel": "langsmith/javascript/managed-deep-agents-channels.md"
+          "title": "Connect Managed Agents to channels",
+          "rel": "langsmith/javascript/managed-agents-channels.md"
         }
       ],
-      "managed-deep-agents-channels-http": [
+      "managed-agents-channels-http": [
         {
-          "title": "Connect a Managed Deep Agent to a custom channel over HTTP",
-          "rel": "langsmith/javascript/managed-deep-agents-channels-http.md"
+          "title": "Connect a Managed Agent to a custom channel over HTTP",
+          "rel": "langsmith/javascript/managed-agents-channels-http.md"
         }
       ],
-      "managed-deep-agents-channels-slack": [
+      "managed-agents-channels-slack": [
         {
-          "title": "Connect a Managed Deep Agent to Slack",
-          "rel": "langsmith/javascript/managed-deep-agents-channels-slack.md"
+          "title": "Connect a Managed Agent to Slack",
+          "rel": "langsmith/javascript/managed-agents-channels-slack.md"
         }
       ],
-      "managed-deep-agents-cli": [
+      "managed-agents-cli": [
         {
-          "title": "Managed Deep Agents CLI reference",
-          "rel": "langsmith/javascript/managed-deep-agents-cli.md"
+          "title": "Managed Agents CLI reference",
+          "rel": "langsmith/javascript/managed-agents-cli.md"
         }
       ],
-      "managed-deep-agents-connections": [
+      "managed-agents-connections": [
         {
           "title": "Manage connections",
-          "rel": "langsmith/javascript/managed-deep-agents-connections.md"
+          "rel": "langsmith/javascript/managed-agents-connections.md"
         }
       ],
-      "managed-deep-agents-context-hub": [
+      "managed-agents-context-hub": [
         {
-          "title": "Manage Context Hub for Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-context-hub.md"
+          "title": "Manage Context Hub for Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-context-hub.md"
         }
       ],
-      "managed-deep-agents-custom-frontend": [
+      "managed-agents-custom-frontend": [
         {
-          "title": "Build a custom frontend for a Managed Deep Agent",
-          "rel": "langsmith/javascript/managed-deep-agents-custom-frontend.md"
+          "title": "Build a custom frontend for a Managed Agent",
+          "rel": "langsmith/javascript/managed-agents-custom-frontend.md"
         }
       ],
-      "managed-deep-agents-deploy": [
+      "managed-agents-deploy": [
         {
-          "title": "Deploy a Managed Deep Agent",
-          "rel": "langsmith/javascript/managed-deep-agents-deploy.md"
+          "title": "Deploy a Managed Agent",
+          "rel": "langsmith/javascript/managed-agents-deploy.md"
         }
       ],
-      "managed-deep-agents-design-agent": [
+      "managed-agents-design-agent": [
         {
           "title": "Deploy the open-source design agent",
-          "rel": "langsmith/javascript/managed-deep-agents-design-agent.md"
+          "rel": "langsmith/javascript/managed-agents-design-agent.md"
         }
       ],
-      "managed-deep-agents-dreaming": [
+      "managed-agents-dreaming": [
         {
-          "title": "Dream over traces",
-          "rel": "langsmith/javascript/managed-deep-agents-dreaming.md"
+          "title": "Consolidate memory with dreaming",
+          "rel": "langsmith/javascript/managed-agents-dreaming.md"
         }
       ],
-      "managed-deep-agents-evals": [
+      "managed-agents-evals": [
         {
-          "title": "Evaluate Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-evals.md"
+          "title": "Evaluate Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-evals.md"
         }
       ],
-      "managed-deep-agents-goal-oriented": [
+      "managed-agents-export-from-fleet": [
+        {
+          "title": "Export a Studio agent",
+          "rel": "langsmith/javascript/managed-agents-export-from-fleet.md"
+        }
+      ],
+      "managed-agents-goal-oriented": [
         {
           "title": "Work toward a goal over time",
-          "rel": "langsmith/javascript/managed-deep-agents-goal-oriented.md"
+          "rel": "langsmith/javascript/managed-agents-goal-oriented.md"
         }
       ],
-      "managed-deep-agents-identity": [
+      "managed-agents-heartbeats": [
         {
-          "title": "Add identity to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-identity.md"
+          "title": "Run a per-user heartbeat",
+          "rel": "langsmith/javascript/managed-agents-heartbeats.md"
         }
       ],
-      "managed-deep-agents-instructions": [
+      "managed-agents-identity": [
         {
-          "title": "Add instructions to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-instructions.md"
+          "title": "Add identity to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-identity.md"
         }
       ],
-      "managed-deep-agents-local-development": [
+      "managed-agents-instructions": [
+        {
+          "title": "Add instructions to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-instructions.md"
+        }
+      ],
+      "managed-agents-local-development": [
         {
           "title": "Develop locally with LangSmith Studio",
-          "rel": "langsmith/javascript/managed-deep-agents-local-development.md"
+          "rel": "langsmith/javascript/managed-agents-local-development.md"
         }
       ],
-      "managed-deep-agents-mcp-connectors": [
+      "managed-agents-mcp-connectors": [
         {
           "title": "Connect to MCP servers",
-          "rel": "langsmith/javascript/managed-deep-agents-mcp-connectors.md"
+          "rel": "langsmith/javascript/managed-agents-mcp-connectors.md"
         }
       ],
-      "managed-deep-agents-mcp-endpoint": [
+      "managed-agents-mcp-endpoint": [
         {
-          "title": "Connect MCP clients to a Managed Deep Agent",
-          "rel": "langsmith/javascript/managed-deep-agents-mcp-endpoint.md"
+          "title": "Connect MCP clients to a Managed Agent",
+          "rel": "langsmith/javascript/managed-agents-mcp-endpoint.md"
         }
       ],
-      "managed-deep-agents-memory": [
+      "managed-agents-memory": [
         {
-          "title": "Add memory to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-memory.md"
+          "title": "Add memory to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-memory.md"
         }
       ],
-      "managed-deep-agents-middleware": [
+      "managed-agents-middleware": [
         {
-          "title": "Add custom middleware to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-middleware.md"
+          "title": "Add custom middleware to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-middleware.md"
         }
       ],
-      "managed-deep-agents-migrate": [
+      "managed-agents-migrate": [
         {
-          "title": "Move from Deep Agents to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-migrate.md"
+          "title": "Move from Deep Agents to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-migrate.md"
         }
       ],
-      "managed-deep-agents-overview": [
+      "managed-agents-overview": [
         {
-          "title": "Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-overview.md"
+          "title": "Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-overview.md"
         }
       ],
-      "managed-deep-agents-paid-media-agent": [
+      "managed-agents-patterns": [
         {
-          "title": "Deploy the open-source paid media agent",
-          "rel": "langsmith/javascript/managed-deep-agents-paid-media-agent.md"
+          "title": "Managed Agents patterns",
+          "rel": "langsmith/javascript/managed-agents-patterns.md"
         }
       ],
-      "managed-deep-agents-patterns": [
+      "managed-agents-persistent-agent": [
         {
-          "title": "Managed Deep Agents patterns",
-          "rel": "langsmith/javascript/managed-deep-agents-patterns.md"
+          "title": "Persistent Agent template",
+          "rel": "langsmith/javascript/managed-agents-persistent-agent.md"
         }
       ],
-      "managed-deep-agents-project-structure": [
+      "managed-agents-playbooks": [
         {
-          "title": "Managed Deep Agents project structure",
-          "rel": "langsmith/javascript/managed-deep-agents-project-structure.md"
+          "title": "Build adoptable playbooks",
+          "rel": "langsmith/javascript/managed-agents-playbooks.md"
         }
       ],
-      "managed-deep-agents-quickstart": [
+      "managed-agents-project-structure": [
         {
-          "title": "Managed Deep Agents quickstart",
-          "rel": "langsmith/javascript/managed-deep-agents-quickstart.md"
+          "title": "Managed Agents project structure",
+          "rel": "langsmith/javascript/managed-agents-project-structure.md"
         }
       ],
-      "managed-deep-agents-runtime": [
+      "managed-agents-quickstart": [
         {
-          "title": "Managed Deep Agents runtime",
-          "rel": "langsmith/javascript/managed-deep-agents-runtime.md"
+          "title": "Get started locally",
+          "rel": "langsmith/javascript/managed-agents-quickstart.md"
         }
       ],
-      "managed-deep-agents-sandboxes": [
+      "managed-agents-runtime": [
         {
-          "title": "Add a sandbox to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-sandboxes.md"
+          "title": "Managed Agents runtime",
+          "rel": "langsmith/javascript/managed-agents-runtime.md"
         }
       ],
-      "managed-deep-agents-schedules": [
+      "managed-agents-sandboxes": [
         {
-          "title": "Add schedules to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-schedules.md"
+          "title": "Add a sandbox to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-sandboxes.md"
         }
       ],
-      "managed-deep-agents-search": [
+      "managed-agents-schedules": [
+        {
+          "title": "Add schedules to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-schedules.md"
+        }
+      ],
+      "managed-agents-search": [
         {
           "title": "Web search",
-          "rel": "langsmith/javascript/managed-deep-agents-search.md"
+          "rel": "langsmith/javascript/managed-agents-search.md"
         }
       ],
-      "managed-deep-agents-skills": [
+      "managed-agents-skills": [
         {
-          "title": "Add skills to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-skills.md"
+          "title": "Add skills to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-skills.md"
         }
       ],
-      "managed-deep-agents-subagents": [
+      "managed-agents-subagents": [
         {
           "title": "Subagents",
-          "rel": "langsmith/javascript/managed-deep-agents-subagents.md"
+          "rel": "langsmith/javascript/managed-agents-subagents.md"
         }
       ],
-      "managed-deep-agents-swarm": [
+      "managed-agents-swarm": [
         {
-          "title": "Investigate an incident with a swarm",
-          "rel": "langsmith/javascript/managed-deep-agents-swarm.md"
+          "title": "Coordinate work with a swarm",
+          "rel": "langsmith/javascript/managed-agents-swarm.md"
         }
       ],
-      "managed-deep-agents-tools": [
+      "managed-agents-tools": [
         {
-          "title": "Add custom tools to Managed Deep Agents",
-          "rel": "langsmith/javascript/managed-deep-agents-tools.md"
+          "title": "Add custom tools to Managed Agents",
+          "rel": "langsmith/javascript/managed-agents-tools.md"
         }
       ],
-      "managed-deep-agents-tutorial": [
-        {
-          "title": "Build a daily digest agent",
-          "rel": "langsmith/javascript/managed-deep-agents-tutorial.md"
-        }
-      ],
-      "managed-deep-agents-watch-mode": [
+      "managed-agents-watch-mode": [
         {
           "title": "Build a Slack watch agent",
-          "rel": "langsmith/javascript/managed-deep-agents-watch-mode.md"
+          "rel": "langsmith/javascript/managed-agents-watch-mode.md"
         }
       ]
     }
@@ -4461,232 +4527,244 @@
     "id": "langsmith-py",
     "name": "LangSmith · Python",
     "groups": {
-      "managed-deep-agents-agent-definition": [
+      "managed-agents-agent-definition": [
         {
-          "title": "Define a Managed Deep Agent",
-          "rel": "langsmith/python/managed-deep-agents-agent-definition.md"
+          "title": "Define a Managed Agent",
+          "rel": "langsmith/python/managed-agents-agent-definition.md"
         }
       ],
-      "managed-deep-agents-agent-owned-interrupts": [
+      "managed-agents-agent-owned-interrupts": [
         {
           "title": "Prompt Slack users with agent-owned interrupts",
-          "rel": "langsmith/python/managed-deep-agents-agent-owned-interrupts.md"
+          "rel": "langsmith/python/managed-agents-agent-owned-interrupts.md"
         }
       ],
-      "managed-deep-agents-browser-use": [
+      "managed-agents-browser-use": [
         {
           "title": "Browser use",
-          "rel": "langsmith/python/managed-deep-agents-browser-use.md"
+          "rel": "langsmith/python/managed-agents-browser-use.md"
         }
       ],
-      "managed-deep-agents-channels": [
+      "managed-agents-channels": [
         {
-          "title": "Connect Managed Deep Agents to channels",
-          "rel": "langsmith/python/managed-deep-agents-channels.md"
+          "title": "Connect Managed Agents to channels",
+          "rel": "langsmith/python/managed-agents-channels.md"
         }
       ],
-      "managed-deep-agents-channels-http": [
+      "managed-agents-channels-http": [
         {
-          "title": "Connect a Managed Deep Agent to a custom channel over HTTP",
-          "rel": "langsmith/python/managed-deep-agents-channels-http.md"
+          "title": "Connect a Managed Agent to a custom channel over HTTP",
+          "rel": "langsmith/python/managed-agents-channels-http.md"
         }
       ],
-      "managed-deep-agents-channels-slack": [
+      "managed-agents-channels-slack": [
         {
-          "title": "Connect a Managed Deep Agent to Slack",
-          "rel": "langsmith/python/managed-deep-agents-channels-slack.md"
+          "title": "Connect a Managed Agent to Slack",
+          "rel": "langsmith/python/managed-agents-channels-slack.md"
         }
       ],
-      "managed-deep-agents-cli": [
+      "managed-agents-cli": [
         {
-          "title": "Managed Deep Agents CLI reference",
-          "rel": "langsmith/python/managed-deep-agents-cli.md"
+          "title": "Managed Agents CLI reference",
+          "rel": "langsmith/python/managed-agents-cli.md"
         }
       ],
-      "managed-deep-agents-connections": [
+      "managed-agents-connections": [
         {
           "title": "Manage connections",
-          "rel": "langsmith/python/managed-deep-agents-connections.md"
+          "rel": "langsmith/python/managed-agents-connections.md"
         }
       ],
-      "managed-deep-agents-context-hub": [
+      "managed-agents-context-hub": [
         {
-          "title": "Manage Context Hub for Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-context-hub.md"
+          "title": "Manage Context Hub for Managed Agents",
+          "rel": "langsmith/python/managed-agents-context-hub.md"
         }
       ],
-      "managed-deep-agents-custom-frontend": [
+      "managed-agents-custom-frontend": [
         {
-          "title": "Build a custom frontend for a Managed Deep Agent",
-          "rel": "langsmith/python/managed-deep-agents-custom-frontend.md"
+          "title": "Build a custom frontend for a Managed Agent",
+          "rel": "langsmith/python/managed-agents-custom-frontend.md"
         }
       ],
-      "managed-deep-agents-deploy": [
+      "managed-agents-deploy": [
         {
-          "title": "Deploy a Managed Deep Agent",
-          "rel": "langsmith/python/managed-deep-agents-deploy.md"
+          "title": "Deploy a Managed Agent",
+          "rel": "langsmith/python/managed-agents-deploy.md"
         }
       ],
-      "managed-deep-agents-design-agent": [
+      "managed-agents-design-agent": [
         {
           "title": "Deploy the open-source design agent",
-          "rel": "langsmith/python/managed-deep-agents-design-agent.md"
+          "rel": "langsmith/python/managed-agents-design-agent.md"
         }
       ],
-      "managed-deep-agents-dreaming": [
+      "managed-agents-dreaming": [
         {
-          "title": "Dream over traces",
-          "rel": "langsmith/python/managed-deep-agents-dreaming.md"
+          "title": "Consolidate memory with dreaming",
+          "rel": "langsmith/python/managed-agents-dreaming.md"
         }
       ],
-      "managed-deep-agents-evals": [
+      "managed-agents-evals": [
         {
-          "title": "Evaluate Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-evals.md"
+          "title": "Evaluate Managed Agents",
+          "rel": "langsmith/python/managed-agents-evals.md"
         }
       ],
-      "managed-deep-agents-goal-oriented": [
+      "managed-agents-export-from-fleet": [
+        {
+          "title": "Export a Studio agent",
+          "rel": "langsmith/python/managed-agents-export-from-fleet.md"
+        }
+      ],
+      "managed-agents-goal-oriented": [
         {
           "title": "Work toward a goal over time",
-          "rel": "langsmith/python/managed-deep-agents-goal-oriented.md"
+          "rel": "langsmith/python/managed-agents-goal-oriented.md"
         }
       ],
-      "managed-deep-agents-identity": [
+      "managed-agents-heartbeats": [
         {
-          "title": "Add identity to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-identity.md"
+          "title": "Run a per-user heartbeat",
+          "rel": "langsmith/python/managed-agents-heartbeats.md"
         }
       ],
-      "managed-deep-agents-instructions": [
+      "managed-agents-identity": [
         {
-          "title": "Add instructions to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-instructions.md"
+          "title": "Add identity to Managed Agents",
+          "rel": "langsmith/python/managed-agents-identity.md"
         }
       ],
-      "managed-deep-agents-local-development": [
+      "managed-agents-instructions": [
+        {
+          "title": "Add instructions to Managed Agents",
+          "rel": "langsmith/python/managed-agents-instructions.md"
+        }
+      ],
+      "managed-agents-local-development": [
         {
           "title": "Develop locally with LangSmith Studio",
-          "rel": "langsmith/python/managed-deep-agents-local-development.md"
+          "rel": "langsmith/python/managed-agents-local-development.md"
         }
       ],
-      "managed-deep-agents-mcp-connectors": [
+      "managed-agents-mcp-connectors": [
         {
           "title": "Connect to MCP servers",
-          "rel": "langsmith/python/managed-deep-agents-mcp-connectors.md"
+          "rel": "langsmith/python/managed-agents-mcp-connectors.md"
         }
       ],
-      "managed-deep-agents-mcp-endpoint": [
+      "managed-agents-mcp-endpoint": [
         {
-          "title": "Connect MCP clients to a Managed Deep Agent",
-          "rel": "langsmith/python/managed-deep-agents-mcp-endpoint.md"
+          "title": "Connect MCP clients to a Managed Agent",
+          "rel": "langsmith/python/managed-agents-mcp-endpoint.md"
         }
       ],
-      "managed-deep-agents-memory": [
+      "managed-agents-memory": [
         {
-          "title": "Add memory to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-memory.md"
+          "title": "Add memory to Managed Agents",
+          "rel": "langsmith/python/managed-agents-memory.md"
         }
       ],
-      "managed-deep-agents-middleware": [
+      "managed-agents-middleware": [
         {
-          "title": "Add custom middleware to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-middleware.md"
+          "title": "Add custom middleware to Managed Agents",
+          "rel": "langsmith/python/managed-agents-middleware.md"
         }
       ],
-      "managed-deep-agents-migrate": [
+      "managed-agents-migrate": [
         {
-          "title": "Move from Deep Agents to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-migrate.md"
+          "title": "Move from Deep Agents to Managed Agents",
+          "rel": "langsmith/python/managed-agents-migrate.md"
         }
       ],
-      "managed-deep-agents-overview": [
+      "managed-agents-overview": [
         {
-          "title": "Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-overview.md"
+          "title": "Managed Agents",
+          "rel": "langsmith/python/managed-agents-overview.md"
         }
       ],
-      "managed-deep-agents-paid-media-agent": [
+      "managed-agents-patterns": [
         {
-          "title": "Deploy the open-source paid media agent",
-          "rel": "langsmith/python/managed-deep-agents-paid-media-agent.md"
+          "title": "Managed Agents patterns",
+          "rel": "langsmith/python/managed-agents-patterns.md"
         }
       ],
-      "managed-deep-agents-patterns": [
+      "managed-agents-persistent-agent": [
         {
-          "title": "Managed Deep Agents patterns",
-          "rel": "langsmith/python/managed-deep-agents-patterns.md"
+          "title": "Persistent Agent template",
+          "rel": "langsmith/python/managed-agents-persistent-agent.md"
         }
       ],
-      "managed-deep-agents-project-structure": [
+      "managed-agents-playbooks": [
         {
-          "title": "Managed Deep Agents project structure",
-          "rel": "langsmith/python/managed-deep-agents-project-structure.md"
+          "title": "Build adoptable playbooks",
+          "rel": "langsmith/python/managed-agents-playbooks.md"
         }
       ],
-      "managed-deep-agents-quickstart": [
+      "managed-agents-project-structure": [
         {
-          "title": "Managed Deep Agents quickstart",
-          "rel": "langsmith/python/managed-deep-agents-quickstart.md"
+          "title": "Managed Agents project structure",
+          "rel": "langsmith/python/managed-agents-project-structure.md"
         }
       ],
-      "managed-deep-agents-runtime": [
+      "managed-agents-quickstart": [
         {
-          "title": "Managed Deep Agents runtime",
-          "rel": "langsmith/python/managed-deep-agents-runtime.md"
+          "title": "Get started locally",
+          "rel": "langsmith/python/managed-agents-quickstart.md"
         }
       ],
-      "managed-deep-agents-sandboxes": [
+      "managed-agents-runtime": [
         {
-          "title": "Add a sandbox to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-sandboxes.md"
+          "title": "Managed Agents runtime",
+          "rel": "langsmith/python/managed-agents-runtime.md"
         }
       ],
-      "managed-deep-agents-schedules": [
+      "managed-agents-sandboxes": [
         {
-          "title": "Add schedules to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-schedules.md"
+          "title": "Add a sandbox to Managed Agents",
+          "rel": "langsmith/python/managed-agents-sandboxes.md"
         }
       ],
-      "managed-deep-agents-search": [
+      "managed-agents-schedules": [
+        {
+          "title": "Add schedules to Managed Agents",
+          "rel": "langsmith/python/managed-agents-schedules.md"
+        }
+      ],
+      "managed-agents-search": [
         {
           "title": "Web search",
-          "rel": "langsmith/python/managed-deep-agents-search.md"
+          "rel": "langsmith/python/managed-agents-search.md"
         }
       ],
-      "managed-deep-agents-skills": [
+      "managed-agents-skills": [
         {
-          "title": "Add skills to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-skills.md"
+          "title": "Add skills to Managed Agents",
+          "rel": "langsmith/python/managed-agents-skills.md"
         }
       ],
-      "managed-deep-agents-subagents": [
+      "managed-agents-subagents": [
         {
           "title": "Subagents",
-          "rel": "langsmith/python/managed-deep-agents-subagents.md"
+          "rel": "langsmith/python/managed-agents-subagents.md"
         }
       ],
-      "managed-deep-agents-swarm": [
+      "managed-agents-swarm": [
         {
-          "title": "Investigate an incident with a swarm",
-          "rel": "langsmith/python/managed-deep-agents-swarm.md"
+          "title": "Coordinate work with a swarm",
+          "rel": "langsmith/python/managed-agents-swarm.md"
         }
       ],
-      "managed-deep-agents-tools": [
+      "managed-agents-tools": [
         {
-          "title": "Add custom tools to Managed Deep Agents",
-          "rel": "langsmith/python/managed-deep-agents-tools.md"
+          "title": "Add custom tools to Managed Agents",
+          "rel": "langsmith/python/managed-agents-tools.md"
         }
       ],
-      "managed-deep-agents-tutorial": [
-        {
-          "title": "Build a daily digest agent",
-          "rel": "langsmith/python/managed-deep-agents-tutorial.md"
-        }
-      ],
-      "managed-deep-agents-watch-mode": [
+      "managed-agents-watch-mode": [
         {
           "title": "Build a Slack watch agent",
-          "rel": "langsmith/python/managed-deep-agents-watch-mode.md"
+          "rel": "langsmith/python/managed-agents-watch-mode.md"
         }
       ]
     }
@@ -5757,24 +5835,12 @@
       ],
       "me": [
         {
-          "title": "Create onboarding state",
-          "rel": "langsmith/smith-api/me/create-onboarding-state.md"
-        },
-        {
           "title": "Get ls user ID",
           "rel": "langsmith/smith-api/me/get-ls-user-id.md"
         },
         {
-          "title": "Get onboarding state",
-          "rel": "langsmith/smith-api/me/get-onboarding-state.md"
-        },
-        {
           "title": "Get the authenticated user's provider user ID",
           "rel": "langsmith/smith-api/me/get-the-authenticated-users-provider-user-id.md"
-        },
-        {
-          "title": "Update onboarding state field",
-          "rel": "langsmith/smith-api/me/update-onboarding-state-field.md"
         }
       ],
       "model-price-map": [
@@ -7465,6 +7531,10 @@
           "rel": "oss/javascript/deepagents/backends.md"
         },
         {
+          "title": "Benchmarks",
+          "rel": "oss/javascript/deepagents/benchmarks.md"
+        },
+        {
           "title": "Browser use",
           "rel": "oss/javascript/deepagents/browser-use.md"
         },
@@ -8381,6 +8451,10 @@
         {
           "title": "Backends",
           "rel": "oss/python/deepagents/backends.md"
+        },
+        {
+          "title": "Benchmarks",
+          "rel": "oss/python/deepagents/benchmarks.md"
         },
         {
           "title": "Browser use",

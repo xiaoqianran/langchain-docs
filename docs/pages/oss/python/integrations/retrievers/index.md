@@ -158,6 +158,7 @@ The below retrievers will search over an external index (e.g., constructed from 
 | [`RAGLineageRetriever`](https://github.com/PranavMotarwar/langchain-raglineage/blob/main/README.md) | | | [`langchain-raglineage`](https://pypi.org/project/langchain-raglineage/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-raglineage/month)](https://pypi.org/project/langchain-raglineage/) |
 | [`OpenMemoryRetriever`](https://github.com/nullure/langchain-openmemory) | | | [`langchain-openmemory`](https://pypi.org/project/langchain-openmemory/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-openmemory/month)](https://pypi.org/project/langchain-openmemory/) |
 | [`ChopperCompressor`](https://github.com/wiiiktor/chopper_demo/tree/main/integrations/chopper-rag) | | | [`chopper-rag`](https://pypi.org/project/chopper-rag/) | N/A |
+| [`PastDevRetriever`](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-a-retriever) | | | [`langchain-pastdotdev`](https://pypi.org/project/langchain-pastdotdev/) | N/A |
 | [`SQLiteGraphMemoryRetriever`](https://github.com/tonydzi/langchain-sqlite-graph-memory#readme) | | | [`langchain-sqlite-graph-memory`](https://pypi.org/project/langchain-sqlite-graph-memory/) | N/A |
 
 ***

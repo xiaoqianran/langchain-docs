@@ -2,7 +2,7 @@
 
 # Build a deep research agent
 
-Build a multi-step web research agent with subagent delegation using Managed Deep Agents or the Deep Agents SDK
+Build a multi-step web research agent with subagent delegation using LangSmith Managed Agents or the Deep Agents SDK
 
 ## Overview
 
@@ -31,17 +31,17 @@ API keys for:
 
 * Anthropic (Claude) or Google (Gemini)
 * [Tavily](https://www.tavily.com/) for web search (optional; free tier is sufficient)
-* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-deep-research) for tracing (optional if you are using the SDK; required for Managed Deep Agents)
+* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-deep-research) for tracing (optional if you are using the SDK; required for LangSmith Managed Agents)
 
 ## Choose your path
 
-This guide shows how to build this agent with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) and the Deep Agents SDK. Managed Deep Agents lets you deploy agents without having to manage infrastructure. The Deep Agents SDK, lets you have maximum flexibility while using the same Deep Agents harness and you can host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
+This guide shows how to build this agent with [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) and the Deep Agents SDK. Managed Agents lets you deploy agents without having to manage infrastructure. The Deep Agents SDK, lets you have maximum flexibility while using the same Deep Agents harness and you can host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
 
-> [tab] Managed Deep Agents
+> [tab] Managed Agents
 >
 > > [!NOTE]
 > >
-> > Managed Deep Agents is in [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud) and [Bring Your Own Cloud (BYOC)](/langsmith/byoc). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> > LangSmith Managed Agents is in [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud), [Bring Your Own Cloud (BYOC)](/langsmith/byoc), and [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 >
 > ### Setup
 >
@@ -191,7 +191,7 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/j
 >
 > **2. Add orchestrator instructions**
 >
-> Put the research workflow and sub-agent coordination guidance in `instructions.md`. Managed Deep Agents loads this file as the orchestrator system prompt:
+> Put the research workflow and sub-agent coordination guidance in `instructions.md`. Managed Agents loads this file as the orchestrator system prompt:
 >
 > ```markdown instructions.md expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Research Workflow
@@ -295,11 +295,11 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/j
 > - Bias towards focused research over exhaustive exploration
 > ```
 >
-> When you deploy, Managed Deep Agents syncs these instructions to [Context Hub](/langsmith/javascript/managed-deep-agents-context-hub).
+> When you deploy, Managed Agents syncs these instructions to [Context Hub](/langsmith/javascript/managed-agents-context-hub).
 >
 > **3. Create the agent**
 >
-> You just put the main agent's instructions in `instructions.md`. Replace the scaffolded agent entry with the full file below. It sets the model, tools, the research sub-agent (including that sub-agent's own prompt), and [`TodoListMiddleware`](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) so the agent can call `write_todos` for [task planning](/oss/javascript/deepagents/overview#task-planning). `name` is required: MDA uses it as the LangGraph assistant ID and the default deployment name.
+> You just put the main agent's instructions in `instructions.md`. Replace the scaffolded agent entry with the full file below. It sets the model, tools, the research sub-agent (including that sub-agent's own prompt), and [`TodoListMiddleware`](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) so the agent can call `write_todos` for [task planning](/oss/javascript/deepagents/overview#task-planning). `name` is required: Managed Agents uses it as the LangGraph assistant ID and the default deployment name.
 >
 > Replace `agent.ts`. Choose your provider:
 >
@@ -458,7 +458,7 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/j
 > Compare the main approaches to context engineering for AI agents in 2025.
 > ```
 >
-> You should see the orchestrator plan with `write_todos`, delegate to the research sub-agent, and write a report. For more information, see [Develop locally with LangSmith Studio](/langsmith/javascript/managed-deep-agents-local-development).
+> You should see the orchestrator plan with `write_todos`, delegate to the research sub-agent, and write a report. For more information, see [Develop locally with LangSmith Studio](/langsmith/javascript/managed-agents-local-development).
 >
 > **2. Deploy (optional)**
 >
@@ -474,7 +474,7 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/j
 > bunx mda deploy
 > ```
 >
-> On success, the CLI prints the deployment dashboard URL. See [Deploy](/langsmith/javascript/managed-deep-agents-deploy).
+> On success, the CLI prints the deployment dashboard URL. See [Deploy](/langsmith/javascript/managed-agents-deploy).
 
 > [tab] Deep Agents SDK
 >
@@ -936,13 +936,13 @@ This guide shows how to build this agent with [Managed Deep Agents](/langsmith/j
 
 ## Next steps
 
-Now that you've built the agent, customize the workflow by editing the orchestrator instructions (Managed Deep Agents: `instructions.md`; SDK: prompt constants in your agent file). You can also tune the delegation limits to allow more parallel sub-agents or delegation rounds.
+Now that you've built the agent, customize the workflow by editing the orchestrator instructions (LangSmith Managed Agents: `instructions.md`; SDK: prompt constants in your agent file). You can also tune the delegation limits to allow more parallel sub-agents or delegation rounds.
 
 For more information on the concepts in this tutorial, see:
 
 * [Subagents](/oss/javascript/deepagents/subagents): Configure subagents with different tools and prompts
 * [Customization](/oss/javascript/deepagents/customization): Customize models, tools, system prompts, and optional [task planning](/oss/javascript/deepagents/overview#task-planning)
-* [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview): Build deep agents with managed deployment infrastructure
+* [Managed Agents](/langsmith/javascript/managed-agents-overview): Build deep agents with managed deployment infrastructure
 * [LangSmith](/langsmith/observability): Trace research runs and debug multi-step behavior
 * [Deep Research Course](https://academy.langchain.com/courses/deep-research-with-langgraph): Full course on deep research with LangGraph
 

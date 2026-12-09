@@ -33,7 +33,7 @@
 | **升级和补丁** |自动|自动|手册|
 | **缩放** |自动|自动，由LangChain管理 |手册|
 
-[Managed Deep Agents](/langsmith/python/managed-deep-agents-overview) 可在云和 BYOC 上的 [beta](/langsmith/release-stages) 中使用。对于 BYOC，请使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本。
+[LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 可在云上的 [beta](/langsmith/release-stages)、BYOC 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance) 中使用。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 
 针对代理工作负载的云、BYOC 和自托管支持[LangSmith Agent Server](/langsmith/agent-server)。请参阅 [Deploy agents](/langsmith/deploy-overview) 选择拓扑（云托管、BYOC、混合、带控制平面的自托管或独立）。
 

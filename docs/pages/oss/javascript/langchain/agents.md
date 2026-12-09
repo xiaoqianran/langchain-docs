@@ -64,7 +64,7 @@ Building on that, you can configure the basics directly with the `model=`, `tool
 
 > [!TIP]
 >
-> [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) builds on `create_agent` and comes with commonly useful capabilities already assembled, such as planning, file system tools, subagents, and memory. For maximum flexibility while using the same Deep Agents harness, use [Deep Agents](/oss/javascript/deepagents/overview) and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server). Use `create_agent` when you need to configure a smaller harness yourself.
+> [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) builds on `create_agent` and comes with commonly useful capabilities already assembled, such as planning, file system tools, subagents, and memory. For maximum flexibility while using the same Deep Agents harness, use [Deep Agents](/oss/javascript/deepagents/overview) and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server). Use `create_agent` when you need to configure a smaller harness yourself.
 
 ## Core components
 

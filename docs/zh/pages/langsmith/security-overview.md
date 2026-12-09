@@ -99,7 +99,7 @@ LangSmith 云使用 AES-256 对静态数据进行加密，并使用 TLS 1.2 或�
 
 企业计划让您为每个工作区提供 [set the extended retention period](/langsmith/data-purging-compliance#customize-extended-retention-policy)，云服务期限为 30 到 180 天。组织管理员和操作员还可以为工作空间[turn off extended retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)。您可以随时通过 API 删除轨迹和数据集示例。参见[Data purging for compliance](/langsmith/data-purging-compliance)。
 
-数据集会一直存在，直到您将其删除，即使它们的源跟踪已过期。
+数据集将一直存在，直到您删除它们，即使它们的源跟踪过期后也是如此。
 
 ### 痕迹中的敏感数据
 
@@ -120,10 +120,10 @@ LangSmith 在跟踪生命周期的每个阶段提供控制，以防止敏感数�
 
 ## 代理和模型治理
 
-这些控制措施控制您的代理使用哪些模型和工具，并使提供商凭证远离最终用户。* **[Model configurations](/langsmith/model-configurations)**：选择可在 LangSmith 功能（例如 Playground 和评估器）中使用的模型提供程序和模型。 LangSmith 在服务器端存储提供者机密。
+这些控制措施控制您的代理使用哪些模型和工具，并使提供商凭据远离最终用户。* **[Model configurations](/langsmith/model-configurations)**：选择可在 LangSmith 功能（例如 Playground 和评估器）中使用的模型提供程序和模型。 LangSmith 在服务器端存储提供者机密。
 * **[LLM Gateway](/langsmith/llm-gateway)**（测试版）：通过 LangSmith 路由模型调用以应用编辑敏感数据的 [spend policies](/langsmith/llm-gateway-spend-policies) 和 [data policies](/langsmith/llm-gateway-data-policy)。
 * **[Tool Gateway](/langsmith/tool-gateway)**（测试版）：将 MCP 服务器凭据存储在 LangSmith 中，并设置阻止工具调用或需要批准的 [policies](/langsmith/tool-gateway-policies)。
-* **[Agent Auth](/langsmith/agent-auth)**（测试版）：让代理使用 OAuth 2.0 代表用户向外部服务进行身份验证。
+* **[Agent Auth](/langsmith/tool-gateway-connect-accounts)**（测试版）：存储代理用于调用外部服务的 OAuth 令牌和 API 密钥。
 * **[Sandboxes](/langsmith/sandboxes)**：在隔离环境中运行代理生成的代码。
 * **[LLM auth proxy](/langsmith/llm-auth-proxy-self-hosted)**：在您的环境中运行基于 Envoy 的代理来验证每个模型调用，因此提供程序凭证永远不会暴露给最终用户。 LLM 身份验证代理需要企业计划。
 

@@ -362,8 +362,6 @@ For the current list of available models, refer to the [Azure OpenAI documentati
 
 ### Configuration parameters
 
-Azure OpenAI supports the same parameters as OpenAI:
-
 #### Standard parameters
 
 | Parameter | Range | Description |
@@ -377,11 +375,9 @@ Azure OpenAI supports the same parameters as OpenAI:
 
 #### Advanced parameters
 
-**Reasoning Effort:** Available on reasoning-optimized models (o-series and newer GPT models).
+The Playground does not show **Reasoning Effort** for Azure OpenAI.
 
-**Service Tier:** Available on newer models.
-
-**Other parameters:**
+Available options:
 
 * **JSON Mode:** Force valid JSON responses.
 * **Parallel Tool Calls:** Execute multiple tools concurrently.

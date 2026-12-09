@@ -12,7 +12,7 @@
 
 OAuth 连接链接允许用户登录到提供商并连接他们的帐户。验证页面会检查登录您应用程序的人员是否是目标用户，然后再将其发送给提供商。如果其他人打开转发或泄露的链接，他们将无法连接该用户的帐户。
 
-[Agent Auth](/langsmith/agent-auth) 存储您的用户为 [Tool Gateway](/langsmith/tool-gateway) 调用连接的提供商帐户，例如他们的 Google 或 GitHub 帐户。
+[Agent Auth](/langsmith/tool-gateway-connect-accounts) 存储您的用户为 [Tool Gateway](/langsmith/tool-gateway) 调用而连接的提供商帐户，例如他们的 Google 或 GitHub 帐户。
 
 ## 谁需要验证页面
 
@@ -25,7 +25,7 @@ OAuth 连接链接允许用户登录到提供商并连接他们的帐户。验�
 
 提示输入 API 密钥的链接会跳过验证页面。拥有 LangSmith 登录名的用户登录到 LangSmith，而不是访问您的验证页面。## 连接链接如何工作
 
-符合条件的 OAuth 连接链接会打开一个 LangSmith 页面，其中显示提供商和目标用户。打开页面不使用链接，因此聊天预览不会消耗它。只有第一个浏览器点击“继续”才能完成登录。
+符合条件的 OAuth 连接链接会打开一个 LangSmith 页面，其中显示提供商和目标用户。打开页面不使用链接，因此聊天预览不会消耗它。只有第一个浏览器点击**继续**才能完成登录。
 
 接下来发生的情况取决于工作区是否有验证页面：
 

@@ -14,8 +14,8 @@
 
 可以通过四种方式创建代理，这四种方式的不同之处在于标识符的设置方式以及代理启动的环境：|方法|你做什么|标识符 |创作时的环境 |
 | - | - | - | - |
-| [Studio](/langsmith/build-an-agent) |描述一个代理并让LangSmith Chat 在LangSmith 中构建它 |为您生成|独自生产|
-| [UI](#name-an-agent-traced-from-outside-langsmith) |在LangSmith中输入代理名称和ID创建一条代理记录 |你设定吧|所有四个 |
+| [LangSmith Managed Agents in Studio](/langsmith/build-an-agent) |描述一个代理并让LangSmith Chat 在LangSmith 中构建它 |为您生成 |独自生产|
+| [UI](#name-an-agent-traced-from-outside-langsmith) |在LangSmith中输入代理人姓名和ID，创建一条代理人记录 |你设定吧|所有四个 |
 | [SDK or API](#create-an-agent-programmatically) |通过 SDK 调用或 API 请求创建代理记录 |你设定吧|所有四个 |
 | [Deployment](/langsmith/deploy-to-agent-environment) |将您的代理代码部署到LangSmith |您传递的或从部署名称派生的代理 ID |所有四个 |
 
@@ -34,7 +34,7 @@
 ## 从新的代理菜单开始两个控件可打开新代理菜单：代理列表上的 **+ 代理**，以及代理切换器中搜索框旁边的 **+** 按钮，该按钮悬停时会显示 **新代理** 工具提示。切换器按钮仅对具有 `projects:create` 权限的用户显示。菜单分为三个流程：
 
 * **构建** > **无代码**：打开 Studio，您可以在其中描述代理，然后 LangSmith Chat 起草它。参见[Build an agent with LangSmith Studio](/langsmith/build-an-agent)。
-* **构建** > **使用代码**：打开 **使用代码构建** 窗格。 **由 LangSmith** 托管，涵盖 [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)，它会在您部署时创建代理并需要付费计划。 **自行托管**涵盖使用 [open source frameworks](/oss/python/langchain/overview) 进行构建，然后使用下面的 UI 或 API 创建代理的 LangSmith 记录。
+* **构建** > **使用代码**：打开 **使用代码构建** 窗格。 **由 LangSmith** 托管，涵盖 [LangSmith Managed Agents](/langsmith/python/managed-agents-overview)，它会在您部署时创建代理并需要付费计划。 **自行托管**涵盖使用 [open source frameworks](/oss/python/langchain/overview) 进行构建，然后使用下面的 UI 或 API 创建代理的 LangSmith 记录。
 * **连接** > **连接现有代理**：打开 **连接代理** 对话框，您可以在其中命名从外部跟踪的代理 LangSmith。请参阅下一节。
 
 ## 指定从外部追踪到的特工 LangSmith
@@ -105,7 +105,7 @@ export LANGSMITH_AGENT_ENVIRONMENT="local"
 
 ## 配置需要项目名称的集成
 
-某些集成仍然需要 `project_name` 或 `LANGSMITH_PROJECT` 设置。对于这些集成，请使用所选代理环境的`tracer_session_name`。这是LangSmith返回的兼容性值，而不是要创建的另一个资源。
+某些集成仍然需要 `project_name` 或 `LANGSMITH_PROJECT` 设置。对于这些集成，请使用所选代理环境的`tracer_session_name`。这是 LangSmith 返回的兼容性值，而不是要创建的其他资源。
 
 使用可以读取其环境的凭据检索代理。使用Python SDK：
 
@@ -137,7 +137,8 @@ export LANGSMITH_PROJECT="<environment-tracer-session-name>"
 
 * [Agent Registry](/langsmith/agent-registry)
 * [Agent environments](/langsmith/agent-environments)
-* [Build an agent with LangSmith Studio](/langsmith/build-an-agent)
+* [Get started with Studio](/langsmith/build-an-agent)
+* [Get started locally](/langsmith/python/managed-agents-quickstart)
 * [Deploy to an agent environment](/langsmith/deploy-to-agent-environment)
 * [Log traces to an agent](/langsmith/log-traces-to-agent)
 

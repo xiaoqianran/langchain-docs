@@ -159,6 +159,7 @@ Certain model providers offer endpoints that are compatible with OpenAI's [Chat 
 | [`ChatOutrun`](https://github.com/OutrunAIAPI/langchain-outrun#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-outrun/month)](https://pypi.org/project/langchain-outrun/) |
 | [`ChatMorse`](https://github.com/trymorse/langchain-morse#readme) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-morse/month)](https://pypi.org/project/langchain-morse/) |
 | [`ChatLinkrra`](https://github.com/weare-linkrra/linkrra-synap/tree/main/langchain-linkrra#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-linkrra/month)](https://pypi.org/project/langchain-linkrra/) |
+| [`ChatAtmoRouter`](https://github.com/atmorouterdev/langchain-atmorouter) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-atmorouter/month)](https://pypi.org/project/langchain-atmorouter/) |
 | [`ChatLowRefusal`](https://github.com/Chang-Hai/lowrefusal-integrations/tree/main/langchain) | ✅ | ✅ | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lowrefusal/month)](https://pypi.org/project/langchain-lowrefusal/) |
 | [`ChatStraitly`](https://github.com/Straitly-ai/langchain-straitly#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-straitly/month)](https://pypi.org/project/langchain-straitly/) |
 | [`1Claw`](https://docs.1claw.xyz) | ✅ | ✅ | ✅ | ❌ | N/A |

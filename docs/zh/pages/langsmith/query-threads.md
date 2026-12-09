@@ -21,7 +21,7 @@ SDK 公开了两种处理线程的方法：
 >
 > 查询代理环境、实验或评估器的线程[resolve it](/langsmith/resolve-an-agent)，并将返回的`session_id`作为`project_id`传递。解决需要最新的 SDK 和LangSmith 版本，并且在 BYOC 数据平面上不可用。有关要求和 BYOC 替代方案，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。> [!注意]
 >
-> 这些方法替换了已弃用的`list_threads` / `listThreads` 和 `read_thread` / `readThread`。 LangSmith Cloud 于 2027 年 1 月 31 日删除它们，自托管 LangSmith 在 v0.19 中删除它们。新方法需要 `langsmith>=0.10.15` (Python) 或 `langsmith>=0.8.9` (TypeScript)，以及自托管的 LangSmith v0.16 或更高版本。有关更改的完整列表，请参阅[migration guide](/langsmith/smithdb-sdk-migration-threads)。
+> 这些方法替换了已弃用的`list_threads` / `listThreads` 和 `read_thread` / `readThread`。 LangSmith Cloud 于 2027 年 2 月 15 日删除它们，自托管 LangSmith 在 v0.19 中删除它们。新方法需要 `langsmith>=0.10.15` (Python) 或 `langsmith>=0.8.9` (TypeScript)，以及自托管的 LangSmith v0.16 或更高版本。有关更改的完整列表，请参阅[migration guide](/langsmith/smithdb-sdk-migration-threads)。
 
 ## 线程如何工作
 
@@ -107,7 +107,7 @@ conv-def456
   last active: 2026-02-25T09:30:00+00:00
 ```
 
-### 参数|参数|类型 |默认 |描述 |
+### 参数|参数|类型 |默认|描述 |
 | - | - | - | - |
 | `project_id` | `string` | — | **必填。** 项目 ID。 |
 | `min_start_time` | `datetime` / ISO `string` | 1 天前 |仅包含在此时间之后启动的跟踪的线程。扩大此窗口以显示较旧的线程。 |
@@ -118,7 +118,7 @@ conv-def456
 
 ### 返回值
 
-`Thread` 对象的异步迭代器。最有用的字段：|领域|类型 |描述 |
+`Thread` 对象的异步迭代器。最有用的字段：|领域 |类型 |描述 |
 | - | - | - |
 | `thread_id` | `string` |线程标识符。 |
 | `count` | `int` |该线程中的跟踪数。 |
@@ -128,7 +128,7 @@ conv-def456
 | `first_inputs`、`last_outputs` | `string` |第一个输入和最后一个输出的预览被截断。 |
 | `last_error`、`num_errored_turns` | `string`、`int` |最后的错误消息和出错的跟踪数。 |
 | `total_tokens`、`total_cost` | `int`、`number` |整个线程的令牌和成本总计。 |
-| `latency_p50`、`latency_p99` | `number` |线程轨迹上的延迟百分位数。 |
+| `latency_p50`、`latency_p99` | `number` |线程轨迹上的延迟百分位。 |
 | `feedback_stats` | `object` |线程上的汇总反馈。 |
 
 `Thread` 不嵌入其运行。要获取它们，请使用 `thread_id` 拨打 `threads.list_traces`。
@@ -176,7 +176,7 @@ for await (const trace of client.threads.listTraces("conv-abc123", {
 
 ### 参数
 
-|参数|类型 |默认 |描述 |
+|参数|类型 |默认|描述 |
 | - | - | - | - |
 | `thread_id` | `string` | — | **必需。** 要读取的线程（第一个位置参数）。 |
 | `project_id` | `string` | — | **必填。** 项目 ID。 |

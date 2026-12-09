@@ -4,7 +4,7 @@
 
 # 部署到代理环境
 
-LangGraph 和托管 Deep Agents CLI 如何将部署绑定到代理和环境、每个标志所采用的值以及哪些 CLI 版本接受它们。
+LangGraph 和 LangSmith 托管代理 CLI 如何将部署绑定到代理和环境、每个标志所采用的值以及哪些 CLI 版本接受它们。
 
 部署到代理环境会将 [deployment](/langsmith/deploy-overview) 绑定到一个 [agent](/langsmith/agent-registry#agent) 以及该代理的其中一个 [environments](/langsmith/agent-environments)。两个标志携带绑定，LangGraph CLI 和`mda` CLI 都接受它们。
 
@@ -77,7 +77,7 @@ LangGraph 和托管 Deep Agents CLI 如何将部署绑定到代理和环境、�
    npx mda deploy . --agent-id my-agent --agent-environment staging
    ```
 
-在 Python 中，将 CLI 作为工具安装并将相同版本固定为项目依赖项，可以使全局 `mda` 二进制文件和项目自身的依赖项保持在一个版本上。对于其余标志，请参阅 [Deploy projects](/langsmith/python/managed-deep-agents-cli#deploy-projects)，对于不使用代理标志的部署，请参阅 [Deploy a Managed Deep Agent](/langsmith/python/managed-deep-agents-deploy)。
+在 Python 中，将 CLI 作为工具安装并将相同版本固定为项目依赖项，可以使全局 `mda` 二进制文件和项目自身的依赖项保持在一个版本上。对于其余标志，请参阅 [Deploy projects](/langsmith/python/managed-agents-cli#deploy-projects)，对于不使用代理标志的部署，请参阅 [Deploy a Managed Agent](/langsmith/python/managed-agents-deploy)。
 
 ## 确认绑定打开代理的[Overview](/langsmith/navigate-agents#read-the-agent-overview)，然后在标题中选择**代理服务器**。检查代理服务器是否出现在预期环境中。当活动修订版可用时，标题还会按环境显示修订版信息。
 

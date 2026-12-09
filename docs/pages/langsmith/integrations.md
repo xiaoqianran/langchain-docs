@@ -210,6 +210,12 @@ Cursor
 
 [Open](/langsmith/trace-with-cursor)
 
+![](https://mintcdn.com/langchain-5e9cc07a/5H6wIQpwbV6xDCmr/images/providers/light/devin.svg?fit=max\&auto=format\&n=5H6wIQpwbV6xDCmr\&q=85\&s=c56ef75e4bed732d5513aeac7a2e5a69)
+
+Devin
+
+[Open](/langsmith/trace-with-devin)
+
 ![](https://mintcdn.com/langchain-5e9cc07a/ZPKed1feKJ8F6LVo/images/providers/light/instructor.svg?fit=max\&auto=format\&n=ZPKed1feKJ8F6LVo\&q=85\&s=d9e2a38d8afcb3f166057e835d4717a7)
 
 Instructor

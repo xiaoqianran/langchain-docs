@@ -180,7 +180,7 @@ A tool kit is a standard Streamable HTTP MCP endpoint. Your agent or coding assi
 >
 > Run `claude mcp list` and confirm that `quickstart-kit` shows as connected. Then start Claude Code, and ask it to search Notion for a topic, or to list your Linear issues. Each call runs on the service with your account.
 >
-> The kit's panel on **Tools** > **Tool kits** shows this command with your kit's URL filled in. It also shows setup for Cursor and Managed Deep Agents. For other clients, see [Connect an MCP client](/langsmith/tool-gateway-clients).
+> The kit's panel on **Tools** > **Tool kits** shows this command with your kit's URL filled in. It also shows setup for Cursor and LangSmith Managed Agents. For other clients, see [Connect an MCP client](/langsmith/tool-gateway-clients).
 
 > [tab] HTTP
 >

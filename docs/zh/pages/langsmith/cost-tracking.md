@@ -66,7 +66,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
 > [!注意]
 >
-> 如果您使用[LangChain](/oss/python/langchain/overview)调用LLM，使用`@traceable`与OpenAI或Anthropic（或OpenAI兼容模型），或者使用[OpenAI](/langsmith/trace-openai)或[Anthropic](/langsmith/trace-anthropic)的LangSmith包装器，请跳过此部分。
+> 如果您使用 [LangChain](/oss/python/langchain/overview) 调用 LLM，将 `@traceable` 与 OpenAI 或 Anthropic（或 OpenAI 兼容模型）一起使用，或使用 [OpenAI](/langsmith/trace-openai) 或 [Anthropic](/langsmith/trace-anthropic) 的 LangSmith 包装器，请跳过此部分。
 
 1. 发送令牌计数。许多模型都将令牌计数作为响应的一部分。您必须使用以下方法之一提取此信息并将其包含在运行中：
 
@@ -614,11 +614,11 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
    > [!注意]
    >
-   > 该表包含大多数 OpenAI、Anthropic 和 Gemini 型号的定价信息。如果您有自定义定价，您可以创建新的型号价格条目或覆盖默认型号的定价。
+   > 该表包含大多数 OpenAI、Anthropic 和 Gemini 型号的定价信息。如果您有自定义定价，您可以创建新的型号价格条目或覆盖默认型号的定价。具有在线许可证的自托管实例也会每小时提取更新的默认值。欲了解更多信息，请参阅[Model price sync](/langsmith/self-host-egress#model-price-sync)。
 
    对于针对不同令牌类型（例如多模式或缓存令牌）具有不同定价的模型，您可以指定每种令牌类型的价格细目。将鼠标悬停在 **输入价格** 和 **输出价格** 条目旁边的 **...** 上会显示按代币类型划分的价格细分。> [!注意]
    >
-   > LangSmith 不会在已记录的跟踪成本中反映模型定价图的更新。不支持回填模型定价更改。
+   > LangSmith 不会在**已**记录的跟踪成本中反映模型定价图的更新。不支持回填模型定价更改。
 
 #### 创建新的或修改现有的模型价格条目
 

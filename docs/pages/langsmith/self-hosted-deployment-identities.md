@@ -6,7 +6,7 @@ Create a Kubernetes ServiceAccount and a Secrets Store CSI SecretProviderClass f
 
 Each [self-hosted Agent Server deployment](/langsmith/deploy-to-self-hosted-overview) can define a Kubernetes `ServiceAccount` and Secrets Store CSI `SecretProviderClass`. These resources give the deployment its own cloud identity and mount cloud secrets as files. The operator creates them in the deployment's namespace.
 
-This feature requires a full self-hosted LangSmith installation with the bundled operator. It is not available on LangSmith Cloud, BYOC, standalone Agent Servers, or deployments on a remote listener.
+This feature requires a full self-hosted LangSmith installation with the bundled operator. It is not available on LangSmith Cloud, standalone Agent Servers, or deployments on a remote listener. For BYOC, see [Add per-deployment identities and SecretProviderClasses](/langsmith/byoc-namespaces-identities#add-per-deployment-identities-and-secretproviderclasses).
 
 > [!NOTE]
 >

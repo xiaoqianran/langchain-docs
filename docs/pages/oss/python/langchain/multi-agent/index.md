@@ -6,7 +6,7 @@ Multi-agent systems coordinate specialized components to tackle complex workflow
 
 > [!TIP]
 >
-> For built-in multi-agent support, use [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview): a managed higher-level harness built on LangChain that ships with [subagents](/oss/python/deepagents/subagents), [skills](/oss/python/deepagents/skills), planning, a virtual filesystem, and context management. Alternatively, for maximum flexibility while using the same Deep Agents harness, use [Deep Agents](/oss/python/deepagents/overview) and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
+> For built-in multi-agent support, use [LangSmith Managed Agents](/langsmith/python/managed-agents-overview): a managed higher-level harness built on LangChain that ships with [subagents](/oss/python/deepagents/subagents), [skills](/oss/python/deepagents/skills), planning, a virtual filesystem, and context management. Alternatively, for maximum flexibility while using the same Deep Agents harness, use [Deep Agents](/oss/python/deepagents/overview) and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
 
 ## Why multi-agent?
 
@@ -179,7 +179,7 @@ The user repeats the same request in the same conversation.
 > **3 calls again → 6 total**
 >
 > * Routers are **stateless**—each request requires an LLM routing call
-> * Turn 2: Router LLM call (1) → Milk agent calls buy_coffee (2) → Milk agent responds (3)
+> * Turn 2: Router LLM call (1) → Coffee agent calls buy_coffee (2) → Coffee agent responds (3)
 > * Can be optimized by wrapping as a tool in a stateful agent
 
 **Key insight:** Stateful patterns (Handoffs, Skills) save 40-50% of calls on repeat requests. Subagents maintain consistent cost per request—this stateless design provides strong context isolation but at the cost of repeated model calls.

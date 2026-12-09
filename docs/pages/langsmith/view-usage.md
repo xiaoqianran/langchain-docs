@@ -60,6 +60,10 @@ This view shows:
 >
 > If your contract spans multiple organizations under the same billing entity, the contract usage view shows the **combined** usage accrued across all of those organizations, not just the one you're currently viewing. [Granular usage](#granular-usage) is always scoped to a single organization, so to view granular usage for a specific org, switch to that org and view its granular usage separately.
 
+> [!NOTE]
+>
+> Self-hosted instances fetch this view's data from `beacon.langchain.com`. For the request and the fields returned, refer to [Contract usage](/langsmith/self-host-egress#contract-usage) on the egress page.
+
 ## Invoices
 
 Invoices are available on **self-serve Cloud plans only**. Enterprise Cloud organizations have a separate usage view for tracking spend.

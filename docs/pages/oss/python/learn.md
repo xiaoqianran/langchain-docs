@@ -4,35 +4,35 @@
 
 Tutorials, conceptual guides, and resources to help you get started.
 
-In the **Learn** section of the documentation, you will find a collection of tutorials, conceptual overviews, and additional resources to help you build powerful applications with Managed Deep Agents, Deep Agents, LangChain, and LangGraph.
+In the **Learn** section of the documentation, you will find a collection of tutorials, conceptual overviews, and additional resources to help you build powerful applications with LangSmith Managed Agents, Deep Agents, LangChain, and LangGraph.
 
 ## Tutorials
 
 Below are tutorials for common use cases, organized by framework.
 
-### Managed Deep Agents
+### LangSmith Managed Agents
 
-[Managed Deep Agents](/langsmith/python/managed-deep-agents-overview) is the recommended way to build and deploy deep agents. You write the agent; LangSmith runs the harness and runtime.
+[Managed Agents](/langsmith/python/managed-agents-overview) is the recommended way to build and deploy deep agents. You write the agent; LangSmith runs the harness and runtime.
 
 > [card] [Deep research](/oss/python/deepagents/deep-research)
 >
-> Build a multi-step web research agent with Managed Deep Agents or the Deep Agents SDK.
+> Build a multi-step web research agent with Managed Agents or the Deep Agents SDK.
 
 > [card] [Content builder](/oss/python/deepagents/content-builder)
 >
-> Build a content writing agent with brand voice, skills, and image tools using Managed Deep Agents or the Deep Agents SDK.
+> Build a content writing agent with brand voice, skills, and image tools using Managed Agents or the Deep Agents SDK.
 
 ### Deep Agents
 
-For maximum flexibility while using the same Deep Agents harness as [Managed Deep Agents](#managed-deep-agents), use the Deep Agents SDK and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
+For maximum flexibility while using the same Deep Agents harness as [Managed Agents](#langsmith-managed-agents), use the Deep Agents SDK and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server).
 
 > [card] [Deep research](/oss/python/deepagents/deep-research)
 >
-> Build a multi-step web research agent with Managed Deep Agents or the Deep Agents SDK.
+> Build a multi-step web research agent with Managed Agents or the Deep Agents SDK.
 
 > [card] [Content builder](/oss/python/deepagents/content-builder)
 >
-> Build a content writing agent with brand voice, skills, and image tools using Managed Deep Agents or the Deep Agents SDK.
+> Build a content writing agent with brand voice, skills, and image tools using Managed Agents or the Deep Agents SDK.
 
 > [card] [Data analysis](/oss/python/deepagents/data-analysis)
 >

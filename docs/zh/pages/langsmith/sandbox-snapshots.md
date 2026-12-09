@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Sandbox snapshots | https://docs.langchain.com/langsmith/sandbox-snapshots -->
 
-# 沙箱快照
+# 沙盒快照
 
 为沙箱构建和捕获可重用的文件系统映像。
 
@@ -26,7 +26,7 @@
 | Shell 和文件实用程序 | Bash、Zsh、tmux、ttyd、ripgrep、fd、jq、bat、tree、zip、unzip、rsync 和常见 Linux 实用程序。 |
 |网络和数据工具| curl、wget、OpenSSH 客户端和服务器、DNS 和网络诊断、SQLite 和 PostgreSQL 客户端。 |
 |浏览器自动化 |用于测试的 Chrome 和 `agent-browser`。 |
-|文件处理| `python-docx`、`python-pptx`、`openpyxl` 与 `defusedxml` 和 `anydoc`。参见[Fleet document dependencies](/langsmith/fleet/computer-use#prepare-a-custom-image-for-fleet)。 |
+|文件处理 | `python-docx`、`python-pptx`、`openpyxl` 与 `defusedxml` 和 `anydoc`。参见[Fleet document dependencies](/langsmith/fleet/computer-use#prepare-a-custom-image-for-fleet)。 |
 | LangSmith 工具 | LangSmith CLI 和自定义应用程序开发服务器。 |
 
 软件包版本可能会在 LangSmith 版本之间发生变化。要审核确切安装的软件包和传递依赖项，请按照 [Inspect the default snapshot filesystem in self-hosted deployments](#inspect-the-default-snapshot-filesystem-in-self-hosted-deployments) 中所述检查已部署映像中的文件系统。
@@ -39,9 +39,9 @@
 | `system/custom-apps:latest` | [Custom apps](/langsmith/custom-apps) |默认文件系统加上准备好的应用程序启动器和`/workspace/app`中安装的依赖项。 |
 | `system/code-evaluators:latest` | Python 和 JavaScript [code evaluators](/langsmith/code-evaluator-ui) |默认文件系统加上 NumPy、pandas、jsonschema、SciPy、scikit-learn 以及 LangSmith Python 和 JavaScript SDK。 |
 | `system/prebuilt-voice-evaluator:latest` |托管[voice metrics evaluation](/langsmith/evaluators#voice-evaluation) |默认文件系统加上 `/opt/venv`、`ffmpeg`、`ffprobe` 中的 NumPy 以及 `/opt/langsmith_eval` 中的语音评估模块。 |
-| `system/taskset-runner:latest` |任务集执行 | Python 3.12 环境中的默认文件系统加上 Harbor 和 `smith-harbor`，位于`/opt/smith-harbor/.venv`，并缓存`langgraph-cli`以供离线使用。 |
+| `system/taskset-runner:latest` |任务集执行 | Python 3.12 环境中的默认文件系统加上 Harbor 和 `smith-harbor`，位于 `/opt/smith-harbor/.venv`，其中 `langgraph-cli` 已缓存以供离线使用。 |
 
-可用目录取决于您的 LangSmith 版本。在自托管部署中，它来自 LangSmith 版本中的 `sandbox-host` 映像；参见[self-hosted changelog](/langsmith/self-hosted-changelog)。
+可用目录取决于您的LangSmith版本。在自托管部署中，它来自 LangSmith 版本中的 `sandbox-host` 映像；参见[self-hosted changelog](/langsmith/self-hosted-changelog)。
 
 LangSmith可以更新`latest`后面的内容；现有沙箱保留其原始快照 ID。当您需要重用特定版本时，请使用快照 ID 而不是可变标记。
 
@@ -57,9 +57,9 @@ LangSmith可以更新`latest`后面的内容；现有沙箱保留其原始快照
 
 单独扫描 `sandbox-host` 容器映像不会检查此压缩工件内的文件。要验证默认快照，请单独提取并扫描嵌入式文件系统。> [!注意]
 >
-> 此过程验证默认快照文件系统。 LangSmith 在沙箱启动时单独提供其他所需的运行时组件；它们不是快照的一部分。
+> 此过程验证默认快照文件系统。 LangSmith在沙箱启动时单独提供其他所需的运行时组件；它们不是快照的一部分。
 
-要独立检查默认快照，请使用 Helm 版本配置的确切 `sandbox-host` 容器映像。如果您镜像镜像，请使用您的私人注册表中的`images.sandboxHostImage`中的参考。
+要独立检查默认快照，请使用 Helm 版本配置的确切 `sandbox-host` 容器映像。如果您镜像镜像，请使用您的私人注册表中的 `images.sandboxHostImage` 中的参考。
 
 您需要：
 
@@ -137,6 +137,30 @@ const snapshot = await client.createSnapshot(
 console.log(snapshot.id);
 ```
 
+### 为 CPU 架构构建
+
+每个快照都是针对一种 CPU 架构（`amd64` (x86-64) 或 `arm64`）构建的，并且从它创建的沙箱在该架构上运行。设置`architecture`来选择它。省略时，LangSmith 为部署的默认架构构建快照，即LangSmith 云上的 `amd64`。在LangSmith云上，`arm64`快照只能在AWS美国区域构建（将`LANGSMITH_ENDPOINT`设置为`https://aws.api.smith.langchain.com`），BYOC数据平面仅构建`amd64`快照。在自托管部署中，可用的架构取决于您运行的沙箱主机。
+
+容器镜像必须包含该架构的构建，就像`python:3.12-slim`这样的多平台镜像一样。 LangSmith 拒绝没有图像的图像。
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+snapshot = client.create_snapshot(
+    "python-arm64",
+    docker_image="python:3.12-slim",
+    fs_capacity_bytes=1 * 1024**3,  # 1 GiB
+    architecture="arm64",
+)
+```
+
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+const snapshot = await client.createSnapshot(
+  "python-arm64",
+  "python:3.12-slim",
+  1_073_741_824, // 1 GiB
+  { architecture: "arm64" },
+);
+```要在两种架构上运行相同的映像，请使用各自的名称为每个架构构建快照。快照[captured from a sandbox](#capture-a-snapshot-from-a-running-sandbox)保留了该沙箱的架构。有关每种架构的可用位置以及支持`architecture`的 SDK 版本，请参阅[Choose a CPU architecture](/langsmith/sandbox-sdk#choose-a-cpu-architecture)。
+
 ### 验证从容器镜像构建的快照
 
 LangSmith 从您提供的容器映像中的文件系统构建自定义快照。要独立验证这些内容：
@@ -147,19 +171,19 @@ LangSmith 从您提供的容器映像中的文件系统构建自定义快照。�
 
 LangSmith 在沙箱启动时单独提供其所需的运行时工具。它们不会添加到您提供的容器映像中或包含在自定义快照中。
 
-### 私有注册表要从私有注册表中提取数据，请使用其凭据创建一次注册表，然后在构建快照时通过 ID 引用它。注册表会持续存在，因此可以跨快照重复使用注册表。
+### 私有注册表
 
-#### 查找存储库和标签
+要从私有注册表中提取数据，请使用其凭据创建一次注册表，然后在构建快照时通过 ID 引用它。注册表会持续存在，因此可以跨快照重复使用注册表。
 
-在 LangSmith UI 中，**容器映像 URI** 字段建议来自 Docker Hub 或所选私有注册表的存储库和标签。搜索行为取决于注册表提供商和身份验证方法：
+#### 查找存储库和标签在 LangSmith UI 中，**Container Image URI** 字段建议来自 Docker Hub 或所选私有注册表的存储库和标签。搜索行为取决于注册表提供商和身份验证方法：
 
 |来源 |存储库发现 |标签发现 |
 | - | - | - |
 | Docker Hub，没有保存注册表 |在 Docker 官方镜像中搜索裸镜像名称或指定的 Docker Hub 命名空间 |选择或输入存储库后搜索标签 |
 | Docker 注册表 |当注册表支持时搜索注册表目录 |选择或输入存储库后搜索标签 |
 |港口|搜索可访问的目录 |选择或输入存储库后搜索标签 |
-| GitHub 容器注册表 (GHCR) |在指定的 GitHub 所有者内搜索 |选择或输入存储库后搜索标签 || Google Artifact 注册表 (GAR) |搜索项目和位置中的存储库，然后搜索所选存储库中的包 |选择或输入图像存储库后搜索标签 |
-| Amazon Elastic Container Registry (ECR)，带有用户名和密码 |需要您输入完整的存储库 |进入存储库后搜索标签 |
+| GitHub 容器注册表 (GHCR) |在指定的 GitHub 所有者内搜索 |选择或输入存储库后搜索标签 |
+| Google Artifact 注册表 (GAR) |搜索项目和位置中的存储库，然后搜索所选存储库中的包 |选择或输入图像存储库后搜索标签 || Amazon Elastic Container Registry (ECR)，带有用户名和密码 |需要您输入完整的存储库 |进入存储库后搜索标签 |
 | Amazon ECR，具有 AWS IAM 角色 |在配置的 AWS 账户中搜索存储库 |选择或输入存储库后搜索标签 |
 
 存储库和标签发现是建议性的且有限制的。您始终可以手动输入已知的存储库、标签或摘要，包括当提供程序不支持搜索或不返回匹配项时。当您需要不可变的快照源时，请使用摘要限定的图像 URI。
@@ -206,23 +230,23 @@ const snapshot = await client.createSnapshot(
 );
 ```
 
-使用 `client.registries.list()`、`client.registries.retrieve(name)`、`client.registries.update(name, ...)` 和 `client.registries.delete(name)` 列出、检查、更新和删除注册表。#### 使用 AWS IAM 角色对 ECR 进行身份验证
+使用 `client.registries.list()`、`client.registries.retrieve(name)`、`client.registries.update(name, ...)` 和 `client.registries.delete(name)` 列出、检查、更新和删除注册表。
 
-AWS IAM 角色身份验证可避免将过期的 ECR 授权令牌存储在 LangSmith 中。它支持商业AWS分区中的私有ECR注册表。公共 ECR、AWS GovCloud、AWS China 和自定义 ECR 兼容域继续使用用户名和密码身份验证。
-
-> [!注意]
->
-> 仅当您的 LangSmith 部署支持时才会显示 **AWS IAM 角色** 身份验证方法。如果该选项不可用，请使用用户名和密码身份验证。
+#### 使用 AWS IAM 角色对 ECR 进行身份验证AWS IAM 角色身份验证可避免将过期的 ECR 授权令牌存储在 LangSmith 中。它支持商业AWS分区中的私有ECR注册表。公共 ECR、AWS GovCloud、AWS China 和自定义 ECR 兼容域继续使用用户名和密码身份验证。
 
 > [!注意]
 >
-> **BYOC 部署：** AWS IAM 角色身份验证适用于 [BYOC](/langsmith/byoc) AWS 数据平面，无需额外设置。请按照以下步骤操作。如果您的数据平面使用[bring your own IAM](/langsmith/byoc-byoiam-aws)，请先应用最新版本的[⟦T91⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byoiam)。它授予工作负载角色权限来承担您的 ECR 角色。
+> 仅当您的 LangSmith 部署支持时，**AWS IAM 角色**身份验证方法才会出现。如果该选项不可用，请使用用户名和密码身份验证。
 
-注册 ECR 角色：1. 在 LangSmith 中，打开 **沙盒 > 注册表**，选择 **注册私有注册表**，然后以 `<aws-account-id>.dkr.ecr.<aws-region>.amazonaws.com` 形式输入您的注册表 URL。
-2. 在**身份验证方法**下选择**AWS IAM 角色**。复制 LangSmith 显示的 AWS 主体 ARN 和工作区 ID。 LangSmith 使用工作空间 ID 为 `sts:ExternalId`。
-3. 在 AWS 中，创建 IAM 角色或使用信任策略更新现有角色，该信任策略使用 LangSmith 中显示的确切值：
+> [!注意]
+>
+> **BYOC 部署：** AWS IAM 角色身份验证适用于 [BYOC](/langsmith/byoc) AWS 数据平面，无需额外设置。请按照以下步骤操作。如果您的数据平面使用[bring your own IAM](/langsmith/byoc-byoiam-aws)，请先应用最新版本的[⟦T103⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byoiam)。它授予工作负载角色权限来承担您的 ECR 角色。
 
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+注册 ECR 角色：
+
+1. 在 LangSmith 中，打开 **沙盒 > 注册表**，选择 **注册私有注册表**，然后以 `<aws-account-id>.dkr.ecr.<aws-region>.amazonaws.com` 的形式输入您的注册表 URL。
+2. 在**身份验证方法**下选择**AWS IAM 角色**。复制 LangSmith 显示的 AWS 主体 ARN 和工作区 ID。 LangSmith 使用工作空间 ID 作为 `sts:ExternalId`。
+3. 在 AWS 中，创建 IAM 角色或使用信任策略更新现有角色，该信任策略使用 LangSmith 中显示的确切值：```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
   "Version": "2012-10-17",
   "Statement": [
@@ -285,9 +309,9 @@ AWS IAM 角色身份验证可避免将过期的 ECR 授权令牌存储在 LangSm
 ```
 
 5. 对于托管 LangSmith 和 BYOC，将 `LangSmithSandboxECR=true` 标签添加到 IAM 角色。
-6. 返回LangSmith，在**AWS角色ARN**中输入角色ARN，然后注册私有注册表。LangSmith 分别承担存储库发现、标签发现和每个快照构建尝试的角色。它为延迟的作业和重试获取新的 ECR 授权令牌，并且不会保留临时 AWS 凭证或生成的 ECR 令牌。
+6. 返回LangSmith，在**AWS角色ARN**中输入角色ARN，然后注册私有注册表。
 
-对于自托管部署，管理员必须设置 `SANDBOX_ECR_AWS_ROLE_PRINCIPAL_ARN` 并为平台后端和快照工作人员提供兼容的 AWS SDK 凭证源。不设置该设置会隐藏 AWS IAM 角色身份验证并保留用户名和密码身份验证。
+LangSmith 分别承担存储库发现、标签发现和每个快照构建尝试的角色。它为延迟的作业和重试获取新的 ECR 授权令牌，并且不会保留临时 AWS 凭证或生成的 ECR 令牌。对于自托管部署，管理员必须设置 `SANDBOX_ECR_AWS_ROLE_PRINCIPAL_ARN` 并为平台后端和快照工作人员提供兼容的 AWS SDK 凭证源。不设置该设置会隐藏 AWS IAM 角色身份验证并保留用户名和密码身份验证。
 
 ## 从 Dockerfile 构建快照
 
@@ -323,9 +347,11 @@ const snapshot = await client.createSnapshotFromDockerfile(
 );
 
 console.log(snapshot.id);
-```> [!注意]
+```
+
+> [!注意]
 >
-> `dockerfile` 相对于 `context` 解析，除非您传递绝对路径，并且它必须位于上下文目录内。 `.git` 目录会自动从上传的上下文中排除。
+> `dockerfile` 相对于 `context` 进行解析，除非您传递绝对路径，并且它必须位于上下文目录内。 `.git` 目录会自动从上传的上下文中排除。要构建特定的[CPU architecture](#build-for-a-cpu-architecture)，请传递`architecture`。构建器沙箱在该架构上运行并为其构建映像，因此 `Dockerfile` 中的每个基础映像都必须有一个针对它的构建。
 
 ### 构建参数和目标阶段
 
@@ -405,9 +431,9 @@ const snapshot = await client.createSnapshotFromDockerfile(
 
 > [!提示]
 >
-> 同步 `SandboxClient` 和 `AsyncSandboxClient` 在异步客户端上使用相同的参数 — `await client.create_snapshot_from_dockerfile(...)` 公开此方法。## 从正在运行的沙箱捕获快照
+> 同步 `SandboxClient` 和 `AsyncSandboxClient` 在异步客户端上使用相同的参数 — `await client.create_snapshot_from_dockerfile(...)` 公开此方法。
 
-从现有快照启动沙箱，安装软件包或准备数据，然后捕获结果作为新快照。返回的快照将其 `source_sandbox_id` 设置为从中捕获它的沙箱，并且可以用作任何后续 `create_sandbox` 调用的 `snapshot_id`。
+## 从正在运行的沙箱捕获快照从现有快照启动沙箱，安装软件包或准备数据，然后捕获结果作为新快照。返回的快照将其 `source_sandbox_id` 设置为从中捕获它的沙箱，并且可以用作任何后续 `create_sandbox` 调用的 `snapshot_id`。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 sb = client.create_sandbox(snapshot_id=base_snapshot_id, name="setup-box")
@@ -474,9 +500,9 @@ snapshot = sb.capture_snapshot("ml-ready-v2", timeout=600)
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const snapshot = await sb.captureSnapshot("ml-ready-v2", { timeout: 600 });
-```### 从内存中恢复
+```
 
-快照可以携带沙箱的 RAM 及其文件系统。从其中之一启动，沙箱将从中断处恢复，其进程仍在运行，而不是冷启动。将此用于预热缓慢的环境，例如加载的模型或启动的数据库。
+### 从内存中恢复快照可以携带沙箱的 RAM 及其文件系统。从其中之一启动，沙箱将从中断处恢复，其进程仍在运行，而不是冷启动。将此用于预热缓慢的环境，例如加载的模型或启动的数据库。
 
 > [!注意]
 >
@@ -499,7 +525,7 @@ curl -X POST \
 create 上的两个字段控制另一半：|领域 |它有什么作用 |
 | - | - |
 | `restore_memory` |当快照有它时忽略它以从内存中恢复，而在没有它时冷启动。 `true` 需要内存，如果快照没有内存，则请求失败。 `false` 始终冷启动。 |
-| `preserve_memory_on_stop` | `true` 在自愿停止（空闲超时或显式停止）时暂停 RAM，以便沙盒在下次唤醒时从中断处恢复，而不是冷启动。默认为`false`，仅保留文件系统。无论哪种方式，由基础设施维护触发的重新启动都会保留内存。 |
+| `preserve_memory_on_stop` | `true` 在自愿停止（空闲超时或显式停止）时暂停 RAM，以便沙箱在下次唤醒时从中断处恢复，而不是冷启动。默认为`false`，仅保留文件系统。无论哪种方式，由基础设施维护触发的重新启动都会保留内存。 |
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X POST "$LANGSMITH_ENDPOINT/api/v2/sandboxes/boxes" \
@@ -513,7 +539,7 @@ curl -X POST "$LANGSMITH_ENDPOINT/api/v2/sandboxes/boxes" \
   }'
 ```
 
-仅当使用 `preserve_memory_on_stop` 创建沙箱时，才能从 **停止的** 沙箱捕获内存。如果没有它，停止会丢弃 RAM，并且没有任何内容可捕获。
+仅当使用 `preserve_memory_on_stop` 创建沙箱时，才能从 **已停止的** 沙箱捕获内存。如果没有它，停止会丢弃 RAM，并且没有任何内容可捕获。
 
 ## 列出、获取和删除快照
 

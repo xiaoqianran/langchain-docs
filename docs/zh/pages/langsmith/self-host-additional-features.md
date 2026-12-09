@@ -15,6 +15,7 @@
 * **[Fleet](/langsmith/enable-self-hosted-fleet)**：创建和管理无代码代理。其指南涵盖车队服务以及可选工具和触发器。
 * **[LLM Gateway](/langsmith/llm-gateway-self-hosted)**：路由模型调用并应用策略。它需要 Helm Chart 0.17.1 或更高版本。它的指南涵盖服务连接、提供商配置和您的第一次网关调用。
 * **[Agent Server hosting](/langsmith/enable-self-hosted-agent-server)**：通过LangSmith UI 部署和管理代理服务器。它的指南涵盖了 KEDA、入口、控制平面和数据平面。
+* **[LangSmith Managed Agents](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance)**：将代理部署到您自己的LangSmith实例。需要 LangSmith v0.18 或更高版本以及代理服务器托管。
 
 ***
 

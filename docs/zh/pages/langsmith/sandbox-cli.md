@@ -44,7 +44,7 @@ langsmith sandbox create my-vm
 langsmith sandbox exec my-vm -- python --version
 ```
 
-`create` 启动沙箱并在报告 `ready` 后返回，因此下一个命令可以立即运行。没有单独的等待步骤。一旦沙盒出现，就通过 `--console` 进入交互式 shell。
+`create` 启动沙箱并在报告 `ready` 后返回，因此下一个命令可以立即运行。没有单独的等待步骤。一旦沙箱出现，就通过 `--console` 进入交互式 shell。
 
 使用完沙箱后，将其删除：
 
@@ -60,7 +60,7 @@ langsmith sandbox delete my-vm
 langsmith sandbox snapshot build my-snapshot \
   --docker-image ubuntu:24.04 \
   --capacity 8gb
-````build` 将构建排队并立即返回快照的 `status`。轮询`langsmith sandbox snapshot get <SNAPSHOT_ID>`，直到报告`ready`。 `--capacity` 默认为 `4gb`，上限为 `64gb`。
+````build` 将构建排队并立即返回快照的 `status`。民意调查`langsmith sandbox snapshot get <SNAPSHOT_ID>`，直到报告`ready`。 `--capacity` 默认为 `4gb`，上限为 `64gb`。
 
 对于私有镜像，首先创建一个registry（参见[Private registries](/langsmith/sandbox-snapshots#private-registries)），然后用`--registry-id`传递它的id：
 
@@ -68,6 +68,16 @@ langsmith sandbox snapshot build my-snapshot \
 langsmith sandbox snapshot build internal-python \
   --docker-image registry.example.com/internal/python:3.12 \
   --registry-id "$REGISTRY_ID"
+```
+
+要构建特定的 [CPU architecture](/langsmith/sandbox-snapshots#build-for-a-cpu-architecture)，请将 `--architecture` 与 `amd64` 或 `arm64` 一起传递。省略时，快照是为部署的默认体系结构构建的。该标志需要 LangSmith CLI `v0.7.1` 或更高版本，`snapshot list` 显示每个快照的架构。
+
+在 LangSmith 云上，`arm64` 构建仅在 AWS 美国区域运行，因此在此示例之前将 `LANGSMITH_ENDPOINT` 设置为 `https://aws.api.smith.langchain.com`：
+
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+langsmith sandbox snapshot build my-snapshot-arm64 \
+  --docker-image ubuntu:24.04 \
+  --architecture arm64
 ```
 
 从正在运行的沙箱捕获文件系统：
@@ -96,6 +106,10 @@ langsmith sandbox create my-vm --rootfs-capacity 8gb
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith sandbox create my-vm --vcpus 2 --memory 8gb
+```通过 `--architecture` 在 `amd64` 或 `arm64` 主机上运行。该标志需要 LangSmith CLI `v0.7.1` 或更高版本。省略时，沙箱将在其快照的体系结构上运行，或者在默认运行时的部署的默认体系结构上运行。在LangSmith云上，`arm64`仅在AWS美国区域可用（将`LANGSMITH_ENDPOINT`设置为`https://aws.api.smith.langchain.com`），并且BYOC数据平面仅运行`amd64`。在自托管部署中，这取决于您运行的沙箱主机。详情请参阅[Choose a CPU architecture](/langsmith/sandbox-sdk#choose-a-cpu-architecture)。
+
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+langsmith sandbox create my-arm-vm --architecture arm64
 ```
 
 列出并检查沙箱：
@@ -105,7 +119,7 @@ langsmith sandbox list
 langsmith sandbox get my-vm
 ```
 
-停止沙箱以尽早释放资源。它的文件系统被保留，下一个`exec`、`console`或服务请求会自动唤醒它，因此不需要运行启动步骤：
+停止沙箱以尽早释放资源。它的文件系统被保留，并且下一个 `exec`、`console` 或服务请求会自动唤醒它，因此不需要运行启动步骤：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith sandbox stop my-vm
@@ -121,7 +135,9 @@ langsmith sandbox update my-vm --proxy-config @proxy.json
 
 资源更改将在沙箱下次启动时生效。代理配置更改立即生效。
 
-### 代理配置在 `create` 或 `update` 上使用 `--proxy-config @proxy.json` 配置沙箱身份验证代理。更喜欢使用工作区机密进行凭据注入，而不是将原始机密放置在本地文件中。
+### 代理配置
+
+在 `create` 或 `update` 上使用 `--proxy-config @proxy.json` 配置沙盒身份验证代理。更喜欢使用工作区机密进行凭据注入，而不是将原始机密放置在本地文件中。
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -157,9 +173,7 @@ langsmith sandbox update my-vm --proxy-config @proxy.json
 langsmith sandbox exec my-vm -- uname -a
 langsmith sandbox exec my-vm -- ls -la /
 langsmith sandbox exec my-vm -- cat /etc/os-release
-```
-
-`--`之后的所有内容都会作为命令发送到沙箱。 CLI 将 stdout 打印到 stdout，将 stderr 打印到 stderr，并以沙箱命令的退出代码退出。
+````--` 之后的所有内容都会作为命令发送到沙箱。 CLI 将 stdout 打印到 stdout，将 stderr 打印到 stderr，并以沙箱命令的退出代码退出。
 
 ## 打开交互式控制台
 
@@ -186,11 +200,11 @@ langsmith sandbox console my-vm --forward-ssh-agent
 langsmith sandbox generate-download-url my-vm --path /app/report.csv
 ```
 
-如果没有`--expires-in-seconds`，链接永远不会过期。添加 `--content-type` 和 `--content-disposition inline` 让浏览器渲染文件而不是下载它。之后不要修改文件：链接固定到路径，而不是内容的快照，因此以后的写入可能会也可能不会反映在链接所服务的内容中。参见[Sandbox download links](/langsmith/sandbox-download-links)。## 隧道 TCP 端口
+如果没有`--expires-in-seconds`，链接永远不会过期。添加 `--content-type` 和 `--content-disposition inline` 让浏览器渲染文件而不是下载它。之后不要修改文件：链接固定到路径，而不是内容的快照，因此以后的写入可能会也可能不会反映在链接所服务的内容中。参见[Sandbox download links](/langsmith/sandbox-download-links)。
 
-当您需要转发到沙箱内侦听的服务的本地 TCP 端口时，请使用`sandbox tunnel`。这对于需要 `localhost` 的数据库、语言服务器、自定义协议或本地工具非常有用。
+## 隧道 TCP 端口
 
-在沙箱中启动一个服务，然后通过隧道连接到它：
+当您需要转发到沙箱内侦听的服务的本地 TCP 端口时，请使用 `sandbox tunnel`。这对于需要 `localhost` 的数据库、语言服务器、自定义协议或本地工具非常有用。在沙箱中启动一个服务，然后通过隧道连接到它：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith sandbox exec my-vm -- sh -c 'cd /tmp && nohup python -m http.server 8000 > /tmp/http.log 2>&1 &'
@@ -257,7 +271,7 @@ ssh sandbox-my-vm
 | `langsmith sandbox list` |列出沙箱。 |
 | `langsmith sandbox get <name>` |检查沙箱。 |
 | `langsmith sandbox update <name>` |更新沙箱资源或代理配置。 |
-| `langsmith sandbox stop <name>` |停止正在运行的沙箱，同时保留文件系统状态。稍后的 `exec`、`console` 或服务请求会再次唤醒它。 |
+| `langsmith sandbox stop <name>` |停止正在运行的沙箱，同时保留文件系统状态。稍后的`exec`、`console`或服务请求会再次唤醒它。 |
 | `langsmith sandbox delete <name>` |删除沙箱。 |
 | `langsmith sandbox exec <name> -- <command>` |在沙箱内运行一次性命令。 |
 | `langsmith sandbox console <name>` |在沙箱内打开交互式 shell。 |

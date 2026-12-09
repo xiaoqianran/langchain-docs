@@ -4,7 +4,7 @@
 
 Take your deep agent to production with persistent memory, sandboxes, resilience middleware, and deployment options
 
-This guide covers considerations for taking a deep agent from a local prototype to a production deployment with the SDK. To run production agents without having to manage infrastructure, start with [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) or [migrate to Managed Deep Agents](/langsmith/javascript/managed-deep-agents-migrate) instead. The rest of this page walks through scoping memory, configuring execution environments, adding guardrails, and connecting a frontend when you host agents yourself or run a custom [Agent Server](/langsmith/agent-server).
+This guide covers considerations for taking a deep agent from a local prototype to a production deployment with the SDK. To run production agents without having to manage infrastructure, start with [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) or [migrate to Managed Agents](/langsmith/javascript/managed-agents-migrate) instead. The rest of this page walks through scoping memory, configuring execution environments, adding guardrails, and connecting a frontend when you host agents yourself or run a custom [Agent Server](/langsmith/agent-server).
 
 ## Overview
 
@@ -17,7 +17,7 @@ In production, there are a few primitives that determine how information is shar
 
 This page covers:
 
-* **[LangSmith Agent Server](#langsmith-deployments)**: Managed Deep Agents (recommended), or a custom Agent Server with auth, webhooks, and cron
+* **[LangSmith Agent Server](#langsmith-deployments)**: LangSmith Managed Agents (recommended), or a custom Agent Server with auth, webhooks, and cron
 * **[Production considerations](#production-considerations)**: invocation, multi-tenancy, authentication, credentials, async, and durability
 * **[Memory](#memory)**: persist information across conversations
 * **[Execution environment](#execution-environment)**: file storage and code execution
@@ -26,9 +26,9 @@ This page covers:
 
 ## LangSmith Agent Server
 
-![Managed Deep Agents packages your agent configuration, tools, and runtime settings for LangSmith](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/deepagents-deploy-config.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=5c3f2961994afe5fe67a2f5c9e9ba7ac)
+![LangSmith Managed Agents packages your agent configuration, tools, and runtime settings for LangSmith](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/deepagents-deploy-config.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=5c3f2961994afe5fe67a2f5c9e9ba7ac)
 
-The recommended path for taking a Deep Agent to production is [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview), a CLI-first hosted runtime for creating, running, and operating deep agents in LangSmith. Managed Deep Agents is in public [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud) and [Bring Your Own Cloud (BYOC)](/langsmith/byoc). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC. It runs the same Deep Agents harness, but you author the agent as a project of files and declare it for the managed runtime rather than compiling it yourself. See [Relationship to Deep Agents](/langsmith/javascript/managed-deep-agents-overview#relationship-to-deep-agents).
+The recommended path for taking a Deep Agent to production is [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview), a CLI-first hosted runtime for creating, running, and operating deep agents in LangSmith. Managed Agents is in public [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud), [Bring Your Own Cloud (BYOC)](/langsmith/byoc), and [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted. It runs the same Deep Agents harness, but you author the agent as a project of files and declare it for the managed runtime rather than compiling it yourself. See [Relationship to Deep Agents](/langsmith/javascript/managed-agents-overview#relationship-to-deep-agents).
 
 For teams that need custom application code, custom routes, advanced authentication, you can configure [LangSmith Agent Server](/langsmith/agent-server) directly. Either path provisions the infrastructure your agent needs: [threads](/langsmith/use-threads), [runs](/langsmith/runs), a store, and a checkpointer, so you don't have to set these up yourself. A custom Agent Server also gives you [authentication](/langsmith/auth), [webhooks](/langsmith/use-webhooks), [cron jobs](/langsmith/cron-jobs), and [observability](/langsmith/observability) out of the box, and can expose your agent via [MCP](/langsmith/server-mcp) or [A2A](/langsmith/server-a2a).
 
@@ -356,22 +356,7 @@ Custom roles with granular permissions are available on Enterprise plans. See th
 
 When your agent needs to call external APIs on behalf of a user (e.g., reading their GitHub repos, sending Slack messages, querying their data warehouse), you need a way to pass the user's credentials through to the agent without hardcoding them.
 
-**OAuth via Agent Auth.** [Agent Auth](/langsmith/agent-auth) provides a managed OAuth 2.0 flow. Configure an OAuth provider, and the agent can request tokens scoped to each user. On first use, the agent [interrupts](/oss/javascript/langgraph/interrupts) execution and presents an OAuth consent URL. After the user authenticates, the agent resumes with a valid token. Tokens are stored and refreshed automatically.
-
-```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Client } from "@langchain/auth";
-
-const authClient = new Client();
-
-// Inside your agent's tool:
-// Access the authenticated user via runtime.serverInfo
-const authResult = await authClient.authenticate({
-  provider: "github",
-  scopes: ["repo", "read:org"],
-  userId: runtime.serverInfo.user.identity,  // [!code highlight]
-});
-// Use authResult.token for GitHub API calls on the user's behalf
-```
+**OAuth via Tool Gateway.** When you route the agent's MCP tool calls through [Tool Gateway](/langsmith/tool-gateway), each call can run as the end user with the accounts that user connected. Tool Gateway stores each user's credentials in LangSmith and attaches them to the call. The first time a user calls a server they have not connected, the call returns a sign-in link instead of running. Pass the link to the user, then retry the call after they connect. See [Call as your end users](/langsmith/tool-gateway-identity#call-as-your-end-users).
 
 **Credential injection for sandboxes.** If your agent runs code inside a [sandbox](#sandboxes) that calls external APIs, the [sandbox auth proxy](/langsmith/sandbox-auth-proxy) can inject credentials into outbound requests automatically, so sandbox code never receives raw API keys. See [Managing secrets](#managing-secrets) for setup details.
 

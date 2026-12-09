@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Self-hosted Sandbox architecture | https://docs.langchain.com/langsmith/self-host-sandbox-architecture -->
 
-# 自托管沙盒架构
+# 自托管沙箱架构
 
 了解自托管 LangSmith 沙盒如何使用 microVM、Kubernetes 主机和共享存储来运行和恢复工作负载。
 
@@ -22,6 +22,8 @@
 
 沙箱是 Firecracker microVM，而不是 Kubernetes Pod。每个 `sandbox-host` pod 管理多个 microVM，每个 microVM 都有自己的来宾内核。 Kubernetes 调度主机； LangSmith 在其上放置沙箱。主机 Deployment 使用所需的 pod 反关联性在每个节点上最多放置一个主机 pod。其节点选择器和容忍度针对专用的、支持 KVM 的节点池。添加沙箱不会创建另一个 Pod。
 
+安装可以添加主机池：更多主机部署，每个部署在其自己的节点上，每种节点一个，例如 x86-64 节点旁边的 Arm64 节点，或者当前节点旁边的更新一代 CPU。 LangSmith 将每个沙箱放置在为其构建映像或快照的架构的主机上，并在准备就绪时恢复保存它的 CPU 主机上的已保存内存。参见[Run Arm64 hosts or host pools](/langsmith/enable-self-hosted-sandboxes#optional-run-arm64-hosts-or-host-pools)。
+
 **架构**
 
 平台后端管理沙箱放置和流量。主机运行 microVM；共享存储保持持久状态独立于节点。
@@ -38,7 +40,7 @@
 |对象存储 |共享桶或容器。保存磁盘映像、节省的内存和快照的数据块。 |池范围内的中断 中断会阻止未缓存的读取和上传。新主机可能无法准备就绪。持久数据面临风险 已删除的数据块需要从受影响的磁盘和快照的备份中恢复。 |
 |节点本地缓存 |每个沙箱节点。保存 JuiceFS 数据块的一次性副本。 |仅缓存重建 持久数据保留在共享存储上。主机再次获取缓存的副本，在缓存预热时 I/O 速度会变慢。 |
 
-有关防护、恢复行为和存储保护的信息，请参阅[Understand failure impact](/langsmith/self-host-sandbox-operations#understand-failure-impact)。一台当选的主机观察池健康状况并运行 [host autoscaler](/langsmith/self-host-sandbox-scaling#understand-the-two-scaling-layers)。其他主机继续提供沙箱服务，但不拥有领导权。
+有关防护、恢复行为和存储保护的信息，请参阅 [Understand failure impact](/langsmith/self-host-sandbox-operations#understand-failure-impact)。一台当选的主机观察池健康状况并运行 [host autoscaler](/langsmith/self-host-sandbox-scaling#understand-the-two-scaling-layers)。其他主机继续提供沙箱服务，但不拥有领导权。
 
 ### 检查一个沙盒节点
 
@@ -83,7 +85,7 @@ sequenceDiagram
     V->>H: Response
     H->>P: Response
     P->>C: Response
-```放置会考虑已提交的 CPU，并在负载接近负载最少的候选主机时优先选择沙箱的前一个主机。返回该主机可以重用缓存的数据。这是一种偏好，而不是保证沙箱保留在一个节点上。
+```放置会考虑已提交的 CPU，并在负载接近负载最小的候选主机时优先选择沙箱的前一个主机。返回该主机可以重用缓存的数据。这是一种偏好，而不是保证沙箱保留在一个节点上。
 
 > [!注意]
 >

@@ -6,7 +6,7 @@
 
 使用 LangSmith 控制平面 API 以编程方式创建、管理和自动化代理服务器部署。
 
-控制平面 API 管理[Agent Server hosting](/langsmith/deploy-overview)。借助控制平面 API，您可以以编程方式创建、管理和自动化您的 [Agent Server](/langsmith/agent-server) 部署，例如，作为自定义 CI/CD 工作流程的一部分。
+控制平面 API 管理[Agent Server hosting](/langsmith/deploy-overview)。通过控制平面 API，您可以以编程方式创建、管理和自动化您的 [Agent Server](/langsmith/agent-server) 部署，例如，作为自定义 CI/CD 工作流程的一部分。
 
 浏览侧边栏 **控制平面 API** 部分中的完整 API 参考，或参阅端点组：
 
@@ -66,7 +66,7 @@
   </tbody>
 </table>
 
-**注意**：LangSmith 的自托管部署将为控制平面提供一个自定义主机。控制平面API可以通过路径`/api-host`访问。例如，`http(s)://<host>/api-host/v2/deployments`。更多详情请参见[the self-host usage guide](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)。
+**注意**：LangSmith的自托管部署将为控制平面提供一个自定义主机。控制平面API可以通过路径`/api-host`访问。例如，`http(s)://<host>/api-host/v2/deployments`。更多详情请参见[the self-host usage guide](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)。
 
 ## 身份验证
 
@@ -95,19 +95,18 @@ curl --request GET \
 ## 资源规范`resource_spec` 对象设置部署的 API 服务器、队列工作线程、Redis 和 PostgreSQL 的 CPU、内存和副本计数。 [Deployments (v2)](/api-reference/deployments-v2)参考文献中的字段描述列出了每个字段。以下行为适用于跨领域：
 
 * **`PATCH` 替换整个对象**：包含 `resource_spec` 的 `PATCH` 替换存储的 `resource_spec` 并且不与其合并。您省略的字段将回退到部署类型的默认值，而不是之前的值。每个 `PATCH` 发送完整的 `resource_spec`。
-* **默认限制为请求的 2 倍**：如果您设置 CPU 或内存请求并忽略其限制，则限制默认为请求的 2 倍。 Redis 内存限制是例外：`redis_memory_limit_mb` 默认为 `redis_memory_mb`。在自托管数据平面上，CPU 限制还设置 [autoscaling target](/langsmith/data-plane#autoscaling)。
-* **CPU 值四舍五入到小数点后 1 位**：舍入使用浮点运算，因此某些值会向下舍入。例如，`0.25` 存储为 `0.2`。
-* **Redis 内存有自己的范围**：`redis_memory_mb` 和 `redis_memory_limit_mb` 接受 512 到 16384（128 的倍数）。API 在验证器中强制执行此范围，因此它不会出现在 OpenAPI 架构中。对于自托管部署，数据平面中的侦听器使用其自己版本的规则再次验证`resource_spec`。返回 `200` 的 `PATCH` 仍然可能在旧侦听器上部署时失败。参见[Listener version requirements](/langsmith/self-hosted-platform-features#listener-version-requirements)。
+* **默认限制为请求的 2 倍**：如果您设置 CPU 或内存请求并忽略其限制，则限制默认为请求的 2 倍。 Redis 内存限制是例外：`redis_memory_limit_mb` 默认为 `redis_memory_mb`。对于自托管 [autoscaling overrides](/langsmith/self-hosted-autoscaling-overrides)，将 `cpu_limit_enabled` 或 `queue_cpu_limit_enabled` 设置为 `false` 会忽略匹配的 CPU 限制。在自托管数据平面上，CPU 限制还设置[autoscaling target](/langsmith/data-plane#autoscaling)；如果没有 CPU 限制，目标将使用 CPU 请求。
+* **CPU 值四舍五入到小数点后 1 位**：舍入使用浮点运算，因此某些值会向下舍入。例如，`0.25` 存储为 `0.2`。* **Redis 内存有自己的范围**：`redis_memory_mb` 和 `redis_memory_limit_mb` 接受 512 到 16384（128 的倍数）。API 在验证器中强制执行此范围，因此它不会出现在 OpenAPI 架构中。
+
+对于自托管部署，数据平面中的侦听器使用其自己版本的规则再次验证`resource_spec`。返回 `200` 的 `PATCH` 仍然可能在旧侦听器上部署时失败。参见[Listener version requirements](/langsmith/self-hosted-platform-features#listener-version-requirements)。
 
 要将持久存储（例如 Amazon EFS）挂载到自托管部署的 Pod 中，请在 `resource_spec` 中设置 `volumes` 和 `volume_mounts`。欲了解更多信息，请参阅[Volumes](/langsmith/self-hosted-platform-features#volumes)。
 
-对于使用捆绑 Operator 的完全自托管安装，请使用 `extra_manifests` 定义每个部署的 `ServiceAccount` 和 `SecretProviderClass` 资源。有关要求和设置，请参阅[Per-deployment identities](/langsmith/self-hosted-deployment-identities)。
+对于使用捆绑 Operator 的完全自托管安装，请使用 `extra_manifests` 定义每个部署的 `ServiceAccount` 和 `SecretProviderClass` 资源。有关要求和设置，请参阅[Per-deployment identities](/langsmith/self-hosted-deployment-identities)。此字段在支持的 BYOC 数据平面上也可用。参见[Add per-deployment identities and SecretProviderClasses](/langsmith/byoc-namespaces-identities#add-per-deployment-identities-and-secretproviderclasses)。
 
 在配置了允许的命名空间的自托管安装和 BYOC 数据平面上，调用 `GET /v2/deployments/namespaces` 列出它们。创建部署时设置`source_config.k8s_namespace`。远程侦听器和缩放至零部署不支持此设置。版本要求和设置请参见[Deployment namespaces](/langsmith/self-hosted-deployment-namespaces)。
 
-## 示例代码
-
-下面是示例 Python 代码，演示如何编排控制平面 API 来创建部署、更新部署和删除部署。
+## 示例代码下面是示例 Python 代码，演示如何编排控制平面 API 来创建部署、更新部署和删除部署。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import os

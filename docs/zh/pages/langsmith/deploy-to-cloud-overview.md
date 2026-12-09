@@ -23,7 +23,7 @@
 >
 > 在几分钟内将您的第一个 LangGraph 应用程序部署到云。
 
-为了部署代码优先的深度代理而不需要建立自己的代理服务器，[Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)在[beta](/langsmith/release-stages)中提供了CLI优先的托管运行时。
+要在不建立自己的代理服务器的情况下部署代码优先的深度代理，[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)在[beta](/langsmith/release-stages)中提供了 CLI 优先的托管运行时。
 
 ## 后续步骤
 

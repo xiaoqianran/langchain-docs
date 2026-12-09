@@ -105,7 +105,7 @@ X-Tenant-Id: <workspace-id>
 X-LangSmith-Identity: <provider>:<user-id>
 ```
 
-The value is `provider:user-id`, such as `gtm:user-123`, or a user's principal ID from [Agent Auth](/langsmith/agent-auth). Each distinct value is a separate user, with separate connected accounts.
+The value is `provider:user-id`, such as `gtm:user-123`, or a user's principal ID from Agent Auth. Each distinct value is a separate user, with separate connected accounts.
 
 > [!WARNING]
 >

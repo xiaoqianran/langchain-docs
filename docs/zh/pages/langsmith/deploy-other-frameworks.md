@@ -12,7 +12,7 @@ LangSmith Agent Server 运行任何框架。对于不是基于 Deep Agents、Lan
 
 > [!提示]
 >
-> 对于新构建，请考虑[Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)：一种托管开源工具，用于规划、使用工具、委托给子代理并长期工作。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/python/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
+> 对于新构建，请考虑[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)：一种托管开源工具，用于规划、使用工具、委托给子代理并长期工作。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/python/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
 
 ## 支持的框架本指南中的以下框架包含端到端示例。每个示例从 `agent.py` 导出LangGraph 兼容图，[Agent Server](/langsmith/agent-server) 可以提供服务：
 
@@ -104,7 +104,7 @@ LangSmith Agent Server 运行任何框架。对于不是基于 Deep Agents、Lan
 > pip install autogen-agentchat autogen-ext langgraph langsmith opentelemetry-instrumentation-openai "langgraph-cli[inmem]"
 > ```
 >
-> 在您的环境中设置`OPENAI_API_KEY`（或您的模型提供商凭据）。
+> 在您的环境中设置 `OPENAI_API_KEY`（或您的模型提供商凭据）。
 
 **2.定义您的代理**
 
@@ -282,7 +282,7 @@ LangSmith Agent Server 运行任何框架。对于不是基于 Deep Agents、Lan
 
 > [选项卡] CrewAI
 >
-> 使用 CrewAI 和 OpenAI 仪器注册 LangSmith span 处理器：
+> 将 LangSmith span 处理器注册到 CrewAI 和 OpenAI 仪器：
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langsmith.integrations.otel import OtelSpanProcessor

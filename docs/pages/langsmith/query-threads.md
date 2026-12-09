@@ -21,7 +21,7 @@ Both methods take a `project_id`. The examples below [resolve the agent environm
 
 > [!NOTE]
 >
-> These methods replace `list_threads` / `listThreads` and `read_thread` / `readThread`, which are deprecated. LangSmith Cloud removes them on January 31, 2027, and self-hosted LangSmith removes them in v0.19. The new methods require `langsmith>=0.10.15` (Python) or `langsmith>=0.8.9` (TypeScript) and, on self-hosted LangSmith, v0.16 or later. For the full list of changes, see the [migration guide](/langsmith/smithdb-sdk-migration-threads).
+> These methods replace `list_threads` / `listThreads` and `read_thread` / `readThread`, which are deprecated. LangSmith Cloud removes them on February 15, 2027, and self-hosted LangSmith removes them in v0.19. The new methods require `langsmith>=0.10.15` (Python) or `langsmith>=0.8.9` (TypeScript) and, on self-hosted LangSmith, v0.16 or later. For the full list of changes, see the [migration guide](/langsmith/smithdb-sdk-migration-threads).
 
 ## How threads work
 

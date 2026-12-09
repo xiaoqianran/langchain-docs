@@ -8,7 +8,7 @@
 
 每个[self-hosted Agent Server deployment](/langsmith/deploy-to-self-hosted-overview)可以定义一个Kubernetes`ServiceAccount`和Secrets Store CSI`SecretProviderClass`。这些资源为部署提供了自己的云身份，并将云机密挂载为文件。操作员在部署的命名空间中创建它们。
 
-此功能需要与捆绑运营商进行完全自托管的LangSmith安装。它不适用于 LangSmith 云、BYOC、独立代理服务器或远程侦听器上的部署。
+此功能需要与捆绑运营商进行完全自托管的LangSmith安装。它不适用于 LangSmith 云、独立代理服务器或远程侦听器上的部署。对于 BYOC，请参阅[Add per-deployment identities and SecretProviderClasses](/langsmith/byoc-namespaces-identities#add-per-deployment-identities-and-secretproviderclasses)。
 
 > [!注意]
 >
@@ -69,7 +69,7 @@ operator:
 
 **5.保存并重新部署**
 
-选择**保存并重新部署**以将清单、秘密安装和服务帐户一起应用。
+选择 **保存并重新部署** 以将清单、秘密安装和服务帐户一起应用。
 
 ![Add ServiceAccount and SecretProviderClass manifests, confirm the automatically selected service account, set the mount path to /mnt/secrets, and save the deployment settings](https://mintcdn.com/langchain-5e9cc07a/-yiHqxBr3fbBZbqV/images/self-hosted-deployment-identities.gif?s=fc1c56fed451620f2f373682e4c79df9)
 
@@ -188,11 +188,11 @@ LangSmith 拒绝违反这些规则的保存。操作员在应用清单之前再�
 
 ## 更新或删除清单
 
-在 **部署设置** 中编辑清单并保存。清除编辑器会删除所有清单。在删除 `ServiceAccount` 之前，请清除 **服务帐户名称** 或选择其他帐户。清除该字段将返回到安装的默认服务帐户配置。
+在 **部署设置** 中编辑清单并保存。清除编辑器会删除所有清单。在删除 `ServiceAccount` 之前，请清除 **服务帐户名称** 或选择其他帐户。清除该字段将返回安装的默认服务帐户配置。
 
 仅在转出完成并且不保留任何引用后，操作员才会删除已删除的对象。它检查当前服务器配置、命名空间中的所有部署模板以及所有现有 Pod。这包括缩放至零模板和终止 Pod。删除剩余的引用以允许删除。
 
-当清单中缺少已保存且具有挂载的 `SecretProviderClass` 时，**部署设置** 在保存之前会显示警告。保存会删除该安装。当您重命名`SecretProviderClass`时，请在保存之前为新名称设置**安装路径**。
+当清单中缺少具有挂载的已保存`SecretProviderClass`时，**部署设置**会在保存之前显示警告。保存会删除该安装。当您重命名`SecretProviderClass`时，请在保存之前为新名称设置**安装路径**。
 
 删除部署会通过 Kubernetes 垃圾收集删除其对象。这可以在部署的 Pod 仍在耗尽时删除对象。
 
@@ -230,4 +230,4 @@ kubectl get lgp <name> -n <namespace> \
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-hosted-deployment-identities.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-hosted-deployment-identities.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

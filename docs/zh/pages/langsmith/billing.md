@@ -4,13 +4,14 @@
 
 # 管理您帐户中的账单
 
-本页面介绍如何管理您的 LangSmith 组织的账单：
+本页介绍如何管理 LangSmith 组织的账单：
 
 * [Set up billing for your account](#set-up-billing-for-your-account)：完成 Developer 和 Plus 计划的计费设置流程，包括旧帐户的特殊说明。
 * [Track contract usage (Enterprise)](#track-contract-usage-enterprise)：查看预付费合约消费。
 * [Update your information](#update-your-information-paid-plans-only)：修改您组织的发票电子邮件地址、业务信息和税号。
 * [Enforce spend limits](#enforce-spend-limits)：了解如何通过使用限制和数据保留来管理您的支出。
 * [LangSmith Agent Server billing](#langsmith-deployment-billing)：了解部署费用，比较规模和每小时成本，降低部署成本。
+* [Cancel your plan](#cancel-your-plan)：在计划结束前停止计费使用。
 
 ## 为您的帐户设置账单
 
@@ -33,7 +34,7 @@
 
 ### Plus 计划：在共享组织上设置结算
 
-团队组织最初每月获得 10,000 个免费跟踪。任何超出的痕迹将按[pricing](https://www.langchain.com/pricing)页面上指定的费率收费。
+团队组织最初每月获得 10,000 个免费跟踪。任何多余的痕迹将按照[pricing](https://www.langchain.com/pricing)页面上指定的费率收费。
 
 > [!注意]
 >
@@ -99,7 +100,7 @@
 LangSmith 根据[workspace](/langsmith/administration-overview#workspaces) 测量使用情况。
 
 1. 导航到 **设置** > **计费和使用情况** > **使用限制**。
-2. 输入所选工作空间的支出限额。 LangSmith 将确定适当数量的基本和扩展跟踪限制以匹配该支出。跟踪限制包括您的计划附带的免费跟踪分配。请参阅[pricing page](https://smith.langchain.com/settings/payments)的详细信息。
+2. 输入所选工作空间的支出限额。 LangSmith 将确定适当数量的基本和扩展跟踪限制以匹配该支出。跟踪限制包括您的计划附带的免费跟踪分配。详情请参阅[pricing page](https://smith.langchain.com/settings/payments)。
 
 > [!注意]
 >
@@ -107,7 +108,7 @@ LangSmith 根据[workspace](/langsmith/administration-overview#workspaces) 测�
 
 ### 配置跟踪层分布
 
-LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的托管选项上每个级别的保留期限，请参阅[Retention periods](/langsmith/usage-and-billing#retention-periods)。通过选择 **默认数据保留** 标签下方的选项来设置工作区的默认跟踪层。工作区中的新代理环境使用此层。要在工作区中的每个现有环境中也进行设置，请选中该复选框。在这两种情况下，更改仅适用于保存后摄取的跟踪。已经摄入的痕迹保持其等级。
+LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的托管选项各层的保留期限，请参阅[Retention periods](/langsmith/usage-and-billing#retention-periods)。通过选择 **默认数据保留** 标签下方的选项来设置工作区的默认跟踪层。工作区中的新代理环境使用此层。要在工作区中的每个现有环境中也进行设置，请选中该复选框。在这两种情况下，更改仅适用于保存后摄取的跟踪。已经摄入的痕迹保持其等级。
 
 如果默认数据保留设置为 **Base**，您可以选择使用滑块在基本跟踪和扩展跟踪之间分配跟踪限制。 LangSmith 自动提供对此发行版的建议，但您可以根据您的需要进行定制。
 
@@ -115,7 +116,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 > [!注意]
 >
-> 延长的数据保留限制一旦达到，可能会导致跟踪以外的功能停止工作。如果您打算使用此功能，请阅读有关其[functionality and side effects](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)的更多信息。
+> 一旦达到延长的数据保留限制，可能会导致跟踪以外的功能停止工作。如果您打算使用此功能，请阅读有关其[functionality and side effects](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)的更多信息。
 
 ### 管理痕迹的其他方法
 
@@ -127,7 +128,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 您可以单独为每个[agent environment](/langsmith/agent-environments)设置默认保留层，选择基本或扩展。要为整个代理设置层，请在每个环境上设置它。要自定义延长的持续时间，请使用 [workspace-level configuration](/langsmith/data-purging-compliance#customize-extended-retention-policy)（仅限企业）。
 
-如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则新跟踪将使用基本保留，无论保存的环境默认值如何。当限制处于活动状态时，您无法将环境的默认值从基本环境更改为扩展环境。
+如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，新跟踪将使用基本保留，无论保存的环境默认值如何。当限制处于活动状态时，您无法将环境的默认设置从基本更改为扩展。
 
 要更改环境的默认保留：
 
@@ -152,7 +153,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 >
 > 当启用保留扩展的自动化规则与 [run](/langsmith/observability-concepts#runs) 匹配时，它将整个 [trace](/langsmith/observability-concepts#traces) 升级到 [extended data retention](/langsmith/usage-and-billing#retention-periods)。这些升级需要工作空间来允许延长保留时间。
 
-例如，这是保留所有跟踪的 10% 以延长数据保留的预期配置：
+例如，这是保留所有跟踪的 10% 以延长数据保留时间的预期配置：
 
 ![P2sampletraces](https://mintcdn.com/langchain-5e9cc07a/Xbr8HuVd9jPi6qTU/langsmith/images/P2SampleTraces.png?fit=max\&auto=format\&n=Xbr8HuVd9jPi6qTU\&q=85\&s=09bbdf5ef7cf3a5a99d6bf0a704e2143)如果出于数据收集目的，您希望保留跟踪子集的时间超过延长保留期，则可以创建另一个运行规则，将一些运行发送到您选择的数据集。数据集允许您存储跟踪输入和输出（例如，作为键值数据集），并且即使在删除跟踪后也将无限期地保留。
 
@@ -162,7 +163,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 ## LangSmith 代理服务器计费
 
-除了跟踪之外，LangSmith 通过LangSmith 代理服务器对部署的代理进行收费。部署根据其消耗的资源进行计费：
+除了跟踪之外，LangSmith还通过LangSmith代理服务器对部署的代理进行收费。部署根据其消耗的资源进行计费：
 
 * **计算**：每个正在运行的副本请求的 vCPU 和内存，以 LangChain 标准单位 (LSU) 为单位进行测量。 [Autoscaling](/langsmith/cloud-platform-features#scaling) 添加了可计费副本。 [Serverless](/langsmith/cloud-platform-features#serverless) 计算费用在规模缩小时停止，而不是在流量停止时停止。 [Dedicated](/langsmith/cloud-platform-features#dedicated) 连续运行。
 * **数据库**：专用数据库费用基于配置的 vCPU 和内存，包括空闲时。运行时自动缩放不会改变数据库费用。数据库磁盘存储和共享无服务器数据库不计费。
@@ -264,8 +265,8 @@ GCP 中LangSmith 云上的专用数据库容量为：
 部署费用基于每个部署请求的计算和数据库资源。要降低部署费用，请运行更少的部署，使用更小的规模，并缩小空闲部署的规模：* **使用无服务器且缩减时间较短**：无服务器部署在缩减时会停止计算费用。将**之后缩小**设置为`1 hour`，而不是默认的`1 week`。默认情况下，每周至少接收一次请求的部署永远不会缩小规模。无服务器部署具有冷启动并运行一个副本。无服务器尚不适用于 AWS 或 Azure 上的部署，也不适用于自托管和混合部署。
 * **在一个部署上运行多个代理**：费用适用于每个部署，而不是每个代理。 [Define multiple graphs](/langsmith/application-structure#define-multiple-graphs-in-one-deployment) 合二为一 `langgraph.json`，以便您的代理共享一组副本和一个数据库。这在 Dedicated 上节省了最多的时间，其中每个部署至少有 2 个 API 服务器副本、1 个队列工作线程和自己的数据库。
 * **使用有效的最小大小**：每个运行时副本和每个数据库均按其大小收费。在专用部署中，您可以单独设置计算大小和数据库大小。参见[Sizes](/langsmith/cloud-platform-features#sizes)。
-* **删除未使用的部署**：空闲的专用部署按其最小副本及其数据库收费。空闲的无服务器部署会被计费，直到其缩小规模为止。* **限制预览部署**：每个[preview deployment](/langsmith/preview-builds)都是一个单独的部署，并且像一次一样收费。降低**空闲 TTL** 和 **最大并发预览** 以限制运行预览部署的数量和时间。
-* **删除不需要的唤醒**：对缩小的无服务器部署的请求会再次启动它，包括自动运行状况检查。启用 [cron jobs](/langsmith/cron-jobs) 并安排运行，最多可在到期前 10 分钟启动部署。删除不需要的 cron 作业和运行状况检查。
+* **删除未使用的部署**：空闲的专用部署按其最小副本及其数据库收费。闲置的无服务器部署会被计费，直到其规模缩小为止。* **限制预览部署**：每个 [preview deployment](/langsmith/preview-builds) 都是一个单独的部署，并且按一次计费。降低**空闲 TTL** 和 **最大并发预览** 以限制运行预览部署的数量和时间。
+* **删除不需要的唤醒**：对缩小规模的无服务器部署的请求会再次启动它，包括自动运行状况检查。启用 [cron jobs](/langsmith/cron-jobs) 并安排运行，最多可在到期前 10 分钟启动部署。删除不需要的 cron 作业和运行状况检查。
 
 下图将三种专用部署与运行三个图表的一种专用部署进行了比较：
 
@@ -304,12 +305,36 @@ flowchart TB
 * **更短的缩减时间**：无服务器小型部署每个工作日、每月 22 天接收 2 小时的请求。
 * **多个图表**：三个代理在 GCP 上的专用小型部署上运行。
 
-|改变 |之前 |之后 |
+|改变|之前 |之后 |
 | - | - | - |
 |更短的缩减时间| `1 week`（默认）：720 小时正常运行时间，\~51.84 LSU 使用 | `1 hour`：\~66 小时的正常运行时间，\~4.75 LSU 使用量。节省约 47.09 LSU。 |
 |多个图表 | 3 次部署：\~1,152 LSU | 1 个部署，包含 3 个图表：\~384 LSU。节省约 768 LSU。 |自动缩放会增加两种专用设置的运行时间成本。
 
 LangSmith 不支持创建部署后更改部署类型。要迁移到无服务器，请创建一个新的无服务器部署，并使用 [Agent Server API](/langsmith/server-api-ref) 从之前的部署复制数据。您还可以联系 [support](https://support.langchain.com) 寻求迁移帮助。
+
+## 取消你的计划
+
+在自助云计划中，取消会安排您的付费计划在当前计费周期结束时结束。 **取消后，使用仍可能产生费用。** 取消不会撤销 API 密钥、停止工作负载或免除您已产生的费用。您可以在期限结束后收到最终发票，供该期间使用。
+
+要更改您的计划，您需要[⟦T8⟧ permission](/langsmith/organization-workspace-operations#billing-and-payments)。如需更改 Enterprise 计划，请联系您的销售代表或[LangChain Support](https://support.langchain.com)。
+
+要取消您的计划：
+
+1. 转至 **设置** > **计费** > **计划和定价**。
+2. 选择**取消订阅**，然后选择**继续取消**。在付费开发者计划中，选择“**删除付款方式**”，然后选择“**继续删除**”。
+3. 完成调查并确认。确认信息会显示您的付费计划何时结束。在付费开发者计划中，**删除付款方式**会在计费周期结束时安排降级到免费计划。在此之前您的付款方式仍然有效。
+
+### 在您的计划结束之前停止使用
+
+在您失去对其设置的访问权限之前，请检查每个工作区中的计费资源。如果您可以管理计费但无法更改资源，请请求组织或工作区管理员提供帮助。在删除资源之前备份您需要的任何数据。
+
+* **跟踪和评估**：关闭应用程序中的跟踪。 [Deactivate or delete personal access tokens and delete service keys](/langsmith/create-account-api-key#manage-pats-and-service-keys) 发送痕迹，而 [delete tracing keys](/langsmith/create-account-api-key#list-and-delete-tracing-keys) 您不再需要。还要查看 [automation rules](/langsmith/rules#view-automation-rules) 和在线评估程序：即使您停止发送新跟踪，它们也可以延长现有跟踪的保留时间。
+* **部署**：您不再需要[Delete deployments](/langsmith/manage-agent-server#delete-a-deployment)。即使在空闲时，专用部署也会产生计算和数据库费用。对于托管代理部署，请参阅[Delete deployments with the CLI](/langsmith/python/managed-agents-cli#delete-deployments)。
+* **沙箱**：[Stop sandboxes](/langsmith/sandbox-snapshots#stopped-sandboxes) 停止计算使用。新请求可以重新启动已停止的沙箱。删除未使用的持久沙箱和[snapshots](/langsmith/sandbox-snapshots#list-fetch-and-delete-snapshots)以停止存储使用。* **代理和模型使用**：暂停未使用的[Fleet channels](/langsmith/fleet/channels#pause-and-resume-channels)，删除不需要的[schedules](/langsmith/fleet/schedules)，并停止调用代理的客户端。 [Turn off Engine](/langsmith/engine-setup#pause-engine-or-delete-its-recommendations) 如果您不再需要自动扫描。停止使用 [Gateway Credits](/langsmith/llm-gateway-credits#pricing) 的客户端，并停止可计费的 LangSmith 聊天活动，包括计划检查（如果已配置）。
+
+验证相关产品中的工作负载是否已停止或已删除。使用[Invoices](/langsmith/view-usage#invoices)监控记录的支出。最近的使用情况可能不会立即显示，因此未更改的发票并不能确认使用已停止。
+
+如果您无法访问控件以停止使用，请联系[LangChain Support](https://support.langchain.com)。
 
 ***
 

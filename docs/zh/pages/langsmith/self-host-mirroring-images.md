@@ -6,7 +6,7 @@
 
 将 LangSmith 容器映像镜像到私有注册表，并配置您的自托管 Helm 安装以从中提取。
 
-默认情况下，LangSmith将从我们的公共 Docker 注册表中提取镜像。但是，如果您在无法访问 Internet 的环境中运行 LangSmith，或者您想使用私有 Docker 注册表，则可以将映像镜像到您自己的注册表，然后配置您的 LangSmith 安装以使用这些映像。
+默认情况下，LangSmith将从我们的公共 Docker 注册表中提取镜像。但是，如果您在无法访问 Internet 的环境中运行 LangSmith，或者您想使用私有 Docker 注册表，则可以将映像镜像到您自己的注册表，然后配置 LangSmith 安装以使用这些映像。
 
 > [!提示]
 >
@@ -117,15 +117,25 @@ images:
     tag: "2.2.354"
 ```
 
-图 0.17 默认情况下打开 Polly (`polly.enabled`) 和 Insights (`insights.enabled`)，因此默认安装还会拉动 `langsmith-polly` 和 `langsmith-insights-engine`。镜像两者，除非您关闭这些功能。仅当您启用这些功能时才镜像 Fleet 和 SmithDB 映像。 Presidio 分析仪图像来自`mcr.microsoft.com/presidio-analyzer`。
+图 0.17 默认情况下打开 Polly (`polly.enabled`) 和 Insights (`insights.enabled`)，因此默认安装还会拉动 `langsmith-polly` 和 `langsmith-insights-engine`。镜像两者，除非您关闭这些功能。仅当您启用这些功能时才镜像 Fleet 和 SmithDB 映像。 Presidio 分析器图像来自`mcr.microsoft.com/presidio-analyzer`。
 
 ## 沙箱的附加图像
 
-如果启用 [Sandboxes](/langsmith/enable-self-hosted-sandboxes)，也会镜像沙箱运行时映像。沙箱运行时镜像已发布为`linux/amd64`。
+如果启用 [Sandboxes](/langsmith/enable-self-hosted-sandboxes)，还要镜像沙箱运行时映像 `langchain/sandbox-host`。它是针对`linux/amd64`和`linux/arm64`发布的。
+
+如果每个沙箱主机都在 amd64 节点上运行，则脚本可以对其进行镜像：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 bash mirror_langsmith_images.sh --registry myregistry --platform linux/amd64 --version 0.17.29 --include-sandboxes
 ```
+
+该脚本推送每个图像的一个平台，并仅接受 `--include-sandboxes` 和 `--platform linux/amd64`。如果任何沙盒主机在 Arm64 节点上运行，请复制映像的每个平台。例如，对于 [⟦T64⟧](https://github.com/google/go-containerregistry/blob/main/cmd/crane/README.md)：
+
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+crane copy docker.io/langchain/sandbox-host:<version> myregistry/langchain/sandbox-host:<version>
+```
+
+使用图表的 `appVersion` 作为 `<version>`。
 
 然后，在 `values.yaml` 中配置沙箱运行时镜像：
 
@@ -135,11 +145,11 @@ images:
     repository: "(your-registry)/langchain/sandbox-host"
     pullPolicy: IfNotPresent
     tag: "0.17.29"
-```
+````sandbox-host` 镜像包含用于生成默认沙箱快照的压缩 ext4 文件系统。请参见[Inspect the default snapshot filesystem](/langsmith/sandbox-snapshots#inspect-the-default-snapshot-filesystem-in-self-hosted-deployments)独立提取和扫描。
 
-`sandbox-host` 镜像包含用于生成默认沙箱快照的压缩 ext4 文件系统。请参见[Inspect the default snapshot filesystem](/langsmith/sandbox-snapshots#inspect-the-default-snapshot-filesystem-in-self-hosted-deployments)独立提取和扫描。
+如果您的镜像注册表需要身份验证，请配置`images.imagePullSecrets`。沙箱运行时使用与其他 LangSmith 图像相同的图像拉取机密。
 
-如果您的镜像注册表需要身份验证，请配置`images.imagePullSecrets`。沙箱运行时使用与其他 LangSmith 图像相同的图像拉取机密。`--include-sandboxes` 标志镜像 LangSmith 拥有的沙箱运行时映像。在图表 0.17 上，这是唯一要镜像的沙箱映像：`sandbox-host` 挂载 JuiceFS 本身，JuiceFS 格式作业运行相同的映像。
+`--include-sandboxes` 标志镜像 LangSmith 拥有的沙箱运行时映像。在图表 0.17 上，这是唯一要镜像的沙盒映像：`sandbox-host` 挂载 JuiceFS 本身，JuiceFS 格式作业运行相同的映像。
 
 ### JuiceFS CSI 图像在图表 0.16 上
 
@@ -166,9 +176,7 @@ images:
 
 图 0.16 默认 `images.juicefsMountImage` 为 `docker.io/juicedata/mount:ce-v1.3.0` 并将其作为 `JUICEFS_CE_MOUNT_IMAGE` 传递给 CSI 驱动程序。在私有注册表或气隙环境中，设置 `images.juicefsMountImage.repository` 和 `images.juicefsMountImage.tag`，以便挂载 Pod 从镜像注册表中提取，而不是公共默认值。
 
-## 引擎的附加图像
-
-如果将映像镜像到私有注册表，[Engine](/langsmith/engine-self-hosted) 使用单个组合映像：`langsmith-insights-engine`。引擎还需要沙箱，它使用[Additional images for sandboxes](#additional-images-for-sandboxes)中描述的单独图像。
+## 引擎的附加图像如果将映像镜像到私有注册表，[Engine](/langsmith/engine-self-hosted) 使用单个组合映像：`langsmith-insights-engine`。引擎还需要沙箱，它使用[Additional images for sandboxes](#additional-images-for-sandboxes)中描述的单独图像。
 
 要镜像所需的图像：
 
@@ -183,9 +191,11 @@ images:
     repository: "(your-registry)/langchain/langsmith-insights-engine"
     pullPolicy: IfNotPresent
     tag: "0.17.29"
-```> [!注意]
+```
+
+> [!注意]
 >
-> 请勿使用`langsmith-clio`。如果您要升级指向此已停用的仅 Insights 映像的现有安装，请替换映像存储库。存储库名称必须以`langsmith-insights-engine`结尾；该图表验证了这一要求。
+> 请勿使用`langsmith-clio`。如果您要升级指向此已停用的仅 Insights 映像的现有安装，请替换映像存储库。仓库名称必须以`langsmith-insights-engine`结尾；该图表验证了这一要求。
 
 镜像镜像不会消除 Engine 的 LangSmith 智能出口要求，因此完全气隙安装无法运行 Engine。参见[LangSmith Intelligence for Engine](/langsmith/self-host-egress#langsmith-intelligence-for-engine)。
 
@@ -281,25 +291,25 @@ operator:
             resources:
               requests:
                 storage: "${storage_gi}Gi"
-```
+```将 `(your-registry)` 替换为您的注册表 URL。模板变量（`${service_name}`、`${namespace}`、`${max_connections}`、`${storage_gi}`）在运行时由运算符替换，并且必须保持原样。
 
-将 `(your-registry)` 替换为您的注册表 URL。模板变量（`${service_name}`、`${namespace}`、`${max_connections}`、`${storage_gi}`）在运行时由运算符替换，必须保持原样。
+配置完成后，您将需要更新您的 LangSmith 安装。您可以在这里关注我们的升级指南：[Upgrading LangSmith](/langsmith/self-host-upgrades)。如果升级成功，您的 LangSmith 实例现在应该使用 Docker 注册表中的镜像。
 
-配置完成后，您将需要更新您的 LangSmith 安装。您可以在这里遵循我们的升级指南：[Upgrading LangSmith](/langsmith/self-host-upgrades)。如果升级成功，您的 LangSmith 实例现在应该使用 Docker 注册表中的镜像。## 用于代理服务器构建的附加映像
+## 用于代理服务器构建的附加映像
 
 [LangGraph CLI](/langsmith/cli) 在公共基础映像之上构建每个代理服务器映像。当您的构建机器无法到达 Docker Hub 时，镜像基础镜像并将 `langgraph.json` 中的 `base_image` 指向镜像。有关构建设置的其余部分，请参阅[Set up a build machine on a restricted network](/langsmith/self-host-restricted-network-build)。
 
 基础镜像存储库取决于项目语言：
 
 * **Python**：`langchain/langgraph-api`
-* **JavaScript**: `langchain/langgraphjs-api`
+* **JavaScript**：`langchain/langgraphjs-api`
 
 CLI 从 `langgraph.json` 选择标签，因此镜像与您的配置匹配的标签：
 
-| `langgraph.json`设置| Python 标签 | JavaScript 标签 |
+| `langgraph.json` 设置 | Python 标签 | JavaScript 标签 |
 | - | - | - |
 |仅`python_version` 或`node_version` | `3.12` | `20` |
-|与`api_version` | `0.8.1-py3.12` | `0.8.1-node20` |
+|与 `api_version` | `0.8.1-py3.12` | `0.8.1-node20` |
 |与`image_distro` |追加 `-wolfi` 或 `-bookworm`，例如 `3.12-wolfi` |追加 `-wolfi` 或 `-bookworm`，例如 `20-wolfi` |
 
 要镜像基础镜像：
@@ -310,18 +320,18 @@ docker tag langchain/langgraph-api:3.12 <your-registry>/langchain/langgraph-api:
 docker push <your-registry>/langchain/langgraph-api:3.12
 ```
 
-然后将`base_image`设置为不带标签的镜像存储库：
-
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+然后将`base_image`设置为不带标签的镜像存储库：```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
   "base_image": "<your-registry>/langchain/langgraph-api"
 }
 ```
 
-* CLI 会附加标签本身，因此包含标签的 `base_image` 值会产生无效的图像引用。
+* CLI 附加标签本身，因此包含标签的 `base_image` 值会产生无效的图像引用。
 * 将 `api_version` 设置为精确版本，例如 `0.8.1`。版本范围使 CLI 在构建时查询 pypi.org 来解决它。当 `base_image` 中的注册表包含端口时，范围也会失败并显示 `Compatible api_version ranges cannot be used with a tagged base_image`，因为 CLI 将该端口的冒号读取为标签。
 
-## 验证图像签名> [!注意]
+## 验证图像签名
+
+> [!注意]
 >
 > 图像签名可用 **从 v15** 开始（LangSmith 应用程序版本 `0.15.x` 及更高版本）。 `v14-stable` 和旧频道上的早期版本未签名，无法通过以下步骤进行验证。
 
@@ -336,11 +346,11 @@ cosign verify \
   docker.io/langchain/langsmith-backend:<tag>
 ```
 
-成功的验证确认：
-
-* 签名上的联署声明有效。
+成功的验证确认：* 签名上的联署声明有效。
 * 证书链接到 Sigstore 根并记录在 [Rekor](https://docs.sigstore.dev/rekor/overview/) 透明度日志中。
-* 签名证书通过 GitHub Actions OIDC 颁发给稳定分支发布工作流程。要验证另一个签名图像，请在同一命令中替换其存储库：`langsmith-frontend`、`langsmith-ace-backend`、`langsmith-insights-engine`、`langsmith-polly`、`agent-builder-deep-agent`或`sandbox-host`。除 `sandbox-host` 之外的每个签名图像也都有一个签名的 `-fips` 变体。
+* 签名证书通过 GitHub Actions OIDC 颁发给稳定分支发布工作流程。
+
+要验证另一个签名图像，请在同一命令中替换其存储库：`langsmith-frontend`、`langsmith-ace-backend`、`langsmith-insights-engine`、`langsmith-polly`、`agent-builder-deep-agent`或`sandbox-host`。除 `sandbox-host` 之外的每个签名图像也都有一个签名的 `-fips` 变体。
 
 在 0.16.21 之前的版本中，该版本还签署了 `langsmith-go-backend`、`langsmith-playground`、`hosted-langserve-backend`、`agent-builder-tool-server` 和 `agent-builder-trigger-server` 及其 `-fips` 变体。
 
@@ -363,9 +373,9 @@ cosign verify \
 cosign download attestation docker.io/langchain/langsmith-backend:<tag>
 ```
 
-### 验证 SBOM 证明
+### 验证 SBOM 证明发布的映像还带有签名的 CycloneDX 软件物料清单 (SBOM) 证明，映像索引中的每个架构都有一个证明。
 
-发布的映像还带有签名的 CycloneDX 软件物料清单 (SBOM) 证明，映像索引中的每个架构都有一个证明。每个架构的 SBOM 也附加到多架构索引摘要中，因此您可以直接针对裸标签进行验证：
+每个架构的 SBOM 也附加到多架构索引摘要中，因此您可以直接针对裸标签进行验证：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 cosign verify-attestation \
