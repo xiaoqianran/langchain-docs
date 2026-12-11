@@ -454,6 +454,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > PII detection and protection for AI applications, including chain and RAG pipelines.
 
+> [card] [BluepingToolkit](https://blueping.dev/integrations/langchain)
+>
+> Email inbox tools for AI agents on Blueping: create an inbox, wait for a verification code, read mail, and send, reply and forward.
+
 > [card] [Bodo DataFrames](https://docs.bodo.ai/)
 >
 > High-performance analytics and data processing.
@@ -1186,6 +1190,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Web search with Google SERP results, page scraping, screenshots, URL-to-PDF, brand data, and website diagnostics via the Geekflare API.
 
+> [card] [Geonode](https://docs.geonode.com/docs/scraper-api/guides/sdks/langchain)
+>
+> Geonode provides LangChain agents with tools for web scraping and search.
+
 > [card] [GetABrainAskTool](https://github.com/Guitarmaniac24/langchain-getabrain#readme)
 >
 > Tools that let an agent ask verified people a question through the GetABrain API and read their structured answers.
@@ -1654,6 +1662,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LLM data management and observability.
 
+> [card] [Logits](https://logits.com/docs)
+>
+> OpenAI-compatible inference API (`https://api.logits.com/v1`) for DeepSeek V4.1 Flash, Kimi K3.1 Pro, and abliterated variants of both via `ChatOpenAI`.
+
 > [card] [LongProbe](https://endevsols.github.io/LongProbe)
 >
 > Sub-second RAG retrieval regression testing and stability monitoring.
@@ -1973,6 +1985,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [OddsRelay](https://github.com/oddsrelay/langchain-oddsrelay)
 >
 > Odds API for bookmakers in the UK & Ireland and 20 more regions, pre-match and in-play, with Betfair, Smarkets and Matchbook lay prices in the UK & Ireland.
+
+> [card] [OdileDirectToolkit](https://github.com/tolga-boop/langchain-odile#readme)
+>
+> Odile Direct lets AI agents find participating businesses by phone number, send messages, and book times.
 
 > [card] [Ollama](/oss/python/integrations/providers/ollama)
 >
@@ -2710,6 +2726,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > SocialScrapeToolkit returns social media data and video transcripts from YouTube, TikTok, Instagram, X, and other platforms as JSON.
 
+> [card] [SocialTapToolkit](https://socialtap.dev/docs/sdks/python/?ref=oss-langchain#tools-for-ai-agents)
+>
+> SocialTapToolkit returns live public profiles, posts, comments, transcripts and search results from TikTok, Instagram, YouTube, Reddit, X and other platforms.
+
 > [card] [SofyaSearch](https://sofya.co/docs/langchain)
 >
 > Web search, page and document fetch to markdown, page extraction and cited research tools for agents.
@@ -2954,6 +2974,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Entity resolution and data matching.
 
+> [card] [TinyFish](https://github.com/tinyfish-io/tinyfish-web-agent-integrations/tree/main/langchain#readme)
+>
+> TinyFish provides LangChain tools for web search, page content fetch, goal-driven web automation, and remote browser sessions.
+
 > [card] [Toolstem](https://toolstem.com)
 >
 > Finance and SEC EDGAR tools with x402 micropayments for LangChain agents.
@@ -3177,6 +3201,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Vercel](https://vercel.com/docs/vercel-sandbox)
 >
 > Ephemeral, isolated Linux sandboxes for running untrusted code.
+
+> [card] [VernotCallbackHandler](https://github.com/cipherandrowhq/vernot-protocol/tree/main/kit/vernot-py#6-or-record-what-your-agent-framework-does-1-line)
+>
+> VernotCallbackHandler signs tool calls, results, and final answers with ML-DSA-44 in a hash-chained trail for offline verification.
 
 > [card] [viaSocket](https://github.com/Walkover-Web-Solution/viasocket-apps/tree/main/python#langchain)
 >

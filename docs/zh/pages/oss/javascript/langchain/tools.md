@@ -12,7 +12,7 @@
 
 > [!提示]
 >
-> 有关模型如何处理工具调用的详细信息，请参阅[Tool calling](/oss/javascript/langchain/models#tool-calling)。使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-tools) 跟踪工具调用并调试错误。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
+> 有关模型如何处理工具调用的详细信息，请参阅[Tool calling](/oss/javascript/langchain/models#tool-calling)。使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-tools) 跟踪工具调用和调试错误。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
 >
 > 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
 
@@ -43,19 +43,50 @@ const searchDatabase = tool(
 >
 > **服务器端工具的使用：** 某些聊天模型具有在服务器端执行的内置工具（网络搜索、代码解释器）。详情请参阅[Server-side tool use](#server-side-tool-use)。> [!警告]
 >
-> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。一些模型提供者对包含空格或特殊字符的名称有问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
+> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。某些模型提供者对包含空格或特殊字符的名称存在问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
+
+### 包装现有应用程序
+
+当代理需要来自现有 Web 应用程序的数据或操作时，将该应用程序的服务层包装为工具。保持代理图独立于 Web 框架。该图可以与应用程序在同一进程中运行。通过工具函数传递简单的输入和输出。不要将请求对象、ORM 模型或框架会话状态传递到图中。
+
+对于写入工具，使用来自 [runtime context](#context) 的可信调用者身份（而不是模型提供的参数）在服务中强制执行权限。
+
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import * as z from "zod"
+import { tool } from "langchain"
+import { createDocument } from "./services.js"
+
+const createDocumentTool = tool(
+  async ({ title, body }, config) => {
+    // Trusted identity from invoke-time context, not a tool argument
+    const actorId = config.context.user_id
+    const doc = await createDocument({ title, body, actorId })
+    return `Created document ${doc.id}`
+  },
+  {
+    name: "create_document",
+    description: "Create a document in the application database.",
+    schema: z.object({
+      title: z.string().describe("Document title"),
+      body: z.string().describe("Document body text"),
+    }),
+  }
+);
+```
+
+每个专业领域都可以公开自己的工具。将它们与 [subagents](/oss/javascript/langchain/multi-agent/subagents) 模式进行协调，而不是将图耦合到特定的 Web 框架。
 
 ## 访问上下文
 
-当工具可以访问运行时信息（例如对话历史记录、用户数据和持久内存）时，它们是最强大的。本节介绍如何从您的工具中访问和更新此信息。
-
-### 上下文
+当工具可以访问运行时信息（例如对话历史记录、用户数据和持久内存）时，它们是最强大的。本节介绍如何从您的工具中访问和更新此信息。### 上下文
 
 上下文提供在调用时传递的不可变配置数据。将其用于在对话期间不应更改的用户 ID、会话详细信息或特定于应用程序的设置。
 
 > [!注意]
 >
-> 虽然`thread_id`（通过`config={"configurable": {"thread_id": ...}}`传递）范围是*对话*：消息历史记录和检查点，`context`携带您的工具和中间件在调用时读取的*每次运行*数据。持久性需要[checkpointer](/oss/javascript/langchain/short-term-memory)。在生产中，您通常会在每个对话中传递一个稳定的 `thread_id` ，并在每次调用时传递一个 `context` 对象。工具可以通过 `config` 参数访问代理的运行时上下文。配置 [checkpointer](/oss/javascript/langchain/short-term-memory) 并通过稳定的 `thread_id` 传递 `context`，以便对话在调用中持续存在：
+> 虽然`thread_id`（通过`config={"configurable": {"thread_id": ...}}`传递）范围是*对话*：消息历史记录和检查点，`context`携带您的工具和中间件在调用时读取的*每次运行*数据。坚持需要[checkpointer](/oss/javascript/langchain/short-term-memory)。在生产中，您通常会在每个对话中传递一个稳定的 `thread_id` ，并在每次调用时传递一个 `context` 对象。
+
+工具可以通过 `config` 参数访问代理的运行时上下文。配置 [checkpointer](/oss/javascript/langchain/short-term-memory) 并通过稳定的 `thread_id` 传递 `context`，以便对话在调用中持续存在：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as z from "zod";
@@ -116,13 +147,11 @@ console.log(result.messages.at(-1)?.content);
 
 ### 长期记忆（存储）
 
-[⟦T35⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 提供可在对话中保存的持久存储。与状态（短期记忆）不同，保存到存储中的数据在未来的会话中仍然可用。
+[⟦T36⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 提供跨对话持续存在的持久存储。与状态（短期记忆）不同，保存到存储的数据在未来的会话中仍然可用。
 
-通过`config.store`进入商店。存储使用名称空间/键模式来组织数据：
-
-> [!提示]
+通过`config.store`进入商店。存储使用名称空间/键模式来组织数据：> [!提示]
 >
-> 对于生产部署，请使用持久存储实现，例如 [⟦T37⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-postgres/store/PostgresStore)、`MongoDBStore` 或 `RedisStore`，而不是 `InMemoryStore`。有关设置详细信息，请参阅[memory documentation](/oss/javascript/langgraph/add-memory)。
+> 对于生产部署，请使用持久存储实现，例如 [⟦T38⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-postgres/store/PostgresStore)、`MongoDBStore` 或 `RedisStore`，而不是 `InMemoryStore`。有关设置详细信息，请参阅[memory documentation](/oss/javascript/langgraph/add-memory)。
 
 ```ts expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as z from "zod";
@@ -281,7 +310,9 @@ const getAssistantScopedData = tool(
     schema: z.object({}),
   }
 );
-```当该工具未在代理服务器上运行时，`serverInfo` 为`null`。
+```
+
+当该工具未在代理服务器上运行时，`serverInfo` 为`null`。
 
 > [!注意]
 >
@@ -289,15 +320,13 @@ const getAssistantScopedData = tool(
 
 ## 工具执行
 
-在LangChain中，代理使用工具（例如通过[⟦T50⟧](https://reference.langchain.com/javascript/langchain/index/createAgent)），并通过[middleware](/oss/javascript/langchain/middleware)配置工具错误处理。
+在LangChain中，代理使用工具（例如通过[⟦T51⟧](https://reference.langchain.com/javascript/langchain/index/createAgent)），并通过[middleware](/oss/javascript/langchain/middleware)配置工具错误处理。
 
-对于 LangGraph 工作流程，工具执行由 [⟦T51⟧](https://reference.langchain.com/javascript/langchain-langgraph/prebuilt/ToolNode) 处理。请参阅[ToolNode](/oss/javascript/langgraph/workflows-agents#toolnode)了解图形 API 的使用，包括工具如何访问当前图形状态和运行范围的上下文。
+对于LangGraph工作流程，工具执行由[⟦T52⟧](https://reference.langchain.com/javascript/langchain-langgraph/prebuilt/ToolNode)处理。请参阅[ToolNode](/oss/javascript/langgraph/workflows-agents#toolnode)了解图形 API 的使用，包括工具如何访问当前图形状态和运行范围的上下文。
 
 ### 工具返回值
 
-您可以为您的工具选择不同的返回值：
-
-* 返回 `string` 以获得人类可读的结果。
+您可以为您的工具选择不同的返回值：* 返回 `string` 以获得人类可读的结果。
 * 返回模型应解析的结构化结果的`object`。
 * 当您需要写入状态时，返回带有可选消息的`Command`。
 
@@ -328,7 +357,9 @@ const getWeather = tool(({ city }) => `It is currently sunny in ${city}.`, {
 
 当结果是自然可读的文本时使用此选项。
 
-#### 返回一个对象当您的工具生成模型应检查的结构化数据时，返回一个对象（例如，`dict`）。
+#### 返回一个对象
+
+当您的工具生成模型应检查的结构化数据时，返回一个对象（例如，`dict`）。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -360,9 +391,7 @@ const getWeatherData = tool(
 
 当下游推理受益于显式字段而不是自由格式文本时，请使用此选项。
 
-#### 返回多模式内容
-
-工具不限于纯文本。当模型支持多模式工具结果时，该工具可以返回[standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks)，以便模型在一个工具结果中接收文本、图像和其他媒体。
+#### 返回多模式内容工具不限于纯文本。当模型支持多模式工具结果时，该工具可以返回[standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks)，以便模型在一个工具结果中接收文本、图像和其他媒体。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -383,14 +412,16 @@ const captureScreenshot = tool(
 
 行为：
 
-* 返回值转换为具有多模式`content`的`ToolMessage`。
+* 返回值转换为带有多模式`content`的`ToolMessage`。
 * 工具运行后使用`message.content_blocks`读取标准化块列表。
 * 该模型必须支持您返回的模式。在返回图像、音频或视频之前检查您的[model's capabilities](/oss/javascript/integrations/chat)。
 
 有关块类型和提供商特定要求，请参阅[Multimodal messages](/oss/javascript/langchain/messages#multimodal)。
 
-#### 返回命令当工具需要更新图形状态（例如，设置用户首选项或应用程序状态）时，返回[⟦T60⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)。
-当`Command`以当前图为目标时，请在更新中包含工具调用ID与当前工具调用匹配的`ToolMessage`。
+#### 返回命令
+
+当工具需要更新图形状态（例如，设置用户首选项或应用程序状态）时，返回[⟦T61⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)。
+当 `Command` 定位当前图形时，请在更新中包含一个 `ToolMessage`，其工具调用 ID 与当前工具调用匹配。
 消息历史记录中的每个工具调用都必须有对应的`ToolMessage`。
 
 使用 `runtime.toolCallId` 作为 `tool_call_id` 参数。
@@ -430,9 +461,7 @@ const setLanguage = tool(
 
 * 该命令使用`update`更新状态。
 * 更新后的状态可用于同一运行中的后续步骤。
-* 对可能通过并行工具调用更新的字段使用缩减器。
-
-当工具不仅返回数据，而且还改变代理状态时，请使用此选项。
+* 对可能通过并行工具调用更新的字段使用缩减器。当工具不仅返回数据，而且还改变代理状态时，请使用此选项。
 
 #### 直接从工具返回
 
@@ -473,7 +502,9 @@ const result = await agent.invoke({
 >
 > 为此示例打开公共 LangSmith 运行。
 
-行为：* 该工具正常执行，其输出包装在 `ToolMessage` 中。
+行为：
+
+* 该工具正常执行，其输出封装在 `ToolMessage` 中。
 * 代理停止循环并返回工具的输出作为最终响应，绕过任何其他模型调用。
 * **多个并行工具调用：** 当模型一步调用多个工具时，所有工具都会首先执行。所有工具完成后，仅当该批次中的**每个**工具都有 `return_direct=True` 时，代理才会路由到 `END`。最终响应包括该步骤中调用的每个工具的 `ToolMessage` 输出。
 
@@ -481,15 +512,15 @@ const result = await agent.invoke({
 
 * 该工具的输出是完整的、可供用户使用的答案（例如，返回可立即显示的结果的查找）。
 * 当不需要额外的推理时，您希望避免额外的模型调用。
-* 您需要确定性的、未经修改的输出：模型无法重新表述、总结或对工具结果采取行动。
+* 您需要确定性的、未经修改的输出：模型无法重新表述、总结或对工具结果采取行动。> [!警告]
+>
+> 由于模型不处理工具的输出，`return_direct=True` 不适合其结果需要进一步推理、汇总或与其他工具调用链接的工具。
 
 > [!警告]
 >
-> 由于模型不处理工具的输出，`return_direct=True` 不适合其结果需要进一步推理、汇总或与其他工具调用链接的工具。> [!警告]
->
 > **混合并行调用：** 如果模型调用 `return_direct=True` 工具以及没有 `return_direct=True` 的工具，则代理在该步骤后 **不会** 退出。它会将批次中的每个`ToolMessage`路由回模型，因此模型可以推理所有结果。仅当步骤中的每个工具调用都有 `return_direct=True` 时，`return_direct` 才会短路循环。
 
-### Error handling
+### 错误处理
 
 使用 LangChain 代理 [middleware](/oss/javascript/langchain/middleware) 处理工具错误，以重试失败的工具调用或返回自定义错误消息：
 
@@ -661,17 +692,15 @@ const agent = createAgent({
 });
 ```
 
-### State injection
+### 状态注入
 
-工具通过[⟦T77⟧](https://reference.langchain.com/javascript/langchain/index/Runtime)访问图状态。有关状态、上下文、存储和流 API，请参阅[Access context](#access-context)。
+工具通过[⟦T78⟧](https://reference.langchain.com/javascript/langchain/index/Runtime)访问图状态。有关状态、上下文、存储和流 API，请参阅 [Access context](#access-context)。
 
 有关从工具访问状态、上下文和长期记忆的更多详细信息，请参阅[Access context](#access-context)。
 
-## 动态工具选择
+## 动态工具选择使用动态工具，代理可用的工具集在运行时修改，而不是预先定义。并非每种工具都适合每种情况。太多的工具可能会压垮模型（超载上下文）并增加错误；太少限制了能力。动态工具选择可以根据身份验证状态、用户权限、功能标志或对话阶段来调整可用的工具集。
 
-使用动态工具，代理可用的工具集在运行时修改，而不是预先定义。并非每种工具都适合每种情况。太多的工具可能会压垮模型（超载上下文）并增加错误；太少限制了能力。动态工具选择可以根据身份验证状态、用户权限、功能标志或对话阶段来调整可用的工具集。根据工具是否提前已知，有两种方法：
-
-> [选项卡] 过滤预注册工具
+根据工具是否提前已知，有两种方法：> [选项卡] 过滤预注册工具
 >
 > 当在创建代理时已知所有可能的工具时，您可以预先注册它们并根据状态、权限或上下文动态过滤向模型公开的工具。
 >
@@ -825,10 +854,14 @@ const agent = createAgent({
 >
 > 当在运行时发现或创建工具时（例如，从 MCP 服务器加载、根据用户数据生成或从远程注册表获取），您需要注册工具并动态处理其执行。
 >
-> 这需要两个中间件钩子：
+>> [!注意]
+>>
+>> 运行时工具注册需要`langchain` v1.2.39 或更高版本。在旧版本上，如果您在代理创建时知道这些工具，请升级 `langchain` 或使用 **过滤预注册工具** 选项卡。
 >
-> 1. `wrap_model_call` - 将动态工具添加到请求中
-> 2. `wrap_tool_call` - 处理动态添加工具的执行
+> 要在运行时注册工具，请使用两个中间件挂钩：
+>
+> 1. 将工具添加到`wrapModelCall`中的模型请求中。
+> 2. 提供`wrapToolCall`中的工具实现。
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createAgent, createMiddleware, tool } from "langchain";
@@ -884,14 +917,10 @@ const agent = createAgent({
 > 这种方法在以下情况下效果最佳：
 >
 > * 在运行时发现工具（例如，从 MCP 服务器）
->
 > * 根据用户数据或配置动态生成工具
->
 > * 您正在与外部工具注册表集成
 >
->> [!注意]
->>
->> 运行时注册的工具需要 `wrap_tool_call` 钩子，因为代理需要知道如何执行不在原始工具列表中的工具。如果没有它，代理将不知道如何调用动态添加的工具。
+> 需要工具调用挂钩，因为如果没有实现，代理就无法执行运行时注册的工具。
 
 ## 无头工具某些工具应该在**用户应用程序运行的地方**（通常是浏览器）运行，而不是在进程内部运行。 **无头工具**是工具定义，其中包括您在代理的**服务器**上注册的名称、描述和参数架构。 **实现**仅在**客户端**上注册，并在短暂的中断/恢复握手后执行。
 
@@ -908,7 +937,7 @@ const agent = createAgent({
 
 ### 该模式如何运作在这两个运行时中，模型都会看到它可以调用的普通工具，但实际执行发生在服务器进程之外。
 
-1. **定义**带有来自 `langchain` 的 `tool({ name, description, schema })` 的工具，仅元数据和验证，无服务器端运行器。
+1. **定义**使用`langchain`中的`tool({ name, description, schema })`的工具，仅元数据和验证，无服务器端运行器。
 2. **使用`.implement(async (args) => { ... })`附加**真实行为，它返回一个**无头工具实现**（定义+`execute`函数）。
 3. **使用 `createAgent` 或您的图形**注册**步骤 1 中的定义，以便模型在其通常的工具调用循环中看到该工具。
 4. **将**第 2 步的实现传递给流式挂钩的 `tools` 选项。
@@ -931,7 +960,7 @@ LangChain 提供了大量预构建工具和工具包，用于执行 Web 搜索�
 
 ## 来自 MCP 服务器的工具[Model Context Protocol (MCP)](https://modelcontextprotocol.io) 是一种开放协议，它标准化了应用程序如何向语言模型公开工具。您无需手动编写工具，而是连接到 MCP 服务器并将其广告的工具改编为LangChain 工具，准备好像任何其他工具一样传递给代理。
 
-LangChain代理通过[⟦T95⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-mcp-adapters)库调用MCP服务器上定义的工具，该库发现服务器的工具并将其改编为LangChain工具。
+LangChain代理通过[⟦T97⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-mcp-adapters)库调用MCP服务器上定义的工具，该库发现服务器的工具并将其改编为LangChain工具。
 
 有关设置、传输和身份验证，请参阅[Model Context Protocol (MCP)](/oss/javascript/langchain/mcp)。
 

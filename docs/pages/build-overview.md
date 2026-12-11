@@ -58,9 +58,13 @@ LangSmith Managed Agents, Deep Agents, LangChain, and LangGraph share the same o
 
 ## Use a ready-made agent
 
-> [card] [Deep Agents Code](/oss/deepagents/code/overview)
+> [card] [Design Agent](/langsmith/managed-agents-design-agent)
 >
-> Open source terminal coding agent (`dcode`) built on the Deep Agents SDK. Switch models mid-session, customize skills and memory, and approve shell execution from the CLI.
+> Deploy an open source design agent that takes requests and delivers finished files in Slack.
+
+> [card] [Persistent Agent](https://github.com/langchain-samples/Persistent-Agent)
+>
+> Deploy an open source agent that tracks goals over time and works on them in the background.
 
 ## Explore
 

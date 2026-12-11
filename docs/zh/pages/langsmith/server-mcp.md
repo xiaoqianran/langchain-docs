@@ -6,7 +6,7 @@
 
 模型上下文协议 (MCP) 是一种开放协议，用于以与模型无关的格式描述工具和数据源，使法学硕士能够通过结构化 API 发现和使用它们。
 
-[Agent Server](/langsmith/agent-server) 使用[Streamable HTTP transport](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) 实现 MCP。这允许 LangGraph **代理** 公开为 **MCP 工具**，使它们可与任何支持 Streamable HTTP 的 MCP 兼容客户端一起使用。
+[Agent Server](/langsmith/agent-server) 使用[Streamable HTTP transport](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) 实现 MCP。这允许 LangGraph **代理** 作为 **MCP 工具**公开，使它们可与任何支持 Streamable HTTP 的 MCP 兼容客户端一起使用。
 
 MCP 端点在 [Agent Server](/langsmith/agent-server) 的 `/mcp` 可用。
 
@@ -16,7 +16,7 @@ MCP 端点在 [Agent Server](/langsmith/agent-server) 的 `/mcp` 可用。
 >
 > 本页描述的协议修订、工具字段、结果格式、会话行为和`Origin` 检查需要`langgraph-api>=0.18.0`。
 
-托管 Deep Agents 部署在代理服务器上运行，因此它们公开相同的 `/mcp` 端点。对于托管 Deep Agents URL 发现和身份标头，请参阅 [Connect MCP clients to a managed deep agent](/langsmith/python/managed-deep-agents-mcp-endpoint)。您可以设置 [custom authentication middleware](/langsmith/custom-auth) 使用 MCP 服务器对用户进行身份验证，以访问 LangSmith 部署中的用户范围工具。
+LangSmith 托管代理部署在代理服务器上运行，因此它们公开相同的 `/mcp` 端点。有关托管代理 URL 发现和身份标头，请参阅 [Connect MCP clients to a managed agent](/langsmith/python/managed-agents-mcp-endpoint)。您可以设置 [custom authentication middleware](/langsmith/custom-auth) 使用 MCP 服务器对用户进行身份验证，以访问 LangSmith 部署中的用户范围工具。
 
 此流程的示例架构：
 
@@ -207,7 +207,7 @@ uv add "langgraph-api>=0.2.3" "langgraph-sdk>=0.1.61"
 
 定义清晰、最小的输入和输出模式，以避免向法学硕士暴露不必要的内部复杂性。
 
-默认的[MessagesState](/oss/python/langgraph/graph-api#messagesstate)使用`AnyMessage`，它支持很多消息类型，但对于直接LLM暴露来说太通用了。
+默认的[MessagesState](/oss/python/langgraph/graph-api#messagesstate)使用`AnyMessage`，它支持许多消息类型，但对于直接LLM暴露来说太通用了。
 
 相反，定义使用显式类型输入和输出结构的**自定义代理或工作流程**。
 

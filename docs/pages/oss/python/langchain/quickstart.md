@@ -240,7 +240,9 @@ To load a `.env` file, use [`python-dotenv`](https://pypi.org/project/python-dot
 
 ## Build a basic agent
 
-Start by creating a simple agent that can answer questions and call tools. The agent in this example uses the chosen language model, a basic weather function as a tool, and a simple prompt to guide its behavior:
+Start by creating a simple agent that can answer questions and call tools. The agent in this example uses the chosen language model, a basic weather function as a tool, and a simple prompt to guide its behavior.
+
+Create `agent.py` in your project directory (or `src/agent.py` if you plan to use [Studio](/oss/python/langchain/studio)).
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -459,11 +461,13 @@ Along the way you will explore the following concepts:
 5. **Deep Agents** for built-in features
 6. **Testing** your agent
 
+Put the snippets in this section into `src/research_agent.py` (or a single `research_agent.py` at the project root).
+
 **1. Define the system prompt**
 
 The system prompt defines your agent’s role and behavior. Keep it specific and actionable:
 
-```python wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 SYSTEM_PROMPT = """You are a literary data assistant.
 
 ## Capabilities
@@ -479,7 +483,7 @@ Tools can depend on [runtime context](/oss/python/langchain/runtime) and also in
 
 This example uses a tool to load a document from a given URL:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import urllib.error
 import urllib.request
 
@@ -511,7 +515,7 @@ def fetch_text_from_url(url: str) -> str:
 
 **3. Configure your model**
 
-Set up your [language model](/oss/python/langchain/models) with the right parameters for your use case. For example:
+Choose one of the following [language model](/oss/python/langchain/models) configurations for the full script:
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -637,7 +641,7 @@ Depending on the model and provider chosen, initialization parameters may vary; 
 Add [memory](/oss/python/langchain/short-term-memory) to your agent to maintain state across interactions. This allows
 the agent to remember previous conversations and context.
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.checkpoint.memory import InMemorySaver
 
 checkpointer = InMemorySaver()
@@ -674,7 +678,7 @@ pip install -U deepagents
 
 Let's try both:
 
-```python wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from deepagents import create_deep_agent
 
@@ -721,7 +725,7 @@ print("\ncreate_deep_agent:")
 print(deep_agent_result["messages"][-1].content_blocks)
 ```
 
-The following expander has everything together in a runnable script:
+If you prefer a single paste instead of assembling the steps, use the complete script below:
 
 **Full example code**
 
@@ -904,6 +908,7 @@ Continue with:
 
 * **LangChain agents**: [Add and manage memory](/oss/python/langgraph/add-memory#manage-short-term-memory), [deploy to production](/oss/python/langgraph/deploy)
 * **Deep Agents**: [Customization options](/oss/python/deepagents/customization), [persistent memory](/oss/python/deepagents/memory), [deploy to production](/oss/python/langgraph/deploy)
+* **Studio layout**: [LangSmith Studio](/oss/python/langchain/studio) for the `src/agent` + `langgraph.json` layout
 
 ***
 

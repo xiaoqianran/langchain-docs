@@ -4,7 +4,7 @@
 
 # 构建深度研究代理
 
-使用托管 Deep Agents 或 Deep Agents SDK 构建具有子代理委托的多步骤网络研究代理
+使用 LangSmith 托管代理或 Deep Agents SDK 构建具有子代理委托的多步骤网络研究代理
 
 ## 概述
 
@@ -33,15 +33,15 @@ API 密钥用于：
 
 * Anthropic (克劳德) 或谷歌 (双子座)
 * [Tavily](https://www.tavily.com/) 用于网络搜索（可选；免费套餐就足够了）
-* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-deep-research) 用于跟踪（如果您使用 SDK，则可选；对于托管 Deep Agents 是必需的）
+* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-deep-research) 用于跟踪（如果您使用 SDK，则可选；LangSmith 托管代理必需）
 
-## 选择你的路径本指南展示了如何使用 [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview) 和 Deep Agents SDK 构建此代理。托管 Deep Agents 让您无需管理基础设施即可部署代理。 Deep Agents SDK 可让您在使用相同的 Deep Agents 工具时获得最大的灵活性，并且您可以自己托管代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
+## 选择你的路径本指南展示了如何使用 [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 和 Deep Agents SDK 构建此代理。托管代理允许您部署代理，而无需管理基础架构。 Deep Agents SDK 可让您在使用相同的 Deep Agents 工具时获得最大的灵活性，并且您可以自己托管代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
 
-> [选项卡] 托管 Deep Agents
+> [选项卡] 托管代理
 >
 >> [!注意]
 >>
->> 托管 Deep Agents 位于 [LangSmith Cloud](/langsmith/cloud) 和 [Bring Your Own Cloud (BYOC)](/langsmith/byoc) 上的 [beta](/langsmith/release-stages)。使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本进行 BYOC。
+>> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 >
 > ### 设置
 >
@@ -95,8 +95,7 @@ API 密钥用于：
 > 创建自定义搜索工具。 `tavily_search` 工具使用 Tavily 进行 URL 发现，然后获取完整的网页内容，以便代理可以分析完整的源而不是摘要。
 >
 > 创建`tools/search.py`：
->
-> ```python tools/search.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>> ```python tools/search.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from typing import Annotated, Literal
 >
@@ -159,7 +158,8 @@ API 密钥用于：
 > ```
 >
 > **2。添加协调器指令**
->> 将研究工作流程和子代理协调指导放入`instructions.md`。 Managed Deep Agents 加载此文件作为 Orchestrator 系统提示：
+>
+> 将研究工作流程和子代理协调指导放入`instructions.md`。托管代理会在 Orchestrator 系统提示时加载此文件：
 >
 > ```markdown instructions.md expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Research Workflow
@@ -263,11 +263,11 @@ API 密钥用于：
 > - Bias towards focused research over exhaustive exploration
 > ```
 >
-> 部署时，托管 Deep Agents 会将这些指令同步到 [Context Hub](/langsmith/python/managed-deep-agents-context-hub)。
+> 部署时，托管代理会将这些指令同步到 [Context Hub](/langsmith/python/managed-agents-context-hub)。
 >
 > **3。创建代理**
 >
-> 你只需将主要特工的指令放入`instructions.md`即可。将脚手架代理条目替换为下面的完整文件。它设置模型、工具、研究子代理（包括子代理自己的提示）和[⟦T34⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)，以便代理可以为[task planning](/oss/python/deepagents/overview#task-planning)调用`write_todos`。 `name` 是必需的：MDA 将其用作 LangGraph 助手 ID 和默认部署名称。
+> 你只需将主要特工的指令放入`instructions.md`即可。将脚手架代理条目替换为下面的完整文件。它设置模型、工具、研究子代理（包括该子代理自己的提示）和[⟦T34⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)，以便代理可以为[task planning](/oss/python/deepagents/overview#task-planning)调用`write_todos`。 `name` 是必需的：托管代理将其用作 LangGraph 助理 ID 和默认部署名称。
 >
 > 替换`agent.py`。选择您的提供商：
 >
@@ -420,14 +420,14 @@ API 密钥用于：
 > Compare the main approaches to context engineering for AI agents in 2025.
 > ```
 >
-> 您应该通过`write_todos`查看协调器计划，委托给研究子代理，并撰写报告。欲了解更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/python/managed-deep-agents-local-development)。
+> 您应该通过`write_todos`查看协调器计划，委托给研究子代理，并撰写报告。欲了解更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/python/managed-agents-local-development)。
 >
 > **2。部署（可选）**
->
-> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv run mda deploy
 > ```
->> 成功后，CLI 将打印部署仪表板 URL。参见[Deploy](/langsmith/python/managed-deep-agents-deploy)。
+>
+> 成功后，CLI 将打印部署仪表板 URL。参见[Deploy](/langsmith/python/managed-agents-deploy)。
 
 > [标签] Deep Agents SDK
 >
@@ -859,13 +859,13 @@ API 密钥用于：
 
 ## 后续步骤
 
-现在您已经构建了代理，通过编辑协调器指令来自定义工作流程（托管Deep Agents：`instructions.md`；SDK：代理文件中的提示常量）。您还可以调整委派限制以允许更多并行子代理或委派轮次。
+现在您已经构建了代理，通过编辑协调器指令来自定义工作流程（LangSmith托管代理：`instructions.md`；SDK：代理文件中的提示常量）。您还可以调整委派限制以允许更多并行子代理或委派轮次。
 
 有关本教程中的概念的更多信息，请参阅：
 
 * [Subagents](/oss/python/deepagents/subagents)：使用不同的工具和提示配置子代理
 * [Customization](/oss/python/deepagents/customization)：自定义模型、工具、系统提示，可选[task planning](/oss/python/deepagents/overview#task-planning)
-* [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)：使用托管部署基础设施构建深度代理
+* [Managed Agents](/langsmith/python/managed-agents-overview)：使用托管部署基础设施构建深度代理
 * [LangSmith](/langsmith/observability)：跟踪研究运行并调试多步骤行为
 * [Deep Research Course](https://academy.langchain.com/courses/deep-research-with-langgraph)：LangGraph深度研究完整课程
 

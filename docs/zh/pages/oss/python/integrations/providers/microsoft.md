@@ -6,7 +6,7 @@
 
 使用 LangChain Python 与 Microsoft 集成。
 
-浏览 LangChain [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/) 和 [Azure](https://azure.microsoft.com/) 的 Python 集成。有关包选择、共享 Azure 设置、内存、向量存储和托管代理的信息，请参阅 [Azure AI integrations](/oss/python/integrations/providers/azure_ai)。
+浏览 LangChain Python 集成 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/) 和 [Azure](https://azure.microsoft.com/)。有关包选择、共享 Azure 设置、内存、向量存储和托管代理的信息，请参阅 [Azure AI integrations](/oss/python/integrations/providers/azure_ai)。
 
 > [!提示]
 >
@@ -14,7 +14,7 @@
 >
 > 对于以 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/) 为中心的新 LangChain、LangGraph 或 Deep Agents 应用程序，请从 [⟦T4⟧](/oss/python/integrations/providers/azure_ai) 开始。它添加了 Foundry 项目端点、Azure 凭据集成、代理服务、托管、工具、内容安全、检索和 Azure 可观察性。
 >
-> 对于直接 [Azure OpenAI v1 API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?tabs=python) 模型访问、在 OpenAI 和 Azure 之间切换的代码、传统 Azure OpenAI API 版本、完成 LLM 或更小的依赖关系表面，请使用 `langchain-openai` 包。
+> 对于直接 [Azure OpenAI v1 API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?tabs=python) 模型访问、在 OpenAI 和 Azure 之间切换的代码、传统 Azure OpenAI API 版本、完成 LLM 或较小的依赖关系表面，请使用 `langchain-openai` 包。
 
 ## 探索集成
 
@@ -27,7 +27,7 @@
 >
 > **克劳德在蔚蓝**
 >
-> Microsoft Foundry 还提供对所有[Anthropic Claude models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-claude) 的访问，包括 Opus、Sonnet 和 Haiku。 Claude 模型通过专用的 Anthropic 本机端点而不是 Azure OpenAI v1 API 提供服务。对于 Foundry 项目端点和 Microsoft Entra ID，优先选择 `langchain-azure-ai` 中的 `AzureAIAnthropicChatModel`。您还可以使用 `langchain-anthropic` 中的 [⟦T13⟧](/oss/python/integrations/chat/anthropic) 指向您的 Foundry Anthropic 端点。
+> Microsoft Foundry 还提供对所有[Anthropic Claude models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-claude) 的访问，包括 Opus、Sonnet 和 Haiku。 Claude 模型通过专用的 Anthropic 本机端点而不是 Azure OpenAI v1 API 提供服务。对于 Foundry 项目端点和 Microsoft Entra ID，优先选择 `langchain-azure-ai` 中的 `AzureAIAnthropicChatModel`。您还可以使用指向 Foundry Anthropic 端点的 `langchain-anthropic` 中的 [⟦T13⟧](/oss/python/integrations/chat/anthropic)。
 
 > [卡][Microsoft Foundry](/oss/python/integrations/chat/azure_ai)
 >
@@ -74,7 +74,7 @@ model.invoke("Tell me a joke and include some emojis.").pretty_print()
 
 > [卡][Microsoft Foundry Agent Service](https://github.com/langchain-ai/langchain-azure/blob/main/libs/azure-ai/README.md#microsoft-foundry-agent-service)
 >
-> 使用 `langchain-azure-ai` 调用 Foundry Agent Service 代理作为 LangGraph 工作流程中的节点。
+> 使用 `langchain-azure-ai` 调用 Foundry Agent Service 代理作为LangGraph 工作流程中的节点。
 
 #### 使用现有的 Foundry 代理
 
@@ -108,7 +108,7 @@ result["messages"][-1].pretty_print()
 
 [Microsoft Foundry hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) 在托管基础设施上运行您的 LangGraph 代码。 Foundry 管理计算、会话生命周期和扩展。响应托管选项可以启用后台执行、进程中断后的故障恢复、流重播、新用户输入的引导以及响应分支。这些选项默认处于关闭状态。
 
-通过具有自定义 JSON 输入和输出的 OpenAI 兼容响应端点或调用端点公开您的代理。 LangGraph 托管适配器处理请求转换、响应映射和流式传输。响应还提供托管对话历史记录。托管代理可以使用专用的 Microsoft Entra 代理身份调用 Foundry 模型和 Toolbox 工具。 Foundry 还支持 RBAC、专用网络和内容安全护栏。 Application Insights 跟踪有助于调查故障。
+通过与 OpenAI 兼容的响应端点或具有自定义 JSON 输入和输出的调用端点公开您的代理。 LangGraph 托管适配器处理请求转换、响应映射和流式传输。响应还提供托管对话历史记录。托管代理可以使用专用的 Microsoft Entra 代理身份调用 Foundry 模型和 Toolbox 工具。 Foundry 还支持 RBAC、专用网络和内容安全护栏。 Application Insights 跟踪有助于调查故障。
 
 > [卡][Microsoft Foundry hosted agents](/oss/python/integrations/providers/azure_ai#microsoft-foundry-hosted-agents)
 >
@@ -166,7 +166,7 @@ azd deploy
 
 > [卡][Content Safety guardrail policy](/oss/python/integrations/middleware/azure_ai#guardrail-policy)
 >
-> 跨代理、模型和工具挂钩实施内容安全护栏策略。
+> 跨代理、模型和工具挂钩实施内容安全防护策略。
 
 > [卡][Microsoft Foundry memory](/oss/python/integrations/middleware/azure_ai#microsoft-foundry-memory)
 >
@@ -182,6 +182,10 @@ azd deploy
 >
 > 使用 `langchain-azure-compute[sandboxes]` 在 Azure 容器应用程序上提供 Deep Agents 有状态工作区。
 
+> [卡][Microsoft Execution Containers (MXC)](/oss/python/integrations/sandboxes/mxc)
+>
+> 在本地计算机上的操作系统强制沙箱中运行 Deep Agents shell 命令。
+
 ### 后端
 
 > [卡][Azure Blob Storage](/oss/python/integrations/providers/azure_ai#azure-blob-storage-backend)
@@ -192,13 +196,13 @@ azd deploy
 
 > [卡][Azure AI Search](/oss/python/integrations/retrievers/azure_ai_search)
 >
-> 从现有的 Azure AI 搜索索引中检索文档。
-
-> [卡][Microsoft Foundry memory](/oss/python/integrations/providers/azure_ai#microsoft-foundry-memory)
+> 从现有的 Azure AI 搜索索引中检索文档。> [卡][Microsoft Foundry memory](/oss/python/integrations/providers/azure_ai#microsoft-foundry-memory)
 >
 > 使用`AzureAIMemoryRetriever`查询长期用户和对话记忆。
 
-### 嵌入模型> [卡][Microsoft Foundry](/oss/python/integrations/providers/azure_ai#microsoft-foundry-embeddings)
+### 嵌入模型
+
+> [卡][Microsoft Foundry](/oss/python/integrations/providers/azure_ai#microsoft-foundry-embeddings)
 >
 > 使用 Microsoft Foundry 中部署的模型生成文本嵌入。
 
@@ -248,11 +252,11 @@ azd deploy
 >
 > 在 Azure Cosmos DB 中保留和检索对话消息。
 
-### 缓存
-
-> [卡][Azure Cosmos DB (semantic cache)](/oss/python/integrations/providers/azure_ai#azure-cosmos-db-semantic-cache)
+### 缓存> [卡][Azure Cosmos DB (semantic cache)](/oss/python/integrations/providers/azure_ai#azure-cosmos-db-semantic-cache)
 >
-> 通过 Azure Cosmos DB 重复使用缓存的模型响应来获得语义相似的提示。### 文档加载器
+> 通过 Azure Cosmos DB 重复使用缓存的模型响应来获得语义相似的提示。
+
+### 文档加载器
 
 > [卡][Azure Blob Storage](/oss/python/integrations/document_loaders/azure_blob_storage)
 >

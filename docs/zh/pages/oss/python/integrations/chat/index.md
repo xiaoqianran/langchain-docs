@@ -23,30 +23,30 @@
 >
 > **虽然这些 LangChain 类支持指定的高级功能**，但您可能需要参考特定于提供商的文档来了解哪些托管模型或后端支持该功能。|型号|流 | [Tool calling](/oss/python/langchain/tools) | [Structured output](/oss/python/langchain/structured-output/) | [Multimodal](/oss/python/langchain/messages#multimodal) |下载 |
 | :- | :- | :- | :- | :- | :- |
-| [⟦T0⟧](/oss/python/integrations/chat/azure_chat_openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T134⟧](https://pypi.org/project/langchain-openai/) |
-| [⟦T1⟧](/oss/python/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T135⟧](https://pypi.org/project/langchain-openai/) |
-| [⟦T2⟧](/oss/python/integrations/chat/google_vertex_ai)（已弃用）| ✅ | ✅ | ✅ | ✅ | [  ⟦T136⟧](https://pypi.org/project/langchain-google-vertexai/) |
-| [⟦T3⟧](/oss/python/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T137⟧](https://pypi.org/project/langchain-anthropic/) |
-| [⟦T4⟧](/oss/python/integrations/chat/google_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T138⟧](https://pypi.org/project/langchain-google-genai/) |
-| [⟦T5⟧](/oss/python/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T139⟧](https://pypi.org/project/langchain-ollama/) |
-| [⟦T6⟧](/oss/python/integrations/chat/groq) | ✅ | ✅ | ✅ | ✅ | [  ⟦T140⟧](https://pypi.org/project/langchain-groq/) |
-| [⟦T7⟧](/oss/python/integrations/chat/huggingface) | ❌ | ✅ | ✅ | ✅ | [  ⟦T141⟧](https://pypi.org/project/langchain-huggingface/) |
-| [⟦T8⟧](/oss/python/integrations/chat/litellm) | ✅ | ✅ | ✅ | ✅ | [  ⟦T142⟧](https://pypi.org/project/langchain-litellm/) |
-| [⟦T9⟧](/oss/python/integrations/chat/mistralai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T143⟧](https://pypi.org/project/langchain-mistralai/) |
-| [⟦T10⟧](/oss/python/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T144⟧](https://pypi.org/project/langchain-xai/) |
-| [⟦T11⟧](/oss/python/integrations/chat/openrouter) | ✅ | ✅ | ✅ | ✅ | [  ⟦T145⟧](https://pypi.org/project/langchain-openrouter/) |
-| [⟦T12⟧](/oss/python/integrations/chat/deepseek) | ✅ | ✅ | ✅ | ❌ | [  ⟦T146⟧](https://pypi.org/project/langchain-deepseek/) |
-| [⟦T13⟧](/oss/python/integrations/chat/cohere) | | | | | [  ⟦T147⟧](https://pypi.org/project/langchain-cohere/) |
-| [⟦T14⟧](/oss/python/integrations/chat/nvidia_ai_endpoints) | ✅ | ✅ | ✅ | ✅ | [  ⟦T148⟧](https://pypi.org/project/langchain-nvidia-ai-endpoints/) |
-| [⟦T15⟧](/oss/python/integrations/chat/databricks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T149⟧](https://pypi.org/project/databricks-langchain/) |
-| [⟦T16⟧](/oss/python/integrations/chat/together) | ✅ | ✅ | ✅ | ✅ | [  ⟦T150⟧](https://pypi.org/project/langchain-together/) |
-| [⟦T17⟧](/oss/python/integrations/chat/amazon_nova) | ✅ | ✅ | ✅ | | [  ⟦T151⟧](https://pypi.org/project/langchain-amazon-nova/) |
+| [⟦T0⟧](/oss/python/integrations/chat/azure_chat_openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T139⟧](https://pypi.org/project/langchain-openai/) |
+| [⟦T1⟧](/oss/python/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T140⟧](https://pypi.org/project/langchain-openai/) |
+| [⟦T2⟧](/oss/python/integrations/chat/google_vertex_ai)（已弃用）| ✅ | ✅ | ✅ | ✅ | [  ⟦T141⟧](https://pypi.org/project/langchain-google-vertexai/) |
+| [⟦T3⟧](/oss/python/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T142⟧](https://pypi.org/project/langchain-anthropic/) |
+| [⟦T4⟧](/oss/python/integrations/chat/google_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T143⟧](https://pypi.org/project/langchain-google-genai/) |
+| [⟦T5⟧](/oss/python/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T144⟧](https://pypi.org/project/langchain-ollama/) |
+| [⟦T6⟧](/oss/python/integrations/chat/groq) | ✅ | ✅ | ✅ | ✅ | [  ⟦T145⟧](https://pypi.org/project/langchain-groq/) |
+| [⟦T7⟧](/oss/python/integrations/chat/huggingface) | ❌ | ✅ | ✅ | ✅ | [  ⟦T146⟧](https://pypi.org/project/langchain-huggingface/) |
+| [⟦T8⟧](/oss/python/integrations/chat/litellm) | ✅ | ✅ | ✅ | ✅ | [  ⟦T147⟧](https://pypi.org/project/langchain-litellm/) |
+| [⟦T9⟧](/oss/python/integrations/chat/mistralai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T148⟧](https://pypi.org/project/langchain-mistralai/) |
+| [⟦T10⟧](/oss/python/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T149⟧](https://pypi.org/project/langchain-xai/) |
+| [⟦T11⟧](/oss/python/integrations/chat/openrouter) | ✅ | ✅ | ✅ | ✅ | [  ⟦T150⟧](https://pypi.org/project/langchain-openrouter/) |
+| [⟦T12⟧](/oss/python/integrations/chat/deepseek) | ✅ | ✅ | ✅ | ❌ | [  ⟦T151⟧](https://pypi.org/project/langchain-deepseek/) |
+| [⟦T13⟧](/oss/python/integrations/chat/cohere) | | | | | [  ⟦T152⟧](https://pypi.org/project/langchain-cohere/) |
+| [⟦T14⟧](/oss/python/integrations/chat/nvidia_ai_endpoints) | ✅ | ✅ | ✅ | ✅ | [  ⟦T153⟧](https://pypi.org/project/langchain-nvidia-ai-endpoints/) |
+| [⟦T15⟧](/oss/python/integrations/chat/databricks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T154⟧](https://pypi.org/project/databricks-langchain/) |
+| [⟦T16⟧](/oss/python/integrations/chat/together) | ✅ | ✅ | ✅ | ✅ | [  ⟦T155⟧](https://pypi.org/project/langchain-together/) |
+| [⟦T17⟧](/oss/python/integrations/chat/amazon_nova) | ✅ | ✅ | ✅ | | [  ⟦T156⟧](https://pypi.org/project/langchain-amazon-nova/) |
 
 有关更多选项，请参阅下面的[full list of chat model integrations](#all-chat-models)。
 
 ## 路由器和代理
 
-路由器和代理使您可以通过单个 API 和凭证访问多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退等功能。|供应商|整合|描述 |
+路由器和代理使您可以通过单个 API 和凭证访问来自多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退等功能。|供应商|整合 |描述 |
 | - | - | - |
 | [OpenRouter](https://openrouter.ai/) | [⟦T18⟧](/oss/python/integrations/chat/openrouter) |统一访问来自OpenAI、Anthropic、Google、Meta 等的模型 |
 | [LiteLLM](https://www.litellm.ai/) | [⟦T19⟧](/oss/python/integrations/chat/litellm) | OpenAI、Anthropic、Azure、Hugging Face 等的统一接口，具有路由和回退功能 |
@@ -63,110 +63,115 @@
 
 ## 所有聊天模型|型号|流 | [Tool calling](/oss/python/langchain/tools) | [Structured output](/oss/python/langchain/structured-output/) | [Multimodal](/oss/python/langchain/messages#multimodal) |下载 |
 | :- | :- | :- | :- | :- | :- |
-| [⟦T27⟧](/oss/python/integrations/chat/azure_chat_openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T152⟧](https://pypi.org/project/langchain-openai/) |
-| [⟦T28⟧](/oss/python/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T153⟧](https://pypi.org/project/langchain-openai/) |
-| [⟦T29⟧](/oss/python/integrations/chat/vllm) | | | | | [  ⟦T154⟧](https://pypi.org/project/langchain-openai/) |
-| [⟦T30⟧](/oss/python/integrations/chat/google_anthropic_vertex) | | | | | [  ⟦T155⟧](https://pypi.org/project/langchain-google-vertexai/) |
-| [⟦T31⟧](/oss/python/integrations/chat/google_vertex_ai)（已弃用）| ✅ | ✅ | ✅ | ✅ | [  ⟦T156⟧](https://pypi.org/project/langchain-google-vertexai/) |
-| [⟦T32⟧](/oss/python/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T157⟧](https://pypi.org/project/langchain-anthropic/) |
-| [⟦T33⟧](/oss/python/integrations/chat/anthropic_functions) | | | | | [  ⟦T158⟧](https://pypi.org/project/langchain-anthropic/) |
-| [⟦T34⟧](/oss/python/integrations/chat/google_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T159⟧](https://pypi.org/project/langchain-google-genai/) |
-| [⟦T35⟧](/oss/python/integrations/chat/bedrock) | ✅ | ✅ | ✅ | ✅ | [  ⟦T160⟧](https://pypi.org/project/langchain-aws/) |
-| [⟦T36⟧](/oss/python/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T161⟧](https://pypi.org/project/langchain-ollama/) |
-| [⟦T37⟧](/oss/python/integrations/chat/groq) | ✅ | ✅ | ✅ | ✅ | [  ⟦T162⟧](https://pypi.org/project/langchain-groq/) |
-| [⟦T38⟧](/oss/python/integrations/chat/huggingface) | ❌ | ✅ | ✅ | ✅ | [  ⟦T163⟧](https://pypi.org/project/langchain-huggingface/) |
-| [⟦T39⟧](/oss/python/integrations/chat/litellm) | ✅ | ✅ | ✅ | ✅ | [  ⟦T164⟧](https://pypi.org/project/langchain-litellm/) |
-| [⟦T40⟧](/oss/python/integrations/chat/mistralai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T165⟧](https://pypi.org/project/langchain-mistralai/) |
-| [⟦T41⟧](/oss/python/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T166⟧](https://pypi.org/project/langchain-xai/) |
-| [⟦T42⟧](/oss/python/integrations/chat/openrouter) | ✅ | ✅ | ✅ | ✅ | [  ⟦T167⟧](https://pypi.org/project/langchain-openrouter/) |
-| [⟦T43⟧](/oss/python/integrations/chat/deepseek) | ✅ | ✅ | ✅ | ❌ | [  ⟦T168⟧](https://pypi.org/project/langchain-deepseek/) |
-| [⟦T44⟧](/oss/python/integrations/chat/cohere) | | | | | [  ⟦T169⟧](https://pypi.org/project/langchain-cohere/) |
-| [⟦T45⟧](/oss/python/integrations/chat/fireworks) | ✅ | ✅ | ✅ | ✅ | [  ⟦T170⟧](https://pypi.org/project/langchain-fireworks/) |
-| [⟦T46⟧](/oss/python/integrations/chat/azure_ai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T171⟧](https://pypi.org/project/langchain-azure-ai/) |
-| [⟦T47⟧](/oss/python/integrations/chat/nvidia_ai_endpoints) | ✅ | ✅ | ✅ | ✅ | [  ⟦T172⟧](https://pypi.org/project/langchain-nvidia-ai-endpoints/) |
-| [⟦T48⟧](/oss/python/integrations/chat/databricks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T173⟧](https://pypi.org/project/databricks-langchain/) |
-| [⟦T49⟧](/oss/python/integrations/chat/ibm_watsonx) | ✅ | ✅ | ✅ | ✅ | [  ⟦T174⟧](https://pypi.org/project/langchain-ibm/) |
-| [⟦T50⟧](/oss/python/integrations/chat/perplexity) | ✅ | ❌ | ✅ | ❌ | [  ⟦T175⟧](https://pypi.org/project/langchain-perplexity/) |
-| [⟦T51⟧](/oss/python/integrations/chat/cerebras) | ✅ | ✅ | ✅ | ❌ | [  ⟦T176⟧](https://pypi.org/project/langchain-cerebras/) |
-| [⟦T52⟧](/oss/python/integrations/chat/baseten) | | | | | [  ⟦T177⟧](https://pypi.org/project/langchain-baseten/) |
-| [⟦T53⟧](/oss/python/integrations/chat/together) | ✅ | ✅ | ✅ | ✅ | [  ⟦T178⟧](https://pypi.org/project/langchain-together/) |
-| [⟦T54⟧](/oss/python/integrations/chat/oci_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T179⟧](https://pypi.org/project/langchain-oci/) |
-| [⟦T55⟧](/oss/python/integrations/chat/oci_data_science) | ✅ | | | | [  ⟦T180⟧](https://pypi.org/project/langchain-oci/) |
-| [⟦T56⟧](/oss/python/integrations/chat/qwen) | ✅ | ✅ | ✅ | ✅ | [  ⟦T181⟧](https://pypi.org/project/langchain-qwq/) |
-| [⟦T57⟧](/oss/python/integrations/chat/qwq) | ✅ | ✅ | ✅ | ✅ | [  ⟦T182⟧](https://pypi.org/project/langchain-qwq/) || [⟦T58⟧](/oss/python/integrations/chat/upstage) | | | | | [  ⟦T183⟧](https://pypi.org/project/langchain-upstage/) |
-| [⟦T59⟧](/oss/python/integrations/chat/sambanova) | ✅ | ✅ | ✅ | ✅ | [  ⟦T184⟧](https://pypi.org/project/langchain-sambanova/) |
-| [⟦T60⟧](https://github.com/ArcadiaLin/langchain-moonshot) | ✅ | ✅ | ✅ | ✅ | [  ⟦T185⟧](https://pypi.org/project/langchain-moonshot/) |
-| [⟦T61⟧](https://github.com/cloudflare/langchain-cloudflare) | ❌ | ✅ | ✅ | ❌ | [  ⟦T186⟧](https://pypi.org/project/langchain-cloudflare/) |
-| [⟦T62⟧](https://guide.ncloud-docs.com/docs/clovastudio-dev-langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T187⟧](https://pypi.org/project/langchain-naver/) |
-| [⟦T63⟧](https://github.com/domondi1/inferrail/blob/main/docs/recipes/agent-run-budget.md?ref=langchain-docs#langchain) | ✅ | ✅ | ✅ | ❌ | [  ⟦T188⟧](https://pypi.org/project/inferrail/) |
-| [⟦T64⟧](https://github.com/nebius/langchain-nebius) | ✅ | ✅ | ✅ | ✅ | [  ⟦T189⟧](https://pypi.org/project/langchain-nebius/) |
-| [⟦T65⟧](https://docs.digitalocean.com/products/ai-platform/) | | | | | [  ⟦T190⟧](https://pypi.org/project/langchain-gradient/) |
-| [⟦T66⟧](https://docs.donkey-kit.dev/frameworks/langgraph) | ✅ | ✅ | | | [  ⟦T191⟧](https://pypi.org/project/donkey-kit/) |
-| [⟦T67⟧](/oss/python/integrations/chat/amazon_nova) | ✅ | ✅ | ✅ | | [  ⟦T192⟧](https://pypi.org/project/langchain-amazon-nova/) |
-| [⟦T68⟧](https://docs.empiriolabs.ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T193⟧](https://pypi.org/project/langchain-empiriolabs/) |
-| [⟦T69⟧](https://dev.writer.com/home/introduction) | ✅ | ✅ | ✅ | ❌ | [  ⟦T194⟧](https://pypi.org/project/langchain-writer/) |
-| [⟦T70⟧](https://docs.ai21.com/home) | ✅ | ✅ | ✅ | ❌ | [  ⟦T195⟧](https://pypi.org/project/langchain-ai21/) |
-| [⟦T71⟧](https://github.com/AceDataCloud/LangChain) | ✅ | ✅ | | | [  ⟦T196⟧](https://pypi.org/project/langchain-acedatacloud/) |
-| [⟦T72⟧](/oss/python/integrations/chat/crusoe) | ✅ | ✅ | ✅ | ❌ | [  ⟦T197⟧](https://pypi.org/project/langchain-crusoe/) |
-| [⟦T73⟧](https://docs.flex.ai/inference-api/agents/langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T198⟧](https://pypi.org/project/langchain-flexai/) |
-| [⟦T74⟧](https://github.com/danielpolok/langchain-model-router) | ✅ | ✅ | ✅ | | [  ⟦T199⟧](https://pypi.org/project/langchain-model-router/) |
-| [⟦T75⟧](https://github.com/predictionguard/langchain-predictionguard) | | | | | [  ⟦T200⟧](https://pypi.org/project/langchain-predictionguard/) |
-| [⟦T76⟧](https://github.com/diffbot/langchain-diffbot#chatdiffbot) | ✅ | ❌ | ❌ | ❌ | [  ⟦T201⟧](https://pypi.org/project/langchain-diffbot/) |
-| [⟦T77⟧](https://api.topxai.xyz/docs/use-topxai-with-langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T202⟧](https://pypi.org/project/langchain-topxai/) |
-| [⟦T78⟧](https://docs.aimlapi.com/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T203⟧](https://pypi.org/project/langchain-aimlapi/) |
-| [⟦T79⟧](https://recallmem.dev/guides/langchain) | | | | | [  ⟦T204⟧](https://pypi.org/project/langchain-recall/)​​ |
-| [⟦T80⟧](https://github.com/Obscurify-ai/langchain-obscurify) | ✅ | ✅ | ✅ | | [  ⟦T205⟧](https://pypi.org/project/langchain-obscurify/) |
-| [⟦T81⟧](https://docs.contextual.ai/) | ❌ | ❌ | ❌ | ❌ | [  ⟦T206⟧](https://pypi.org/project/langchain-contextual/) |
-| [⟦T82⟧](https://heabsy.com/integrations/langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T207⟧](https://pypi.org/project/langchain-heabsy/) |
-| [⟦T83⟧](https://docs.doubleword.ai/inference-api/intro-to-doubleword-inference) | ✅ | ✅ | ✅ | ❌ | [  ⟦T208⟧](https://pypi.org/project/langchain-doubleword/) |
-| [⟦T84⟧](https://github.com/StudioPlatforms/aistupidlevel-sdk/blob/main/langchain-python/README.md) | ✅ | ✅ | ✅ | ❌ | [  ⟦T209⟧](https://pypi.org/project/langchain-aistupidlevel/) |
-| [⟦T85⟧](https://github.com/lunary-ai/langchain-abso) | | | | | [  ⟦T210⟧](https://pypi.org/project/langchain-abso/) |
-| [⟦T86⟧](https://github.com/modelscope/langchain-modelscope) | | | | | [  ⟦T211⟧](https://pypi.org/project/langchain-modelscope-integration/) |
-| [⟦T87⟧](https://app.brainiall.com/docs) | | | | | [  ⟦T212⟧](https://pypi.org/project/langchain-brainiall/) |
-| [⟦T88⟧](https://gitlab.com/bitkaio/langchain/kserve-provider) | ✅ | ✅ | ✅ | ✅ | [  ⟦T213⟧](https://pypi.org/project/langchain-kserve/) |
-| [⟦T89⟧](https://hubris.pro/docs/integrations/langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T214⟧](https://pypi.org/project/langchain-hubris/) |
-| [⟦T90⟧](https://docs.sarvam.ai/api/integration/langchain) | ✅ | ✅ | ✅ | ❌ | [  ⟦T215⟧](https://pypi.org/project/langchain-sarvamcloud/) |
-| [⟦T91⟧](https://github.com/featherless-ai-integrations/langchain-featherless-ai) | ✅ | ❌ | ❌ | ❌ | [  ⟦T216⟧](https://pypi.org/project/langchain-featherless-ai/) |
-| [⟦T92⟧](https://github.com/kineticadb/langchain-kinetica) | | | | | [  ⟦T217⟧](https://pypi.org/project/langchain-kinetica/) || [⟦T93⟧](https://docs.yutori.com) | | | | | [  ⟦T218⟧](https://pypi.org/project/langchain-yutori/) |
-| [⟦T94⟧](https://github.com/TheSongg/langchain-xinference) | ✅ | ✅ | ✅ | ❌ | [  ⟦T219⟧](https://pypi.org/project/langchain-xinference/) |
-| [⟦T95⟧](https://docs.runpod.io/overview) | | | | | [  ⟦T220⟧](https://pypi.org/project/langchain-runpod/) |
-| [⟦T96⟧](https://agenticspendguard.dev) | | | | | [  ⟦T221⟧](https://pypi.org/project/spendguard-sdk/) |
-| [⟦T97⟧](https://github.com/staccDOTsol/langchain-openzoo) | ✅ | ✅ | ✅ | ✅ | [  ⟦T222⟧](https://pypi.org/project/langchain-openzoo/) |
-| [⟦T98⟧](https://docs.apertis.ai/api/sdks/langchain/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T223⟧](https://pypi.org/project/langchain-apertis/) |
-| [⟦T99⟧](https://github.com/rajanshxrma/langchain-apple-foundation-models) | ✅ | ✅ | ✅ | ❌ | [  ⟦T224⟧](https://pypi.org/project/langchain-apple-foundation-models/) |
-| [⟦T100⟧](https://github.com/pipeshift-org/langchain-pipeshift) | ✅ | ❌ | ❌ | ✅ | [  ⟦T225⟧](https://pypi.org/project/langchain-pipeshift/) |
-| [⟦T101⟧](https://interfaze.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T226⟧](https://pypi.org/project/interfaze-langchain/) |
-| [⟦T102⟧](https://developers.telnyx.com/docs/inference/models) | ✅ | ✅ | ✅ | ❌ | [  ⟦T227⟧](https://pypi.org/project/langchain-telnyx/) |
-| [⟦T103⟧](https://github.com/greennode-ai/langchain-greennode) | ✅ | ✅ | ✅ | ✅ | [  ⟦T228⟧](https://pypi.org/project/langchain-greennode/) |
-| [⟦T104⟧](https://github.com/Sandeep85Das/langchain-meragpt) | ✅ | ❌ | ❌ | ❌ | [  ⟦T229⟧](https://pypi.org/project/langchain-meragpt/) |
-| [⟦T105⟧](https://thalam.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T230⟧](https://pypi.org/project/langchain-thalam/) |
-| [⟦T106⟧](https://github.com/protagolabs/langchain-netmind) | ✅ | ✅ | ✅ | ❌ | [  ⟦T231⟧](https://pypi.org/project/langchain-netmind/) |
-| [⟦T107⟧](https://neuralwatt.com) | ✅ | ✅ | ✅ | ❌ | [  ⟦T232⟧](https://pypi.org/project/langchain-neuralwatt/) |
-| [⟦T108⟧](https://github.com/benfaircloth/langchain-seekrflow) | ✅ | ✅ | ✅ | ❌ | [  ⟦T233⟧](https://pypi.org/project/langchain-seekrflow/) |
-| [⟦T109⟧](https://kalibr.systems/docs) | | | | | [  ⟦T234⟧](https://pypi.org/project/langchain-kalibr/) |
-| [⟦T110⟧](https://www.runcrate.ai/docs/sdks/langchain?utm_source=langchain\&utm_medium=directory\&utm_campaign=integrations) | ✅ | ✅ | ✅ | | [  ⟦T235⟧](https://pypi.org/project/langchain-runcrate/) |
-| [⟦T111⟧](https://github.com/Aribk7/langchain-revana#readme) | ✅ | ✅ | ✅ | | [  ⟦T236⟧](https://pypi.org/project/langchain-revana/) |
-| [⟦T112⟧](https://github.com/dhruvil-codes/langchain-gmi#readme) | ✅ | ✅ | ✅ | | [  ⟦T237⟧](https://pypi.org/project/langchain-gmi/) |
-| [⟦T113⟧](https://github.com/OutrunAIAPI/langchain-outrun#readme) | ✅ | ✅ | ✅ | | [  ⟦T238⟧](https://pypi.org/project/langchain-outrun/) |
-| [⟦T114⟧](https://github.com/trymorse/langchain-morse#readme) | ✅ | ✅ | ✅ | ✅ | [  ⟦T239⟧](https://pypi.org/project/langchain-morse/) |
-| [⟦T115⟧](https://github.com/weare-linkrra/linkrra-synap/tree/main/langchain-linkrra#readme) | ✅ | ✅ | ✅ | | [  ⟦T240⟧](https://pypi.org/project/langchain-linkrra/) |
-| [⟦T116⟧](https://github.com/Straitly-ai/langchain-straitly#readme) | ✅ | ✅ | ✅ | | [  ⟦T241⟧](https://pypi.org/project/langchain-straitly/) |
-| [⟦T117⟧](https://docs.1claw.xyz) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T118⟧](https://www.api-route.com/docs/overview) | | | | |不适用 |
-| [⟦T119⟧](https://auxen.ai) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T120⟧](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-py) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T121⟧](https://github.com/kris-holy/langchain-keln#readme) | ✅ | ✅ | ✅ | |不适用 |
-| [⟦T122⟧](https://github.com/kosa8ai/langchain-llamay#readme) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T123⟧](https://github.com/optiq-bot/langchain-optiq) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T124⟧](https://github.com/YunSongMax/langchain-quickrouter#readme) | ✅ | ✅ | ✅ | |不适用 |
-| [⟦T125⟧](https://sovereigneg.com/docs/langchain) | ✅ | ✅ | ✅ | |不适用 |
-| [⟦T126⟧](https://cheaperinference.com/docs) | ✅ | ✅ | ✅ | ✅ |不适用 |
-| [⟦T127⟧](https://daoxe.com) | ✅ | ✅ | ✅ | ✅ |不适用 || [⟦T128⟧](https://gptzzz.ai/docs/) | ✅ | ✅ | ✅ | ✅ |不适用 |
-| [⟦T129⟧](https://hop-base.com/en/docs) | ✅ | ✅ | ✅ | ✅ |不适用 |
-| [⟦T130⟧](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T131⟧](https://synthorai.io/docs/) | | | | |不适用 |
-| [⟦T132⟧](https://tokenmix.ai/docs) | ✅ | ✅ | ✅ | ❌ |不适用 |
-| [⟦T133⟧](https://www.tuningengines.com/) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T27⟧](/oss/python/integrations/chat/azure_chat_openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T157⟧](https://pypi.org/project/langchain-openai/) |
+| [⟦T28⟧](/oss/python/integrations/chat/openai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T158⟧](https://pypi.org/project/langchain-openai/) |
+| [⟦T29⟧](/oss/python/integrations/chat/vllm) | | | | | [  ⟦T159⟧](https://pypi.org/project/langchain-openai/) |
+| [⟦T30⟧](/oss/python/integrations/chat/google_anthropic_vertex) | | | | | [  ⟦T160⟧](https://pypi.org/project/langchain-google-vertexai/) |
+| [⟦T31⟧](/oss/python/integrations/chat/google_vertex_ai)（已弃用）| ✅ | ✅ | ✅ | ✅ | [  ⟦T161⟧](https://pypi.org/project/langchain-google-vertexai/) |
+| [⟦T32⟧](/oss/python/integrations/chat/anthropic) | ✅ | ✅ | ✅ | ✅ | [  ⟦T162⟧](https://pypi.org/project/langchain-anthropic/) |
+| [⟦T33⟧](/oss/python/integrations/chat/anthropic_functions) | | | | | [  ⟦T163⟧](https://pypi.org/project/langchain-anthropic/) |
+| [⟦T34⟧](/oss/python/integrations/chat/google_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T164⟧](https://pypi.org/project/langchain-google-genai/) |
+| [⟦T35⟧](/oss/python/integrations/chat/bedrock) | ✅ | ✅ | ✅ | ✅ | [  ⟦T165⟧](https://pypi.org/project/langchain-aws/) |
+| [⟦T36⟧](/oss/python/integrations/chat/ollama) | ✅ | ✅ | ✅ | ✅ | [  ⟦T166⟧](https://pypi.org/project/langchain-ollama/) |
+| [⟦T37⟧](/oss/python/integrations/chat/groq) | ✅ | ✅ | ✅ | ✅ | [  ⟦T167⟧](https://pypi.org/project/langchain-groq/) |
+| [⟦T38⟧](/oss/python/integrations/chat/huggingface) | ❌ | ✅ | ✅ | ✅ | [  ⟦T168⟧](https://pypi.org/project/langchain-huggingface/) |
+| [⟦T39⟧](/oss/python/integrations/chat/litellm) | ✅ | ✅ | ✅ | ✅ | [  ⟦T169⟧](https://pypi.org/project/langchain-litellm/) |
+| [⟦T40⟧](/oss/python/integrations/chat/mistralai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T170⟧](https://pypi.org/project/langchain-mistralai/) |
+| [⟦T41⟧](/oss/python/integrations/chat/xai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T171⟧](https://pypi.org/project/langchain-xai/) |
+| [⟦T42⟧](/oss/python/integrations/chat/openrouter) | ✅ | ✅ | ✅ | ✅ | [  ⟦T172⟧](https://pypi.org/project/langchain-openrouter/) |
+| [⟦T43⟧](/oss/python/integrations/chat/deepseek) | ✅ | ✅ | ✅ | ❌ | [  ⟦T173⟧](https://pypi.org/project/langchain-deepseek/) |
+| [⟦T44⟧](/oss/python/integrations/chat/cohere) | | | | | [  ⟦T174⟧](https://pypi.org/project/langchain-cohere/) |
+| [⟦T45⟧](/oss/python/integrations/chat/fireworks) | ✅ | ✅ | ✅ | ✅ | [  ⟦T175⟧](https://pypi.org/project/langchain-fireworks/) |
+| [⟦T46⟧](/oss/python/integrations/chat/azure_ai) | ✅ | ✅ | ✅ | ❌ | [  ⟦T176⟧](https://pypi.org/project/langchain-azure-ai/) |
+| [⟦T47⟧](/oss/python/integrations/chat/nvidia_ai_endpoints) | ✅ | ✅ | ✅ | ✅ | [  ⟦T177⟧](https://pypi.org/project/langchain-nvidia-ai-endpoints/) |
+| [⟦T48⟧](/oss/python/integrations/chat/databricks) | ✅ | ✅ | ✅ | ❌ | [  ⟦T178⟧](https://pypi.org/project/databricks-langchain/) |
+| [⟦T49⟧](/oss/python/integrations/chat/ibm_watsonx) | ✅ | ✅ | ✅ | ✅ | [  ⟦T179⟧](https://pypi.org/project/langchain-ibm/) |
+| [⟦T50⟧](/oss/python/integrations/chat/perplexity) | ✅ | ❌ | ✅ | ❌ | [  ⟦T180⟧](https://pypi.org/project/langchain-perplexity/) |
+| [⟦T51⟧](/oss/python/integrations/chat/cerebras) | ✅ | ✅ | ✅ | ❌ | [  ⟦T181⟧](https://pypi.org/project/langchain-cerebras/) |
+| [⟦T52⟧](/oss/python/integrations/chat/baseten) | | | | | [  ⟦T182⟧](https://pypi.org/project/langchain-baseten/) |
+| [⟦T53⟧](/oss/python/integrations/chat/together) | ✅ | ✅ | ✅ | ✅ | [  ⟦T183⟧](https://pypi.org/project/langchain-together/) |
+| [⟦T54⟧](/oss/python/integrations/chat/oci_generative_ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T184⟧](https://pypi.org/project/langchain-oci/) |
+| [⟦T55⟧](/oss/python/integrations/chat/oci_data_science) | ✅ | | | | [  ⟦T185⟧](https://pypi.org/project/langchain-oci/) |
+| [⟦T56⟧](/oss/python/integrations/chat/qwen) | ✅ | ✅ | ✅ | ✅ | [  ⟦T186⟧](https://pypi.org/project/langchain-qwq/) |
+| [⟦T57⟧](/oss/python/integrations/chat/qwq) | ✅ | ✅ | ✅ | ✅ | [  ⟦T187⟧](https://pypi.org/project/langchain-qwq/) || [⟦T58⟧](/oss/python/integrations/chat/upstage) | | | | | [  ⟦T188⟧](https://pypi.org/project/langchain-upstage/) |
+| [⟦T59⟧](/oss/python/integrations/chat/sambanova) | ✅ | ✅ | ✅ | ✅ | [  ⟦T189⟧](https://pypi.org/project/langchain-sambanova/) |
+| [⟦T60⟧](https://github.com/ArcadiaLin/langchain-moonshot) | ✅ | ✅ | ✅ | ✅ | [  ⟦T190⟧](https://pypi.org/project/langchain-moonshot/) |
+| [⟦T61⟧](https://github.com/cloudflare/langchain-cloudflare) | ❌ | ✅ | ✅ | ❌ | [  ⟦T191⟧](https://pypi.org/project/langchain-cloudflare/) |
+| [⟦T62⟧](https://guide.ncloud-docs.com/docs/clovastudio-dev-langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T192⟧](https://pypi.org/project/langchain-naver/) |
+| [⟦T63⟧](https://github.com/domondi1/inferrail/blob/main/docs/recipes/agent-run-budget.md?ref=langchain-docs#langchain) | ✅ | ✅ | ✅ | ❌ | [  ⟦T193⟧](https://pypi.org/project/inferrail/) |
+| [⟦T64⟧](https://github.com/nebius/langchain-nebius) | ✅ | ✅ | ✅ | ✅ | [  ⟦T194⟧](https://pypi.org/project/langchain-nebius/) |
+| [⟦T65⟧](https://docs.digitalocean.com/products/ai-platform/) | | | | | [  ⟦T195⟧](https://pypi.org/project/langchain-gradient/) |
+| [⟦T66⟧](https://docs.donkey-kit.dev/frameworks/langgraph) | ✅ | ✅ | | | [  ⟦T196⟧](https://pypi.org/project/donkey-kit/) |
+| [⟦T67⟧](/oss/python/integrations/chat/amazon_nova) | ✅ | ✅ | ✅ | | [  ⟦T197⟧](https://pypi.org/project/langchain-amazon-nova/) |
+| [⟦T68⟧](https://docs.empiriolabs.ai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T198⟧](https://pypi.org/project/langchain-empiriolabs/) |
+| [⟦T69⟧](https://dev.writer.com/home/introduction) | ✅ | ✅ | ✅ | ❌ | [  ⟦T199⟧](https://pypi.org/project/langchain-writer/) |
+| [⟦T70⟧](https://docs.ai21.com/home) | ✅ | ✅ | ✅ | ❌ | [  ⟦T200⟧](https://pypi.org/project/langchain-ai21/) |
+| [⟦T71⟧](https://github.com/AceDataCloud/LangChain) | ✅ | ✅ | | | [  ⟦T201⟧](https://pypi.org/project/langchain-acedatacloud/) |
+| [⟦T72⟧](/oss/python/integrations/chat/crusoe) | ✅ | ✅ | ✅ | ❌ | [  ⟦T202⟧](https://pypi.org/project/langchain-crusoe/) |
+| [⟦T73⟧](https://docs.flex.ai/inference-api/agents/langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T203⟧](https://pypi.org/project/langchain-flexai/) |
+| [⟦T74⟧](https://github.com/danielpolok/langchain-model-router) | ✅ | ✅ | ✅ | | [  ⟦T204⟧](https://pypi.org/project/langchain-model-router/)​​ |
+| [⟦T75⟧](https://github.com/predictionguard/langchain-predictionguard) | | | | | [  ⟦T205⟧](https://pypi.org/project/langchain-predictionguard/) |
+| [⟦T76⟧](https://github.com/diffbot/langchain-diffbot#chatdiffbot) | ✅ | ❌ | ❌ | ❌ | [  ⟦T206⟧](https://pypi.org/project/langchain-diffbot/) |
+| [⟦T77⟧](https://api.topxai.xyz/docs/use-topxai-with-langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T207⟧](https://pypi.org/project/langchain-topxai/) |
+| [⟦T78⟧](https://docs.aimlapi.com/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T208⟧](https://pypi.org/project/langchain-aimlapi/) |
+| [⟦T79⟧](https://recallmem.dev/guides/langchain) | | | | | [  ⟦T209⟧](https://pypi.org/project/langchain-recall/) |
+| [⟦T80⟧](https://github.com/Obscurify-ai/langchain-obscurify) | ✅ | ✅ | ✅ | | [  ⟦T210⟧](https://pypi.org/project/langchain-obscurify/) |
+| [⟦T81⟧](https://docs.contextual.ai/) | ❌ | ❌ | ❌ | ❌ | [  ⟦T211⟧](https://pypi.org/project/langchain-contextual/) |
+| [⟦T82⟧](https://heabsy.com/integrations/langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T212⟧](https://pypi.org/project/langchain-heabsy/) |
+| [⟦T83⟧](https://docs.doubleword.ai/inference-api/intro-to-doubleword-inference) | ✅ | ✅ | ✅ | ❌ | [  ⟦T213⟧](https://pypi.org/project/langchain-doubleword/) |
+| [⟦T84⟧](https://github.com/StudioPlatforms/aistupidlevel-sdk/blob/main/langchain-python/README.md) | ✅ | ✅ | ✅ | ❌ | [  ⟦T214⟧](https://pypi.org/project/langchain-aistupidlevel/) |
+| [⟦T85⟧](https://github.com/lunary-ai/langchain-abso) | | | | | [  ⟦T215⟧](https://pypi.org/project/langchain-abso/) |
+| [⟦T86⟧](https://github.com/modelscope/langchain-modelscope) | | | | | [  ⟦T216⟧](https://pypi.org/project/langchain-modelscope-integration/) |
+| [⟦T87⟧](https://app.brainiall.com/docs) | | | | | [  ⟦T217⟧](https://pypi.org/project/langchain-brainiall/) |
+| [⟦T88⟧](https://gitlab.com/bitkaio/langchain/kserve-provider) | ✅ | ✅ | ✅ | ✅ | [  ⟦T218⟧](https://pypi.org/project/langchain-kserve/) |
+| [⟦T89⟧](https://hubris.pro/docs/integrations/langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T219⟧](https://pypi.org/project/langchain-hubris/) |
+| [⟦T90⟧](https://docs.sarvam.ai/api/integration/langchain) | ✅ | ✅ | ✅ | ❌ | [  ⟦T220⟧](https://pypi.org/project/langchain-sarvamcloud/) |
+| [⟦T91⟧](https://github.com/featherless-ai-integrations/langchain-featherless-ai) | ✅ | ❌ | ❌ | ❌ | [  ⟦T221⟧](https://pypi.org/project/langchain-featherless-ai/) |
+| [⟦T92⟧](https://github.com/kineticadb/langchain-kinetica) | | | | | [  ⟦T222⟧](https://pypi.org/project/langchain-kinetica/) || [⟦T93⟧](https://docs.yutori.com) | | | | | [  ⟦T223⟧](https://pypi.org/project/langchain-yutori/) |
+| [⟦T94⟧](https://github.com/TheSongg/langchain-xinference) | ✅ | ✅ | ✅ | ❌ | [  ⟦T224⟧](https://pypi.org/project/langchain-xinference/) |
+| [⟦T95⟧](https://docs.runpod.io/overview) | | | | | [  ⟦T225⟧](https://pypi.org/project/langchain-runpod/) |
+| [⟦T96⟧](https://agenticspendguard.dev) | | | | | [  ⟦T226⟧](https://pypi.org/project/spendguard-sdk/) |
+| [⟦T97⟧](https://github.com/staccDOTsol/langchain-openzoo) | ✅ | ✅ | ✅ | ✅ | [  ⟦T227⟧](https://pypi.org/project/langchain-openzoo/) |
+| [⟦T98⟧](https://docs.apertis.ai/api/sdks/langchain/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T228⟧](https://pypi.org/project/langchain-apertis/) |
+| [⟦T99⟧](https://github.com/rajanshxrma/langchain-apple-foundation-models) | ✅ | ✅ | ✅ | ❌ | [  ⟦T229⟧](https://pypi.org/project/langchain-apple-foundation-models/) |
+| [⟦T100⟧](https://github.com/pipeshift-org/langchain-pipeshift) | ✅ | ❌ | ❌ | ✅ | [  ⟦T230⟧](https://pypi.org/project/langchain-pipeshift/) |
+| [⟦T101⟧](https://leanroute.dev/docs/integrations/langchain) | ✅ | ✅ | ✅ | | [  ⟦T231⟧](https://pypi.org/project/langchain-leanroute/) |
+| [⟦T102⟧](https://interfaze.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T232⟧](https://pypi.org/project/interfaze-langchain/) |
+| [⟦T103⟧](https://developers.telnyx.com/docs/inference/models) | ✅ | ✅ | ✅ | ❌ | [  ⟦T233⟧](https://pypi.org/project/langchain-telnyx/) |
+| [⟦T104⟧](https://github.com/greennode-ai/langchain-greennode) | ✅ | ✅ | ✅ | ✅ | [  ⟦T234⟧](https://pypi.org/project/langchain-greennode/) |
+| [⟦T105⟧](https://github.com/Sandeep85Das/langchain-meragpt) | ✅ | ❌ | ❌ | ❌ | [  ⟦T235⟧](https://pypi.org/project/langchain-meragpt/) |
+| [⟦T106⟧](https://thalam.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T236⟧](https://pypi.org/project/langchain-thalam/) |
+| [⟦T107⟧](https://github.com/protagolabs/langchain-netmind) | ✅ | ✅ | ✅ | ❌ | [  ⟦T237⟧](https://pypi.org/project/langchain-netmind/) |
+| [⟦T108⟧](https://neuralwatt.com) | ✅ | ✅ | ✅ | ❌ | [  ⟦T238⟧](https://pypi.org/project/langchain-neuralwatt/) |
+| [⟦T109⟧](https://github.com/benfaircloth/langchain-seekrflow) | ✅ | ✅ | ✅ | ❌ | [  ⟦T239⟧](https://pypi.org/project/langchain-seekrflow/) |
+| [⟦T110⟧](https://kalibr.systems/docs) | | | | | [  ⟦T240⟧](https://pypi.org/project/langchain-kalibr/) |
+| [⟦T111⟧](https://www.runcrate.ai/docs/sdks/langchain?utm_source=langchain\&utm_medium=directory\&utm_campaign=integrations) | ✅ | ✅ | ✅ | | [  ⟦T241⟧](https://pypi.org/project/langchain-runcrate/) |
+| [⟦T112⟧](https://haryai.com/en/docs/api) | ✅ | ✅ | ✅ | | [  ⟦T242⟧](https://pypi.org/project/langchain-haryai/) |
+| [⟦T113⟧](https://docs.apimart.ai/en/integrations/dev-tool/langchain) | ✅ | ✅ | ✅ | | [  ⟦T243⟧](https://pypi.org/project/langchain-apimart/) |
+| [⟦T114⟧](https://github.com/Aribk7/langchain-revana#readme) | ✅ | ✅ | ✅ | | [  ⟦T244⟧](https://pypi.org/project/langchain-revana/) |
+| [⟦T115⟧](https://github.com/dhruvil-codes/langchain-gmi#readme) | ✅ | ✅ | ✅ | | [  ⟦T245⟧](https://pypi.org/project/langchain-gmi/) |
+| [⟦T116⟧](https://github.com/OutrunAIAPI/langchain-outrun#readme) | ✅ | ✅ | ✅ | | [  ⟦T246⟧](https://pypi.org/project/langchain-outrun/) |
+| [⟦T117⟧](https://github.com/trymorse/langchain-morse#readme) | ✅ | ✅ | ✅ | ✅ | [  ⟦T247⟧](https://pypi.org/project/langchain-morse/) |
+| [⟦T118⟧](https://github.com/weare-linkrra/linkrra-synap/tree/main/langchain-linkrra#readme) | ✅ | ✅ | ✅ | | [  ⟦T248⟧](https://pypi.org/project/langchain-linkrra/) |
+| [⟦T119⟧](https://github.com/atmorouterdev/langchain-atmorouter) | ✅ | ✅ | ✅ | | [  ⟦T249⟧](https://pypi.org/project/langchain-atmorouter/) |
+| [⟦T120⟧](https://github.com/Chang-Hai/lowrefusal-integrations/tree/main/langchain) | ✅ | ✅ | | | [  ⟦T250⟧](https://pypi.org/project/langchain-lowrefusal/) |
+| [⟦T121⟧](https://github.com/Straitly-ai/langchain-straitly#readme) | ✅ | ✅ | ✅ | | [  ⟦T251⟧](https://pypi.org/project/langchain-straitly/) |
+| [⟦T122⟧](https://docs.1claw.xyz) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T123⟧](https://www.api-route.com/docs/overview) | | | | |不适用 |
+| [⟦T124⟧](https://auxen.ai) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T125⟧](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-py) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T126⟧](https://github.com/kris-holy/langchain-keln#readme) | ✅ | ✅ | ✅ | |不适用 |
+| [⟦T127⟧](https://github.com/kosa8ai/langchain-llamay#readme) | ✅ | ✅ | ✅ | ❌ |不适用 || [⟦T128⟧](https://github.com/optiq-bot/langchain-optiq) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T129⟧](https://github.com/YunSongMax/langchain-quickrouter#readme) | ✅ | ✅ | ✅ | |不适用 |
+| [⟦T130⟧](https://sovereigneg.com/docs/langchain) | ✅ | ✅ | ✅ | |不适用 |
+| [⟦T131⟧](https://cheaperinference.com/docs) | ✅ | ✅ | ✅ | ✅ |不适用 |
+| [⟦T132⟧](https://daoxe.com) | ✅ | ✅ | ✅ | ✅ |不适用 |
+| [⟦T133⟧](https://gptzzz.ai/docs/) | ✅ | ✅ | ✅ | ✅ |不适用 |
+| [⟦T134⟧](https://hop-base.com/en/docs) | ✅ | ✅ | ✅ | ✅ |不适用 |
+| [⟦T135⟧](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T136⟧](https://synthorai.io/docs/) | | | | |不适用 |
+| [⟦T137⟧](https://tokenmix.ai/docs) | ✅ | ✅ | ✅ | ❌ |不适用 |
+| [⟦T138⟧](https://www.tuningengines.com/) | ✅ | ✅ | ✅ | ❌ |不适用 |
 
 > [!注意]
 >

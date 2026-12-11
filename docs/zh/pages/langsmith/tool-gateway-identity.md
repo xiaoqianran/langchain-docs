@@ -99,7 +99,7 @@ X-Tenant-Id: <workspace-id>
 X-LangSmith-Identity: <provider>:<user-id>
 ```
 
-该值为`provider:user-id`，例如`gtm:user-123`，或来自[Agent Auth](/langsmith/agent-auth)的用户主体ID。每个不同的值都是一个单独的用户，具有单独的连接帐户。
+该值为`provider:user-id`，例如`gtm:user-123`，或来自代理身份验证的用户主体 ID。每个不同的值都是一个单独的用户，具有单独的连接帐户。
 
 > [!警告]
 >
@@ -115,7 +115,7 @@ Authorization: Bearer <user-access-token>
 
 * 它仅适用于对工具包或服务器端点的 MCP 调用，不适用于管理 API。
 * 它不适用于 [me kit](/langsmith/tool-gateway-tool-kits#use-the-me-kit)，因为 me 套件不属于任何单个工作区。
-* 对内置服务器端点的调用还必须发送 `X-Tenant-Id`，以便工具网关知道要检查哪个工作区的身份提供者。
+* 对内置服务器端点的调用还必须发送`X-Tenant-Id`，以便工具网关知道要检查哪个工作区的身份提供者。
 
 > [!警告]
 >
@@ -135,7 +135,7 @@ X-Tenant-Id: <workspace-id>
 要将密钥绑定到代理环境：1. 在代理的概述页面上，单击设置图标，然后选择 **API 密钥**。
 2. 在该环境下，从“**添加服务密钥…**”中选择现有的服务密钥，或单击“**创建密钥**”创建服务密钥并绑定。创建密钥还需要 `organization:pats:create` 权限。
 
-绑定密钥需要`workspaces:manage-keys`权限，以及代理环境的跟踪项目上的`projects:update`。一把密钥一次可以属于一个代理环境。 **API 密钥** 选项仅针对 [agent traced from outside LangSmith](/langsmith/create-an-agent#name-an-agent-traced-from-outside-langsmith) 出现。 LangSmith部署的代理不需要绑定：其部署运行所使用的API密钥已经属于其代理环境。
+绑定密钥需要`workspaces:manage-keys`权限，以及代理环境的跟踪项目上的`projects:update`。一把密钥一次可以属于一个代理环境。 **API 密钥** 选项仅针对 [agent traced from outside LangSmith](/langsmith/create-an-agent#name-an-agent-traced-from-outside-langsmith) 出现。 LangSmith 部署的代理不需要绑定：其部署运行所使用的 API 密钥已经属于其代理环境。
 
 由于每个代理环境都拥有自己的凭据，因此代理的开发和生产环境可以使用不同的帐户调用同一服务器。要连接代理的凭据，请参阅[Connect an account for an agent](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-an-agent)。
 
@@ -166,7 +166,7 @@ X-LangSmith-Profile: <profile-id>
 | `400` |该请求命名多个身份，例如配置文件和用户，或用户的令牌和`X-LangSmith-Identity`。 |发送 `X-LangSmith-Profile`、`X-LangSmith-Identity` 之一或用户的令牌。 |
 | `400` | `X-LangSmith-Identity` 不是 `provider:user-id` 或主体 ID，或者 `X-LangSmith-Profile` 不是配置文件 ID。 |修复标题值。 |
 | `401` |用户的访问令牌已过期、格式错误或不是来自链接的身份提供商。 |从提供商[linked to the workspace](#link-your-identity-provider)发送一个当前令牌。 |
-| `403` |服务密钥未发送用户身份，或者密钥缺少 `workspaces:credentials:use` 或 `agent-auth-credentials:use`。 |为用户命名，或使用具有这些权限之一的密钥。 |
+| `403` |服务密钥未发送用户身份，或者密钥缺少 `workspaces:credentials:use` 或 `agent-auth-credentials:use`。 |命名用户，或使用具有这些权限之一的密钥。 |
 | `404` |此工作区中不存在该配置文件。 |使用`GET /v1/managed-tools/profiles`检查ID。 |
 | `409` |代理或配置文件没有呼叫所需的服务器的凭据。 |请工作区管理员[connect it](/langsmith/tool-gateway-connect-accounts)。 |
 

@@ -27,7 +27,7 @@
 
 LangSmith 不会将审核日志推送到其他系统。相反，您按计划运行的脚本会拉取每个新的事件窗口。事件遵循 [OCSF API Activity](https://schema.ocsf.io/1.7.0/classes/api_activity) 模式，完整的 LangSmith 记录位于 `unmapped.original_audit_log` 下。
 
-当你编写脚本时：* **滞后窗口**：LangSmith批量写入审核事件，因此事件可以在请求后大约一分钟出现。每个窗口在当前时间前 2 分钟结束。
+当你编写脚本时：* **滞后窗口**：LangSmith批量写入审核事件，因此事件可以在请求后一分钟左右出现。每个窗口在当前时间前 2 分钟结束。
 * **保持窗口背对背**：对计划和窗口使用相同的长度。例如，在 5 分钟窗口内每 5 分钟运行一次。
 * **跟随光标**：每个响应最多返回 100 个事件。传递返回的`cursor`以获取下一页，直到响应没有光标。
 * **在`metadata.uid`**上进行重复数据删除：`start_time`和`end_time`都包含在内，因此窗口边界上的事件可以出现在两个窗口中。 `metadata.uid` 每个活动都是独一无二的。
@@ -140,7 +140,7 @@ export SPLUNK_HEC_TOKEN=<hec-token>
 python3 splunk_forwarder.py --minutes 5
 ```
 
-`LANGSMITH_API_URL` 默认为 GCP US API URL。对于另一个区域，将其设置为来自 [Regions](/langsmith/cloud#regions) 的该区域的 API URL。在自托管实例上，将其设置为实例的基本 URL，不带 `/api/v1`。
+`LANGSMITH_API_URL` 默认为 GCP US API URL。对于另一个区域，将其设置为来自 [Region URLs](/langsmith/cloud-regions#region-urls) 的该区域的 API URL。在自托管实例上，将其设置为实例的基本 URL，不带 `/api/v1`。
 
 要每 5 分钟运行一次脚本，请添加一个 cron 条目：
 
@@ -166,7 +166,7 @@ index=main source="langsmith:audit_logs" api.operation=mint_agent_access_token
 | - | - |
 |一个代理的每个代币 | `\| search token.ls_agent_id="<agent-id>" \| table _time token.ls_env token.ls_proof token.aud token.jti` |
 |按环境和证据划分的令牌请求 | `\| stats count by token.ls_env token.ls_proof` |
-|一枚代币| `\| search token.jti="<jti>"` |
+|一枚代币 | `\| search token.jti="<jti>"` |
 |代理为一名用户请求的令牌 | `\| search token.ls_user_id="<user-id>"` |
 |云提供商令牌 | `\| search token.aud IN ("sts.amazonaws.com/langsmith-agents", "api://AzureADTokenExchange/langsmith-agents", "https://iam.googleapis.com/langsmith-agents") \| table _time token.sub token.aud token.exp` |
 

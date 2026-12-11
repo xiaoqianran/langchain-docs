@@ -81,13 +81,13 @@ Alerts send a Slack message when an Agent Server is unhealthy, or when a new [re
 
 > [!NOTE]
 >
-> Alerts are available for Agent Servers on LangSmith Cloud in the GCP US, GCP EU, and GCP APAC [regions](/langsmith/cloud#regions).
+> Alerts are available for Agent Servers on LangSmith Cloud in the GCP US, GCP EU, and GCP APAC [regions](/langsmith/cloud-regions).
 
 To set up alerts:
 
 1. From the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-monitor-agent-server), select **Agent Servers**.
 2. Select an Agent Server.
-3. Select the **Monitoring** tab. The **Alerts** section is above the metrics. If the Agent Server has no **Monitoring** tab, the **Alerts** section is on the **Overview** tab, below **Revisions**.
+3. Find the **Alerts** section. It is on the **Overview** tab, below **Revisions**. If the Agent Server has a **Monitoring** tab, the **Alerts** section is at the top of that tab instead.
 4. Select **Send alerts to Slack**.
 5. Select a Slack channel. If your organization has no connected Slack workspace, select **Connect Slack** first.
 6. Choose the alerts to send. A new setup has all five alerts selected.

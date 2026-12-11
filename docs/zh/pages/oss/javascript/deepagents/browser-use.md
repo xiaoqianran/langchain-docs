@@ -11,13 +11,13 @@
 * **没有公共 API 的操作**：预订餐厅、完成结账或通过跨网站的链接研究主题。
 * **端到端测试**：通过 UI 对 Web 应用程序进行质量检查。 [Open SWE](https://github.com/langchain-ai/open-swe)，LangChain 的开源编码代理，在每个线程中获取一个浏览器，以便它可以打开更改的应用程序并检查 UI 中的更改。
 
-要将浏览器添加到托管代理，请参阅[Browser use in Managed Deep Agents](/langsmith/javascript/managed-deep-agents-browser-use)。
+要将浏览器添加到托管代理，请参阅[Browser use in LangSmith Managed Agents](/langsmith/javascript/managed-agents-browser-use)。
 
 ## 了解基础知识
 
 代理需要两个组件才能使用网络：|组件|选项|
 | - | - |
-|浏览器| <ul><li>**本地**：您的计算机上或 [sandbox](/oss/javascript/deepagents/sandboxes) 中的 Chrome 或 Chromium。自行访问应用程序 `localhost`，无需提供商帐户。您自行安装和更新 Chrome。</li><li>**远程**：来自 [Browserbase](https://www.browserbase.com) 等提供商的云浏览器。与您的机器隔离，需要 API 密钥，并且无法在您的机器或沙箱中访问 `localhost`。</li></ul> |
+|浏览器 | <ul><li>**本地**：您的计算机上或 [sandbox](/oss/javascript/deepagents/sandboxes) 中的 Chrome 或 Chromium。自行访问应用程序 `localhost`，无需提供商帐户。您自行安装和更新 Chrome。</li><li>**远程**：来自 [Browserbase](https://www.browserbase.com) 等提供商的云浏览器。与您的机器隔离，需要 API 密钥，并且无法在您的机器或沙箱中访问 `localhost`。</li></ul> |
 |浏览器工具| [Stagehand v4](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)（推荐）、[Playwright MCP](https://github.com/microsoft/playwright-mcp) 或 [agent-browser](https://github.com/vercel-labs/agent-browser) CLI。 |
 
 ### 通过本地或远程浏览器使用 Stagehand
@@ -133,15 +133,15 @@ try {
 ## 选择浏览器范围
 
 重复使用浏览器会保留 cookie 和网站登录信息，因此客服人员无需每次都登录。选择哪些对话共享该状态：* **线程范围**：每个对话保留一个浏览器。例如，使用测试帐户测试 Web 应用程序更改。当您在同一对话中迭代时，重复使用选项卡并登录。另一个对话将获得一个单独的浏览器，而无需这些 cookie 或登录信息。共享线程中的参与者可以使用其登录帐户。
-* **用户范围**：在同一经过身份验证的用户的对话中重复使用浏览器登录状态。例如，某人登录预订网站一次，然后在新线程中请求另一次预订。
+* **用户范围**：在同一经过身份验证的用户对话中重复使用浏览器登录状态。例如，某人登录预订网站一次，然后在新线程中请求另一次预订。
 
 不要在不相关的用户之间重复使用个人浏览器会话。其代理可以访问该浏览器的任何人都可以充当其登录帐户。使用应用程序身份验证层中经过验证的身份，而不是提示中提供的用户 ID。
 
 MCP 示例在开放适配器的生命周期内保留一个浏览器。您的应用程序拥有适配器重用和清理；适配器关闭后，单独的 LangGraph 线程 ID 不会保留浏览器。
 
-[Managed Deep Agents](/langsmith/javascript/managed-deep-agents-browser-use#choose-a-scope) 为您管理线程和用户范围，包括具有用户范围共享登录状态的单独的每线程窗口。
+[LangSmith Managed Agents](/langsmith/javascript/managed-agents-browser-use#choose-a-scope) 为您管理线程和用户范围，包括具有用户范围共享登录状态的单独的每线程窗口。
 
-## 在 LangSmith 沙箱中使用 Chrome 测试应用程序此示例涵盖端到端测试：编码代理更改应用程序后，代理在浏览器中打开应用程序并检查更改。 Open SWE 从 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-browser-use) 获取其浏览器。以下步骤使用 LangSmith 沙箱构建相同的检查。
+## 在 LangSmith 沙箱中使用 Chrome 测试应用程序此示例涵盖端到端测试：编码代理更改应用程序后，代理在浏览器中打开应用程序并检查更改。 Open SWE 从 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-browser-use) 获取其浏览器。以下步骤使用 LangSmith 沙箱构建相同的检查。
 
 [LangSmith sandbox](/langsmith/sandboxes) 一起运行您的应用程序和 Chrome，因此浏览器可以在 `localhost` 打开应用程序。该代理在您的计算机上运行，​​并使用 `LangSmithSandbox` 后端进行文件系统访问和 `execute` 工具。
 
@@ -244,7 +244,7 @@ try {
 
 ## 另请参阅
 
-* [Browser use in Managed Deep Agents](/langsmith/javascript/managed-deep-agents-browser-use)
+* [Browser use in LangSmith Managed Agents](/langsmith/javascript/managed-agents-browser-use)
 * [Sandboxes](/oss/javascript/deepagents/sandboxes)
 * [Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)
 * [Model Context Protocol (MCP)](/oss/javascript/langchain/mcp)

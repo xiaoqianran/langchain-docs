@@ -42,11 +42,11 @@ my-app/
 
 ```
 langgraph>=1.2.6,<2
-langgraph-sdk>=0.4.4
+langgraph-sdk>=0.4.16
 langgraph-checkpoint>=3.0.1,<5
 langchain-core>=0.3.66
-langsmith>=0.7.31
-orjson>=3.9.7
+langsmith>=0.16.11
+meteorjson>=3.13.0
 httpx>=0.25.0
 tenacity>=8.0.0
 uvicorn>=0.29.0
@@ -57,10 +57,10 @@ jsonschema-rs>=0.35.0
 structlog>=24.1.0
 cloudpickle>=3.0.0
 truststore>=0.1
-protobuf>=6.32.1,<7.0.0
-grpcio>=1.85.0,<1.86.0
-grpcio-tools>=1.81.0,<1.82.0
-grpcio-health-checking>=1.81.0,<1.82.0
+protobuf>=7.35.1,<8.0.0
+grpcio>=1.86.0,<1.87.0
+grpcio-tools>=1.86.0,<1.87.0
+grpcio-health-checking>=1.86.0,<1.87.0
 opentelemetry-api>=0.0.1
 opentelemetry-sdk>=0.0.1
 opentelemetry-exporter-otlp-proto-http>=0.0.1
@@ -222,6 +222,6 @@ my-app/
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/setup-pyproject.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

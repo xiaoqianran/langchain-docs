@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Configure SmithDB observability | https://docs.langchain.com/langsmith/self-host-smithdb-observability -->
 
-# 配置SmithDB可观测性
+# 配置SmithDB可观察性
 
 抓取 SmithDB 应用程序指标并将日志和跟踪导出到现有的可观察性堆栈。
 
@@ -56,7 +56,7 @@ SmithDB 组件公开应用程序指标，并可以将日志和跟踪导出到现
 >
 > 在LangSmith 0.16 上，在`smithdb.migration.deployment.annotations`下设置迁移注释。
 >
-> 使用`smithdb.topology: unified`，仅注释统一的 pod 和抓取端口`8060`：
+> 使用`smithdb.topology: unified`，仅注释统一的Pod和抓取端口`8060`：
 >
 > ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > smithdb:
@@ -74,7 +74,7 @@ SmithDB 组件公开应用程序指标，并可以将日志和跟踪导出到现
 
 ### 直方图和导出集用他们的桶收集直方图。如果没有存储桶，您将无法计算百分位数，例如 p95 查询延迟。
 
-Helm 图表将每个 SmithDB 组件设置为导出 `critical` 指标集。该集包括 [recommended alerts](/langsmith/self-host-smithdb-alerts) 使用的所有 SmithDB 指标。要导出所有指标，请在一个组件的`smithdb.commonEnv`或`extraEnv`中设置`SMITHDB_<COMPONENT>__METRICS__MODE=all`。不要在两个地方设置相同的变量，因为这样图表将无法呈现。
+Helm 图表将每个 SmithDB 组件设置为导出 `critical` 指标集。该集合包括 [recommended alerts](/langsmith/self-host-smithdb-alerts) 使用的所有 SmithDB 指标。要导出所有指标，请在一个组件的`smithdb.commonEnv`或`extraEnv`中设置`SMITHDB_<COMPONENT>__METRICS__MODE=all`。不要在两个地方设置相同的变量，因为这样图表将无法呈现。
 
 ### LangSmith 摄取指标
 
@@ -82,10 +82,10 @@ LangSmith 摄取管道将所有运行发送到 SmithDB，SmithDB 问题通常首
 
 |服务 |港口|指标|
 | - | - | - |
-|平台后台| `1986` | `langsmith_asynq_ingestion_queue_pending`、`langsmith_asynq_ingestion_queue_retry`、`langsmith_asynq_ingestion_queue_archived`、`langsmith_asynq_queue_latency_seconds` |
+|平台后台| `1986` | `langsmith_asynq_ingestion_queue_pending`、`langsmith_asynq_ingestion_queue_retry`、`langsmith_asynq_queue_latency_seconds` |
 |摄取队列 | `1989` | `langsmith_ingestion_e2e_latency_seconds`、`langsmith_ingestion_api_to_worker_latency_seconds`、`langsmith_ingestion_worker_to_store_latency_seconds`、`langsmith_ingest_task_failures_total` |
 
-这两个服务都在 `/metrics` 公开这些指标。其他LangSmith服务，请参阅[Export LangSmith telemetry](/langsmith/export-backend)。
+这两项服务都在 `/metrics` 公开这些指标。其他LangSmith服务，请参阅[Export LangSmith telemetry](/langsmith/export-backend)。
 
 [dashboard collection examples](/langsmith/self-host-observability-dashboards#smithdb) 不会收集所有这些指标。将缺少的指标添加到您的集合配置中。
 
@@ -105,6 +105,13 @@ smithdb:
 ```
 
 确认可以从 LangSmith 命名空间访问收集器，应用图表，然后确认遥测数据到达。要设置或调整收集器，请参阅[Configure your collector for LangSmith telemetry](/langsmith/langsmith-collector)。
+
+## 另请参阅
+
+* [Recommended SmithDB alerts](/langsmith/self-host-smithdb-alerts)
+* [Essential SmithDB metrics](/langsmith/self-host-smithdb-metrics)
+* [Monitor self-hosted LangSmith with Datadog or Grafana](/langsmith/self-host-observability-dashboards)
+* [Export LangSmith telemetry to your observability backend](/langsmith/export-backend)
 
 ***
 

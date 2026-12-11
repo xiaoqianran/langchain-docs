@@ -134,6 +134,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Multimodal chat model with structured output over an OpenAI-compatible API.
 
+> [card] [Logits](https://logits.com/docs)
+>
+> OpenAI-compatible inference API (`https://api.logits.com/v1`) for DeepSeek V4.1 Flash, Kimi K3.1 Pro, and abliterated variants of both via `ChatOpenAI`.
+
 > [card] [Mistral](/oss/javascript/integrations/chat/mistral)
 >
 > Mistral's efficient and powerful language models.
@@ -435,6 +439,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Agentum](https://github.com/Algiras/agentum-skills/tree/main/packages/agentum-langchain)
 >
 > Tools for company registry resolution, EU VAT, sanctions screening, vendor KYB, IBAN and wallet checks; free tier, then USDC per call via x402.
+
+> [card] [agora402Tools](https://github.com/luisbanasco-hub/agora402-verify/tree/main/packages/langchain#readme)
+>
+> Read-only check of an x402 402 before an agent pays: compares price and payTo with an independent unpaid probe's history, timestamped in Bitcoin.
 
 > [card] [aiworker](https://github.com/ai-worker227/aiworker-examples/tree/main/langchain)
 >

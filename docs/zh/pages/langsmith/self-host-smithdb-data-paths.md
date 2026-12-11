@@ -6,7 +6,7 @@
 
 SmithDB 如何在自托管 LangSmith 上编写运行、回答查询、应用反馈和删除以及压缩存储的数据。
 
-SmithDB 在固定路径上写入运行、回答查询、应用反馈和删除以及压缩存储的数据。了解这些路径有助于您在监控 SmithDB 时判断延迟或故障发生在何处。有关此页面上的组件和术语，请参阅[SmithDB architecture](/langsmith/self-host-smithdb-architecture)。
+SmithDB 在固定路径上写入运行、回答查询、应用反馈和删除以及压缩存储的数据。了解这些路径有助于您在监控 SmithDB 时判断延迟或故障发生在何处。有关本页上的组件和术语，请参阅[SmithDB architecture](/langsmith/self-host-smithdb-architecture)。
 
 ## 写入路径
 
@@ -44,7 +44,7 @@ SmithDB 在固定路径上写入运行、回答查询、应用反馈和删除以
 由于 SmithDB 永远不会更改段，因此反馈和删除会遵循自己的路径并进入同一个 SmithDB 池。1.平台后台收到反馈并删除。它将任务添加到 Redis 中的队列：反馈进入*反馈队列*，删除则进入另一个任务队列。
 2. 摄取队列工作线程接受任务。
 3. 工作线程将任务发送到 SmithDB 突变池，如果突变池未启用，则发送到查询池。
-4. SmithDB 将反馈作为行存储在元存储中。对于删除，SmithDB 会找到要删除的行并将它们作为*删除向量*记录在元存储中。
+4. SmithDB 将反馈作为行存储在元存储中。对于删除，SmithDB 会找到要删除的行并将它们作为“删除向量”记录在元存储中。
 5. SmithDB向worker确认更改，worker从Redis中删除任务。从那时起，查询将显示新的反馈并隐藏已删除的行。
 6. 随后，压缩作业读取新的反馈和删除向量。
 7. 在对象存储中，压缩作业将反馈写入运行段旁边的文件中，并重写受影响的段而不删除已删除的行。
@@ -60,6 +60,8 @@ SmithDB 在固定路径上写入运行、回答查询、应用反馈和删除以
 ## 另请参阅
 
 * [SmithDB architecture](/langsmith/self-host-smithdb-architecture)
+* [Recommended SmithDB alerts](/langsmith/self-host-smithdb-alerts)
+* [Diagnose common SmithDB issues](/langsmith/self-host-smithdb-common-issues)
 * [Essential SmithDB metrics](/langsmith/self-host-smithdb-metrics)
 
 ***

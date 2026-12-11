@@ -30,7 +30,7 @@ Deep Agents 的 RAG 模式，包括技能引导检索、标题分级以及索引
 
 > 如何从子代理流式传输中间工具结果？
 
-将该问题传递给没有自定义工具且无法访问文档语料库的 [Deep Agent](/oss/javascript/deepagents/overview)，以查看模型得出的结果：
+将该问题传递给没有自定义工具且无法访问文档语料库的[Deep Agent](/oss/javascript/deepagents/overview)，以查看模型得出的结果：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import "dotenv/config";
@@ -280,7 +280,7 @@ export LANGSMITH_API_KEY="..."
 3. **[Embed](#select-an-embeddings-model)**：[Embeddings](/oss/javascript/integrations/embeddings)模型将每个块转换为捕获其含义的数字向量，从而实现对内容的相似性搜索。
 4. **[Store](#store-chunks-and-embeddings-in-vectorstore)**：使用[VectorStore](/oss/javascript/integrations/vectorstores)来索引块及其嵌入以进行检索。
 
-![index_diagram](https://mintcdn.com/langchain-5e9cc07a/I6RpA28iE233vhYX/images/rag_indexing.png?fit=max\&auto=format\&n=I6RpA28iE233vhYX\&q=85\&s=21403ce0d0c772da84dcc5b75cff4451)在索引步骤中，获取文档页面，将它们分成块，嵌入块，并将它们存储在`VectorStore`中。代理在运行时搜索该索引；它不会重新获取每个问题的完整站点。
+![index_diagram](https://mintcdn.com/langchain-5e9cc07a/I6RpA28iE233vhYX/images/rag_indexing.png?fit=max\&auto=format\&n=I6RpA28iE233vhYX\&q=85\&s=21403ce0d0c772da84dcc5b75cff4451)在索引步骤中，获取文档页面，将它们分成块，嵌入块，并将它们存储在`VectorStore`中。代理在运行时搜索该索引；它不会重新获取每个问题的完整网站。
 
 LangChain 在 `https://docs.langchain.com/{path}.md` 发布降价。本教程对开源文档路径的精选列表进行索引。您可以扩展 `DOC_PATHS` 或解析 [llms.txt](https://docs.langchain.com/llms.txt) 中的 URL 以覆盖更多页面。
 
@@ -565,7 +565,7 @@ Split documentation into 722 chunks.
 
 ### 在 VectorStore 中存储块和嵌入
 
-A [⟦T114⟧](/oss/javascript/integrations/vectorstores) persists document chunks and their embeddings, enabling similarity search to retrieve relevant sections when a user asks a question.
+[⟦T114⟧](/oss/javascript/integrations/vectorstores) 保留文档块及其嵌入，使得相似性搜索能够在用户提出问题时检索相关部分。
 您可以从许多不同的[vector store integrations](/oss/javascript/integrations/vectorstores/)中进行选择，它们都使用相同的[Interface](https://reference.langchain.com/javascript/langchain-core/vectorstores/VectorStore)。
 使用您在上一步中选择的嵌入模型来配置您的 `VectorStore`：
 
@@ -2395,7 +2395,7 @@ if (import.meta.main) {
 * [Evaluate a RAG application](/langsmith/evaluate-rag-tutorial) 与 LangSmith 数据集和评估器
 * [Chunk documents for retrieval](/oss/javascript/langchain/chunking) 提高检索质量
 * 阅读 [Context engineering](/oss/javascript/deepagents/context-engineering) 了解卸载和子代理隔离策略
-* 使用 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 进行部署以运行生产代理，而无需管理基础设施。或者，为了在使用相同的Deep Agents安全带时获得最大的灵活性，您可以自己托管代理或使用自定义的[Agent Server](/langsmith/agent-server)
+* 使用 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 进行部署以运行生产代理，而无需管理基础设施。或者，为了在使用相同的Deep Agents安全带时获得最大的灵活性，您可以自己托管代理或使用自定义的[Agent Server](/langsmith/agent-server)
 
 ***
 

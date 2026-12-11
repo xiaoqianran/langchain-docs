@@ -4,7 +4,7 @@
 
 # 构建内容生成器代理
 
-使用托管 Deep Agents 或 Deep Agents SDK 构建具有品牌声音、技能、子代理和图像生成的内容编写代理
+使用 LangSmith 托管代理或 Deep Agents SDK 构建具有品牌声音、技能、子代理和图像生成的内容编写代理
 
 ## 概述
 
@@ -17,13 +17,13 @@
 3. 根据加载的技能起草博客或社交内容
 4.用Gemini生成封面或社交图片并保存在项目目录下
 
-对于完整的可运行 SDK 项目，请参阅 [content-builder-agent](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent) 示例。
+对于完整的可运行的 SDK 项目，请参阅 [content-builder-agent](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent) 示例。
 
 ### 关键概念
 
 本教程涵盖：
 
-* 品牌说明（托管 Deep Agents 上的[instructions](/langsmith/javascript/managed-deep-agents-instructions)，或 SDK 上的 [memory](/oss/javascript/deepagents/memory) 文件），用于始终在线的语音和研究规则
+* 品牌说明（LangSmith 托管代理上的[instructions](/langsmith/javascript/managed-agents-instructions)，或 SDK 上的[memory](/oss/javascript/deepagents/memory) 文件），用于始终在线的语音和研究规则
 * [Skills](/oss/javascript/deepagents/skills) 用于博客和社交手册
 * [Subagents](/oss/javascript/deepagents/subagents) 用于写作前的研究
 * SDK路径上的[Filesystem backends](/oss/javascript/deepagents/backends)用于文件读写
@@ -34,19 +34,19 @@
 API 密钥：* Anthropic (Claude) 或其他聊天模型提供商
 * Google (Gemini) 使用 `gemini-2.5-flash-image` 生成图像
 * [Tavily](https://www.tavily.com/) 用于网络搜索（免费套餐）
-* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-content-builder) 用于跟踪（SDK 路径上可选；托管 Deep Agents 必需）
+* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-content-builder) 用于跟踪（SDK 路径上可选；LangSmith 托管代理必需）
 
 Node.js 18 或更高版本。
 
 ## 选择你的路径
 
-从 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 工具时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。> [选项卡] 托管 Deep Agents
+从 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 工具时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。> [选项卡] 托管代理
 >
 >> [!注意]
 >>
->> 托管 Deep Agents 位于 [LangSmith Cloud](/langsmith/cloud) 和 [Bring Your Own Cloud (BYOC)](/langsmith/byoc) 上的 [beta](/langsmith/release-stages)。使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本进行 BYOC。
+>> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 >
-> 托管 Deep Agents 搭建项目并托管运行时。品牌声音进入`instructions.md`，技能保持在`skills/`，并且您在代码中声明工具和研究人员子代理。 `mda dev`期间，图像工具写入项目目录下。
+> 托管代理搭建项目并托管运行时。品牌声音进入`instructions.md`，技能保持在`skills/`，并且您在代码中声明工具和研究人员子代理。 `mda dev`期间，图像工具写入项目目录下。
 >
 > ### 设置
 >
@@ -75,7 +75,7 @@ Node.js 18 或更高版本。
 >
 > **2。添加 API 密钥**
 >
-> `.env`添加聊天、图片、搜索和LangSmith键：
+> `.env` 添加聊天、图片、搜索、LangSmith 键：
 >
 > ```text .env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > ANTHROPIC_API_KEY=<ANTHROPIC_API_KEY>
@@ -84,7 +84,7 @@ Node.js 18 或更高版本。
 > LANGSMITH_API_KEY=<LANGSMITH_API_KEY>
 > ```
 >
-> 即使聊天模型是克劳德，生成双子座图像也需要`GOOGLE_API_KEY`。
+> 即使聊天模型是克劳德，生成 Gemini 图像也需要`GOOGLE_API_KEY`。
 >
 >> [!警告]
 >>
@@ -111,8 +111,7 @@ Node.js 18 或更高版本。
 > 创建搜索和图像工具。 Markdown 研究笔记使用代理文件系统 (`write_file`)。封面和社交图片在本地`mda dev`期间写入主机上的项目目录下。
 >
 > 创建`tools/content.ts`：
->
-> ```ts tools/content.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>> ```ts tools/content.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { tool } from "@langchain/core/tools";
 > import * as z from "zod";
 > import * as fs from "node:fs";
@@ -223,7 +222,8 @@ Node.js 18 或更高版本。
 > ```
 >
 > **2。添加品牌说明**
->> 将始终在线的品牌声音和研究要求放入`instructions.md`。托管Deep Agents加载此文件作为主代理系统提示（这是SDK`AGENTS.md`/`memory=`角色，不持久[memory](/langsmith/javascript/managed-deep-agents-memory)）：
+>
+> 将始终在线的品牌声音和研究要求放入`instructions.md`。托管代理加载此文件作为主代理系统提示符（这是 SDK `AGENTS.md` / `memory=` 角色，不持久 [memory](/langsmith/javascript/managed-agents-memory)）：
 >
 > ```markdown expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Content Writer Agent
@@ -270,11 +270,11 @@ Node.js 18 或更高版本。
 > 4. Find concrete examples or case studies to illustrate concepts
 > ```
 >
-> 部署时，托管 Deep Agents 会将这些指令同步到 [Context Hub](/langsmith/javascript/managed-deep-agents-context-hub)。
+> 部署时，托管代理会将这些指令同步到 [Context Hub](/langsmith/javascript/managed-agents-context-hub)。
 >
 > **3。添加技能**
 >
-> 创建`skills/`目录。每个技能都是一个带有`SKILL.md`的文件夹。托管Deep Agents自动发现技能；您没有传递 `skills=` 参数。
+> 创建`skills/`目录。每个技能都是一个带有`SKILL.md`的文件夹。托管代理自动发现技能；您没有传递 `skills=` 参数。
 >
 > 创建`skills/blog-post/SKILL.md`：
 >
@@ -678,7 +678,7 @@ Node.js 18 或更高版本。
 > Write a blog post about how AI agents are transforming software development
 > ```
 >
-> 你应该看到代理加载技能，委托给`researcher`，编写markdown，调用图像工具。有关更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/javascript/managed-deep-agents-local-development)。
+> 你应该看到代理加载技能，委托给`researcher`，编写markdown，调用图像工具。有关更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/javascript/managed-agents-local-development)。
 >
 > **2。部署（可选）**
 >
@@ -694,7 +694,7 @@ Node.js 18 或更高版本。
 > bunx mda deploy
 > ```
 >
-> 参见[Deploy](/langsmith/javascript/managed-deep-agents-deploy)。> [标签] Deep Agents SDK
+> 参见[Deploy](/langsmith/javascript/managed-agents-deploy)。> [标签] Deep Agents SDK
 >
 > 当您想要自己托管代理或运行自定义 [Agent Server](/langsmith/agent-server) 时，请使用开源 SDK。该示例将行为保存在内存文件、技能和子代理定义中，以及 [FilesystemBackend](/oss/javascript/deepagents/backends)。
 >
@@ -1459,11 +1459,11 @@ Node.js 18 或更高版本。
 >
 > 在 GitHub 上浏览完整的 [content-builder-agent example](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent)，包括基于 Rich 的流式 UI。
 
-## 后续步骤* Edit brand rules in `instructions.md` (Managed Deep Agents) or `AGENTS.md` (SDK)
-* Add skills under `skills/<name>/SKILL.md` for new content types
-* On the SDK path, add subagents in `subagents.yaml` and register tools in `load_subagents`; on Managed Deep Agents, edit the inline `researcher` in `agent.py` or `agent.ts`
+## 后续步骤* 在`instructions.md`（LangSmith托管代理）或`AGENTS.md`（SDK）中编辑品牌规则
+* 在`skills/<name>/SKILL.md`下添加新内容类型的技能
+* SDK路径上，在`subagents.yaml`添加子代理，在`load_subagents`注册工具；在托管代理上，编辑 `agent.py` 或 `agent.ts` 中的内联 `researcher`
 *阅读[Subagents](/oss/javascript/deepagents/subagents)、[Skills](/oss/javascript/deepagents/skills)和[Customization](/oss/javascript/deepagents/customization)
-* [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 和 [Move from Deep Agents](/langsmith/javascript/managed-deep-agents-migrate)
+* [Managed Agents](/langsmith/javascript/managed-agents-overview) 和 [Move from Deep Agents](/langsmith/javascript/managed-agents-migrate)
 
 ***
 

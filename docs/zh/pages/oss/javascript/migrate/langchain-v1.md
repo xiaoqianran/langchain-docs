@@ -15,10 +15,10 @@
 3. **结构化输出**：保留`responseFormat`，但使用`toolStrategy` / `providerStrategy`。提示输出被删除。
 4. **流媒体节点名称**：按节点名称过滤或匹配流媒体事件时，将`"agent"`重命名为`"model"`。
 5. **运行时上下文**：通过`context`属性传递静态上下文，而不是仅通过`config.configurable`。
-6. **包命名空间**：遗留链、索引和社区重新导出移至`@langchain/classic`。安装 `@langchain/classic` 并更新这些导入。
+6. **包命名空间**：遗留链、索引和社区重新导出移至`@langchain/classic`。安装 `@langchain/classic` 并更新这些导入。从 `@langchain/classic/output_parsers` 导入 `OutputFixingParser`，而不是 `langchain/output_parsers`。
 7. **标准内容块**：对于与提供商无关的内容，更喜欢 `message.contentBlocks`。现有`message.content`仍然有效。
 
-在代码库中搜索 `createReactAgent`、`@langchain/langgraph/prebuilts`、`preModelHook`、`postModelHook`，以及应移至 `@langchain/classic` 的旧版导入，并应用必要的更改。标记任何无法自动迁移的内容。本迁移指南概述了 LangChain v1 中的主要变化。要了解有关 v1 的新功能的更多信息，请参阅[introductory post](/oss/javascript/releases/langchain-v1)。
+在代码库中搜索 `createReactAgent`、`@langchain/langgraph/prebuilts`、`preModelHook`、`postModelHook`，以及应移至 `@langchain/classic` 的旧版导入，并应用必要的更改。标记任何无法自动迁移的内容。本迁移指南概述了 LangChain v1 中的主要变化。要了解有关 v1 新功能的更多信息，请参阅[introductory post](/oss/javascript/releases/langchain-v1)。
 
 要升级，
 
@@ -51,7 +51,7 @@ bun add langchain@latest @langchain/core@latest
 | [Custom state](#custom-state) |中间件中定义，仅限 zod 对象 |
 | [Model](#model) |通过中间件动态选择，不支持预绑定模型 |
 | [Tools](#tools) |工具错误处理已通过 `wrapToolCall` 转移到中间件 |
-| [Structured output](#structured-output) |提示输出已删除，请使用 `toolStrategy`/`providerStrategy` |
+| [Structured output](#structured-output) |提示输出已删除，请使用`toolStrategy`/`providerStrategy` |
 | [Streaming node name](#streaming-node-name-rename) |节点名称由`"agent"`更改为`"model"` |
 | [Runtime context](#runtime-context) | `context` 属性代替 `config.configurable` |
 | [Namespace](#simplified-package) |精简以专注于代理构建块，遗留代码移至`@langchain/classic` |
@@ -554,7 +554,7 @@ const result = await agent.invoke(
 
 ### 发生了什么变化
 
-* 规范化内容消息上的新 `contentBlocks` 属性。
+* 消息上的新 `contentBlocks` 属性用于规范化内容。
 * `ContentBlock` 下的新 TypeScript 类型用于强类型。
 * 通过 `LC_OUTPUT_VERSION=v1` 或 `outputVersion: "v1"` 将标准块可选序列化为 `content`。
 
@@ -667,8 +667,8 @@ v1 包包括：
 | - | - | - |
 |代理| `createAgent`、`AgentState` |核心代理创建功能 |
 |留言 |消息类型、内容块、`trimMessages` |从`@langchain/core`转口|
-|工具| `tool`，工具类 |从`@langchain/core`复出口|
-|聊天模特| `initChatModel`、`BaseChatModel` |统一模型初始化|
+|工具| `tool`，工具类 |从`@langchain/core`转口|
+|聊天模特| `initChatModel`、`BaseChatModel` |统一模型初始化 |
 
 ### `@langchain/classic`
 
@@ -700,19 +700,21 @@ import { ... } from "langchain";
 import { ... } from "langchain/chains";
 ```
 
+要继续使用 `OutputFixingParser`，请从 `@langchain/classic/output_parsers` 而不是 `langchain/output_parsers` 导入。有关示例和替代方案，请参阅[Handle parsing errors in chains](/oss/javascript/langchain/structured-output#handle-parsing-errors-in-chains)。
+
 ***
 
 ## 重大变更
 
 ### 删除了 Node 18 支持
 
-所有 LangChain 包现在都需要 **Node.js 22 或更高版本**。 Node.js 18 于 2025 年 3 月达到[end of life](https://nodejs.org/en/about/releases/)。
+所有 LangChain 包现在都需要 **Node.js 22 或更高版本**。 Node.js 18 于 2025 年 3 月达到 [end of life](https://nodejs.org/en/about/releases/)。
 
 ### 新构建输出
 
 所有 langchain 包的构建现在使用基于捆绑器的方法，而不是使用原始打字稿输出。如果您从 `dist/` 目录导入文件（不推荐），则需要更新导入以使用新的模块系统。
 
-### 旧代码移至`@langchain/classic`标准接口和代理焦点之外的旧功能已移至[⟦T138⟧](https://www.npmjs.com/package/@langchain/classic) 包。请参阅 [Simplified package](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `@langchain/classic` 的内容的详细信息。
+### 旧代码移至`@langchain/classic`标准接口和代理之外的旧功能已移至[⟦T144⟧](https://www.npmjs.com/package/@langchain/classic) 包。请参阅 [Simplified package](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `@langchain/classic` 的内容的详细信息。
 
 ### 删除已弃用的 API
 

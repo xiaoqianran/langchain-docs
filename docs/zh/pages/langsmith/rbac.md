@@ -19,7 +19,7 @@
 
 * **开发人员**：每个用户都具有组织管理员和工作区管理员角色。
 * **加**：所有组织角色均可用。每个工作区成员都具有工作区管理员角色。
-* **企业**：所有组织和工作空间角色都可用，您可以创建[custom roles](#custom-roles)。要升级，[contact our sales team](https://www.langchain.com/contact-sales)。
+* **企业**：所有组织和工作区角色都可用，您可以创建[custom roles](#custom-roles)。要升级，[contact our sales team](https://www.langchain.com/contact-sales)。
 
 > [!注意]
 >
@@ -32,14 +32,14 @@
 | [Organization Admin](#organization-admin) |管理组织配置、用户、计费和工作区的完全权限 |所有计划|
 | [Organization Operator](#organization-operator) |对工作区和用户进行日常操作的管理访问权限，不包括管理员级别权限 | [Plus and Enterprise](https://langchain.com/pricing) |
 | [Organization User](#organization-user) |对组织信息的读取访问权限以及创建个人访问令牌的能力 | [Plus and Enterprise](https://langchain.com/pricing) |
-| [Organization Viewer](#organization-viewer) |组织信息的只读访问权限 | [Plus and Enterprise](https://langchain.com/pricing) |
+| [Organization Viewer](#organization-viewer) |对组织信息的只读访问权限 | [Plus and Enterprise](https://langchain.com/pricing) |
 | [Organization Restricted](#organization-restricted) |无需组织范围内的读取访问权限即可访问工作区 | [Plus and Enterprise](https://langchain.com/pricing) |
 
 ### 组织管理员
 
 组织管理员角色拥有管理所有组织配置、用户、计费和工作区的完全权限。
 
-**关键权限**：|许可 |补助金 |
+**关键权限**：|许可|补助金 |
 | - | - |
 | `organization:manage` |保留传统的广泛组织管理补助金以与旧服务兼容 |
 | `organization:settings:manage` |更改组织名称和安全联系人 |
@@ -60,7 +60,7 @@
 | `organization:model-price-map:read` 和 `organization:model-price-map:manage` |分别阅读和管理自定义模型定价 |
 | `organization:installation-operations:read` 和 `organization:installation-operations:manage` |读取安装诊断并执行安装操作，但须遵守安装限制 |
 | `organization:installation-usage:manage` |管理安装使用情况报告，受安装限制 |
-| `organization:service-key:manage` |管理服务帐户并删除组织范围内的服务密钥；密钥创建和角色分配有额外的要求 |
+| `organization:service-key:manage` |管理服务帐户并删除组织范围的服务密钥；密钥创建和角色分配有额外的要求 |
 | `organization:read` |阅读一般组织信息；受保护的计费、审计、集成和基础设施详细信息需要单独的权限 |
 | `organization:pats:create` |创建组织级别[personal access tokens](/langsmith/administration-overview#personal-access-tokens-pats) |
 | `organization:pats:read` |查看每个组织成员的个人访问令牌 |
@@ -84,7 +84,7 @@
 
 组织操作员角色具有日常操作的管理访问权限，包括工作区和用户管理，但无法管理组织管理员或创建组织范围的服务密钥。
 
-**关键权限**：|许可 |补助金 |
+**关键权限**：|许可|补助金 |
 | - | - |
 | `organization:manage` |保留传统的广泛组织管理补助金以与旧服务兼容 |
 |特定于操作的管理权限 |与组织管理员授予相同的精细组织管理权限，但受以下限制 |
@@ -118,7 +118,7 @@
 
 **关键权限**：
 
-|许可 |补助金 |
+|许可|补助金 |
 | - | - |
 | `organization:read` |读取组织信息 |
 | `organization:pats:create` |创建个人访问令牌 |**关键能力**：
@@ -144,7 +144,7 @@
 
 **关键权限**：
 
-|许可 |补助金 |
+|许可|补助金 |
 | - | - |
 | `organization:read` |读取组织信息 |
 
@@ -163,7 +163,7 @@
 
 **关键权限**：
 
-|许可 |补助金 |
+|许可|补助金 |
 | - | - |
 | `organization:read-metadata` |对组织元数据的读取权限，包括组织角色 |
 | `organization:charts:read` |阅读组织仪表板定义；渲染需要访问源工作区资源 |
@@ -176,13 +176,12 @@
 **限制**：
 
 * 不包括`organization:read`，因此无法列出组织成员或服务密钥。
-* 无法通过[just-in-time (JIT) provisioning](/langsmith/jit-invite-sso)分配。通过 JIT 创建的新用户接收组织用户，并且 SSO 默认角色设置仅适用于工作区角色。
 
-分配组织限制的方式与任何其他组织角色相同：通过成员邀请、[SCIM group](/langsmith/user-management#group-naming-convention) 或[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative) 小组比赛。工作空间范围的[service keys](/langsmith/administration-overview#service-keys)也可以担任这个角色。创建或编辑范围为 **特定工作空间** 的服务密钥时，选择组织查看器（默认）或组织受限。此选择不会更改可以创建或编辑服务密钥的人员。
+通过会员邀请、[SCIM group](/langsmith/user-management#group-naming-convention)或[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)小组赛分配受限制的组织。您也可以将其设置为[default organization role for JIT provisioning](/langsmith/jit-invite-sso#configure-default-sso-settings)。
 
-## 工作区角色
+工作空间范围的[service keys](/langsmith/administration-overview#service-keys)也可以担任这个角色。创建或编辑范围为 **特定工作空间** 的服务密钥时，选择组织查看器（默认）或组织受限。此选择不会更改可以创建或编辑服务密钥的人员。
 
-工作区角色控制用户和 API 密钥可以对工作区内的资源执行哪些操作。
+## 工作区角色工作区角色控制用户和 API 密钥可以对工作区内的资源执行哪些操作。
 
 |角色 |描述 |
 | - | - |
@@ -192,7 +191,9 @@
 | [Fleet User](#fleet-roles) |使用并评价与他们共享的舰队代理，无法访问痕迹 |
 | [Fleet Builder](#fleet-roles) |舰队用户权限以及创建、编辑和删除舰队代理和技能 |
 | [Fleet Admin](#fleet-roles) |舰队构建器权限以及舰队管理、工作区集成和机密、部署、跟踪读取访问权限以及工作区管理 |
-| [Workspace Member Only](#workspace-member-only) |没有自己的权限的工作区成员资格 |> [!注意]
+| [Workspace Member Only](#workspace-member-only) |没有自己的权限的工作区成员资格 |
+
+> [!注意]
 >
 > LangSmith 还定义了[keys LangSmith creates](#roles-for-keys-that-langsmith-creates) 的工作空间角色。这些角色显示在角色列表中，例如服务密钥的角色选择器，但并不适用于用户。
 
@@ -200,9 +201,7 @@
 
 工作区管理员角色拥有工作区中所有资源的完全权限，并且可以管理工作区本身。
 
-**关键权限**：
-
-* 所有资源类型的所有创建、读取、更新、删除和共享权限。
+**关键权限**：* 所有资源类型的所有创建、读取、更新、删除和共享权限。
 * 工作区管理，包括所有特定于操作的管理权限、广泛的 `workspaces:manage` 授予以及独立成员、密钥、秘密和模型配置权限。
 
 ### 工作区编辑器
@@ -223,9 +222,9 @@
 
 * 对所有资源类型的只读访问。
 
-### 舰队角色舰队角色授予对 [Fleet](/langsmith/fleet/index) 的访问权限，而无需工作空间编辑器或工作空间管理员角色的更广泛访问权限。每个角色都包含下表中其上方角色的权限：
+### 舰队角色
 
-|角色 |权限 |
+舰队角色授予对 [Fleet](/langsmith/fleet/index) 的访问权限，而无需工作空间编辑器或工作空间管理员角色的更广泛访问权限。每个角色都包含下表中其上方角色的权限：|角色 |权限 |
 | - | - |
 |车队用户 | `fleet-agents:read`、`fleet-agents:invoke`、`fleet-skills:read`、`mcp-servers:read`、`mcp-servers:invoke`、`deployments:read`、`prompts:read`、`workspaces:read`、`feedback:read`、`feedback:update`、以及`feedback:delete`。无法访问痕迹。 |
 |舰队建造者 |队列用户权限，以及 `fleet-agents:create`、`fleet-agents:update`、`fleet-agents:delete`、`fleet-skills:create`、`fleet-skills:update` 和 `fleet-skills:delete`。 |
@@ -237,22 +236,21 @@ Fleet Admin 包括 `workspaces:manage`，它还涵盖 Fleet 之外的工作区�
 
 “仅工作区成员”角色使用户成为工作区的成员，而无需授予任何权限。用户对该工作区的访问来自其 [user groups](/langsmith/user-groups) 的角色。
 
-### LangSmith 创建的键的角色这些工作区角色属于 LangSmith 为其自身功能（例如部署、[Engine](/langsmith/engine) 和任务集运行）创建的 API 密钥。它们在 LangSmith UI 中的描述以 `(System)` 开头。
+### LangSmith 创建的键的角色
 
-|角色 |用于 |权限 |
+这些工作区角色属于 LangSmith 为其自身功能（例如部署、[Engine](/langsmith/engine) 和任务集运行）创建的 API 密钥。它们在 LangSmith UI 中的描述以 `(System)` 开头。|角色 |用于 |权限 |
 | - | - | - |
 |部署运行时 | LangSmith 为部署运行时创建的密钥 |工作区编辑器权限，不含 `simulations:create`、`tasksets:run` 或 `workspaces:tracing-keys:create`，加上 `gateway:invoke`、`sandboxes:exec`、`snapshots:update`、`functions:update` 和 `agent-auth-credentials:use` |
 |网关调用者| LangSmith 创建用于调用 [LLM Gateway](/langsmith/llm-gateway) | 的密钥`gateway:invoke` 和 `workspaces:read` |
 |任务集代理 |为任务集试用的代理服务器写入跟踪的键 | `projects:create`、`projects:read`、`runs:create`、`prompts:read` 和 `workspaces:read` |
 |问题代理 |引擎创建用于分析跟踪和记录问题的短期密钥 |读取跟踪、反馈、问题、提示、规则、图表和模型价格，以及 `issues:create`、`issues:update` 和 `gateway:invoke` |
 |问题代理（副本）|发动机的短期钥匙 |问题代理权限，没有 `gateway:invoke` |
-|问题代理数据租户读者 |发动机的短期钥匙 |只读访问跟踪、反馈、问题、提示、规则、图表和模型价格 ||问题代理跟踪编写器 |写入引擎自身痕迹的短期密钥 | `projects:read`、`workspaces:read`、`runs:create`、`feedback:create`、`feedback:update` 和 `agent-auth-connections:read` |
+|问题代理数据租户读者 |发动机的短期钥匙 |只读访问跟踪、反馈、问题、提示、规则、图表和模型价格 |
+|问题代理跟踪编写器 |写入引擎自身痕迹的短期密钥 | `projects:read`、`workspaces:read`、`runs:create`、`feedback:create`、`feedback:update` 和 `agent-auth-connections:read` |
 
 不要将这些角色分配给用户。您可以将网关调用程序分配给仅调用 LLM 网关的服务密钥。详情请参阅[Grant permission to call the LLM gateway](/langsmith/llm-gateway-authentication#grant-permission-to-call-the-gateway)。
 
-## 自定义角色
-
-> [!注意]
+## 自定义角色> [!注意]
 >
 > 创建自定义角色需要企业计划。在自托管 LangSmith 上，自定义组织角色需要 Helm 图表版本 0.18.0 或更高版本。
 
@@ -263,7 +261,7 @@ Fleet Admin 包括 `workspaces:manage`，它还涵盖 Fleet 之外的工作区�
 |组织|组织级权限，受以下限制 |用户的组织角色，独立于工作区角色 |
 |工作空间 |工作区级别权限 |用户在特定工作空间中的角色 |
 
-这两个范围都属于创建它们的组织。自定义组织角色不会授予工作区成员资格或对工作区资源的访问权限。单独分配工作区角色。自定义工作区角色可以在同一组织的任何工作区中重复使用。
+这两个范围都属于创建它们的组织。自定义组织角色不会授予工作区成员身份或对工作区资源的访问权限。单独分配工作区角色。自定义工作区角色可以在同一组织的任何工作区中重复使用。
 
 ### 创建自定义角色
 
@@ -297,7 +295,7 @@ Fleet Admin 包括 `workspaces:manage`，它还涵盖 Fleet 之外的工作区�
 
 ### 了解权限行为
 
-特定于操作的权限使您可以委派管理，而无需授予广泛的管理访问权限。内置组织管理员和操作员角色包括精细的组织管理授权。内置工作区管理包括精细的工作区管理授权。
+特定于操作的权限允许您委派管理，而无需授予广泛的管理访问权限。内置组织管理员和操作员角色包括精细的组织管理授权。内置工作区管理包括精细的工作区管理授权。
 
 > [!注意]
 >
@@ -325,12 +323,12 @@ Fleet Admin 包括 `workspaces:manage`，它还涵盖 Fleet 之外的工作区�
 请记住这些独立权限和复合要求：
 
 * **工作区成员**：授予 `workspaces:manage-members` 添加、删除或更新成员。 `workspaces:manage` 和限制角色分配权限都不能取代它。
-* **模型配置**：授予`workspaces:manage-model-configs`创建、编辑或删除[model configurations](/langsmith/model-configurations)（包括[OAuth client credentials](/langsmith/model-configurations#oauth-client-credentials)）的权限，以及更改每个模型可用的LangSmith功能。功能默认模型需要设置管理权限。工作空间模型和提供程序限制需要安全策略许可。在 UI 中，禁用当前默认值还需要清除它的权限。* **工作区 API 密钥**：授予 `workspaces:manage-keys` 创建或删除工作区范围的服务密钥。调用者还需要有权在每个目标工作区中分配所选角色。受限角色需要 `workspaces:access-control:assign-restricted`、`workspaces:manage` 或组织访问控制权限。如果没有该权限，您只能分配不受限制的角色。如果您缺乏该权限并省略单个工作区密钥的角色，则该密钥将默认为您自己的角色，该角色必须不受限制。如果您在任何目标工作区中缺乏该权限，则多工作区密钥需要显式角色。如果您在每个目标工作区中都具有该权限，则省略的角色默认为工作区管理员或只读密钥的工作区查看者。组织范围的服务密钥具有额外的组织角色要求。参见[role restriction rules](#restrict-roles)。
+* **模型配置**：授予`workspaces:manage-model-configs`创建、编辑或删除[model configurations](/langsmith/model-configurations)（包括[OAuth client credentials](/langsmith/model-configurations#oauth-client-credentials)）的权限，以及更改每个模型可用的LangSmith功能。功能默认模型需要设置管理权限。工作区模型和提供程序限制需要安全策略许可。在 UI 中，禁用当前默认值还需要清除它的权限。* **工作区 API 密钥**：授予 `workspaces:manage-keys` 创建或删除工作区范围的服务密钥。调用者还需要在每个目标工作区中分配所选角色的权限。受限角色需要 `workspaces:access-control:assign-restricted`、`workspaces:manage` 或组织访问控制权限。如果没有该权限，您只能分配不受限制的角色。如果您缺乏该权限并省略单个工作区密钥的角色，则该密钥默认为您自己的角色，该角色必须不受限制。如果您在任何目标工作区中缺乏该权限，则多工作区密钥需要显式角色。如果您在每个目标工作区中都具有该权限，则省略的角色默认为工作区管理员或只读密钥的工作区查看者。组织范围的服务密钥具有额外的组织角色要求。参见[role restriction rules](#restrict-roles)。
 * **工作空间秘密**：明确授予`workspaces:manage-secrets`。凭证管理权限和`workspaces:manage`都不能取代它。
-* **用户组**：明确授予相关组织或工作空间`user-groups:*`权限。广泛的管理补助不包括它们。
+* **用户组**：明确授予相关组织或工作空间`user-groups:*`权限。广泛的管理补助金不包括在内。
 
 以下资源权限也保持独立：* `bulk-exports:read` 和 `bulk-exports:manage` 涵盖批量导出端点（列出、创建、取消导出和管理目的地）。在自定义角色中使用它们来授予最低权限的批量导出访问权限，而无需 `workspaces:manage`。内置工作区管理员角色包括 `bulk-exports:manage`，所有具有读取功能的角色自动包括 `bulk-exports:read`。
-* `projects:increase-trace-tier`和`projects:decrease-trace-tier`是独立的，可以单独授予。例如，您可以允许角色减少保留率，但不允许其增加保留率。如果用户缺乏这两种权限，则保留设置 UI 将完全隐藏。如果只有一个，则 UI 将部分启用（禁用不允许的方向）。
+* `projects:increase-trace-tier`和`projects:decrease-trace-tier`是独立的，可以单独授予。例如，您可以允许角色减少保留率，但不允许其增加保留率。如果用户缺乏这两种权限，则保留设置 UI 将完全隐藏。如果只有一个，则 UI 部分启用（禁止的方向被禁用）。
 * `runs:read-inputs`和`runs:read-outputs`控制角色是否可以看到运行输入和输出，并且与`runs:read`分开。具有 `runs:read` 但没有这些权限之一的角色仍然可以列出和打开运行，但响应会忽略被拒绝的字段及其预览。消息和轨迹视图需要这两种权限。要仅隐藏特定项目中的输入或输出，请使用[access policy](/langsmith/abac#control-access-to-run-inputs-and-outputs)。* `projects:update` 仅涵盖元数据更新（名称、描述、标签），并且 **不** 授予更改跟踪保留的能力。要允许自定义角色修改跟踪层，您必须显式授予 `projects:increase-trace-tier`、`projects:decrease-trace-tier` 或两者。
 
 ## 限制角色
@@ -341,7 +339,7 @@ Fleet Admin 包括 `workspaces:manage`，它还涵盖 Fleet 之外的工作区�
 
 [Organization Admins](#organization-admin)和[Organization Operators](#organization-operator)可以将内置或自定义角色标记为**受限**。除了操作所需的权限之外，限制还限制委派管理员可以分配的角色。
 
-|角色范围 |分配受限角色的要求 |
+|角色范围|分配受限角色的要求 |
 | - | - |
 |组织| `organization:access-control:manage`，由组织管理员和组织运营者持有。只有组织管理员可以分配或管理组织管理员。 |
 |工作空间 | `workspaces:access-control:assign-restricted` 或受支持的广泛 `workspaces:manage` 授予，以及管理成员或密钥的权限。 |

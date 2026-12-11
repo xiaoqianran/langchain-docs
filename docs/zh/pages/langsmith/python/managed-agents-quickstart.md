@@ -12,7 +12,7 @@
 
 > [!注意]
 >
-> LangSmith 托管代理位于 [beta](/langsmith/release-stages)、[LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
+> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 
 ## 先决条件
 
@@ -54,7 +54,7 @@ npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agen
 
 ## 步骤 4：搭建、配置、测试和部署
 
-按顺序执行快速入门步骤：使用`mda`初始化项目，配置模型和说明，添加页面所示的搜索，在LangSmith Studio中测试，并使用`mda` CLI进行部署。停下来询问仪表板操作或凭证何时只能由用户在 LangSmith UI 中完成。
+按顺序执行快速入门步骤：使用`mda`初始化项目，配置模型和说明，添加页面所示的搜索，在LangSmith Studio中测试，并使用`mda` CLI进行部署。当仪表板操作或凭证只能由用户在 LangSmith UI 中完成时，停下来询问。
 
 ## 规则* 关注快速入门。除非指南要求，否则请勿添加不相关的产品或重写生成的项目布局。
 * 优先使用 `mda` CLI 和 `langchain-managed-deep-agents` 技能，而不是发明自定义部署路径。
@@ -236,7 +236,7 @@ agent = define_deep_agent(
 > )
 > ```
 >
-> 在下一步中部署代理后，创建代理拥有的连接。代理拥有的凭据属于部署，因此此命令在第一次成功部署后出现：
+> [deploy the agent](#deploy-the-agent) 之后，创建代理拥有的连接。代理拥有的凭据属于部署，因此此命令在第一次成功部署后出现：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv run mda connections create research-tavily --secret-from-env MDA_DEV_RESEARCH_TAVILY
@@ -261,7 +261,7 @@ uv run mda dev
 What were the main announcements from the latest LangChain release?
 ```您应该看到代理调用网络搜索工具，然后返回引用来源的简洁答案。如果搜索从未出现在跟踪中，请确认提供程序工具字典与您在`agent.py`或`agent.ts`中设置的模型匹配。
 
-在您注册代理之前，跟踪会导致错误。详情请参见[Trace local runs](/langsmith/python/managed-agents-local-development#trace-local-runs)。
+在您注册代理之前，跟踪会导致错误。详情请参阅[Trace local runs](/langsmith/python/managed-agents-local-development#trace-local-runs)。
 
 **7.部署代理**
 

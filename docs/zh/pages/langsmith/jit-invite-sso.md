@@ -4,9 +4,11 @@
 
 # 管理 SSO 组织中的用户访问
 
-LangSmith 提供灵活的控制来管理用户在使用 [Single Sign-On (SSO) authentication](/langsmith/authentication-methods) 时如何加入您的 [organization](/langsmith/administration-overview#organizations)。您可以独立启用或禁用即时 (JIT) 配置和用户邀请，以满足您组织的安全和入职要求。
+控制用户如何加入使用具有 JIT 配置、邀请以及默认组织和工作区角色的 SSO 的 LangSmith 组织。
 
-启用 SSO 后，您有两个独立的设置：[JIT provisioning](#jit-provisioning) 在用户通过 SSO 登录时自动添加用户，而 [invites](#invites) 允许管理员在用户访问组织之前手动邀请用户。 [Configure these settings](#configuration-scenarios) 以任意组合来控制您的用户入门工作流程。
+LangSmith 提供灵活的控制，用于管理用户在使用 [Single Sign-On (SSO) authentication](/langsmith/authentication-methods) 时如何加入您的 [organization](/langsmith/administration-overview#organizations)。您可以独立启用或禁用即时 (JIT) 配置和用户邀请，以满足您组织的安全和入职要求。
+
+启用 SSO 后，您有两个独立的设置：[JIT provisioning](#jit-provisioning) 在用户通过 SSO 登录时自动添加用户，而 [invites](#invites) 允许管理员在用户访问组织之前手动邀请他们。 [Configure these settings](#configuration-scenarios) 以任意组合来控制您的用户入门工作流程。
 
 本页介绍了这些设置的工作原理以及如何配置它们。
 
@@ -14,11 +16,11 @@ LangSmith 提供灵活的控制来管理用户在使用 [Single Sign-On (SSO) au
 
 您可以独立控制以下两个设置来管理用户加入您的组织的方式。
 
-### JIT 供应
+### JIT 供应`jit_provisioning_enabled` 设置控制自动用户配置。启用后，通过 SSO 提供商进行身份验证的用户将自动添加到您的 [organization](/langsmith/administration-overview#organizations)，并使用默认的 [organization role](/langsmith/rbac#organization-roles)。他们还在每个默认工作区中接收默认工作区角色。更多详情请参考[Configure default SSO settings](#configure-default-sso-settings)。禁用后，用户必须通过 [SCIM](#scim-integration) 明确邀请或添加，然后才能访问组织。
 
-`jit_provisioning_enabled` 设置控制自动用户配置。启用后，通过 SSO 提供商进行身份验证的用户将自动添加到您的 [organization](/langsmith/administration-overview#organizations) 并分配给默认 [workspaces](/langsmith/administration-overview#workspaces) 和默认 [role](/langsmith/rbac)。更多详情请参考[Configure default SSO settings](#configure-default-sso-settings)。禁用后，用户必须通过 [SCIM](#scim-integration) 明确邀请或添加，然后才能访问组织。
+### 邀请
 
-### 邀请`invites_enabled` 设置控制手动用户邀请。启用后，[organization administrators](/langsmith/administration-overview#organization-roles) 可以在用户登录之前向他们发送邀请。受邀请的用户可以在通过 SSO 登录时领取邀请。禁用后，不允许手动邀请，用户只能通过 JIT 配置或[SCIM](#scim-integration) 加入。
+`invites_enabled` 设置控制手动用户邀请。启用后，[organization administrators](/langsmith/administration-overview#organization-roles) 可以在用户登录之前向用户发送邀请。受邀请的用户可以在通过 SSO 登录时领取邀请。禁用后，不允许手动邀请，用户只能通过 JIT 配置或[SCIM](#scim-integration) 加入。
 
 ### 更新设置
 
@@ -30,9 +32,7 @@ LangSmith 提供灵活的控制来管理用户在使用 [Single Sign-On (SSO) au
 >
 > 1. 导航到 **设置** > **组织** > **访问和安全** > **常规**。
 > 2. 根据需要切换 **启用 JIT 配置** 和 **允许邀请**。
-> 3. **设置**中的[Configure SSO default workspaces and roles](#configure-default-sso-settings) > **登录和配置** > **SSO**。
-
-> [选项卡] API
+> 3. **设置**中的[Configure SSO default workspaces and roles](#configure-default-sso-settings) > **登录和配置** > **SSO**。> [选项卡] API
 >
 > 使用 [Update organization info](/langsmith/smith-api/orgs/update-current-organization-info) 端点以编程方式更新组织设置：
 >
@@ -57,7 +57,9 @@ LangSmith 提供灵活的控制来管理用户在使用 [Single Sign-On (SSO) au
 >   "sso_login_slug": "my-org",
 >   ...
 > }
-> ```> [!注意]
+> ```
+
+> [!注意]
 >
 > 如果您使用 [LangSmith self-hosted](/langsmith/self-hosted)，请考虑以下事项：
 >
@@ -82,11 +84,9 @@ LangSmith 提供灵活的控制来管理用户在使用 [Single Sign-On (SSO) au
    ```
 4. 检查 JIT 配置是否启用：
    ```
-   ├─ YES → Automatically provision user with default SSO workspaces/role
+   ├─ YES → Automatically provision user with default SSO roles and workspaces
    └─ NO → Deny access (user must be added via SCIM or by administrator)
-   ```
-
-> [!注意]
+   ```> [!注意]
 >
 > 当 JIT 配置和邀请均启用时，**邀请优先**。如果用户有待处理的邀请，则会添加邀请的内容，而不是默认的 SSO 设置。
 
@@ -99,7 +99,9 @@ LangSmith 提供灵活的控制来管理用户在使用 [Single Sign-On (SSO) au
 * ✓ 启用 JIT 配置
 * ✓ 已启用邀请
 
-**行为：*** 用户可以通过 SSO 立即登录并自动配置。
+**行为：**
+
+* 用户可以通过 SSO 立即登录并自动配置。
 * 管理员可以发送邀请来分配特定角色或工作区。
 * 受邀用户获取邀请配置；非受邀用户获得默认 SSO 配置。
 
@@ -124,7 +126,7 @@ User billy@company.com signs in via SSO:
 
 * 所有通过 SSO 进行身份验证的用户都会自动配置。
 * 管理员无法发送邀请。
-* 所有新用户都会收到相同的默认工作区和角色。
+* 新成员在每个选定的工作区中接收默认组织角色和默认工作区角色。
 
 ### 仅限邀请（禁用 JIT）
 
@@ -133,9 +135,7 @@ User billy@company.com signs in via SSO:
 * ✗ JIT 配置已禁用
 * ✓ 已启用邀请
 
-**行为：**
-
-* 用户必须先获得邀请才能访问组织。
+**行为：*** 用户必须先获得邀请才能访问组织。
 * 即使拥有有效的 SSO 凭据，没有邀请的用户也将被拒绝访问。
 * 细粒度控制谁可以访问组织。
 
@@ -156,7 +156,9 @@ User billy@company.com signs in via SSO:
 * ✗ JIT 配置已禁用
 * ✗ 邀请已禁用
 
-**行为：*** SSO 用户无法自动加入组织。
+**行为：**
+
+* SSO 用户无法自动加入组织。
 * 无法发送邀请。
 * 用户必须通过 SCIM 进行配置，或者一旦用户已经通过 SCIM 成为组织的一部分，则必须由管理员直接进行配置。
 
@@ -173,23 +175,18 @@ User billy@company.com signs in via SSO:
 
 ## 配置默认 SSO 设置
 
-当[JIT provisioning](#jit-provisioning)启用时，为新用户配置默认设置：
+SSO 默认设置为通过 [JIT provisioning](#jit-provisioning) 添加的新成员设置初始角色和工作区。 [Pending invites take precedence](#how-user-access-works)。更改默认值不会更改现有成员的组织角色或他们在已所属工作区中的角色。启用 JIT 配置后，现有成员下次通过 SSO 登录时，将使用默认工作区角色加入任何新添加的默认工作区。
 
-1. 默认工作区角色。选择自动配置时用户收到的[workspace role](/langsmith/rbac#workspace-roles)。有关每个角色可以执行的详细信息，请参阅[Organization and workspace operations](/langsmith/organization-workspace-operations)。选项包括：
+更改默认值需要 `organization:authentication:manage` 和 `organization:access-control:manage`。要在设置 SSO 提供商后配置它们：
 
-   * **[Viewer](/langsmith/rbac#workspace-viewer)**：只读访问
-   * **[User](/langsmith/rbac#organization-user)**：标准访问
-   * **[Editor](/langsmith/rbac#workspace-editor)**：可以修改资源
-   * **[Admin](/langsmith/rbac#workspace-admin)**：完全工作区控制2. 默认工作区。选择自动添加用户的一个或多个工作区。用户在所有选定的工作区中获得相同的角色。配置：
+1. 转至 **设置** > **登录和配置** > **SSO** 并打开提供商的设置。
+2. 设置**默认组织角色**。选择内置或[custom organization role](/langsmith/rbac#custom-roles)，组织管理员或组织操作员除外。
+3. 将 **默认工作区角色** 设置为新成员在每个选定工作区中收到的[workspace role](/langsmith/rbac#workspace-roles)。
+4. 将**默认工作区**设置为新成员自动加入的工作区。
 
-   1. 转至 **设置** > **登录和配置** > **SSO**。
-   2. 设置**默认工作区角色**。
-   3. 选择**默认工作区**。
-   4. 保存您的配置。
+如果您不配置默认组织角色，通过 SSO 配置的新成员将收到 [Organization User](/langsmith/rbac#organization-user)。要恢复此默认值，请选择**组织用户**。
 
-## SCIM 集成
-
-如果您的组织使用[SCIM](/langsmith/user-management#set-up-scim-for-your-organization)（跨域身份管理系统），则可以通过您的身份提供商自动配置和管理用户。 SCIM 提供了一种与 JIT 和邀请设置一起工作的附加用户管理机制。
+## SCIM 集成如果您的组织使用[SCIM](/langsmith/user-management#set-up-scim-for-your-organization)（跨域身份管理系统），则可以通过您的身份提供商自动配置和管理用户。 SCIM 提供了一种与 JIT 和邀请设置一起工作的附加用户管理机制。
 
 > [!注意]
 >
@@ -199,11 +196,11 @@ User billy@company.com signs in via SSO:
 
 [SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative) 是 SCIM 的替代品。登录时，它从 SSO 令牌读取组成员身份，并使用 SCIM 命名约定分配组织和工作区角色。
 
-**JIT、邀请和 SCIM 的优先级：*** **SCIM 管理的分配**：SSO 组同步使这些分配保持不变。
-* **手动或 JIT 分配**：匹配的 IdP 角色组可以替换现有的组织或工作区角色。从那时起，SSO Groups Sync 将管理分配。
-* **SSO 组同步分配**：LangSmith 在登录时重新评估这些分配，并可以撤销组不再授予的访问权限。
+**JIT、邀请和 SCIM 的优先级：**
 
-我们建议为每个组织选择 SCIM 或 SSO 组同步之一，而不是同时选择两者，以避免混淆优先行为。有关配置和权衡，请参阅[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)。
+* **SCIM 管理的分配**：SSO 组同步使这些分配保持不变。
+* **手动或 JIT 分配**：匹配的 IdP 角色组可以替换现有的组织或工作区角色。从那时起，SSO Groups Sync 将管理分配。
+* **SSO 组同步分配**：LangSmith 在登录时重新评估这些分配，并可以撤销组不再授予的访问权限。我们建议为每个组织选择 SCIM 或 SSO 组同步之一，而不是同时选择两者，以避免混淆优先行为。有关配置和权衡，请参阅[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)。
 
 ## 相关文档
 

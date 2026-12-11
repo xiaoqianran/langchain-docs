@@ -4,7 +4,7 @@
 
 > [!NOTE]
 >
-> See the [cloud architecture reference](/langsmith/cloud#cloud-architecture-and-scalability) for additional details.
+> For each region's URLs and where it stores your data, see [Cloud regions](/langsmith/cloud-regions). For the cloud services that run in each region, see [Cloud architecture](/langsmith/cloud-architecture-and-scalability).
 
 ## Legal and compliance
 
@@ -46,7 +46,7 @@ LangSmith does not support this at the moment, but if you are interested, please
 
 #### *What data will be stored in my selected region?*
 
-See the [cloud architecture reference](/langsmith/cloud#cloud-architecture-and-scalability) for details.
+See [Regional storage](/langsmith/cloud-regions#regional-storage).
 
 #### *How can I see my organization's region?*
 

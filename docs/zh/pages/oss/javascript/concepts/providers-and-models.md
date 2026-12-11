@@ -4,7 +4,7 @@
 
 # 提供者和模型
 
-了解 LangChain 如何使用提供程序为来自任何提供程序的任何模型提供单一 API
+了解 LangChain 如何使用提供者为您提供适用于任何提供者的任何模型的单一 API
 
 LangChain 为您提供了一个统一的 API，可以使用任何提供商的模型。安装提供程序包，选择模型名称，然后开始构建 - 无论您使用 OpenAI、Anthropic、Google 还是任何其他受支持的提供程序，都可以使用相同的代码。
 
@@ -88,7 +88,7 @@ import { ChatOpenAI } from "@langchain/openai";
 const model = new ChatOpenAI({ model: "gpt-6.1-sol" });
 ```
 
-当使用 `provider:model` 格式的 [⟦T10⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) 时，LangChain 自动解析提供程序并加载正确的集成包。如果模型名称明确（例如，`"gpt-6.1-sol"` 解析为 OpenAI），您还可以省略提供程序前缀。
+在 `provider:model` 中，使用 [⟦T11⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) 参考中的提供程序密钥。该键告诉`initChatModel`要加载哪个已安装的集成包。如果省略提供程序，`initChatModel` 会尝试从模型名称推断它。例如，它将以 `gpt-5` 开头的名称映射到 `openai`。
 
 要查找提供程序的可用模型名称，请参阅提供程序自己的文档。以下是一些受欢迎的提供商：
 
@@ -118,7 +118,7 @@ const model = await initChatModel("google:gemini-mythos");
 
 |供应商|整合 |描述 |
 | :- | :- | :- |
-| [OpenRouter](https://openrouter.ai/) | [⟦T13⟧](/oss/javascript/integrations/chat/openrouter) |统一访问OpenAI、Anthropic、Google、Meta 等模型 |
+| [OpenRouter](https://openrouter.ai/) | [⟦T16⟧](/oss/javascript/integrations/chat/openrouter) |统一访问来自OpenAI、Anthropic、Google、Meta 等的模型 |
 
 当您想要执行以下操作时，路由器很有用：* **使用单个 API 密钥和计费帐户访问许多提供商**
 * **动态切换模型**，无需管理多个提供商凭据
@@ -133,7 +133,7 @@ const response = await model.invoke("Hello!");
 
 ## OpenAI 兼容端点
 
-许多提供商提供与 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) 兼容的端点。您可以使用 [⟦T14⟧](/oss/javascript/integrations/chat/openai) 和自定义 `base_url` 连接到这些：
+许多提供商提供与 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) 兼容的端点。您可以使用 [⟦T17⟧](/oss/javascript/integrations/chat/openai) 和自定义 `base_url` 连接到这些：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -159,7 +159,7 @@ const model = new ChatOpenAI({
 >
 > 浏览所有聊天模型集成及其功能。
 
-> [卡][All providers](/oss/javascript/integrations/providers/overview)
+> [卡片][All providers](/oss/javascript/integrations/providers/overview)
 >
 > 查看提供商包和集成的完整列表。
 

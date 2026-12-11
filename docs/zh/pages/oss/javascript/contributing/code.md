@@ -307,7 +307,7 @@ pnpm --filter @langchain/core lint
 >> * **[⟦T42⟧](https://github.com/langchain-ai/langchainjs/tree/main/internal/standard-tests#readme)**：用于集成的标准测试套件
 >> * **[⟦T43⟧](https://github.com/langchain-ai/langchainjs-community/tree/main/libs/community)**：社区维护的集成（单独的存储库）> [标签] LangGraph
 >
-> LangGraph is organized as a monorepo with multiple Python packages:
+> LangGraph 被组织为具有多个 Python 包的 monorepo：
 >
 >> [手风琴] 核心包
 >>
@@ -316,8 +316,8 @@ pnpm --filter @langchain/core lint
 >
 >> [手风琴] 检查点包
 >>
-> > * **[⟦T48⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint#readme)** (located in `libs/checkpoint/`): Base interfaces for checkpoint savers
-> > * **[⟦T50⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-postgres#readme)** (located in `libs/checkpoint-postgres/`): Postgres implementation
+>> * **[⟦T48⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint#readme)**（位于`libs/checkpoint/`）：检查点保存程序的基础接口
+>> * **[⟦T50⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-postgres#readme)**（位于`libs/checkpoint-postgres/`）：Postgres 实现
 >> * **[⟦T52⟧](https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-sqlite#readme)**（位于`libs/checkpoint-sqlite/`）：SQLite实现
 >
 >> [手风琴] SDK 和 CLI
@@ -362,7 +362,7 @@ pnpm --filter @langchain/core lint
 * 测试所有代码路径，包括边缘情况
 * 使用模拟来实现外部依赖
 
-To run unit tests:
+运行单元测试：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Run the entire test suite
@@ -375,15 +375,15 @@ pnpm test src/tests/FILENAME_BEING_TESTED.test.ts
 pnpm test -t "the test that should be run"
 ```
 
-#### Integration tests
+#### 集成测试
 
-**Location**: `src/tests/FILENAME_BEING_TESTED.int.test.ts`
+**地点**：`src/tests/FILENAME_BEING_TESTED.int.test.ts`
 
 集成测试涵盖需要调用外部 API（通常与其他服务集成）的逻辑。
 
 集成测试需要访问外部服务/提供商 API（这可能需要花钱），因此默认情况下不会运行。
 
-Not every code change will require an integration test, but keep in mind that we'll require/run integration tests separately as part of our review process.
+并非每个代码更改都需要集成测试，但请记住，作为审核过程的一部分，我们将单独要求/运行集成测试。
 
 **要求**：
 
@@ -401,7 +401,7 @@ pnpm test:int
 
 贡献必须遵守以下质量要求：
 
-> [tab] Type hints
+> [选项卡] 键入提示
 >
 > **必填**：所有功能的完整类型
 >
@@ -506,7 +506,7 @@ pnpm test:int
 > describe("APIService", () => {
 >     it("Should call with retry", () => {
 >         const mockClient = new MockClient();
->         const service = new APIService(client: mockClient);
+>         const service = new APIService({ client: mockClient });
 >         const result = service.callWithRetry();
 >     });
 > });

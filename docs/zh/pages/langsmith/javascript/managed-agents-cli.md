@@ -6,7 +6,7 @@
 
 mda 命令、项目文件和部署行为的参考。
 
-`mda` CLI 编译并部署代码优先[LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)。
+`mda` CLI 编译并部署代码优先 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)。
 
 它包含在 `managed-deepagents` npm 包中。
 
@@ -79,7 +79,7 @@ LangSmith API 密钥对部署进行身份验证。代理的模型提供者在运
 | `mda channels init slack` |将 Slack 通道声明添加到当前项目。 |
 | `mda channels setup [channel]` |为已部署的代理设置项目通道，而无需进行部署。 |
 | `mda logs [path]` |已部署代理的尾部代理服务器日志。 |
-| `mda delete [path]` / `mda destroy [path]` |删除已部署的代理及其创建的LangSmith资源。 |
+| `mda delete [path]` / `mda destroy [path]` |删除已部署的代理及其创建的 LangSmith 资源。 |
 
 ## 初始化项目
 
@@ -137,14 +137,13 @@ bunx managed-deepagents init my-agent --channel slack
 | `instructions.md` |托管系统提示。 |
 | `package.json` |最小的特定于语言的清单。 |
 | `README.md` |本地项目说明。 |
+| `AGENTS.md` |在项目中工作的编码代理的说明：项目的命令，除非用户要求，否则不要运行`mda deploy`。构建和部署将其保留。 |
 | `.env` |部署身份验证和运行时机密。不要泄露真正的秘密。 |
 | `.gitignore` |忽略 `.env`、`.env.*`、`.mda/` 和依赖项缓存。 |
 
-评估任务是选择性加入的，不是由 `mda init` 创建的。从项目根运行`mda evals init -i`以初始化Harbor工作区，并使用`langchain-eval-engineering`技能继续在编码代理中。
+评估任务是选择性加入的，不是由 `mda init` 创建的。从项目根运行`mda evals init -i`来初始化Harbor工作区，并继续使用`langchain-eval-engineering`技能在编码代理中。
 
-## 初始化 Slack 通道
-
-从现有托管代理项目的根运行以下命令：
+## 初始化 Slack 通道从现有托管代理项目的根运行以下命令：
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx mda channels init slack
@@ -156,7 +155,9 @@ pnpm exec mda channels init slack
 
 ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 bunx mda channels init slack
-```该命令在 `channels/` 目录中创建 Slack 通道声明。接下来的`mda deploy` 设置代理需要出现在 Slack 中的资源。有关完整的工作流程，请参阅[Connect a Managed Agent to Slack](/langsmith/javascript/managed-agents-channels-slack)。
+```
+
+该命令在 `channels/` 目录中创建 Slack 通道声明。接下来的`mda deploy` 设置代理需要出现在 Slack 中的资源。有关完整的工作流程，请参阅[Connect a Managed Agent to Slack](/langsmith/javascript/managed-agents-channels-slack)。
 
 ## 构建项目
 
@@ -177,7 +178,7 @@ bunx mda build
 |参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--out OUT` |已编译应用程序的输出目录。默认为`<path>/.mda/build`。该目录在构建之前被清空，因此它必须丢失、为空或者是先前构建写入的目录。 |
+| `--out OUT` |已编译应用程序的输出目录。默认为 `<path>/.mda/build`。该目录在构建之前被清空，因此它必须丢失、为空或者是先前构建写入的目录。 |
 
 ## 评估项目
 
@@ -224,7 +225,7 @@ bunx mda dev
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `--port PORT` |将端口转发到 LangGraph 开发服务器。 |
-| `--hostname HOSTNAME` |将主机转发到 LangGraph 开发服务器。 |
+| `--hostname HOSTNAME` |将主机转发到LangGraph开发服务器。 |
 | `--no-browser` |防止开发服务器启动时在浏览器中打开 Studio。 |
 | `--no-reload` |禁用开发服务器的热重载。 |
 | `--no-schedules` |不要在本地服务器上创建项目的计划。 |
@@ -257,7 +258,7 @@ bunx mda chat
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `--url URL` |要使用的代理服务器 URL，而不是本地 URL。必须是本地开发服务器或通往其中的隧道，因为 `mda chat` 不发送凭据。 |
-| `--assistant ID` |助理 ID。默认为上演的`mda dev`，然后是特工`name`。 |
+| `--assistant ID` |助理 ID。默认为上演的`mda dev`，然后是代理`name`。 |
 | `-t`、`--thread ID` |继续现有线程。 |
 | `--env-file PATH` |当`mda chat`启动开发服务器时，从此文件而不是项目`.env`读取环境变量。需要 `mda` 0.10.0 或更高版本。 |
 
@@ -345,23 +346,24 @@ bunx mda deploy
 ```|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--name NAME` |代理服务器名称。默认为`defineDeepAgent` 的代理`name`。 |
+| `--name NAME` |代理服务器名称。默认为 `defineDeepAgent` 的代理`name`。 |
 | `--agent-server-type serverless\|dedicated` |创建代理服务器时的代理服务器类型。默认为`serverless`。 |
 | `--workspace-id WORKSPACE_ID` |要部署到的工作区 ID。覆盖`LANGSMITH_WORKSPACE_ID`。 |
 | `--context-strategy overwrite\|keep-hub` |解决自上次同步以来 Hub 中的 `instructions.md` 或 `skills/` 发生更改时的 Context Hub 冲突。在非交互式 shell 中需要。参见[Context Hub](/langsmith/javascript/managed-agents-context-hub#source-of-truth)。 |
+| `--push-to IMAGE_REPOSITORY` |构建代理映像并将其推送到此映像存储库。在 [BYOC](/langsmith/javascript/managed-agents-deploy#select-a-byoc-data-plane) 和 [self-hosted](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) LangSmith 上使用，它们从您管理的注册表中的映像进行部署。创建专用代理服务器。 |
 | `--no-wait` |触发远程构建并退出，无需轮询部署完成情况。 |
 
 Python 和 JavaScript 包使用相同的 `mda` CLI。它接受 `--deployment-type` 作为 `--agent-server-type` 的隐藏兼容性别名。旧版本可能需要旧拼写。检查 `mda deploy --help` 您安装的版本支持的标志。
 
 部署运行以下步骤：1. 验证项目目录并加载代理条目文件。
-2. 解析LangSmith API 密钥和可选工作区 ID。
+2. 解析 LangSmith API 密钥和可选工作区 ID。
 3. 收集非保留的 `.env` 值作为托管部署机密。
 4. 验证模型提供程序 API 密钥可从 `.env`、shell 环境或 LangSmith 工作区机密获取。
 5. 将部署拥有的上下文同步到 Context Hub。
 6. 将项目编译为`.mda/build`并提取可选的`schedules/`和`channels/`声明。
 7. 按名称创建或查找 LangSmith 托管部署。
 8. 归档构建、上传并触发远程构建。
-9. 轮询修订版，直到达到`DEPLOYED`，除非设置了`--no-wait`。
+9. 轮询修订版本，直到达到 `DEPLOYED`，除非设置了 `--no-wait`。
 10. 协调计划的托管 LangSmith cron 作业，除非设置了 `--no-wait`。
 11. 配置已声明的 Slack 通道。如果需要 Slack 授权或工作区批准，请显示操作并在完成后继续。
 
@@ -423,7 +425,7 @@ bunx mda channels setup
 
 |参数或标志 |使用|
 | - | - |
-| `channel` |要设置的通道，如`slack`。默认为项目中的每个通道。 |
+| `channel` |要设置的频道，如`slack`。默认为项目中的每个通道。 |
 | `-n`、`--name NAME` |部署名称。默认为代理`name`。 |
 | `--json` |将每个通道的状态打印为 JSON。不设置任何东西。 |
 | `--workspace-id ID` |部署的工作区。覆盖`LANGSMITH_WORKSPACE_ID`。 |
@@ -475,7 +477,7 @@ bunx mda delete
 |参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--name NAME` |代理服务器名称。默认为 `defineDeepAgent` 的代理`name`。 |
+| `--name NAME` |代理服务器名称。默认为`defineDeepAgent` 的代理`name`。 |
 | `--workspace-id WORKSPACE_ID` |部署所在的工作区 ID。覆盖 `LANGSMITH_WORKSPACE_ID`。 |
 | `--yes` |删除时无需询问确认。 |
 
@@ -484,7 +486,7 @@ bunx mda delete
 | `project root ... is not a directory` |将目录路径传递给`mda dev`或`mda deploy`。 |
 | `no agent entry file found` |在项目根目录添加`agent.ts`或`agent.tsx`。 |
 | `No LangSmith API key found` |设置`LANGSMITH_API_KEY`或将其添加到项目`.env`。 |
-|部署失败并显示 401 或 403 |确认 API 密钥属于具有部署访问权限的工作区。参见[Pricing plans](/langsmith/pricing-plans)。 |
+|部署失败并显示 401 或 403 |确认 API 密钥属于具有部署访问权限的工作区。请参阅[Pricing plans](/langsmith/pricing-plans)。 |
 |部署报告缺少模型提供程序 API 密钥 |将提供程序密钥（例如 `OPENAI_API_KEY`）添加到 `.env`，将其导出到 shell 中，或将其配置为 LangSmith 工作区密钥。 |
 |部署报告 Context Hub 冲突 |自上次同步以来，Context Hub 中的 `instructions.md` 或 `skills/` 发生了更改，或者存储库在同步期间发生了更改。在交互式终端中，回答覆盖提示。在非交互式 shell 中，使用 `--context-strategy overwrite` 或 `--context-strategy keep-hub` 重新运行。请参阅[Context Hub](/langsmith/javascript/managed-agents-context-hub#source-of-truth)。 |
 |构建超过 200 MB |在部署之前从项目中删除生成的工件或大文件。 |
@@ -492,6 +494,6 @@ bunx mda delete
 
 ***
 
-通过 MCP [Connect these docs](/use-these-docs) 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-cli.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

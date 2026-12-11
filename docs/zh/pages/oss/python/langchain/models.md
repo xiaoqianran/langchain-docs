@@ -4,9 +4,9 @@
 
 # 型号
 
-初始化和配置聊天模型，即LangChain代理的推理引擎，支持工具调用、结构化输出和多模态输入。
+Initialize and configure chat models, the reasoning engine of LangChain agents, with support for tool calling, structured output, and multimodal inputs.
 
-[LLMs](https://en.wikipedia.org/wiki/Large_language_model)是强大的人工智能工具，可以像人类一样解释和生成文本。他们用途广泛，足以编写内容、翻译语言、总结和回答问题，而无需针对每项任务进行专门培训。
+[LLMs](https://en.wikipedia.org/wiki/Large_language_model)是强大的人工智能工具，可以像人类一样解释和生成文本。 They're versatile enough to write content, translate languages, summarize, and answer questions without needing specialized training for each task.
 
 除了文本生成之外，许多模型还支持：
 
@@ -15,28 +15,28 @@
 * [Multimodality](#multimodal) - 处理并返回文本以外的数据，例如图像、音频和视频。
 * [Reasoning](#reasoning) - 模型执行多步骤推理以得出结论。
 
-模型是[agents](/oss/python/langchain/agents)的推理引擎。它们驱动代理的决策过程，确定调用哪些工具、如何解释结果以及何时提供最终答案。您选择的模型的质量和功能直接影响代理的基线可靠性和性能。不同的模型擅长不同的任务——一些模型更擅长遵循复杂的指令，另一些模型更擅长结构化推理，还有一些模型支持更大的上下文窗口来处理更多信息。
+模型是[agents](/oss/python/langchain/agents)的推理引擎。它们驱动代理的决策过程，确定调用哪些工具、如何解释结果以及何时提供最终答案。The quality and capabilities of the model you choose directly impact your agent's baseline reliability and performance.不同的模型擅长不同的任务——一些模型更擅长遵循复杂的指令，另一些模型更擅长结构化推理，还有一些模型支持更大的上下文窗口来处理更多信息。
 
 LangChain 的标准模型接口使您可以访问许多不同的提供商集成，这使得您可以轻松地试验模型并在模型之间切换，以找到最适合您的用例的模型。
 
-有关特定于提供商的集成信息和功能，请参阅提供商的 [chat model page](/oss/python/integrations/chat)。
+For provider-specific integration information and capabilities, see the provider's [chat model page](/oss/python/integrations/chat).
 
 > [!提示]
 >
-> [LangSmith](/langsmith/observability) 跟踪每个模型调用，以便您可以比较提供程序、检查工具路由和调试故障。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
+> [LangSmith](/langsmith/observability) traces each model call so you can compare providers, inspect tool routing, and debug failures.按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
 >
-> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
+> We recommend you also set up [LangSmith Engine](/langsmith/engine) which monitors your traces, detects issues, and proposes fixes.
 
 ## 基本用法
 
 模型可以通过两种方式使用：
 
-1. **使用代理** - 创建[agent](/oss/python/langchain/agents#model)时可以动态指定模型。
+1. **With agents** - Models can be dynamically specified when creating an [agent](/oss/python/langchain/agents#model).
 2. **独立** - 可以直接调用模型（在代理循环之外）来执行文本生成、分类或提取等任务，无需代理框架。相同的模型界面适用于两种上下文，这使您可以灵活地从简单开始并根据需要扩展到更复杂的基于代理的工作流程。
 
 ### 初始化模型
 
-在 LangChain 中开始使用独立模型的最简单方法是使用 [⟦T91⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 从您选择的聊天模型提供商初始化一个模型（示例如下）：
+使用 [⟦T91⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 从工厂支持的提供者处初始化独立聊天模型：
 
 > [标签] OpenAI
 >
@@ -625,7 +625,7 @@ for tool_call in response.tool_calls:
 
 > [accordion] 工具执行循环
 >
-> 当模型返回工具调用时，您需要执行工具并将结果传递回模型。这会创建一个对话循环，模型可以在其中使用工具结果生成最终响应。 LangChain 包括 [agent](/oss/python/langchain/agents) 为您处理此编排的抽象。
+> 当模型返回工具调用时，您需要执行工具并将结果传递回模型。这会创建一个对话循环，模型可以在其中使用工具结果生成最终响应。 LangChain 包括为您处理此编排的 [agent](/oss/python/langchain/agents) 抽象。
 >
 > 以下是如何执行此操作的简单示例：
 >
@@ -1179,7 +1179,7 @@ print(response.content_blocks)
 
 这代表一个对话轮次；没有像客户端[tool-calling](#tool-calling)那样需要传入关联的[ToolMessage](/oss/python/langchain/messages#tool-message)对象。
 
-有关可用工具和使用详细信息，请参阅给定提供商的[integration page](/oss/python/integrations/chat)。
+请参阅您给定提供商的[integration page](/oss/python/integrations/chat)，了解可用工具和使用详细信息。
 
 ### 模型异常
 
@@ -1280,7 +1280,7 @@ except ModelTimeoutError:
 >
 >> [!注意]
 >>
->> 代理支持因集成而异。检查特定模型提供商的 [reference](/oss/python/integrations/providers/overview) 的代理配置选项。
+>> 代理支持因集成而异。检查特定模型提供商的 [reference](/oss/python/integrations/providers/overview) 以获取代理配置选项。
 
 ### 对数概率
 
@@ -1472,7 +1472,7 @@ configurable_model.invoke(
 
 > [accordion] 以声明方式使用可配置模型
 >
-> 我们可以在可配置模型上调用`bind_tools`、`with_structured_output`、`with_configurable`等声明性操作，并以与定期实例化聊天模型对象相同的方式链接可配置模型。
+> 我们可以在可配置模型上调用 `bind_tools`、`with_structured_output`、`with_configurable` 等声明性操作，并以与定期实例化聊天模型对象相同的方式链接可配置模型。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from pydantic import BaseModel, Field

@@ -240,7 +240,9 @@ To load a `.env` file, use [`dotenv`](https://www.npmjs.com/package/dotenv) (`im
 
 ## Build a basic agent
 
-Start by creating a simple agent that can answer questions and call tools. The agent in this example uses the chosen language model, a basic weather function as a tool, and a simple prompt to guide its behavior:
+Start by creating a simple agent that can answer questions and call tools. The agent in this example uses the chosen language model, a basic weather function as a tool, and a simple prompt to guide its behavior.
+
+Create `agent.ts` in your project directory (or `src/agent.ts` if you plan to use [Studio](/oss/javascript/langchain/studio)).
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, tool } from "langchain";
@@ -506,11 +508,13 @@ Along the way you will explore the following concepts:
 5. **Deep Agents** for built-in features
 6. **Testing** your agent
 
+Put the snippets in this section into `src/research-agent.ts` (or a single `research-agent.ts` at the project root).
+
 **1. Define the system prompt**
 
 The system prompt defines your agent’s role and behavior. Keep it specific and actionable:
 
-```ts wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts title="src/research-agent.ts" wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const SYSTEM_PROMPT = `You are a literary data assistant.
 
 ## Capabilities
@@ -526,9 +530,8 @@ Tools can depend on [runtime context](/oss/javascript/langchain/runtime) and als
 
 This example uses a tool to load a document from a given URL:
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts title="src/research-agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "@langchain/core/tools";
-import { createAgent, initChatModel } from "langchain";
 import { z } from "zod";
 
 const fetchTextFromUrl = tool(
@@ -614,7 +617,7 @@ const fetchTextFromUrl = tool(
 
 **3. Configure your model**
 
-Set up your [language model](/oss/javascript/langchain/models) with the right parameters for your use case. For example:
+Choose one of the following [language model](/oss/javascript/langchain/models) configurations for the full script:
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain";
@@ -713,7 +716,7 @@ Depending on the model and provider chosen, initialization parameters may vary; 
 Add [memory](/oss/javascript/langchain/short-term-memory) to your agent to maintain state across interactions. This allows
 the agent to remember previous conversations and context.
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts title="src/research-agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { MemorySaver } from "@langchain/langgraph";
 
 const checkpointer = new MemorySaver();
@@ -758,7 +761,10 @@ bun add deepagents
 
 Let's try both:
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts title="src/research-agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent } from "langchain";
+import { createDeepAgent } from "deepagents";
+
 async function main() {
     const agent = createAgent({
         model,
@@ -812,7 +818,7 @@ main().catch((err) => {
 });
 ```
 
-The following expander has everything together in a runnable script:
+If you prefer a single paste instead of assembling the steps, use the complete script below:
 
 **Full example code**
 
@@ -1011,6 +1017,7 @@ Continue with:
 
 * **LangChain agents**: [Add and manage memory](/oss/javascript/langgraph/add-memory#manage-short-term-memory), [deploy to production](/oss/javascript/langgraph/deploy)
 * **Deep Agents**: [Customization options](/oss/javascript/deepagents/customization), [persistent memory](/oss/javascript/deepagents/memory), [deploy to production](/oss/javascript/langgraph/deploy)
+* **Studio layout**: [LangSmith Studio](/oss/javascript/langchain/studio) for the `src/agent` + `langgraph.json` layout
 
 ***
 

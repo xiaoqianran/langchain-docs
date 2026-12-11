@@ -20,7 +20,7 @@ Studio 连接到本地运行的代理，向您显示代理执行的每个步骤�
 
 ## 设置本地Agent服务器
 
-### 1.安装LangGraphCLI
+### 1.安装LangGraph CLI
 
 [LangGraph CLI](/langsmith/cli) 提供本地开发服务器（也称为 [Agent Server](/langsmith/agent-server)），将您的代理连接到 Studio。
 
@@ -28,9 +28,9 @@ Studio 连接到本地运行的代理，向您显示代理执行的每个步骤�
 npx @langchain/langgraph-cli
 ```
 
-### 2. 准备你的代理如果您已经有LangChain代理，可以直接使用。此示例使用一个简单的电子邮件代理：
+### 2. 准备你的代理如果您已经有LangChain代理，可以直接使用。此示例在 `src/agent.ts` 中创建一个简单的电子邮件代理：
 
-```typescript title="agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```typescript title="src/agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent } from "langchain";
 
 function sendEmail(to: string, subject: string, body: string): string {
@@ -44,7 +44,7 @@ function sendEmail(to: string, subject: string, body: string): string {
   return `Email sent to ${to}`;
 }
 
-const agent = createAgent({
+export const agent = createAgent({
   model: "gpt-6.1-sol",
   tools: [sendEmail],
   systemPrompt: "You are an email assistant. Always use the send_email tool.",
@@ -55,7 +55,7 @@ const agent = createAgent({
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T10⟧](/langsmith/create-an-agent#use-an-environment-project)。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T11⟧](/langsmith/create-an-agent#use-an-environment-project)。
 
 Studio 需要 LangSmith API 密钥来连接您的本地代理。在项目的根目录中创建一个 `.env` 文件，并从 [LangSmith](https://smith.langchain.com/settings) 添加 API 密钥。
 
@@ -83,21 +83,23 @@ LangGraph CLI 使用配置文件来查找代理并管理依赖项。在应用程
 }
 ```
 
-[⟦T14⟧](https://reference.langchain.com/javascript/langchain/index/createAgent)函数自动返回编译后的LangGraph图，这正是配置文件中`graphs`键所期望的。
+[⟦T15⟧](https://reference.langchain.com/javascript/langchain/index/createAgent) 函数自动返回编译后的 LangGraph 图，这正是 `graphs` 键在配置文件中所期望的。
 
 > [!注意]
 >
-> 配置文件JSON对象中各个key的详细解释请参考[LangGraph configuration file reference](/langsmith/cli#configuration-file)。
+> 配置文件的JSON对象中各个key的详细解释请参考[LangGraph configuration file reference](/langsmith/cli#configuration-file)。
 
 此时，项目结构将如下所示：
 
-```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```plaintext title="Project layout" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 my-app/
-├── src
+├── src/
 │   └── agent.ts
 ├── .env
 └── langgraph.json
 ```
+
+对于多模块应用程序，请参阅[Application structure](/oss/javascript/langgraph/application-structure)。
 
 ### 5.安装依赖项
 
@@ -105,17 +107,17 @@ my-app/
 yarn install
 ```
 
-### 6. 在 Studio 中查看您的代理
-
-启动开发服务器以将代理连接到 Studio：
+### 6. 在 Studio 中查看您的代理启动开发服务器以将代理连接到 Studio：
 
 ```shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx @langchain/langgraph-cli dev
-```> [!警告]
+```
+
+> [!警告]
 >
 > Safari 阻止 `localhost` 与 Studio 的连接。要解决此问题，请使用 `--tunnel` 运行上述命令，以通过安全隧道访问 Studio。
 
-服务器运行后，您的代理可以通过 `http://127.0.0.1:2024` 的 API 和 `https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024` 的 Studio UI 访问：
+服务器运行后，您的代理即可通过 `http://127.0.0.1:2024` 的 API 和 `https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024` 的 Studio UI 访问：
 
 ![Agent view in the Studio UI](https://mintcdn.com/langchain-5e9cc07a/TCDks4pdsHdxWmuJ/oss/images/studio_create-agent.png?fit=max\&auto=format\&n=TCDks4pdsHdxWmuJ\&q=85\&s=ebd259e9fa24af7d011dfcc568f74be2)
 
@@ -134,12 +136,12 @@ npx @langchain/langgraph-cli dev
 
 ## 视频指南
 
-[Studio](https://www.youtube.com/embed/Mi1gSlHwZLM?si=zA47TNuTC5aH0ahd)
-
-> [!提示]
+[Studio](https://www.youtube.com/embed/Mi1gSlHwZLM?si=zA47TNuTC5aH0ahd)> [!提示]
 >
 > 有关已部署代理的更多信息，请参阅[Deployment](/oss/javascript/langchain/deploy)。
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/studio.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -31,7 +31,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 | **LangSmith 痕迹（基本电荷）** |在计费期间发送到LangSmith的每个跟踪，无论数据保留层如何。 |
 | **LangSmith 跟踪（扩展数据保留升级）** |痕迹升级至[extended retention](/langsmith/usage-and-billing#retention-periods)。这些费用是在基本费用之外收取的。 |
 | **LangSmith 部署运行** |已部署的LangGraph代理的端到端调用。有关定价详情，请参阅[LangSmith Agent Server billing](/langsmith/billing#langsmith-deployment-billing)。 |
-| **LangSmith 车队运行** | [Fleet](/langsmith/fleet) 代理的端到端调用。单独跟踪云托管和自托管部署。 |
+| **LangSmith 舰队运行** | [Fleet](/langsmith/fleet) 代理的端到端调用。单独跟踪云托管和自托管部署。 |
 | **LangSmith 执行的部署节点** |跨部署代理的单独LangGraph节点执行。已部署代理图中的每个步骤都算作一个节点执行。单独跟踪云托管和自托管部署。 |有关跟踪保留层的更多详细信息，请参阅[Data retention](/langsmith/usage-and-billing#data-retention)。
 
 > [!注意]
@@ -57,6 +57,10 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 >
 > 如果您的合同跨越同一计费实体下的多个组织，则合同使用情况视图将显示所有这些组织中累计的**组合**使用情况，而不仅仅是您当前查看的组织。 [Granular usage](#granular-usage) 始终仅限于单个组织，因此要查看特定组织的精细使用情况，请切换到该组织并单独查看其精细使用情况。
 
+> [!注意]
+>
+> 自托管实例从`beacon.langchain.com`获取此视图的数据。请求及返回字段请参见出口页面[Contract usage](/langsmith/self-host-egress#contract-usage)。
+
 ## 发票
 
 **仅自助云计划**提供发票。企业云组织有一个单独的使用视图来跟踪支出。
@@ -73,7 +77,7 @@ LangSmith 提供了有关 [organization's](/langsmith/administration-overview) �
 
 ### 这里的“痕迹”是什么意思
 
-精细使用视图对**跟踪**进行计数：根级别运行及其所有子跨度均算作一个单元。这与 [billing](/langsmith/billing) 使用的单位相同。它不会单独计算各个范围、令牌或模型调用。
+粒度使用视图对**跟踪**进行计数：根级别运行及其所有子跨度均算作一个单元。这与 [billing](/langsmith/billing) 使用的单位相同。它不会单独计算各个范围、令牌或模型调用。
 
 ### 记录使用情况时
 

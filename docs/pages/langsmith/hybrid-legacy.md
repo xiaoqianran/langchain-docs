@@ -60,7 +60,7 @@ In order to enable this egress, you may need to update internal firewall rules o
 
 > [!WARNING]
 >
-> AWS/Azure PrivateLink or GCP Private Service Connect is currently not supported. This traffic will go over the internet.
+> AWS PrivateLink, Azure Private Link, and GCP Private Service Connect are currently not supported. This traffic will go over the internet.
 
 ## Kubernetes setup
 

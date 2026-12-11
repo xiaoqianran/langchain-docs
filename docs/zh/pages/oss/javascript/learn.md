@@ -4,37 +4,37 @@
 
 # 学习
 
-可帮助您入门的教程、概念指南和资源。
+帮助您入门的教程、概念指南和资源。
 
-在文档的 **学习** 部分，您将找到一系列教程、概念概述和其他资源，以帮助您使用托管 Deep Agents、Deep Agents、LangChain 和 LangGraph 构建功能强大的应用程序。
+在文档的 **学习** 部分，您将找到一系列教程、概念概述和其他资源，以帮助您使用 LangSmith 托管代理、Deep Agents、LangChain 和 LangGraph 构建功能强大的应用程序。
 
 ## 教程
 
 以下是按框架组织的常见用例教程。
 
-### 托管Deep Agents
+### LangSmith 托管代理
 
-[Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)是构建和部署深度代理的推荐方法。您写代理； LangSmith 运行线束和运行时。
+[Managed Agents](/langsmith/javascript/managed-agents-overview)是构建和部署深度代理的推荐方法。您写代理； LangSmith 运行线束和运行时。
 
 > [卡][Deep research](/oss/javascript/deepagents/deep-research)
 >
-> 使用托管 Deep Agents 或 Deep Agents SDK 构建多步骤网络研究代理。
+> 使用托管代理或 Deep Agents SDK 构建多步骤网络研究代理。
 
 > [卡][Content builder](/oss/javascript/deepagents/content-builder)
 >
-> 使用托管 Deep Agents 或 Deep Agents SDK 构建具有品牌声音、技能和图像工具的内容编写代理。
+> 使用托管代理或 Deep Agents SDK 构建具有品牌声音、技能和图像工具的内容编写代理。
 
 ### Deep Agents
 
-为了在使用与 [Managed Deep Agents](#managed-deep-agents) 相同的 Deep Agents 工具时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
+为了在使用与 [Managed Agents](#langsmith-managed-agents) 相同的 Deep Agents 工具时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
 
 > [卡][Deep research](/oss/javascript/deepagents/deep-research)
 >
-> 使用托管 Deep Agents 或 Deep Agents SDK 构建多步骤网络研究代理。
+> 使用托管代理或 Deep Agents SDK 构建多步骤网络研究代理。
 
 > [卡][Content builder](/oss/javascript/deepagents/content-builder)
 >
-> 使用托管 Deep Agents 或 Deep Agents SDK 构建具有品牌声音、技能和图像工具的内容编写代理。
+> 使用托管代理或 Deep Agents SDK 构建具有品牌声音、技能和图像工具的内容编写代理。
 
 ### LangChain[LangChain](/oss/javascript/langchain/overview) [agent](/oss/javascript/langchain/agents) 实现使简单用例可以轻松上手。
 
@@ -65,7 +65,7 @@ LangChain 的 [agent](/oss/javascript/langchain/agents) 实现使用 [LangGraph]
 
 > [卡][Custom SQL Agent](/oss/javascript/langgraph/sql-agent)
 >
-> 直接在LangGraph中实现SQL代理以获得最大的灵活性。
+> 直接在 LangGraph 中实现 SQL 代理以获得最大的灵活性。
 
 ### 多代理
 

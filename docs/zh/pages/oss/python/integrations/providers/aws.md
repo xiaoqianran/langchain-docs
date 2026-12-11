@@ -229,6 +229,20 @@ finally:
     toolkit.close()
 ```
 
+## 中间件
+
+> [卡][Prompt caching](/oss/python/integrations/middleware/aws#prompt-caching)
+>
+> 在 Amazon Bedrock 上缓存重复的提示前缀。
+
+> [卡] [AgentCore Payments](/oss/python/integrations/middleware/bedrock_agentcore_payments)
+>
+> 让代理支付 x402 和 MPP 付费 API。
+
+> [卡][AgentCore Payments checkout](/oss/python/integrations/middleware/bedrock_agentcore_payments_checkout)
+>
+> 在买家批准的情况下让代理商接受银行卡付款（测试版）。
+
 ## 沙箱
 
 > [卡][AgentCoreSandbox](/oss/python/integrations/sandboxes/aws)
@@ -269,9 +283,7 @@ from langchain_aws.graphs import NeptuneRdfGraph
 from langchain_aws.chains import create_neptune_sparql_qa_chain
 ```
 
-## 内存
-
-### Amazon Bedrock AgentCore 内存
+## 内存### Amazon Bedrock AgentCore 内存
 
 > [Amazon Bedrock AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html)提供
 > LangGraph 代理的托管持久性，通过自动扩展和高可用性实现跨会话的对话历史记录和状态管理。
@@ -304,7 +316,9 @@ config = {
     }
 }
 result = graph.invoke({"messages": []}, config)
-```主要特点：
+```
+
+主要特点：
 
 * 托管基础架构，无需设置数据库
 * 自动缩放和高可用性
@@ -363,10 +377,10 @@ from langchain_experimental.comprehend_moderation import AmazonComprehendModerat
 
 ## 运行时
 
-### Amazon Bedrock AgentCore 运行时
+### Amazon Bedrock AgentCore 运行时> [Amazon Bedrock AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)提供
+> LangGraph 代理的托管、无服务器执行，具有内置可观察性、自动扩展以及与其他 AgentCore 服务的无缝集成。
 
-> [Amazon Bedrock AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html)提供
-> LangGraph 代理的托管、无服务器执行，具有内置可观察性、自动扩展以及与其他 AgentCore 服务的无缝集成。部署使用两个单独安装的包：`bedrock-agentcore` Python SDK（将已编译的图形包装在运行时入口点中）和 AgentCore CLI（将项目打包并部署）。
+部署使用两个单独安装的包：`bedrock-agentcore` Python SDK（将已编译的图形包装在运行时入口点中）和 AgentCore CLI（将项目打包并部署）。
 
 安装SDK：
 
@@ -428,17 +442,17 @@ agentcore deploy
 agentcore invoke --runtime agent --payload '{"prompt": "Hello"}'
 ```
 
-`agent-python-langchain` 模板在 `app/agent/` 中搭建了一个使用 [create_agent](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 构建的图表，以及`pyproject.toml` 和 `agentcore/` 下的 CDK 项目。
+`agent-python-langchain` 模板在 `app/agent/` 中搭建了一个使用 [create_agent](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 构建的图表，以及`pyproject.toml` 和`agentcore/` 下的 CDK 项目。
 
 要部署您自己编写的入口点，请向项目添加一个空的 Python 运行时：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agentcore add runtime --name MyAgent --language python
-```
+```将入口点放在 `app/MyAgent/main.py` 中，旁边有一个 `pyproject.toml`，然后运行 ​​`agentcore deploy`。 CLI 读取您的代码并在每个 `dev`、`build` 和 `deploy` 上更新 `agentcore/agentcore.json`。
 
-将入口点放在 `app/MyAgent/main.py` 中，旁边有一个 `pyproject.toml`，然后运行 `agentcore deploy`。 CLI 读取您的代码并在每个 `dev`、`build` 和 `deploy` 上更新 `agentcore/agentcore.json`。
+有关更多信息，请参阅[Get started with the AgentCore CLI](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html)。
 
-欲了解更多信息，请参阅[Get started with the AgentCore CLI](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-cli.html)。`agent-python-langchain` 模板已经声明了跟踪所需的依赖项。对于您自己的入口点，`pyproject.toml` 必须声明 AWS Distro for OpenTelemetry (ADOT)，因为 AgentCore Runtime 在 `opentelemetry-instrument` 下启动入口点。还添加 LangChain 仪器以在 [CloudWatch generative AI observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html) 中渲染迹线：
+`agent-python-langchain` 模板已经声明了跟踪所需的依赖项。对于您自己的入口点，`pyproject.toml` 必须声明 AWS Distro for OpenTelemetry (ADOT)，因为 AgentCore Runtime 在 `opentelemetry-instrument` 下启动入口点。还添加 LangChain 仪器以在 [CloudWatch generative AI observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html) 中渲染迹线：
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [project]
@@ -454,7 +468,7 @@ ADOT 在启动时发现检测器，因此代理不需要检测代码。 CLI 管�
 opentelemetry-instrument python main.py
 ```
 
-欲了解更多信息，请参阅[Set up LangGraph telemetry for AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/supported-frameworks-langgraph.html)。
+有关更多信息，请参阅[Set up LangGraph telemetry for AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/supported-frameworks-langgraph.html)。
 
 ***
 

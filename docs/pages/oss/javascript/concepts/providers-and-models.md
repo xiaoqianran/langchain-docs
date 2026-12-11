@@ -88,7 +88,7 @@ import { ChatOpenAI } from "@langchain/openai";
 const model = new ChatOpenAI({ model: "gpt-6.1-sol" });
 ```
 
-When using [`init_chat_model`](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) with the `provider:model` format, LangChain automatically resolves the provider and loads the correct integration package. You can also omit the provider prefix if the model name is unambiguous (e.g., `"gpt-6.1-sol"` resolves to OpenAI).
+In `provider:model`, use a provider key from the [`initChatModel`](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) reference. The key tells `initChatModel` which installed integration package to load. If you omit the provider, `initChatModel` tries to infer it from the model name. For example, it maps names starting with `gpt-5` to `openai`.
 
 To find available model names for a provider, refer to the provider's own documentation. Here are some popular providers:
 

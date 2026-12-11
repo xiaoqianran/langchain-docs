@@ -242,7 +242,7 @@ The agent name is also the default deployment name. For model concepts and provi
 > )
 > ```
 >
-> After you deploy in the agent in the next step, create the agent-owned connection. Agent-owned credentials belong to the deployment, so this command comes after the first successful deploy:
+> After you [deploy the agent](#deploy-the-agent), create the agent-owned connection. Agent-owned credentials belong to the deployment, so this command comes after the first successful deploy:
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv run mda connections create research-tavily --secret-from-env MDA_DEV_RESEARCH_TAVILY

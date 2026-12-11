@@ -23,7 +23,7 @@ Each document loader may define its own parameters, but they share a common API:
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { OracleDocLoader } from "@oracle/langchain-oracledb";
 
-const loader = new OracleDocLoader(,
+const loader = new OracleDocLoader(
   ...  // <-- Integration specific parameters here
 );
 const data = await loader.load();

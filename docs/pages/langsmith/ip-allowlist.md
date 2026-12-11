@@ -6,6 +6,8 @@ Limit access to your LangSmith Cloud organization to requests from approved IP a
 
 An IP allowlist limits access to your LangSmith organization to requests from IP addresses and CIDR ranges you approve. Requests from any other address receive `403 Forbidden`.
 
+To limit which addresses can reach an Agent Server instead, see [Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist). For the addresses LangSmith Cloud itself uses, to allowlist in your own firewall, see [LangSmith Cloud IP addresses](/langsmith/cloud-ip-allowlist).
+
 > [!NOTE]
 >
 > The IP allowlist is available for [LangSmith Cloud](/langsmith/cloud) organizations on request. To enable it for your organization, contact your LangChain account team or [our sales team](https://www.langchain.com/contact-sales).

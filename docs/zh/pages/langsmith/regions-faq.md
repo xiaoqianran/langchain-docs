@@ -6,7 +6,7 @@
 
 > [!注意]
 >
-> 请参阅[cloud architecture reference](/langsmith/cloud#cloud-architecture-and-scalability) 了解更多详细信息。
+> 对于每个区域的 URL 及其存储数据的位置，请参阅 [Cloud regions](/langsmith/cloud-regions)。各地域运行的云服务请参见[Cloud architecture](/langsmith/cloud-architecture-and-scalability)。
 
 ## 法律与合规
 
@@ -24,11 +24,11 @@ LangSmith 遵守《通用数据保护条例》(GDPR) 以及适用于LangSmith �
 
 目前，我们在欧盟没有法人实体来签订客户合同。
 
-#### *如果我选择特定区域，是否适用不同的法律条款？*
+#### *如果我选择特定区域，是否适用不同的法律条款？*这些术语在受支持的云区域中是相同的。
 
-这些术语在受支持的云区域中是相同的。
+## 特点
 
-＃＃ 特征#### *如何使用特定区域实例？*
+#### *如何使用特定区域实例？*
 
 按照[account and API key setup guide](/langsmith/create-account-api-key)创建帐户和API密钥。确保在区域下拉列表中选择正确的区域。
 
@@ -46,7 +46,7 @@ LangSmith 目前不支持此功能，但如果您有兴趣，请通过 [support.
 
 #### *哪些数据将存储在我选择的区域中？*
 
-详情请参阅[cloud architecture reference](/langsmith/cloud#cloud-architecture-and-scalability)。
+参见[Regional storage](/langsmith/cloud-regions#regional-storage)。
 
 #### *我如何查看我的组织的区域？*
 
@@ -55,9 +55,7 @@ LangSmith 目前不支持此功能，但如果您有兴趣，请通过 [support.
 <table>
   <thead>
     <tr>
-      <th>LangSmith地区</th>
-
-      <th>
+      <th>LangSmith地区</th><th>
         主持人
       </th>
     </tr>
@@ -65,7 +63,9 @@ LangSmith 目前不支持此功能，但如果您有兴趣，请通过 [support.
 
   <tbody>
     <tr>
-      <td>GCP 美国</td><td>
+      <td>GCP 美国</td>
+
+      <td>
         `smith.langchain.com`
       </td>
     </tr>

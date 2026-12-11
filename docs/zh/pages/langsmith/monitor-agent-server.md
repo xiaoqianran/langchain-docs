@@ -79,13 +79,13 @@
 
 当代理服务器运行状况不佳或新的 [revision](/langsmith/agent-server-revisions) 失败或完成部署时，警报会发送 Slack 消息。每个代理服务器都有自己的警报设置。> [!注意]
 >
-> 警报适用于 GCP US、GCP EU 和 GCP APAC [regions](/langsmith/cloud#regions) LangSmith 云上的代理服务器。
+> 警报适用于 GCP US、GCP EU 和 GCP APAC [regions](/langsmith/cloud-regions) LangSmith 云上的代理服务器。
 
 要设置警报：
 
 1. 从[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-monitor-agent-server)，选择**代理服务器**。
 2. 选择代理服务器。
-3. 选择**监控**选项卡。 **警报**部分位于指标上方。如果代理服务器没有**监控**选项卡，则**警报**部分位于**概述**选项卡上的**修订**下方。
+3. 找到**警报**部分。它位于**概述**选项卡上的**修订**下方。如果代理服务器具有 **监控** 选项卡，则 **警报** 部分位于该选项卡的顶部。
 4. 选择 **将警报发送到 Slack**。
 5. 选择 Slack 通道。如果您的组织没有连接的 Slack 工作区，请先选择 **连接 Slack**。
 6. 选择要发送的警报。新设置已选择所有五个警报。

@@ -44,6 +44,39 @@ Type hints are **required** as they define the tool's input schema. The docstrin
 >
 > Prefer `snake_case` for tool names (e.g., `web_search` instead of `Web Search`). Some model providers have issues with or reject names containing spaces or special characters with errors. Sticking to alphanumeric characters, underscores, and hyphens helps to improve compatibility across providers.
 
+### Wrap an existing application
+
+When an agent needs data or actions from an existing web app, wrap that app's service layer as tools. Keep the agent graph independent of the web framework. The graph can run in the same process as the app. Pass plain inputs and outputs through tool functions. Do not pass request objects, ORM models, or framework session state into the graph.
+
+For write tools, enforce permissions in the service using a trusted caller identity from [runtime context](#context), not a model-supplied argument.
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.tools import tool, ToolRuntime
+
+# Existing service used by your API views or handlers
+from myapp.services import create_document
+
+
+@tool("create_document")
+def create_document_tool(
+    title: str,
+    body: str,
+    runtime: ToolRuntime,
+) -> str:
+    """Create a document in the application database.
+
+    Args:
+        title: Document title
+        body: Document body text
+    """
+    # Trusted identity from invoke-time context, not a tool argument
+    actor_id = runtime.context.user_id
+    doc = create_document(title=title, body=body, actor_id=actor_id)
+    return f"Created document {doc.id}"
+```
+
+Specialized domains can each expose their own tools. Coordinate them with the [subagents](/oss/python/langchain/multi-agent/subagents) pattern rather than coupling the graph to a specific web framework.
+
 ### Customize tool properties
 
 #### Custom tool name
@@ -244,7 +277,7 @@ def get_user_preference(
 Use [`Command`](https://reference.langchain.com/python/langgraph/types/Command) to update the agent's state. This is useful for tools that need to update custom state fields.
 Include a `ToolMessage` in the update so the model can see the result of the tool call:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import AgentState
 from langchain.messages import ToolMessage
 from langchain.tools import ToolRuntime, tool
@@ -289,7 +322,7 @@ Context provides immutable configuration data that is passed at invocation time.
 
 Access context through `runtime.context`. Configure a [checkpointer](/oss/python/langchain/short-term-memory) and pass `context` with a stable `thread_id` so the conversation persists across invocations:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from dataclasses import dataclass
 
 from langchain.agents import create_agent
@@ -492,6 +525,31 @@ def get_assistant_scoped_data(runtime: ToolRuntime) -> str:
 >
 > Requires `deepagents>=0.5.0` (or `langgraph>=1.1.5`).
 
+### Config
+
+Access callbacks, tags, and metadata for the current tool execution via `runtime.config`.
+
+For thread ID and run ID, use [`runtime.execution_info`](#execution-info) instead.
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.tools import tool, ToolRuntime
+
+@tool
+def log_run_tags(runtime: ToolRuntime) -> str:
+    """Log the tags for the current run."""
+    print(runtime.config.get("tags", []))  # [!code highlight]
+    return "Tags logged."
+```
+
+After registering `log_run_tags` with your agent, pass tags in `config` when you invoke it:
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+agent.invoke(
+    {"messages": [{"role": "user", "content": "Log the run tags."}]},
+    config={"tags": ["demo"]},
+)
+```
+
 > [accordion] Migrate from older injection patterns
 >
 > Older examples used `InjectedState`, `InjectedStore`, `get_runtime()`, or `InjectedToolCallId`. Use [`ToolRuntime`](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime) instead for one explicit interface to state, context, store, and execution metadata.
@@ -540,7 +598,7 @@ You can choose different return values for your tools:
 
 Return a string when the tool should provide plain text for the model to read and use in its next response.
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool
 
 
@@ -566,7 +624,7 @@ Use this when the result is naturally human-readable text.
 
 Return an object (for example, a `dict`) when your tool produces structured data that the model should inspect.
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool
 
 
@@ -627,7 +685,7 @@ Every tool call in the message history must have a corresponding `ToolMessage`.
 
 Use `runtime.tool_call_id` for the `tool_call_id` parameter. `ToolNode` enforces this requirement: if the update has no `ToolMessage` matching the tool call, it raises a `ValueError`.
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import ToolMessage
 from langchain.tools import ToolRuntime, tool
 from langgraph.types import Command
@@ -661,7 +719,7 @@ Use this when the tool is not just returning data, but also mutating agent state
 
 Set return direct on a tool to short-circuit the agent loop: the agent returns the tool's output to the caller immediately, without sending it back through the model for further processing.
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_openai import ChatOpenAI
@@ -714,7 +772,7 @@ Use this when:
 
 A tool with `return_direct=True` can also return a [`Command`](https://reference.langchain.com/python/langgraph/types/Command) to update graph state before the agent exits. Unlike a plain return value, a `Command` is not automatically converted into a `ToolMessage`. When the `Command` targets the current graph (`graph` is not set or is `None`), include a `ToolMessage` in `Command.update` matching the tool call's `tool_call_id`. Omitting it causes `ToolNode` to raise a `ValueError`, because every `AIMessage` tool call must have a corresponding `ToolMessage` in the message history.
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import ToolMessage
 from langchain.tools import ToolRuntime, tool
 from langgraph.types import Command
@@ -744,7 +802,7 @@ To write to a parent graph instead, set `graph=Command.PARENT`. In that case the
 
 Handle tool errors using LangChain agent [middleware](/oss/python/langchain/middleware) to retry failed tool calls or return custom error messages:
 
-```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -775,7 +833,7 @@ agent = create_agent(
 )
 ```
 
-```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -806,7 +864,7 @@ agent = create_agent(
 )
 ```
 
-```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -837,7 +895,7 @@ agent = create_agent(
 )
 ```
 
-```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -868,7 +926,7 @@ agent = create_agent(
 )
 ```
 
-```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -899,7 +957,7 @@ agent = create_agent(
 )
 ```
 
-```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -930,7 +988,7 @@ agent = create_agent(
 )
 ```
 
-```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -1143,10 +1201,10 @@ There are two approaches depending on whether tools are known ahead of time:
 >
 > When tools are discovered or created at runtime (e.g., loaded from an MCP server, generated based on user data, or fetched from a remote registry), you need to both register the tools and handle their execution dynamically.
 >
-> This requires two middleware hooks:
+> To register tools at runtime, use two middleware hooks:
 >
-> 1. `wrap_model_call` - Add the dynamic tools to the request
-> 2. `wrap_tool_call` - Handle execution of the dynamically added tools
+> 1. Add the tools to the model request in `wrap_model_call`.
+> 2. Provide the tool implementation in `wrap_tool_call`.
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.tools import tool
@@ -1190,14 +1248,10 @@ There are two approaches depending on whether tools are known ahead of time:
 > This approach is best when:
 >
 > * Tools are discovered at runtime (e.g., from an MCP server)
->
 > * Tools are generated dynamically based on user data or configuration
->
 > * You're integrating with external tool registries
 >
-> > [!NOTE]
-> >
-> > The `wrap_tool_call` hook is required for runtime-registered tools because the agent needs to know how to execute tools that weren't in the original tool list. Without it, the agent won't know how to invoke the dynamically added tool.
+> The tool-call hook is required because the agent cannot execute a runtime-registered tool without its implementation.
 
 ## Headless tools
 

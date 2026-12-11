@@ -4,7 +4,7 @@
 
 # 将 MCP 客户端连接到工具包
 
-将 Claude Code、Cursor、Managed Deep Agents 或其他 MCP 客户端连接到工具网关工具包，并对大型工具包使用搜索模式。
+将 Claude Code、Cursor、LangSmith Managed Agents 或其他 MCP 客户端连接到工具网关工具包，并对大型工具包使用搜索模式。
 
 > [!注意]
 >
@@ -26,7 +26,7 @@
 套件的 MCP URL 格式为 `<langsmith-api-url>/v1/managed-tools/kits/<kit-id>/mcp`。例如，在美国LangSmith云上：`https://api.smith.langchain.com/v1/managed-tools/kits/<kit-id>/mcp`。
 
 要复制它，请转至 **工具** > **工具包** 并打开该工具包。该套件的面板显示：* **MCP URL**，填写您所在区域的 API URL。
-* 设置 **Claude Code**、**Managed Deep Agents** 和 **Cursor**，套件的 URL 已存在于每个片段中。
+* 设置 **Claude Code**、**LangSmith Managed Agents** 和 **Cursor**，套件的 URL 已存在于每个片段中。
 * **搜索模式**开关，将 URL 和每个片段更改为 [search mode](#use-search-mode-for-large-kits)。
 
 要为客户提供您可以使用的所有工具，请使用 [me kit](/langsmith/tool-gateway-tool-kits#use-the-me-kit) 而不是精选套件。它的路径是 `/v1/managed-tools/kits/me/mcp`，它会替换以下任意步骤中的套件 URL。
@@ -66,13 +66,13 @@ Claude Code 列出了套件中的每个工具，包括您尚未连接的服务�
 }
 ```保存`mcp.json`后，打开Cursor中的**设置** > **MCP**，然后单击**重新加载**，以便Cursor拾取该套件。
 
-### 托管Deep Agents
+### LangSmith 托管代理
 
-[Managed Deep Agents](/langsmith/python/managed-deep-agents) 项目将该套件声明为具有 `"auth": "langsmith"` 的 MCP 服务器。然后，代理在每次调用时发送部署的 LangSmith API 密钥和工作区。工具网关使用运行代理的人员的凭据，或代理拥有的计划中代理的凭据。
+[Managed Agents](/langsmith/python/managed-agents) 项目将该套件声明为具有 `"auth": "langsmith"` 的 MCP 服务器。然后，代理在每次调用时发送部署的 LangSmith API 密钥和工作区。工具网关使用运行代理的人员的凭据，或代理拥有的计划中代理的凭据。
 
 > [!注意]
 >
-> 将工具网关与托管 Deep Agents 一起使用需要 `managed-deepagents` 版本 0.10.5 或更高版本（在 Python 和 TypeScript 包中）。
+> 将工具网关与托管代理一起使用需要 Python 和 TypeScript 包中的 `managed-deepagents` 版本 0.10.5 或更高版本。
 
 在`tools/mcp.py`或`tools/mcp.ts`中，将套件添加到`servers`地图：
 
@@ -106,7 +106,7 @@ export const mcp = defineMcp({
 
 每个项目定义一次`mcp`，并将每个套件或服务器添加为其`servers`映射中的条目。要在 Studio 中本地运行代理，请将 `LANGSMITH_WORKSPACE_ID` 设置为您的工作区 ID，并将 `LANGSMITH_API_KEY` 设置为您环境中的个人访问令牌。
 
-`"auth": "langsmith"` 不能与 `connection` 组合，也不能与选择要使用的凭据的标头组合。要在每次运行时使用 [profile](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-a-profile)，请设置 `"auth": {"type": "langsmith", "profile": "<profile-id>"}`。有关其他 MCP 服务器选项，请参阅[MCP connectors](/langsmith/python/managed-deep-agents-mcp-connectors)。
+`"auth": "langsmith"` 不能与 `connection` 组合，也不能与选择要使用的凭据的标头组合。要在每次运行时使用 [profile](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-a-profile)，请设置 `"auth": {"type": "langsmith", "profile": "<profile-id>"}`。有关其他 MCP 服务器选项，请参阅[MCP connectors](/langsmith/python/managed-agents-mcp-connectors)。
 
 ### 其他 MCP 客户端
 
@@ -167,7 +167,7 @@ const agent = createAgent({
 
 ## 对大型套件使用搜索模式
 
-许多客户端将服务器列出的每个工具都放入模型的提示中。包含许多工具的套件可能会用工具定义填充提示，并使工具选择不太准确。在搜索模式下，该工具包列出了三个工具，模型使用它们来查找和调用它需要的工具。
+许多客户端将服务器列出的每个工具都放入模型的提示中。包含许多工具的套件可能会用工具定义填充提示，并使工具选择不太准确。在搜索模式下，该套件列出了三个工具，模型使用它们来查找和调用所需的工具。
 
 搜索模式不是套件设置。客户端在连接到添加了 `?mode=search` 的套件 URL 时使用它。套件面板中的 **搜索模式** 开关仅将其添加到面板显示的 URL 和片段中：
 
@@ -203,7 +203,7 @@ claude mcp add --transport http support-agent \
 * [Connect accounts](/langsmith/tool-gateway-connect-accounts)
 * [Act as users and agents](/langsmith/tool-gateway-identity)
 * [Call tools](/langsmith/tool-gateway-call-tools)
-* [MCP connectors in Managed Deep Agents](/langsmith/python/managed-deep-agents-mcp-connectors)
+* [MCP connectors in LangSmith Managed Agents](/langsmith/python/managed-agents-mcp-connectors)
 
 ***
 

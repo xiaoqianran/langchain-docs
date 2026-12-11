@@ -14,7 +14,7 @@
 
 ## 可用性
 
-沙盒通常在所有 [LangSmith Cloud regions](/langsmith/cloud#regional-storage)、[BYOC](/langsmith/byoc) 和 [self-hosted](/langsmith/enable-self-hosted-sandboxes) 部署中可用。在 BYOC 上，使用属于 BYOC 工作区的 API 密钥。
+沙盒通常在所有 [LangSmith Cloud regions](/langsmith/cloud-regions)、[BYOC](/langsmith/byoc) 和 [self-hosted](/langsmith/enable-self-hosted-sandboxes) 部署中可用。在 BYOC 上，使用属于 BYOC 工作区的 API 密钥。
 
 有关自托管基础设施模型、扩展和升级，请参阅[Self-hosted Sandbox architecture](/langsmith/self-host-sandbox-architecture)。
 
@@ -112,7 +112,7 @@ await sandbox.delete();
 
 > [卡][Harbor](/langsmith/harbor-integrations#sandboxes)
 >
-> 在 LangSmith 沙盒上运行 Harbor 评估和部署。
+> 在 LangSmith 沙箱上运行 Harbor 评估和部署。
 
 ***
 

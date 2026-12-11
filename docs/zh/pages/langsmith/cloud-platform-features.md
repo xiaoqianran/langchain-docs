@@ -10,7 +10,7 @@ LangSmith代理服务器的纯云平台功能，包括数据区域、静态IP地
 
 ## 数据区域
 
-可以在任何[LangSmith Cloud region](/langsmith/cloud#regions)中创建部署。
+可以在任何[LangSmith Cloud region](/langsmith/cloud-regions)中创建部署。
 
 部署的数据区域由创建部署的LangSmith 组织的数据区域隐含。部署和部署的底层数据库无法在数据区域之间迁移。
 
@@ -107,7 +107,7 @@ LangSmith代理服务器的纯云平台功能，包括数据区域、静态IP地
 |集装箱|无服务器 S |无服务器 M |无服务器 L |
 | - | - | - | - |
 | API服务器| 0.4 个 vCPU/1 GiB | 2 个 vCPU / 2 GiB | 4 个 vCPU/4 GiB |
-|队列工作者| 0.4 个 vCPU/1 GiB | 2 个 vCPU / 2 GiB | 4 个 vCPU/4 GiB |
+|队列工作者 | 0.4 个 vCPU/1 GiB | 2 个 vCPU / 2 GiB | 4 个 vCPU/4 GiB |
 | **可计费运行时间总计** | **0.8 vCPU / 2 GiB** | **4 个 vCPU/4 GiB** | **8 个 vCPU/8 GiB** |
 |数据库|共享、多租户 |共享、多租户 |共享、多租户 |
 
@@ -118,8 +118,8 @@ LangSmith代理服务器的纯云平台功能，包括数据区域、静态IP地
 |每个副本的队列工作线程 | 1 个 vCPU / 2 GiB | 2 个 vCPU / 4 GiB | 4 个 vCPU / 8 GiB |
 |队列工作副本 | 1 到 10 | 1 至 20 | 1 至 40 |
 | **最低计费总运行时间** | **3 个 vCPU/6 GiB** | **6 个 vCPU/12 GiB** | **12 个 vCPU/24 GiB** |
-|数据库实例 | 1 个 vCPU / 4 GiB | 2 个 vCPU / 8 GiB | 4 个 vCPU/16 GiB |
-|数据库存储 |自动缩放磁盘 |自动缩放磁盘 |自动缩放磁盘 |
+|数据库实例| 1 个 vCPU / 4 GiB | 2 个 vCPU / 8 GiB | 4 个 vCPU/16 GiB |
+|数据库存储|自动缩放磁盘 |自动缩放磁盘|自动缩放磁盘 |
 
 最低计费运行时总数包括 2 个 API 服务器副本和 1 个队列工作线程。数据库容量单独计费，不包含在这些总计中。 [Autoscaling](#scaling) 按列出的每个副本大小添加运行时副本。
 
@@ -150,11 +150,11 @@ LangSmith代理服务器的纯云平台功能，包括数据区域、静态IP地
 专用部署添加和删除最多[maximum for its size](#sizes)的副本。 [API servers](/langsmith/agent-server#runtime-architecture) 和 [queue workers](/langsmith/agent-server#runtime-architecture) 是独立扩展的独立池，因此读取流量不会减慢运行提交速度，反之亦然：
 
 * **API 服务器** 在 CPU 上扩展。目标是 CPU 限制的 50%，这是 [sizes table](#sizes) 中请求的 vCPU 的两倍。最少有 2 个副本。
-* **队列工作线程** 根据 CPU 或运行积压进行扩展，以需要更多副本的为准。 CPU 目标是相同的。待办事项目标按 [⟦T13⟧](/langsmith/env-var-cloud#n_jobs_per_worker) 的 75% 计算待处理和正在运行的运行（向下舍入）。默认值为 10，目标是每个副本 7 次运行； 30 次运行需要 5 名工人。最小值为 1 个副本。内存不会触发缩放。 Redis 和数据库计算不会自动缩放。为了避免快速的扩展变化，缩减会等待 15 分钟，然后每 2 分钟删除最多 10% 的副本（至少一个）。它在修订版推出期间暂停。副本保持[billable](/langsmith/billing#langsmith-deployment-billing)，直到缩小规模。
+* **队列工作线程** 根据 CPU 或运行积压进行扩展，以需要更多副本的为准。 CPU 目标是相同的。待办事项目标按 [⟦T13⟧](/langsmith/env-var-cloud#n_jobs_per_worker) 的 75% 计算待处理和正在运行的运行（向下舍入）。默认值为 10，目标是每个副本 7 次运行； 30 次运行需要 5 名工人。最小值为 1 个副本。Memory does not trigger scaling. Redis and database compute do not autoscale.为了避免快速的扩展变化，缩减会等待 15 分钟，然后每 2 分钟删除最多 10% 的副本（至少一个）。它在修订版推出期间暂停。 Replicas remain [billable](/langsmith/billing#langsmith-deployment-billing) until they scale down.
 
 自动缩放会更改副本数量，但每个副本可用的 CPU 和内存由部署的 [size](#sizes) 固定。如果部署面临持续的 CPU 压力，或其容器内存不足，请将其升级到更大的大小。尺寸更改会作为新版本推出，无需停机；部署类型无法更改。
 
-应用程序级扩展杠杆（持久性模式、异步模式、避免同步阻塞、使用`/join`而不是轮询）适用于云，与自托管相同。基本概念参见[Scaling on self-hosted](/langsmith/agent-server-scale)；其中的 Helm 和资源配置不适用于 Cloud。
+应用程序级扩展杠杆（持久性模式、异步模式、避免同步阻塞、使用`/join`而不是轮询）适用于云，与自托管相同。 See [Scaling on self-hosted](/langsmith/agent-server-scale) for the underlying concepts;其中的 Helm 和资源配置不适用于 Cloud。
 
 ## 后续步骤
 

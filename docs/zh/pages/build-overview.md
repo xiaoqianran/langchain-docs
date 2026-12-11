@@ -56,9 +56,13 @@ LangSmith 托管代理、Deep Agents、LangChain 和 LangGraph 共享相同的�
 
 ## 使用现成的代理
 
-> [卡片] [Deep Agents Code](/oss/deepagents/code/overview)
+> [卡][Design Agent](/langsmith/managed-agents-design-agent)
 >
-> 基于Deep Agents SDK 构建的开源终端编码代理 (`dcode`)。在会话中切换模型、自定义技能和内存，并批准从 CLI 执行 shell。
+> 部署一个开源设计代理，用于在 Slack 中接收请求并交付完成的文件。
+
+> [卡片] [Persistent Agent](https://github.com/langchain-samples/Persistent-Agent)
+>
+> 部署一个开源代理，随着时间的推移跟踪目标并在后台处理这些目标。
 
 ＃＃ 探索> [选项卡] Python
 >

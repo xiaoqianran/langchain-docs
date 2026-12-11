@@ -12,7 +12,7 @@
 
 > [!注意]
 >
-> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
+> LangSmith 托管代理位于 [beta](/langsmith/release-stages)、[LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 
 ## 先决条件
 
@@ -54,7 +54,7 @@ npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agen
 
 ## 步骤 4：搭建、配置、测试和部署
 
-按顺序执行快速入门步骤：使用`mda`初始化项目，配置模型和说明，添加页面所示的搜索，在LangSmith Studio中测试，并使用`mda` CLI进行部署。当仪表板操作或凭证只能由用户在 LangSmith UI 中完成时，停下来询问。
+按顺序执行快速入门步骤：使用`mda`初始化项目，配置模型和说明，添加页面所示的搜索，在LangSmith Studio中测试，并使用`mda` CLI进行部署。停下来询问仪表板操作或凭证何时只能由用户在 LangSmith UI 中完成。
 
 ## 规则* 关注快速入门。除非指南要求，否则请勿添加不相关的产品或重写生成的项目布局。
 * 优先使用 `mda` CLI 和 `langchain-managed-deep-agents` 技能，而不是发明自定义部署路径。
@@ -106,7 +106,7 @@ OPENAI_API_KEY=<OPENAI_API_KEY>
 
 LangSmith 托管代理在 LangSmith 上运行。您的 LangSmith API 密钥使用 `mda dev` 验证本地开发，使用 `mda deploy` 部署代理，并在 [LangSmith Studio](/langsmith/studio) 中打开代理，以便您可以与其聊天并检查跟踪。
 
-[Sign up for LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-agents-quickstart) 如果您还没有帐户。要创建 LangSmith API 密钥，请打开 [Settings](https://smith.langchain.com/settings)，转至 **API 密钥**，然后单击 **创建 API 密钥**。欲了解更多详情，请参阅[Create an account and API key](/langsmith/create-account-api-key)。
+[Sign up for LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-agents-quickstart) 如果您还没有帐户。要创建 LangSmith API 密钥，请打开 [Settings](https://smith.langchain.com/settings)，转到 **API 密钥**，然后单击 **创建 API 密钥**。欲了解更多详情，请参阅[Create an account and API key](/langsmith/create-account-api-key)。
 
 在 [BYOC](/langsmith/byoc) 上，登录您自己的数据平面并在其中创建密钥。还将 `LANGSMITH_ENDPOINT` 设置为数据平面的 API URL。参见[Select a BYOC data plane](/langsmith/javascript/managed-agents-deploy#select-a-byoc-data-plane)。
 
@@ -258,7 +258,7 @@ export const agent = defineDeepAgent({
 > });
 > ```
 >
-> 在下一步中部署代理后，创建代理拥有的连接。代理拥有的凭据属于部署，因此此命令在第一次成功部署后出现：
+> 在[deploy the agent](#deploy-the-agent)之后，创建代理拥有的连接。代理拥有的凭据属于部署，因此此命令在第一次成功部署后出现：
 >
 > ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > npx mda connections create research-tavily --secret-from-env MDA_DEV_RESEARCH_TAVILY
@@ -293,13 +293,13 @@ bun install
 bunx mda dev
 ```
 
-`mda dev` 从 `.env` 加载 API 密钥，启动本地代理服务器，并在 LangSmith Studio 中打开代理。在 Studio 中，发送：
+`mda dev` 从 `.env` 加载 API 密钥，启动本地代理服务器，并在 LangSmith Studio 中打开代理。
+
+在 Studio 中，发送：
 
 ```txt wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 What were the main announcements from the latest LangChain release?
-```
-
-您应该看到代理调用网络搜索工具，然后返回引用来源的简洁答案。如果搜索从未出现在跟踪中，请确认提供程序工具字典与您在`agent.py`或`agent.ts`中设置的模型匹配。
+```您应该看到代理调用网络搜索工具，然后返回引用来源的简洁答案。如果搜索从未出现在跟踪中，请确认提供程序工具字典与您在`agent.py`或`agent.ts`中设置的模型匹配。
 
 在您注册代理之前，跟踪会导致错误。详情请参见[Trace local runs](/langsmith/javascript/managed-agents-local-development#trace-local-runs)。
 
@@ -329,11 +329,11 @@ bunx mda deploy
 
 > [卡][Patterns](/langsmith/javascript/managed-agents-patterns)
 >
-> 将内存、计划、Slack 通道和异步子代理合并到工作代理中。> [卡][Design agent template](/langsmith/javascript/managed-agents-design-agent)
->
-> 部署LangChain的开源设计代理，而不是从头开始搭建脚手架。
+> 将内存、计划、Slack 通道和异步子代理合并到工作代理中。
 
-> [卡][Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)
+> [卡][Design agent template](/langsmith/javascript/managed-agents-design-agent)
+>
+> 部署LangChain的开源设计代理，而不是从头开始搭建脚手架。> [卡][Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)
 >
 > 部署开源持久代理：内存支持的目标、Slack 监视、夜间梦想和后台子代理。
 

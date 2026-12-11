@@ -50,12 +50,15 @@ SmithDB 是LangSmith 的跟踪数据存储。 LangSmith 服务接收运行和反
 |元存储 | SmithDB 的 PostgreSQL 数据库。它保留每个细分的记录，并存储新的反馈。 |
 |磁盘缓存| SmithDB Pod 的缓存卷，位于本地 SSD 或网络磁盘上。它仅保存数据的副本，而不是唯一的副本。 |
 |查询池 |针对一种类型的请求的一组 SmithDB 查询 pod。参见[Query pools](#query-pools)。 |
-|压实|将小段合并为大段、将反馈写入文件以及删除过期和已删除的数据的后台工作。 ||切片 |集群管理器提供给 SmithDB pod 的密钥空间范围。对于摄取来说，关键是租户和项目。对于查询，关键是租户。 |
+|压实|将小段合并为大段、将反馈写入文件以及删除过期和已删除的数据的后台工作。 ||压实作业|一个压缩工作单元，例如小段的合并。压缩调度程序计划作业，压缩工作人员运行它们。 |
+|切片|集群管理器提供给 SmithDB pod 的密钥空间范围。对于摄取来说，关键是租户和项目。对于查询，关键是租户。 |
 
 ## 另请参阅
 
 * [How SmithDB handles data](/langsmith/self-host-smithdb-data-paths)
 * [Enable SmithDB on self-hosted LangSmith](/langsmith/self-host-smithdb)
+* [Recommended SmithDB alerts](/langsmith/self-host-smithdb-alerts)
+* [Diagnose common SmithDB issues](/langsmith/self-host-smithdb-common-issues)
 * [Essential SmithDB metrics](/langsmith/self-host-smithdb-metrics)
 * [Configure SmithDB for scale](/langsmith/self-host-smithdb-scale)
 * [Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting)

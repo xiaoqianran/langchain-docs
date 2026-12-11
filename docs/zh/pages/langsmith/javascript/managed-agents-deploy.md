@@ -10,7 +10,7 @@
 
 > [!注意]
 >
-> LangSmith 托管代理位于 [beta](/langsmith/release-stages)、[LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
+> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 
 本页介绍秘密路由和部署选项。要在部署之前测试代理，请参阅[Develop locally with LangSmith Studio](/langsmith/javascript/managed-agents-local-development)。有关命令标志、部署步骤列表和故障排除，请参阅 [CLI reference](/langsmith/javascript/managed-agents-cli)。要部署已完成的开源项目，请参阅 [design agent](/langsmith/javascript/managed-agents-design-agent) 和 [persistent agent](https://github.com/langchain-samples/Persistent-Agent) 模板。
 
@@ -169,11 +169,19 @@ MDA_INGRESS_SECRET=<MDA_INGRESS_SECRET>
 
 有关身份验证密钥顺序和保留变量，请参阅[CLI reference](/langsmith/javascript/managed-agents-cli#authentication)。
 
-## 从 GitHub 部署
+## 从 Studio 部署现成的代理
 
-从LangSmith云中的 GitHub 存储库构建和部署代理，并可选择在分支推送时自动重建。首先为您的存储库授权 GitHub 应用程序。参见[Manage GitHub repository access](/langsmith/deploy-to-cloud#manage-github-repository-access)。
+LangSmith Studio 在 **现成代理** 下列出了预构建的托管代理模板。要在不使用 CLI 的情况下部署模板，请选择模板并遵循 **从模板开始** 流程：连接 GitHub、添加模型密钥、添加支付卡并进行部署。
 
-从 GitHub 部署：1. 将您的 [Managed Agent project](/langsmith/javascript/managed-agents-project-structure) 推送到 GitHub。不要提交 `.env` 或 `.mda/build/`。
+模型密钥步骤接受 Anthropic 或 OpenAI API 密钥并将其存储为工作区机密（`ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`）。
+
+预构建模板在 BYOC 上不可用。要自行部署模板的存储库，请参阅 [design agent](/langsmith/javascript/managed-agents-design-agent) 和 [Persistent Agent](https://github.com/langchain-samples/Persistent-Agent) 模板。
+
+## 从 GitHub 部署从LangSmith云中的 GitHub 存储库构建和部署代理，并可选择在分支推送时自动重建。首先为您的存储库授权 GitHub 应用程序。参见[Manage GitHub repository access](/langsmith/deploy-to-cloud#manage-github-repository-access)。
+
+从 GitHub 部署：
+
+1. 将您的[Managed Agent project](/langsmith/javascript/managed-agents-project-structure)推送到GitHub。不要提交 `.env` 或 `.mda/build/`。
 2. 在[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-agents-deploy)中，打开**代理服务器**并选择**+代理服务器**。选择您的存储库，命名部署，然后设置分支或标签。
 3. 选择 **这是托管代理项目** 并将 **项目目录** 设置为包含 `agent.py` 或 `agent.ts` 的路径（`.` 表示存储库根目录）。
 4. 为 [Agent Server type](/langsmith/cloud-platform-features#deployment-types) 选择 **无服务器** 或 **专用**，并可选择启用推送自动更新。
@@ -191,9 +199,7 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 > [卡][Agent Server](/langsmith/agent-server)
 >
-> 探索托管部署的运行时。
-
-> [卡][MCP endpoint](/langsmith/javascript/managed-agents-mcp-endpoint)
+> 探索托管部署的运行时。> [卡][MCP endpoint](/langsmith/javascript/managed-agents-mcp-endpoint)
 >
 > 将部署的代理作为工具公开给 MCP 客户端。
 
@@ -203,9 +209,11 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 > [卡][Schedules](/langsmith/javascript/managed-agents-schedules)
 >
-> 根据托管 cron 计划运行代理。> [卡][Custom tools](/langsmith/javascript/managed-agents-tools)
+> 根据托管 cron 计划运行代理。
+
+> [卡][Custom tools](/langsmith/javascript/managed-agents-tools)
 >
-> 将编写的 LangChain 工具添加到代理定义中。
+> 将创作的 LangChain 工具添加到代理定义中。
 
 > [卡][CLI reference](/langsmith/javascript/managed-agents-cli)
 >

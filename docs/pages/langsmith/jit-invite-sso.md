@@ -2,6 +2,8 @@
 
 # Manage user access in SSO organizations
 
+Control how users join a LangSmith organization that uses SSO with JIT provisioning, invites, and default organization and workspace roles.
+
 LangSmith provides flexible controls for managing how users join your [organization](/langsmith/administration-overview#organizations) when using [Single Sign-On (SSO) authentication](/langsmith/authentication-methods). You can independently enable or disable both Just-In-Time (JIT) provisioning and user invites to match your organization's security and onboarding requirements.
 
 When SSO is enabled, you have two independent settings: [JIT provisioning](#jit-provisioning) automatically adds users when they sign in via SSO, while [invites](#invites) allow administrators to invite users manually before they can access the organization. [Configure these settings](#configuration-scenarios) in any combination to control your user onboarding workflow.
@@ -14,7 +16,7 @@ You can control the following two settings independently to manage how users joi
 
 ### JIT provisioning
 
-The `jit_provisioning_enabled` setting controls automatic user provisioning. When enabled, users who authenticate via your SSO provider are automatically added to your [organization](/langsmith/administration-overview#organizations) and assigned to default [workspaces](/langsmith/administration-overview#workspaces) with a default [role](/langsmith/rbac). For more details, refer to [Configure default SSO settings](#configure-default-sso-settings). When disabled, users must be explicitly invited or added via [SCIM](#scim-integration) before they can access the organization.
+The `jit_provisioning_enabled` setting controls automatic user provisioning. When enabled, users who authenticate via your SSO provider are automatically added to your [organization](/langsmith/administration-overview#organizations) with a default [organization role](/langsmith/rbac#organization-roles). They also receive a default workspace role in each default workspace. For more details, refer to [Configure default SSO settings](#configure-default-sso-settings). When disabled, users must be explicitly invited or added via [SCIM](#scim-integration) before they can access the organization.
 
 ### Invites
 
@@ -84,7 +86,7 @@ When a user attempts to sign in via SSO, LangSmith follows this decision flow:
    ```
 4. Check if JIT provisioning is enabled:
    ```
-   ├─ YES → Automatically provision user with default SSO workspaces/role
+   ├─ YES → Automatically provision user with default SSO roles and workspaces
    └─ NO → Deny access (user must be added via SCIM or by administrator)
    ```
 
@@ -128,7 +130,7 @@ User billy@company.com signs in via SSO:
 
 * All users who authenticate via SSO are automatically provisioned.
 * Admins cannot send invitations.
-* All new users receive the same default workspaces and role.
+* New members receive the default organization role and the default workspace role in each selected workspace.
 
 ### Invite only (JIT disabled)
 
@@ -179,21 +181,18 @@ User billy@company.com signs in via SSO:
 
 ## Configure default SSO settings
 
-When [JIT provisioning](#jit-provisioning) is enabled, configure default settings for new users:
+The SSO defaults set the initial roles and workspaces for new members added through [JIT provisioning](#jit-provisioning). [Pending invites take precedence](#how-user-access-works).
 
-1. Default workspace role. Choose the [workspace role](/langsmith/rbac#workspace-roles) that users receive when automatically provisioned. For details on what each role can do, refer to [Organization and workspace operations](/langsmith/organization-workspace-operations). Options include:
+Changing the defaults does not change the organization role of existing members or their role in workspaces they already belong to. While JIT provisioning is enabled, existing members join any newly added default workspace, with the default workspace role, the next time they sign in through SSO.
 
-   * **[Viewer](/langsmith/rbac#workspace-viewer)**: Read-only access
-   * **[User](/langsmith/rbac#organization-user)**: Standard access
-   * **[Editor](/langsmith/rbac#workspace-editor)**: Can modify resources
-   * **[Admin](/langsmith/rbac#workspace-admin)**: Full workspace control
+Changing the defaults requires `organization:authentication:manage` and `organization:access-control:manage`. To configure them after setting up your SSO provider:
 
-2. Default workspaces. Select one or more workspaces that users are automatically added to. Users receive the same role in all selected workspaces. To configure:
+1. Go to **Settings** > **Login & Provisioning** > **SSO** and open your provider's settings.
+2. Set **Default organization role**. Choose a built-in or [custom organization role](/langsmith/rbac#custom-roles), except Organization Admin or Organization Operator.
+3. Set **Default workspace role** to the [workspace role](/langsmith/rbac#workspace-roles) new members receive in each selected workspace.
+4. Set **Default workspaces** to the workspaces new members join automatically.
 
-   1. Go to **Settings** > **Login & Provisioning** > **SSO**.
-   2. Set **Default workspace role**.
-   3. Select **Default workspaces**.
-   4. Save your configuration.
+If you do not configure a default organization role, new members provisioned through SSO receive [Organization User](/langsmith/rbac#organization-user). To restore this default, select **Organization User**.
 
 ## SCIM integration
 

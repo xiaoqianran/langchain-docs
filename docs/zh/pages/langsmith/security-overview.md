@@ -29,13 +29,13 @@ LangChain 保持 SOC 2 Type II 认证，每年进行审核，并持有 ISO/IEC 2
 
 |型号|控制平面|数据平面|数据所在 |
 | - | - | - | - |
-| [Cloud](/langsmith/cloud) | LangChain | LangChain |您在注册时选择的[region](/langsmith/cloud#regions)：GCP 美国、欧盟或亚太地区、AWS 美国或 Azure 美国。 |
+| [Cloud](/langsmith/cloud) | LangChain | LangChain |您在注册时选择的[region](/langsmith/cloud-regions)：GCP 美国、欧盟或亚太地区、AWS 美国或 Azure 美国。 |
 | [BYOC](/langsmith/byoc) | LangChain | LangChain，在您的云帐户中 |您的云帐户，位于您选择的区域。 |
 | [Self-hosted](/langsmith/self-hosted) |你|你|您的环境，在您运行的任何区域。 |
 
 [Hybrid](/langsmith/hybrid) 仅更改代理服务器运行的位置。您托管代理服务器，它们将跟踪发送到LangSmith云或自托管实例，因此跟踪数据位于该实例运行的任何地方。BYOC 在 AWS 上全面可用 (GA)，在 GCP 和 Azure 上则处于测试阶段。自托管 LangSmith 和 BYOC 需要 [Enterprise plan](/langsmith/pricing-plans)。
 
-云将您组织的数据存储在您注册的区域。您不能将组织移动到另一个区域。对于存储在您所在区域之外的数据，例如身份验证和计费数据，请参阅[Regional storage](/langsmith/cloud#regional-storage)和[Regions FAQ](/langsmith/regions-faq)。
+云将您组织的数据存储在您注册的区域。您不能将组织移动到另一个区域。对于存储在您所在区域之外的数据，例如身份验证和计费数据，请参阅[Regional storage](/langsmith/cloud-regions#regional-storage)和[Regions FAQ](/langsmith/regions-faq)。
 
 ## 身份和访问
 

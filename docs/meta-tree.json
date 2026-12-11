@@ -885,9 +885,15 @@
           "rel": "langsmith/cloud.md"
         }
       ],
+      "cloud-architecture-and-scalability": [
+        {
+          "title": "LangSmith Cloud architecture",
+          "rel": "langsmith/cloud-architecture-and-scalability.md"
+        }
+      ],
       "cloud-ip-allowlist": [
         {
-          "title": "IP allowlisting",
+          "title": "LangSmith Cloud IP addresses",
           "rel": "langsmith/cloud-ip-allowlist.md"
         }
       ],
@@ -907,6 +913,12 @@
         {
           "title": "API rate limits",
           "rel": "langsmith/cloud-rate-limits.md"
+        }
+      ],
+      "cloud-regions": [
+        {
+          "title": "LangSmith Cloud regions",
+          "rel": "langsmith/cloud-regions.md"
         }
       ],
       "code-evaluator-sdk": [
@@ -2065,6 +2077,12 @@
         {
           "title": "How to return categorical vs numerical metrics",
           "rel": "langsmith/metric-type.md"
+        }
+      ],
+      "migrate-to-user-groups": [
+        {
+          "title": "Migrate from group naming conventions to user groups",
+          "rel": "langsmith/migrate-to-user-groups.md"
         }
       ],
       "model-configurations": [
@@ -6871,6 +6889,14 @@
         {
           "title": "Create a project or experiment",
           "rel": "langsmith/smith-api/sessions/create-a-project-or-experiment.md"
+        },
+        {
+          "title": "Delete a project",
+          "rel": "langsmith/smith-api/sessions/delete-a-project.md"
+        },
+        {
+          "title": "Delete projects",
+          "rel": "langsmith/smith-api/sessions/delete-projects.md"
         },
         {
           "title": "Get a tracing project",

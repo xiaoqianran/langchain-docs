@@ -2,13 +2,13 @@
 
 <!-- langchain-docs: Build a deep research agent | https://docs.langchain.com/oss/javascript/deepagents/deep-research -->
 
-# Build a deep research agent
+# 构建深度研究代理
 
-使用托管 Deep Agents 或 Deep Agents SDK 构建具有子代理委托的多步骤网络研究代理
+使用 LangSmith 托管代理或 Deep Agents SDK 构建具有子代理委托的多步骤网络研究代理
 
 ## 概述
 
-本指南展示了如何使用 [Deep Agents](/oss/javascript/deepagents) 构建多步骤网络研究代理。 The agent decomposes research questions into focused tasks, delegates them to specialized sub-agents, and synthesizes findings into a comprehensive report.
+本指南展示了如何使用 [Deep Agents](/oss/javascript/deepagents) 构建多步骤网络研究代理。该代理将研究问题分解为重点任务，将其委托给专门的子代理，并将研究结果综合成一份综合报告。
 
 您构建的代理将：
 
@@ -24,24 +24,24 @@
 本教程涵盖：
 
 * [Subagents](/oss/javascript/deepagents/subagents) 用于并行、上下文隔离的研究
-* Custom [tools](/oss/javascript/langchain/tools) for web search
-* Multi-step planning with the opt-in [planning tool](/oss/javascript/deepagents/overview#task-planning)
+* 自定义[tools](/oss/javascript/langchain/tools)用于网络搜索
+* 可选择加入[planning tool](/oss/javascript/deepagents/overview#task-planning)进行多步骤规划
 
 ## 先决条件
 
 API 密钥用于：
 
-* Anthropic (Claude) or Google (Gemini)
+* Anthropic (克劳德) 或谷歌 (双子座)
 * [Tavily](https://www.tavily.com/) 用于网络搜索（可选；免费套餐就足够了）
-* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-deep-research) 用于跟踪（如果您使用 SDK，则可选；对于托管 Deep Agents 是必需的）
+* [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-deep-research) 用于跟踪（如果您使用 SDK，则可选；LangSmith 托管代理必需）
 
-## 选择你的路径本指南展示了如何使用 [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 和 Deep Agents SDK 构建此代理。托管 Deep Agents 让您无需管理基础设施即可部署代理。 Deep Agents SDK 可让您在使用相同的 Deep Agents 工具时获得最大的灵活性，并且您可以自己托管代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
+## 选择你的路径本指南展示了如何使用 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 和 Deep Agents SDK 构建此代理。托管代理允许您部署代理，而无需管理基础架构。 Deep Agents SDK 可让您在使用相同的 Deep Agents 工具时获得最大的灵活性，并且您可以自己托管代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
 
-> [选项卡] 托管 Deep Agents
+> [选项卡] 托管代理
 >
 >> [!注意]
 >>
->> 托管 Deep Agents 位于 [LangSmith Cloud](/langsmith/cloud) 和 [Bring Your Own Cloud (BYOC)](/langsmith/byoc) 上的 [beta](/langsmith/release-stages)。使用托管 Deep Agents CLI 和 SDK v0.10 或更高版本进行 BYOC。
+>> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 >
 > ### 设置
 >
@@ -101,7 +101,7 @@ API 密钥用于：
 > **1。添加工具**
 >> 创建自定义搜索工具。 `tavily_search` 工具使用 Tavily 进行 URL 发现，然后获取完整的网页内容，以便代理可以分析完整的源而不是摘要。
 >
-> Create `tools/search.ts`:
+> 创建`tools/search.ts`：
 >
 > ```ts tools/search.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { tool } from "langchain";
@@ -190,7 +190,7 @@ API 密钥用于：
 >
 > **2。添加协调器指令**
 >
-> 将研究工作流程和子代理协调指导放入`instructions.md`。 Managed Deep Agents 加载此文件作为 Orchestrator 系统提示：
+> 将研究工作流程和子代理协调指导放入`instructions.md`。托管代理会在 Orchestrator 系统提示时加载此文件：
 >
 > ```markdown instructions.md expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Research Workflow
@@ -294,13 +294,13 @@ API 密钥用于：
 > - Bias towards focused research over exhaustive exploration
 > ```
 >
-> 部署时，托管 Deep Agents 会将这些指令同步到 [Context Hub](/langsmith/javascript/managed-deep-agents-context-hub)。
+> 部署时，托管代理会将这些说明同步到 [Context Hub](/langsmith/javascript/managed-agents-context-hub)。
 >
 > **3。创建代理**
 >
-> 你只需将主要特工的指令放入`instructions.md`即可。将脚手架代理条目替换为下面的完整文件。它设置模型、工具、研究子代理（包括子代理自己的提示）和[⟦T37⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)，以便代理可以为[task planning](/oss/javascript/deepagents/overview#task-planning)调用`write_todos`。 `name` 是必需的：MDA 将其用作 LangGraph 助手 ID 和默认部署名称。
+> 你只需将主要特工的指令放入`instructions.md`即可。将脚手架代理条目替换为下面的完整文件。它设置模型、工具、研究子代理（包括子代理自己的提示）和[⟦T37⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)，以便代理可以为[task planning](/oss/javascript/deepagents/overview#task-planning)调用`write_todos`。 `name` 是必需的：托管代理将其用作 LangGraph 助理 ID 和默认部署名称。
 >
-> Replace `agent.ts`. Choose your provider:
+> 更换`agent.ts`。选择您的提供商：
 >
 >> [标签] 克劳德
 >>
@@ -456,7 +456,7 @@ API 密钥用于：
 > Compare the main approaches to context engineering for AI agents in 2025.
 > ```
 >
-> 您应该通过`write_todos`查看协调器计划，委托给研究子代理，并撰写报告。欲了解更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/javascript/managed-deep-agents-local-development)。
+> 您应该通过`write_todos`查看协调器计划，委托给研究子代理，并撰写报告。有关更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/javascript/managed-agents-local-development)。
 >
 > **2。部署（可选）**
 >
@@ -472,7 +472,7 @@ API 密钥用于：
 > bunx mda deploy
 > ```
 >
-> 成功后，CLI 将打印部署仪表板 URL。参见[Deploy](/langsmith/javascript/managed-deep-agents-deploy)。
+> 成功后，CLI 将打印部署仪表板 URL。参见[Deploy](/langsmith/javascript/managed-agents-deploy)。
 
 > [标签] Deep Agents SDK
 >
@@ -767,7 +767,7 @@ API 密钥用于：
 > - Stop when you have sufficient information to answer comprehensively
 > - Bias towards focused research over exhaustive exploration`;
 > ```
->> Then add the model and agent.选择您的提供商：
+>> 然后添加模型和代理。选择您的提供商：
 >
 >> [标签] 克劳德
 >>
@@ -856,9 +856,9 @@ API 密钥用于：
 >
 > ### 运行代理
 >
-> You can run the agent synchronously, meaning it will wait for the full result and then print it, or you can stream updates as they come in.
+> 您可以同步运行代理，这意味着它将等待完整结果然后打印它，或者您可以在更新到来时流式传输它们。
 >
-> Add the code from the respective tab at the bottom of `agent.ts`:
+> 从`agent.ts`底部的相应选项卡添加代码：
 >
 >> [tab] 同步运行
 >>
@@ -919,7 +919,7 @@ API 密钥用于：
 > > }
 > > ```
 >
-> Run the agent from the project root:
+> 从项目根运行代理：
 >
 > ```sh theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > npx tsx agent.ts
@@ -933,11 +933,11 @@ API 密钥用于：
 
 ## 后续步骤
 
-现在您已经构建了代理，通过编辑协调器指令来自定义工作流程（托管Deep Agents：`instructions.md`；SDK：代理文件中的提示常量）。 You can also tune the delegation limits to allow more parallel sub-agents or delegation rounds.
+现在您已经构建了代理，通过编辑协调器指令来自定义工作流程（LangSmith托管代理：`instructions.md`；SDK：代理文件中的提示常量）。您还可以调整委派限制以允许更多并行子代理或委派轮次。
 
-For more information on the concepts in this tutorial, see:* [Subagents](/oss/javascript/deepagents/subagents)：使用不同的工具和提示配置子代理
+有关本教程中的概念的更多信息，请参阅：* [Subagents](/oss/javascript/deepagents/subagents)：使用不同的工具和提示配置子代理
 * [Customization](/oss/javascript/deepagents/customization)：自定义模型、工具、系统提示，可选[task planning](/oss/javascript/deepagents/overview#task-planning)
-* [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)：使用托管部署基础架构构建深度代理
+* [Managed Agents](/langsmith/javascript/managed-agents-overview)：使用托管部署基础架构构建深度代理
 * [LangSmith](/langsmith/observability)：跟踪研究运行并调试多步骤行为
 * [Deep Research Course](https://academy.langchain.com/courses/deep-research-with-langgraph)：LangGraph深度研究完整课程
 

@@ -6,7 +6,7 @@
 
 在几分钟内构建您的第一个深度代理
 
-本指南将引导您使用 Deep Agents SDK 创建第一个深度代理。使用 SDK 以获得最大的灵活性并自行托管代理或运行自定义 [Agent Server](/langsmith/agent-server)。要在生产环境中运行代理而无需管理基础设施，请参阅 [Managed Deep Agents quickstart](/langsmith/javascript/managed-deep-agents-quickstart)。
+本指南将引导您使用 Deep Agents SDK 创建第一个深度代理。使用 SDK 以获得最大的灵活性并自行托管代理或运行自定义 [Agent Server](/langsmith/agent-server)。要在生产环境中运行代理而无需管理基础设施，请参阅 [LangSmith Managed Agents quickstart](/langsmith/javascript/managed-agents-quickstart)。
 
 您将建立一个可以进行研究和撰写报告的研究代理。
 
@@ -36,7 +36,7 @@
 3. 对于可选的LangSmith追踪，请按照[https://docs.langchain.com/langsmith/create-an-agent](https://docs.langchain.com/langsmith/create-an-agent)注册代理。请用户自行设置`LANGSMITH_AGENT_ID`、`LANGSMITH_AGENT_ENVIRONMENT`、`LANGSMITH_TRACING=true`、`LANGSMITH_API_KEY`。
 4. 根据指南中的示例研究查询运行代理并打印最终响应。
 
-## 规则* 请关注此自托管 SDK 快速入门。请勿添加托管 Deep Agents 部署、评估或不相关的框架。如果用户需要托管路径，请将其指向托管 Deep Agents 快速入门。
+## 规则* 请关注此自托管 SDK 快速入门。请勿添加 LangSmith 托管代理部署、评估或不相关的框架。如果用户需要托管路径，请将其指向托管代理快速入门。
 * 首选提供商内置网络搜索（如果可用）；仅在需要时使用 Tavilly。
 * 当秘密、提供商选择或项目约定不清楚时，询问而不是猜测。
 
@@ -64,7 +64,7 @@
 > 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。
 > * 安装 [LangChain Skills](https://github.com/langchain-ai/langchain-skills) 以提高代理在 LangChain 生态系统任务上的性能。
 >
-> 安装LangChain技能
+> 安装LangChain技巧
 >
 > 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
 >
@@ -156,7 +156,7 @@ pnpm add deepagents langchain @langchain/core
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
 
-> [标签] 奥拉马
+> [标签] 奥拉玛
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Local: Ollama must be running on your machine
@@ -452,7 +452,7 @@ Deep Agents 内置 [streaming](/oss/javascript/langchain/event-streaming)，用�
 
 * **自定义您的代理**：了解[customization options](/oss/javascript/deepagents/customization)，包括自定义系统提示、工具和子代理。
 * **添加长期记忆**：跨对话启用[persistent memory](/oss/javascript/deepagents/memory)。
-* **部署到生产**：使用[Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview)在LangSmith中创建、运行和操作深度代理。
+* **部署到生产环境**：使用[LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)在LangSmith中创建、运行和操作深度代理。
 * **测试和评估**：使用 [LangSmith evaluation](/langsmith/evaluation-quickstart) 运行自动化测试并根据数据集衡量代理的性能。
 
 ***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。

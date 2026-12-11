@@ -10,7 +10,7 @@
 
 它建立在 [subagents](/oss/python/deepagents/subagents) 的基础上，它同步运行并阻止主管直到完成。当任务长时间运行、可并行或需要中途引导时，请使用异步子代理。
 
-要在托管代理中运行异步子代理，请使用 `async: true` 启用它们。参见[Async subagents in Managed Deep Agents](/langsmith/python/managed-deep-agents-subagents#async-subagents)。
+要在托管代理中运行异步子代理，请使用 `async: true` 启用它们。参见[Async subagents in LangSmith Managed Agents](/langsmith/python/managed-agents-subagents#async-subagents)。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph TB
@@ -25,13 +25,13 @@ graph TB
 
 > [!注意]
 >
-> 异步子代理可以在任何实现 [Agent Protocol](https://github.com/langchain-ai/agent-protocol) 的服务器上运行，例如 [LangSmith Agent Server](/langsmith/agent-server) 或自托管代理协议服务器。每个子代理独立于主管运行。 Supervisor通过SDK启动、检查、更新、取消。通知和 Webhooks 需要 [Agent Server](/langsmith/agent-server)。
+> 异步子代理可以在任何实现 [Agent Protocol](https://github.com/langchain-ai/agent-protocol) 的服务器上运行，例如 [LangSmith Agent Server](/langsmith/agent-server) 或自托管代理协议服务器。每个子代理独立于主管运行。 Supervisor通过SDK启动、检查、更新、取消。通知和 Webhook 需要 [Agent Server](/langsmith/agent-server)。
 
 ## 比较同步和异步子代理|尺寸|同步子代理 |异步子代理 |
 | - | - | - |
 | **执行模型** |主管阻塞直到子代理完成 |立即返回任务ID；主管继续|
 | **它在哪里运行** |在主管的运行中|在服务器（代理服务器或另一个代理协议服务器）上的自己的线程上 |
-| **并发** |并行但阻塞|并行和非阻塞|
+| **并发** |并行但阻塞 |并行和非阻塞|
 | **结果** |作为工具结果返回 |在代理服务器上，子代理通知主管；否则主管会致电 `check_async_task` |
 | **任务中期更新** |不可能|通过`update_async_task`发送后续指令 |
 | **取消** |不阻止主管就不可能 |通过`cancel_async_task`取消任务 |
@@ -40,7 +40,7 @@ graph TB
 
 ## 配置异步子代理
 
-将异步子代理定义为 [⟦T19⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgent) 规范列表，每个都指向一个代理协议服务器：
+将异步子代理定义为[⟦T19⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgent)规范列表，每个都指向一个代理协议服务器：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import AsyncSubAgent, create_deep_agent
@@ -69,7 +69,7 @@ agent = create_deep_agent(
 | `name` | `str` |必需的。唯一标识符。主管在启动任务时使用它。 |
 | `description` | `str` |必需的。该子代理的作用。主管用它来决定委托给哪个代理。 |
 | `graph_id` | `str` |必需的。代理协议服务器上的图形 ID（或助理 ID）。对于基于 LangGraph 的部署，这必须与在 `langgraph.json` 中注册的图表匹配。 |
-| `url` | `str` |选修的。省略时，使用 ASGI 传输（进程中）。设置后，使用 HTTP 传输到远程代理协议服务器。 |
+| `url` | `str` |选修的。省略时，使用 ASGI 传输（进程内）。设置后，使用 HTTP 传输到远程代理协议服务器。 |
 | `headers` | `dict[str, str]` |选修的。用于向远程服务器发出请求的附加标头。用于使用自托管代理协议服务器进行自定义身份验证。 |
 | `mode` | `"isolated" \| "fork"` |选修的。控制子代理在启动时接收的对话上下文。默认为`"isolated"`。参见[Choose a launch mode](#choose-a-launch-mode)。 |
 | `update_strategy` | `"interrupt" \| "enqueue"` |选修的。 `update_async_task` 如何在运行期间发送后续信息。默认为`"interrupt"`。参见[Understand the lifecycle](#understand-the-lifecycle)。 |
@@ -89,7 +89,7 @@ agent = create_deep_agent(
 
 ## 使用异步子代理工具
 
-配置异步子代理时，[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack) 中包含的 [⟦T44⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgentMiddleware) 为主管提供了五种工具：
+当配置异步子代理时，[⟦T44⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgentMiddleware)包含在[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack)中，为主管提供了五种工具：
 
 |工具|目的|返回|
 | - | - | - |
@@ -97,7 +97,7 @@ agent = create_deep_agent(
 | `check_async_task` |获取任务的当前状态，及其结果、错误或询问用户的内容 |状态，加上结果、错误或待处理的请求 |
 | `update_async_task` |向任务发送新指令 |确认后续已开始或已排队 |
 | `cancel_async_task` |停止任务 |确认|
-| `list_async_tasks` |列出跟踪的任务及其实时状态，可以选择按状态过滤 |每个任务的状态（无结果） |
+| `list_async_tasks` |列出跟踪的任务及其实时状态，可以选择按状态过滤 |每个任务的状态（无结果）|
 
 主管的法学硕士将这些工具称为任何其他工具。中间件自动处理线程创建、运行管理和状态持久性。
 
@@ -167,7 +167,7 @@ for message in state["messages"]:
 >
 > `webhook` 和 `notify_parent` 需要 `deepagents>=0.7.30`。 `notify_parent`在[**beta**](/oss/python/versioning)； API 和行为可能会在版本之间发生变化。
 
-设置 `webhook` 以使代理服务器在子代理运行完成时调用您的应用程序。该调用包括运行的线程 ID、运行 ID、状态和元数据，包括 `parent_thread_id` 和 `subagent_name`。要通过您的应用程序提供结果而不是唤醒主管，还要关闭家长通知。 Supervisor 在运行时仍会收到通知。
+设置 `webhook` 以使代理服务器在子代理运行完成时调用您的应用程序。该调用包括运行的线程 ID、运行 ID、状态和元数据，包括 `parent_thread_id` 和 `subagent_name`。要通过应用程序提供结果而不是唤醒主管，还要关闭家长通知。 Supervisor 在运行时仍会收到通知。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import AsyncSubAgent
@@ -304,7 +304,7 @@ async_subagents=[
 
 ## 选择部署拓扑
 
-### 单一部署单一部署意味着所有代理都使用 ASGI 传输共同部署在同一台服务器上。对于基于LangGraph的部署，将所有图表注册在一个`langgraph.json`中。这是推荐的起点——管理一台服务器，代理之间的网络延迟为零。
+### 单一部署单一部署意味着所有代理都使用 ASGI 传输共同部署在同一服务器上。对于基于LangGraph的部署，将所有图表注册在一个`langgraph.json`中。这是推荐的起点——管理一台服务器，代理之间的网络延迟为零。
 
 ### 拆分部署
 
@@ -344,7 +344,7 @@ async_subagents = [
 
 ## 最佳实践
 
-### 调整工人池规模以适应本地发展
+### 调整工人池规模以适应当地发展
 
 当使用 `langgraph dev` 在本地运行时，增加工作池以适应并发子代理运行。每个活动运行都会占用一个工作槽。具有 3 个并发子代理任务的主管需要 4 个插槽（1 个主管 + 3 个子代理）。配置不足会导致启动排队。
 

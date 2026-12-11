@@ -14,7 +14,7 @@
 
 ## 数据保留
 
-LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束时，LangSmith 删除该跟踪。
+LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束时，LangSmith 会删除该跟踪。
 
 ### 为什么保留很重要
 
@@ -39,7 +39,7 @@ LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束�
 
 默认保留层属于代理[environment](/langsmith/agent-environments)，而不属于整个代理。新环境继承工作区的默认层，您在[Configure trace tier distribution](/langsmith/billing#configure-trace-tier-distribution)中设置。更改工作区默认值不会更改现有环境，除非您选择将其应用到所有环境。无论其环境层如何，[auto-upgrade](#data-retention-auto-upgrades) 都可以将单个跟踪移至延长保留期。
 
-由于您为每个环境设置了层，因此一个代理可以将生产跟踪保留在较长的保留期，将开发跟踪保留在基础上。要更改整个代理的层，请在每个环境上进行设置。
+由于您为每个环境设置了层，因此一个代理可以将生产跟踪长期保留，并将开发跟踪保留在基础上。要更改整个代理的层，请在每个环境上进行设置。
 
 > [!提示]
 >
@@ -67,7 +67,7 @@ LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束�
 自动升级模型遵循两个原则：
 
 1. 通过 API 接收反馈、由在线评估程序评分或匹配自动化规则的跟踪通常比其他跟踪更有价值，因此将其保留更长时间非常有用。
-2. 无人交互的痕迹成本应低一个数量级。只有具有有意义的交互的痕迹才会以更高的扩展费率收费。
+2. 无人交互的痕迹成本应该低一个数量级。只有具有有意义的交互作用的迹线才会以更高的扩展费率收费。
 
 有关 LangSmith 定价的问题，请联系支持人员[support.langchain.com](https://support.langchain.com)。
 
@@ -89,7 +89,7 @@ LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束�
 * **LangSmith 痕迹（基本费用）**：每条痕迹，无论等级如何。
 * **LangSmith 跟踪（扩展数据保留升级）**：每个扩展保留跟踪。
 
-#### 为什么发票单独计算升级直接计算基本和扩展跟踪会更简单，但它不处理升级。例如，在 6 月 30 日记录并在 7 月 3 日升级为扩展的基本层跟踪落在 6 月计费周期中，而其升级则落在 7 月中。分别测量这两个事件，并在正确的时间段内对每个事件进行计费。
+#### 为什么发票单独计算升级直接计算基本和扩展跟踪会更简单，但它不处理升级。例如，在 6 月 30 日记录并在 7 月 3 日升级为扩展的基本层跟踪落在 6 月计费周期中，而其升级则落在 7 月中。分别测量这两个事件，在正确的时间段内对每个事件进行计费。
 
 在延长保留时创建的跟踪记录具有相同时间戳的两个指标。
 
@@ -97,13 +97,15 @@ LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束�
 
 LangSmith具有速率限制，旨在确保所有用户的服务稳定性。
 
+本节介绍计划级别限制、使用限制以及一些频繁使用的端点的限制。有关LangSmith Cloud API 的每个端点限制的完整列表，请参阅[API rate limits](/langsmith/cloud-rate-limits)。
+
 在以下情况下，当超出速率限制或使用限制时，LangSmith 会以 HTTP 状态代码 429 进行响应：
 
 ### 负载均衡器的每分钟吞吐量限制
 
-此 429 是基于每个服务密钥或 PAT 在 1 分钟窗口内超过固定数量的 API 调用的结果。该窗口不一定在时钟分钟开始时开始，并且其开始可能会随着应用程序部署事件而变化。
+此 429 是基于每个服务密钥或 PAT 在 1 分钟窗口内超过固定数量的 API 调用的结果。该窗口不一定在时钟分钟开始时开始，并且其开始可能会随着应用程序部署事件而变化。达到最大调用次数后，LangSmith 会响应 429，直到窗口开始后经过 60 秒。然后窗口再次启动。
 
-达到最大调用次数后，LangSmith 会以 429 响应，直到窗口开始后经过 60 秒。然后窗口再次启动。LangSmith 应用程序负载均衡器返回此 429。它适用于所有 LangSmith 用户，无论计划如何。
+LangSmith 应用程序负载均衡器返回此 429。它适用于所有 LangSmith 用户，无论计划如何。
 
 |方法|端点 |限制|窗口|
 | - | - | - | - |
@@ -121,9 +123,9 @@ LangSmith具有速率限制，旨在确保所有用户的服务稳定性。
 
 此 429 是达到每小时最大摄取事件数的结果，并在 UTC 每个时钟小时开始时的固定窗口中进行评估，并在每个新小时的顶部重置。
 
-此上下文中的事件是运行的创建或更新。如果创建运行并随后在同一小时窗口中更新，则针对此限制计为 2 个事件。
+此上下文中的事件是运行的创建或更新。如果创建运行并随后在同一小时窗口中更新，则针对此限制计为 2 个事件。LangSmith 应用程序返回此 429。限制因计划而异：Startup/Plus 和 Enterprise 计划的每小时限制高于专为个人使用而设计的 Developer 计划。
 
-LangSmith 应用程序返回此 429。限制因计划而异：Startup/Plus 和 Enterprise 计划的每小时限制高于专为个人使用而设计的 Developer 计划。|计划|限制|窗口|
+|计划|限制|窗口|
 | - | - | - |
 |开发商（档案中无付款）| 50,000 场活动 | 1小时|
 |开发商（已付款存档）| 250,000 场活动 | 1小时|
@@ -134,20 +136,20 @@ LangSmith 应用程序返回此 429。限制因计划而异：Startup/Plus 和 E
 
 此 429 是在跟踪输入、输出和元数据中获取的最大数据量达到的结果，并在 UTC 每个时钟小时开始时的固定窗口中进行评估，并在每个新小时的顶部重置。
 
-通常，输入、输出和元数据都会在运行创建和更新事件上发送。如果以 2.0MB 创建运行并在同一小时窗口内更新为 3.0MB，则相对于此限制，该存储将计为 5.0MB。
+通常，输入、输出和元数据都会在运行创建和更新事件上发送。如果以 2.0MB 创建运行并在同一小时窗口内更新为 3.0MB，则相对于此限制计为 5.0MB 存储。
 
-LangSmith 应用程序返回此 429。限制因计划而异：Startup/Plus 和 Enterprise 计划的每小时限制高于专为个人使用而设计的 Developer 计划。
-
-|计划|限制|窗口|
+LangSmith 应用程序返回此 429。限制因计划而异：Startup/Plus 和 Enterprise 计划的每小时限制高于专为个人使用而设计的 Developer 计划。|计划|限制|窗口|
 | - | - | - |
 |开发商（档案中无付款）| 500MB | 1小时|
 |开发商（已付款存档）| 2.5GB | 2.5GB 1小时|
 |启动/增强 | 5.0GB| 1小时|
 |企业 |定制|定制|
 
-### 计划级别每月唯一痕迹限制此 429 是达到每月最大摄取痕迹的结果，并在 UTC 每个日历月月初开始的固定窗口中进行评估，并在每个新月月初重置。
+### 计划级别每月唯一痕迹限制
 
-LangSmith 应用程序返回此 429。它仅适用于当文件中没有付款方式时的开发者计划。
+此 429 是达到每月最大摄取痕迹的结果，并在 UTC 每个日历月月初开始的固定窗口中进行评估，并在每个新月月初重置。
+
+LangSmith 应用程序返回此 429。当文件中没有付款方式时，它仅适用于开发者计划。
 
 |计划|限制|窗口|
 | - | - | - |
@@ -159,13 +161,13 @@ LangSmith 应用程序返回此 429。它仅适用于当文件中没有付款方
 
 LangSmith 应用程序返回此 429。该限制取决于您的组织配置的使用限制。参见[Usage limits](#usage-limits)。
 
-### 每个跟踪的最大运行次数
-
-每个跟踪最多运行 25,000 次。一旦跟踪达到此限制，LangSmith 将拒绝您为该跟踪发送的任何其他运行。
+### 每个跟踪的最大运行次数每个跟踪最多运行 25,000 次。一旦跟踪达到此限制，LangSmith 将拒绝您为该跟踪发送的任何其他运行。
 
 ### 运行查询端点
 
-LangSmith 公开具有不同速率限制配置文件的两个版本的运行查询端点。**v2（推荐）：** `POST /v2/runs/query`（Python 中的[⟦T15⟧](https://reference.langchain.com/python/langsmith/client/Client/list_runs)，JavaScript 中的[⟦T16⟧](https://reference.langchain.com/javascript/langsmith/client/Client/listRuns)）由 SmithDB 支持，并且对每个 API 密钥有统一的限制，没有时间窗口层：
+LangSmith 公开具有不同速率限制配置文件的两个版本的运行查询端点。
+
+**v2（推荐）：** `POST /v2/runs/query`（Python 中的[⟦T15⟧](https://reference.langchain.com/python/langsmith/client/Client/list_runs)，JavaScript 中的[⟦T16⟧](https://reference.langchain.com/javascript/langsmith/client/Client/listRuns)）由 SmithDB 支持，并且对每个 API 密钥有统一的限制，没有时间窗口层：
 
 | **限制** | **窗口** |
 | - | - |
@@ -182,11 +184,11 @@ LangSmith 公开具有不同速率限制配置文件的两个版本的运行查�
 |全文检索，时间窗口短（≤7天）| 3 个请求 | 10 秒 |
 |全文检索，大时间窗口（>7天）| 1 请求 | 10 秒 |
 |选择`child_run_ids`，短时间窗口（≤7天）| 3 个请求 | 10 秒 |
-|选择`child_run_ids`，大时间窗口（>7天）| 1 请求 | 10 秒 |
+|选择`child_run_ids`，大时间窗口（>7天）| 1 请求 | 10 秒 |时间窗口由`end_time - start_time`决定。如果未提供 `end_time`，则LangSmith 使用当前时间。没有 `start_time` 的查询将被视为大时间窗口查询。
 
-时间窗口由`end_time - start_time`决定。如果未提供 `end_time`，则LangSmith 使用当前时间。没有 `start_time` 的查询将被视为大时间窗口查询。
+为了避免达到 v1 速率限制并减少查询时间：
 
-为了避免达到 v1 速率限制并减少查询时间：* **设置`start_time`**：省略它会触发大时间窗口层（每10秒3个请求而不是10个）。尽可能使用 7 天或更短的时间窗口。
+* **设置`start_time`**：省略它会触发大时间窗口层（每10秒3个请求而不是10个）。尽可能使用 7 天或更短的时间窗口。
 * **使用`select`**：默认返回所有字段。仅指定您需要的字段（例如，`select=["inputs", "outputs"]`）可大大减少响应大小和查询时间。
 * **设置`limit`**：如果您不需要对所有内容进行分页，则限制结果数量。
 * **避免全文搜索**：`filter='search("...")'`具有最严格的速率限制；尽可能使用结构化过滤器（例如，`eq()`、`has()`）。
@@ -227,7 +229,7 @@ Some 429 responses are temporary, so a later call may succeed. If your applicati
 
 ## 使用限制
 
-使用限制限制了每个日历月 LangSmith 摄取的跟踪数量。他们限制跟踪计数，而不是支出。要设置每月支出目标并让LangSmith从中得出限制，请参阅[Set a workspace spend limit](/langsmith/billing#set-a-workspace-spend-limit)。有关评估器运行的支出限制，请参阅[Track and limit evaluator spend](/langsmith/evaluator-spend)。
+使用限制限制每个日历月 LangSmith 摄取的跟踪数量。他们限制跟踪计数，而不是支出。要设置每月支出目标并让LangSmith从中得出限制，请参阅[Set a workspace spend limit](/langsmith/billing#set-a-workspace-spend-limit)。有关评估器运行的支出限制，请参阅[Track and limit evaluator spend](/langsmith/evaluator-spend)。
 
 您可以在三个范围内设置使用限制：
 
@@ -260,18 +262,19 @@ Some 429 responses are temporary, so a later call may succeed. If your applicati
    * **项目** 或 **用户**：要限制的环境或成员。 **项目**列表按其 `tracer_session_name` 显示每个环境。要查找环境的 `tracer_session_name`，请参阅 [Configure integrations that require a project name](/langsmith/create-an-agent#use-an-environment-project)。
    * **每月跟踪限制**：每个日历月允许的最大跟踪数。
 
-**项目** 限制限制一个代理的一个[environment](/langsmith/agent-environments)，而不是整个代理。没有代理范围，因此限制代理的总跟踪数意味着为每个环境添加一个限制。
+**项目** 限制限制一个代理的 1 个[environment](/langsmith/agent-environments)，而不是整个代理。没有代理范围，因此限制代理的总跟踪数意味着为每个环境添加一个限制。
 
 用户使用限制仅对归因于该工作区成员的跟踪进行计数。使用未与成员绑定的 API 密钥或服务密钥发送的跟踪不计入任何用户使用限制。
 
 ### 如何实施使用限制* **每月重置**：使用限制按 UTC 日历月进行评估，并在每个月初重置。
 * **摄取在限制处停止**：一旦工作区、环境或用户达到使用限制，LangSmith 就会删除其新跟踪，直到限制重置。
 * **近似执行**：在生效之前，可能会在超出限制的情况下处理少量跟踪。
-* **缓存**：限制值会被缓存，因此新的或更改的限制可能需要一两分钟才能应用。
+* **缓存**：限制值被缓存，因此新的或更改的限制可能需要一两分钟才能应用。
 
 ## 相关内容
 
 * 关于如何[enforce spend limits](/langsmith/billing#enforce-spend-limits)的教程
+* 每个端点 [API rate limits](/langsmith/cloud-rate-limits) 用于 LangSmith 云
 
 ***
 

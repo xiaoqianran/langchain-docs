@@ -14,8 +14,8 @@
 
 在开始之前，请确保您具备以下条件：
 
-* **LangSmith帐户**：注册（免费）或登录[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-observability)。
-* **A LangSmith API 密钥**：遵循 [Create an API key](/langsmith/create-account-api-key) 指南​​。
+* **LangSmith帐户**：注册（免费）或在[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-observability)登录。
+* **A LangSmith API 密钥**：遵循 [Create an API key](/langsmith/create-account-api-key) 指南。
 
 ## 启用跟踪
 
@@ -63,7 +63,7 @@ const response = await agent.invoke({
 
 ## 有选择地跟踪
 
-您可以选择使用 LangSmith 的 `tracing_context` 上下文管理器来跟踪特定调用或代理的部分：
+要跟踪特定调用，请在 `callbacks` 选项中传递 `LangChainTracer`：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { LangChainTracer } from "@langchain/core/tracers/tracer_langchain";
@@ -89,7 +89,7 @@ await agent.invoke(
 
 使用`LANGSMITH_AGENT_ID`和`LANGSMITH_AGENT_ENVIRONMENT`选择注册的代理和环境。对于每个请求路由，请在代码中传递代理地址。参见[Log traces to an agent](/langsmith/log-traces-to-agent)。
 
-对于需要 `project_name` 的集成，请使用环境的 [⟦T11⟧](/langsmith/create-an-agent#use-an-environment-project)。
+对于需要 `project_name` 的集成，请使用环境的 [⟦T12⟧](/langsmith/create-an-agent#use-an-environment-project)。
 
 ## 将元数据添加到跟踪中
 

@@ -19,7 +19,7 @@
 
 运行使用调用者自己的连接帐户，与在队列 UI 中启动的运行相同。通过 MCP 或 A2A 启动的线程与任何其他线程一样出现在 Fleet UI 中。
 
-此页面上的示例使用美国 API URL `https://api.smith.langchain.com`。对于其他区域，请使用 [Regions](/langsmith/cloud#regions) 中的该区域的 API URL。在自托管实例上，使用 `https://<your-langsmith-domain>/api`，因此 MCP 终端节点为 `https://<your-langsmith-domain>/api/v1/fleet/agents/<AGENT_ID>/mcp`。
+此页面上的示例使用美国 API URL `https://api.smith.langchain.com`。对于其他区域，请使用 [Region URLs](/langsmith/cloud-regions#region-urls) 中的该区域的 API URL。在自托管实例上，使用 `https://<your-langsmith-domain>/api`，因此 MCP 终端节点为 `https://<your-langsmith-domain>/api/v1/fleet/agents/<AGENT_ID>/mcp`。
 
 > [!注意]
 >
@@ -87,7 +87,7 @@ claude mcp add --transport http inbox-triage \
 
 ### 应答中断
 
-当代理暂停做出决定时，结果为`status: interrupted`，并在`interrupts`中列出待处理的提示。决策应该来自用户，而不是调用模型。* **工具批准和问题**：每个中断都会列出其 `requests`，每个中断都有一个 `index` 和自己的 `allowed_decisions`：`approve` 或 `reject` 工具调用，或 `respond` 问题。将 `decisions` 传递到 `respond_to_interrupt`，每个索引一个条目，例如 `[{"index": 0, "decision": "respond", "message": "Urgent"}, {"index": 1, "decision": "approve"}]`。当中断的`allowed_decisions`中出现一个决策时，您可以传递一个`decision`来代替。
+当代理暂停做出决定时，结果为`status: interrupted`，并在`interrupts`中列出待处理的提示。决策应该来自用户，而不是调用模型。* **工具批准和问题**：每个中断都会列出其 `requests`，每个中断都有一个 `index` 和自己的 `allowed_decisions`：`approve` 或 `reject` 工具调用，或 `respond` 问题。将 `decisions` 传递到 `respond_to_interrupt`，每个索引一个条目，例如 `[{"index": 0, "decision": "respond", "message": "Urgent"}, {"index": 1, "decision": "approve"}]`。当中断的`allowed_decisions`中出现一个决策时，您可以传递单个`decision`来代替。
 * **签到**：中断携带`sign_ins`，每个中断带有一个`auth_url`。将用户发送到该 URL，然后使用 `decision: "continue"` 调用 `respond_to_interrupt`，或 `skip` 继续而不登录。
 
 您无法通过 MCP 编辑工具调用的参数。要编辑它们，请在 Fleet UI 中打开线程。

@@ -8,6 +8,10 @@
 
 入站 IP 允许列表限制哪些 IP 地址和 CIDR 范围可以到达代理服务器。来自任何其他地址的请求从代理服务器前面的网关接收`403 Forbidden`，并且永远不会到达它。
 
+> [!注意]
+>
+> 要限制哪些地址可以到达您的整个 LangSmith 组织，请参阅 [Restrict access with an IP allowlist](/langsmith/ip-allowlist)。对于云本身使用的地址LangSmith，要在您自己的防火墙中列入白名单，请参阅[LangSmith Cloud IP addresses](/langsmith/cloud-ip-allowlist)。
+
 ## 许可名单涵盖的内容
 
 允许列表适用于对代理服务器 URL 的每个请求，包括其 [custom domain](/langsmith/agent-server-custom-domain)（如果有）。它匹配到达LangSmith的连接地址。 LangSmith 忽略 `X-Forwarded-For` 标头，因此代理、VPN 或 NAT 网关后面的客户端必须获得其公共出口地址的允许。
@@ -28,7 +32,7 @@ LangSmith自身的服务，例如部署健康检查，始终可以到达Agent Se
 3. 在 **网络访问** 下，输入 IP 地址或 CIDR 范围，然后按 **Enter**。对每个条目重复此操作。
 4. 选择**保存**。
 
-保存会根据最新映像创建一个新的 [revision](/langsmith/agent-server-revisions)，这会重新启动代理服务器。许可名单在部署修订版后生效，通常在一分钟内。
+保存会根据最新映像创建新的 [revision](/langsmith/agent-server-revisions)，这会重新启动代理服务器。许可名单在部署修订版后生效，通常在一分钟内。
 
 要删除白名单并允许每个地址，请删除所有条目并保存。
 
@@ -68,6 +72,7 @@ curl -X PATCH "https://api.host.langchain.com/v2/deployments/$DEPLOYMENT_ID" \
 
 * [Manage an Agent Server](/langsmith/manage-agent-server)
 * [Restrict access to your LangSmith organization with an IP allowlist](/langsmith/ip-allowlist)
+* [LangSmith Cloud IP addresses](/langsmith/cloud-ip-allowlist)
 * [Agent Server egress IP addresses](/langsmith/cloud-platform-features#allowlist-ip-addresses)
 
 ***

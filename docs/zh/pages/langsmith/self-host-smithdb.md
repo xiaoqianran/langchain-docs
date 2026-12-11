@@ -36,11 +36,19 @@ SmithDB 是专为代理跟踪数据而构建的列式数据存储：深度嵌套
 >
 > 在查询切换之前将 ClickHouse 历史记录回填到 SmithDB 中。
 
+> [卡][Recommended alerts](/langsmith/self-host-smithdb-alerts)
+>
+> 创建警报来检测丢失的运行、失败的写入、缓慢的查询和延迟压缩。
+
+> [卡片] [Diagnose common issues](/langsmith/self-host-smithdb-common-issues)
+>
+> 找出问题的原因以及需要更改的内容。
+
 > [卡][Essential SmithDB metrics](/langsmith/self-host-smithdb-metrics)
 >
 > 每个 SmithDB 组件需要关注的指标以及如何读取它们。
 
-> [卡片] [Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting)
+> [卡片][Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting)
 >
 > 收集上下文、禁用 SmithDB 或安全地重置部署。
 
@@ -58,12 +66,12 @@ SmithDB 是专为代理跟踪数据而构建的列式数据存储：深度嵌套
 
 ＃＃ 成分在默认集群模式下启用 SmithDB 会将以下工作负载添加到您的集群中。三个服务将跟踪数据缓存在磁盘、网络连接卷或本地 SSD 上；另外两个服务很小，并且在通用计算上运行。参见[Cache storage](/langsmith/self-host-smithdb-infrastructure#cache-storage)。要将 SmithDB 作为一个 pod 运行，请参阅 [Choose a deployment mode](/langsmith/self-host-smithdb-scale#choose-a-deployment-mode)。有关每个组件的作用以及它如何与 LangSmith 配合使用，请参阅 [SmithDB architecture](/langsmith/self-host-smithdb-architecture)。
 
-|组件|类型 |磁盘缓存|缩放 |
+|组件|类型 |磁盘缓存|缩放|
 | - | - | - | - |
 |食入|服务 |是的 |卧式|
 |查询 |服务 |是的 |卧式|
 |压实工|服务 |是的 |卧式|
-|压实|服务 |没有 |单实例|
+|压缩调度器|服务 |没有 |单实例|
 |集群管理器|服务 |没有 |单实例 |
 |元存储迁移 |工作 |没有 |运行一次 |
 |移民|工作，只要你[migrate historical data](/langsmith/self-host-smithdb-migrate) |没有 |并行度|SmithDB 将所有数据保存在对象存储和元存储中。它的 Pod 只保存数据的副本并且正在进行中，因此 Kubernetes 可以替换任何 Pod 而不会丢失数据，并且每个组件在再次启动时会自动恢复。 LangSmith 将写入保留在 Redis 中，直到 SmithDB 确认为止，如果失败则再次发送它们。如果元存储、对象存储或 Redis 不可用，则写入会等待，直到其恢复。长时间中断可能会超出重试限制。

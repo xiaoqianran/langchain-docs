@@ -37,10 +37,10 @@ MCP 服务器是[Tool Gateway](/langsmith/tool-gateway) 为代理提供的工具
   * 用户界面：**公开**
   * API：`"connection": {"type": "none"}`
 * **OAuth**：每个所有者在连接时使用服务登录。
-  * **自动 OAuth**： LangSmith 从服务器自己的 OAuth 设置设置 OAuth。在 UI 中，选择 **OAuth** > **自动 OAuth**。 In the API, use `"connection": {"type": "oauth"}`.
-  * **Manual OAuth**: Use an existing [Agent Auth](/langsmith/agent-auth) connection, such as your own OAuth app.仅限管理员。在 UI 中，选择 **OAuth** > **手动 OAuth**，然后选择连接。 In the API, use `"connection": {"type": "oauth", "agent_auth_connection_slug": "<slug>"}`.
+  * **自动 OAuth**： LangSmith 从服务器自己的 OAuth 设置设置 OAuth。在 UI 中，选择 **OAuth** > **自动 OAuth**。在API中，使用`"connection": {"type": "oauth"}`。
+  * **手动 OAuth**：使用现有的 [Agent Auth](/langsmith/tool-gateway-connect-accounts) 连接，例如您自己的 OAuth 应用程序。仅限管理员。在 UI 中，选择 **OAuth** > **手动 OAuth**，然后选择连接。在API中，使用`"connection": {"type": "oauth", "agent_auth_connection_slug": "<slug>"}`。
 * **API 密钥**：服务器期望请求标头中包含 API 密钥。命名标头，每个所有者在连接时输入自己的密钥。
-  * UI: **API key**, then enter the header name, such as `X-Api-Key`.
+  * UI: **API key**，然后输入标头名称，如`X-Api-Key`。
   * API：
 
     ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -52,7 +52,7 @@ MCP 服务器是[Tool Gateway](/langsmith/tool-gateway) 为代理提供的工具
 
 对于需要 API 密钥的工作区服务器，管理员可以为每个调用者存储一个共享密钥。参见[Connect accounts](/langsmith/tool-gateway-connect-accounts)。
 
-如果添加服务器返回“尚不支持此 MCP 服务器”，则工具网关无法自动设置 OAuth。 The response's `detail` gives the reason.如果服务器不使用 OAuth，请将其添加为 **Public** 或 **API key**。如果它需要您向提供商注册的 OAuth 应用程序，请使用 **手动 OAuth**。
+如果添加服务器返回“尚不支持此 MCP 服务器”，则工具网关无法自动设置 OAuth。响应的`detail`给出了原因。如果服务器不使用 OAuth，请将其添加为 **Public** 或 **API key**。如果它需要您向提供商注册的 OAuth 应用程序，请使用 **手动 OAuth**。
 
 ＃＃＃ 选项* **个人服务器**：添加服务器之前选择**个人**（API：`"scope": "personal"`）。只有您可以使用它，工作区工具包不能包含它。
 * **专用网络**：使用 [tunnel](/langsmith/tunnels) URL 作为服务器 URL，并使用 **手动 OAuth** 或 **API 密钥**。

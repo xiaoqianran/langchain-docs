@@ -41,8 +41,8 @@ flowchart LR
 
 每个存储的凭证都属于一个所有者。所有者决定工具调用在上游服务上运行的帐户。|业主|谁连接它 |当呼叫使用它时 |
 | - | - | - |
-|用户|每个用户都有自己的帐户|呼叫充当该用户 |
-|代理|管理员，通过[agent auth](/langsmith/agent-auth)获取代理自身身份 |呼叫充当该代理 |
+|用户 |每个用户都有自己的帐户|呼叫充当该用户 |
+|代理|管理员，用于代理自己的身份。参见[Connect an account for an agent](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-an-agent)|呼叫充当该代理 |
 |简介 |管理员一次，作为一组共享凭据 |该调用为在无人登录的情况下运行的代理命名配置文件 |
 |工作空间 |工作区管理员，作为工作区服务器的一个 API 密钥或 OAuth 应用程序令牌 |调用该服务器，具体取决于其凭证类型。参见[How workspace credentials take priority](#how-workspace-credentials-take-priority) |
 
@@ -66,7 +66,7 @@ flowchart LR
 * **工作区**：工作区中的每个人都可以使用它。每个人仍然连接自己的帐户，除非服务器有工作区凭据。
 * **个人**：只有创建它的人才能使用它。工作区套件不能包含个人服务器。
 
-工具网关在三种 MCP 端点上提供工具，全部位于 `/v1/managed-tools/` 下：
+工具网关在三种 MCP 端点上为工具提供服务，全部位于 `/v1/managed-tools/` 下：
 
 |端点 |服务 |
 | - | - |

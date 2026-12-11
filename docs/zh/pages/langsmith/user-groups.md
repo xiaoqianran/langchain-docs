@@ -104,7 +104,7 @@ LangSmith 一起保存更改。如果失败，LangSmith 会保留未保存的更
 
 ## 从您的身份提供商同步用户组成员
 
-将用户组链接到身份提供商 (IdP) 中的组，然后 LangSmith 设置该组中的用户组成员。同步适用于[SCIM](/langsmith/user-management#set-up-scim-for-your-organization)和[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)。仅工作区成员不会同步。
+将用户组链接到身份提供商 (IdP) 中的组，然后 LangSmith 设置该组中的用户组成员。同步适用于[SCIM](/langsmith/user-management#set-up-scim-for-your-organization)和[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)。仅工作区成员不会同步。要将现有命名约定组移动到用户组，请参阅[Migrate to user groups](/langsmith/migrate-to-user-groups)。
 
 同步用户组：1. 导航到组织 **设置** > **用户组**，然后单击用户组。
 2. 在 **常规** 中，在 **IdP 组** 中输入组名称。对于 SCIM，输入 SCIM 组的名称。对于 SSO 组同步，输入 [groups claim](/langsmith/user-management#sso-groups-sync-alternative) 中的值。

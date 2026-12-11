@@ -1,17 +1,20 @@
-<!-- langchain-docs: translation failed; English fallback -->
+<!-- langchain-docs: machine-translated zh-CN from English source -->
 
 <!-- langchain-docs: Replace a model price | https://docs.langchain.com/langsmith/smith-api/model-price-map/replace-a-model-price -->
 
-# Replace a model price
+# 替换模型价格
 
-/langsmith/langsmith-platform-openapi.json put /api/v1/model-price-map/{id}
-Replace every field of a custom model price in this workspace.
+/langsmith/langsmith-platform-openapi.json 把 /api/v1/model-price-map/{id}
+替换此工作区中自定义模型价格的每个字段。
 
-The request body is the full entry, not a partial update: omitted
-optional fields are reset to their defaults. Only the workspace's own
-entries can be updated; LangSmith default entries cannot. Costs already
-recorded on existing runs are not recomputed.
+请求正文是完整条目，而不是部分更新：省略
+可选字段将重置为默认值。仅工作区自己的
+条目可以更新； LangSmith 默认条目不能。成本已经
+现有运行中记录的数据不会重新计算。
 
-Returns 404 if the workspace has no entry with this ID, including
-LangSmith default entries. Returns 409 if the change would duplicate
-another entry's match conditions.
+如果工作区没有该 ID 的条目，则返回 404，包括
+LangSmith 默认条目。如果更改重复，则返回 409
+另一个条目的匹配条件。
+
+模型配置的价格保持其`model_config_id`，并更新它
+需要权限才能编辑该配置。

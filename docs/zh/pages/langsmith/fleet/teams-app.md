@@ -67,6 +67,8 @@ Fleet 在您的组织中创建这些资源，每个资源都显示机器人的�
 机器人如何到达 Teams 取决于登录者：* **Teams 管理员**：Fleet 将机器人的 Teams 应用程序发布到您的组织。在 Teams 中，打开 **应用程序**，然后打开 **为您的组织构建**，然后添加机器人。
 * **其他人**：Fleet 提交 Teams 应用程序以供批准。 Teams 管理员在 [Teams admin center](https://admin.teams.microsoft.com/policies/manage-apps) 中的 **待批准** 下批准它。然后，人们可以从 **应用程序** > **为您的组织构建** 添加机器人。
 
+团队可能需要几个小时才能打开新发布的机器人，因此机器人可能不会立即回复消息。
+
 在有人首次在 Teams 中添加机器人之前，代理的 **通道** 行显示 **正在等待 Teams 管理员**。如果 2 天后没有人添加，Fleet 建议询问您的 Teams 管理员是否批准了它。如果团队管理员拒绝该应用程序，舰队会显示该应用程序已被拒绝。
 
 ### 删除一键机器人
@@ -162,7 +164,7 @@ Fleet 在您的组织中创建这些资源，每个资源都显示机器人的�
 
    ![Fleet wizard screen highlighting Download Teams App Package and Continue](https://mintcdn.com/langchain-5e9cc07a/CJEa0alVI8zlVfYz/images/langsmith/fleet-teams-package.png?fit=max\&auto=format\&n=CJEa0alVI8zlVfYz\&q=85\&s=1f6b77274c476776bc8968b52e03895a)
 
-3. 单击“**继续**”，选择代理，然后单击“**完成**”。该列表仅显示您可以编辑的代理。如果您从代理的 **Channels** 抽屉开始，请单击 **Save & Connect**。完成后，Fleet 会向 Microsoft 检查应用程序 ID、租户 ID 和客户端密钥。如果 Microsoft 拒绝，Fleet 将返回到凭据步骤并说明要修复的内容。参见[Fleet refuses the bot's credentials](#invalid-credentials-error-during-registration)。成功后，舰队会显示 **Teams bot 配置成功**。
+3. 单击“**继续**”，选择代理，然后单击“**完成**”。该列表仅显示您可以编辑的代理。如果您从代理的 **Channels** 抽屉开始，请单击 **Save & Connect**。完成后，Fleet 会向 Microsoft 检查应用程序 ID、租户 ID 和客户端密钥。如果 Microsoft 拒绝，Fleet 将返回凭据步骤并说明要修复的内容。参见[Fleet refuses the bot's credentials](#invalid-credentials-error-during-registration)。成功后，舰队会显示 **Teams bot 配置成功**。
 
 > [!警告]
 >
@@ -215,7 +217,7 @@ Teams 与 [identity](/langsmith/fleet/agent-identity) 的特工合作。 Teams �
 * **Teams Bot 回复** (`teams_reply_to_message`)：发送对原始 Teams 对话的回复。单独在 Fleet 中的回复并不是 Teams 的回复。
 * **团队读取线程** (`teams_read_thread_messages`)：读取对话线程以了解上下文。
 
-两者都使用机器人的凭据，不需要单独的 Microsoft Graph 授权。
+两者都使用机器人的凭据，并且不需要单独的 Microsoft Graph 授权。
 
 要读取频道或执行其他 Teams 操作，请在代理的 **连接** 抽屉中添加相关 Teams 工具。 Microsoft Graph 工具可能需要授权。 `teams_bot_send_proactive_message` 工具适用于直接回复之外的消息，例如通知。
 

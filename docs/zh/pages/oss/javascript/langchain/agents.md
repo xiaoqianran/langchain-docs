@@ -66,7 +66,7 @@ var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools });
 
 > [!提示]
 >
-> [Managed Deep Agents](/langsmith/javascript/managed-deep-agents-overview) 构建于 `create_agent` 之上，并附带已组装的常用功能，例如规划、文件系统工具、子代理和内存。为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents](/oss/javascript/deepagents/overview) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。当您需要自己配置较小的线束时，请使用`create_agent`。
+> [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 构建于 `create_agent` 之上，并附带已组装的常用功能，例如规划、文件系统工具、子代理和内存。为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents](/oss/javascript/deepagents/overview) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。当您需要自己配置较小的线束时，请使用`create_agent`。
 
 ## 核心组件
 
@@ -379,7 +379,7 @@ result.structuredResponse; // { summary: ..., confidence: ... }
 
 内置字段是：|领域 |类型 |描述 |
 | - | - | - |
-| `messages` | `BaseMessage[]` |当前线程的完整对话历史记录。仅附加：添加新消息，从不替换。 |
+| `messages` | `BaseMessage[]` |当前线程的完整对话历史记录。仅追加：添加新消息，永不替换。 |
 
 `AgentState` 也是传递给每个节点样式中间件挂钩的类型（`beforeModel`、`afterModel` 等）。钩子接收当前状态并可以返回更新对象以合并回其中。
 
@@ -1663,7 +1663,7 @@ var agent = createAgent({
 
 ### 命名您的代理人
 
-可以选择使用代理的标识符。当将代理作为子图嵌入到[multi-agent](/oss/javascript/langchain/multi-agent)系统中时，这特别有用。
+可以选择使用代理的标识符。当将代理作为子图嵌入到 [multi-agent](/oss/javascript/langchain/multi-agent) 系统中时，这特别有用。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 var agent = createAgent({

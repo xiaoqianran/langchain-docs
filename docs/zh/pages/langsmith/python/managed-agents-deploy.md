@@ -20,7 +20,7 @@
 
 * LangSmith 云、[BYOC data plane](/langsmith/byoc-onboarding-aws) 或[self-hosted instance](#select-a-self-hosted-instance) 上的工作区。
 
-* 在 `.env` 或您的 shell 环境中为该工作区提供 [LangSmith API key](/langsmith/create-account-api-key)。在交互式终端上，`mda deploy` 会提示您输入密钥或通过浏览器登录。
+* `.env` 或您的 shell 环境中的该工作空间的 [LangSmith API key](/langsmith/create-account-api-key)。在交互式终端上，`mda deploy` 会提示您输入密钥或通过浏览器登录。
 
 * 从 `managed-deepagents` 安装`mda` CLI。* 使用 `uv sync` 安装生成的 Python 项目的项目依赖项。
 
@@ -133,7 +133,7 @@ requires-python = ">=3.11"
 python-version = "3.14"
 ```
 
-设置后，`python-version`采用带引号的`major.minor`字符串，没有补丁版本。托管代理将解析后的版本写入生成的 `langgraph.json` 中的 `python_version`，并选择匹配的 [Agent Server](/langsmith/agent-server) 图像。 `requires-python` 仍然是项目自身的兼容性要求。
+设置后，`python-version`采用带引号的`major.minor`字符串，没有补丁版本。托管代理将解析后的版本写入生成的 `langgraph.json` 中的 `python_version` 并选择匹配的 [Agent Server](/langsmith/agent-server) 图像。 `requires-python` 仍然是项目自身的兼容性要求。
 
 当托管代理添加对较新 Python 的支持时，将其固定在相同的次要版本上。要在单个构建中覆盖它，请设置 `MDA_PYTHON_VERSION`：
 
@@ -145,7 +145,7 @@ MDA_PYTHON_VERSION=3.12 uv run mda deploy
 
 ## 秘密和环境文件
 
-对于每个设置 `mda deploy` 读取，Shell 变量都胜过项目 `.env`，例如 `LANGSMITH_API_KEY` 和 `LANGSMITH_ENDPOINT`。使用 `.env` 作为验证部署的 LangSmith API 密钥以及托管部署所需的运行时机密：
+对于每个设置 `mda deploy` 读取，Shell 变量都胜过项目 `.env`，例如 `LANGSMITH_API_KEY` 和 `LANGSMITH_ENDPOINT`。使用 `.env` 作为 LangSmith API 密钥来验证部署以及托管部署所需的运行时机密：
 
 ```text .env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 LANGSMITH_API_KEY=<LANGSMITH_API_KEY>
@@ -163,15 +163,21 @@ MDA_INGRESS_SECRET=<MDA_INGRESS_SECRET>
 
 有关身份验证密钥顺序和保留变量，请参阅[CLI reference](/langsmith/python/managed-agents-cli#authentication)。
 
+## 从 Studio 部署现成的代理
+
+LangSmith Studio 在 **现成代理** 下列出了预构建的托管代理模板。要在不使用 CLI 的情况下部署模板，请选择模板并遵循 **从模板开始** 流程：连接 GitHub、添加模型密钥、添加支付卡并进行部署。
+
+模型密钥步骤接受 Anthropic 或 OpenAI API 密钥并将其存储为工作区机密（`ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`）。
+
+预构建模板在 BYOC 上不可用。要自行部署模板的存储库，请参阅 [design agent](/langsmith/python/managed-agents-design-agent) 和 [Persistent Agent](https://github.com/langchain-samples/Persistent-Agent) 模板。
+
 ## 从 GitHub 部署
 
 从LangSmith云中的 GitHub 存储库构建和部署代理，并可选择在分支推送时自动重建。首先为您的存储库授权 GitHub 应用程序。参见[Manage GitHub repository access](/langsmith/deploy-to-cloud#manage-github-repository-access)。
 
-从 GitHub 部署：
-
-1. 将您的 [Managed Agent project](/langsmith/python/managed-agents-project-structure) 推送到 GitHub。不要提交 `.env` 或 `.mda/build/`。
+从 GitHub 部署：1. 将您的 [Managed Agent project](/langsmith/python/managed-agents-project-structure) 推送到 GitHub。不要提交`.env`或`.mda/build/`。
 2. 在[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-agents-deploy)中，打开**代理服务器**并选择**+代理服务器**。选择您的存储库，命名部署，然后设置分支或标签。
-3. 选择 **这是托管代理项目** 并将 **项目目录** 设置为包含 `agent.py` 或 `agent.ts` 的路径（`.` 表示存储库根目录）。
+3. 选择 **这是托管代理项目** 并将 **项目目录** 设置为包含 `agent.py` 或 `agent.ts` 的路径（`.` 表示存储库根）。
 4. 为 [Agent Server type](/langsmith/cloud-platform-features#deployment-types) 选择 **无服务器** 或 **专用**，并可选择启用推送自动更新。
 5. 在 **环境变量** 下添加模型提供程序密钥和其他机密，然后选择 **提交**。
 
@@ -179,7 +185,9 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 ## 部署故障排除
 
-有关部署故障排除，请参阅[CLI reference](/langsmith/python/managed-agents-cli#troubleshooting)。如果部署达到`BUILD_FAILED`或`DEPLOY_FAILED`，请打开LangSmith中打印的部署URL并检查修订日志。
+有关部署故障排除，请参阅[CLI reference](/langsmith/python/managed-agents-cli#troubleshooting)。
+
+如果部署达到`BUILD_FAILED`或`DEPLOY_FAILED`，请打开LangSmith中打印的部署URL并检查修订日志。
 
 ## 后续步骤
 
@@ -197,9 +205,7 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 > [卡][Schedules](/langsmith/python/managed-agents-schedules)
 >
-> 根据托管 cron 计划运行代理。
-
-> [卡][Custom tools](/langsmith/python/managed-agents-tools)
+> 根据托管 cron 计划运行代理。> [卡][Custom tools](/langsmith/python/managed-agents-tools)
 >
 > 将创作的 LangChain 工具添加到代理定义中。
 

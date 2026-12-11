@@ -8,7 +8,7 @@
 
 本快速入门向您展示如何在短短几分钟内创建功能齐全的 AI 代理。
 
-构建LangChain快速入门代理
+构建LangChain快速启动代理
 
 按照 LangChain 快速入门，在此工作目录中构建基本的 LangChain 代理。
 
@@ -56,13 +56,13 @@
 >
 > * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下项目范围；仅当我要求全局访问时才使用`--scope user`）。
 > * Codex CLI：`codex mcp add` 以及每个服务器 URL。
-> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
+> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户该页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 > * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 >
 > 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。
 > * 安装 [LangChain Skills](https://github.com/langchain-ai/langchain-skills) 以提高代理在 LangChain 生态系统任务上的性能。
 >
-> 安装LangChain技巧
+> 安装LangChain技能
 >> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
 >
 > 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
@@ -171,7 +171,7 @@ bun add langchain @langchain/core
 > BASETEN_API_KEY=your-api-key
 > ```
 
-> [标签] 奥拉马
+> [标签] 奥拉玛
 >
 > ```bash Shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Local: Ollama must be running (https://ollama.com)
@@ -225,7 +225,7 @@ bun add langchain @langchain/core
 
 > [选项卡] 其他
 >
-> 查看受支持的 [chat model integrations](/oss/javascript/integrations/chat) 的完整列表。
+> 查看支持的 [chat model integrations](/oss/javascript/integrations/chat) 的完整列表。
 
 要加载 `.env` 文件，请使用 [⟦T94⟧](https://www.npmjs.com/package/dotenv) (`import "dotenv/config"`)。
 
@@ -235,7 +235,9 @@ bun add langchain @langchain/core
 
 ## 构建一个基本代理
 
-首先创建一个可以回答问题和调用工具的简单代理。本示例中的代理使用所选的语言模型、基本天气函数作为工具，以及指导其行为的简单提示：
+首先创建一个可以回答问题和调用工具的简单代理。此示例中的代理使用所选的语言模型、基本天气函数作为工具以及指导其行为的简单提示。
+
+在项目目录中创建 `agent.ts`（如果您打算使用 [Studio](/oss/javascript/langchain/studio)，则创建 `src/agent.ts`）。
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, tool } from "langchain";
@@ -483,11 +485,11 @@ console.log(
 
 > [!提示]
 >
-> 您可以通过更改模型名称并设置适当的 API 密钥来使用[any supported model](/oss/javascript/integrations/providers/overview)。使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart) 跟踪代理内部发生的情况。 Follow the [tracing quickstart](/langsmith/trace-with-langchain) to get set up.
+> 您可以通过更改模型名称并设置适当的 API 密钥来使用[any supported model](/oss/javascript/integrations/providers/overview)。使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart) 跟踪代理内部发生的情况。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
 >
 > 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
 
-## Build a real-world agent
+## 构建一个真实世界的代理
 
 在以下示例中，您将构建一个可以回答有关文本文件的问题的研究代理。
 在此过程中，您将探索以下概念：
@@ -496,30 +498,31 @@ console.log(
 2. **创建与外部数据集成的工具**
 3.**模型配置**以实现一致的响应
 4.**对话记忆**用于类似聊天的交互
-5. **Deep Agents** for built-in features
-6. **Testing** your agent
+5. **Deep Agents** 用于内置功能
+6. **测试**您的代理
 
-**1. Define the system prompt**
+将此部分中的片段放入`src/research-agent.ts`（或项目根目录下的单个`research-agent.ts`）中。
 
-系统提示定义了座席的角色和行为。 Keep it specific and actionable:
+**1.定义系统提示**系统提示定义了座席的角色和行为。保持具体且可操作：
 
-```ts wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts title="src/research-agent.ts" wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const SYSTEM_PROMPT = `You are a literary data assistant.
 
 ## Capabilities
 
 - \`fetch_text_from_url\`: loads document text from a URL into the conversation.
 Do not guess line counts or positions—ground them in tool results from the saved file.`;
-```**2. Create tools**
+```
 
-[Tools](/oss/javascript/langchain/tools) let a model interact with external systems by calling functions you define.
+**2.创建工具**
+
+[Tools](/oss/javascript/langchain/tools) 让模型通过调用您定义的函数与外部系统交互。
 工具可以依赖于[runtime context](/oss/javascript/langchain/runtime)，也可以与[agent memory](/oss/javascript/langchain/short-term-memory)交互。
 
 此示例使用一个工具从给定 URL 加载文档：
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts title="src/research-agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "@langchain/core/tools";
-import { createAgent, initChatModel } from "langchain";
 import { z } from "zod";
 
 const fetchTextFromUrl = tool(
@@ -556,7 +559,7 @@ const fetchTextFromUrl = tool(
 >
 > [Zod](https://zod.dev/) 是一个用于验证和解析预定义模式的库。您可以使用它来定义工具的输入架构，以确保代理仅使用正确的参数调用工具。
 >
-> 或者，您可以将 `schema` 属性定义为 [JSON schema](https://json-schema.org/overview/what-is-jsonschema) 对象。 Keep in mind that JSON schemas **won't** be validated at runtime.
+> 或者，您可以将 `schema` 属性定义为 [JSON schema](https://json-schema.org/overview/what-is-jsonschema) 对象。请记住，JSON 模式**不会**在运行时进行验证。
 >
 >> [accordion] 示例：使用 JSON 模式进行工具输入
 >>
@@ -605,7 +608,7 @@ const fetchTextFromUrl = tool(
 
 **3.配置您的模型**
 
-使用适合您的用例的正确参数设置您的 [language model](/oss/javascript/langchain/models)。例如：
+为完整脚本选择以下 [language model](/oss/javascript/langchain/models) 配置之一：
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain";
@@ -701,14 +704,14 @@ const model = await initChatModel("bedrock:gpt-6.1-sol", {
 
 **4.添加内存**
 
-将 [memory](/oss/javascript/langchain/short-term-memory) 添加到您的代理以在交互中维护状态。这允许
-代理记住之前的对话和上下文。
-
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+将 [memory](/oss/javascript/langchain/short-term-memory) 添加到您的代理以维护交互中的状态。这允许
+代理记住之前的对话和上下文。```ts title="src/research-agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { MemorySaver } from "@langchain/langgraph";
 
 const checkpointer = new MemorySaver();
-```> [!注意]
+```
+
+> [!注意]
 >
 > 在生产中，使用持久检查指针将消息历史记录保存到数据库中。
 > 更多详情请参阅[Add and manage memory](/oss/javascript/langgraph/add-memory#manage-short-term-memory)。
@@ -747,7 +750,10 @@ bun add deepagents
 
 让我们尝试一下：
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts title="src/research-agent.ts" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent } from "langchain";
+import { createDeepAgent } from "deepagents";
+
 async function main() {
     const agent = createAgent({
         model,
@@ -801,7 +807,7 @@ main().catch((err) => {
 });
 ```
 
-以下扩展器将所有内容都集中在一个可运行脚本中：
+如果您更喜欢单个粘贴而不是组装步骤，请使用下面的完整脚本：
 
 **完整示例代码**
 
@@ -910,9 +916,9 @@ main().catch((err) => {
 });
 ```
 
-**6。查看结果**
+**6。查看结果**结果将根据模型和执行而有所不同。
 
-结果将根据模型和执行而有所不同。> [选项卡] LangChain 代理
+> [选项卡] LangChain 代理
 >
 > ```txt wrap expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > **1) Number of lines containing `Gatsby`:** `null`
@@ -951,18 +957,18 @@ main().catch((err) => {
 
 另一方面，深度代理可以：
 
-1. **规划其方法**，使用内置的[⟦T98⟧](/oss/javascript/deepagents/harness#task-planning)工具来分解研究任务。
+1. **规划其方法**，使用内置的[⟦T102⟧](/oss/javascript/deepagents/harness#task-planning)工具来分解研究任务。
 2. **通过调用`fetch_text_from_url`工具收集信息来加载文件**。
-3. **使用文件系统工具（[⟦T100⟧](/oss/javascript/deepagents/harness#virtual-filesystem-access) 和 [⟦T101⟧](/oss/javascript/deepagents/harness#virtual-filesystem-access)）管理上下文**。
+3. **使用文件系统工具（[⟦T104⟧](/oss/javascript/deepagents/harness#virtual-filesystem-access) 和 [⟦T105⟧](/oss/javascript/deepagents/harness#virtual-filesystem-access)）管理上下文**。
 4. **根据需要生成子代理**，将复杂的子任务委托给专门的子代理。
 
-对于 LangChain 代理，您必须实现更多功能才能获得类似的服务级别，并且可以根据需要自定义它们。
+对于LangChain代理，您必须实现更多功能才能获得类似的服务级别，并且可以根据需要自定义它们。
 
 ## 跟踪代理调用
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T103⟧](/langsmith/create-an-agent#use-an-environment-project)。您使用LangChain构建的最有趣的代理会多次调用LLM。随着这些代理变得越来越复杂，能够检查代理内部到底发生了什么变得很重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart)。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T107⟧](/langsmith/create-an-agent#use-an-environment-project)。您使用LangChain构建的最有趣的代理会多次调用LLM。随着这些代理变得越来越复杂，能够检查代理内部到底发生了什么变得很重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart)。
 
 注册一个 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart) 帐户并设置这些以开始记录跟踪：
 
@@ -979,7 +985,7 @@ export LANGSMITH_API_KEY="..."
 >
 > 要了解有关使用 LangSmith 追踪代理的更多信息，请参阅 [LangSmith documentation](/langsmith/trace-with-langchain)。
 >
-> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
+> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
 
 ## 后续步骤
 
@@ -996,6 +1002,7 @@ export LANGSMITH_API_KEY="..."
 
 * **LangChain代理**：[Add and manage memory](/oss/javascript/langgraph/add-memory#manage-short-term-memory)、[deploy to production](/oss/javascript/langgraph/deploy)
 * **Deep Agents**：[Customization options](/oss/javascript/deepagents/customization)、[persistent memory](/oss/javascript/deepagents/memory)、[deploy to production](/oss/javascript/langgraph/deploy)
+* **工作室布局**：[LangSmith Studio](/oss/javascript/langchain/studio) 为 `src/agent` + `langgraph.json` 布局
 
 ***
 

@@ -25,7 +25,7 @@
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { OracleDocLoader } from "@oracle/langchain-oracledb";
 
-const loader = new OracleDocLoader(,
+const loader = new OracleDocLoader(
   ...  // <-- Integration specific parameters here
 );
 const data = await loader.load();

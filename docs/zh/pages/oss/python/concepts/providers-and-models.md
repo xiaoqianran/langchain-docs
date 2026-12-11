@@ -4,9 +4,9 @@
 
 # 提供者和模型
 
-了解 LangChain 如何使用提供者为您提供适用于任何提供者的任何模型的单一 API
+了解 LangChain 如何使用提供程序为来自任何提供程序的任何模型提供单一 API
 
-LangChain 为您提供了一个统一的 API，可以使用任何提供商的模型。 Install a provider package, pick a model name, and start building—the same code works whether you use OpenAI, Anthropic, Google, or any other supported provider.
+LangChain 为您提供了一个统一的 API，可以使用任何提供商的模型。安装提供程序包，选择模型名称，然后开始构建 - 无论您使用 OpenAI、Anthropic、Google 还是任何其他受支持的提供程序，都可以使用相同的代码。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -59,7 +59,7 @@ for model in [openai_model, anthropic_model, google_model]:
 
 **提供商**是托管 AI 模型并通过 API 公开它们的公司或平台。示例包括 OpenAI、Anthropic、Google 和 AWS Bedrock。
 
-In LangChain, each provider has a dedicated **integration package** (for example `langchain-openai`, `langchain-anthropic`) that implements the standard LangChain interface for that provider's models.这意味着：* **为每个提供程序提供专用包**，并提供适当的版本控制和依赖项管理
+在 LangChain 中，每个提供程序都有一个专用的**集成包**（例如 `langchain-openai`、`langchain-anthropic`），用于实现该提供程序模型的标准 LangChain 接口。这意味着：* **为每个提供程序提供专用包**，并提供适当的版本控制和依赖项管理
 * **特定于提供商的功能**在您需要时可用（例如OpenAI的Responses API、Anthropic的扩展思维）
 * **通过环境变量自动 API 密钥处理**
 
@@ -87,11 +87,11 @@ from langchain_openai import ChatOpenAI
 model = ChatOpenAI(model="gpt-6.1-sol")
 ```
 
-当将[⟦T10⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)与`provider:model`格式一起使用时，LangChain会自动解析提供程序并加载正确的集成包。如果模型名称明确（例如，`"gpt-6.1-sol"` 解析为 OpenAI），您还可以省略提供程序前缀。
+`provider:model` 格式仅适用于 [⟦T11⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 参考中列出的提供程序密钥。安装集成包不会注册新的提供程序密钥。对于某些型号名称，`init_chat_model` 从名称推断提供者，例如 OpenAI 代表 `gpt-6.1-sol`。
 
-要查找提供程序的可用模型名称，请参阅提供程序自己的文档。以下是一些受欢迎的提供商：
+如果`init_chat_model`不支持您的提供商，请从其集成包中实例化聊天模型类。该实例使用相同的[BaseChatModel](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel)接口。您可以将其传递给 [⟦T15⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 或在现有链中使用它，而无需更改调用模型的方式。
 
-|供应商|哪里可以找到型号名称 |
+要查找提供程序的可用模型名称，请参阅提供程序自己的文档。以下是一些受欢迎的提供商：|供应商|哪里可以找到型号名称 |
 | :- | :- |
 | [OpenAI](/oss/python/integrations/providers/openai) | [OpenAI models page](https://platform.openai.com/docs/models) |
 | [Anthropic](/oss/python/integrations/providers/anthropic) | [Anthropic models page](https://docs.anthropic.com/en/docs/about-claude/models) |
@@ -100,7 +100,9 @@ model = ChatOpenAI(model="gpt-6.1-sol")
 | [Ollama](/oss/python/integrations/providers/ollama) | [Ollama model library](https://ollama.com/library) |
 | [Groq](/oss/python/integrations/providers/groq) | [Groq supported models](https://console.groq.com/docs/models) |
 
-## 立即使用新模型由于 LangChain 提供程序包将模型名称直接传递到提供程序的 API，因此您可以在提供程序发布新模型时使用它们（无需 LangChain 更新）。只需传递新的型号名称：
+## 立即使用新模型
+
+由于 LangChain 提供程序包将模型名称直接传递到提供程序的 API，因此您可以在提供程序发布新模型时使用它们（无需 LangChain 更新）。只需传递新的型号名称：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 model = init_chat_model("google_genai:gemini-mythos")
@@ -115,16 +117,16 @@ model = init_chat_model("google_genai:gemini-mythos")
 
 ## 路由器和代理
 
-**路由器**（也称为代理或网关）使您可以通过单个 API 和凭证访问来自多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退和负载平衡等功能。
-
-|供应商|整合 |描述 |
+**路由器**（也称为代理或网关）使您可以通过单个 API 和凭证访问来自多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退和负载平衡等功能。|供应商|整合 |描述 |
 | :- | :- | :- |
-| [OpenRouter](https://openrouter.ai/) | [⟦T13⟧](/oss/python/integrations/chat/openrouter) |统一访问OpenAI、Anthropic、Google、Meta 等模型 |
-| [LiteLLM](https://www.litellm.ai/) | [⟦T14⟧](/oss/python/integrations/chat/litellm) |为 100 多家提供商提供统一界面，提供路由、回退和支出跟踪功能 |
+| [OpenRouter](https://openrouter.ai/) | [⟦T16⟧](/oss/python/integrations/chat/openrouter) |统一访问OpenAI、Anthropic、Google、Meta 等模型 |
+| [LiteLLM](https://www.litellm.ai/) | [⟦T17⟧](/oss/python/integrations/chat/litellm) |为 100 多家提供商提供统一界面，提供路由、回退和支出跟踪功能 |
 
-当您想要执行以下操作时，路由器很有用：* **Access many providers** with a single API key and billing account
+当您想要执行以下操作时，路由器很有用：
+
+* **使用单个 API 密钥和计费帐户访问许多提供商**
 * **动态切换模型**，无需管理多个提供商凭据
-* **Use fallback models** that automatically retry with a different model if the primary one fails
+* **使用后备模型**，如果主模型失败，会自动使用不同的模型重试
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -135,7 +137,7 @@ response = model.invoke("Hello!")
 
 ## OpenAI 兼容端点
 
-Many providers offer endpoints compatible with OpenAI's [Chat Completions API](https://platform.openai.com/docs/api-reference/chat). You can connect to these using [⟦T15⟧](/oss/python/integrations/chat/openai) with a custom `base_url`:
+许多提供商提供与 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) 兼容的端点。您可以使用 [⟦T18⟧](/oss/python/integrations/chat/openai) 和自定义 `base_url` 连接到这些：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_openai import ChatOpenAI
@@ -163,14 +165,12 @@ model = ChatOpenAI(
 
 > [卡][All providers](/oss/python/integrations/providers/overview)
 >
-> 查看提供商包和集成的完整列表。
-
-> [卡][Agents](/oss/python/langchain/agents)
+> 查看提供商包和集成的完整列表。> [卡][Agents](/oss/python/langchain/agents)
 >
 > 构建使用模型作为推理引擎的代理。
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/concepts/providers-and-models.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

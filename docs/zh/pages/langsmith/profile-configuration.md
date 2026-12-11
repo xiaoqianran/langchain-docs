@@ -10,12 +10,12 @@ LangSmith SDK 配置文件允许您将 [API keys](/langsmith/create-account-api-
 
 在以下情况下使用配置文件：
 
-* 您经常在 [LangSmith Cloud regions](/langsmith/cloud#regions)、自托管实例或 [workspaces](/langsmith/administration-overview#workspaces) 之间切换。
+* 您经常在 [LangSmith Cloud regions](/langsmith/cloud-regions)、自托管实例或 [workspaces](/langsmith/administration-overview#workspaces) 之间切换。
 * 您希望远程运行时从已安装的文件加载相同的 SDK 配置。
 
 > [!警告]
 >
-> 配置文件可以包含 API 密钥和 OAuth 刷新令牌。不要将它们提交到源代码管理、将它们烘焙到容器映像中或在日志中打印它们。像其他凭证一样小心地存储和安装它们。
+> 配置文件可以包含 API 密钥和 OAuth 刷新令牌。不要将它们提交到源代码控制、将它们烘焙到容器映像中或在日志中打印它们。像其他凭证一样小心地存储和安装它们。
 
 ## 最低版本
 
@@ -126,7 +126,7 @@ langsmith profile create eu \
 
 常用配置文件命令：
 
-|命令 |描述 |
+|命令|描述 |
 | - | - |
 | `langsmith profile list` |列出已保存的配置文件。别名：`langsmith profile ls`。 |
 | `langsmith profile show <name>` |显示已保存的配置文件。秘密值在输出中被编辑。 |
@@ -193,7 +193,7 @@ langsmith auth login \
 
 |设置|优先级 |
 | - | - |
-|端点|构造函数 `api_url` 或 `apiUrl`，然后是 `LANGSMITH_ENDPOINT`，然后是配置文件 `api_url`，然后是默认的 LangSmith 云端点。 |
+|端点 |构造函数 `api_url` 或 `apiUrl`，然后是 `LANGSMITH_ENDPOINT`，然后是配置文件 `api_url`，然后是默认的 LangSmith 云端点。 |
 |认证|构造函数 API 密钥，然后是 `LANGSMITH_API_KEY`，然后是配置文件 OAuth 访问令牌，然后是配置文件 `api_key`。 |
 |工作空间 |构造函数`workspace_id`或`workspaceId`，然后是`LANGSMITH_WORKSPACE_ID`，然后是概要文件`workspace_id`。 |
 
@@ -308,7 +308,7 @@ export LANGSMITH_CONFIG_FILE="$RUNNER_TEMP/langsmith/config.json"
 export LANGSMITH_PROFILE=prod
 ```
 
-对于托管的[LangSmith Cloud](/langsmith/cloud)，请将这些值配置为环境变量或[workspace secrets](/langsmith/workspace-secrets)，除非平台明确支持挂载机密文件。
+对于托管的[LangSmith Cloud](/langsmith/cloud)，请将这些值配置为环境变量或[workspace secrets](/langsmith/workspace-secrets)，除非平台明确支持挂载秘密文件。
 
 ***
 

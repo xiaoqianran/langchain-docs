@@ -6,7 +6,7 @@
 
 mda 命令、项目文件和部署行为的参考。
 
-`mda` CLI 编译并部署代码优先 [LangSmith Managed Agents](/langsmith/python/managed-agents-overview)。
+`mda` CLI 首先编译和部署代码[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)。
 
 它包含在 `managed-deepagents` Python 包中。
 
@@ -107,18 +107,19 @@ uvx --from managed-deepagents mda init my-agent --channel slack
 | `instructions.md` |托管系统提示。 |
 | `pyproject.toml` |最小的特定于语言的清单。 |
 | `README.md` |本地项目说明。 |
+| `AGENTS.md` |在项目中工作的编码代理的说明：项目的命令，除非用户要求，否则不要运行`mda deploy`。构建和部署将其保留。 |
 | `.env` |部署身份验证和运行时机密。不要泄露真正的秘密。 |
 | `.gitignore` |忽略 `.env`、`.env.*`、`.mda/` 和依赖项缓存。 |
 
 评估任务是选择性加入的，不是由 `mda init` 创建的。从项目根运行`mda evals init -i`来初始化Harbor工作区，并使用`langchain-eval-engineering`技能继续在编码代理中。
 
-## 初始化 Slack 通道
-
-从现有托管代理项目的根运行以下命令：
+## 初始化 Slack 通道从现有托管代理项目的根运行以下命令：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 uv run mda channels init slack
-```该命令在 `channels/` 目录中创建 Slack 通道声明。接下来的`mda deploy` 设置代理需要出现在 Slack 中的资源。有关完整的工作流程，请参阅[Connect a Managed Agent to Slack](/langsmith/python/managed-agents-channels-slack)。
+```
+
+该命令在 `channels/` 目录中创建 Slack 通道声明。接下来的`mda deploy` 设置代理需要出现在 Slack 中的资源。有关完整的工作流程，请参阅[Connect a Managed Agent to Slack](/langsmith/python/managed-agents-channels-slack)。
 
 ## 构建项目
 
@@ -131,7 +132,7 @@ uv run mda build
 |参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--out OUT` |已编译应用程序的输出目录。默认为 `<path>/.mda/build`。该目录在构建之前被清空，因此它必须丢失、为空或者是先前构建写入的目录。 |
+| `--out OUT` |已编译应用程序的输出目录。默认为`<path>/.mda/build`。该目录在构建之前被清空，因此它必须丢失、为空或者是先前构建写入的目录。 |
 
 ## 评估项目
 
@@ -171,15 +172,15 @@ uv run mda dev
 
 |项目语言|开发服务器命令 |
 | - | - |
-|蟒蛇 | `uv run --with langgraph-cli[inmem]>=0.4.36 langgraph dev` |在运行 `mda dev` 之前安装 `uv`。 CLI 会自动解析本地LangGraph 开发服务器，因此您无需自行安装`langgraph-cli[inmem]`。
+|蟒蛇 | `uv run --with langgraph-cli[inmem]>=0.4.36 langgraph dev` |在运行`mda dev`之前安装`uv`。 CLI 会自动解析本地 LangGraph 开发服务器，因此您无需自行安装 `langgraph-cli[inmem]`。
 
 配置沙箱后，`mda dev` 会尝试配置的提供程序。如果提供程序凭据不可用或提供程序创建失败，它将回退到本地临时目录沙箱并打印所选路径。
 
-对于本地开发，`mda dev`将项目`.env`文件暂存在`.mda/build/.env`中，以便LangGraph可以加载模型提供程序密钥和其他运行时凭据。
+对于本地开发，`mda dev`将项目`.env`文件暂存在`.mda/build/.env`中，以便LangGraph可以加载模型提供程序密钥和其他运行时凭证。
 
 ## 从终端聊天
 
-使用`mda chat`从终端与客服人员交谈。它重用已运行的本地开发服务器，或为会话启动一个服务器：
+使用`mda chat`从终端与客服人员通话。它重用已运行的本地开发服务器，或为会话启动一个服务器：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 uv run mda chat
@@ -187,13 +188,13 @@ uv run mda chat
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
 | `--url URL` |要使用的代理服务器 URL，而不是本地 URL。必须是本地开发服务器或到其中之一的隧道，因为 `mda chat` 不发送凭据。 |
-| `--assistant ID` |助理 ID。默认为上演的`mda dev`，然后是特工`name`。 |
+| `--assistant ID` |助理 ID。默认为上演的一个`mda dev`，然后是代理`name`。 |
 | `-t`、`--thread ID` |继续现有线程。 |
 | `--env-file PATH` |当`mda chat`启动开发服务器时，从此文件而不是项目`.env`读取环境变量。需要 `mda` 0.10.0 或更高版本。 |
 
 ## 管理连接
 
-连接将托管代理链接到外部服务。该凭证位于 LangSmith 工作区中，因此无需重新部署即可轮换，并且用户拥有的连接可解析呼叫代理的人员的凭证。工具和 MCP 连接器在运行时使用 `connections.get(...)` 解析连接。
+连接将托管代理链接到外部服务。该凭证位于 LangSmith 工作区中，因此无需重新部署即可轮换，并且用户拥有的连接可解析调用代理的人员的凭证。工具和 MCP 连接器在运行时使用 `connections.get(...)` 解析连接。
 
 以三种模式之一创建连接：不透明机密（固定 API 密钥）、常规 OAuth（来自目录或自定义端点的 BYOT 应用程序）或 MCP OAuth（从 MCP 服务器 URL 发现并注册）。使用 `mda connections` 管理当前工作区中的这些凭据。|命令|使用|
 | - | - |
@@ -234,9 +235,9 @@ uv run mda connections create organization-tavily --secret-from-env TAVILY_API_K
 | `--token-param KEY=VALUE` |将参数添加到 OAuth 令牌请求。对每个参数重复此操作。 |
 | `--authorize-url URL` |设置自定义 OAuth 授权端点。需要`--token-url`。 |
 | `--token-url URL` |设置自定义 OAuth 令牌端点。需要 `--authorize-url` 才能获得 `authorization_code` 补助金。 || `--mcp URL` |通过从 MCP 服务器 URL 发现 OAuth 来创建 MCP OAuth 连接。 |
-| `--authorize` |登录到已部署代理使用的帐户，存储代理拥有的 OAuth 授权。需要 OAuth 标志和项目目录或`--agent-server-id`。 |
+| `--authorize` |登录到已部署代理使用的帐户，存储代理拥有的 OAuth 授权。需要 OAuth 标志和项目目录或 `--agent-server-id`。 |
 
-`--deployment-id` 仍然是 `--agent-server-id` 的隐藏兼容性别名。较旧的 CLI 版本可能需要旧拼写。检查 `mda connections create --help` 支持的标志。
+`--deployment-id` 仍然是 `--agent-server-id` 的隐藏兼容性别名。较旧的 CLI 版本可能需要旧拼写。检查`mda connections create --help`支持的标志。
 
 由于没有值标志且没有 `--oauth` 端点，当该 slug 与项目中的一个用户拥有的 MCP 连接完全匹配时，`mda connections create <slug>` 会推断 MCP OAuth。
 
@@ -257,6 +258,7 @@ uv run mda deploy
 | `--agent-server-type serverless\|dedicated` |创建代理服务器时的代理服务器类型。默认为`serverless`。 |
 | `--workspace-id WORKSPACE_ID` |要部署到的工作区 ID。覆盖`LANGSMITH_WORKSPACE_ID`。 |
 | `--context-strategy overwrite\|keep-hub` |解决自上次同步以来 Hub 中的 `instructions.md` 或 `skills/` 发生更改时的 Context Hub 冲突。在非交互式 shell 中需要。参见[Context Hub](/langsmith/python/managed-agents-context-hub#source-of-truth)。 |
+| `--push-to IMAGE_REPOSITORY` |构建代理映像并将其推送到此映像存储库。在 [BYOC](/langsmith/python/managed-agents-deploy#select-a-byoc-data-plane) 和 [self-hosted](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance) LangSmith 上使用，它们从您管理的注册表中的映像进行部署。创建专用代理服务器。 |
 | `--no-wait` |触发远程构建并退出，无需轮询部署完成情况。 |
 
 Python 和 JavaScript 包使用相同的 `mda` CLI。它接受 `--deployment-type` 作为 `--agent-server-type` 的隐藏兼容性别名。旧版本可能需要旧拼写。检查 `mda deploy --help` 您安装的版本支持的标志。
@@ -264,20 +266,20 @@ Python 和 JavaScript 包使用相同的 `mda` CLI。它接受 `--deployment-typ
 部署运行以下步骤：1. 验证项目目录并加载代理条目文件。
 2. 解析LangSmith API 密钥和可选工作区 ID。
 3. 收集非保留的 `.env` 值作为托管部署机密。
-4. 验证模型提供程序 API 密钥可从 `.env`、shell 环境或 LangSmith 工作区机密获取。
+4. 验证模型提供程序 API 密钥可从 `.env`、shell 环境或 LangSmith 工作区密钥获取。
 5. 将部署拥有的上下文同步到 Context Hub。
 6. 将项目编译为`.mda/build`并提取可选的`schedules/`和`channels/`声明。
 7. 按名称创建或查找 LangSmith 托管部署。
 8. 归档构建、上传并触发远程构建。
-9. 轮询修订版，直到达到`DEPLOYED`，除非设置了`--no-wait`。
-10. 协调托管 LangSmith cron 作业的计划，除非设置了 `--no-wait`。
+9. 轮询修订版本，直到达到 `DEPLOYED`，除非设置了 `--no-wait`。
+10. 协调计划的托管 LangSmith cron 作业，除非设置了 `--no-wait`。
 11. 配置已声明的 Slack 通道。如果需要 Slack 授权或工作区批准，请显示操作并在完成后继续。
 
 具有 Slack 通道的项目无法使用 `--no-wait`，因为 Slack 配置需要部署的代理服务器 URL。有关完整的工作流程，请参阅[Connect a Managed Agent to Slack](/langsmith/python/managed-agents-channels-slack)。
 
 成功后，CLI 将打印 LangSmith 部署仪表板 URL。有关秘密路由和部署技巧，请参阅[Deploy an agent](/langsmith/python/managed-agents-deploy)。
 
-## 从LangSmith提取上下文使用 `mda pull` 将 `instructions.md` 和 `skills/` 从已部署代理的 [Context Hub](/langsmith/python/managed-agents-context-hub) 条目复制到本地项目中。当有人在 LangSmith 中编辑代理的指令或技能并且您希望在本地项目中进行这些更改后使用它。
+## 从LangSmith提取上下文使用 `mda pull` 将 `instructions.md` 和 `skills/` 从已部署代理的 [Context Hub](/langsmith/python/managed-agents-context-hub) 条目复制到本地项目中。当有人在LangSmith中编辑代理的指令或技能并且您希望在本地项目中进行这些更改后使用它。
 
 > [!注意]
 >
@@ -315,7 +317,7 @@ uv run mda channels setup
 
 |参数或标志 |使用|
 | - | - |
-| `channel` |要设置的通道，如`slack`。默认为项目中的每个通道。 |
+| `channel` |要设置的频道，如`slack`。默认为项目中的每个通道。 |
 | `-n`、`--name NAME` |部署名称。默认为代理`name`。 |
 | `--json` |将每个通道的状态打印为 JSON。不设置任何东西。 |
 | `--workspace-id ID` |部署的工作区。覆盖`LANGSMITH_WORKSPACE_ID`。 |
@@ -351,7 +353,7 @@ uv run mda delete
 |参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--name NAME` |代理服务器名称。默认为`define_deep_agent`的代理`name`。 |
+| `--name NAME` |代理服务器名称。默认为`define_deep_agent` 的代理`name`。 |
 | `--workspace-id WORKSPACE_ID` |部署所在的工作区 ID。覆盖 `LANGSMITH_WORKSPACE_ID`。 |
 | `--yes` |删除时无需询问确认。 |
 

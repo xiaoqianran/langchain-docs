@@ -12,7 +12,7 @@
 
 自托管 LangSmith 将平台数据存储在您的环境中。除非您在离线模式下运行，否则 LangSmith 需要出口到 `https://beacon.langchain.com` 才能进行以下遥测：
 
-|遥测|它发送什么 |必填 |
+|遥测|它发送什么 |必填|
 | - | - | - |
 | [Billing](#billing-telemetry) |许可证验证、订阅/使用报告以及使用和合同查找 |是的 |
 | [Operational](#operational-telemetry) |用于支持诊断的日志、指标和跟踪不，可以禁用 |
@@ -21,7 +21,7 @@
 
 > [!警告]
 >
-> **需要到 `https://beacon.langchain.com` 的出口。** 如果需要，请参阅 [allowlisting IP section](/langsmith/cloud-ip-allowlist#allowlisting-ip-addresses) 了解静态 IP 地址。> [!注意]
+> **需要到 `https://beacon.langchain.com` 的出口。** 有关其静态 IP 地址，请参阅 [Ingress into LangChain SaaS](/langsmith/cloud-ip-allowlist#ingress-into-langchain-saas)。> [!注意]
 >
 > 如果您启用 [Engine](/langsmith/engine-self-hosted)，内容将转到 LangSmith Intelligence 或您自己的模型提供商。对于您自己的提供商，LangChain 仅通过配置的报告端点接收使用情况元数据。请参阅[LangSmith Intelligence for Engine](#langsmith-intelligence-for-engine)了解所需目的地。
 

@@ -143,6 +143,7 @@ The scaffold creates:
 | `instructions.md` | Managed system prompt. |
 | `package.json` | Minimal language-specific manifest. |
 | `README.md` | Local project instructions. |
+| `AGENTS.md` | Instructions for coding agents working in the project: the project's commands, and not to run `mda deploy` unless the user asks. Build and deploy leave it out. |
 | `.env` | Deploy auth and runtime secrets. Do not commit real secrets. |
 | `.gitignore` | Ignores `.env`, `.env.*`, `.mda/`, and dependency caches. |
 
@@ -370,6 +371,7 @@ bunx mda deploy
 | `--agent-server-type serverless\|dedicated` | Agent Server type when creating an Agent Server. Defaults to `serverless`. |
 | `--workspace-id WORKSPACE_ID` | Workspace ID to deploy into. Overrides `LANGSMITH_WORKSPACE_ID`. |
 | `--context-strategy overwrite\|keep-hub` | Resolve Context Hub conflicts when `instructions.md` or `skills/` changed in Hub since the last sync. Required in non-interactive shells. See [Context Hub](/langsmith/javascript/managed-agents-context-hub#source-of-truth). |
+| `--push-to IMAGE_REPOSITORY` | Build the agent image and push it to this image repository. Use on [BYOC](/langsmith/javascript/managed-agents-deploy#select-a-byoc-data-plane) and [self-hosted](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) LangSmith, which deploy from images in a registry you manage. Creates a Dedicated Agent Server. |
 | `--no-wait` | Trigger the remote build and exit without polling for deployment completion. |
 
 The Python and JavaScript packages use the same `mda` CLI. It accepts `--deployment-type` as a hidden compatibility alias for `--agent-server-type`. Older versions may require the legacy spelling. Check `mda deploy --help` for the flags your installed version supports.

@@ -11,40 +11,40 @@
 * **没有公共 API 的操作**：预订餐厅、完成结账或通过跨网站的链接研究主题。
 * **端到端测试**：通过 UI 对 Web 应用程序进行质量检查。 [Open SWE](https://github.com/langchain-ai/open-swe)，LangChain 的开源编码代理，在每个线程中获取一个浏览器，以便它可以打开更改的应用程序并检查 UI 中的更改。
 
-要将浏览器添加到托管代理，请参阅[Browser use in Managed Deep Agents](/langsmith/python/managed-deep-agents-browser-use)。
+要将浏览器添加到托管代理，请参阅[Browser use in LangSmith Managed Agents](/langsmith/python/managed-agents-browser-use)。
 
 ## 了解基础知识
 
 代理需要两个组件才能使用网络：|组件|选项|
 | - | - |
-| A browser | <ul><li>**本地**：您的计算机上或 [sandbox](/oss/python/deepagents/sandboxes) 中的 Chrome 或 Chromium。自行访问应用程序 `localhost`，无需提供商帐户。您自行安装和更新 Chrome。</li><li>**远程**：来自 [Browserbase](https://www.browserbase.com) 等提供商的云浏览器。与您的机器隔离，需要 API 密钥，并且无法在您的机器或沙箱中访问 `localhost`。</li></ul> |
-| Browser tools | [Stagehand v4](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)（推荐）、[Playwright MCP](https://github.com/microsoft/playwright-mcp) 或 [agent-browser](https://github.com/vercel-labs/agent-browser) CLI。 |
+|浏览器 | <ul><li>**本地**：您的计算机上或 [sandbox](/oss/python/deepagents/sandboxes) 中的 Chrome 或 Chromium。自行访问应用程序 `localhost`，无需提供商帐户。您自行安装和更新 Chrome。</li><li>**远程**：来自 [Browserbase](https://www.browserbase.com) 等提供商的云浏览器。与您的机器隔离，需要 API 密钥，并且无法在您的机器或沙箱中访问 `localhost`。</li></ul> |
+|浏览器工具| [Stagehand v4](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)（推荐）、[Playwright MCP](https://github.com/microsoft/playwright-mcp) 或 [agent-browser](https://github.com/vercel-labs/agent-browser) CLI。 |
 
-### Use Stagehand with local or remote browsers
+### 通过本地或远程浏览器使用 Stagehand
 
 [Stagehand](https://docs.stagehand.dev/v4/first-steps/introduction) 提供可与本地 Chrome 和远程 Browserbase 会话配合使用的浏览器工具。选择浏览器的运行位置，而无需更改代理使用的工具。 Stagehand 在一个持久浏览器上公开了三种工具：
 
 |工具|描述 |
 | - | - |
 | `snapshot` |读取活动页面的辅助功能树并使用 ID 标记交互元素。 |
-| `run` |使用一批快照操作（`click`、`hover`、`fill`、`type`、`press`、`select`）或使用 Playwright 风格的 JavaScript `page`、`context` 和 `browser` objects. |
-| `screenshot` | Captures the rendered page as a PNG or JPEG. |An element ID is valid only for the latest snapshot of the active page, so the agent takes a new snapshot after it navigates.
+| `run` |使用一批快照操作（`click`、`hover`、`fill`、`type`、`press`、`select`）或使用 Playwright 风格的 JavaScript `page`、`context` 和`browser` 物体。 |
+| `screenshot` |将渲染的页面捕获为 PNG 或 JPEG 格式。 |元素 ID 仅对活动页面的最新快照有效，因此代理在导航后会拍摄新快照。
 
-使用 [langchain-stagehand](https://github.com/langchain-ai/langchain-browserbase) 中的 `StagehandMiddleware` 添加这些工具。 Pass a configured Stagehand client to the middleware, then include it in `middleware`.不需要 MCP 服务器、自定义工具定义或浏览器系统提示。
+使用 [langchain-stagehand](https://github.com/langchain-ai/langchain-browserbase) 中的 `StagehandMiddleware` 添加这些工具。将配置好的 Stagehand 客户端传递给中间件，然后将其包含在 `middleware` 中。不需要 MCP 服务器、自定义工具定义或浏览器系统提示。
 
-For the full configuration reference, see the [Stagehand integration](/oss/python/integrations/tools/stagehand).
+有关完整配置参考，请参阅[Stagehand integration](/oss/python/integrations/tools/stagehand)。
 
 ### 其他浏览器工具
 
-* **[Playwright MCP](https://github.com/microsoft/playwright-mcp)**: An MCP server from Microsoft that exposes Playwright browser actions. Connect it through an MCP adapter, with `npx @playwright/mcp@latest` as the command.参见[Model Context Protocol](/oss/python/langchain/mcp)。
+* **[Playwright MCP](https://github.com/microsoft/playwright-mcp)**：来自 Microsoft 的 MCP 服务器，可公开 Playwright 浏览器操作。通过MCP适配器连接，命令为`npx @playwright/mcp@latest`。参见[Model Context Protocol](/oss/python/langchain/mcp)。
   要重用正在运行的 Chromium 浏览器，请将 MCP 服务器环境中的 `PLAYWRIGHT_MCP_CDP_ENDPOINT` 设置为通道名称（例如 `chrome`）、HTTP CDP URL（例如`http://localhost:9222`）或提供商 CDP 端点。
-  Keep the endpoint out of prompts, tool inputs, and source control.
+  让端点远离提示、工具输入和源代码控制。
   有关连接选项，请参阅[Connecting to Browsers](https://playwright.dev/mcp/configuration/browser-extension)。
-* **[agent-browser](https://github.com/vercel-labs/agent-browser)**：来自 Vercel Labs 的浏览器 CLI。 Install it in a [sandbox](/oss/python/deepagents/sandboxes), and the agent runs commands such as `agent-browser open` and `agent-browser snapshot` through the `execute` tool.
+* **[agent-browser](https://github.com/vercel-labs/agent-browser)**：来自 Vercel Labs 的浏览器 CLI。将其安装在[sandbox](/oss/python/deepagents/sandboxes)中，代理通过`execute`工具运行`agent-browser open`、`agent-browser snapshot`等命令。
 
 ## 将 Stagehand 与 Browserbase 结合使用
 
-This example gives a deep agent Stagehand tools that drive a Browserbase browser.该代理在您的计算机上运行。浏览器在 Browserbase 上运行。> [!注意]
+此示例提供了驱动 Browserbase 浏览器的深层代理 Stagehand 工具。该代理在您的计算机上运行。浏览器在 Browserbase 上运行。> [!注意]
 >
 > `langchain-stagehand` 需要 Python 3.11 或更高版本、LangChain 1.4.7 或更高版本以及 Stagehand 4.3.0 或更高版本。
 
@@ -114,11 +114,11 @@ asyncio.run(main())
 
 `StagehandMiddleware` 不选择范围或管理会话存储。您的应用程序选择要提供的 Stagehand 客户端。重用该客户端以在预期范围内进行顺序运行。为并发代理提供单独的客户端和浏览器，以避免导航冲突。
 
-浏览器状态不是 LangGraph 检查点的一部分。关闭或更换浏览器可能会丢失登录信息，并且网站可能会单独使登录信息过期。[Managed Deep Agents](/langsmith/python/managed-deep-agents-browser-use#choose-a-scope) 为您管理线程和用户范围，包括具有用户范围共享登录状态的单独的每线程窗口。
+浏览器状态不是 LangGraph 检查点的一部分。关闭或更换浏览器可能会丢失登录信息，并且网站可能会单独使登录信息过期。[LangSmith Managed Agents](/langsmith/python/managed-agents-browser-use#choose-a-scope) 为您管理线程和用户范围，包括具有用户范围共享登录状态的单独的每线程窗口。
 
 ## 在 LangSmith 沙箱中使用 Chrome 测试应用程序
 
-此示例涵盖端到端测试：编码代理更改应用程序后，代理在浏览器中打开应用程序并检查更改。 Open SWE 从 [Managed Deep Agents](/langsmith/python/managed-deep-agents-browser-use) 获取其浏览器。以下步骤使用 LangSmith 沙箱构建相同的检查。
+此示例涵盖端到端测试：编码代理更改应用程序后，代理在浏览器中打开应用程序并检查更改。 Open SWE 从 [LangSmith Managed Agents](/langsmith/python/managed-agents-browser-use) 获取其浏览器。以下步骤使用 LangSmith 沙箱构建相同的检查。
 
 [LangSmith sandbox](/langsmith/sandboxes) 一起运行您的应用程序和 Chrome，因此浏览器可以在 `localhost` 打开应用程序。该代理在您的计算机上运行，​​并使用 `LangSmithSandbox` 后端进行文件系统访问和 `execute` 工具。
 
@@ -214,7 +214,7 @@ finally:
 
 * 对于Stagehand，使用Browserbase 作为不受信任任务的隔离边界。 `run` 在浏览器内执行模型编写的 JavaScript。请参阅 Stagehand 的 [security boundary](https://docs.stagehand.dev/v4/integrations/agent-frameworks/overview#security-boundary)。
 * 对于[sandbox QA path](#test-an-app-with-chrome-in-a-langsmith-sandbox)，LangSmith沙箱是隔离边界。一次性沙箱将 Chrome 和应用程序与您的计算机隔离。
-* 使用测试帐户并测试付款方式进行结账和表单流程，并在进行任何购买操作之前使用[require approval](/oss/python/deepagents/human-in-the-loop)。
+* 使用测试帐户并测试付款方式进行结帐和表单流程，并在进行任何购买操作之前使用[require approval](/oss/python/deepagents/human-in-the-loop)。
 * 将页面内容视为不受信任的输入。页面可以包含用于重定向代理的文本。
 * 将凭据保存在您的应用程序环境中，而不是提示或浏览器工具输入中。使用 MCP 时，仅向服务器传递其所需的凭据。
 
@@ -224,7 +224,7 @@ finally:
 
 * [Browserbase integrations](/oss/python/integrations/providers/browserbase)
 
-* [Browser use in Managed Deep Agents](/langsmith/python/managed-deep-agents-browser-use)
+* [Browser use in LangSmith Managed Agents](/langsmith/python/managed-agents-browser-use)
 
 * [Sandboxes](/oss/python/deepagents/sandboxes)
 

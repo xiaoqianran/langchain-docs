@@ -696,7 +696,7 @@ The analysis reveals that Widget A is the top performer, while Widget C shows ro
 
 ## 结果
 
-代理成功分析数据并向 Slack 共享包含可视化内容的综合报告：
+代理成功分析数据并向 Slack 共享带有可视化效果的综合报告：
 
 ![Sales analysis results in Slack](https://mintcdn.com/langchain-5e9cc07a/7KAsBk-8tguhrRJ6/images/data_analysis_slack_response.png?fit=max\&auto=format\&n=7KAsBk-8tguhrRJ6\&q=85\&s=b0a89738510117d55b35fc7a10265053)
 
@@ -712,11 +712,11 @@ The analysis reveals that Widget A is the top performer, while Widget C shows ro
 
 > [!注意]
 >
-> 完成后如何清理沙箱，请参阅[provider guides](/oss/python/deepagents/sandboxes#available-providers)。
+> 完成后如何清理沙箱，请参见[provider guides](/oss/python/deepagents/sandboxes#available-providers)。
 
 ## 后续步骤
 
-现在您已经构建了数据分析代理，请探索以下资源来扩展其功能：* [Managed Deep Agents](/langsmith/python/managed-deep-agents-overview)：使用托管部署基础架构构建深度代理
+现在您已经构建了数据分析代理，请探索以下资源来扩展其功能：* [LangSmith Managed Agents](/langsmith/python/managed-agents-overview)：使用托管部署基础架构构建深度代理
 * [Backends](/oss/python/deepagents/backends)：了解Deep Agents后端系统
 * [Sandboxes](/oss/python/deepagents/sandboxes)：检查沙盒代码执行的后端，包括安全注意事项和高级配置
 * [Customization](/oss/python/deepagents/customization)：了解如何使用不同的模型、工具、提示和可选的 [task planning](/oss/python/deepagents/overview#task-planning) 自定义您的代理

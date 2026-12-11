@@ -8,7 +8,7 @@
 
 基于属性的访问控制 (ABAC) 允许组织管理员根据资源的属性授予或限制对 LangSmith 资源的访问权限。
 
-它建立在 [role-based access control (RBAC)](/langsmith/rbac) 之上。角色授予跨整个工作区的权限，例如读取每个项目。访问策略将该权限缩小或扩展到属性匹配的资源，例如标记为`Environment=Development`的项目。
+它建立在 [role-based access control (RBAC)](/langsmith/rbac) 之上。角色授予整个工作区的权限，例如读取每个项目。访问策略将该权限缩小或扩展到属性匹配的资源，例如标记为`Environment=Development`的项目。
 
 访问策略可以匹配两种属性：
 
@@ -21,16 +21,16 @@
 
 ## 开始之前
 
-您必须拥有：* **为您的组织启用 ABAC**：在 LangSmith 云上，ABAC 是企业计划的一部分。在自托管部署中，首先是[enable ABAC](#enable-abac-on-a-self-hosted-deployment)。
+您必须拥有：* **为您的组织启用 ABAC**：在 LangSmith 云上，ABAC 是企业计划的一部分。 On a self-hosted deployment, [enable ABAC](#enable-abac-on-a-self-hosted-deployment) first.
 * **管理策略的权限**：创建、编辑或删除策略需要`organization:access-control:manage`，[Organization Admins](/langsmith/rbac#organization-admin)和[Organization Operators](/langsmith/rbac#organization-operator)持有。
 * **资源标签**：对于基于标签的条件，工作区中的[set up resource tags](/langsmith/set-up-resource-tags)。仅使用根运行元数据的策略不需要资源标签。
-* **API 凭据**：要使用 API 管理策略，请使用具有 `organization:access-control:manage` 的用户的个人访问令牌 (PAT)，或具有组织管理员权限的组织范围的服务密钥。将请求发送到您的 API URL。对于 LangSmith 云，在 [Regional storage](/langsmith/cloud#regional-storage) 中找到您所在区域的 API URL。对于自托管部署，请使用 `https://<your-langsmith-domain>/api`。
+* **API credentials**: To manage policies with the API, use a personal access token (PAT) from a user with `organization:access-control:manage`, or an organization-scoped service key with Organization Admin permissions. Send requests to your API URL.对于 LangSmith 云，在 [Region URLs](/langsmith/cloud-regions#region-urls) 中找到您所在区域的 API URL。 For a self-hosted deployment, use `https://<your-langsmith-domain>/api`.
 
-## 在自托管部署上启用 ABAC
+## Enable ABAC on a self-hosted deployment
 
 [self-hosted](/langsmith/self-hosted) 部署上的 ABAC 需要 Helm Chart 0.11.28 或更高版本（应用程序版本 0.12.1）。升级后，请使用以下选项之一来启用它：
 
-* **为特定组织启用**：针对您的 LangSmith PostgreSQL 数据库运行以下命令，将 `<organization_id>` 替换为从 UI 中的组织设置页面复制的 ID：
+* **Enable for a specific organization**: Run the following against your LangSmith PostgreSQL database, replacing `<organization_id>` with the ID copied from the organization settings page in the UI:
 
   ```sql theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   UPDATE organizations SET config = config || '{"can_use_abac": true}' WHERE id = '<organization_id>' AND NOT is_personal;
@@ -42,11 +42,11 @@
 
   > [!注意]
   >
-  > This environment variable has no effect on personal organizations because [RBAC](/langsmith/rbac) is not enabled for personal organizations.
+  > 该环境变量对个人组织没有影响，因为个人组织未启用 [RBAC](/langsmith/rbac)。
 
-## 访问策略结构
+## Access policy structure
 
-An access policy is a JSON object that sets an effect, one or more condition groups, and the roles the policy applies to:
+访问策略是一个 JSON 对象，用于设置效果、一个或多个条件组以及策略适用的角色：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -73,34 +73,34 @@ An access policy is a JSON object that sets an effect, one or more condition gro
 
 ###效果
 
-The `effect` determines what happens when conditions match:
+`effect` 确定条件匹配时会发生什么：
 
-* **`allow`**: Grant access when conditions match.
-* **`deny`**: Block access when conditions match.
+* **`allow`**：条件匹配时授予访问权限。
+* **`deny`**：条件匹配时阻止访问。
 
 > [!注意]
 >
-> 拒绝策略始终优先。 If both an allow and deny policy match, access is denied.
+> Deny policies always take precedence.如果允许和拒绝策略均匹配，则访问将被拒绝。
 
 ### 条件组
 
-The `condition_groups` array contains one or more condition groups. LangSmith evaluates multiple condition groups with **OR logic**.如果有任何组匹配，则应用该策略。
+`condition_groups` 数组包含一个或多个条件组。 LangSmith 使用 **OR 逻辑** 评估多个条件组。 If any group matches, the policy applies.
 
-每个条件组都有以下字段：
+Each condition group has the following fields:
 
-* **`permission`**: The permission this group applies to.
-* **`resource_type`**：要匹配的资源类型。
-* **`conditions`**: An array of conditions, evaluated with **AND logic** within the group.
+* **`permission`**：该组适用的权限。
+* **`resource_type`**: The resource type to match.
+* **`conditions`**：条件数组，在组内使用 **AND 逻辑** 进行评估。
 
-#### 资源类型和权限| Resource type | Supported permissions |
+#### Resource types and permissions|资源类型|支持的权限 |
 | - | - |
 | `project` | `projects:read`、`projects:update`、`projects:delete`、`runs:read`、`runs:read-inputs`、`runs:read-outputs`、`runs:share`、`runs:delete`、`projects:increase-trace-tier`、`projects:decrease-trace-tier` |
 | `prompt` | `prompts:read`、`prompts:update`、`prompts:delete`、`prompts:share`、`prompts:tag` |
 | `dataset` | `datasets:read`、`datasets:update`、`datasets:delete`、`datasets:share`、`datasets:download`、`datasets:clone` |
 | `deployment` | `deployments:read`、`deployments:update`、`deployments:delete` |
 | `queues` | `annotation-queues:create`、`annotation-queues:delete`、`annotation-queues:read`、`annotation-queues:update` |
-| `mcp_server` | `mcp-servers:read`、`mcp-servers:invoke`、`mcp-servers:update`、`mcp-servers:delete`。 See [Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control). |
-| `fleet_integration` | `mcp-servers:read`, `mcp-servers:invoke`. See [Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control). |
+| `mcp_server` | `mcp-servers:read`、`mcp-servers:invoke`、`mcp-servers:update`、`mcp-servers:delete`。参见[Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control)。 |
+| `fleet_integration` | `mcp-servers:read`、`mcp-servers:invoke`。参见[Fleet tool access control](/langsmith/fleet/access-and-oversight#tool-access-control)。 |
 
 某些资源类型的评估方式不同：
 
@@ -108,7 +108,7 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 * **代理环境**：`project` 资源类型涵盖代理环境。其策略分别适用于每个[environment](/langsmith/agent-environments)，而不适用于整个代理。
 * **数据集克隆**：克隆将示例从源数据集复制到目标数据集。 LangSmith 检查 `datasets:clone` 两次，一次针对每个数据集的标签。策略必须在两个数据集上授予`datasets:clone`。
 
-#### Conditions
+#### 条件
 
 `conditions`数组中的每个条件都有以下字段：* **`attribute_name`**：`resource_tag_key`匹配资源标签，或`root_run_metadata`匹配根运行元数据。
 * **`attribute_key`**：要匹配的标签键或元数据键，例如`Environment`或`Application`。
@@ -169,22 +169,37 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 6. 单击“**添加条件**”，然后选择条件源：
    * **资源标签**：输入 **标签键**、运算符和 **标签值**。在策略中使用它们之前[Create the resource tags](/langsmith/set-up-resource-tags)。* **根运行元数据**：首先选择**项目**作为**资源类型**，并选择`runs:read`作为**权限**。输入**元数据键**和**元数据值**。运算符固定为`equals`，**元数据值**预填充`${user.ls_user_id}`，与当前用户匹配。将其替换为文字值以匹配固定值。有关要求和示例，请参阅[Create a root run metadata policy in the UI](#create-a-root-run-metadata-policy-in-the-ui)。
 7. 单击“**保存条件**”，添加更多条件，然后单击“**添加规则**”返回到策略编辑器。规则中的所有条件都必须匹配，并且多个规则使用 OR 逻辑。
-8. （可选）将策略附加到角色。在将策略附加到角色或 [user group](/langsmith/user-groups#access-policies) 之前，策略无效。在 **角色** 下的对话框中，单击 **添加角色**。选择策略适用的工作区角色，然后单击“**添加角色**”。您可以在添加之前检查每个角色的权限。您还可以稍后将策略附加到角色。
-9. 要完成，请单击 **创建策略**。
+8. （可选）将策略附加到角色。在将策略附加到角色或 [user group](/langsmith/user-groups#access-policies) 之前，策略不会生效。在 **角色** 下的对话框中，单击 **添加角色**。选择策略适用的工作区角色，然后单击“**添加角色**”。您可以在添加之前检查每个角色的权限。您还可以稍后将策略附加到角色。
+9. （可选）设置[end time](#set-an-end-time)以使策略过期。
+10. 要完成，请单击 **创建策略**。
 
 > [!提示]
 >
-> 要将策略改为 JSON，请单击策略编辑器中 **UI** 旁边的 **JSON 编辑器** 图标 ()。 JSON 编辑器显示了迄今为止在 [access policy structure](#access-policy-structure) 中构建的策略。
+> 要将策略改为 JSON，请单击策略编辑器中 **UI** 旁边的 **JSON 编辑器** 图标 ()。 JSON 编辑器显示了迄今为止在 [access policy structure](#access-policy-structure) 中构建的策略。### 编辑或删除访问策略
 
-### 编辑或删除访问策略在 **策略** 选项卡上，使用策略的 **操作** 列中的图标。要编辑策略（包括附加或分离角色），请单击其编辑图标，进行更改，然后单击 **保存更改**。要删除策略，请单击其删除图标，输入策略名称进行确认，然后单击**删除**。
+在 **策略** 选项卡上，使用策略的 **操作** 列中的图标。要编辑策略（包括附加或分离角色），请单击其编辑图标，进行更改，然后单击 **保存更改**。要删除策略，请单击其删除图标，输入策略名称进行确认，然后单击**删除**。
 
 > [!警告]
 >
 > 删除策略会删除其角色和用户组附件。删除拒绝策略可能会授予访问权限。删除允许策略可能会删除访问权限。
 
+### 设置结束时间
+
+> [!注意]
+>
+> 保单结束时间可在LangSmith Cloud 上查看，包括[BYOC](/langsmith/byoc)。自托管 LangSmith 支持 [Helm chart version 0.19.0-rc.26](https://github.com/langchain-ai/helm/releases/tag/langsmith-0.19.0-rc.26) 或更高版本的结束时间。
+
+结束时间使允许或拒绝策略暂时。过期后，其他策略和 RBAC 权限仍然决定访问权限。 LangSmith 保留策略及其附件，并在 UI 中将其标记为**过期**。
+
+在策略编辑器中，在 UI 或 JSON 模式下将 **结束时间** 设置为未来的日期和时间。要延长过期策略，请编辑策略并选择新的未来时间。要使其永久化，请清除**结束时间**并保存。在 API 中，当您使用 [create](/langsmith/smith-api/access_policies/create-an-access-policy) 或 [update](/langsmith/smith-api/access_policies/update-an-access-policy) 策略时，将可选的 `expires_at` 字段设置为未来的 RFC 3339 时间戳。更新时省略该字段以使结束时间保持不变。发送`null`删除结束时间。如果您创建的策略没有结束时间，则该策略永远不会过期。
+
+默认情况下，策略过期后最多可以继续影响访问一分钟。对现有结束时间的更改可能需要大约两分钟才能生效。
+
+在 BYOC 部署中，尚未升级为支持结束时间的数据平面可以继续强制执行附加到角色的过期策略长达一个小时。
+
 ### 将策略附加到用户组
 
-[User Groups](/langsmith/user-groups) 不要制定政策。他们附加现有的：
+[User Groups](/langsmith/user-groups) 不要创建策略。他们附加现有的：
 
 * 将策略附加到用户组需要`organization:user-groups:manage-policies`。
 * 工作区管理员可以将现有策略作为工作区中的 [workspace-only policy](/langsmith/user-groups#add-workspace-only-members-and-policies) 附加到用户组，并使用 `workspaces:user-groups:manage-policies`。
@@ -227,7 +242,7 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 
 `root_run_metadata` 条件仅在包含 `permission: "runs:read"` 和 `resource_type: "project"` 的条件组中有效。它接受以下字段：* **`attribute_key`**：根运行元数据中的顶级密钥。不支持嵌套键，因此键不能包含`.`。
 * **`operator`**：仅限`equals`。匹配区分大小写。
-* **`attribute_value`**：要匹配的值，或占位符`${user.ls_user_id}`。占位符与发出请求的用户的 `ls_user_id` 匹配。从 [⟦T129⟧](/langsmith/smith-api/auth/get-public-auth-info) 检索该值。使用响应的 `ls_user_id` 字段，该字段不同于 `user_id` 或用户对象的 `id`。
+* **`attribute_value`**：要匹配的值，或占位符`${user.ls_user_id}`。占位符与发出请求的用户的 `ls_user_id` 匹配。从 [⟦T131⟧](/langsmith/smith-api/auth/get-public-auth-info) 检索该值。使用响应的 `ls_user_id` 字段，该字段不同于 `user_id` 或用户对象的 `id`。
 
 `attribute_key` 和 `attribute_value` 都不能包含双引号或反斜杠，并且每个都限制为 255 个字节。以 `${` 开头的值必须恰好是 `${user.ls_user_id}`。
 
@@ -250,7 +265,7 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 5. 单击“**保存条件**”，然后单击“**添加规则**”。
 6. 在 **角色** 下，添加不应看到这些跟踪的工作区角色。单击**创建策略**。这会生成 [Hide traces by root run metadata](#7-hide-traces-by-root-run-metadata) 示例策略。在同一规则中添加资源标签条件，将其限制为特定项目。
 
-对于[show users only the traces labeled for them](#8-show-users-only-the-traces-labeled-for-them)，请改用**允许**。将**元数据键**设置为`allowed_ls_user_id`，并保留预填充的`${user.ls_user_id}`作为**元数据值**。将策略附加到没有 `runs:read` 的角色。如果角色具有`runs:read`，则其 RBAC 权限仍授予对其他跟踪的访问权限。
+对于 [show users only the traces labeled for them](#8-show-users-only-the-traces-labeled-for-them)，请改用 **允许**。将**元数据键**设置为`allowed_ls_user_id`，并保留预填充的`${user.ls_user_id}`作为**元数据值**。将策略附加到没有 `runs:read` 的角色。如果角色具有`runs:read`，则其 RBAC 权限仍授予对其他跟踪的访问权限。
 
 ### 元数据条件如何与 RBAC 结合
 
@@ -258,7 +273,7 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 * **允许策略**：具有元数据条件的允许策略仅在匹配的跟踪上授予`runs:read`。当应用多个允许策略时，用户可以读取与其中任何一个匹配的跟踪。
 * **RBAC**：如果用户的角色授予`runs:read`，则用户可以读取拒绝策略未隐藏的每个跟踪，并且允许策略不起作用。要将角色限制为允许策略匹配的跟踪，请从角色中删除 `runs:read`。
 
-使用服务密钥进行身份验证的请求没有关联的`ls_user_id`，因此使用`${user.ls_user_id}`的条件不匹配。使用个人访问令牌 (PAT) 或登录的浏览器会话进行身份验证的请求具有用户的 `ls_user_id`。有关 PAT 和服务密钥的详细信息，请参阅[API keys](/langsmith/create-account-api-key#api-keys)。
+使用服务密钥进行身份验证的请求没有关联的`ls_user_id`，因此使用`${user.ls_user_id}`的条件不匹配。使用个人访问令牌 (PAT) 或登录的浏览器会话进行身份验证的请求具有用户的 `ls_user_id`。有关PAT和服务密钥的详细信息，请参阅[API keys](/langsmith/create-account-api-key#api-keys)。
 
 ### 元数据条件下的响应
 
@@ -333,7 +348,7 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 
 ### 4. 客户端和目的隔离（AND 逻辑）
 
-仅当满足两个条件时才授予访问权限 - 数据集用于训练并且属于特定客户端：
+仅当满足两个条件时才授予访问权限 - 数据集用于训练且属于特定客户端：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -510,15 +525,15 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 
 **运行输入或输出丢失？**
 
-* 检查用户角色是否授予 `runs:read-inputs` 和 `runs:read-outputs`，或者允许策略是否授予它们运行项目的权限
+* 检查用户的角色是否授予 `runs:read-inputs` 和 `runs:read-outputs`，或者允许策略是否为运行的项目授予它们
 * 检查 `runs:read-inputs` 或 `runs:read-outputs` 上是否有与项目标签匹配的拒绝策略
-* 消息和轨迹视图返回`403 Forbidden`，除非同时授予这两个权限
+* 消息和轨迹视图返回`403 Forbidden`，除非这两个权限都被授予
 
 **痕迹丢失或返回`404 Not Found`？*** 检查是否有与跟踪的根运行元数据匹配的 `root_run_metadata` 条件的拒绝策略
 * 如果用户的访问来自具有 `root_run_metadata` 条件的允许策略，请检查 root 运行是否具有元数据键和准确的值，包括大小写
 * 条件仅匹配根运行上的顶级键，而不匹配子运行上的元数据
 
-**主题、分享或实验比较返回 `403 Forbidden`？**
+**主题、共享或实验比较返回 `403 Forbidden`？**
 
 * 这些表面在用户适用 `root_run_metadata` 条件的任何项目中均不可用。完整列表请参考[Responses under metadata conditions](#responses-under-metadata-conditions)
 
@@ -530,6 +545,6 @@ The `condition_groups` array contains one or more condition groups. LangSmith ev
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/abac.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

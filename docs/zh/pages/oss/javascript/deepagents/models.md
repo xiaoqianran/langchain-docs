@@ -10,7 +10,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/javascript/langchain/models#t
 
 ## 支持的型号
 
-以 `provider:model` 格式指定模型（例如，`google:gemini-4-hydrogen`、`openai:gpt-5.4` 或 `anthropic:claude-sonnet-4-6`）。提供程序前缀选择 LangChain 集成，冒号后面的所有内容都会作为模型标识符传递给该提供程序。有关有效的提供程序字符串，请参阅 [⟦T7⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)。对于特定于提供商的配置，请参阅[chat model integrations](/oss/javascript/integrations/chat)。
+以 `provider:model` 格式指定模型（例如，`google:gemini-4-hydrogen`、`openai:gpt-5.4` 或 `anthropic:claude-sonnet-4-6`）。提供程序前缀选择 LangChain 集成，冒号后面的所有内容都会作为模型标识符传递给该提供程序。有关有效的提供程序字符串，请参阅[⟦T8⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)。对于特定于提供商的配置，请参阅[chat model integrations](/oss/javascript/integrations/chat)。
 
 模型标识符必须与提供者期望的格式匹配。一些提供商使用简单的名称，例如 `gpt-6.1-sol`；其他人使用命名空间 ID 或部署路径，例如 `zai-org/GLM-5.2`，因此完整的 Deep Agents 字符串将是 `baseten:zai-org/GLM-5.2`。检查提供商的模型目录或集成文档以获取当前标识符。
 
@@ -27,10 +27,10 @@ Deep Agents 可与任何支持 [tool calling](/oss/javascript/langchain/models#t
 
 开放重量模型可通过 [OpenRouter](/oss/javascript/integrations/chat/openrouter) 和 [Ollama](/oss/javascript/integrations/chat/ollama) 等提供商获得。
 
-### 模型评估[Deep Agents eval suite](https://github.com/langchain-ai/deepagents/tree/main/libs/evals#readme)测试热门型号：
+### 模型评估[Deep Agents eval suite](https://github.com/langchain-ai/deepagents/tree/main/libs/evals#readme)测试热门机型：
 
 |型号|总体 |文件操作 |检索|工具使用|内存|对话 |总结|
-| :-| -: | -: | -: | -: | -: | -: | -: |
+| :- | -: | -: | -: | -: | -: | -: | -: |
 | google_genai:gemini-3.6-flash | [82%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535)** | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535)** | **[90%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535)** | [54%](https://github.com/langchain-ai/deepagents/actions/runs/25290479270) | [38%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | [80%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) |
 |打开：gpt-5.4 | [18%](https://github.com/langchain-ai/deepagents/actions/runs/24906955930) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/24172638583)** | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/24172638583)** | [18%](https://github.com/langchain-ai/deepagents/actions/runs/24906955930) | [51%](https://github.com/langchain-ai/deepagents/actions/runs/24172638583) | [38%](https://github.com/langchain-ai/deepagents/actions/runs/24425363630) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/24172638583)** |
 |打开：gpt-5.5 | [80%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | [92%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535)** | [84%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | [64%](https://github.com/langchain-ai/deepagents/actions/runs/25345307822) | **[52%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535)** | [80%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) |
@@ -46,11 +46,13 @@ Deep Agents 可与任何支持 [tool calling](/oss/javascript/langchain/models#t
 
 有关更多信息，请参阅[Eval runs](https://github.com/langchain-ai/deepagents/actions/workflows/evals.yml)。
 
+要了解 Deep Agents 与相同型号的其他安全带的比较，请参阅 [Benchmarks](/oss/javascript/deepagents/benchmarks)。
+
 ## 配置模型参数
 
-以 `provider:model` 格式将模型字符串传递给 [⟦T21⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)，或传递已配置的模型实例以实现完全控制。在底层，模型字符串通过 [⟦T23⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) 解析。
+以 `provider:model` 格式将模型字符串传递给 [⟦T22⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)，或传递已配置的模型实例以实现完全控制。在底层，模型字符串通过 [⟦T24⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) 解析。
 
-要配置特定于模型的参数，请使用[⟦T24⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)或直接实例化提供程序模型类：
+要配置特定于模型的参数，请使用[⟦T25⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)或直接实例化提供程序模型类：
 
 ```ts initChatModel theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain/chat_models/universal";
@@ -75,14 +77,14 @@ const agent = createDeepAgent({ model });
 
 > [!注意]
 >
-> 可用参数因提供商而异。有关特定于提供商的配置选项，请参阅 [chat model integrations](/oss/javascript/integrations/chat) 页面。
+> 可用参数因提供商而异。请参阅 [chat model integrations](/oss/javascript/integrations/chat) 页面了解特定于提供商的配置选项。
 
 ### 提供商简介
 
-[⟦T25⟧](/oss/javascript/deepagents/profiles#provider-profiles) 封装了在创建深度代理时提供 `provider:model` 字符串时应用的初始化参数。当您通过[⟦T27⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)传递预配置模型时，它不适用。
+[⟦T26⟧](/oss/javascript/deepagents/profiles#provider-profiles) 封装了在创建深度代理时提供 `provider:model` 字符串时应用的初始化参数。当您通过[⟦T28⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)传递预配置模型时，它不适用。
 
 您可以在两个级别上注册，并且两者可以共存：* **提供商级别**：像 `"openai"` 这样的裸提供商密钥适用于 `openai` 提供商的每个模型。
-* **模型级别**：像 `"openai:gpt-5.4"` 这样的 `provider:model` 键仅适用于该特定模型，并合并在任何匹配的提供商级别配置文件之上。
+* **模型级别**：像 `"openai:gpt-5.4"` 这样的 `provider:model` 键仅适用于该特定模型，并合并到任何匹配的提供商级别配置文件之上。
 
 有关完整字段列表、合并语义和插件打包，请参阅[Profiles](/oss/javascript/deepagents/profiles)。
 
@@ -95,6 +97,67 @@ const agent = createDeepAgent({ model });
 当您设置 `useResponsesApi: true`、调用使用仅限响应的功能（例如内置工具）或模型需要时，`ChatOpenAI` 将使用 [Responses API](/oss/javascript/integrations/chat/openai#responses-api)。否则，它使用聊天完成。
 
 要选择 API 或设置存储选项，请配置 `ChatOpenAI` 实例或调用 `initChatModel`。将生成的模型实例传递给`createDeepAgent({ model })`，以便保留这些设置。
+
+### OpenAI 兼容端点
+
+Deep Agents 中间件按照结构化`contentBlocks` (`[{ type: "text", text: "..." }]`) 的方式将指令附加到系统提示符中。 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create#chat_create-messages) 接受 `system` 消息的文本内容部分数组，并且 [⟦T41⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI) 按原样转发它们。某些 OpenAI 兼容代理和推理服务器仅接受 `system` 消息 `content` 的纯字符串。针对这些端点，数组格式的系统消息无法验证或静默删除系统提示。
+
+要在每个请求之前将系统消息内容扁平化为单个字符串，请子类化 `ChatOpenAI` 并使用 `useResponsesApi: false` 覆盖 `_generate`、`_streamResponseChunks` 和 `_streamChatModelEvents`：
+
+```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import {
+  type BaseMessage,
+  SystemMessage,
+} from "@langchain/core/messages";
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+function flattenSystemMessages(messages: BaseMessage[]): BaseMessage[] {
+  return messages.map((message) =>
+    SystemMessage.isInstance(message) && Array.isArray(message.content)
+      ? new SystemMessage(message.text)
+      : message
+  );
+}
+
+class FlatSystemChatOpenAI extends ChatOpenAI {
+  async _generate(messages, options, runManager) {
+    return super._generate(
+      flattenSystemMessages(messages),
+      options,
+      runManager
+    );
+  }
+
+  async *_streamResponseChunks(messages, options, runManager) {
+    yield* super._streamResponseChunks(
+      flattenSystemMessages(messages),
+      options,
+      runManager
+    );
+  }
+
+  async *_streamChatModelEvents(messages, options, runManager) {
+    yield* super._streamChatModelEvents(
+      flattenSystemMessages(messages),
+      options,
+      runManager
+    );
+  }
+}
+
+const model = new FlatSystemChatOpenAI({
+  model: "my-model",
+  apiKey: "your-api-key",
+  configuration: {
+    baseURL: "https://your-proxy.example.com/v1",
+  },
+  useResponsesApi: false,
+});
+const agent = createDeepAgent({ model });
+```
+
+这些模型方法中的扁平化涵盖了[⟦T49⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware)和[⟦T50⟧](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware)附加的部分。这些中间件层在 [Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack) 中用户提供的 `middleware` 之后运行。因此，将 `new SystemMessage(request.systemMessage.text)` 传递到 `handler` 的 `wrapModelCall` [middleware](/oss/javascript/langchain/middleware/custom#wrap-style-hooks) 钩子会错过这些部分。有关一般代理设置，请参阅[OpenAI-compatible endpoints](/oss/javascript/concepts/providers-and-models#openai-compatible-endpoints)。
 
 ## 在运行时选择模型
 
@@ -141,12 +204,12 @@ const result = await agent.invoke(
 
 > [!提示]
 >
-> 有关更多动态模型模式（例如基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/javascript/langchain/models#dynamic-model-selection)。## 了解更多
+> 有关更多动态模型模式（例如基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/javascript/langchain/models#dynamic-model-selection)。
+
+## 了解更多
 
 * [Models in LangChain](/oss/javascript/langchain/models)：聊天模型功能包括工具调用、结构化输出和多模态
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/models.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

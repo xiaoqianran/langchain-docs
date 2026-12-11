@@ -6,19 +6,462 @@
 
 **订阅**：我们的变更日志包括 [RSS feed](https://docs.langchain.com/langsmith/self-hosted-changelog/rss.xml)，可以与 [Slack](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack)、[email](https://zapier.com/apps/email/integrations/rss/1441/send-new-rss-feed-entries-via-email)、Discord 机器人（如 [Readybot](https://readybot.io/) 或 [RSS Feeds to Discord Bot](https://rss.app/en/bots/rssfeeds-discord-bot)）以及其他订阅工具集成。
 
-[Self-hosted LangSmith](/langsmith/self-hosted) 是企业计划的附加组件，专为我们最大、最注重安全的客户而设计。欲了解更多详情，请参阅[Pricing](https://www.langchain.com/pricing)。 [Contact our sales team](https://www.langchain.com/contact-sales) 如果您想要在您的环境中试用 LangSmith 的许可证密钥。
+[Self-hosted LangSmith](/langsmith/self-hosted) 是企业计划的附加组件，专为我们最大、最注重安全的客户而设计。欲了解更多详情，请参阅[Pricing](https://www.langchain.com/pricing)。 [Contact our sales team](https://www.langchain.com/contact-sales) 如果您想要许可证密钥在您的环境中试用LangSmith。
+
+**2026-12-08**
+
+## langsmith-0.17.75
+
+**LangSmith版本：** `0.17.2026120801`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T1⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.75/langsmith-0.17.75.tgz)
+
+**2026-12-08**
+
+## langsmith-0.18.21
+
+**LangSmith版本：** `0.18.2026120701`
+
+* 此版本包含与 langsmith-0.18.20 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.20](#langsmith-0-18-20)发行说明。
+* 设置 `sandboxes.sandboxHost.existingSecretName` 让沙箱主机从专用 Secret（而不是发布 Secret）读取其服务身份验证密钥、回调签名 JWK 和可选的出口代理 URL。专用 Secret 的值必须与发布 Secret 匹配，默认的空设置保留现有行为。
+
+**下载 Helm 图表：** [⟦T4⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.21/langsmith-0.18.21.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T5⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.16/langsmith-sandbox-0.18.16.tgz)
+
+**2026-12-08**## langsmith-0.19.0-rc.23
+
+**LangSmith版本：** `0.19.7rc1`
+
+* 此版本打包了与 langsmith-0.19.0-rc.21 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.21](#langsmith-0-19-0-rc-21)发行说明。
+* 当 `config.deployment.enabled` 为 `true` 时，`listener.topology` 默认为 `unified`，在队列 Pod 上运行侦听器作业和 cron，并在升级期间删除单独的侦听器工作负载、ServiceAccount 和自动扩展/中断资源。切换拓扑会重新启动任何正在进行的构建。设置 `listener.topology: cluster` 以保留这些单独的资源。
+* 统一模式下，监听器RBAC绑定到队列ServiceAccount，如果`queue.serviceAccount.automountServiceAccountToken`为`false`则渲染失败。尺寸 `queue.deployment.resources` 用于额外负载。
+* 对于`listener.topology: unified`，如果设置了仅侦听器值（例如`listener.deployment.extraEnv`、`volumes`、`sidecars`、`listener.serviceAccount.*` 或`listener.rbac.create: false`），渲染将失败。将它们移动到匹配的 `queue.*` 值或切换到 `listener.topology: cluster`。
+
+**下载 Helm 图表：** [⟦T23⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.23/langsmith-0.19.0-rc.23.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T24⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.19.0-rc.2/langsmith-sandbox-0.19.0-rc.2.tgz)
+
+**2026-12-08**
+
+## langsmith-0.19.0-rc.22
+
+**LangSmith版本：** `0.19.7rc1`* 此版本打包了与 langsmith-0.19.0-rc.21 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.19.0-rc.21](#langsmith-0-19-0-rc-21) 发行说明。
+* 可选的 `config.installationName` 值命名安装，默认为 `""`，并且在未来的图表版本中成为必需的。设置为`prod`或`staging`等名称，仅使用小写字母、数字和连字符，最多63个字符。
+
+**下载 Helm 图表：** [⟦T30⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.22/langsmith-0.19.0-rc.22.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T31⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.19.0-rc.2/langsmith-sandbox-0.19.0-rc.2.tgz)
+
+**2026-12-08**
+
+## langsmith-0.17.74
+
+**LangSmith版本：** `0.17.2026120800`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T33⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.74/langsmith-0.17.74.tgz)
+
+**2026-12-08**
+
+## langsmith-0.19.0-rc.21
+
+**LangSmith 版本：** `0.19.7rc1`* 上传前后文件快照时，Harbor 评估运行的 **附件** 部分会列出代理添加、更改或删除的文件，并且运行视图提供可单击的文件夹树，其中包含包含未更改文件的选项。在 Harbor 文件系统视图中打开更改的文件会显示统一或并排的差异，以及添加和删除的行数。
+* 在跟踪树的 **最相关** 视图中，子计数工具提示显示有多少子运行被隐藏，或指示何时由于某些运行尚未加载而导致计数不确定。
+* 当模块预加载因特定浏览器语法错误而失败时，页面会尝试一次自动重新加载，从而保留查询参数。重复的失败仍然可见，而不是触发重新加载循环。
+* 您可以使用 `GET /v1/platform/grants/resources` 列出可通过活动工作区中的每个资源授予访问的资源 ID。这需要每个资源授予权利并仅根据角色或管理员权限排除访问权限。* 注释队列 CSV 导出通过帐户名或电子邮件地址（如果不可用）识别没有登录名或工作区显示名称的审阅者。这也适用于使用登录 ID 存储的旧反馈，而匿名组织中隐藏的审阅者则保持未命名。
+* 模拟评估和发布的任务集版本使用运行的配置代理存储库和修订版本，而不是模型生成的值。发布的版本还记录代理源和原始部署修订。
+* 同步和异步 Python 沙箱命令接受调用者提供的命令 ID，并在早期 WebSocket 重试和 SSE 请求中保留它们。 Python 和 TypeScript SDK 拒绝空命令 ID。
+* Python 沙箱命令流在命令被终止后保持打开状态，允许同步和异步调用者检索服务器的退出结果。
+* 沙箱命令重新连接在返回即时控制消息的句柄之前打开，并且句柄支持显式清理和 Python 上下文管理器，释放挂起的 TypeScript 读取并防止关闭时自动重新连接。对于 Python SSE，请在关闭之前停止任何活动读取。* Pipecat 和 LiveKit 语音跟踪默认为 45 MB 音频录制限制，以帮助将导出保持在 64 MiB 请求限制以下。超过音频限制的录音将被跳过，因此过大的录音不会导致整个对话跟踪被丢弃。
+* Python SDK 的 Claude Agent SDK 集成可以选择捕获钩子提供的上下文以及跟踪输入和输出中的阻止消息，将它们附加到相关工具或根运行。默认情况下禁用钩子输出捕获。
+* 在沙箱主机发生故障后，命令和网络历史记录捕获会自动恢复，或者在前一个写入器的锁定被释放后重新启动。
+* 运行统计强制实施项目级基于属性的访问控制，防止用户读取不可访问项目的聚合，并在任何请求的项目被拒绝时返回 `403`。项目级读取授权足以访问统计数据，条件访问策略会过滤结果。
+* 当沙箱启动时间超过 10 秒时，Python SDK 不再引发过早读取超时。沙箱启动和就绪检查共享指定的超时，超时会提高 `ResourceTimeoutError`。* 沙箱放置考虑了主机内存使用情况，更均匀地分散工作负载，以减少与内存压力相关的“沙箱主机消失”错误。快照预热还可以为备用主机做好准备，以在放置位置从内存密集型主机转移时减少冷启动。
+* 在项目保持打开状态时保存或清除答案后，注释队列中的自由文本标题字段将保留其手动调整大小的高度。
+* 没有组织的 SAML 用户绕过个人组织加入，避免无法访问个人组织和 45 秒确认超时。
+* 组织删除处理通道事件和大量保存的跟踪消息，删除实例管理员之外的孤立用户，并在配置 Polly 时删除独立的 Polly 线程和保存的对话跟踪数据。禁用组织拒绝反馈令牌写入，自定义 OIDC 安装会阻止删除默认 SSO 配置组织，以防止登录和用户配置失败。* 访问策略通过 API 支持可选的 `expires_at` 时间戳，允许管理员授予自动过期的临时访问权限。过期会在一分钟内生效，但运行早于 0.18.8 的版本的部署可能需要长达一个小时才能停止应用过期策略。
+* `langsmith replay` CLI 命令针对失败的生产跟踪测试本地修复，并报告每种情况是否已修复、仍然失败或以不同方式失败。它支持选择结果或跟踪 ID、使用 `--dry-run` 预览案例以及配置超时和并发性。
+* Python SDK 支持`LANGSMITH_SANDBOX_SSE_TIMEOUT_CONNECT` 配置启动或重新连接流沙箱命令时的连接超时，默认为 30 秒，命令运行时间没有限制。将其设置为`0`或更小以禁用连接超时。
+* 当规则更改会将机密标头值发送到原始范围之外的主机时，沙箱和 Agent Builder 沙箱代理更新要求您重新输入机密标头值，从而防止存储的机密被重定向。无效的代理配置文件配置会返回 `422` 验证错误，而不是 `500` 错误。* 使用客户端凭据的线性应用程序在授权期间为其线性组织创建安装并将令牌链接到它。如果 Linear 无法识别组织，授权将失败，且不会替换应用程序的现有令牌。
+* 从请求日志中删除敏感的身份验证标头，防止 API 密钥、承载令牌和回调凭据以明文形式出现。
+* 自定义应用程序 API 迁移横幅可让您复制迁移说明以与您自己的编码代理一起使用。只读查看者也可以进行复制，并且不会启动 Polly 或修改应用程序。
+* 受信任后端和 OIDC 身份的代理身份验证连接链接在提供商登录之前显示确认页面，并且需要相同的浏览器才能完成连接。工作区管理员可以在 **设置** > **连接** > **连接链接** 下配置 HTTPS 验证页面，以验证登录用户并阻止其他人使用的转发链接。* 嵌套在LangGraph命令输出中的消息显示为标准消息和工具卡，带有问题横幅、输出跳转和快速过滤器。路由和状态数据在**附加字段**中仍然可用，而原始输出保持不变。
+* 在部署部署期间，Slack 提及和按钮单击不再默默地丢失回复或保存的更改。如果回合被中断且无法完成，机器人会要求您重新发送而不是重复操作。
+
+**下载 Helm 图表：** [⟦T45⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.21/langsmith-0.19.0-rc.21.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T46⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.19.0-rc.2/langsmith-sandbox-0.19.0-rc.2.tgz)
+
+**2026-12-08**
+
+## langsmith-0.19.0-rc.20
+
+**LangSmith版本：** `0.19.3rc1`
+
+* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+
+**下载 Helm 图表：** [⟦T48⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.20/langsmith-0.19.0-rc.20.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T49⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.19.0-rc.1/langsmith-sandbox-0.19.0-rc.1.tgz)
+
+**2026-12-08**
+
+## langsmith-0.19.0-rc.19
+
+**LangSmith版本：** `0.19.3rc1`* 此版本包含与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+* 沙盒主机池通过 `sandboxes.sandboxHost.pools` 支持不同的架构或 CPU 代。启用的池创建单独的部署并继承默认部署和自动缩放设置，并具有每个池的覆盖和可选的`cacheDirs`。
+* 为每个池提供一个不重叠的节点选择器，包括默认池的`sandboxes.sandboxHost.deployment.nodeSelector`。 `sandboxes.sandboxHost.pools.<pool>.deployment.nodeSelector` 设置默认为 `sandbox.langsmith.com/host-pool: <pool>`，而不是继承默认选择器。
+* 当启用任何主机池或主机服务于混合架构时，将`sandboxes.guestArchitecture`设置为默认主机架构（`amd64`或`arm64`）。不要在额外的环境变量中通过`SANDBOX_GUEST_ARCHITECTURE`进行配置。
+
+**下载 Helm 图表：** [⟦T60⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.19/langsmith-0.19.0-rc.19.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T61⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.11/langsmith-sandbox-0.18.0-rc.11.tgz)
+
+**2026-12-08**
+
+## langsmith-0.18.20
+
+**LangSmith版本：** `0.18.2026120701`
+
+* 仅 IPv6 集群接受 IPv6 连接并正确格式化 IPv6 对等地址，从而防止连接失败和 Pod 崩溃循环。 IPv4 行为、端口和 Helm 图表值保持不变。
+
+**下载 Helm 图表：** [⟦T63⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.20/langsmith-0.18.20.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T64⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.16/langsmith-sandbox-0.18.16.tgz)
+
+**2026-12-07**
+
+## langsmith-0.17.73
+
+**LangSmith版本：** `0.17.2026120600`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T66⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.73/langsmith-0.17.73.tgz)
+
+**2026-12-06**
+
+## langsmith-0.18.19
+
+**LangSmith版本：** `0.18.2026120600`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T68⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.19/langsmith-0.18.19.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T69⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.15/langsmith-sandbox-0.18.15.tgz)
+
+**2026-12-05**
+
+## langsmith-0.18.18
+
+**LangSmith版本：** `0.18.2026120501`
+
+* 将捆绑的 Vite 依赖项更新为修补版本以解决 CVE-2026-140097。
+
+**下载 Helm 图表：** [⟦T71⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.18/langsmith-0.18.18.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T72⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.14/langsmith-sandbox-0.18.14.tgz)
+
+**2026-12-05**
+
+## langsmith-0.17.72
+
+**LangSmith版本：** `0.17.2026120500`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T74⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.72/langsmith-0.17.72.tgz)
+
+**2026-12-05**
+
+## langsmith-0.18.17
+
+**LangSmith版本：** `0.18.2026120500`* SSO 和 SCIM 组名称接受 `Org Restricted` 作为 `Organization Restricted` 的较短别名，即使匹配的组段之前仅与用户组匹配，也会授予该角色。该别名是为新的或重命名的自定义组织角色保留的，而具有该名称的现有自定义角色保留优先级。
+* 您可以将 Azure OpenAI 部署用于决策模型评估器。
+
+**下载 Helm 图表：** [⟦T78⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.17/langsmith-0.18.17.tgz)
+
+**沙盒运行时间图表，针对单独集群中的沙盒：** [⟦T79⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.13/langsmith-sandbox-0.18.13.tgz)
+
+**2026-12-05**
+
+## langsmith-0.18.16
+
+**LangSmith版本：** `0.18.2026120400`
+
+* SCIM 和 SSO 组同步可识别仅限组织和工作区组名称中的组织受限角色，从而保留现有角色优先级和权限。
+* MCP 代理可以使用 `call_operation` 提交反馈并将注释队列项目标记为已审核。审阅记录审阅者，支持线程项目，并保留与队列 UI 一致的跟踪保留行为。
+
+**下载 Helm 图表：** [⟦T82⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.16/langsmith-0.18.16.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T83⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.12/langsmith-sandbox-0.18.12.tgz)
+
+**2026-12-04**
+
+## langsmith-0.17.71
+
+**LangSmith版本：** `0.17.2026120400`* SCIM 和 SSO 组同步可识别组名称中的 `Organization Restricted`，并在组指定时应用工作区角色。
+
+**下载 Helm 图表：** [⟦T86⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.71/langsmith-0.17.71.tgz)
+
+**2026-12-04**
+
+## langsmith-0.19.0-rc.18
+
+**LangSmith版本：** `0.19.3rc1`
+
+* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+* SmithDB 迁移可以针对 GCP BYOC 数据平面。将 `smithdb.migration.byocDestination.cloud`（默认：`aws`）设置为 `gcp`，并将 `smithdb.migration.byocDestination.metastore.instanceConnectionName` 设置为 Cloud SQL 实例连接名称 (`project:region:instance`)。将 `smithdb.migration.byocDestination.metastore.username` 设置为 Pod 的 Google 服务帐户的 IAM 数据库用户，这是其不带 `.gserviceaccount.com` 后缀的电子邮件。
+* GCP 迁移将 GCS 作为 Pod 的 Google 服务帐户进行访问。将`SH_TO_BYOC_S3_BUCKET`设置为目标GCS存储桶，并将`commonEnv`中的`SH_TO_BYOC_S3_ENDPOINT`设置为`https://storage.googleapis.com`。
+* GCP 迁移通过 Cloud SQL Auth Proxy sidecar 到达 Cloud SQL 元存储。通过`images.cloudSqlProxyImage.repository`、`images.cloudSqlProxyImage.tag`、`images.cloudSqlProxyImage.pullPolicy`配置其镜像。
+
+**下载 Helm 图表：** [⟦T102⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.18/langsmith-0.19.0-rc.18.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T103⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.10/langsmith-sandbox-0.18.0-rc.10.tgz)
+
+**2026-12-04**
+
+## langsmith-0.19.0-rc.17
+
+**LangSmith版本：**`0.19.3rc1`* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+* BYOC 部署可以将 `istioGateway.virtualService.enabled`（默认：`true`）设置为 `false`，以在另一个 VirtualService 路由 LangSmith 主机名时禁用图表管理的 Istio VirtualService。在其他安装中保持启用状态。
+
+**下载 Helm 图表：** [⟦T108⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.17/langsmith-0.19.0-rc.17.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T109⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.10/langsmith-sandbox-0.18.0-rc.10.tgz)
+
+**2026-12-03**
+
+## langsmith-0.18.15
+
+**LangSmith 版本：** `0.18.2026120301`
+
+* 手动调整注释队列中自由文本标题字段的大小，在您键入时和保存后保留其高度。
+* 组织删除可以更可靠地清理关联资源，包括链接到对话线程的存储数据。
+
+**下载 Helm 图表：** [⟦T111⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.15/langsmith-0.18.15.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T112⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.11/langsmith-sandbox-0.18.11.tgz)
+
+**2026-12-03**
+
+## langsmith-0.17.70
+
+**LangSmith 版本：** `0.17.2026120300`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T114⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.70/langsmith-0.17.70.tgz)
+
+**2026-12-03**
+
+## langsmith-0.18.14
+
+**LangSmith版本：** `0.18.2026120201`* 此版本包含与 langsmith-0.18.13 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.13](#langsmith-0-18-13)发行说明。
+* 使用`smithdb.exportQuery.enabled`启用SmithDB导出查询服务（默认：`false`）。
+* SmithDB 查询服务（`query`、`mutations`、`runRules`、`statsQuery` 和 `exportQuery`）支持使用`smithdb.<component>.autoscaling.keda` 选择加入 KEDA 自动缩放。集群中必须安装KEDA。启用时，请为同一组件设置`triggers`和`autoscaling.hpa.enabled: false`，否则图表无法渲染。
+
+**下载 Helm 图表：** [⟦T126⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.14/langsmith-0.18.14.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T127⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.10/langsmith-sandbox-0.18.10.tgz)
+
+**2026-12-03**
+
+## langsmith-0.17.69
+
+**LangSmith版本：** `0.17.2026120200`
+
+* 此版本包含与 langsmith-0.17.68 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.68](#langsmith-0-17-68)发行说明。
+* SmithDB 查询服务（`query`、`mutations`、`runRules`、`statsQuery` 和 `exportQuery`）支持使用`smithdb.<component>.autoscaling.keda` 选择加入 KEDA 自动缩放。集群中必须安装KEDA。启用时，请为同一组件设置`triggers`和`autoscaling.hpa.enabled: false`，否则图表无法渲染。
+
+**下载 Helm 图表：** [⟦T137⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.69/langsmith-0.17.69.tgz)
+
+**2026-12-03**
+
+## langsmith-0.19.0-rc.16
+
+**LangSmith 版本：** `0.19.3rc1`* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+* 空的 LangSmith `operator.watchNamespaces` 值将运算符限制为图表命名空间加上 `config.deployment.namespaces` 中的命名空间，而不是每个命名空间。如果需要额外的命名空间，请显式设置 `operator.watchNamespaces`。
+* LangSmith 操作员使用命名空间范围的角色而不是集群范围的 ClusterRole 来管理部署。其 RBAC 不再授予 Pod 创建或日志访问权限，并将 ServiceAccount 更改限制为额外清单支持。
+
+**下载 Helm 图表：** [⟦T142⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.16/langsmith-0.19.0-rc.16.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T143⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.10/langsmith-sandbox-0.18.0-rc.10.tgz)
+
+**2026-12-03**
+
+## langsmith-0.19.0-rc.15
+
+**LangSmith 版本：** `0.19.3rc1`
+
+* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+* SmithDB 查询服务（`query`、`mutations`、`runRules`、`statsQuery` 和 `exportQuery`）支持使用`smithdb.<component>.autoscaling.keda` 选择加入 KEDA 自动缩放。集群中必须安装KEDA。启用时，请为同一组件设置`triggers`和`autoscaling.hpa.enabled: false`，否则图表无法渲染。
+
+**下载 Helm 图表：** [⟦T153⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.15/langsmith-0.19.0-rc.15.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T154⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.10/langsmith-sandbox-0.18.0-rc.10.tgz)
+
+**2026-12-03**
+
+## langsmith-0.18.13
+
+**LangSmith 版本：** `0.18.2026120201`
+
+* 部署 API 响应包括存储的 Kubernetes 侦听器命名空间，因此 CLI 更新可以将其与现有配置进行比较。
+* 部署修订 API 可防止有权访问一个项目的用户查看或中断修订或读取同一工作区中另一项目的日志。请求不属于 URL 中的项目的修订版会返回 `404`。
+* 当未配置 OAuth 应用程序凭据时，内置托管工具将从服务器列表中隐藏，并且 API 在 `unavailable_builtins` 中列出它们。直接调用会返回一个明确的 `403` 错误，要求管理员配置 OAuth 客户端 ID 和密钥，而不是一般的 `503` 错误。
+* 跟踪树隐藏了没有子运行的根运行的展开控件，避免了可能表明丢失跟踪数据的非功能性切换。
+
+**下载 Helm 图表：** [⟦T160⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.13/langsmith-0.18.13.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T161⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.10/langsmith-sandbox-0.18.10.tgz)
+
+**2026-12-02**
+
+## langsmith-0.18.12
+
+**LangSmith 版本：** `0.18.2026120200`* 此版本包含与 langsmith-0.18.10 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.10](#langsmith-0-18-10)发行说明。
+* 启用 Polly 后，图表会自动为 LangSmith 服务设置 `POLLY_DEPLOYMENT_URL`，因此删除组织也会删除其 Polly 线程。
+
+**下载 Helm 图表：** [⟦T164⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.12/langsmith-0.18.12.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T165⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.9/langsmith-sandbox-0.18.9.tgz)
+
+**2026-12-02**
+
+## langsmith-0.18.11
+
+**LangSmith版本：** `0.18.2026120200`
+
+* 此版本打包了与 langsmith-0.18.10 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.10](#langsmith-0-18-10)发行说明。
+* 该图表通过还将 `AGENT_BUILDER_AUTH_PROVIDER_ORG_ID` 传递到后端，将 Agent Builder OAuth 提供程序组织应用于后端和主机后端。
+
+**下载 Helm 图表：** [⟦T168⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.11/langsmith-0.18.11.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T169⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.9/langsmith-sandbox-0.18.9.tgz)
+
+**2026-12-02**
+
+## langsmith-0.19.0-rc.14
+
+**LangSmith版本：** `0.19.3rc1`* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7) 发行说明。
+* Polly 自动通过 `POLLY_DEPLOYMENT_URL` 将其 API 服务器 URL 传递到 LangSmith 服务，因此删除组织也会清理其关联的 Polly 线程。
+
+**下载 Helm 图表：** [⟦T172⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.14/langsmith-0.19.0-rc.14.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T173⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.10/langsmith-sandbox-0.18.0-rc.10.tgz)
+
+**2026-12-02**
+
+## langsmith-0.19.0-rc.13
+
+**LangSmith 版本：** `0.19.3rc1`
+
+* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7) 发行说明。
+* Agent Builder 后端使用配置的 OAuth 提供程序组织。
+
+**下载 Helm 图表：** [⟦T175⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.13/langsmith-0.19.0-rc.13.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T176⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.10/langsmith-sandbox-0.18.0-rc.10.tgz)
+
+**2026-12-02**
+
+## langsmith-0.17.68
+
+**LangSmith版本：** `0.17.2026120200`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T178⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.68/langsmith-0.17.68.tgz)
+
+**2026-12-02**
+
+## langsmith-0.18.10
+
+**LangSmith版本：** `0.18.2026120200`* 对于没有提示读取权限的用户，选定的工作区模型名称可以在聊天、代理设置和子代理设置中正确显示。对于身份验证代理涵盖的 ChatOpenAI 模型，Chat 不再显示错误的 API 密钥警告。
+
+**下载 Helm 图表：** [⟦T180⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.10/langsmith-0.18.10.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T181⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.9/langsmith-sandbox-0.18.9.tgz)
+
+**2026-12-01**
+
+## langsmith-0.18.9
+
+**LangSmith版本：** `0.18.2026120101`
+
+* 从 OneDrive 和 SharePoint 下载 gzip 编码的文件，包括链接的 Outlook 附件，完成时不会出现解压缩错误。 Excel 范围读取正确，重试 gzip 编码的速率限制和服务器错误响应。
+
+**下载 Helm 图表：** [⟦T183⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.9/langsmith-0.18.9.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T184⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.8/langsmith-sandbox-0.18.8.tgz)
+
+**2026-12-01**
+
+## langsmith-0.17.67
+
+**LangSmith版本：** `0.17.2026120100`
+
+* Sandbox S3 正确挂载包含空格、标点符号和非 ASCII 字符的对象密钥的签名请求，因此您可以读取这些文件，而不会出现签名不匹配错误。
+
+**下载 Helm 图表：** [⟦T186⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.67/langsmith-0.17.67.tgz)
+
+**2026-12-01**
+
+## langsmith-0.18.8
+
+**LangSmith 版本：** `0.18.2026120100`* 使用代理身份验证客户端凭据的工具网关服务器可以连接到整个工作区。断开服务器连接会清除其缓存的工具列表，从而防止返回过时的工具。
+* 管理员可以使用特定于提供商的环境变量覆盖内置 OAuth 授权和令牌端点，恢复对使用 `AADSTS700016` 登录失败的单租户 Microsoft Entra 应用程序的支持。对于 Microsoft，将 `MICROSOFT_OAUTH_AUTHORIZATION_URL` 和 `MICROSOFT_OAUTH_TOKEN_URL` 设置为租户特定的 HTTPS URL（未设置或无效值保留默认端点）。
+* 策略阻止的工具调用会报告限制，而不是提示重新连接，并且工作区管理和组织管理服务 API 密钥可以锁定和解锁舰队代理，同时锁定也会停止其沙箱。对于组织范围的密钥，请使用 `X-Tenant-Id` 指定代理的工作区。
+
+**下载 Helm 图表：** [⟦T192⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.8/langsmith-0.18.8.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T193⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.7/langsmith-sandbox-0.18.7.tgz)
+
+**2026-11-30**
+
+## langsmith-0.19.0-rc.12
+
+**LangSmith 版本：** `0.19.3rc1`* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+* 使用`sandboxes.juicefsFormatJob.volumes`和`sandboxes.juicefsFormatJob.volumeMounts`（均默认为`[]`）为JuiceFS格式Job添加挂载，例如元数据URL引用的Redis CA证书。
+
+**下载 Helm 图表：** [⟦T198⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.12/langsmith-0.19.0-rc.12.tgz)
+
+**沙盒运行时间图表，针对单独集群中的沙盒：** [⟦T199⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.10/langsmith-sandbox-0.18.0-rc.10.tgz)
+
+**2026-11-30**
+
+## langsmith-0.18.7
+
+**LangSmith版本：** `0.18.2026112700`
+
+* 此版本包含与 langsmith-0.18.6 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.6](#langsmith-0-18-6)发行说明。
+* JuiceFS格式Job支持额外的文件挂载，例如Redis CA证书，因此它可以使用与`sandbox-host`相同的元数据URL。使用 `sandboxes.juicefsFormatJob.volumes` 和 `sandboxes.juicefsFormatJob.volumeMounts` 配置这些安装座。
+
+**下载 Helm 图表：** [⟦T204⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.7/langsmith-0.18.7.tgz)
+
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T205⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.6/langsmith-sandbox-0.18.6.tgz)
+
+**2026-11-30**
+
+## langsmith-0.17.66
+
+**LangSmith 版本：** `0.17.2026112700`
+
+* 内部改进和维护更新
+
+**下载 Helm 图表：** [⟦T207⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.66/langsmith-0.17.66.tgz)
 
 **2026-11-27**
 
 ## langsmith-0.18.6
 
-**LangSmith版本：** `0.18.2026112700`
+**LangSmith 版本：** `0.18.2026112700`
 
-* 内部改进和维护更新
+* 内部改进和维护更新**下载 Helm 图表：** [⟦T209⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.6/langsmith-0.18.6.tgz)
 
-**下载 Helm 图表：** [⟦T1⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.6/langsmith-0.18.6.tgz)
-
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T2⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.5/langsmith-sandbox-0.18.5.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T210⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.5/langsmith-sandbox-0.18.5.tgz)
 
 **2026-11-26**
 
@@ -28,33 +471,35 @@
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T4⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.5/langsmith-0.18.5.tgz)
+**下载 Helm 图表：** [⟦T212⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.5/langsmith-0.18.5.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T5⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.4/langsmith-sandbox-0.18.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T213⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.4/langsmith-sandbox-0.18.4.tgz)
 
 **2026-11-25**
 
 ## langsmith-0.19.0-rc.11
 
-**LangSmith版本：** `0.19.3rc1`* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
+**LangSmith版本：** `0.19.3rc1`
+
+* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
 * 要删除集群内沙箱运行时并停止其沙箱，请将 `sandboxes.ownCluster.enabled` （默认值：`true`）设置为 `false`。这需要`sandboxes.external.enabled=false`。
 * 通过实例管理 API 注册其他沙箱集群，而不是图表值。在每个集群中，安装 `langsmith-sandbox` 并将其 `serviceAuth.secretKey` 设置为已注册的密钥，该密钥在所有集群（包括此安装自己的集群）中必须是唯一的。
 
-**下载 Helm 图表：** [⟦T13⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.11/langsmith-0.19.0-rc.11.tgz)
+**下载 Helm 图表：** [⟦T221⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.11/langsmith-0.19.0-rc.11.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T14⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T222⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-25**
 
 ## langsmith-0.18.4
 
-**LangSmith版本：** `0.18.2026112500`* 沙箱在运行 Linux 内核 6.18.61 或更高版本的主机上成功启动，因为虚拟网络设备收到所需的所有权。
+**LangSmith 版本：** `0.18.2026112500`* 沙箱在运行 Linux 内核 6.18.61 或更高版本的主机上成功启动，因为虚拟网络设备收到所需的所有权。
 * 修复了高严重性参数解析漏洞 (GHSA-f56c-v883-vx8r)，防止处理请求时 CPU 使用率过高。
 * 网关使用情况视图和组织使用情况 API 支持按单个用户组进行分组和过滤，包括用户属于多个组的情况。现有运行不会回填并显示为“未分类”。
 
-**下载 Helm 图表：** [⟦T16⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.4/langsmith-0.18.4.tgz)
+**下载 Helm 图表：** [⟦T224⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.4/langsmith-0.18.4.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T17⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.3/langsmith-sandbox-0.18.3.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T225⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.3/langsmith-sandbox-0.18.3.tgz)
 
 **2026-11-25**
 
@@ -65,17 +510,17 @@
 * 沙箱创建将每次点击分配给被监禁的 Firecracker 用户，因此主机在包含 CVE-2026-99281 的内核升级后继续启动沙箱。
 * LangSmith Python 服务映像安装 FastAPI 0.163.2，修复了 GHSA-f56c-v883-vx8r。
 
-**下载 Helm 图表：** [⟦T19⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.65/langsmith-0.17.65.tgz)
+**下载 Helm 图表：** [⟦T227⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.65/langsmith-0.17.65.tgz)
 
 **2026-11-25**
 
 ## langsmith-0.19.0-rc.10
 
-**LangSmith版本：** `0.19.3rc1`
+**LangSmith 版本：** `0.19.3rc1`
 
-* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。**下载 Helm 图表：** [⟦T21⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.10/langsmith-0.19.0-rc.10.tgz)
+* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。**下载 Helm 图表：** [⟦T229⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.10/langsmith-0.19.0-rc.10.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T22⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T230⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-24**
 
@@ -88,19 +533,19 @@
 * 托管工具工作区迁移不再因自托管安装中缺少管理 API 密钥错误而失败。
 * 分页跟踪视图通过回退加载完整跟踪来为使用旧存储后端的租户加载跟踪。
 
-**下载 Helm 图表：** [⟦T24⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.3/langsmith-0.18.3.tgz)
+**下载 Helm 图表：** [⟦T232⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.3/langsmith-0.18.3.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T25⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.2/langsmith-sandbox-0.18.2.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T233⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.2/langsmith-sandbox-0.18.2.tgz)
 
 **2026-11-24**
 
 ## langsmith-0.17.64
 
-**LangSmith版本：** `0.17.2026112400`
+**LangSmith 版本：** `0.17.2026112400`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T27⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.64/langsmith-0.17.64.tgz)
+**下载 Helm 图表：** [⟦T235⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.64/langsmith-0.17.64.tgz)
 
 **2026-11-24**
 
@@ -108,9 +553,9 @@
 
 **LangSmith版本：** `0.19.3rc1`* 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
 
-**下载 Helm 图表：** [⟦T29⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.9/langsmith-0.19.0-rc.9.tgz)
+**下载 Helm 图表：** [⟦T237⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.9/langsmith-0.19.0-rc.9.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T30⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T238⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-24**
 
@@ -120,7 +565,7 @@
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T32⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.63/langsmith-0.17.63.tgz)
+**下载 Helm 图表：** [⟦T240⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.63/langsmith-0.17.63.tgz)
 
 **2026-11-23**
 
@@ -132,18 +577,18 @@
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-120415。
 
-**下载 Helm 图表：** [⟦T35⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.62/langsmith-0.17.62.tgz)
+**下载 Helm 图表：** [⟦T243⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.62/langsmith-0.17.62.tgz)
 
 **2026-11-23**
 
 ## langsmith-0.18.2
 
-**LangSmith版本：** `0.18.2026112200`* 此版本打包了与 langsmith-0.18.1 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.1](#langsmith-0-18-1) 发行说明。
-* 通过将 `config.recoveryAdmin.enabled` 设置为 `true`（默认值：`false`）并将 `config.recoveryAdmin.email` 设置为通过 SSO 配置的现有已启用组织管理员的电子邮件来启用恢复管理员登录。直接或通过`config.existingSecretName`命名的秘密提供由`langsmith auth hash-password`生成的`config.recoveryAdmin.passwordHash`。
+**LangSmith版本：** `0.18.2026112200`* 此版本打包了与 langsmith-0.18.1 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.1](#langsmith-0-18-1)发行说明。
+* 通过将 `config.recoveryAdmin.enabled` 设置为 `true`（默认值：`false`）并将 `config.recoveryAdmin.email` 设置为通过 SSO 配置的现有已启用组织管理员的电子邮件来启用恢复管理员登录。直接或通过`config.existingSecretName`命名的​​秘密提供由`langsmith auth hash-password`生成的`config.recoveryAdmin.passwordHash`。
 
-**下载 Helm 图表：** [⟦T44⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.2/langsmith-0.18.2.tgz)
+**下载 Helm 图表：** [⟦T252⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.2/langsmith-0.18.2.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T45⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.1/langsmith-sandbox-0.18.1.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T253⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.1/langsmith-sandbox-0.18.1.tgz)
 
 **2026-11-23**
 
@@ -152,73 +597,73 @@
 **LangSmith版本：** `0.19.3rc1`
 
 * 此版本打包了与 langsmith-0.19.0-rc.7 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.19.0-rc.7](#langsmith-0-19-0-rc-7)发行说明。
-* 基于 OAuth 的 SSO 支持通过 `config.recoveryAdmin.enabled` 进行后备登录（默认：`false`），这需要`config.authType: mixed` 和 `config.oauth.enabled: true`。要启用它，请将 `config.recoveryAdmin.email` 显式设置为通过 SSO 配置的现有已启用组织管理员（即使使用 `config.existingSecretName` 时），并提供使用 `langsmith auth hash-password` 到 `config.recoveryAdmin.passwordHash` 生成的 PBKDF2 恢复密码哈希或由 `config.existingSecretName` 引用的 Kubernetes Secret。
+* 基于 OAuth 的 SSO 支持通过 `config.recoveryAdmin.enabled` 进行后备登录（默认：`false`），这需要 `config.authType: mixed` 和 `config.oauth.enabled: true`。要启用它，请将 `config.recoveryAdmin.email` 显式设置为通过 SSO 配置的现有已启用组织管理员（即使使用 `config.existingSecretName` 时），并提供使用 `langsmith auth hash-password` 到 `config.recoveryAdmin.passwordHash` 生成的 PBKDF2 恢复密码哈希或由 `config.existingSecretName` 引用的 Kubernetes Secret。
 
-**下载 Helm 图表：** [⟦T56⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.8/langsmith-0.19.0-rc.8.tgz)
+**下载 Helm 图表：** [⟦T264⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.8/langsmith-0.19.0-rc.8.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T265⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T57⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)**2026-11-23**
+**2026-11-23**
 
 ## langsmith-0.19.0-rc.7
 
 **LangSmith版本：** `0.19.3rc1`
 
-* 自托管托管工具迁移和凭据回填需要操作员通过 `FLEET_MANAGED_TOOLS_MIGRATION_ENABLED` 选择加入，并且阻止的升级检查会识别此设置。在 0.18 版本系列期间启用它，以完成升级到 0.19.0 之前所需的回填。
+* 自托管托管工具迁移和凭据回填需要操作员通过`FLEET_MANAGED_TOOLS_MIGRATION_ENABLED` 选择加入，并且阻止的升级检查会识别此设置。在 0.18 版本系列期间启用它，以完成升级到 0.19.0 之前所需的回填。
 * 编码代理拉取请求计数和活动 API 返回可选的中值合并时间指标以及总计、组和时间段的测量拉取请求计数，不包括没有打开和合并时间戳的拉取请求。编码代理指标显示合并时间中值以及合并率，这两个指标都在未分组的超时图表中，以及分组时的合并时间。
-* 从“网关使用情况”钻取中单击“**查看跟踪**”会在“**跟踪**”选项卡中显示应用的筛选器，以便您可以查看哪个 API 密钥、用户或自定义标头筛选结果。* Workspace API 路由以 `application/problem+json` 格式（而不是 FastAPI 的默认 `detail` 数组）将验证错误返回为 HTTP 422 响应，包括创建、重命名、删除、统计、使用限制、共享、机密和标记端点。创建和重命名返回与 `GET` 相同的完整工作区表示，包括调用者的角色和权限（`null` 不存在时），重复名称创建返回 HTTP 409，批量工作区机密公开命名的 OpenAPI 请求架构，而不更改有效负载或成功响应。
+* 从“网关使用情况”钻取中单击“**查看跟踪**”会在“**跟踪**”选项卡中显示应用的筛选器，以便您可以查看哪个 API 密钥、用户或自定义标头筛选结果。* Workspace API 路由以 `application/problem+json` 格式（而不是 FastAPI 的默认 `detail` 数组）将验证错误返回为 HTTP 422 响应，包括创建、重命名、删除、统计、使用限制、共享、机密和标记端点。创建和重命名返回与`GET`相同的完整工作区表示，包括调用者的角色和权限（`null`如果不存在），重复名称创建返回HTTP 409，并且批量工作区机密公开命名的OpenAPI请求架构，而不更改有效负载或成功响应。
 * 当禁用基于属性的访问控制时，对于仅在组织级别具有部署更新权限的用户，部署机密仍然处于屏蔽状态，与更新它们所需的工作区级别权限相匹配。
 * 用户组的数据库兼容性视图允许旧版 SQL 查询在升级后继续工作，同时保留现有视图和权限。
-* 当授权同时包含 `gateway:invoke` 和 `workspaces:read` 时，沙箱可以使用委托身份调用端口 443 上配置的 HTTPS 网关，而无需存储个人 API 密钥。对于该端点，委托身份优先于沙箱提供的凭据。* **设置** > **实例**中的图表说明阐明了内存使用情况、查询内存、后台处理和 API 请求计数。基础图表数据未改变。
+* 当授权同时包含 `gateway:invoke` 和 `workspaces:read` 时，沙箱可以使用委托身份调用端口 443 上配置的 HTTPS 网关，而无需存储个人 API 密钥。对于该端点，委托身份优先于沙箱提供的凭据。* **设置** > **实例**中的图表说明阐明了内存使用情况、查询内存、后台处理和 API 请求计数。基础图表数据未更改。
 * Terraform 管理的 OAuth 连接支持在无需浏览器授权的情况下为基于应用程序的身份验证授予客户端凭据。当省略凭证字段时，托管工具配置文件凭证可以在应用期间完成此身份验证。
 * 除了授权代码连接之外，MCP 服务器还接受使用 OAuth 客户端凭据的手动代理身份验证连接。客户端凭据令牌可以由配置文件、代理和工作区凭据持有，但不能由个人用户持有。
 * 调用者提供的 `run_agent_identifier` 值在图形设置或执行之前被保留和删除。配置了代理身份验证的部署会根据已验证的身份令牌填充此元数据字段，并在身份验证报告代理已禁用时拒绝新的运行。
-* 在自托管部署中使用服务密钥解析用户信息时，会显示代理所有者和评估者创建者名称。* 委托沙箱可以通过根据可信发行者发布的公钥验证断言，在没有本地签名密钥的情况下进行身份验证，默认情况下使用 `<OAUTH_AS_ISSUER>/.well-known/jwks.json`。设置 `LANGSMITH_TRUSTED_JWKS_URL` 以使用单独的受信任 HTTPS 密钥端点。
+* 在自托管部署中使用服务密钥解析用户信息时，会显示代理所有者和评估者创建者名称。* 委托沙箱可以通过根据受信任的发行者发布的公钥验证断言，在没有本地签名密钥的情况下进行身份验证，默认情况下使用`<OAUTH_AS_ISSUER>/.well-known/jwks.json`。设置 `LANGSMITH_TRUSTED_JWKS_URL` 使用单独的受信任 HTTPS 密钥端点。
 * 任务集和模拟运行需要任务集代理角色才能启动。在升级之前应用添加此角色的数据库迁移。
 * 数据库分区引导不再因循环导入而在迁移后失败。
 * 反馈创建接受 `start_time` 中的数字纪元时间戳，允许 JavaScript SDK 反馈写入成功，而不是返回 `400 Invalid feedback request`。
-* 具有 `match_paths` 的沙箱出口代理规则不再附加凭据或重写非规范路径的目标，从而防止路径遍历和编码路径变体绕过路径限制。没有 `match_paths` 的规则继续适用于所有路径。
+* 具有 `match_paths` 的沙盒出口代理规则不再附加凭据或重写非规范路径的目标，从而防止路径遍历和编码路径变体绕过路径限制。没有 `match_paths` 的规则继续适用于所有路径。
 * 超过 36,500 天的长期保留设置在启动时验证失败，而不是导致保留保存稍后失败。这适用于 `LONGLIVED_TTL_ALLOWED_DAYS` 和 `TRACE_TIER_TTL_DURATION_SEC_MAP` 中的长期持续时间，同时仍然支持 36,500 天（3,153,600,000 秒）。* 批量导出可恢复重试期间搁浅的分区作业，防止受影响的导出继续停留在**运行**状态，直到超时。恢复的作业将从其保存的进度中恢复并保留其重试计数。
-* `/me` 工具包中的列出或搜索工具不再等待未连接服务器上的凭据设置，从而减少了响应时间。连接到工具仍会设置凭据并返回验证 URL。
+* `/me`工具包中的列出或搜索工具不再等待未连接服务器上的凭据设置，从而减少了响应时间。连接到工具仍会设置凭据并返回验证 URL。
 * 运行创建重试同一线程上的简短锁争用，减少排队后续操作时的间歇性故障。如果三次尝试后争用仍然存在，则请求将返回 HTTP 503 而不是 HTTP 500。
 * 代码评估器跟踪包括其 Python 或 JavaScript 语言，并在跟踪视图、**字段** 和 **附加字段** 中显示带有语法突出显示和保留格式的源代码，而不是将其解释为 Markdown。运行搜索还会突出显示代码中的匹配项。
 * 您可以使用现有的凭据和权限通过 MCP 列出、查看、创建、更新、删除和测试警报规则。设置规则后，Slack 警报通知还会显示规则的描述。* **Home** 在跟踪项目加载失败时显示可重试错误，而不是错误地提示您发送第一个跟踪。入职期间组织创建失败以及代理概述上的代理加载失败也提供了 **重试** 操作。
 * 回归检测会检查指标峰值处的跟踪，以验证其原因，并避免在指标恢复正常而更改仍处于部署状态时归咎于已部署的更改。
 * 支持运行 LangGraph 1.2.15 或更高版本的 PostgreSQL 部署，在关闭期间协作耗尽正在进行的运行，并默认从检查点恢复它们。
-* MCP 工具`list_datasets`、`list_projects`、`list_experiments` 和`list_prompt_commits` 支持使用`page_size` 和`cursor` 进行光标分页，数据集和实验列表返回`{items, next_cursor}`，项目列表返回`{projects, next_cursor}`。按数据集名称进行的实验过滤有效，旧实验不再被错误地列为项目。
-* CLI 的`evaluator rule list`命令支持`--limit`/`-n`和`--cursor`分页，以及`--name-contains`和`--type project|dataset`过滤。 JSON 输出仍然是一个普通数组，除非提供 `--cursor`，在这种情况下它包括规则和游标。* 自定义角色需要 `user-groups:*` 权限而不是 `teams:*`，保存的网关跟踪过滤器必须使用 `gateway.user_group_ids` 而不是 `gateway.team_ids`，并且网关策略拒绝 `team_id` 匹配器。 `X-LangSmith-Team-Tags` 标头和 `ls_team:` 标记前缀不再应用用户组标记，升级迁移会短暂锁定用户组表，并且当新旧 Pod 一起运行时，支出计数器可能会少计。
+* MCP工具`list_datasets`、`list_projects`、`list_experiments`和`list_prompt_commits`支持`page_size`和`cursor`的光标分页，数据集和实验列表返回`{items, next_cursor}`，项目列表返回`{projects, next_cursor}`。按数据集名称进行的实验过滤有效，旧实验不再被错误地列为项目。
+* CLI 的`evaluator rule list`命令支持使用`--limit`/`-n`和`--cursor`进行分页，以及使用`--name-contains`和`--type project|dataset`进行过滤。 JSON 输出仍然是一个普通数组，除非提供 `--cursor`，在这种情况下它包括规则和游标。* 自定义角色需要 `user-groups:*` 权限而不是 `teams:*`，保存的网关跟踪过滤器必须使用 `gateway.user_group_ids` 而不是 `gateway.team_ids`，并且网关策略拒绝 `team_id` 匹配器。 `X-LangSmith-Team-Tags`标头和`ls_team:`标签前缀不再应用用户组标记，升级迁移会短暂锁定用户组表，并且当新旧 Pod 一起运行时，支出计数器可能会低估。
 * 沙箱网络历史记录捕获支持每个主机每个租户最多 256 个虚拟机，以及每个主机 512 个虚拟机（从 16 个到 128 个），减少了繁忙主机上丢失的网络历史记录。操作员可以使用 `SANDBOX_HOST_NETWORK_CAPTURE_MAX_TENANT_PRODUCERS` 和 `SANDBOX_HOST_NETWORK_CAPTURE_MAX_PRODUCERS` 调整这些限制。
 * 当配置工作负载身份签名但禁用代理访问令牌时，AWS、Azure 和 GCP 工作负载身份令牌请求不再返回 HTTP 404。如果部署密钥缺少代理运行时绑定或 `agent-auth-credentials:use` 权限，请求这些令牌的部署将在启动时失败。
-* 线程 TTL `keep_latest` 扫描和 `POST /threads/prune` 从支持修剪的自定义检查点中删除旧检查点。当不支持修剪或需要较旧的检查点来保留 DeltaChannel 状态时，会保留历史记录。* 托管工具包使用简短的、标识符安全的 ID 后缀来区分没有完整 UUID 的同名 MCP 服务器，这可能超出客户端名称限制或导致兼容性问题，而保存的工具包工具名称保持不变。如果您的客户端缓存旧的 `/me` 或连接工具名称，请再次列出工具。
+* 线程 TTL `keep_latest` 扫描并 `POST /threads/prune` 从支持修剪的自定义检查点中删除旧检查点。当不支持修剪或需要较旧的检查点来保留 DeltaChannel 状态时，会保留历史记录。* 托管工具包使用简短的、标识符安全的 ID 后缀来区分没有完整 UUID 的同名 MCP 服务器，这可能超出客户端名称限制或导致兼容性问题，而保存的工具包工具名称保持不变。如果您的客户端缓存旧的 `/me` 或连接工具名称，请再次列出工具。
 * 如果未选择环境，则会针对具有多个环境的代理显示警报。按多个项目过滤工作区**警报**页面会显示来自任何选定项目的警报，而不是不返回任何结果。
 * 运行删除端点对 `runs:delete` 实施项目级基于属性的访问控制 (ABAC) 拒绝策略，防止用户在策略拒绝该操作时删除运行。
 * 运行超过每个操作内存限制的查询和统计请求将返回 HTTP 422，并指导缩小时间范围或简化查询，而不是 HTTP 429。由于缺少或无法识别原因而导致的资源耗尽错误将继续返回 HTTP 429。* 代理部署使用已安装的 Kubernetes pod 令牌来获取云凭据，并在每次凭据刷新时重新读取它以支持令牌轮换。当没有挂载 pod 令牌或者 LangSmith 拒绝 pod 令牌并且密钥可用时，部署将继续使用其部署密钥。
 * 打开工作区会解析为**所有代理** URL，并选择匹配的侧边栏项目，同时保留查询参数、片段和记住的代理恢复。
-* LangSmith 安装提供的音频附件与播放速度控制、搜索和频道活动亮点一起播放，而不是打开对话框。仅当您按下播放键时才加载音频，即使服务器不支持 HTTP Range 请求，搜索也能正常工作。
+* 由您的 LangSmith 安装提供的音频附件与播放速度控制、搜索和频道活动亮点一起播放，而不是打开对话框。仅当您按下播放键时才加载音频，即使服务器不支持 HTTP Range 请求，搜索也能正常工作。
 * 用户在创建不带监听器的 BYOC 部署时可以选择管理员批准的 Kubernetes 命名空间，并且命名空间创建后无法更改。当命名空间与安装命名空间不同时，部署详细信息会显示该命名空间。* 当 OAuth 提供程序拒绝带有 HTTP 400 和 `invalid_request` 的刷新令牌时，凭据需要重新连接，而不是反复因 HTTP 502 错误而失败。托管工具返回带有重新连接 URL 的 HTTP 428，以便用户可以恢复访问。
-* 当客户端明确请求附件或内联处理时，沙盒文件下载保留原始文件名。自定义文件名覆盖被保留，并且 Unicode 和特殊字符被安全编码。
+* 当客户端明确请求附件或内联处理时，沙盒文件下载保留原始文件名。保留自定义文件名覆盖，并安全编码 Unicode 和特殊字符。
 * 归档已完成的注释队列项目会删除待处理的审阅者分配，同时保留已完成的分配作为审阅历史记录。删除运行已过期的项目或清理项目也会删除其分配，从而防止过时的分配增加审阅者的待处理工作负载。
 * 问题板 **概述** 在问题发生变化时立即计数更新。应用修复或示例后的状态更改和更新会刷新项目的所有问题列表。* 只读 MCP 工具提供编码代理报告，涵盖拉取请求结果、成本、线程和轮次使用情况，以及长达两周时间段内最昂贵的拉取请求。结果和使用情况报告支持按 LangSmith 用户、Git 用户、存储库或工具进行细分。
 
-**下载 Helm 图表：** [⟦T106⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.7/langsmith-0.19.0-rc.7.tgz)
+**下载 Helm 图表：** [⟦T314⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.7/langsmith-0.19.0-rc.7.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T107⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T315⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-22**
 
 ## langsmith-0.18.1
 
-**LangSmith 版本：** `0.18.2026112200`
+**LangSmith版本：** `0.18.2026112200`
 
 * Docker Hub 映像包括无密钥 Sigstore/Cosign 签名和签名的 CycloneDX SBOM 证明，以便您可以验证映像真实性并检查软件组件。
 
-**下载 Helm 图表：** [⟦T109⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.1/langsmith-0.18.1.tgz)
+**下载 Helm 图表：** [⟦T317⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.1/langsmith-0.18.1.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T110⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.1/langsmith-sandbox-0.18.1.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T318⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.1/langsmith-sandbox-0.18.1.tgz)
 
 **2026-11-20**
 
 ## langsmith-0.18.0
 
-**LangSmith 版本：** `0.18.2026112100`
+**LangSmith版本：** `0.18.2026112100`
 
 LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新的代理平台界面，向 LLM Gateway 添加成本归因和策略跟踪，并为管理员提供自定义角色和更细粒度的权限。它还包括最新的安全修复程序。> [!警告]
 >
@@ -226,13 +671,13 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 ### 重大变更
 
-* **需要 Blob 存储**：`config.blobStorage.enabled` 已删除，Blob 存储始终打开，并且如果没有它，LangSmith 服务将无法启动。如果您已在 `config.blobStorage` 下配置存储桶（S3 或 GCS）或容器 (Azure)，则不会发生任何变化。否则，Helm 图表会在集群中部署 RustFS（一个与 S3 兼容的存储）。对于生产，请在升级之前在 `config.blobStorage` 下配置 S3、GCS 或 Azure。从您的值中删除 `config.blobStorage.enabled: false`，否则图表将失败。参见[Blob storage](/langsmith/self-host-blob-storage)。
-* 克隆仪表板需要`charts:read`和`charts:create`。以前，只需要`charts:read`。
-* 引擎修复分支以 `langsmith-engine/` 开头，而不是 `issues-agent/`。更新与旧前缀匹配的分支保护规则或自动化。
+* **需要 Blob 存储**：`config.blobStorage.enabled` 已删除，Blob 存储始终打开，并且没有它，LangSmith 服务将无法启动。如果您已在 `config.blobStorage` 下配置存储桶（S3 或 GCS）或容器 (Azure)，则不会发生任何变化。否则，Helm 图表会在集群中部署 RustFS（一个与 S3 兼容的存储）。对于生产，请在升级之前在 `config.blobStorage` 下配置 S3、GCS 或 Azure。从您的值中删除 `config.blobStorage.enabled: false`，否则图表将失败。请参阅[Blob storage](/langsmith/self-host-blob-storage)。
+* 克隆仪表板需要 `charts:read` 和 `charts:create`。以前，只需要`charts:read`。
+* 引擎修复分支以 `langsmith-engine/` 开头，而不是 `issues-agent/`。更新与旧前缀匹配的分支保护规则或自动化。* **SCIM 和 SSO 组同步按字母顺序解析多个组中的成员身份**：当用户属于在同一工作区中授予不同自定义角色的多个组时，LangSmith 会分配名称按字母顺序排在前面的自定义角色。以前，结果取决于 SCIM 的组创建顺序或 SSO 组同步的声明顺序，这可能不可控。升级后，您的角色分配可能会在下一次群组同步时发生更改。
 
 ### 弃用
 
-* **Redis 集群通过一个端点进行连接**：将 `redis.external.connectionUrl` 设置为为集群拓扑提供服务的端点，例如 Memorystore 发现端点或 ElastiCache 配置端点。 LangSmith从中发现其他节点。节点 URI 和单独的集群密码已被弃用并在 v0.19 中得到支持。参见[Redis cluster](/langsmith/self-host-external-redis#redis-cluster)。
+* **Redis 集群通过一个端点进行连接**：将 `redis.external.connectionUrl` 设置为为集群拓扑提供服务的端点，例如 Memorystore 发现端点或 ElastiCache 配置端点。 LangSmith从中发现其他节点。节点 URI 和单独的集群密码已被弃用并在 v0.19 中得到支持。请参阅[Redis cluster](/langsmith/self-host-external-redis#redis-cluster)。
 
 ###代理平台体验* 升级后，工作区切换到新的座席平台界面，以[Agent Registry](/langsmith/agent-registry)为主页视图，这样您就可以在一处看到所有座席。
 * 每个代理都有一个概述页面，链接其跟踪、评估、引擎和代理服务器部署。
@@ -240,7 +685,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 ### 代理服务器和托管代理
 
-* 将 Python 和 TypeScript 托管代理部署到您自己的 LangSmith 实例，并在启用相应服务时使用连接、沙箱、计划和客户拥有的 Slack 应用程序。需要 MDA CLI 和 SDK v0.10 或更高版本。
+* 将 Python 和 TypeScript 托管代理部署到您自己的 LangSmith 实例，并在启用相应服务时使用连接、沙箱、计划和客户拥有的 Slack 应用程序。需要 MDA CLI 和 SDK v0.11 或更高版本。
 * 将 Kubernetes 服务帐户和机密提供程序配置附加到代理服务器部署，以连接到外部机密管理器。通过 `config.deployment.extraManifestsEnabled` 选择加入。
 * 自定义每个部署的 CPU 目标以及扩展和缩减行为，并为 API 服务器和队列工作人员提供单独的设置。通过 `config.deployment.scalingOverridesEnabled` 选择加入。
 
@@ -251,12 +696,12 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 ### 法学硕士网关
 
-* 按自定义标头（例如团队、应用程序或成本中心）对 [LLM Gateway](/langsmith/llm-gateway) 支出进行分组。
+* 按自定义标题（例如团队、应用程序或成本中心）对 [LLM Gateway](/langsmith/llm-gateway) 支出进行分组。
 * 查看哪些策略阻止了请求，并从网关使用情况深入到相应的跟踪。
 
 ### 工具网关
 
-* 将 MCP 工具集中在 [Tool Gateway](/langsmith/tool-gateway) 中，通过工作区控件将工具捆绑到套件中、禁用服务器、拒绝工具或要求人工参与批准。
+* 将 MCP 工具集中在 [Tool Gateway](/langsmith/tool-gateway) 中，通过工作区控件将工具捆绑到套件中、禁用服务器、拒绝工具或要求人在环批准。
 * 让代理代表用户（如他们自己）或与 [profiles](/langsmith/tool-gateway-identity#call-with-a-profile) 使用工具。
 
 ### 访问控制和安全
@@ -268,7 +713,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 ### 行政控制* 即使禁用用户组织创建，实例管理员也可以创建组织。
 * 为新工作区配置组织范围内的默认每月跟踪限制。
 
-### 沙盒
+### 沙箱
 
 * 在自己的集群中运行沙箱，以将不受信任的代码与主 LangSmith 部署隔离。
 * 通过您的公司 HTTP 代理发送沙箱出站流量，因此它遵循与基础设施的其余部分相同的网络策略。
@@ -288,7 +733,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 升级前查看[upgrade guide](/langsmith/self-host-upgrades)。
 
-**下载 Helm 图表：** [⟦T127⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0/langsmith-0.18.0.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T128⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0/langsmith-sandbox-0.18.0.tgz)
+**下载 Helm 图表：** [⟦T335⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0/langsmith-0.18.0.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T336⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0/langsmith-sandbox-0.18.0.tgz)
 
 **2026-11-20**
 
@@ -299,9 +744,9 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 此版本打包了与 langsmith-0.18.0-rc.84 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.84](#langsmith-0-18-0-rc-84)发行说明。
 * 工具网关的内置工具服务器通过`fleetToolServer.enabled`（默认：`true`）独立于 Fleet 进行部署，包括升级到没有 Fleet 的安装。设置`fleetToolServer.enabled=false`以防止部署。
 
-**下载 Helm 图表：** [⟦T133⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.87/langsmith-0.18.0-rc.87.tgz)
+**下载 Helm 图表：** [⟦T341⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.87/langsmith-0.18.0-rc.87.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T134⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T342⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-20**
 
@@ -312,9 +757,9 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
 * LangSmith 需要从 v0.18 开始的 blob 存储，而不是 v0.19。使用`config.blobStorage`配置您自己的存储或使用图表部署的`rustfs`。
 
-**下载 Helm 图表：** [⟦T138⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.6/langsmith-0.19.0-rc.6.tgz)
+**下载 Helm 图表：** [⟦T346⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.6/langsmith-0.19.0-rc.6.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T139⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T347⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-20**
 
@@ -324,51 +769,51 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-120415。
 
-**下载 Helm 图表：** [⟦T141⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.56/langsmith-0.16.56.tgz)
+**下载 Helm 图表：** [⟦T349⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.56/langsmith-0.16.56.tgz)
 
 **2026-11-20**
 
 ## langsmith-0.18.0-rc.86
 
-**LangSmith 版本：** `0.18.31rc1`
+**LangSmith版本：** `0.18.31rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.84 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.84](#langsmith-0-18-0-rc-84)发行说明。
 * 需要 Blob 存储，`config.blobStorage.enabled` 不再控制其使用。删除`config.blobStorage.enabled`。
 * 将 `config.blobStorage.external.enabled` 设置为 `true`、`config.blobStorage.bucketName` 或 `config.blobStorage.azureStorageContainerName` 选择外部存储并阻止 RustFS 部署。对于生产，请使用外部 S3、GCS 或 Azure 存储。
 * 在未配置外部存储时，捆绑的 S3 兼容 RustFS 会自动部署。使用 `rustfs.name`、`images.rustfsImage`、`rustfs.containerPort` 和 `rustfs.bucketName` 自定义其名称、图像、端口和存储桶（默认：`langsmith`）。
 * 使用 `rustfs.accessKey` 和 `rustfs.secretKey` 配置 RustFS 凭证。要使用现有密钥，请设置 `rustfs.existingSecretName` 并使用 `rustfs.accessKeySecretKey` 和 `rustfs.secretKeySecretKey` 选择密钥。* 为了在使用`config.existingSecretName`而不使用`config.apiKeySalt`时稳定的GitOps渲染，请设置`rustfs.secretKey`或`rustfs.existingSecretName`。否则，图表会重用已安装的密钥、从盐中派生密钥或生成随机密钥。
-* RustFS 默认提供`50Gi` 持久卷，禁用持久性会在 pod 重新启动时丢失存储的痕迹。使用 `rustfs.statefulSet.persistence.enabled`、`rustfs.statefulSet.persistence.size` 和 `rustfs.statefulSet.persistence.storageClassName` 自定义持久性。
+* RustFS 默认提供 `50Gi` 持久卷，禁用持久性会在 pod 重新启动时丢失存储的痕迹。使用 `rustfs.statefulSet.persistence.enabled`、`rustfs.statefulSet.persistence.size` 和 `rustfs.statefulSet.persistence.storageClassName` 自定义持久性。
 * 通过`rustfs.statefulSet`定制RustFS工作负载，包括资源、探针、调度、更新策略、安全上下文以及附加容器或卷。
 * RustFS 用户、组和文件系统组 ID 默认为 `10001`。在分配自己的 UID 的平台上，将 `rustfs.statefulSet.podSecurityContext.runAsUser`、`rustfs.statefulSet.podSecurityContext.runAsGroup` 和 `rustfs.statefulSet.podSecurityContext.fsGroup` 设置为 `null`。
 * 当 pod 模板更改时，图表会重命名并重新运行自动存储桶创建作业。通过`rustfs.bucketJob`自定义存储桶创建。
 * RustFS 默认为 ClusterIP 服务、禁用的 PDB 和不自动安装令牌的服务帐户。通过 `rustfs.service`、`rustfs.pdb` 和 `rustfs.serviceAccount` 配置网络、中断保护和服务帐户行为。
 
-**下载 Helm 图表：** [⟦T177⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.86/langsmith-0.18.0-rc.86.tgz)
+**下载 Helm 图表：** [⟦T385⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.86/langsmith-0.18.0-rc.86.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T178⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T386⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-20**
 
 ## langsmith-0.19.0-rc.5**LangSmith版本：** `0.18.29rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78) 发行说明。
 * Blob 存储始终处于打开状态，并且将删除的 `config.blobStorage.enabled` 标志设置为 `false` 验证失败，除非启用 `config.skipValidation`。从您的值中删除 `config.blobStorage.enabled`。
-* 外部存储通过`config.blobStorage.external.enabled`（默认`false`）选择或通过配置`config.blobStorage.bucketName`或`config.blobStorage.azureStorageContainerName`保留，而不是部署RustFS。对于外部存储，请将 `config.blobStorage.engine` 设置为 `S3`、`GCS` 或 `Azure`，并为 S3/GCS 提供 `config.blobStorage.bucketName` 或为 Azure 提供`config.blobStorage.azureStorageContainerName`，以通过引擎和存储桶/容器验证。
+* 外部存储通过`config.blobStorage.external.enabled`（默认`false`）选择或通过配置`config.blobStorage.bucketName`或`config.blobStorage.azureStorageContainerName`保留，而不是部署RustFS。对于外部存储，请将 `config.blobStorage.engine` 设置为 `S3`、`GCS` 或 `Azure`，并为 S3/GCS 提供 `config.blobStorage.bucketName`​​ 或为 Azure 提供`config.blobStorage.azureStorageContainerName`，以通过引擎和存储桶/容器验证。
 * 捆绑存储支持通过`rustfs.name`、`rustfs.bucketName`（默认`langsmith`）、`rustfs.containerPort`（默认`9000`）、`images.rustfsImage.repository`、`images.rustfsImage.pullPolicy`进行配置。建议将外部 S3、GCS 或 Azure 存储用于生产。
-* RustFS 通过 `rustfs.accessKey` 和 `rustfs.secretKey` 或通过 `rustfs.existingSecretName` 接受凭证，并使用由 `rustfs.accessKeySecretKey` 和 `rustfs.secretKeySecretKey` 选择的凭证密钥，而空的 `rustfs.secretKey` 会重用已安装的密钥或从 `config.apiKeySalt` 派生密钥。为了使用 `config.existingSecretName` 且没有显式盐的稳定离线/GitOps 渲染，请设置 `rustfs.secretKey` 或 `rustfs.existingSecretName` 以避免在每次渲染时生成新的随机密钥。* RustFS 持久性可通过 `rustfs.statefulSet.persistence.enabled`（默认 `true`）、`rustfs.statefulSet.persistence.size`（默认 `50Gi`）、`rustfs.statefulSet.persistence.storageClassName` 和 `rustfs.statefulSet.persistentVolumeClaimRetentionPolicy` 进行配置。禁用持久性会在 Pod 重新启动时丢失存储的跟踪。
+* RustFS 通过 `rustfs.accessKey` 和 `rustfs.secretKey` 或通过 `rustfs.existingSecretName` 接受凭证，并使用由 `rustfs.accessKeySecretKey` 和 `rustfs.secretKeySecretKey` 选择的凭证密钥，而空的 `rustfs.secretKey` 会重用已安装的密钥或从 `config.apiKeySalt` 派生密钥。为了使用 `config.existingSecretName` 且无显式盐的稳定离线/GitOps 渲染，请设置 `rustfs.secretKey` 或 `rustfs.existingSecretName` 以避免在每次渲染时生成新的随机密钥。* RustFS 持久性可通过 `rustfs.statefulSet.persistence.enabled`（默认 `true`）、`rustfs.statefulSet.persistence.size`（默认 `50Gi`）、`rustfs.statefulSet.persistence.storageClassName` 和 `rustfs.statefulSet.persistentVolumeClaimRetentionPolicy` 进行配置。禁用持久性会在 Pod 重新启动时丢失存储的跟踪。
 * RustFS 工作负载元数据和推出行为可通过 `rustfs.statefulSet.priorityClassName`、`rustfs.statefulSet.updateStrategy`、`rustfs.statefulSet.labels`、`rustfs.statefulSet.annotations`、`rustfs.statefulSet.lifecycle` 和 `rustfs.statefulSet.terminationGracePeriodSeconds`（默认`30`）进行配置。
 * RustFS 安全性可通过 `rustfs.statefulSet.podSecurityContext` 和 `rustfs.statefulSet.securityContext` 配置，默认 UID/GID `10001`、非 root 执行和文件系统组 `10001`。在分配 ID 的平台上，您可能需要将 `rustfs.statefulSet.podSecurityContext.runAsUser`、`rustfs.statefulSet.podSecurityContext.runAsGroup` 和 `rustfs.statefulSet.podSecurityContext.fsGroup` 设置为 `null`。
 * RustFS资源和健康检查可通过`rustfs.statefulSet.resources`、`rustfs.statefulSet.startupProbe`、`rustfs.statefulSet.readinessProbe`和`rustfs.statefulSet.livenessProbe`进行配置。默认请求为 `500m` CPU 和 `1Gi` 内存，默认限制为 `2` CPU 和 `4Gi` 内存。
 * RustFS pod 支持通过 `rustfs.statefulSet.command`、`rustfs.statefulSet.extraContainerConfig`、`rustfs.statefulSet.extraEnv`、`rustfs.statefulSet.sidecars`、`rustfs.statefulSet.initContainers`、`rustfs.statefulSet.volumes` 和 `rustfs.statefulSet.volumeMounts` 进行扩展。
 * RustFS 放置可通过 `rustfs.statefulSet.nodeSelector`、`rustfs.statefulSet.tolerations`、`rustfs.statefulSet.topologySpreadConstraints` 和 `rustfs.statefulSet.affinity` 进行配置。
-* 可通过`rustfs.bucketJob.labels`、`rustfs.bucketJob.annotations`、`rustfs.bucketJob.priorityClassName`、`rustfs.bucketJob.podSecurityContext`、`rustfs.bucketJob.securityContext`、`rustfs.bucketJob.resources`和`rustfs.bucketJob.backoffLimit`（默认`10`）自定义存储桶创建。该作业使用只读根文件系统，并在其 pod 模板更改时收到新名称，因此升级后重新运行它。* Bucket Job支持通过`rustfs.bucketJob.extraEnv`、`rustfs.bucketJob.initContainers`、`rustfs.bucketJob.volumes`、`rustfs.bucketJob.volumeMounts`、`rustfs.bucketJob.nodeSelector`、`rustfs.bucketJob.tolerations`、`rustfs.bucketJob.affinity`进行扩展和调度。
+* 可通过 `rustfs.bucketJob.labels`、`rustfs.bucketJob.annotations`、`rustfs.bucketJob.priorityClassName`、`rustfs.bucketJob.podSecurityContext`、`rustfs.bucketJob.securityContext`、`rustfs.bucketJob.resources` 和 `rustfs.bucketJob.backoffLimit`（默认`10`）自定义存储桶创建。该作业使用只读根文件系统，并在其 pod 模板更改时收到新名称，因此升级后重新运行它。* Bucket Job支持通过`rustfs.bucketJob.extraEnv`、`rustfs.bucketJob.initContainers`、`rustfs.bucketJob.volumes`、`rustfs.bucketJob.volumeMounts`、`rustfs.bucketJob.nodeSelector`、`rustfs.bucketJob.tolerations`、`rustfs.bucketJob.affinity`进行扩展和调度。
 * 可选的 RustFS 中断预算可通过 `rustfs.pdb.enabled`（默认 `false`）获得，并通过 `rustfs.pdb.minAvailable`（默认 `1`）、`rustfs.pdb.labels` 和 `rustfs.pdb.annotations` 进行配置。
 * RustFS 网络可通过 `rustfs.service.type`（默认 `ClusterIP`）、`rustfs.service.port`（默认 `9000`）、`rustfs.service.labels`、`rustfs.service.annotations`、`rustfs.service.loadBalancerSourceRanges` 和 `rustfs.service.loadBalancerIP` 进行配置。
-* RustFS ServiceAccount 可通过 `rustfs.serviceAccount.create`（默认为 `true`）、`rustfs.serviceAccount.name`、`rustfs.serviceAccount.labels`、`rustfs.serviceAccount.annotations` 和 `rustfs.serviceAccount.automountServiceAccountToken`（默认为 `false`）进行配置。
+* RustFS ServiceAccount 可通过 `rustfs.serviceAccount.create`（默认 `true`）、`rustfs.serviceAccount.name`、`rustfs.serviceAccount.labels`、`rustfs.serviceAccount.annotations` 和 `rustfs.serviceAccount.automountServiceAccountToken`（默认 `false`）进行配置。
 
-**下载 Helm 图表：** [⟦T287⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.5/langsmith-0.19.0-rc.5.tgz)
+**下载 Helm 图表：** [⟦T495⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.5/langsmith-0.19.0-rc.5.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T288⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T496⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-19**
 
@@ -379,30 +824,30 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
 * 内置工具网关工具服务器独立于 Fleet 进行部署，包括在升级期间，因为 `fleetToolServer.enabled` 默认为 `true`。设置 `fleetToolServer.enabled=false` 将其禁用。
 
-**下载 Helm 图表：** [⟦T293⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.4/langsmith-0.19.0-rc.4.tgz)
+**下载 Helm 图表：** [⟦T501⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.4/langsmith-0.19.0-rc.4.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T294⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T502⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-19**
 
-## langsmith-0.16.55**LangSmith版本：** `0.16.2026111700`
+## langsmith-0.16.55**LangSmith 版本：** `0.16.2026111700`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T296⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.55/langsmith-0.16.55.tgz)
+**下载 Helm 图表：** [⟦T504⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.55/langsmith-0.16.55.tgz)
 
 **2026-11-19**
 
 ## langsmith-0.18.0-rc.85
 
-**LangSmith 版本：** `0.18.31rc1`
+**LangSmith版本：** `0.18.31rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.84 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.84](#langsmith-0-18-0-rc-84)发行说明。
 * 使用 `config.customAnnouncement.message` 和可选设置 `config.customAnnouncement.title`、`config.customAnnouncement.linkUrl`（HTTP 或 HTTPS）和 `config.customAnnouncement.linkLabel`（默认为“了解更多”）配置可关闭的站点范围横幅。将消息留空以隐藏横幅。
 
-**下载 Helm 图表：** [⟦T302⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.85/langsmith-0.18.0-rc.85.tgz)
+**下载 Helm 图表：** [⟦T510⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.85/langsmith-0.18.0-rc.85.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T303⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T511⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-19**
 
@@ -414,13 +859,13 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 设置 `config.customAnnouncement.message` 在每个页面上显示可关闭的横幅。 （可选）设置 `config.customAnnouncement.title`、`config.customAnnouncement.linkUrl` (HTTP/HTTPS) 和 `config.customAnnouncement.linkLabel`（默认为“了解更多”）。
 * 在设置`clickhouse.enabled=false`之前，请保持ClickHouse处于启用状态，并在`commonEnv`中设置`CLICKHOUSE_QUERY_ENABLED=false`。等到 **设置** > **实例** 显示 7 天没有读取。
 
-**下载 Helm 图表：** [⟦T312⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.3/langsmith-0.19.0-rc.3.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T313⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**下载 Helm 图表：** [⟦T520⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.3/langsmith-0.19.0-rc.3.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T521⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-19**
 
 ## langsmith-0.18.0-rc.84
 
-**LangSmith 版本：** `0.18.31rc1`
+**LangSmith版本：** `0.18.31rc1`
 
 * 重大更改：在网关跟踪元数据中，将 `/api/v1/platform/orgs/current/teams` 替换为 `/api/v1/platform/orgs/current/user-groups`，将 `teams:*` 权限替换为 `user-groups:*`，删除不受支持的 `X-LangSmith-Team-Tags` 标头和 `ls_team:` 标签，并将 `gateway.team_ids` 替换为 `gateway.user_group_ids`。当缓存的授权条目过期时，从早期 0.18 候选版本进行的就地升级可能会暂时失去通过用户组授予的角色。
 
@@ -458,111 +903,111 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-120415。
 
-**下载 Helm 图表：** [⟦T329⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.84/langsmith-0.18.0-rc.84.tgz)
+**下载 Helm 图表：** [⟦T537⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.84/langsmith-0.18.0-rc.84.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T330⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T538⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.9/langsmith-sandbox-0.18.0-rc.9.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.18.0-rc.83
 
-**LangSmith 版本：** `0.18.29rc1`* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
+**LangSmith版本：**`0.18.29rc1`* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
 * 设置 `config.deployment.namespaces` （默认值：`{}`）将工作区 ID 映射到其 LangSmith 部署的现有命名空间。设置此映射后，图表将授予部署访问权限并扩展`operator.watchNamespaces`。
 * 使用`config.deployment.namespaces`时启用`gateway.enabled`或`istioGateway.enabled`。配置 Gateway API 网关以允许来自这些命名空间的路由。
 * 创建`config.deployment.namespaces`中列出的命名空间以及每个命名空间中由`images.imagePullSecrets`命名的任何Secret。该图表既不创建名称空间，也不创建 Secret。
 * 将`config.deployment.namespaces`中的每个命名空间仅分配给一个工作空间，并避免使用系统命名空间。从映射中删除命名空间之前先删除它的部署。
 
-**下载 Helm 图表：** [⟦T341⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.83/langsmith-0.18.0-rc.83.tgz)
+**下载 Helm 图表：** [⟦T549⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.83/langsmith-0.18.0-rc.83.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T342⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T550⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.19.0-rc.2
 
-**LangSmith 版本：** `0.18.29rc1`* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78) 发行说明。
-* 设置 `config.deployment.namespaces` 将工作区 ID 映射到LangSmith 部署的预先存在的命名空间。该图表授予部署对这些命名空间的访问权限，并将它们添加到 `operator.watchNamespaces`。
+**LangSmith版本：** `0.18.29rc1`* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
+* 设置 `config.deployment.namespaces` 将工作区 ID 映射到 LangSmith 部署的预先存在的命名空间。该图表授予部署对这些命名空间的访问权限，并将它们添加到 `operator.watchNamespaces`。
 * 启用`gateway.enabled`或`istioGateway.enabled`以使用`config.deployment.namespaces`。网关 API 网关必须允许来自映射的命名空间的路由。
 * 将`config.deployment.namespaces`中的每个命名空间仅分配给一个工作空间，并避免使用系统命名空间。即使跳过可选验证，系统命名空间也会被拒绝。
 * 使用`images.imagePullSecrets`时，在每个映射的命名空间中创建匹配的拉取Secret。该图表既不创建命名空间，也不拉取 Secret。
 * 在从 `config.deployment.namespaces` 中删除命名空间之前先删除它的部署。
 
-**下载 Helm 图表：** [⟦T352⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.2/langsmith-0.19.0-rc.2.tgz)
+**下载 Helm 图表：** [⟦T560⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.2/langsmith-0.19.0-rc.2.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T353⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T561⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.17.61
 
-**LangSmith 版本：** `0.17.2026111801`
+**LangSmith版本：** `0.17.2026111801`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T355⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.61/langsmith-0.17.61.tgz)
+**下载 Helm 图表：** [⟦T563⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.61/langsmith-0.17.61.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.17.60
 
-**LangSmith版本：** `0.17.2026111800`* 此版本包含与 langsmith-0.17.59 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.59](#langsmith-0-17-59)发行说明。
+**LangSmith版本：** `0.17.2026111800`* 此版本打包了与 langsmith-0.17.59 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.59](#langsmith-0-17-59)发行说明。
 
-**下载 Helm 图表：** [⟦T357⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.60/langsmith-0.17.60.tgz)
+**下载 Helm 图表：** [⟦T565⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.60/langsmith-0.17.60.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.16.54
 
-**LangSmith版本：** `0.16.2026111600`
+**LangSmith版本：**`0.16.2026111600`
 
-* 此版本包含与 langsmith-0.16.53 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.53](#langsmith-0-16-53)发行说明。
+* 此版本打包了与 langsmith-0.16.53 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.53](#langsmith-0-16-53)发行说明。
 
-**下载 Helm 图表：** [⟦T359⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.54/langsmith-0.16.54.tgz)
+**下载 Helm 图表：** [⟦T567⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.54/langsmith-0.16.54.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.18.0-rc.82
 
-**LangSmith版本：**`0.18.29rc1`
+**LangSmith版本：** `0.18.29rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
 
-**下载 Helm 图表：** [⟦T361⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.82/langsmith-0.18.0-rc.82.tgz)
+**下载 Helm 图表：** [⟦T569⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.82/langsmith-0.18.0-rc.82.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T362⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T570⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.17.59
 
-**LangSmith 版本：** `0.17.2026111800`
+**LangSmith版本：** `0.17.2026111800`
 
 * ClickHouse 部署上的平均延迟图表和警报预览使用毫秒精度，因此以小数秒持续时间运行不会再导致平均值过高。
 
-**下载 Helm 图表：** [⟦T364⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.59/langsmith-0.17.59.tgz)
+**下载 Helm 图表：** [⟦T572⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.59/langsmith-0.17.59.tgz)
 
 **2026-11-18**
 
 ## langsmith-0.19.0-rc.1
 
-**LangSmith 版本：** `0.18.29rc1`
+**LangSmith版本：** `0.18.29rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。**下载 Helm 图表：** [⟦T366⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.1/langsmith-0.19.0-rc.1.tgz)
+* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。**下载 Helm 图表：** [⟦T574⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.19.0-rc.1/langsmith-0.19.0-rc.1.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T367⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T575⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-17**
 
 ## langsmith-0.18.0-rc.81
 
-**LangSmith 版本：** `0.18.29rc1`
+**LangSmith版本：** `0.18.29rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
 * `fleet.agentAccessToken.enabled` 自动将平台后端的 `MANAGED_TOOLS_ENDPOINT` 设置为受众 Fleet 请求，允许工具网关验证 Fleet 的代理访问令牌。
 
-**下载 Helm 图表：** [⟦T371⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.81/langsmith-0.18.0-rc.81.tgz)
+**下载 Helm 图表：** [⟦T579⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.81/langsmith-0.18.0-rc.81.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T372⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T580⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-17**
 
@@ -572,27 +1017,27 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本包含与 langsmith-0.17.57 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.57](#langsmith-0-17-57)发行说明。
 
-**下载 Helm 图表：** [⟦T374⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.58/langsmith-0.17.58.tgz)
+**下载 Helm 图表：** [⟦T582⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.58/langsmith-0.17.58.tgz)
 
 **2026-11-17**
 
 ## langsmith-0.18.0-rc.80
 
-**LangSmith版本：** `0.18.29rc1`
+**LangSmith版本：**`0.18.29rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
 
-**下载 Helm 图表：** [⟦T376⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.80/langsmith-0.18.0-rc.80.tgz)
+**下载 Helm 图表：** [⟦T584⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.80/langsmith-0.18.0-rc.80.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T377⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T585⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-17**
 
-## langsmith-0.17.57**LangSmith版本：** `0.17.2026111700`
+## langsmith-0.17.57**LangSmith 版本：** `0.17.2026111700`
 
 * 跟踪消息视图显示使用 LangChain 的 Anthropic 聊天模型和 LangChain 序列化输入的运行，而不返回错误。
 
-**下载 Helm 图表：** [⟦T379⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.57/langsmith-0.17.57.tgz)
+**下载 Helm 图表：** [⟦T587⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.57/langsmith-0.17.57.tgz)
 
 **2026-11-17**
 
@@ -602,7 +1047,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 使用独立 Redis 时，LangSmith 自动恢复出队中断后卡住的排队后台作业。这可以防止新修订版部署停滞并消除手动 Redis 清理的需要。
 
-**下载 Helm 图表：** [⟦T381⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.53/langsmith-0.16.53.tgz)
+**下载 Helm 图表：** [⟦T589⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.53/langsmith-0.16.53.tgz)
 
 **2026-11-16**
 
@@ -612,7 +1057,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T383⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.56/langsmith-0.17.56.tgz)
+**下载 Helm 图表：** [⟦T591⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.56/langsmith-0.17.56.tgz)
 
 **2026-11-16**
 
@@ -620,36 +1065,36 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith版本：** `0.18.29rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78) 发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.78 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.78](#langsmith-0-18-0-rc-78)发行说明。
 * 将`config.ttl.longlivedAllowedDays`条目设置为最多36500天，将`config.ttl.ttl_period_seconds.longlived`设置为最多3153600000秒。如果超出任一限制，图表渲染就会失败。
 
-**下载 Helm 图表：** [⟦T387⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.79/langsmith-0.18.0-rc.79.tgz)
+**下载 Helm 图表：** [⟦T595⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.79/langsmith-0.18.0-rc.79.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T388⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T596⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-16**
 
-## langsmith-0.17.55**LangSmith 版本：** `0.17.77`
+## langsmith-0.17.55**LangSmith版本：** `0.17.77`
 
-* 此版本打包了与 langsmith-0.17.54 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.54](#langsmith-0-17-54)发行说明。
+* 此版本包含与 langsmith-0.17.54 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.54](#langsmith-0-17-54)发行说明。
 
-**下载 Helm 图表：** [⟦T390⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.55/langsmith-0.17.55.tgz)
+**下载 Helm 图表：** [⟦T598⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.55/langsmith-0.17.55.tgz)
 
 **2026-11-14**
 
 ## langsmith-0.16.52
 
-**LangSmith 版本：** `0.16.2026111400`
+**LangSmith版本：** `0.16.2026111400`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T392⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.52/langsmith-0.16.52.tgz)
+**下载 Helm 图表：** [⟦T600⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.52/langsmith-0.16.52.tgz)
 
 **2026-11-14**
 
 ## langsmith-0.18.0-rc.78
 
-**LangSmith 版本：** `0.18.29rc1`
+**LangSmith版本：**`0.18.29rc1`
 
 * 当新旧组件一起运行时，身份验证和 **用户组** 以及基于属性的访问控制设置页面在滚动升级期间起作用。
 * 不带侦听器的分割平面 BYOC 部署通过 `source_config.k8s_namespace` 支持不可变的 Kubernetes 命名空间，受 `HOST_BYOC_DEPLOYMENT_NAMESPACES` 中的工作空间允许列表限制，省略时使用安装命名空间。在启用此设置之前，请升级所有组件并配置所需的命名空间 RBAC。
@@ -658,20 +1103,20 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * **工具**页面不再返回 `401` 错误或使用基于会话的 OIDC 身份验证在自托管安装中注销用户。
 * 自托管安装可以在 0.18 版本系列期间通过设置 `FLEET_MANAGED_TOOLS_MIGRATION_ENABLED` 选择加入托管工具凭据迁移。在升级到 0.19 之前启用迁移并完成所需的回填。
 
-**下载 Helm 图表：** [⟦T398⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.78/langsmith-0.18.0-rc.78.tgz)
+**下载 Helm 图表：** [⟦T606⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.78/langsmith-0.18.0-rc.78.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T399⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T607⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.8/langsmith-sandbox-0.18.0-rc.8.tgz)
 
 **2026-11-14**
 
 ## langsmith-0.18.0-rc.77
 
-**LangSmith 版本：** `0.18.26rc1`* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72)发行说明。
+**LangSmith版本：** `0.18.26rc1`* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72)发行说明。
 * Insights 最多需要五分钟才能启动。 `engineInsightsAgent` 下的两个启动探测默认为 30 次失败检查，而不是 6 次，间隔时间为 10 秒。
 
-**下载 Helm 图表：** [⟦T402⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.77/langsmith-0.18.0-rc.77.tgz)
+**下载 Helm 图表：** [⟦T610⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.77/langsmith-0.18.0-rc.77.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T403⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T611⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
 
 **2026-11-13**
 
@@ -684,51 +1129,51 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 在索引 0 处使用 Ed25519/OKP 密钥配置`config.signingJwks`，然后使用至少 2048 位的 RS256 的 RSA 密钥。第一个 RSA 密钥对工作负载身份和代理访问令牌进行签名。
 * 启用 `fleet.agentAccessToken.enabled` 时，在 `config.signingJwks` 中设置`config.hostname` 和合格的 RSA 密钥。
 
-**下载 Helm 图表：** [⟦T413⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.76/langsmith-0.18.0-rc.76.tgz)
+**下载 Helm 图表：** [⟦T621⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.76/langsmith-0.18.0-rc.76.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T414⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T622⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
 
 **2026-11-13**
 
 ## langsmith-0.18.0-rc.75**LangSmith版本：** `0.18.26rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72) 发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72) 发行说明。
 * 通过 `config.ttl.perProjectRetention.enabled` 可以选择加入每个项目跟踪保留（默认值：`false`）。要使用它，请启用 TTL 并将 `appVersion` 设置为 `0.18.22rc1` 或更高版本。
 
-**下载 Helm 图表：** [⟦T420⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.75/langsmith-0.18.0-rc.75.tgz)
+**下载 Helm 图表：** [⟦T628⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.75/langsmith-0.18.0-rc.75.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T421⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T629⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
 
 **2026-11-13**
 
 ## langsmith-0.17.54
 
-**LangSmith 版本：** `0.17.77`
+**LangSmith版本：** `0.17.77`
 
 * 自托管 Fleet 可以通过代理的**通道**设置中的共享 Slack 应用程序连接 Slack 通道。为了防止用户创建自定义 Slack 应用程序而不影响现有自定义应用程序，请在 Helm 值中将 `FF_CUSTOM_SLACK_APPS_DISABLED=true` 添加到 `commonEnv`。有关设置步骤，请参阅[Connect the shared Slack app](/langsmith/fleet/slack-app#connect-the-shared-slack-app)。
 
-**下载 Helm 图表：** [⟦T425⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.54/langsmith-0.17.54.tgz)
+**下载 Helm 图表：** [⟦T633⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.54/langsmith-0.17.54.tgz)
 
 **2026-11-13**
 
 ## langsmith-0.18.0-rc.74
 
-**LangSmith 版本：** `0.18.26rc1`* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72) 发行说明。
-* 默认的集群内 ClickHouse 镜像现在为 `26.3.62.3` (26.3 LTS)，取代了不再接收安全修复的 `25.12`。如果您固定`images.clickhouseImage.tag`或使用外部ClickHouse，此更改不会影响您。
+**LangSmith 版本：** `0.18.26rc1`* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72)发行说明。
+* 默认的集群内 ClickHouse 镜像现在为 `26.3.62.3` (26.3 LTS)，取代了`25.12`，后者不再接收安全修复程序。如果您固定`images.clickhouseImage.tag`或使用外部ClickHouse，此更改不会影响您。
 
-**下载 Helm 图表：** [⟦T430⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.74/langsmith-0.18.0-rc.74.tgz)
+**下载 Helm 图表：** [⟦T638⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.74/langsmith-0.18.0-rc.74.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T431⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T639⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
 
 **2026-11-12**
 
 ## langsmith-0.17.53
 
-**LangSmith 版本：** `0.17.76`
+**LangSmith版本：**`0.17.76`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T433⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.53/langsmith-0.17.53.tgz)
+**下载 Helm 图表：** [⟦T641⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.53/langsmith-0.17.53.tgz)
 
 **2026-11-12**
 
@@ -742,18 +1187,18 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-122192。
 
-**下载 Helm 图表：** [⟦T435⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.52/langsmith-0.17.52.tgz)
+**下载 Helm 图表：** [⟦T643⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.52/langsmith-0.17.52.tgz)
 
 **2026-11-12**
 
-## langsmith-0.18.0-rc.73**LangSmith 版本：** `0.18.26rc1`
+## langsmith-0.18.0-rc.73**LangSmith版本：** `0.18.26rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72) 发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.72 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.72](#langsmith-0-18-0-rc-72)发行说明。
 * 对 `/api/v1/workspaces/current/deprecated-api-usage` 的请求路由到平台后端，无论是否带有 `config.basePath`。所有其他 `/api/v1/workspaces/` 路线仍保留在后端。
 
-**下载 Helm 图表：** [⟦T440⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.73/langsmith-0.18.0-rc.73.tgz)
+**下载 Helm 图表：** [⟦T648⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.73/langsmith-0.18.0-rc.73.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T441⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T649⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
 
 **2026-11-12**
 
@@ -764,10 +1209,10 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * Coding Agent 概览上的分组指标在所选日期范围内显示为每组一个水平条，而不是时间序列。分组合并率和每个合并 PR 的成本使用全范围而不是平均每日值，而未分组图表保持不变。
 * Agent Server 映像捆绑 Datadog init 1.11.4 以解决易受攻击的依赖项。
 * 当服务器和 Node.js 运行时都支持时，JavaScript SDK 使用 Zstandard 压缩排队的跟踪上传，否则保留现有的压缩行为。设置 `LANGSMITH_RUN_COMPRESSION_LEVEL` 和 `LANGSMITH_RUN_COMPRESSION_WINDOW_LOG` 来调整压缩，请注意，较大的窗口会增加每次上传的服务器内存使用量。* 当禁用内容捕获或在每月配额拒绝后以仅元数据模式重试导出时，网关跟踪会忽略提供商错误文本。跟踪仍然记录错误状态，而不保留敏感的提供程序响应文本。
-* `lifecycle` 模式下的线程流发出 `interrupts` 事件，以便客户端可以看到另一个客户端应答的中断。使用 `Last-Event-ID` 恢复的流也会重播使用 `stream_resumable` 创建的运行的这些事件。
+* `lifecycle` 模式下的线程流发出 `interrupts` 事件，以便客户端可以看到另一个客户端应答的中断。使用 `Last-Event-ID` 恢复的流还会重播使用 `stream_resumable` 创建的运行的这些事件。
 * 即使线程有挂起的中断，从带有 `run.start` 的检查点分叉也会启动新的运行。这可以防止消息编辑被丢弃或分叉被拒绝作为不明确的中断响应。
 * 服务器自动将Go软内存限制设置为容器内存限制的90%。这会更早地触发垃圾收集，并降低模型响应缓慢期间出现内存不足故障的风险。
-* 您可以通过`GET /v1/platform/agent-runtimes/{id}`检索代理运行时详细信息，并在运行时源之间提供一致的响应。代理查找支持`include=runtime_bindings`来发现运行时ID。* 反馈类别列表在编辑器内滚动，因此**添加类别**和**保存**仍然可访问，包括在短屏幕上。新添加的类别标签获得焦点并自动滚动到视图中。
+* 您可以通过`GET /v1/platform/agent-runtimes/{id}`检索代理运行时详细信息，并在运行时源之间提供一致的响应。代理查找支持 `include=runtime_bindings` 来发现运行时 ID。* 反馈类别列表在编辑器内滚动，因此**添加类别**和**保存**仍然可访问，包括在短屏幕上。新添加的类别标签获得焦点并自动滚动到视图中。
 * Slack 用户在需要批准的更改（包括创建数据集和添加示例）之前会收到私人**确认**或**取消**提示。在等待批准时再次提及机器人会在处理新请求之前取消待处理的更改。
 * Go API请求可以在没有授权失败的情况下查找项目部署。自托管安装必须升级到包含此修复程序的版本，然后才能采用 v2 会话 `PATCH`。
 * 线程搜索和计数端点接受 `state_updated_after` （包含）和 `state_updated_before` （不包含）过滤器，以根据线程状态上次更改的时间查找线程。这些过滤器忽略仅元数据和仅状态更改，并回退到没有状态更新时间戳的旧线程的线程的上次更新时间。* 服务器在启动之前等待待处理的数据库迁移，并且并发索引构建不再因为一秒锁定超时而失败。如果您使用的启动探测超时短于新的 `STARTUP_TIMEOUT_SECONDS` 默认值 270 秒，请将 `STARTUP_TIMEOUT_SECONDS` 设置为低于该超时。
@@ -779,18 +1224,18 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 当批次包含无法进行 JSON 编码的运行数据时，自定义代码评估器规则会立即失败并记录错误，而不是重试大约 25 分钟。受影响的批次仍被丢弃。
 * **入门** 清单的 **添加警报** 操作会在您关闭创建警报窗格后重新打开它，而不是在后续单击时不执行任何操作。* 线程更新会重试短暂的锁定超时，并减少具有大状态的线程的锁定争用，从而使并发更新不太可能因 HTTP 500 错误而失败。
 * 当元数据相等过滤器匹配索引字段时，具有自定义身份验证的线程列表速度更快。应用身份验证过滤器时，更新线程 TTL 设置也可以正常工作。
-* 组织和工作区 **成员** 表在 **删除** 旁边提供明确的 **编辑** 操作。工作区**成员**还解释了为什么组织管理员访问权限无法在其中更改，并且组织成员操作在笔记本电脑屏幕宽度下仍然可见。
+* 组织和工作区 **成员** 表在 **删除** 旁边提供了明确的 **编辑** 操作。工作区**成员**还解释了为什么组织管理员访问权限无法在其中更改，并且组织成员操作在笔记本电脑屏幕宽度下仍然可见。
 * 经过用户验证的请求可以将 `X-LangSmith-Team-Tags: true` 发送到带有 `ls_team:<team id>` 的标记运行，以便每个发送者的团队具有工作区访问权限，从而实现按团队进行使用分组。发送运行时，团队归属反映了成员资格，并且删除了客户端提供的 `ls_team:` 标签以防止欺骗。
 * 页面在调整内容大小时考虑全局横幅，防止不必要的滚动并保持注释队列中固定的**下一步**按钮可见。* 项目统计侧边栏不再显示 **% Streaming**，它测量流式传输令牌而不是项目运行状况的已完成跟踪的份额。该指标仍然可以通过 API 和仪表板获取。
 * 气隙安装的离线使用回填会在遗留事件的同时发出标准单位事件。回填还可以在一次运行中接受多个 CSV 导出部分，而不会覆盖每个客户的输出。
-* 运行超时的统计请求将返回 HTTP 504 而不是 HTTP 500，以区分超时和内部错误。
+* 运行超时的统计请求将返回 HTTP 504 而不是 HTTP 500，从而区分超时和内部错误。
 * 注释队列会在您离开、重新加载或关闭带有未保存的自定义视图更改的选项卡之前进行提示，有助于防止草稿意外丢失。在同一队列中的项目之间移动不会触发提示。
 * 编码工作类型细分将调查线程分组在 **调查** 下，而不是 **问题解答** 下。检查某些内容并返回报告的自动化被归类为调查而不是偏离主题，即使不需要采取后续行动。* 代码评估者可以使用其凭据读取和创建反馈，同时仍强制执行反馈权限检查。反馈 API 响应返回具有可为空默认值的公共架构，省略仅创建字段和调用者提供的源标识，并在源元数据中保留大整数。
 * Python 和 TypeScript SDK 支持管理 Prompt Hub 存储库、目录和提交，包括 Python 中的同步和异步访问。
 * 提示存储库更新返回与 Go 和 Java SDK 中存储库获取相同的响应类型。 API 的 JSON 响应保持不变。
 * 问题检测在 HTTP 504 超时后将跟踪检索请求分成较小的批次，而不是回退到检测器无法读取的数据。这可以防止丢失问题检测结果。
 * 使用继承的数据集标签进行重复项目写入不会再因重复标签分配而失败。
-* 自托管模型凭证解析需要非空的每次运行许可证 JWT，并且当 JWT 丢失或为空时，不再回退到部署网关或跟踪密钥。客户提供的模型路由保持不变。* 您可以通过 `POST /api/v2/sessions` 创建或更新插入项目，它会返回存储的项目，创建时使用 HTTP 201，更新时使用 HTTP 200。更新插入现有项目需要读取和更新访问权限，包括基于属性的权限，而创建新项目仅需要创建权限。
+* 自托管模型凭证解析需要非空的每次运行许可证 JWT，并且当 JWT 丢失或为空时，不再回退到部署网关或跟踪密钥。客户提供的模型路由保持不变。* 您可以通过`POST /api/v2/sessions`创建或更新插入项目，它会返回存储的项目，创建时使用HTTP 201，更新时使用HTTP 200。更新插入现有项目需要读取和更新访问权限，包括基于属性的权限，而创建新项目仅需要创建权限。
 * 当焦点集中在浮动聊天中时按 Esc 键将其关闭，而嵌入式聊天保持打开状态。嵌套选择器、消息编辑和图像预览首先处理 Escape，IME 合成期间的 Escape 会保留 Chat 及其草稿。
 * `/mcp` 端点接受带有 `X-Tenant-Id` 的 Web 登录承载令牌，允许工具调用以登录用户的工作区权限运行。依赖会话 cookie 的登录仍然不受支持。
 * 仅当 ClickHouse 查询被禁用或`CUSTOM_CHART_SERIES_DEFINITIONS_BACKFILL_ENABLED=true`时，自定义图表定义才会迁移，从而防止切换回 ClickHouse 时出现空仪表板。要在 ClickHouse 查询保持启用状态时选择加入，请设置 `CUSTOM_CHART_SERIES_DEFINITIONS_BACKFILL_ENABLED=true`。* 使用 `A2A-Version: 1.0` 的 A2A 请求接收 v1.0 JSON-RPC 和 SSE 响应格式，包括包装的流事件和 `toolResults` 信封。没有标头或使用版本 0.3 的请求保留其现有格式，而不受支持的版本会返回错误 `-32009`。
@@ -802,20 +1247,20 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 已弃用的 API 通知显示删除每个端点和实例运行的版本的 LangSmith 版本，而不是云删除日期。通知涵盖所有检测到的已弃用端点，包括具有较远删除日期的端点，并链接到迁移指南。
 * Redis 新的 75% 内存上限（3Gi，默认 4Gi 限制）的大小 `redis.deployment.resources.limits.memory` 和 `noeviction` 策略，当 Redis 已满时拒绝写入而不是逐出键。省略内存限制将使 Redis 不受限制，并且自定义容器参数保持不变。
 
-**下载 Helm 图表：** [⟦T474⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.72/langsmith-0.18.0-rc.72.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T475⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
+**下载 Helm 图表：** [⟦T682⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.72/langsmith-0.18.0-rc.72.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T683⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.7/langsmith-sandbox-0.18.0-rc.7.tgz)
 
 **2026-11-11**
 
 ## langsmith-0.18.0-rc.71
 
-**LangSmith 版本：** `0.18.25rc1`
+**LangSmith版本：** `0.18.25rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.67 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.67](#langsmith-0-18-0-rc-67)发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.67 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.67](#langsmith-0-18-0-rc-67) 发行说明。
 * `config.superAdmins` 通过 `INSTANCE_ADMIN_EMAILS` 设置实例管理员以及使用情况导出管理员。凭借组织的安装操作权限，这些用户可以查看实例运行状况、重新启动回填以及创建组织，即使在禁用组织创建的情况下也是如此。
 
-**下载 Helm 图表：** [⟦T479⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.71/langsmith-0.18.0-rc.71.tgz)
+**下载 Helm 图表：** [⟦T687⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.71/langsmith-0.18.0-rc.71.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T480⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T688⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
 
 **2026-11-11**
 
@@ -823,20 +1268,20 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith 版本：** `0.18.25rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.67 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.67](#langsmith-0-18-0-rc-67)发行说明。
-* 无论是否配置基本路径，对`/api/v1/workspaces/current/legacy-api-usage`的请求都会路由到平台后端，避免后端 404 响应。
+* 此版本打包了与 langsmith-0.18.0-rc.67 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.67](#langsmith-0-18-0-rc-67) 发行说明。
+* 请求`/api/v1/workspaces/current/legacy-api-usage`路由到平台后端，无论是否配置基本路径，避免后端 404 响应。
 
-**下载 Helm 图表：** [⟦T483⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.70/langsmith-0.18.0-rc.70.tgz)
+**下载 Helm 图表：** [⟦T691⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.70/langsmith-0.18.0-rc.70.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T484⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T692⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
 
 **2026-11-11**
 
 ## langsmith-0.17.51
 
-**LangSmith 版本：** `0.17.74`* 自托管代理映像使用 Agent Server 0.15.13 以及已修补的 npm 工具和 Datadog 初始化二进制文件。
+**LangSmith版本：**`0.17.74`* 自托管代理映像使用 Agent Server 0.15.13 以及已修补的 npm 工具和 Datadog 初始化二进制文件。
 
-**下载 Helm 图表：** [⟦T486⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.51/langsmith-0.17.51.tgz)
+**下载 Helm 图表：** [⟦T694⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.51/langsmith-0.17.51.tgz)
 
 **2026-11-10**
 
@@ -844,12 +1289,12 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith 版本：** `0.18.25rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.67 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.67](#langsmith-0-18-0-rc-67)发行说明。
+* 此版本包含与 langsmith-0.18.0-rc.67 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.67](#langsmith-0-18-0-rc-67)发行说明。
 * 缩放至零的 LGP 支持 `core-api` sidecar 和内联队列的 `autoscaling.httpScaling`、`multiTenancy` 和 `serverSpec` 字段。捆绑的 CRD 接受并保留这些字段，并且现有的 LGP 仍然有效。
 
-**下载 Helm 图表：** [⟦T492⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.69/langsmith-0.18.0-rc.69.tgz)
+**下载 Helm 图表：** [⟦T700⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.69/langsmith-0.18.0-rc.69.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T493⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T701⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
 
 **2026-11-10**
 
@@ -860,13 +1305,13 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 此版本打包了与 langsmith-0.18.0-rc.67 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.67](#langsmith-0-18-0-rc-67)发行说明。
 * 工作空间使用限制 `GET` 默认请求直接路由到 Go。写入和组织路线仍然保留在 Python 上。
 
-**下载 Helm 图表：** [⟦T496⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.68/langsmith-0.18.0-rc.68.tgz)
+**下载 Helm 图表：** [⟦T704⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.68/langsmith-0.18.0-rc.68.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T497⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T705⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
 
 **2026-11-10**
 
-## langsmith-0.18.0-rc.67**LangSmith 版本：** `0.18.25rc1`
+## langsmith-0.18.0-rc.67**LangSmith版本：** `0.18.25rc1`
 
 * 项目统计窗格显示运行时加载占位符并反馈统计负载。
 
@@ -900,7 +1345,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 通过不同的 Slack 应用程序重新连接 Slack 工作区会通知安装人员，并在需要新机器人的私人频道中发布移交通知。成员必须邀请新机器人加入这些私人频道，然后它才能在那里发送警报。
 
-* 链接 Slack 工作区的 `GET /v1/platform/slack/installations/app-status` 端点报告需要重新安装应用程序，并且组织 Slack 设置显示“可用更新”徽章和连接到旧版 Slack 应用程序的工作区的重新安装按钮。重新安装会打开 Slack 授权并预选工作区，并且 Slack 授权接受可选的 `team_id` 以在安装过程中预选工作区。
+* 链接 Slack 工作区的 `GET /v1/platform/slack/installations/app-status` 端点报告需要重新安装应用程序，并且组织 Slack 设置显示“可用更新”徽章和连接到旧版 Slack 应用程序的工作区的“重新安装”按钮。重新安装会打开 Slack 授权并预选工作区，并且 Slack 授权接受可选的 `team_id` 以在安装过程中预选工作区。
 
 * Prometheus 抓取从 Python 指标中排除辅助 `*_created` 时间戳系列。计数器值、直方图和汇总测量值保持不变。* API 规范和 Go/Java SDK 将提交 `manifest_sha` 值表示为 base64 字符串，以防止响应解码失败，并根据需要提交创建标记 `manifest` 以匹配现有服务器验证。 SDK 用户必须更新需要整数数组的代码。
 
@@ -912,80 +1357,80 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-111497。
 
-**下载 Helm 图表：** [⟦T514⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.67/langsmith-0.18.0-rc.67.tgz)
+**下载 Helm 图表：** [⟦T722⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.67/langsmith-0.18.0-rc.67.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T515⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T723⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.6/langsmith-sandbox-0.18.0-rc.6.tgz)
 
 **2026-11-10**
 
 ## langsmith-0.17.50
 
-**LangSmith 版本：** `0.17.73`* 打开跟踪项目会检查最近的单个运行，以决定是否显示跟踪快速入门，而不是计算过去 30 天内项目中的所有运行。
-* 当您在运算符后键入时，过滤器查询会隐藏尾随 `AND` 或 `OR` 的错误。当您离开过滤器栏或将光标移动到运算符之前时，错误会返回。
+**LangSmith版本：** `0.17.73`* 打开跟踪项目会检查最近的单个运行，以决定是否显示跟踪快速入门，而不是计算过去 30 天内项目中的所有运行。
+* 当您在运算符后面键入时，过滤器查询会隐藏尾随 `AND` 或 `OR` 的错误。当您离开过滤器栏或将光标移动到运算符之前时，错误会返回。
 
-**下载 Helm 图表：** [⟦T519⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.50/langsmith-0.17.50.tgz)
+**下载 Helm 图表：** [⟦T727⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.50/langsmith-0.17.50.tgz)
 
 **2026-11-09**
 
 ## langsmith-0.18.0-rc.66
 
-**LangSmith 版本：** `0.18.22rc1`
+**LangSmith版本：** `0.18.22rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.63 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.63](#langsmith-0-18-0-rc-63)发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.63 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.63](#langsmith-0-18-0-rc-63) 发行说明。
 * Fleet运行时、工具服务器和触发服务器可以通过代理路由HTTPS出口，而不影响后端。设置`fleet.egressProxy.url`以启用此路由。
 * `fleet.egressProxy.url` 存储在明文 ConfigMap 中，即使跳过验证，包含凭据的 URL 也会导致图表渲染失败。使用无需凭据的 URL。
 * 集群内服务和`config.hostname`绕过代理，但不支持CIDR范围。设置 `fleet.egressProxy.noProxy` 添加也绕过代理的主机或域后缀。* 将 `fleet.egressProxy.url` 与 `config.customCa` 结合使用，通过 `requests` 和 `httplib2` 将自定义 CA 捆绑包用于队列代理请求。
 
-**下载 Helm 图表：** [⟦T529⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.66/langsmith-0.18.0-rc.66.tgz)
+**下载 Helm 图表：** [⟦T737⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.66/langsmith-0.18.0-rc.66.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T530⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T738⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
 
 **2026-11-09**
 
 ## langsmith-0.18.0-rc.65
 
-**LangSmith 版本：** `0.18.22rc1`
+**LangSmith版本：** `0.18.22rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.63 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.63](#langsmith-0-18-0-rc-63) 发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.63 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.63](#langsmith-0-18-0-rc-63)发行说明。
 * 当`fleet.agentAccessToken.enabled`启用时，`platformBackend.rbac.create`还会授予`platform-backend`读取release命名空间中的pod、ReplicaSet和Deployment的权限。如果禁用 RBAC 创建，请自行授予这些权限。
 * 为两个舰队 Pod 分配不同的服务帐户。图表验证会拒绝在它们之间共享一个服务帐户的安装和升级。
 
-**下载 Helm 图表：** [⟦T535⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.65/langsmith-0.18.0-rc.65.tgz)
+**下载 Helm 图表：** [⟦T743⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.65/langsmith-0.18.0-rc.65.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T536⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T744⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
 
 **2026-11-09**
 
 ## langsmith-0.18.0-rc.64
 
-**LangSmith 版本：** `0.18.22rc1`* 此版本打包了与 langsmith-0.18.0-rc.63 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.63](#langsmith-0-18-0-rc-63)发行说明。
-* 队列 Pod 通过 `fleet.agentAccessToken.enabled`（默认值：`false`）支持签名的短期代理访问令牌，并且可选的 `fleet.agentAccessToken.egressAudience` 默认为空。要启用令牌，请将 `fleet.agentAccessToken.enabled` 设置为 `true`，设置 `config.hostname`，通过 `fleet.agentAccessToken.signingJwks` 提供 RSA 私有签名 JWKS，如果使用 `config.existingSecretName` 或 `config.disableSecretCreation`，则将 `agent_access_token_signing_jwks` 添加到您的 Secret，然后设置`fleet.agentAccessToken.egressAudience` 观众，如果需要，您的出口网关会进行检查。
+**LangSmith版本：** `0.18.22rc1`* 此版本打包了与 langsmith-0.18.0-rc.63 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.63](#langsmith-0-18-0-rc-63)发行说明。
+* 队列 Pod 通过 `fleet.agentAccessToken.enabled`（默认值：`false`）支持签名的、短期代理访问令牌，并且可选的 `fleet.agentAccessToken.egressAudience` 默认为空。要启用令牌，请将 `fleet.agentAccessToken.enabled` 设置为 `true`，设置 `config.hostname`，通过 `fleet.agentAccessToken.signingJwks` 提供 RSA 私有签名 JWKS，如果使用 `config.existingSecretName` 或 `config.disableSecretCreation`，则将 `agent_access_token_signing_jwks` 添加到您的 Secret，然后设置`fleet.agentAccessToken.egressAudience` 观众，如果需要，您的出口网关会进行检查。
 * `platformBackend.rbac.create`（默认：`true`）创建启用`fleet.agentAccessToken.enabled`时所需的ClusterRole和ClusterRoleBinding。如果您自己授予TokenReview创建和服务帐户密钥读取权限，则将其设置为`false`，并使用`platformBackend.rbac.labels`和`platformBackend.rbac.annotations`自定义平台后端RBAC资源。
 
-**下载 Helm 图表：** [⟦T555⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.64/langsmith-0.18.0-rc.64.tgz)
+**下载 Helm 图表：** [⟦T763⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.64/langsmith-0.18.0-rc.64.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T556⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T764⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
 
 **2026-11-09**
 
 ## langsmith-0.18.0-rc.63
 
-**LangSmith 版本：** `0.18.22rc1`* 缓存命中率、令牌细分、仪表板和过滤器正确考虑了新 OpenAI 优先级和弹性运行中的缓存和推理令牌。成本保持不变，历史运行保留其现有的代币数据。
+**LangSmith版本：** `0.18.22rc1`* 缓存命中率、令牌细分、仪表板和过滤器正确考虑了新 OpenAI 优先级和弹性运行中的缓存和推理令牌。成本保持不变，历史运行保留其现有的代币数据。
 * 在请求时，运行读取包括存储的特定于提供商的令牌和成本细分，例如`priority` 和 `priority_cache_read`，因此返回的数据包括这些类别。
 * 运行摄取强制实施单独的每小时持久数据限制，包括大型字段和附件，默认为每个工作区 100 GB 以及现有的排队数据限制。设置 `ENFORCE_PERSISTED_BYTES_LIMIT=false` 以禁用持久数据限制。
-* 工作空间范围的 MCP 工具调用需要对每个请求（包括分页）显式 `workspace_id`，而组织范围的调用在没有工作空间上下文的情况下仍然可用。更新工作区范围的调用以提供 `workspace_id`，而不是依赖凭证的默认工作区。
+* 工作空间范围的 MCP 工具调用需要对每个请求（包括分页）显式 `workspace_id`，而组织范围的调用在没有工作空间上下文的情况下仍然可用。更新工作区范围内的调用以提供 `workspace_id`，而不是依赖凭证的默认工作区。
 * 图形状态、流和存储线程保留原义 `\u0000` 文本，而不是用 `\ufffd` 替换它。之前更改的数据保持不变，实际的 NUL 字符继续替换为 Unicode 替换字符 (`U+FFFD`)。* 跟踪加入保持可见，直到项目的第一个跟踪到达，然后刷新跟踪表。填充项目的过滤空视图显示正常的空表，失败的跟踪检查使正常的项目页面可用。
 * JavaScript 图形工厂接收 `configurable.__is_for_execution__` 来区分运行与状态和历史读取。工厂可以检查此值以在读取期间跳过仅运行设置。
 * Project Online Evaluators 列出了隐藏的系统生成的评估员，其详细信息无法打开。它们的使用情况仍然包含在支出图表以及项目和工作区总计中。
 * 新的 API 端点允许授权用户将工作区兼容的服务密钥绑定到代理环境、列出绑定以及删除绑定，而无需撤销密钥。绑定确定哪些代理策略适用于密钥的网关流量。
-* 没有 LLM Gateway 的自托管安装可以使用接受自己的 API 密钥的提供商（例如 OpenAI）创建决策模型评估器。仅网关选项在这些安装中仍然隐藏。* 从允许的 URL 主机重定向到不符合身份验证资格的主机时，不会转发注入的 LLM 身份验证令牌，从而防止用户身份提供商令牌的潜在暴露。
+* 没有 LLM 网关的自托管安装可以使用接受自己的 API 密钥的提供商（例如 OpenAI）创建决策模型评估器。仅网关选项在这些安装中仍然隐藏。* 从允许的 URL 主机重定向到不符合身份验证资格的主机时，不会转发注入的 LLM 身份验证令牌，从而防止用户身份提供商令牌的潜在暴露。
 * 当未配置工作区评估器默认值时，新的 OpenAI LLM 作为法官评估器默认为 `gpt-6-luna` 而不是 `gpt-6.1-sol`。工作区默认值和游乐场默认值保持不变。
 * 写入 `PUT /store/items` 并忽略 `ttl` 使用所选商店配置的默认过期时间，包括对现有项目的更新。显式 `null` 仍然禁用过期，并且自定义授权处理程序可以在写入之前覆盖有效的默认值。
 * 对于 `LLM_AUTH_PROXY_FORWARD_IDP_TOKEN=true`，仅当组织具有明确的允许 URL 列表（而不是“允许全部”或“阻止全部”）时，身份验证 JWT 才会包含用户的 IdP 令牌。要保留 IdP 令牌转发，请将“全部允许”替换为管理员批准的允许 URL 列表。
 * Polly 可以识别工具包中需要连接到所有链接服务器的工具，即使某些服务器未连接。它还解释了所有服务器必须在**工具**页面上连接，然后才能读取工具的输入架构。* 配置有许可证和 LangSmith 云 API 密钥的代理服务器首先使用 API 密钥进行身份验证，如果密钥验证失败，则退回到许可证。对于自托管身份验证端点以及设置 `LANGSMITH_LICENSE_REQUIRED_CLAIMS` 时，许可证优先身份验证保持不变。
 * API 密钥创建对话框适合移动屏幕并堆叠服务密钥角色选择器，因此所有字段和操作仍然可访问。
 * 一旦迁移标记为就绪，自托管工作区就会显示统一的代理平台界面。现有的工作区级别选择退出功能可以让用户保留经典体验。
-* 当客户端在流开始前断开连接时（包括在自定义身份验证检查期间），使用 `on_disconnect: "cancel"` 或 `cancel_on_disconnect=true` 配置的运行可以可靠地取消。打开连接流失败会返回 HTTP 错误状态，而不是包含错误事件的成功响应。
+* 当客户端在流开始前断开连接时（包括在自定义身份验证检查期间），使用 `on_disconnect: "cancel"` 或 `cancel_on_disconnect=true` 配置的运行会可靠地取消。打开连接流失败会返回 HTTP 错误状态，而不是包含错误事件的成功响应。
 * 仅使用运行 ID 创建反馈会遇到更少的超时。反馈查找还排除已删除或过期的运行。* 配置徽章签名密钥和颁发者设置后，部署可以在 `POST /v1/agent-auth/token` 将部署 API 密钥交换为五分钟签名身份令牌，而个人 API 密钥将被拒绝。公共发现和签名密钥端点允许下游服务验证这些令牌，而无需联系发行者。
 * 删除没有运行的线程会清除其缓存的流事件，从而防止具有相同 ID 的新线程重播它们。这也适用于通过辅助删除、修剪或过期来删除线程。
 * OIDC 授权代码交换、令牌刷新和经过身份验证的 UserInfo 请求拒绝重定向以防止凭据转发，同时仍支持发现重定向。确保自托管 OIDC 令牌和 UserInfo 端点直接响应而无需重定向。
@@ -995,8 +1440,8 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 您可以使用`PATCH /feedback-configs`中的`add_categories`和`remove_categories`添加或删除分类反馈类别，无需重新发送完整类别列表。重试的编辑是幂等的，更改会保留现有的反馈分数，同时强制执行验证、权限和注释队列兼容性。* 允许部分连接的工具包会在 `tools/list` 返回的缺失凭证元数据中公开未连接源的工具定义。代理可以在用户连接帐户之前发现这些工具，但调用它们仍然需要授权。
 * `POST /v1/trajectories/query` 支持选择额外的每条消息元数据和工具定义，减少单独获取每个轨迹的需要。响应将 `has_more_messages` 替换为可选的 `messages_cursor`，但尚不支持从此游标恢复。
 * 您可以使用 `POST /v1/platform/simulation/threads/{thread_id}/runs/{run_id}/cancel` 或 LangGraph SDK `client.runs.cancel` 取消模拟运行。端点支持中断或回滚运行并可选择等待其结果。
-* 您可以下载包含最多 2,000 次运行（从 1,000 次运行）的完整迹线，无需单独下载运行。
-* 后台工作人员允许运行任务最多 20 秒（而不是 8 秒）在关闭期间完成，然后再重新排队未完成的任务。要独立于 HTTP 耗尽来调整此超时，请设置 `ASYNQ_SHUTDOWN_TIMEOUT_SEC` 并确保 Pod 终止宽限期适应它。* 访问策略编辑可保留 UI 和 JSON 草稿、阻止无效保存并暂存角色更改直至 **保存更改**，并在部分失败后重试剩余分配。策略详细信息保持只读状态，访问控制管理员可以在 **设置** > **组织** > **权限** 下找到 **访问策略**。
+* 您可以下载包含最多 2,000 个运行（从 1,000 个运行）的完整迹线，无需单独下载运行。
+* 后台工作人员允许运行任务最多 20 秒（而不是 8 秒）在关闭期间完成，然后再重新排队未完成的任务。要独立于 HTTP 耗尽调整此超时，请设置 `ASYNQ_SHUTDOWN_TIMEOUT_SEC` 并确保 Pod 终止宽限期适应它。* 访问策略编辑可保留 UI 和 JSON 草稿、阻止无效保存并暂存角色更改直至 **保存更改**，并在部分失败后重试剩余分配。策略详细信息保持只读状态，访问控制管理员可以在 **设置** > **组织** > **权限** 下找到 **访问策略**。
 * 在查看者确认显示目标站点和完整 URL 的对话框后，自定义应用程序和注释队列自定义视图可以使用 `window.langsmith.openUrl(url)` 在新选项卡中打开外部 HTTPS 链接。外部 HTTP 链接、不受支持的 URL 方案和格式错误的 URL 将被拒绝。
 * `POST /v2/traces/messages` 支持组织特定的速率和突发限制，分别应用于每个工作区。没有覆盖的组织保留环境配置的默认值。
 * 模型后备链提供带有每个代码控件的分组状态代码触发器。新链默认排除 HTTP 409、501、505 和 506 作为后备触发器，而现有链保留其已保存的设置。* 即使缓存了身份验证详细信息，删除或撤销的跟踪密钥、服务密钥和个人访问令牌也会被拒绝。每个请求都会检查凭证过期情况，以防止缓存的凭证在过期后仍然有效。
@@ -1011,10 +1456,10 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 模拟解析更新的 Garden 验证格式，包括验证部分和回复检查，以便正确显示验证者详细信息和预期答案。验证者表显示人类可读的名称而不是 ID，并且不再支持旧的验证格式。
 * 运行会忽略优先级回调返回的不受支持的 `fairness_weight` 字段，而不是因 500 错误而失败。 `priority` 和 `fairness_group` 字段仍然适用。* 代理控制的浏览器窗口支持 Stagehand 4.4 连接，不会出现“Stagehand 客户端在注册期间断开连接”错误。浏览器客户端（例如浏览器使用）还可以自动附加到其窗口自己的隐藏目标，而不会意外分离。
 * 自定义应用程序可以通过 LangSmith 导出 CSV、JSON、XLSX 和 PDF 等文件，每次下载前都会经过查看者确认。下载最大 50 MB 的支持文件、清理文件名并阻止可执行文件和其他潜在不安全的文件扩展名。
-* 要使用持久存储而不更改生命周期清理，请设置`ENGINE_DISPOSABLE_SANDBOXES=false`，因为沙箱默认情况下保持一次性状态。将 `ENGINE_SANDBOX_FS_CAPACITY_BYTES` 设置为正字节数以自定义沙箱文件系统容量，或将其保留为未设置以保留快照默认值。
+* 要使用持久存储而不更改生命周期清理，请设置 `ENGINE_DISPOSABLE_SANDBOXES=false`，因为沙箱默认情况下保持一次性状态。将 `ENGINE_SANDBOX_FS_CAPACITY_BYTES` 设置为正字节数以自定义沙箱文件系统容量，或将其保留为未设置以保留快照默认值。
 * 对于 `step` 和 `step_seconds`，部署指标请求需要至少 60 秒的间隔，包括在已弃用的 v1 端点上。具有较小值的请求将返回 HTTP 400（对于 `step`）或 HTTP 422（对于 `step_seconds`），而不是被静默钳制。* 运行可以使用 `langsmith_tracer.address` 而不是 `project_name` 将跟踪发送到代理环境，或者使用部署的代理跟踪设置作为默认目标。 `/info`端点报告安装的SDK是否支持代理寻址，项目跟踪保持不变。
 * 使用 `us` 或 `eu` 多区域位置的 Vertex AI 请求使用正确的端点，从而防止在线评估器和其他模型请求中出现无效主机名错误。
-* 当 Redis 中断事件传递或客户端停止时，运行和线程流会断开连接，从而允许 SDK 重新连接，而不是错误地报告运行失败或默默地丢失事件。使用 `stream_resumable=True` 创建的运行会重播错过的事件，而使用自定义 `BaseHTTPMiddleware` 的应用程序会继续接收错误事件，而不是自动重新连接。
+* 当 Redis 中断事件传递或客户端停止时，运行和线程流会断开连接，从而允许 SDK 重新连接，而不是错误地报告运行失败或默默地丢失事件。使用 `stream_resumable=True` 创建的运行会重放错过的事件，而使用自定义 `BaseHTTPMiddleware` 的应用程序会继续接收错误事件，而不是自动重新连接。
 * 线程状态端点接受`select`返回特定字段或状态键，例如`values.messages`。在 PostgreSQL 支持的部署中，选择性读取还可以避免加载未请求的状态，从而减少大线程的读取开销。* Terraform 管理的工作区可以使用可选的 `data_plane_id` 设置来定位特定的 BYOC 数据平面。当禁止数据平面发现时，导入和刷新会保留工作区元数据，同时会阻止突变，直到可以解决路由问题。
 * 您可以通过Python和TypeScript SDK中的`sessions.dashboard`检索会话仪表板数据。此只读操作不会创建任何资源。
 * 当更新后过时的浏览器选项卡无法加载页面时，Safari 和 Firefox 会自动重新加载。重新加载保护措施将在 30 秒后过期，允许选项卡在以后更新后再次恢复。
@@ -1028,8 +1473,8 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * Clearer Insights 文案侧重于了解人们如何使用您的代理。
 * OpenTelemetry 摄取对 `/otel/v1/traces` 和 `/otel/v1/claude_code` 强制执行每个项目的每月跟踪限制，如果任何跨度的项目超出其限制，则返回 HTTP 429。对于已经超出限制的项目，强制措施会立即生效，而仅包含网关元数据的跨度仍然不受限制。
 * 从运行详细信息、突出显示的文本、快捷方式和自动完成生成的元数据过滤器对具有特殊字符的键使用正确的引用和转义。在插入或替换元数据键时，自动完成功能还会保留周围的过滤器、否定和现有值。
-* 数据库迁移默认使用新的迁移运行器。如果需要，设置 `DB_MIGRATION_BY_CORE_API=false` 临时恢复之前的迁移行为。* 代理身份可以拥有凭据、完成授权会话和刷新令牌。删除代理环境会自动删除其关联的凭据。
-* 您可以使用工作区 `GROQ_API_KEY` 秘密通过 `POST /groq/v1/chat/completions` 发送 Groq 聊天完成信息，并进行流式传输、使用情况跟踪和成本跟踪。对于具有现有模型访问策略的组织，添加 `groq` 以允许通过此路由的请求。
+* 数据库迁移默认使用新的迁移运行器。如果需要，设置 `DB_MIGRATION_BY_CORE_API=false` 以暂时恢复之前的迁移行为。* 代理身份可以拥有凭据、完成授权会话和刷新令牌。删除代理环境会自动删除其关联的凭据。
+* 您可以使用工作区 `GROQ_API_KEY` 秘密通过 `POST /groq/v1/chat/completions` 发送 Groq 聊天完成信息，并进行流式传输、使用情况跟踪和成本跟踪。对于具有现有模型访问策略的组织，请添加 `groq` 以允许通过此路由的请求。
 * 管理员可以使用自定义角色编辑器将缺少的工作区读取或组织元数据读取权限添加到通过 API 或 Terraform 创建的角色。这可以解决与权限相关的页面故障，例如注释队列显示“未授权解析身份信息”，而无需通过 API 更新角色。
 * 工作区管理员可以使用现有的服务器 API 查看代理环境的工具连接状态、授权 OAuth 连接以及存储或删除其机密。这些操作需要适当的工作区凭据权限和环境跟踪项目的权限。* LLM Gateway 支持使用工作区 `MISTRAL_API_KEY` 秘密在 `POST /mistral/v1/chat/completions` 完成 Mistral 聊天，包括流式传输、工具调用以及令牌和成本跟踪。对于具有现有模型访问策略的组织，添加 `mistral` 以允许访问。
 * 当密钥具有凭据使用权限时，使用绑定到代理环境的 API 密钥进行的托管工具调用将使用该代理的管理员连接凭据。缺少凭据会返回 HTTP 409，而没有连接链接，而 API 密钥绑定查找失败会返回 HTTP 503，而不是回退到其他凭据。
@@ -1040,22 +1485,22 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 仪表板图表支持 v2 过滤器，其含义与其匹配运行链接相同。比率图在保存时验证组合系列和操作数过滤器，拒绝无效组合和混合旧版/v2 语法。
 * 当代理发送更新的通知格式时，Studio 将浏览器切换和异步子代理通知显示为自动消息。切换结束时，浏览器切换卡将被清除，而旧的通知格式仍受支持。* 自定义代码评估器对于具有大量反馈历史记录的运行更有效地加载先前反馈，同时保留每批最新 100 个反馈条目的现有限制。
 * Python 和 TypeScript SDK 支持删除带有`client.sessions.delete(project_id)`的项目，匹配现有的 Go 和 Java SDK 支持。
-* Python 和 TypeScript SDK 支持使用现有的 `GET /api/v1/sessions/{session_id}` 端点，通过 ID 与 `client.sessions.retrieve(project_id, ...)` 检索项目。
+* Python 和 TypeScript SDK 支持使用现有的 `GET /api/v1/sessions/{session_id}` 端点，通过 ID 为 `client.sessions.retrieve(project_id, ...)` 检索项目。
 * 在支持 GitHub 源的自托管数据平面上，您可以从 GitHub 存储库创建部署、推送时自动重建以及查看构建日志。组织管理员可以从部署表单配置所需的 GitHub 应用程序连接。
 
-**下载 Helm 图表：** [⟦T642⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.63/langsmith-0.18.0-rc.63.tgz)
+**下载 Helm 图表：** [⟦T850⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.63/langsmith-0.18.0-rc.63.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T643⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T851⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.5/langsmith-sandbox-0.18.0-rc.5.tgz)
 
 **2026-11-09**
 
 ## langsmith-0.17.49
 
-**LangSmith 版本：** `0.17.72`
+**LangSmith版本：**`0.17.72`
 
 * 提示 webhook 有效负载发送 `created_at` 作为标签和提交事件的 RFC 3339 UTC 时间戳，因此严格的解析器接受每次交付。
 
-**下载 Helm 图表：** [⟦T646⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.49/langsmith-0.17.49.tgz)
+**下载 Helm 图表：** [⟦T854⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.49/langsmith-0.17.49.tgz)
 
 **2026-11-07**
 
@@ -1064,32 +1509,32 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 **LangSmith版本：** `0.18.20rc1`* 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54)发行说明。
 * 设置`managedTools.enabled`（默认：`false`）可在平台后端启用工具网关，无需部署额外的服务。所有组织都接收工具网关访问权限，前端将 `managed-tools` 和 `agent-policies` 请求路由到后端，内置工具在部署时使用 Fleet 工具服务器。
 
-**下载 Helm 图表：** [⟦T652⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.62/langsmith-0.18.0-rc.62.tgz)
+**下载 Helm 图表：** [⟦T860⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.62/langsmith-0.18.0-rc.62.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T653⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T861⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.18.0-rc.61
 
-**LangSmith 版本：** `0.18.20rc1`
+**LangSmith版本：**`0.18.20rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54)发行说明。
 * 如果没有生命周期规则，由 `config.ttl.longlivedAllowedDays` 指定的 `ttl_<N>d/` 前缀下的 Blob 永远不会过期。为每个前缀创建 blob 存储生命周期规则。
 
-**下载 Helm 图表：** [⟦T657⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.61/langsmith-0.18.0-rc.61.tgz)
+**下载 Helm 图表：** [⟦T865⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.61/langsmith-0.18.0-rc.61.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T658⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T866⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.17.48
 
-**LangSmith 版本：** `0.17.70`
+**LangSmith版本：** `0.17.70`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T660⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.48/langsmith-0.17.48.tgz)**2026-11-06**
+**下载 Helm 图表：** [⟦T868⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.48/langsmith-0.17.48.tgz)**2026-11-06**
 
 ## langsmith-0.18.0-rc.60
 
@@ -1097,59 +1542,59 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54)发行说明。
 
-**下载 Helm 图表：** [⟦T662⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.60/langsmith-0.18.0-rc.60.tgz)
+**下载 Helm 图表：** [⟦T870⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.60/langsmith-0.18.0-rc.60.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T663⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T871⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.17.47
 
-**LangSmith 版本：** `0.17.69`
+**LangSmith版本：** `0.17.69`
 
 * 此版本包含与 langsmith-0.17.45 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.45](#langsmith-0-17-45)发行说明。
 
-**下载 Helm 图表：** [⟦T665⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.47/langsmith-0.17.47.tgz)
+**下载 Helm 图表：** [⟦T873⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.47/langsmith-0.17.47.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.17.46
 
-**LangSmith 版本：** `0.17.69`
+**LangSmith版本：** `0.17.69`
 
 * 此版本包含与 langsmith-0.17.45 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.45](#langsmith-0-17-45)发行说明。
 
-**下载 Helm 图表：** [⟦T667⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.46/langsmith-0.17.46.tgz)
+**下载 Helm 图表：** [⟦T875⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.46/langsmith-0.17.46.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.17.45
 
-**LangSmith 版本：** `0.17.69`
+**LangSmith版本：** `0.17.69`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T669⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.45/langsmith-0.17.45.tgz)
+**下载 Helm 图表：** [⟦T877⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.45/langsmith-0.17.45.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.18.0-rc.59
 
-**LangSmith 版本：** `0.18.20rc1`
+**LangSmith版本：**`0.18.20rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54)发行说明。
 
-**下载 Helm 图表：** [⟦T671⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.59/langsmith-0.18.0-rc.59.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T672⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**下载 Helm 图表：** [⟦T879⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.59/langsmith-0.18.0-rc.59.tgz)**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T880⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.17.44
 
-**LangSmith 版本：** `0.17.68`
+**LangSmith版本：**`0.17.68`
 
 * 此版本包含与 langsmith-0.17.43 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.43](#langsmith-0-17-43)发行说明。
 
-**下载 Helm 图表：** [⟦T674⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.44/langsmith-0.17.44.tgz)
+**下载 Helm 图表：** [⟦T882⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.44/langsmith-0.17.44.tgz)
 
 **2026-11-06**
 
@@ -1159,29 +1604,29 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T676⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.43/langsmith-0.17.43.tgz)
+**下载 Helm 图表：** [⟦T884⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.43/langsmith-0.17.43.tgz)
 
 **2026-11-06**
 
 ## langsmith-0.18.0-rc.58
 
-**LangSmith 版本：** `0.18.20rc1`
+**LangSmith版本：** `0.18.20rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54)发行说明。
 
-**下载 Helm 图表：** [⟦T678⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.58/langsmith-0.18.0-rc.58.tgz)
+**下载 Helm 图表：** [⟦T886⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.58/langsmith-0.18.0-rc.58.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T679⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T887⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-05**
 
 ## langsmith-0.17.42
 
-**LangSmith 版本：** `0.17.67`
+**LangSmith版本：**`0.17.67`
 
-* 此版本包含与 langsmith-0.17.41 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.41](#langsmith-0-17-41)发行说明。
+* 此版本打包了与 langsmith-0.17.41 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.41](#langsmith-0-17-41)发行说明。
 
-**下载 Helm 图表：** [⟦T681⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.42/langsmith-0.17.42.tgz)
+**下载 Helm 图表：** [⟦T889⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.42/langsmith-0.17.42.tgz)
 
 **2026-11-05**
 
@@ -1191,15 +1636,15 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T683⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.41/langsmith-0.17.41.tgz)
+**下载 Helm 图表：** [⟦T891⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.41/langsmith-0.17.41.tgz)
 
 **2026-11-03**
 
-## langsmith-0.16.50**LangSmith版本：** `0.16.77`
+## langsmith-0.16.50**LangSmith版本：**`0.16.77`
 
 * 未设置覆盖时，子代理编辑器会显示根代理模型。您可以清除显式覆盖以恢复继承。
 
-**下载 Helm 图表：** [⟦T685⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.50/langsmith-0.16.50.tgz)
+**下载 Helm 图表：** [⟦T893⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.50/langsmith-0.16.50.tgz)
 
 **2026-11-03**
 
@@ -1209,18 +1654,18 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T687⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.40/langsmith-0.17.40.tgz)
+**下载 Helm 图表：** [⟦T895⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.40/langsmith-0.17.40.tgz)
 
 **2026-11-03**
 
 ## langsmith-0.16.49
 
-**LangSmith版本：** `0.16.75`
+**LangSmith版本：**`0.16.75`
 
-* 此版本包含与 langsmith-0.16.47 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.16.47](#langsmith-0-16-47)发行说明。
+* 此版本打包了与 langsmith-0.16.47 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.16.47](#langsmith-0-16-47)发行说明。
 * 如果 LGP CRD 丢失，操作员将在启动时退出。在启动或升级操作器之前安装 LGP CRD。
 
-**下载 Helm 图表：** [⟦T689⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.49/langsmith-0.16.49.tgz)
+**下载 Helm 图表：** [⟦T897⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.49/langsmith-0.16.49.tgz)
 
 **2026-11-03**
 
@@ -1231,28 +1676,28 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 此版本包含与 langsmith-0.17.38 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.17.38](#langsmith-0-17-38)发行说明。
 * 图表更新的操作员 RBAC 授予操作员所需的权限。安装或升级时应用它。
 
-**下载 Helm 图表：** [⟦T691⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.39/langsmith-0.17.39.tgz)
+**下载 Helm 图表：** [⟦T899⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.39/langsmith-0.17.39.tgz)
 
 **2026-11-03**
 
 ## langsmith-0.17.38
 
-**LangSmith版本：** `0.17.65`* 设置 `GO_INGESTION_PARTITIONS_SLOT_SPREAD=true` 命名摄取队列分区，以便当您运行 4 个以上分区时，它们均匀分布在 Redis 集群分片中。当 `GO_INGESTION_QUEUE_PARTITIONS` 和 `GO_INGESTION_WORKER_PARTITIONS` 均为 4 或更少时启用它，然后在队列分区之前提升工作分区。
+**LangSmith 版本：** `0.17.65`* 设置 `GO_INGESTION_PARTITIONS_SLOT_SPREAD=true` 命名摄取队列分区，以便当您运行 4 个以上分区时，它们均匀分布在 Redis 集群分片中。当 `GO_INGESTION_QUEUE_PARTITIONS` 和 `GO_INGESTION_WORKER_PARTITIONS` 均为 4 或更少时启用它，然后在队列分区之前提升工作分区。
 
-**下载 Helm 图表：** [⟦T696⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.38/langsmith-0.17.38.tgz)
+**下载 Helm 图表：** [⟦T904⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.38/langsmith-0.17.38.tgz)
 
 **2026-11-03**
 
 ## langsmith-0.18.0-rc.57
 
-**LangSmith 版本：** `0.18.20rc1`
+**LangSmith版本：** `0.18.20rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54)发行说明。
-* `config.agentMigration.enabled` 默认为 `true`，因此现有摄取队列工作人员会在升级后将现有跟踪项目和实验迁移到 Agent Platform 代理，除非 `authType` 设置为 `none`。一旦运行，请勿降级到迁移之前的应用程序版本。
+* `config.agentMigration.enabled` 默认为 `true`，因此现有摄取队列工作人员会在升级后将现有跟踪项目和实验迁移到代理平台代理，除非 `authType` 设置为 `none`。一旦运行，请勿降级到迁移之前的应用程序版本。
 
-**下载 Helm 图表：** [⟦T702⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.57/langsmith-0.18.0-rc.57.tgz)
+**下载 Helm 图表：** [⟦T910⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.57/langsmith-0.18.0-rc.57.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T703⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T911⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-03**
 
@@ -1261,20 +1706,20 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 **LangSmith版本：** `0.17.64`
 
 * 未设置覆盖时，子代理编辑器会显示根代理模型。清除覆盖以再次使用根模型。
-* LangSmith Python 服务镜像安装 `ddtrace` 4.15.6，修复了 CVE-2026-116588 和 CVE-2026-116589。**下载 Helm 图表：** [⟦T706⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.37/langsmith-0.17.37.tgz)
+* LangSmith Python 服务镜像安装 `ddtrace` 4.15.6，修复了 CVE-2026-116588 和 CVE-2026-116589。**下载 Helm 图表：** [⟦T914⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.37/langsmith-0.17.37.tgz)
 
 **2026-11-03**
 
 ## langsmith-0.18.0-rc.56
 
-**LangSmith 版本：** `0.18.20rc1`
+**LangSmith版本：** `0.18.20rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54) 发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的 [langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54) 发行说明。
 * 前端对`/api/v1/agents`、`/api/v1/agent-environments`、`/api/v1/sessions/resolutions`的请求路由到平台后端而不是Python后端，避免路由相关的404。
 
-**下载 Helm 图表：** [⟦T711⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.56/langsmith-0.18.0-rc.56.tgz)
+**下载 Helm 图表：** [⟦T919⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.56/langsmith-0.18.0-rc.56.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T712⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T920⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-02**
 
@@ -1285,9 +1730,9 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 此版本打包了与 langsmith-0.18.0-rc.54 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.54](#langsmith-0-18-0-rc-54)发行说明。
 * 使用 `config.deployment.extraManifestsEnabled` 选择加入额外的 ServiceAccount 和 SecretProviderClass 清单（默认值：`false`）。这需要运行的操作员、协调的支持图像和 LGP CRD。
 
-**下载 Helm 图表：** [⟦T716⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.55/langsmith-0.18.0-rc.55.tgz)
+**下载 Helm 图表：** [⟦T924⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.55/langsmith-0.18.0-rc.55.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T717⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T925⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-02**
 
@@ -1302,10 +1747,10 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 拥有超过 100 名活跃成员的工作区中的存储库所有者可以更改限制模式并添加或删除所有者，即使他们不在前 100 名成员之内。* 当外部代理和使用工作区服务密钥的代理的密钥链接到代理环境时，请求包括关联的代理和环境身份。现有的部署密钥身份解析优先。
 * Python、JavaScript、Go 和 Java SDK 用户可以在一次调用中创建决策模型评估器。 CLI 用户可以使用 `langsmith evaluators create-decision-model` 创建一个，在单个命令中指定提示、问题、数据集和变量映射。
 * 已弃用的 LangServe 提供程序在 Playground、评估器和保存的模型配置的提供程序选择器中不可用，并且不再被选为自动后备。现有保存的 LangServe 配置以及 OpenAI 和 Anthropic 兼容端点仍然受支持。
-* 使用远程 MCP 的代理可以创建、更新和删除自定义模型价格并按提供商过滤价格表。更新当前工作区之外的模型价格（包括内置默认值）将返回 HTTP 404 而不是 500。* 提示 Hub 提交 API 错误使用 RFC 7807 问题详细信息，同时保留旧版 `error` 字段，存储库验证错误包括 `errors` 中的每个字段消息。删除丢失的提示存储库会返回 HTTP 200 而不是 404，从而使重复删除变得安全。
+* 使用远程 MCP 的代理可以创建、更新和删除自定义模型价格并按提供商过滤价格表。更新当前工作区之外的模型价格（包括内置默认值）将返回 HTTP 404 而不是 500。* 提示集线器提交 API 错误使用 RFC 7807 问题详细信息，同时保留旧版 `error` 字段，存储库验证错误包括 `errors` 中的每个字段消息。删除丢失的提示存储库会返回 HTTP 200 而不是 404，从而使重复删除变得安全。
 * 当端点被弃用时，`langsmith api` CLI 命令会在 `stderr` 上发出警告，包括删除日期和可用的迁移链接。 `stdout` 上的 JSON 输出保持不变。
 * 错误通知在五秒后自动消失，与其他通知类型匹配。普通输入字段（包括数据集和实验搜索）在白色表面上具有可见的背景。
-* 当服务器支持 gzip 时，JavaScript SDK 通过在运行进入队列时对其进行压缩来减少慢速跟踪上传期间的内存使用量。当运行快速连续到达时，改进的批处理还可以减少上传请求。
+* 当服务器支持 gzip 时，JavaScript SDK 通过压缩进入队列的运行来减少慢速跟踪上传期间的内存使用量。当运行快速连续到达时，改进的批处理还可以减少上传请求。
 * 当使用单独的 API 密钥将跟踪复制到另一个 LangSmith 实例时，Python 和 JavaScript SDK 通过不再转发主实例的工作区 ID 来避免 HTTP 403 错误。 `LANGSMITH_RUNS_ENDPOINTS` 中的每个条目还支持 `workspace_id`，用于使用组织范围的 API 密钥定位工作区。* 当延迟、令牌或成本百分位数查询失败时，扫描会继续，而不是在设置期间中止。扫描证据可识别缺失的异常值，而错误或基线查询失败仍会停止扫描。
 * Python SDK 的 `wrap_openai` 跟踪 OpenAI 代理 API 会话，在 LangSmith 运行时捕获模型调用、工具调用和子代理。会话轮流被分组到一个线程中，并嵌套在父级 `@traceable` 下运行（如果存在）。
 * Worker 心跳存储在 PostgreSQL 中，防止 Redis 重新启动时错误地将活动运行标记为不健康并重新排队。这可以避免重复执行和级联故障。
@@ -1313,7 +1758,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 通过拖动跟踪和运行表标题所做的列顺序更改在重新加载后仍然存在，并与通过**列**菜单所做的更改保持同步。
 * 恢复最近运行的过滤器会将光标置于查询末尾，因此后续键入会追加而不是预先添加文本。当线程结果加载或更改时，运行详细信息搜索栏也会保持稳定。* 自托管部署使用的网络和 Brotli 压缩依赖项包括安全漏洞补丁。某些代理服务器映像依赖项仍需要上游更新，因此漏洞扫描可能会继续报告结果。
 * 实验表和比较视图中的扩展输出差异在自动刷新期间保持完整，而不是恢复为截断的预览。刷新也不再导致差异视图跳转或展开按钮闪烁。
-* Python、JavaScript 和 Java SDK 从配置文件的 `api_key_env` 字段指定的环境变量中解析 A​​PI 密钥。使用 `api_key_cmd` 的配置文件会收到使用 `api_key_env` 或 `LANGSMITH_API_KEY` 的指导，JavaScript 和 Java 会拒绝请求，而 Python 会发出警告并在没有密钥的情况下继续。
+* Python、JavaScript 和 Java SDK 从配置文件的 `api_key_env` 字段指定的环境变量解析 API 密钥。使用 `api_key_cmd` 的配置文件会收到使用 `api_key_env` 或 `LANGSMITH_API_KEY` 的指导，JavaScript 和 Java 会拒绝请求，而 Python 会发出警告并在没有密钥的情况下继续。
 * 检查点元数据排除内部配置字段和运行上下文的冗余副本，从而减少大型上下文运行的检查点存储增长。现有检查点行保持不变。
 * 使用 SQLite 存储，删除线程或助手也会删除其关联的 cron。创建引用丢失线程的 cron 会被拒绝。* 省略步骤的部署指标 API 请求使用按请求时间范围缩放的间隔，目标是每个系列大约 60 个点，最少为一分钟。这可以减少响应大小并防止远程查询出现 HTTP 502 错误，同时显式提供的间隔保持不变。
 * 问题扫描使用定点小数作为成本阈值，避免在过滤非常小的成本时出现查询错误和不必要的重试。
@@ -1323,7 +1768,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 在 SQLite 支持的部署上使用 `delete_threads=true` 删除助手会删除助手及其关联的线程，而不会崩溃。* 线程存储端点`GET /threads/{id}/storage`报告SQLite上的存储使用情况，而不是返回未实现的错误。
 * 当启用自定义路由身份验证或身份验证优先中间件排序时，代理服务器可以使用包含 FastAPI 的路由器成功启动。嵌套路由路径参数可用于身份验证和中间件。
 * 自定义仪表板对于查询后端允许列表之外的租户仍然可见。仅当全局配置并启用查询后端时，图表迁移才会运行。
-* 接受单个项目 ID 的 CLI 命令也接受 `--project NAME`，因此您可以按名称而不是 UUID 选择项目。当未指定项目时，需要项目的命令会回退到 `LANGSMITH_PROJECT`，除非从 `stdin` 读取请求。
+* 接受单个项目 ID 的 CLI 命令也接受 `--project NAME`，因此您可以按名称而不是 UUID 选择项目。当未指定项目时，需要项目的命令会回退到 `LANGSMITH_PROJECT`，从 `stdin` 读取请求时除外。
 * 部署会自动将 `LANGSMITH_ENDPOINT` 与 `LANGCHAIN_ENDPOINT` 一起设置，防止仅读取 `LANGSMITH_ENDPOINT` 的应用程序代码连接到错误的 LangSmith 实例。显式 `LANGSMITH_ENDPOINT` 或 `LANGSMITH_RUNS_ENDPOINTS` 设置继续优先。
 * `/v1/fleet/docs` 处的 API 参考正确加载，包括使用 `/api` 前缀的网关后面。* SCIM 用户删除和更新仅影响调用组织的登录方法，从而防止更改同一个人的登录方法或其他组织中的个人资料详细信息。
 * 新的只读 BigQuery 查询工具支持单语句 GoogleSQL 查询，包括 CTE、联接和子查询，同时在执行前拒绝写入、导出和多语句脚本。现有的 Google OAuth 和 IAM 访问控制仍然适用，并且查询结果限制不会限制查询成本。
@@ -1332,23 +1777,23 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 工具策略仅支持拒绝规则，策略对话框不再提供**允许**。使用 `PERMIT` 创建或替换策略的 API 请求会返回 HTTP 400，并且任何匹配的拒绝规则都会阻止访问，无论策略顺序如何。
 * 缺少徽标不再阻止发送入职、邀请和 SSO 验证电子邮件。* 在 Terraform 外部删除工作区后，Terraform 工作区成员资格资源不再因权限错误而失败。刷新会删除过时的成员资格状态，并且在确认工作区删除后删除会成功。
 * 更新、启动、停止或重新启动沙箱、共享其服务 URL 以及创建服务 URL 令牌需要您成为沙箱的创建者或拥有 `sandboxes:exec` 权限，符合在其中运行命令的要求。
-* 在 LangSmith 接受包含其选定主机的报告之前，新的沙箱运行时仍处于未准备状态，从而防止 Helm 安装和部署过早报告成功。从嵌入式运行时迁移到单独的集群时，请使用比默认五分钟长的 Helm `--timeout`，以允许之前的运行时注册过期。
+* 在 LangSmith 接受包含其选定主机的报告之前，新的沙箱运行时尚未准备就绪，从而防止 Helm 安装和部署过早报告成功。从嵌入式运行时迁移到单独的集群时，请使用比默认五分钟长的 Helm `--timeout`，以允许之前的运行时注册过期。
 * **添加反馈** 选择器优先考虑过去 30 天内项目中用于人工反馈的按键，并按字母顺序分组最近使用的按键和其他反馈。未应用的建议芯片不再出现在跟踪的**反馈**部分中，避免与已记录的反馈混淆。* 在线评估规则会停止重试查询结果超出接收大小限制的窗口，并将错误记录在规则日志中，而批量导出也会将此错误视为永久错误。暂时性规则失败的默认重试限制从 10 次尝试减少到​​ 5 次，减少了持续失败窗口带来的延迟，但在长时间中断期间会更快地跳过受影响的评估。
 * 沙箱 AWS 代理角色支持在沙箱创建时设置的无法更改的会话标签，允许 IAM 策略按用户或线程确定 S3 访问范围，而无需为每次挂载增加会话策略。使用会话标签的角色必须在其信任策略中允许`sts:TagSession`。
 * 新的Anthropic和Anthropic兼容模型配置默认为最大8,192个输出令牌，而不是1,024个。现有保存的配置和明确设置的令牌限制保持不变。
-* 当不存在显式图形选择器时，单图部署的验证重播会回退到部署的图形 ID，从而防止出现阻止预览部署重放的 `graph_identity_missing` 错误。* 当您从简短差异预览切换到完整输出时，实验比较不再崩溃。如果编辑器遇到错误，只读代码显示将回退为纯文本。
+* 当不存在显式图形选择器时，单图形部署的验证重播会回退到部署的图形 ID，从而防止出现阻止预览部署重放的 `graph_identity_missing` 错误。* 当您从简短差异预览切换到完整输出时，实验比较不再崩溃。如果编辑器遇到错误，只读代码显示将回退为纯文本。
 * 由于计时问题，在 SQLite 支持的运行时中新创建的运行不再等待下一次队列轮询。
 * 评估者页面和项目**评估者**选项卡上的评估者表显示组织的默认每周支出限额以及适用该限制时的支出百分比，而不是显示“N/A”或破折号。
 * Python和TypeScript SDK为现有v1端点提供`sessions.create()`和`sessions.update()`方法，返回完整的`TracerSession`资源，包括时间戳和统计信息。
 * 调用者取消的代理 API 请求返回 HTTP 499，而不是内部服务器错误 (500)。请求超时继续返回服务器错误。
-* 当启用审核日志记录时，通过 v1 API 创建跟踪项目会产生审核事件。更新审核日志使用者以接受新的 `create_tracer_session` 操作值。* 模型定价详细信息按上下文长度和服务级别显示费率，以及内置定价和用户定义定价的说明。编辑或克隆上下文分层定价条目会在保存时保留其令牌阈值。
+* 当启用审核日志记录时，通过 v1 API 创建跟踪项目会产生审核事件。更新审核日志使用者以接受新的 `create_tracer_session` 操作值。* 模型定价详细信息按上下文长度和服务等级显示费率，以及内置定价和用户定义定价的说明。编辑或克隆上下文分层定价条目会在保存时保留其令牌阈值。
 * 新的内部端点`POST /v1/trajectories/query`返回项目的分页线程和跟踪轨迹，具有可选的过滤、选定的聚合字段和存储的消息。
 * Polly在回答问题时可以搜索和阅读官方文档，无需单独部署文档助手。文档查找支持分节阅读长页并明确报告不完整或失败的结果。
 * 当您选择共享路径的失败运行、祖先或成功同级时，跟踪树中的错误路径连接器保持红色。仅成功的片段保留蓝色选择突出显示。
 * 自动化规则强制执行服务器端获取字节限制，并在时间窗口超过限制时可靠地恢复处理，从而防止多次跳过或处理运行或线程。* 代理服务器映像和用户图依赖项支持 redis-py 8.x，消除了先前阻止这些版本的构建限制。 Redis 连接保留其现有的超时和协议行为。
 * 当您在打开 **聊天** 面板之前保存密钥时，Polly 不再错误地要求 API 密钥或阻止消息。
 * MCP 工具调用使用调用者的 IP 地址进行组织 IP 白名单检查，允许来自批准的 IP 的调用，而不是错误地拒绝它们。 MCP 初始化和工具列表还强制执行组织的 IP 允许列表。
-* 提示 Hub 目录端点将身份验证和授权错误返回为 `application/problem+json` 而不是纯文本，与其他错误响应相匹配。 API 规范也反映了这种列出目录和提交目录更改的错误格式。
+* 提示集线器目录端点将身份验证和授权错误返回为 `application/problem+json` 而不是纯文本，与其他错误响应相匹配。 API 规范也反映了这种列出目录和提交目录更改的错误格式。
 * Polly 可以发现您可用的工具网关套件，并在构建自定义应用程序时读取其工具的输入模式，从而使其能够生成对这些工具的调用。它还标识需要您连接凭据的源。* 沙箱列表和状态检查强制执行编辑凭证范围，防止泄露范围外的沙箱及其运行配置。一般沙箱创建会针对应用程序和沙箱范围的编辑凭据返回 HTTP 403，而单独授权的编辑沙箱配置保持不变。
 * 批量沙箱删除尊重调用者的编辑范围，匹配单沙箱删除。该范围之外的沙箱将被跳过，因为“未找到沙箱”，而允许的沙箱仍会被删除。
 * 日志记录失败不再导致其他成功的操作（例如组织创建）返回服务器错误。
@@ -1356,19 +1801,19 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 提交列表 API 支持使用 `page_size` 和 `cursor` 参数以及 `next_cursor` 响应字段进行基于游标的分页，并为共享时间戳的提交提供稳定的排序。现有的 `limit`/`offset` 分页仍然受支持，但将其与 `cursor` 组合或提供无效游标会返回 HTTP 400。* 在 Go 和 JavaScript SDK 中进行提示删除，并且 CLI 接受空的 `204 No Content` 响应而不会失败。
 * `GET /api/v1/repos`端点通过可选的`page_size`和`cursor`参数支持光标分页，返回下一页的`next_cursor`或最后一页的`null`。现有的 `limit`/`offset` 分页仍然受支持，但游标必须与请求的排序匹配，并且不能与非零 `offset` 组合。
 
-**下载 Helm 图表：** [⟦T783⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.54/langsmith-0.18.0-rc.54.tgz)
+**下载 Helm 图表：** [⟦T991⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.54/langsmith-0.18.0-rc.54.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T784⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T992⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.4/langsmith-sandbox-0.18.0-rc.4.tgz)
 
 **2026-11-01**
 
 ## langsmith-0.17.36
 
-**LangSmith版本：** `0.17.63`
+**LangSmith 版本：** `0.17.63`
 
 * 具有 `role_arn` 的 AWS 代理规则接受 LangSmith 在承担角色时传递的 `session_tags`，让一个角色的策略作用于`${aws:PrincipalTag/<key>}` 的每个沙箱。在角色的信任策略中允许`sts:TagSession`。
 
-**下载 Helm 图表：** [⟦T790⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.36/langsmith-0.17.36.tgz)
+**下载 Helm 图表：** [⟦T998⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.36/langsmith-0.17.36.tgz)
 
 **2026-10-31**
 
@@ -1378,40 +1823,40 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.50 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.50](#langsmith-0-18-0-rc-50)发行说明。
 
-**下载 Helm 图表：** [⟦T792⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.53/langsmith-0.18.0-rc.53.tgz)
+**下载 Helm 图表：** [⟦T1000⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.53/langsmith-0.18.0-rc.53.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T793⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.3/langsmith-sandbox-0.18.0-rc.3.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T1001⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.3/langsmith-sandbox-0.18.0-rc.3.tgz)
 
 **2026-10-30**
 
 ## langsmith-0.18.0-rc.52
 
-**LangSmith版本：** `0.18.19rc1`* 此版本打包了与 langsmith-0.18.0-rc.50 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.50](#langsmith-0-18-0-rc-50)发行说明。
+**LangSmith 版本：** `0.18.19rc1`* 此版本打包了与 langsmith-0.18.0-rc.50 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.50](#langsmith-0-18-0-rc-50)发行说明。
 
-**下载 Helm 图表：** [⟦T795⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.52/langsmith-0.18.0-rc.52.tgz)
+**下载 Helm 图表：** [⟦T1003⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.52/langsmith-0.18.0-rc.52.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T796⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.3/langsmith-sandbox-0.18.0-rc.3.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T1004⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.3/langsmith-sandbox-0.18.0-rc.3.tgz)
 
 **2026-10-30**
 
 ## langsmith-0.17.35
 
-**LangSmith版本：** `0.17.62`
+**LangSmith 版本：** `0.17.62`
 
 * 工作区管理员可以创建计算机环境并通过 Fleet API 访问配置文件。在环境中创建的代理在应用了这些配置文件的计算机上运行。
 
-**下载 Helm 图表：** [⟦T798⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.35/langsmith-0.17.35.tgz)
+**下载 Helm 图表：** [⟦T1006⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.35/langsmith-0.17.35.tgz)
 
 **2026-10-29**
 
 ## langsmith-0.17.34
 
-**LangSmith版本：** `0.17.61`
+**LangSmith 版本：** `0.17.61`
 
 * Agent Builder 使用保存的模型 OAuth 凭据进行聊天、子代理和线程标题。 OAuth 模型保留辅助秘密要求并从瞬时令牌刷新失败中恢复。
 * 当加载时间过长时，运行、跟踪和线程页面会显示请求超时消息，而不是报告服务不可用。
 
-**下载 Helm 图表：** [⟦T800⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.34/langsmith-0.17.34.tgz)
+**下载 Helm 图表：** [⟦T1008⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.34/langsmith-0.17.34.tgz)
 
 **2026-10-29**
 
@@ -1419,18 +1864,18 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith 版本：** `0.18.19rc1`* 此版本打包了与 langsmith-0.18.0-rc.50 相同的 LangSmith 应用程序版本。有关应用程序更改，请参阅下面的[langsmith-0.18.0-rc.50](#langsmith-0-18-0-rc-50)发行说明。
 * [Sandboxes](/langsmith/enable-self-hosted-sandboxes)可以在单独的集群中运行。将 `sandboxes.external.enabled` 设置为 `true` 并使用与此版本具有相同 appVersion 的 `langsmith-sandbox` 图表安装运行时。要通过运行时的主机入口路由控制平面调用，请将 `sandboxes.external.hostIngressEndpoint` 设置为 `https://` 原点。
-* 沙盒可以使用专用的服务身份验证密钥，通过 `sandboxes.serviceAuth.secret` 或 `sandboxes.serviceAuth.secretKey` 设置，并使用 `previousSecret` 和 `previousSecretKey` 值进行轮换。外部运行时需要不同于`config.apiKeySalt`的专用秘密。
-* `sandboxes.clusterName` 设置沙箱运行时集群的名称。在安装时选择它，因为重命名它会隐藏每个现有的沙箱、快照和主机记录。
+* 沙箱可以使用专用的服务身份验证密钥，通过 `sandboxes.serviceAuth.secret` 或 `sandboxes.serviceAuth.secretKey` 设置，并使用 `previousSecret` 和 `previousSecretKey` 值进行轮换。外部运行时需要不同于`config.apiKeySalt`的专用秘密。
+* `sandboxes.clusterName` 设置沙盒运行时集群的名称。在安装时选择它，因为重命名它会隐藏每个现有的沙箱、快照和主机记录。
 
-**下载 Helm 图表：** [⟦T813⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.51/langsmith-0.18.0-rc.51.tgz)
+**下载 Helm 图表：** [⟦T1021⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.51/langsmith-0.18.0-rc.51.tgz)
 
-**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T814⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.2/langsmith-sandbox-0.18.0-rc.2.tgz)
+**沙箱运行时间图表，针对单独集群中的沙箱：** [⟦T1022⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.0-rc.2/langsmith-sandbox-0.18.0-rc.2.tgz)
 
 **2026-10-29**
 
 ## langsmith-0.18.0-rc.50
 
-**LangSmith版本：**`0.18.19rc1`
+**LangSmith 版本：** `0.18.19rc1`
 
 * 网关使用报告显示输入和输出令牌计数以及成本，从而更轻松地协调使用情况与跟踪项目。* 工作区选择器在搜索结果下方提供带标签、可通过键盘选择的创建操作，并预先填充搜索文本作为工作区名称。没有匹配工作区的侧边栏搜索显示“未找到工作区”。
 
@@ -1438,9 +1883,9 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 使用协议修订版 `2026-07-28` 的 MCP 客户端接收声明响应模式的图形中断的类型化表单，并且图形将 MCP 工具的表单和安全 URL 提示转发给兼容的客户端。不具备所需表单或 URL 功能的客户端会收到明显的错误。
 
-* `POST /api/v1/runs/group` 端点已弃用，日落日期为 2027 年 1 月 31 日，并返回弃用和迁移标头，而不更改其行为。将呼叫者迁移到`POST /api/v2/threads/query`。
+* `POST /api/v1/runs/group` 端点已弃用，日落日期为 2027 年 1 月 31 日，并返回弃用和迁移标头，而不更改其行为。将调用者迁移到`POST /api/v2/threads/query`。
 
-* Windows 上的并发 LangSmith ​​CLI 命令可靠地刷新 OAuth 令牌，避免超时和不必要的登录提示。当另一个命令打开配置文件时，也会重试保存刷新的令牌。* 当客户端停止读取时（包括启用加密或自定义 HTTP 中间件时），运行和线程事件流会在 120 秒后释放资源。通过加密或自定义 HTTP 中间件，连接可以保持打开状态，直到客户端断开连接。
+* Windows 上的并发 LangSmith CLI 命令可靠地刷新 OAuth 令牌，避免超时和不必要的登录提示。当另一个命令打开配置文件时，也会重试保存刷新的令牌。* 当客户端停止读取时（包括启用加密或自定义 HTTP 中间件时），运行和线程事件流会在 120 秒后释放资源。通过加密或自定义 HTTP 中间件，连接可以保持打开状态，直到客户端断开连接。
 
 * 问题证据标识支持每个链接跟踪的反馈键，从跟踪中的任何范围读取其当前反馈，并在重新链接跟踪时替换引用的键。引擎问题详细信息显示每个问题的引用反馈键和跟踪计数，以及最新引用跟踪的链接。
 
@@ -1454,19 +1899,19 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 滚动升级保留了与读取代理存档时间戳的旧应用程序进程的兼容性。迁移会保留现有时间戳并恢复之前删除的列，但无法恢复已删除的时间戳。* 在以前使用事件流端点的线程上运行，遵循其请求的流模式，而不是继承事件流格式。 Studio Graph 模式和流客户端接收调试事件和预期的消息格式。
 
-* `bulk-delete` 和 `delete-all` 等 CLI 命令在删除前要求确认，`online-evaluators bulk-delete` 支持删除具有重复 `--evaluator-id` 选项的多个在线评估器。 Pass `--yes` to skip confirmation for `online-evaluators bulk-delete`.
+* `bulk-delete` 和 `delete-all` 等 CLI 命令在删除前要求确认，`online-evaluators bulk-delete` 支持删除具有重复 `--evaluator-id` 选项的多个在线评估器。通过`--yes`跳过`online-evaluators bulk-delete`的确认。
 
 * 当响应超过大小限制时，见解分析会以较小的批次重试跟踪检索，从而防止因响应过大而失败。
 
 * JavaScript 评估支持使用 `uploadRuns` 谓词选择性运行上传，同时在本地保留所有结果并将其包含在摘要评估中。将 `uploadRuns` 设置为 `false` 在本地运行评估，无需创建项目或上传跟踪或反馈。
 
-* 您可以在 **配置评估器** 选择器和“评估器入门”库中按名称、描述、评估器类型或类别搜索评估器模板。 Searches with multiple terms show templates that match every term.* `langsmith-backend`镜像将传递依赖`dnspython`从2.8.0升级到2.9.0以解析[CVE-2026-114605](https://nvd.nist.gov/vuln/detail/CVE-2026-114605)（CVSS 7.5 High，CWE-674），其[upstream fix](https://github.com/rthalley/dnspython/releases/tag/v2.9.0)防止`dns.name.from_wire_parser`中攻击者控制的DNS压缩指针链导致CPU耗尽或拒绝通过恶意 DNS 有线格式消息来破坏服务。该依赖项通过 `langchainplus` > `pydantic[email]` > `email-validator` > `dnspython` 到达，不存在于 `langsmith-insights-engine` 和所有直接工作区依赖项中，并且在根 `[tool.uv]` `constraint-dependencies` 中受到 `dnspython>=2.9.0` 的约束，因为`email-validator` 2.3.0 已经允许`>=2.0.0`，`uv lock --upgrade-package dnspython` 使用 uv 0.13.4 仅更改 `uv.lock` 中的`dnspython`，并保持锁定`revision` 不变。
+* 您可以在 **配置评估器** 选择器和“评估器入门”库中按名称、描述、评估器类型或类别搜索评估器模板。使用多个术语的搜索会显示与每个术语匹配的模板。* `langsmith-backend`镜像将传递依赖`dnspython`从2.8.0升级到2.9.0以解析[CVE-2026-114605](https://nvd.nist.gov/vuln/detail/CVE-2026-114605)（CVSS 7.5 High，CWE-674），其[upstream fix](https://github.com/rthalley/dnspython/releases/tag/v2.9.0)防止`dns.name.from_wire_parser`中攻击者控制的DNS压缩指针链导致CPU耗尽或通过恶意 DNS 有线格式消息拒绝服务。该依赖项通过 `langchainplus` > `pydantic[email]` > `email-validator` > `dnspython` 到达，`langsmith-insights-engine` 和所有直接工作区依赖项中不存在，并且受根 `[tool.uv]` 中的 `dnspython>=2.9.0` 约束`constraint-dependencies` 因为 `email-validator` 2.3.0 已经允许 `>=2.0.0`，而`uv lock --upgrade-package dnspython` 使用 uv 0.13.4 仅更改 `uv.lock` 中的`dnspython` 并保持锁定`revision` 不变。
 
 * 未识别出匹配的线性票证，因为线性 CLI 在此会话中不可用。
 
 * 托管工具强制执行集成管理、配置文件管理和运行时凭据使用的单独权限，同时保留旧的工作区管理器和部署运行时访问权限。在将更新后的 UI 暴露给仅依赖于精细权限的角色之前，请完成后端升级。* 当检查点没有写入时，问题验证重放会保留其他检查点状态，例如待办事项和摘要，从而避免格式错误的历史记录错误。
 
-* JavaScript OpenAI 代理和 Vercel AI SDK 跟踪集成接受根运行和子运行的代理地址，Python OpenAI、Anthropic 和 Gemini 跟踪包装器在 `tracing_extra` 中识别它，不会出现类型检查错误，Python Claude Agent SDK、Google ADK（包括实时）、OpenAI Agents SDK、OpenAI Realtime 和 Gemini Live 集成接受它作为对代理环境而不是项目的根跟踪。 JavaScript 集成和列出的 Python SDK 集成拒绝与项目名称组合的地址，并且创建跟踪的 Python 会话时提供的显式目标将覆盖配置的目标。
+* JavaScript OpenAI 代理和 Vercel AI SDK 跟踪集成接受根运行和子运行的代理地址，Python OpenAI、Anthropic 和 Gemini 跟踪包装器在 `tracing_extra` 中识别它，没有类型检查错误，Python Claude Agent SDK、Google ADK（包括实时）、OpenAI Agents SDK、OpenAI Realtime 和 Gemini Live 集成接受它作为代理环境而不是项目的根跟踪。 JavaScript 集成和列出的 Python SDK 集成拒绝与项目名称组合的地址，并且创建跟踪的 Python 会话时提供的显式目标将覆盖配置的目标。
 
 * 使用协议修订版 `2026-07-28` 的 MCP 客户端可以批准、拒绝、应答或编辑由 LangChain 的人机交互中间件暂停的工具调用，而不会收到一般错误。 Python 和 JavaScript 代理支持批量审核和每次调用批准，无效的每次调用编辑会返回可纠正的错误。* 仪表板反馈和元数据搜索字段适合狭窄的容器，无需裁剪。
 
@@ -1476,7 +1921,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 通过 `redis.external.connectionUrl` 从 `rediss://` URL 方案派生 TLS 的 Redis 集群连接，与独立 Redis 行为相匹配。 `redis.external.cluster.tlsEnabled` 仅适用于`redis.external.cluster.nodeUris`。
 
-* 您可以使用 `azure/<resource>/<deployment>` 作为模型并使用 `AZURE_FOUNDRY_API_KEY_<RESOURCE>` 中特定于资源的 API 密钥来定位工作区中的多个 Azure 资源，资源名称大写，连字符替换为下划线。现有的 `azure/<deployment>` 请求继续使用默认资源和凭据。
+* 您可以使用 `azure/<resource>/<deployment>` 作为模型并使用 `AZURE_FOUNDRY_API_KEY_<RESOURCE>` 中特定于资源的 API 密钥来定位工作区中的多个 Azure 资源，资源名称大写，连字符替换为下划线。现有 `azure/<deployment>` 请求继续使用默认资源和凭据。
 
 * v1 项目创建、upsert 和 `PATCH` 端点返回完整的项目表示，与默认的 `GET` 响应相匹配，并包括具有现有活动的项目的 `last_run_start_time`。响应字段是附加的，但从更新的 OpenAPI 架构独立重新生成的客户端可能需要源更新。* Playwright 浏览器驱动程序和其他子进程从 LangSmith 部署中的后台工作线程启动，而不会崩溃。
 
@@ -1486,11 +1931,11 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 您可以使用 `--id` 指定工作区，从 CLI 检索、更新和删除工作区。删除保留其确认提示。
 
-* 工作区范围的服务密钥在创建或编辑时支持组织查看器（默认）或受限组织角色，而无需获得对其他工作区的访问权限。新创建的工作区范围的密钥无法创建替换服务密钥，而现有密钥保持不变。* 运行列表（包括分页结果）显示子树令牌和成本总计以及后端支持时的最早的第一个令牌时间戳。 API 客户端可以选择在 `POST /api/v2/runs/query` 上使用 `include_subtree_usage`，同时忽略它会保留现有行为。
+* 工作区范围的服务密钥在创建或编辑时支持组织查看器（默认）或受限组织角色，而无需获得对其他工作区的访问权限。新创建的工作区范围的密钥无法创建替换服务密钥，而现有密钥保持不变。* 运行列表（包括分页结果）显示子树令牌和成本总计以及后端支持时的最早的第一个令牌时间戳。 API 客户端可以在 `POST /api/v2/runs/query` 上选择使用 `include_subtree_usage`，同时忽略它会保留现有行为。
 
 * 编码代理结果通过自托管安装上的共享 GitHub 应用程序接收拉取请求和安装事件。事件在后台转发，不会延迟原始 Webhook 响应或使其失败。
 
-* 自托管安装可以通过设置 `ENGINE_GATEWAY_AUTH=llm_auth_proxy` 使用短期 LLM 身份验证代理令牌（而不是静态 API 密钥）对模型网关进行身份验证。此模式需要显式`GO_ENDPOINT`，并且不能与`ENGINE_GATEWAY_API_KEY_FILE`组合。
+* 自托管安装可以通过设置 `ENGINE_GATEWAY_AUTH=llm_auth_proxy` 使用短期 LLM 身份验证代理令牌（而不是静态 API 密钥）对模型网关进行身份验证。此模式需要显式 `GO_ENDPOINT` 并且不能与 `ENGINE_GATEWAY_API_KEY_FILE` 组合。
 
 * 当未提供明确的请求值时，模型请求使用保存的最大令牌和推理工作默认值，包括后备模型。显式请求值优先于已保存的设置，而已保存的设置又优先于内置默认值。* Go、Java、JavaScript 和 Python SDK 支持 v2 运行、跟踪和线程查询的服务器发送事件，而无需更改现有的非流方法。 `langsmith` CLI 通过 `runs streaming query-v2`、`threads streaming query` 和 `traces streaming query` 支持这些查询，包括使用 `--ai-search` 进行 AI 驱动的搜索。
 
@@ -1504,7 +1949,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 新的在线评估器默认使用“仅顶级跟踪”过滤器，因此**示例数据**预览和**测试**使用完整跟踪而不是内部步骤。现有保存的评估器保持不变。
 
-* 提示 Webhook 有效负载使用 RFC 3339 时间戳以及 UTC 时区指示器（`created_at`），防止需要时区感知时间戳的接收器中解析失败。所有提示 Webhook 事件均使用秒级精度，不带小数秒。
+* 提示 Webhook 有效负载使用 RFC 3339 时间戳和 UTC 时区指示器（`created_at`），防止需要时区感知时间戳的接收器中解析失败。所有提示 Webhook 事件均使用秒级精度，不带小数秒。
 
 * 当没有进度显示时，Slack 代理会话可避免额外的“思考”回复。在工具调用正确流之前回复到达的文本，而不会跳过或重复文本。* 在编辑器中重新打开已部署的自定义应用程序将恢复已部署的版本并放弃共享工作区中未部署的编辑，包括其他用户的编辑。这适用于新创建的编辑沙箱，而现有沙箱保留以前的行为，直到替换和从未部署的草稿保持不变。
 
@@ -1544,7 +1989,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 沙箱运行时强制每个集群名称使用一个活动运行时，以防止竞争运行时错误地将主机标记为已消失并停止其沙箱。冲突的运行时会收到 HTTP 409，并且将运行时移动到另一个命名空间或集群可能需要在前一个运行时停止报告后等待最多六分钟。
 
-* 使用基本身份验证的自托管安装可以配置 LLM 身份验证代理，包括启用它并设置其 JWT 受众和允许的 URL，而不会收到 400 错误。现有的许可、权利和受众验证要求仍然适用。* 当沙箱运行时间落后LangSmith超过 72 小时、运行较新版本超过 30 分钟或停止报告时，组织管理员和操作员会看到警告横幅。该横幅提供有关升级或检查哪个组件的指导，而无需强制执行版本对齐。
+* 使用基本身份验证的自托管安装可以配置 LLM 身份验证代理，包括启用它并设置其 JWT 受众和允许的 URL，而不会收到 400 错误。现有的许可、权利和受众验证要求仍然适用。* 当沙盒运行时间落后LangSmith超过 72 小时、运行较新版本超过 30 分钟或停止报告时，组织管理员和操作员会看到警告横幅。该横幅提供有关升级或检查哪个组件的指导，而无需强制执行版本对齐。
 
 * 当您离开搜索栏时，会保存最近的过滤器搜索，因此即使您快速离开搜索栏，新应用的搜索也会保留在最近的历史记录中。
 
@@ -1566,15 +2011,15 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * LangSmith 的 MCP 服务器将空可选参数视为省略，防止查询运行或推送提示时出现错误参数冲突。空游标从第一页开始，而空过滤器则从查询中排除。
 
-* 在可视化或 JSON 模式下创建访问策略时，您可以选择多个角色，并从策略详细信息中附加或删除角色。分配的角色提供只读基本权限预览，包括没有策略管理权限的用户。* `events` 流模式忽略标记为 `nostream` 的运行事件，包括其子运行，因此标记的模型调用不会通过此模式公开令牌。 JavaScript图也支持`langsmith:nostream`，而其他流模式保持不变。
+* 在可视化或 JSON 模式下创建访问策略时，您可以选择多个角色，并从策略详细信息中附加或删除角色。分配的角色提供只读基本权限预览，包括没有策略管理权限的用户。* `events` 流模式忽略标记为 `nostream` 的运行事件，包括其子运行，因此标记模型调用不会通过此模式公开令牌。 JavaScript 图表还支持`langsmith:nostream`，而其他流模式保持不变。
 
 * 注释队列 API 接受评分细则项目的 `required_if` 和 `visible_if` 条件，规则仅限于引用评分细则中较早的项目。 API 存储并验证这些条件，但不强制执行条件要求或可见性。
 
 * 注释队列侧边栏行同时显示运行名称、输入预览和短 ID，使具有相同名称的项目更容易区分。悬停可显示完整的 ID 和详细信息，键盘导航使焦点与所选行保持一致。
 
-* BYOC 数据平面需要显式本地引擎注册，而不是从LangSmith 云继承注册。升级时，取消设置的注册默认为关闭，并且需要明确选择加入，而现有的显式开/关选择保持不变。
+* BYOC 数据平面需要显式本地引擎注册，而不是从LangSmith 云继承注册。升级时，取消设置注册默认为关闭，并且需要明确选择加入，而现有的明确开/关选择保持不变。
 
-* CLI 命令`runs list`、`run list` 和`run export` 支持大于 1,000 的 `--limit` 值，不会出现页面大小错误，自动获取附加页面直至请求的限制。* 没有任何。使用[Claude Code](https://claude.com/claude-code)生成。
+* CLI 命令`runs list`、`run list` 和`run export` 支持大于 1,000 的 `--limit` 值，不会出现页面大小错误，自动获取最多达到请求限制的附加页面。* 没有任何。使用[Claude Code](https://claude.com/claude-code)生成。
 
 * 当原始运行请求具有等效的 `runs list`、`traces list` 或 `runs get` 命令时，`langsmith api` 命令将提示打印到 `stderr`。标准输出保持不变。
 
@@ -1582,17 +2027,17 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-114605。
 
-**下载 Helm 图表：** [⟦T913⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.50/langsmith-0.18.0-rc.50.tgz)
+**下载 Helm 图表：** [⟦T1121⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.50/langsmith-0.18.0-rc.50.tgz)
 
 **2026-10-29**
 
 ## langsmith-0.18.0-rc.49
 
-**LangSmith版本：** `0.18.17rc1`
+**LangSmith 版本：** `0.18.17rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.45 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.45](#langsmith-0-18-0-rc-45)发行说明。
 
-**下载 Helm 图表：** [⟦T915⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.49/langsmith-0.18.0-rc.49.tgz)
+**下载 Helm 图表：** [⟦T1123⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.49/langsmith-0.18.0-rc.49.tgz)
 
 **2026-10-29**
 
@@ -1602,15 +2047,15 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本包含与 langsmith-0.17.31 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.31](#langsmith-0-17-31)发行说明。
 
-**下载 Helm 图表：** [⟦T917⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.33/langsmith-0.17.33.tgz)
+**下载 Helm 图表：** [⟦T1125⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.33/langsmith-0.17.33.tgz)
 
 **2026-10-29**
 
 ## langsmith-0.18.0-rc.48
 
-**LangSmith版本：** `0.18.17rc1`* 此版本打包了与 langsmith-0.18.0-rc.45 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.45](#langsmith-0-18-0-rc-45)发行说明。
+**LangSmith 版本：** `0.18.17rc1`* 此版本包含与 langsmith-0.18.0-rc.45 相同的LangSmith应用程序版本。请参阅下面的[langsmith-0.18.0-rc.45](#langsmith-0-18-0-rc-45)发行说明。
 
-**下载 Helm 图表：** [⟦T919⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.48/langsmith-0.18.0-rc.48.tgz)
+**下载 Helm 图表：** [⟦T1127⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.48/langsmith-0.18.0-rc.48.tgz)
 
 **2026-10-29**
 
@@ -1620,18 +2065,18 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本包含与 langsmith-0.17.31 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.31](#langsmith-0-17-31)发行说明。
 
-**下载 Helm 图表：** [⟦T921⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.32/langsmith-0.17.32.tgz)
+**下载 Helm 图表：** [⟦T1129⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.32/langsmith-0.17.32.tgz)
 
 **2026-10-28**
 
 ## langsmith-0.17.31
 
-**LangSmith版本：** `0.17.59`
+**LangSmith版本：**`0.17.59`
 
 * LLM 网关可以使用 Entra ID 服务主体（而不是 API 密钥）调用 Azure AI Foundry，而具有 `AZURE_FOUNDRY_API_KEY` 的工作区继续使用该密钥。将 `AZURE_TENANT_ID`、`AZURE_CLIENT_ID` 和 `AZURE_CLIENT_SECRET` 添加到工作区机密以使用服务主体。
 * 运行列表显示父级和中间运行（包括其后代）的令牌使用情况和成本总计。第一个令牌计时使用每次运行的子树中最早观察到的时间戳。
 
-**下载 Helm 图表：** [⟦T927⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.31/langsmith-0.17.31.tgz)
+**下载 Helm 图表：** [⟦T1135⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.31/langsmith-0.17.31.tgz)
 
 **2026-10-28**
 
@@ -1639,17 +2084,17 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith版本：**`0.18.17rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.45 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.45](#langsmith-0-18-0-rc-45)发行说明。
+* 此版本包含与 langsmith-0.18.0-rc.45 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.45](#langsmith-0-18-0-rc-45)发行说明。
 
-**下载 Helm 图表：** [⟦T929⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.47/langsmith-0.18.0-rc.47.tgz)
+**下载 Helm 图表：** [⟦T1137⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.47/langsmith-0.18.0-rc.47.tgz)
 
 **2026-10-27**## langsmith-0.17.30
 
-**LangSmith版本：** `0.17.58`
+**LangSmith 版本：** `0.17.58`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T931⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.30/langsmith-0.17.30.tgz)
+**下载 Helm 图表：** [⟦T1139⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.30/langsmith-0.17.30.tgz)
 
 **2026-10-27**
 
@@ -1659,7 +2104,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.45 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.45](#langsmith-0-18-0-rc-45)发行说明。
 
-**下载 Helm 图表：** [⟦T933⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.46/langsmith-0.18.0-rc.46.tgz)
+**下载 Helm 图表：** [⟦T1141⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.46/langsmith-0.18.0-rc.46.tgz)
 
 **2026-10-27**
 
@@ -1669,29 +2114,29 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本包含与 langsmith-0.17.27 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.27](#langsmith-0-17-27)发行说明。
 
-**下载 Helm 图表：** [⟦T935⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.29/langsmith-0.17.29.tgz)
+**下载 Helm 图表：** [⟦T1143⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.29/langsmith-0.17.29.tgz)
 
 **2026-10-27**
 
 ## langsmith-0.17.28
 
-**LangSmith版本：**`0.17.57`
+**LangSmith版本：** `0.17.57`
 
-* 此版本包含与 langsmith-0.17.27 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.27](#langsmith-0-17-27)发行说明。
+* 此版本打包了与 langsmith-0.17.27 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.27](#langsmith-0-17-27)发行说明。
 
-**下载 Helm 图表：** [⟦T937⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.28/langsmith-0.17.28.tgz)
+**下载 Helm 图表：** [⟦T1145⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.28/langsmith-0.17.28.tgz)
 
 **2026-10-27**
 
 ## langsmith-0.17.27
 
-**LangSmith版本：** `0.17.57`
+**LangSmith版本：**`0.17.57`
 
 * 内部改进和维护更新
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-114605。
 
-**下载 Helm 图表：** [⟦T939⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.27/langsmith-0.17.27.tgz)
+**下载 Helm 图表：** [⟦T1147⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.27/langsmith-0.17.27.tgz)
 
 **2026-10-26**
 
@@ -1699,13 +2144,13 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith 版本：** `0.17.56`
 
-* 内部改进和维护更新**下载 Helm 图表：** [⟦T941⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.26/langsmith-0.17.26.tgz)
+* 内部改进和维护更新**下载 Helm 图表：** [⟦T1149⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.26/langsmith-0.17.26.tgz)
 
 **2026-10-26**
 
 ## langsmith-0.18.0-rc.45
 
-**LangSmith 版本：** `0.18.17rc1`
+**LangSmith版本：** `0.18.17rc1`
 
 * Python SDK 在刷新返回之前完成发送缓冲运行，从而防止进程随后立即退出时丢失跟踪。无论有没有压缩，这都适用。
 
@@ -1743,7 +2188,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 您可以通过`langsmith settings list`查看当前工作空间的ID、显示名称和句柄，或者通过`--workspace`选择工作空间。
 
-* 您可以使用带有 `langsmith public runs retrieve` 和 `langsmith public runs query` 的共享令牌检索和查询公开共享的运行。尽管这些端点不需要身份验证，CLI 仍然需要 API 密钥或登录名。
+* 您可以使用带有 `langsmith public runs retrieve` 和 `langsmith public runs query` 的共享令牌来检索和查询公开共享的运行。尽管这些端点不需要身份验证，CLI 仍然需要 API 密钥或登录名。
 
 * 您可以使用`langsmith projects update`、`resolve`和`dashboard`更新和解决项目并打开其仪表板。 CLI 还支持更新和删除项目见解、检索其运行以及创建见解配置。
 
@@ -1755,21 +2200,21 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 您可以使用 Java SDK 创建外部代理，而无需显式指定代理类型。* CLI 支持检索、更新和删除运行反馈、创建反馈令牌、使用令牌提交反馈以及删除反馈配置，并且不再支持已弃用的 `langsmith feedback "<note>"` 别名。请使用 `langsmith report` 代替。
 
-* `langsmith` CLI 支持检索、更新、删除和填充注释队列、管理队列项目以及检查其状态、计数和位置，但不支持创建或列出队列。使用`langsmith annotation-queues retrieve-queues --run-id`查找队列ID。
+* `langsmith` CLI 支持检索、更新、删除和填充注释队列、管理队列项以及检查其状态、计数和位置，但不支持创建或列出队列。使用 `langsmith annotation-queues retrieve-queues --run-id` 查找队列 ID。
 
 * 使用新导航体验创建的工作空间可以切换回经典体验。
 
 * 对 OpenAI 和 Anthropic 的自带密钥调用的跟踪包括经过编辑的提供商 API 密钥提示，可帮助您识别调用使用的密钥并将使用情况与提供商费用进行协调。
 
-* `langsmith sandboxes` CLI 支持注册表操作、测试版浏览器命令、服务 URL 共享、按名称查找快照和使用费用查询，测试版浏览器命令不支持删除浏览器和创建附件。专用命令支持使用 `sandboxes registries update --new-name` 进行注册表更新，并使用 `sandboxes browsers attachments create --window-name` 创建浏览器附件，其中 `--name` 标识现有注册表或浏览器。* 您可以使用`langsmith examples retrieve`、`update`、`retrieve-count`、`delete-all`、`langsmith examples bulk create`来检索和更新数据集示例、统计示例、删除所有示例以及批量创建示例。
+* `langsmith sandboxes` CLI 支持注册表操作、测试版浏览器命令、服务 URL 共享、按名称查找快照和使用费用查询，测试版浏览器命令不支持浏览器删除和附件创建。专用命令支持使用 `sandboxes registries update --new-name` 进行注册表更新，并使用 `sandboxes browsers attachments create --window-name` 创建浏览器附件，其中 `--name` 标识现有注册表或浏览器。* 您可以使用`langsmith examples retrieve`、`update`、`retrieve-count`、`delete-all`、`langsmith examples bulk create`来检索和更新数据集示例、统计示例、删除所有示例以及批量创建示例。
 
-* 您可以使用 `langsmith datasets update-tags` 标记按时间戳或现有标签选择的数据集版本，如果标签已存在则移动该标签。更新响应包含版本上的所有标签，而不是返回`null`。
+* 您可以使用 `langsmith datasets update-tags` 标记按时间戳或现有标签选择的数据集版本，如果标签已存在则移动该标签。更新响应包含版本上的所有标签，而不是返回 `null`。
 
 * Open SWE 的问题验证重放保留签名的运行上下文，允许存储库签出和经过身份验证的 GitHub 访问正常工作。
 
 * 您可以使用 `langsmith datasets clone` 将示例从一个数据集复制到另一个数据集。
 
-* 您可以隐藏和显示 Studio 的右侧交互/跟踪面板。它的隐藏状态在图形/聊天切换和页面重新加载时持续存在，并且显示它恢复其之前的宽度。* example-list API 支持 `exclude_default_fields=true` 仅返回显式选择的字段，没有默认字段或未选择的 `null` 占位符，包括带有 `select=id` 的仅 ID 响应。 Python SDK 的同步和异步 `list_examples` 方法公开类型化、记录的 `select` 和 `exclude_default_fields` 选项，而 JavaScript SDK 的 `listExamples` 支持 `select` 和 `excludeDefaultFields`，允许在不下载输入的情况下进行选定字段检索，而省略这些选项的请求保持不变。
+* 您可以隐藏和显示 Studio 的右侧交互/跟踪面板。它的隐藏状态在图形/聊天切换和页面重新加载时持续存在，并且显示它恢复其之前的宽度。* example-list API 支持 `exclude_default_fields=true` 仅返回显式选择的字段，没有默认字段或未选择的 `null` 占位符，包括带有 `select=id` 的仅 ID 响应。 Python SDK 的同步和异步 `list_examples` 方法公开类型化、记录的 `select` 和 `exclude_default_fields` 选项，而 JavaScript SDK 的 `listExamples` 支持 `select` 和 `excludeDefaultFields`，允许在保留省略这些选项的请求的情况下进行选定字段检索，而无需下载输入不变。
 
 * 新用户可以通过`langsmith auth signup`开始帐户注册，并在入职后完成CLI授权，而不是陷入“无法加载组织”的困境。
 
@@ -1787,7 +2232,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * API 密钥表等表格显示水平滚动条，使屏幕外的列和操作可以在较小的屏幕上访问。* Python SDK 提供了一个帮助程序，用于解析跟踪目标、优先考虑显式项目或地址而不是环境设置并回退到默认项目。它验证地址并拒绝冲突或不完整的目标设置。
 
-* 使用 OAuth 和 PKCE (`AUTH_TYPE=oauth`) 的自托管安装向组织管理者显示可忽略的弃用警告，以及迁移到客户端机密身份验证的指南的链接。
+* 使用带有 PKCE 的 OAuth (`AUTH_TYPE=oauth`) 的自托管安装向组织管理者显示可忽略的弃用警告，其中包含迁移到客户端机密身份验证的指南的链接。
 
 * 使用 React `useStream` 钩子和 `onToolEvent` 或 `toolProgress` 的应用程序可以通过 v1 运行端点发送消息，而不会出现 422 错误或意外的工具事件错误。这些端点接受`stream_mode: "tools"`，但不发出工具事件。
 
@@ -1795,7 +2240,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 当流事件无法发布时，运行会继续完成并保存其最终状态，而不是提前停止并错误地记录为成功。超时运行会在其流上发出 `TimeoutError` 事件，并且当客户端与 `Last-Event-ID` 重新连接时，可恢复运行在 `messages` 模式下重播消息事件。* 在启用子图的旧版`messages`模式下流式传输的JavaScript图会发出`messages/complete`事件，而不会将子图消息误报为根图消息，并且混合JavaScript/Python内存部署保留Python检查点中断。间歇性 JavaScript 进程崩溃在四次生命周期退出后不再停止整个服务器，因为服务器仅在十分钟内四次退出后停止重新启动。
 
-* 重新启动后 API 连接恢复速度更快，避免长时间出现 500 错误。当客户端断开连接时，线程流会立即释放服务器资源。
+* 重启后 API 连接恢复速度更快，避免长时间出现 500 错误。当客户端断开连接时，线程流会立即释放服务器资源。
 
 * 您可以使用`langsmith datasets update`更新数据集，保留省略的字段不变，同时完全替换模式、元数据和转换。更新拒绝未在数据集上运行的 `null` 名称和基线实验，并且 `patch_examples` 仅适用于架构或转换更改，并且无法修改其他数据集中的示例。
 
@@ -1809,7 +2254,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 沙箱评估器 **测试** 失败会在可扩展的错误详细信息中显示回溯，帮助您识别失败的评估器函数和行，而不是仅看到异常消息。* 仅服务密钥调用方（包括运行规则和评估程序）可以同步跟踪项目并查找组织用户信息，而不会在自带云部署中出现身份验证错误。
 
-* 即使使用共享注释队列自定义视图的其他队列被访问控制隐藏或使用计数不可用，保存共享注释队列自定义视图也会要求确认，并且计数不再上限为 100 个队列。队列页面上的 Polly 聊天仅在创建或编辑自定义视图时可用。
+* 即使使用共享注释队列自定义视图的其他队列被访问控制隐藏或使用计数不可用，保存共享注释队列自定义视图也会要求确认，并且计数不再上限为 100 个队列。仅当创建或编辑自定义视图时，队列页面上的 Polly 聊天才可用。
 
 * 您可以通过拖动列标签或空白标题空间来重新排序表格列，而不是瞄准小按钮。悬停或键盘焦点上会出现拖动夹点，而排序、列菜单和调整大小仍然是单独的交互。
 
@@ -1825,7 +2270,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * Slack 运行进度在时间线或计划视图中显示代理提供的状态消息和任务步骤。当未提供自定义状态时，默认进度消息仍然是后备。
 
-* 松弛反馈按钮点击（包括赞成和反对评级）会到达连接的座席。转发按钮交互和模式提交不再包含 Slack 的旧验证令牌。* 重新部署 Slack 通道而不重新发送凭据会保留其活跃的客户拥有的 Slack 应用程序，而不是重置通道。客户拥有的应用程序还可以在源部署上明确确认和更新权限的情况下在部署之间移动，并且删除的通道不再阻止应用程序重用。
+* 松弛反馈按钮点击（包括赞成和反对评级）会到达连接的座席。转发按钮交互和模式提交不再包含 Slack 的旧版验证令牌。* 重新部署 Slack 通道而不重新发送凭据会保留其活跃的客户拥有的 Slack 应用程序，而不是重置通道。客户拥有的应用程序还可以在源部署上明确确认和更新权限的情况下在部署之间移动，并且删除的通道不再阻止应用程序重用。
 
 * 问题验证可以通过使用保存的运行或跟踪中的图形元数据来重播其配置省略图形名称的已保存运行，而不是让问题不确定。
 
@@ -1843,7 +2288,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 使用手动 OAuth 创建或编辑 MCP 服务器需要 OAuth 提供程序。失败的保存会显示内联错误并保留输入的值，而自动每用户 OAuth 可以在没有提供商 ID 的情况下继续工作。
 
-* 当服务器在初始获取期间发送连续的 SSE ping 时，MCP 工具发现不再停止。发现强制实施总超时并将超时握手报告为上游不可用，而不是误导性身份验证错误。* 工作区管理员可以使用 `PATCH /v1/managed-tools/servers/{id}` ​​为整个工作区启用或禁用个人和内置 MCP 服务器。禁用的服务器会拒绝所有用户（包括管理员）的呼叫，并且他们的工具将从工具包中删除。
+* 当服务器在初始获取期间发送连续的 SSE ping 时，MCP 工具发现不再停止。发现强制实施总超时并将超时握手报告为上游不可用，而不是误导性身份验证错误。* 工作区管理员可以使用 `PATCH /v1/managed-tools/servers/{id}` 为整个工作区启用或禁用个人和内置 MCP 服务器。禁用的服务器会拒绝所有用户（包括管理员）的呼叫，并且他们的工具将从工具包中删除。
 
 * 工作区管理员可以使用 `GET /v1/managed-tools/servers?owned_by=any` 列出工作区成员的个人 MCP 服务器并识别其所有者，而无需暴露连接详细信息或凭据。默认服务器列表保持不变。
 
@@ -1853,7 +2298,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-111497。
 
-**下载 Helm 图表：** [⟦T1044⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.45/langsmith-0.18.0-rc.45.tgz)
+**下载 Helm 图表：** [⟦T1252⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.45/langsmith-0.18.0-rc.45.tgz)
 
 **2026-10-26**
 
@@ -1861,39 +2306,39 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith 版本：** `0.18.14rc1`
 
-* 此版本包含与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。**下载 Helm 图表：** [⟦T1046⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.44/langsmith-0.18.0-rc.44.tgz)
+* 此版本打包了与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。**下载 Helm 图表：** [⟦T1254⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.44/langsmith-0.18.0-rc.44.tgz)
 
 **2026-10-24**
 
 ## langsmith-0.17.25
 
-**LangSmith版本：** `0.17.53`
+**LangSmith版本：**`0.17.53`
 
 * 引擎在 OpenAI 模型上运行，在请求超过 272K 输入令牌之前汇总其历史记录，这是 OpenAI 以长上下文费率对整个请求进行计费的阈值。从 Claude 回退到 OpenAI 的运行使用相同的限制。
 * 新的舰队代理默认为每用户连接，因此每个人都连接自己的帐户。导出的代理 ZIP 文件在导入时会保留代理的连接格式。
-* 当存储中断导致正在运行的沙箱的文件系统变为只读时，其主机通常会在两分钟内自动重新启动沙箱。这将恢复写入，而无需您停止和启动沙箱。
+* 当存储中断导致正在运行的沙箱的文件系统变为只读时，其主机通常会在两分钟内自动重新启动沙箱。这会恢复写入，而无需您停止和启动沙箱。
 
-**下载 Helm 图表：** [⟦T1048⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.25/langsmith-0.17.25.tgz)
+**下载 Helm 图表：** [⟦T1256⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.25/langsmith-0.17.25.tgz)
 
 **2026-10-24**
 
 ## langsmith-0.16.47
 
-**LangSmith版本：**`0.16.75`
+**LangSmith 版本：** `0.16.75`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1050⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.47/langsmith-0.16.47.tgz)
+**下载 Helm 图表：** [⟦T1258⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.47/langsmith-0.16.47.tgz)
 
 **2026-10-24**
 
 ## langsmith-0.18.0-rc.43
 
-**LangSmith 版本：** `0.18.14rc1`
+**LangSmith版本：**`0.18.14rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。
+* 此版本包含与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。
 
-**下载 Helm 图表：** [⟦T1052⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.43/langsmith-0.18.0-rc.43.tgz)
+**下载 Helm 图表：** [⟦T1260⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.43/langsmith-0.18.0-rc.43.tgz)
 
 **2026-10-22**## langsmith-0.18.0-rc.42
 
@@ -1901,27 +2346,27 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。
 
-**下载 Helm 图表：** [⟦T1054⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.42/langsmith-0.18.0-rc.42.tgz)
+**下载 Helm 图表：** [⟦T1262⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.42/langsmith-0.18.0-rc.42.tgz)
 
 **2026-10-22**
 
 ## langsmith-0.18.0-rc.41
 
-**LangSmith 版本：** `0.18.14rc1`
+**LangSmith版本：**`0.18.14rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。
 
-**下载 Helm 图表：** [⟦T1056⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.41/langsmith-0.18.0-rc.41.tgz)
+**下载 Helm 图表：** [⟦T1264⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.41/langsmith-0.18.0-rc.41.tgz)
 
 **2026-10-22**
 
 ## langsmith-0.17.24
 
-**LangSmith 版本：** `0.17.52`
+**LangSmith版本：**`0.17.52`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1058⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.24/langsmith-0.17.24.tgz)
+**下载 Helm 图表：** [⟦T1266⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.24/langsmith-0.17.24.tgz)
 
 **2026-10-22**
 
@@ -1931,36 +2376,36 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1060⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.23/langsmith-0.17.23.tgz)
+**下载 Helm 图表：** [⟦T1268⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.23/langsmith-0.17.23.tgz)
 
 **2026-10-22**
 
 ## langsmith-0.16.46
 
-**LangSmith 版本：** `0.16.74`
+**LangSmith版本：**`0.16.74`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1062⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.46/langsmith-0.16.46.tgz)
+**下载 Helm 图表：** [⟦T1270⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.46/langsmith-0.16.46.tgz)
 
 **2026-10-21**
 
 ## langsmith-0.18.0-rc.40
 
-**LangSmith 版本：** `0.18.14rc1`
+**LangSmith版本：**`0.18.14rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。
 
-**下载 Helm 图表：** [⟦T1064⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.40/langsmith-0.18.0-rc.40.tgz)
+**下载 Helm 图表：** [⟦T1272⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.40/langsmith-0.18.0-rc.40.tgz)
 
 **2026-10-21**## langsmith-0.17.22
 
 **LangSmith 版本：** `0.17.49`
 
-* 当 `GO_INGESTION_CONCURRENCY_PER_CPU` 未设置时，每个摄取队列 Pod 在其 CPU 限制内每个 CPU 运行 8 个任务，上限为节点的 CPU 计数。如果您的摄取队列 Pod 的 CPU 少于 1 个，请将其 CPU 限制提高到图表的 2 个 CPU 限制或设置 `GO_INGESTION_CONCURRENCY_PER_CPU=1`。
+* 当 `GO_INGESTION_CONCURRENCY_PER_CPU` 未设置时，每个摄取队列 pod 在其 CPU 限制内每个 CPU 运行 8 个任务，上限为节点的 CPU 计数。如果您的摄取队列 Pod 的 CPU 少于 1 个，请将其 CPU 限制提高到图表的 2 个 CPU 限制或设置 `GO_INGESTION_CONCURRENCY_PER_CPU=1`。
 * 使用您自己的模型提供程序的引擎运行不再因 `Invalid signature in thinking block` 错误而中途停止。引擎还在总结之前保留更多的运行历史记录。
 
-**下载 Helm 图表：** [⟦T1069⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.22/langsmith-0.17.22.tgz)
+**下载 Helm 图表：** [⟦T1277⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.22/langsmith-0.17.22.tgz)
 
 **2026-10-21**
 
@@ -1970,7 +2415,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 按住 Command 键单击或按住 Ctrl 键单击轨迹表中的轨迹，以在新选项卡中将其打开。定期点击会继续打开侧面板。
 
-**下载 Helm 图表：** [⟦T1071⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.21/langsmith-0.17.21.tgz)
+**下载 Helm 图表：** [⟦T1279⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.21/langsmith-0.17.21.tgz)
 
 **2026-10-21**
 
@@ -1980,15 +2425,15 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 按住 Command 键单击或按住 Ctrl 键单击轨迹表中的轨迹，以在新选项卡中将其打开。定期点击会继续打开侧面板。
 
-**下载 Helm 图表：** [⟦T1073⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.45/langsmith-0.16.45.tgz)
+**下载 Helm 图表：** [⟦T1281⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.45/langsmith-0.16.45.tgz)
 
 **2026-10-21**
 
 ## langsmith-0.18.0-rc.39
 
-**LangSmith 版本：** `0.18.14rc1`
+**LangSmith版本：**`0.18.14rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。**下载 Helm 图表：** [⟦T1075⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.39/langsmith-0.18.0-rc.39.tgz)
+* 此版本包含与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。**下载 Helm 图表：** [⟦T1283⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.39/langsmith-0.18.0-rc.39.tgz)
 
 **2026-10-20**
 
@@ -1999,19 +2444,19 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 舰队记录新 UI 和 API 运行的小写用户电子邮件，因此电子邮件大小写不会将使用情况拆分为单独的用户行。
 * 您可以选择将哪些默认警报字段包含在 Webhook 正文中，或者忽略接收器（例如需要特定负载的 Google Chat）的所有默认字段。
 
-**下载 Helm 图表：** [⟦T1077⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.20/langsmith-0.17.20.tgz)
+**下载 Helm 图表：** [⟦T1285⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.20/langsmith-0.17.20.tgz)
 
 **2026-10-20**
 
 ## langsmith-0.17.19
 
-**LangSmith 版本：** `0.17.46`
+**LangSmith版本：**`0.17.46`
 
 * 队列工作线程在 pod CPU 限制的每个 CPU（而不是节点）上运行 `GO_INGESTION_CONCURRENCY_PER_CPU` 任务，从而保持跨节点大小的任务计数一致（默认图表中每个摄取队列 pod 运行 2 个任务）。要运行更多任务，请在`ingestQueue.deployment.extraEnv`中设置`GO_INGESTION_CONCURRENCY_PER_CPU`。
 * 当查询服务报告资源耗尽时，API 请求返回 HTTP 429 而不是 HTTP 503，从而允许客户端正确处理限制。
 * 基岩模型配置支持自动路由或显式选择基岩运行时或基岩地幔端点。当 AWS 权限仅允许访问一个端点时，这支持通过两个端点可用的模型。
 
-**下载 Helm 图表：** [⟦T1082⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.19/langsmith-0.17.19.tgz)
+**下载 Helm 图表：** [⟦T1290⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.19/langsmith-0.17.19.tgz)
 
 **2026-10-20**
 
@@ -2019,17 +2464,17 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 您可以选择将哪些默认警报字段包含在 Webhook 正文中，或者忽略接收器（例如需要特定负载的 Google Chat）的所有默认字段。
 
-**下载 Helm 图表：** [⟦T1084⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.44/langsmith-0.16.44.tgz)
+**下载 Helm 图表：** [⟦T1292⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.44/langsmith-0.16.44.tgz)
 
 **2026-10-19**
 
 ## langsmith-0.18.0-rc.38
 
-**LangSmith版本：**`0.18.14rc1`
+**LangSmith 版本：** `0.18.14rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.37](#langsmith-0-18-0-rc-37)发行说明。
 
-**下载 Helm 图表：** [⟦T1086⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.38/langsmith-0.18.0-rc.38.tgz)
+**下载 Helm 图表：** [⟦T1294⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.38/langsmith-0.18.0-rc.38.tgz)
 
 **2026-10-19**
 
@@ -2037,18 +2482,18 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith 版本：** `0.18.14rc1`* 组织设置支持仅限于一个或多个工作区的跟踪 API 密钥。这些组织拥有的密钥提交跟踪并创建跟踪项目，而无需授予对存储的跟踪或管理操作的访问权限。它们使用服务密钥过期策略，授权密钥管理员可以删除它们。专用的“跟踪”选项卡提供搜索、分页和 CSV 导出功能。
 * 当 SDK 调用包含请求选项（例如中止信号）时，跟踪输入视图将 OpenAI 响应和聊天完成输入显示为消息卡，而不是原始数据树。 JSON 视图保留完整的原始输入，包括请求选项和元数据。
-* 组织范围的 Playground 模型设置支持读取和更新，无需 `X-Tenant-Id` 标头。读取需要`organization:read`，更改需要`organization:manage-model-configs`。
+* 组织范围的 Playground 模型设置支持在没有 `X-Tenant-Id` 标头的情况下读取和更新。读取需要`organization:read`，更改需要`organization:manage-model-configs`。
 * 通过作业队列从保存的配置生成的见解报告包括跟踪反馈。* 线程事件流在流开始之前返回 HTTP 403/404（表示访问失败）和 422（表示格式错误的线程 ID），从而避免 HTTP 200 之后可能触发无休止重新连接的一般错误。 WebSocket 流公开相应的关闭代码（4403、4404 和 4422），并且具有自定义授权过滤器的 HTTP 订阅对于尚不存在的线程返回 404。
 * 在协议 v2 API 上，活动运行期间的`run.start` 输入立即遵循多任务策略（默认排队），无需等待最多五秒，并且在应答中断过程中或在没有打开中断的情况下取消后，消息不会被丢弃。在活动运行期间通过 HTTP 客户端应答中断时使用 `input.respond`。
 * 授予组织范围的团队对工作区的访问权限会自动创建工作区团队，撤销访问权限则会将其删除。工作区团队一开始没有继承的成员或策略，并且无法直接通过团队 API 创建、编辑或删除。* 综合分数选择器包括所有带有数字分数的反馈键，包括带有分类反馈配置的键和没有配置的键。这些键不再从选择器中消失。
 * Playground 隐藏了 OpenAI Responses API 模型不受支持的 `seed` 设置，并使推理设置与所选 API 模式保持一致。对于 OpenAI 和 Azure OpenAI 响应 API 模型，具有不受支持的 `seed` 或 `input_schema` 设置的请求将返回 422 错误，该错误标识字段而不公开其值。调用有 290 秒的限制，保留较短的调用者超时和取消，并在入口超时之前返回可操作的 504 错误。
 * 模型定价 API 支持由一个或多个提供商进行不区分大小写的过滤并按开始日期排序。新的`GET /model-price-map/providers`端点列出了提供商及其模型定价条目计数。 **设置** > **模型定价** 支持相同的过滤和排序，并保留 URL 中的选择。
-* 打开属于某个线程的排队运行会在线程窗格中显示完整的对话，并选择“轨迹”选项卡。没有线程的运行继续在运行窗格中打开。* 当您在运算符后键入时，过滤器查询会隐藏尾随 `AND` 或 `OR` 的错误。当您离开过滤器栏或将光标移动到运算符之前时，错误会返回。
+* 打开属于某个线程的排队运行会在线程窗格中显示完整的对话，并选择“轨迹”选项卡。没有线程的运行继续在运行窗格中打开。* 当您在运算符后键入时，过滤查询会隐藏尾随 `AND` 或 `OR` 的错误。当您离开过滤器栏或将光标移动到运算符之前时，错误会返回。
 * 连接到 JavaScript 代理服务器时，Studio 不再显示不必要的跟踪升级警告。
 * 反馈过滤器建议将数字分数与文本值和类别标签区分开来。选择一个键入的反馈字段来构建跟踪和线程过滤器。
 * 评估器规​​则错误仅包含异常，而不包含完整的响应负载，防止过大的错误消息导致数据库错误和规则执行失败。
 * 在注释队列中，“查看项目”窗格的“详细信息”选项卡完整显示长期运行的输入和输出，属性位于其下方，而不是与内容重叠。
-* 模型定价设置在可搜索网格中显示模型类型、支持的输入类型和综合定价。选择一个模型以查看其匹配规则和完整价格细目，或编辑、克隆或删除其定价。* 队列使用 UI 的用户和代理成本报告可通过 `GET /v1/fleet/usage/users` 和 `GET /v1/fleet/usage/agents` 获得。每个报告都支持时间窗口、排序和光标分页，每页最多 100 个结果。
+* 模型定价设置在可搜索网格中显示模型类型、支持的输入类型和综合定价。选择一个模型以查看其匹配规则和完整价格细目，或编辑、克隆或删除其定价。* 队列使用 UI 的用户和代理成本报告可通过 `GET /v1/fleet/usage/users` 和 `GET /v1/fleet/usage/agents` 获取。每个报告都支持时间窗口、排序和光标分页，每页最多 100 个结果。
 * 单击代理的面包屑可打开其概述。单独的箭头按钮打开代理切换器，关闭控件是单独的。
 * 超过 PostgreSQL 大小限制或模型上下文限制的自动化规则批次将永久失败，而不是重试。
 * 侧面导航清除显示所有代理的页面上选定的代理上下文，例如完整的注释队列列表，使其与面包屑保持一致。
@@ -2068,7 +2513,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 红队专注于正确性、护栏和明确的策略，在这些领域分配呼叫预算，并将其他攻击系列标记为未经测试。明显违反无条件指示或明确政策的行为本身就可以视为调查结果。
 * 代码评估器在代码最初未加载时正确运行，防止出现错误的“评估器提示丢失或删除”错误和丢失反馈。如果缺少评估器代码，则规则会报告错误，而其他操作将继续。
 
-**下载 Helm 图表：** [⟦T1105⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.37/langsmith-0.18.0-rc.37.tgz)
+**下载 Helm 图表：** [⟦T1313⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.37/langsmith-0.18.0-rc.37.tgz)
 
 **2026-10-19**
 
@@ -2078,15 +2523,15 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1107⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.18/langsmith-0.17.18.tgz)
+**下载 Helm 图表：** [⟦T1315⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.18/langsmith-0.17.18.tgz)
 
 **2026-10-16**
 
 ## langsmith-0.18.0-rc.36
 
-**LangSmith版本：** `0.18.13rc1`
+**LangSmith版本：**`0.18.13rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.32](#langsmith-0-18-0-rc-32)发行说明。**下载 Helm 图表：** [⟦T1109⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.36/langsmith-0.18.0-rc.36.tgz)
+* 此版本打包了与 langsmith-0.18.0-rc.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.32](#langsmith-0-18-0-rc-32)发行说明。**下载 Helm 图表：** [⟦T1317⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.36/langsmith-0.18.0-rc.36.tgz)
 
 **2026-10-16**
 
@@ -2096,7 +2541,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.32](#langsmith-0-18-0-rc-32)发行说明。
 
-**下载 Helm 图表：** [⟦T1111⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.35/langsmith-0.18.0-rc.35.tgz)
+**下载 Helm 图表：** [⟦T1319⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.35/langsmith-0.18.0-rc.35.tgz)
 
 **2026-10-16**
 
@@ -2106,7 +2551,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.32](#langsmith-0-18-0-rc-32)发行说明。
 
-**下载 Helm 图表：** [⟦T1113⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.34/langsmith-0.18.0-rc.34.tgz)
+**下载 Helm 图表：** [⟦T1321⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.34/langsmith-0.18.0-rc.34.tgz)
 
 **2026-10-16**
 
@@ -2116,25 +2561,25 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.32](#langsmith-0-18-0-rc-32)发行说明。
 
-**下载 Helm 图表：** [⟦T1115⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.33/langsmith-0.18.0-rc.33.tgz)
+**下载 Helm 图表：** [⟦T1323⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.33/langsmith-0.18.0-rc.33.tgz)
 
 **2026-10-16**
 
 ## langsmith-0.17.17
 
-**LangSmith版本：** `0.17.44`
+**LangSmith 版本：** `0.17.44`
 
-* 车队使用报告返回 `agent_id` 而不是 `assistant_id`，返回 `user_email` 而不是 `owner_email`。代理报告省略了`owner_email`，报告的成本以美元为单位估算。
+* 车队使用报告返回 `agent_id` 而不是 `assistant_id`，返回 `user_email` 而不是 `owner_email`。代理报告省略 `owner_email`，报告的成本以美元为单位估算。
 
-**下载 Helm 图表：** [⟦T1122⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.17/langsmith-0.17.17.tgz)
+**下载 Helm 图表：** [⟦T1330⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.17/langsmith-0.17.17.tgz)
 
 **2026-10-16**
 
 ## langsmith-0.17.16
 
-**LangSmith版本：** `0.17.43`* 通过 `GET /v1/fleet/usage/users` 和 `GET /v1/fleet/usage/agents` 从队列使用 UI 检索用户和代理成本报告。两个端点都支持时间窗口、排序和光标分页，每页最多 100 个结果。
+**LangSmith 版本：** `0.17.43`* 通过 `GET /v1/fleet/usage/users` 和 `GET /v1/fleet/usage/agents` 从队列使用 UI 检索用户和代理成本报告。两个端点都支持时间窗口、排序和光标分页，每页最多 100 个结果。
 
-**下载 Helm 图表：** [⟦T1126⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.16/langsmith-0.17.16.tgz)
+**下载 Helm 图表：** [⟦T1334⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.16/langsmith-0.17.16.tgz)
 
 **2026-10-16**
 
@@ -2149,30 +2594,30 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 从数据集中附加评估器时，您可以从工作区中的所有评估器中进行选择。将数据集添加到评估器也会将其附加到关联的代理。
 * 将数据集添加到代理时，您可以从工作区的所有数据集中进行选择。选定的数据集被标记到代理。
 * 您可以将 ScaleDown 聊天完成和决策端点保存为通过 LLM 网关提供的模型配置。
-* 您可以在 GET `/v1/platform/evaluators/spend` 上按 `agent_id` 筛选评估人员支出，以仅计算与该代理相关的支出。使用 `agent_id` 列出评估者还会将返回的运行规则和每个评估者的支出、运行计数以及该代理的资源范围纳入范围。* 当检查点忽略写入元数据而不是使用空历史记录静默运行时，多轮验证重放会恢复累积的对话历史记录。重播会在执行前验证恢复的线程状态，并拒绝不支持或不一致的历史记录。
+* 您可以在 GET `/v1/platform/evaluators/spend` 上按 `agent_id` 筛选评估人员支出，以仅计算与该客服人员相关的支出。使用 `agent_id` 列出评估者还会将返回的运行规则和每个评估者的支出、运行计数以及该代理的资源范围限制在内。* 当检查点忽略写入元数据而不是使用空历史记录静默运行时，多轮验证重放会恢复累积的对话历史记录。重播会在执行前验证恢复的线程状态，并拒绝不支持或不一致的历史记录。
 * 平台为新部署创建的 API 密钥使用部署运行时角色而不是工作区管理员，提供工作区编辑器权限以及 LLM 网关访问、沙箱执行和代理身份验证凭据使用。现有部署密钥保持不变。
 * 当应用程序时间戳丢失、无效或缺少时区时，部署日志仍然可用，使用 Kubernetes 时间戳作为后备。有效的应用程序时间戳保持不变，来自多个 Pod 的日志保持顺序。
-* 运行规则 webhook 遵循 `WEBHOOK_REQUEST_TIMEOUT_SEC`（默认 10 秒），而不是在 5 秒后超时。超时的请求将继续重试。
+* 运行规则 webhook 遵守 `WEBHOOK_REQUEST_TIMEOUT_SEC`（默认 10 秒），而不是在 5 秒后超时。超时的请求将继续重试。
 
-**下载 Helm 图表：** [⟦T1138⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.32/langsmith-0.18.0-rc.32.tgz)
+**下载 Helm 图表：** [⟦T1346⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.32/langsmith-0.18.0-rc.32.tgz)
 
 **2026-10-15**
 
 ## langsmith-0.18.0-rc.31
 
-**LangSmith版本：**`0.18.11rc1`
+**LangSmith 版本：** `0.18.11rc1`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1140⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.31/langsmith-0.18.0-rc.31.tgz)
+**下载 Helm 图表：** [⟦T1348⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.31/langsmith-0.18.0-rc.31.tgz)
 
 **2026-10-15**
 
 ## langsmith-0.17.15
 
-**LangSmith 版本：** `0.17.42`* 内部改进和维护更新
+**LangSmith版本：** `0.17.42`* 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1142⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.15/langsmith-0.17.15.tgz)
+**下载 Helm 图表：** [⟦T1350⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.15/langsmith-0.17.15.tgz)
 
 **2026-10-15**
 
@@ -2182,27 +2627,27 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1144⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.14/langsmith-0.17.14.tgz)
+**下载 Helm 图表：** [⟦T1352⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.14/langsmith-0.17.14.tgz)
 
 **2026-10-15**
 
 ## langsmith-0.16.43
 
-**LangSmith版本：**`0.16.71`
+**LangSmith版本：** `0.16.71`
 
 * 此版本打包了与 langsmith-0.16.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.42](#langsmith-0-16-42)发行说明。
 
-**下载 Helm 图表：** [⟦T1146⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.43/langsmith-0.16.43.tgz)
+**下载 Helm 图表：** [⟦T1354⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.43/langsmith-0.16.43.tgz)
 
 **2026-10-15**
 
 ## langsmith-0.18.0-rc.30
 
-**LangSmith 版本：** `0.18.11rc1`
+**LangSmith版本：**`0.18.11rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.24](#langsmith-0-18-0-rc-24)发行说明。
 
-**下载 Helm 图表：** [⟦T1148⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.30/langsmith-0.18.0-rc.30.tgz)
+**下载 Helm 图表：** [⟦T1356⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.30/langsmith-0.18.0-rc.30.tgz)
 
 **2026-10-15**
 
@@ -2212,7 +2657,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.24](#langsmith-0-18-0-rc-24)发行说明。
 
-**下载 Helm 图表：** [⟦T1150⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.29/langsmith-0.18.0-rc.29.tgz)
+**下载 Helm 图表：** [⟦T1358⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.29/langsmith-0.18.0-rc.29.tgz)
 
 **2026-10-15**
 
@@ -2222,7 +2667,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.24](#langsmith-0-18-0-rc-24)发行说明。
 
-**下载 Helm 图表：** [⟦T1152⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.28/langsmith-0.18.0-rc.28.tgz)**2026-10-14**
+**下载 Helm 图表：** [⟦T1360⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.28/langsmith-0.18.0-rc.28.tgz)**2026-10-14**
 
 ## langsmith-0.18.0-rc.27
 
@@ -2230,17 +2675,17 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.24](#langsmith-0-18-0-rc-24)发行说明。
 
-**下载 Helm 图表：** [⟦T1154⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.27/langsmith-0.18.0-rc.27.tgz)
+**下载 Helm 图表：** [⟦T1362⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.27/langsmith-0.18.0-rc.27.tgz)
 
 **2026-10-14**
 
 ## langsmith-0.18.0-rc.26
 
-**LangSmith版本：** `0.18.11rc1`
+**LangSmith 版本：** `0.18.11rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.24](#langsmith-0-18-0-rc-24)发行说明。
 
-**下载 Helm 图表：** [⟦T1156⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.26/langsmith-0.18.0-rc.26.tgz)
+**下载 Helm 图表：** [⟦T1364⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.26/langsmith-0.18.0-rc.26.tgz)
 
 **2026-10-14**
 
@@ -2250,7 +2695,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 更新了 Fleet，以在其注册 URL 上加载和调用自定义 MCP 工具，保留尾部斜杠，并显示用于重定向服务器的可操作连接错误，而不是一般的工具加载失败。
 
-**下载 Helm 图表：** [⟦T1158⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.13/langsmith-0.17.13.tgz)
+**下载 Helm 图表：** [⟦T1366⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.13/langsmith-0.17.13.tgz)
 
 **2026-10-14**
 
@@ -2261,33 +2706,33 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 添加了对 OIDC 身份验证用户的支持，以根据其工作区权限列出和管理工作区机密。
 * 修复了会员设置页面上的“活动”、“待定”和“停用”选项卡，以便在保持分页和排序同步的同时首次单击即可打开。
 
-**下载 Helm 图表：** [⟦T1162⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.42/langsmith-0.16.42.tgz)
+**下载 Helm 图表：** [⟦T1370⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.42/langsmith-0.16.42.tgz)
 
 **2026-10-14**
 
 ## langsmith-0.17.12
 
-**LangSmith 版本：** `0.17.39`* 更新了共享舰队代理，以使用运行用户的名称和电子邮件作为当前用户上下文，而不是代理创建者保存的值，包括在无头和LangGraph SDK 运行中。
+**LangSmith 版本：** `0.17.39`* 更新了共享舰队代理，以将运行用户的名称和电子邮件用于当前用户上下文，而不是代理创建者保存的值，包括在无头和LangGraph SDK 运行中。
 * 添加了针对代理、技能、工具、OAuth 连接和文件的基于舰队角色的访问控制。设置 `FLEET_RBAC_PERMISSIONS_ENABLED` 环境变量以将其打开。它默认处于关闭状态，不需要角色迁移或回填。
 * 更新了代理悬停卡，仅当您有权删除该代理时才显示“删除”。
 
-**下载 Helm 图表：** [⟦T1165⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.12/langsmith-0.17.12.tgz)
+**下载 Helm 图表：** [⟦T1373⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.12/langsmith-0.17.12.tgz)
 
 **2026-10-14**
 
 ## langsmith-0.18.0-rc.25
 
-**LangSmith 版本：** `0.18.11rc1`
+**LangSmith版本：**`0.18.11rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.24](#langsmith-0-18-0-rc-24)发行说明。
 
-**下载 Helm 图表：** [⟦T1167⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.25/langsmith-0.18.0-rc.25.tgz)
+**下载 Helm 图表：** [⟦T1375⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.25/langsmith-0.18.0-rc.25.tgz)
 
 **2026-10-14**
 
 ## langsmith-0.18.0-rc.24
 
-**LangSmith版本：** `0.18.11rc1`* 添加了对通过需要用户名和密码的企业转发代理路由自托管沙箱出口的支持。您在代理 URL 中提供凭据，沙箱永远看不到它们。
+**LangSmith 版本：** `0.18.11rc1`* 添加了对通过需要用户名和密码的企业转发代理路由自托管沙箱出口的支持。您在代理 URL 中提供凭据，沙箱永远看不到它们。
 * 更新了 `X-LangSmith-Gateway-Metadata` 响应标头，以包含 `blocking_policies` 以及阻止请求的每个网关策略的 ID、名称和类型。
 * 通过按需加载语法突出显示而不是在每个页面上突出显示来改进应用程序加载，从而减少后台资源请求。
 * 修复了 Studio 的压缩交互视图，以便当中间件挂钩在模型之后运行时将模型的回复显示为回合的输出，并将推理模型回复显示为消息而不是原始 JSON。
@@ -2302,7 +2747,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 将监控中的水平仪表板选项卡更新为分析，以将其与侧边栏中的仪表板区分开。* 添加了对运行分析中按总成本和运行计数排名前 K 组的支持，在未指定排名指标时，运行计数为默认值。
 * 通过保持进度指示器和 Git 元数据可读并将控件包装在标题下方而不是拥挤在一起，改进了窄宽度的实验标题。
 
-**下载 Helm 图表：** [⟦T1172⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.24/langsmith-0.18.0-rc.24.tgz)
+**下载 Helm 图表：** [⟦T1380⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.24/langsmith-0.18.0-rc.24.tgz)
 
 **2026-10-13**
 
@@ -2312,7 +2757,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.22 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.22](#langsmith-0-18-0-rc-22)发行说明。
 
-**下载 Helm 图表：** [⟦T1174⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.23/langsmith-0.18.0-rc.23.tgz)
+**下载 Helm 图表：** [⟦T1382⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.23/langsmith-0.18.0-rc.23.tgz)
 
 **2026-10-13**
 
@@ -2322,7 +2767,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本包含与 langsmith-0.17.10 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.10](#langsmith-0-17-10)发行说明。
 
-**下载 Helm 图表：** [⟦T1176⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.11/langsmith-0.17.11.tgz)
+**下载 Helm 图表：** [⟦T1384⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.11/langsmith-0.17.11.tgz)
 
 **2026-10-13**
 
@@ -2341,71 +2786,71 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 添加了对通过集群内服务名称寻址自托管沙箱出口代理的支持，例如 `squid.proxy.svc.cluster.local`。现在，无效的代理设置会在启动时停止 `sandbox-host`，而不是使每个沙箱创建失败。* 通过 LLM 网关更新了对 `/v1/chat/completions` 的 ScaleDown 请求，使其显示为 `scaledown.chat.completions` 运行，并以模型、代币使用和成本的形式运行操作。
 * 添加了对使用`scaledown/<operation>`模型（例如`/v1/chat/completions`上的`scaledown/summarize`）和决策模型（例如`/v1/systemone`上的`scaledown/classify-1`）调用ScaleDown的支持。
 
-**下载 Helm 图表：** [⟦T1196⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.22/langsmith-0.18.0-rc.22.tgz)
+**下载 Helm 图表：** [⟦T1404⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.22/langsmith-0.18.0-rc.22.tgz)
 
 **2026-10-13**
 
 ## langsmith-0.18.0-rc.21
 
-**LangSmith版本：** `0.18.8rc1`
+**LangSmith版本：**`0.18.8rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.19 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.19](#langsmith-0-18-0-rc-19)发行说明。
 
-**下载 Helm 图表：** [⟦T1198⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.21/langsmith-0.18.0-rc.21.tgz)
+**下载 Helm 图表：** [⟦T1406⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.21/langsmith-0.18.0-rc.21.tgz)
 
 **2026-10-13**
 
 ## langsmith-0.17.10
 
-**LangSmith 版本：** `0.17.38`
+**LangSmith版本：**`0.17.38`
 
 * 更新了应用程序以按需加载语法突出显示，而不是在每个页面上预加载它，从而减少后台资源请求。
 
-**下载 Helm 图表：** [⟦T1200⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.10/langsmith-0.17.10.tgz)
+**下载 Helm 图表：** [⟦T1408⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.10/langsmith-0.17.10.tgz)
 
-**2026-10-12**
+**2026年10月12日**
 
 ## langsmith-0.17.9
 
-**LangSmith 版本：** `0.17.36`
+**LangSmith版本：**`0.17.36`
 
 * 自托管沙箱出口代理可以通过集群内服务名称来寻址，例如`squid.proxy.svc.cluster.local`。现在，无效的代理设置会在启动时停止 `sandbox-host`，而不是使每个沙箱创建失败。
 
-**下载 Helm 图表：** [⟦T1204⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.9/langsmith-0.17.9.tgz)
+**下载 Helm 图表：** [⟦T1412⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.9/langsmith-0.17.9.tgz)
 
-**2026-10-12**
+**2026年10月12日**
 
-## langsmith-0.17.8**LangSmith版本：**`0.17.35`
+## langsmith-0.17.8**LangSmith版本：** `0.17.35`
 
 * 在自托管安装中，当沙箱 `allow_list` 明确指定主机或 IP 时，它可以到达私有地址，例如内部 Git 服务器或数据库。其他私人地址保持被阻止，通配符条目不会打开它们。
 * 安装座接受 `encryption.kms_key`。 S3 挂载使用 SSE-KMS 对使用该 KMS 密钥的每个上传进行加密，默认加密为 SSE-KMS 的存储桶上的可写 S3 挂载在校验和不匹配后不再删除上传。
 * 沙箱 JuiceFS 格式化程序现在使用 JuiceFS 配置 Secret 中的 `access-key` 和 `secret-key`，因此自托管沙箱可以将数据存储在 S3 兼容的对象存储（例如 MinIO）中，或者使用存储帐户密钥而不是工作负载身份存储在 Azure Blob 存储中。
 
-**下载 Helm 图表：** [⟦T1210⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.8/langsmith-0.17.8.tgz)
+**下载 Helm 图表：** [⟦T1418⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.8/langsmith-0.17.8.tgz)
 
-**2026-10-12**
+**2026年10月12日**
 
 ## langsmith-0.18.0-rc.20
 
-**LangSmith 版本：** `0.18.8rc1`
+**LangSmith版本：**`0.18.8rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.19 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.19](#langsmith-0-18-0-rc-19)发行说明。
+* 此版本包含与 langsmith-0.18.0-rc.19 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.19](#langsmith-0-18-0-rc-19)发行说明。
 
-**下载 Helm 图表：** [⟦T1212⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.20/langsmith-0.18.0-rc.20.tgz)
+**下载 Helm 图表：** [⟦T1420⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.20/langsmith-0.18.0-rc.20.tgz)
 
-**2026-10-12**
+**2026年10月12日**
 
 ## langsmith-0.17.7
 
-**LangSmith 版本：** `0.17.33`* 此版本包含与 langsmith-0.17.6 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.6](#langsmith-0-17-6)发行说明。
+**LangSmith版本：** `0.17.33`* 此版本打包了与 langsmith-0.17.6 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.6](#langsmith-0-17-6)发行说明。
 
-**下载 Helm 图表：** [⟦T1214⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.7/langsmith-0.17.7.tgz)
+**下载 Helm 图表：** [⟦T1422⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.7/langsmith-0.17.7.tgz)
 
-**2026-10-12**
+**2026年10月12日**
 
 ## langsmith-0.18.0-rc.19
 
-**LangSmith 版本：** `0.18.8rc1`
+**LangSmith版本：** `0.18.8rc1`
 
 * 通过上游转发代理路由的沙箱连接现在会向目标传递半关闭，因此在回复之前等待输入结束的协议不再挂起，包括通过 HTTPS 代理。
 * 计算大小、数据库大小和缩减周期从单独的缩放按钮移至部署设置窗格。保存缩放更改会重新部署，“保存”按钮会指示这一点。
@@ -2418,7 +2863,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 组织管理检查成员资格、角色、服务密钥、身份验证、安全设置和审核日志的专用权限。组织管理员和操作员保留其现有访问权限。* Studio 的自定义标头编辑器具有接受 YAML 或 JSON 的 YAML 视图。粘贴 cURL 命令会导入其标头。
 * 部署概述在详细信息下显示修订卡，其中固定了最新修订，下面显示了早期修订。单击“详细信息”卡即可查看跟踪，并且删除单独的“修订”选项卡。
 * 附加工具描述和未知工具定义遵循输入 Markdown 设置。
-* 之前的型号价格只能通过迁移达到自托管安装，因此新的或更正的价格需要等待完整更新。现在，获得许可的实例每小时都会从信标中获取当前价格，无需进行任何配置。不打电话回家的实例永远不会打电话，并且用户设定的价格仍然优先。
+* 模型价格以前只能通过迁移达到自托管安装，因此新的或更正的价格需要等待完整更新。现在，获得许可的实例每小时都会从信标中获取当前价格，无需进行任何配置。不打电话回家的实例永远不会打电话，并且用户设定的价格仍然优先。
 * 工作空间配置、数据平面、专用网络和操作控制检查专用组织权限。保留现有的组织管理员和操作员访问权限。* 每个注释队列标题项都会保存它使用的反馈配置：当有一个时，该键的强制配置，否则在队列表单中选择或创建的配置。注释队列 API 在每个标题项上将其返回为 `feedback_config_id`，反馈配置响应包括其 `id`。
 * 沙箱出口通过上游转发代理发送纯 HTTP 作为标准转发代理请求，而不是 CONNECT 隧道，因此拒绝 CONNECT 到端口 80 的代理可以正常工作。 `noProxy` 遵循标准`NO_PROXY` 匹配，包括裸域的子域、IP 地址和 CIDR 范围。
 * 按住 Command 键单击或按住 Ctrl 键单击轨迹表中的轨迹，将其在新选项卡中打开。常规单击仍会打开侧面板。
@@ -2428,21 +2873,21 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 设备授权响应中包含`verification_uri_complete`，会打开激活页面，其中的代码已填写，因此您只需检查它与您终端中的代码是否匹配即可。
 * 创建或重用内部跟踪项目，例如游乐场和评估器，不再创建代理。将代理拥有的项目重命名为保留的内部名称会返回明显的冲突错误。
 
-**下载 Helm 图表：** [⟦T1222⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.19/langsmith-0.18.0-rc.19.tgz)
+**下载 Helm 图表：** [⟦T1430⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.19/langsmith-0.18.0-rc.19.tgz)
 
 **2026-10-08**
 
 ## langsmith-0.18.0-rc.18
 
-**LangSmith 版本：** `0.18.6rc1`
+**LangSmith版本：** `0.18.6rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.17 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.17](#langsmith-0-18-0-rc-17)发行说明。
 
-**下载 Helm 图表：** [⟦T1224⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.18/langsmith-0.18.0-rc.18.tgz)
+**下载 Helm 图表：** [⟦T1432⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.18/langsmith-0.18.0-rc.18.tgz)
 
 **2026-10-08**
 
-## langsmith-0.18.0-rc.17**LangSmith 版本：** `0.18.6rc1`
+## langsmith-0.18.0-rc.17**LangSmith版本：**`0.18.6rc1`
 
 * OpenAI 响应跟踪将 `additional_tools` 呈现为开发人员消息下的可扩展工具定义，并保留其在跟踪视图中的角色。
 * Studio 聊天显示代理以 LangChain v1 内容块形式返回的图像、文件和文本文档，您可以以附件形式预览它们。
@@ -2456,69 +2901,69 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 沙箱创建和文件系统更新默认强制执行 640 GiB 最大容量。操作员可以使用 `SANDBOX_MAX_FS_CAPACITY_BYTES` 设置不同的字节限制。
 * 平台后端在运行许可证检查和加载队列脚本之前最多等待 30 秒，让 Redis 接受连接。这可以防止在 Redis 或 Istio sidecar 仍在启动时自托管部署中出现崩溃循环。
 
-**下载 Helm 图表：** [⟦T1228⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.17/langsmith-0.18.0-rc.17.tgz)
+**下载 Helm 图表：** [⟦T1436⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.17/langsmith-0.18.0-rc.17.tgz)
 
 **2026-10-08**
 
 ## langsmith-0.18.0-rc.16
 
-**LangSmith 版本：** `0.18.5rc1`
+**LangSmith版本：** `0.18.5rc1`
 
-* 此版本打包了与 langsmith-0.18.0-rc.14 相同的LangSmith应用程序版本。请参阅下面的[langsmith-0.18.0-rc.14](#langsmith-0-18-0-rc-14)发行说明。
+* 此版本打包了与 langsmith-0.18.0-rc.14 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.14](#langsmith-0-18-0-rc-14)发行说明。
 
-**下载 Helm 图表：** [⟦T1230⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.16/langsmith-0.18.0-rc.16.tgz)
+**下载 Helm 图表：** [⟦T1438⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.16/langsmith-0.18.0-rc.16.tgz)
 
 **2026-10-08**
 
 ## langsmith-0.17.6
 
-**LangSmith版本：** `0.17.33`
+**LangSmith 版本：** `0.17.33`
 
 * 自托管部署可以使用 `langsmith-insights-engine-fips` 映像与经 FIPS 验证的加密提供程序一起运行引擎。
 
-**下载 Helm 图表：** [⟦T1233⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.6/langsmith-0.17.6.tgz)
+**下载 Helm 图表：** [⟦T1441⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.6/langsmith-0.17.6.tgz)
 
 **2026-10-08**
 
 ## langsmith-0.17.5**LangSmith 版本：** `0.17.32`
 
-* 沙箱主机可以通过运营商配置的 HTTP 或 HTTPS 转发代理路由出站 TCP、HTTP 和 HTTPS 连接，在自托管图表中使用 `sandboxes.authProxy.httpProxy` 设置。 `noProxy` 中列出的主机是直接拨号的，并且通过 `config.customCa` 信任 HTTPS 代理。
+* 沙箱主机可以通过运营商配置的 HTTP 或 HTTPS 转发代理路由出站 TCP、HTTP 和 HTTPS 连接，在自托管图表中使用 `sandboxes.authProxy.httpProxy` 设置。 `noProxy`中列出的主机是直接拨号的，并且通过`config.customCa`信任HTTPS代理。
 
-**下载 Helm 图表：** [⟦T1238⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.5/langsmith-0.17.5.tgz)
+**下载 Helm 图表：** [⟦T1446⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.5/langsmith-0.17.5.tgz)
 
 **2026-10-08**
 
 ## langsmith-0.17.4
 
-**LangSmith版本：**`0.17.31`
+**LangSmith 版本：** `0.17.31`
 
 * 委托沙箱可以访问私有 LangSmith API。
 * 使用 `authType: mixed` 并禁用 OIDC SSO 和基本身份验证的自托管安装现在可以验证每个远程 MCP 工具，包括之前返回 `401 Invalid token` 的数据集、工作区和运行工具。
-* 已删除的部署开始清理，不会出现人为延迟，清理完成后，它们的名称即可重复使用。* 自托管前端映像现在使用与 LangSmith 云相同的代码分割构建。第一个页面加载下载约 1 MB 的压缩 JavaScript，从约 9 MB 下降，其他页面按需加载代码。资产在图像构建时进行预压缩，内容哈希资产获得不可变的浏览器缓存策略，并且 HTML 保持不缓存，因此运行时配置保持最新。当浏览器选项卡打开代码已更改的页面时，浏览器选项卡在升级重新加载期间保持打开状态。使用严格的 `style-src` 策略启用 `frontend.includeNonce` 的部署也会将随机数应用于按需加载的样式表。
+* 已删除的部署开始清理，不会出现人为延迟，清理完成后，它们的名称即可重复使用。* 自托管前端映像现在使用与 LangSmith 云相同的代码分割构建。第一个页面加载下载大约 1 MB 的压缩 JavaScript，从大约 9 MB 下降，其他页面按需加载代码。资产在图像构建时进行预压缩，内容哈希资产获得不可变的浏览器缓存策略，并且 HTML 保持不缓存，因此运行时配置保持最新。当浏览器选项卡打开代码已更改的页面时，浏览器选项卡在升级重新加载期间保持打开状态。使用严格的 `style-src` 策略启用 `frontend.includeNonce` 的部署也会将随机数应用于按需加载的样式表。
 
-**下载 Helm 图表：** [⟦T1244⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.4/langsmith-0.17.4.tgz)
+**下载 Helm 图表：** [⟦T1452⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.4/langsmith-0.17.4.tgz)
 
 **2026-10-07**
 
 ## langsmith-0.18.0-rc.14
 
-**LangSmith版本：**`0.18.5rc1`* Azure 上的自托管沙箱可以通过 Azure Workload Identity 连接到具有 Microsoft Entra ID 的 JuiceFS 元数据 Redis，因此 Azure 托管 Redis 可以在禁用访问密钥的情况下运行。将 `?auth-provider=azure` 添加到 `rediss://` `sandboxes.juicefs.redis.metaURL`，无需用户名或密码。
+**LangSmith 版本：** `0.18.5rc1`* Azure 上的自托管沙箱可以通过 Azure Workload Identity 连接到具有 Microsoft Entra ID 的 JuiceFS 元数据 Redis，因此 Azure 托管 Redis 可以在禁用访问密钥的情况下运行。将 `?auth-provider=azure` 添加到 `rediss://` `sandboxes.juicefs.redis.metaURL`，无需用户名或密码。
 * 在 **设置** > **OAuth 应用程序** 下注册的 OAuth 应用程序可以对 LangSmith API 和远程 MCP 服务器使用一个访问令牌，而不是分别授权。 BYOC 数据平面仍然只接受为其自己的 MCP 服务器颁发的令牌。
 * 您可以从组织成员和 API 密钥中下载与当前选项卡、搜索和过滤器匹配的所有行。导出保留现有的可见性限制，并且仅包含关键元数据，而不包含完整的 API 密钥。
 * 部署的详细信息显示在“概述”选项卡上跟踪图表下方的“详细信息”卡中，因此每个其他选项卡都使用整个页面宽度。该卡将它们分为代理服务器（URL 和版本）、源、运行时（部署类型、计算和数据库大小）和标识符（可复制部署和活动修订 ID），并带有解释不太明显字段的提示。* 部署的“详细信息”卡的“源”部分与部署的构建方式相匹配。 GitHub 部署显示其存储库、它跟踪的分支或标签，以及是否推送自动部署。 Docker 部署显示其映像，CLI 上传的部署指出它是使用 `langgraph deploy` 部署的。嵌套的 LangGraph 配置文件或托管 Deep Agents 项目目录直接链接到它。
 * 在第一个检查点之前取消或回滚恢复运行会使线程中断而不是空闲，并且取消的运行会记录其被取消的原因。
 * 创建使用 TypeSafe 兼容端点的评估器不再失败并出现 `Manifest type langchain.schema.runnable.RunnableSequence is not supported`。
-* 当部署无法运行时，手动触发运行规则会返回 422，例如，禁用 ClickHouse 查询时读取 ClickHouse 的规则，或者没有轨迹服务的数据平面上的轨迹规则。此前，触发器被接受并且默默地什么也不做。
-* 一旦线程的运行可用，线程详细信息就会显示新摄取的跟踪，甚至在线程列表赶上之前。当轮次不可用时，刷新按钮可让您再次检查。* The deployment Monitoring tab shows trace count, latency, and error rate alongside server metrics, all driven by one time range. The Overview tab no longer has the trace count chart, so deployment details appear first.
+* 当部署无法运行时，手动触发运行规则会返回 422，例如，禁用 ClickHouse 查询时读取 ClickHouse 的规则，或者没有轨迹服务的数据平面上的轨迹规则。之前，触发器被接受并且默默地什么也不做。
+* 一旦线程的运行可用，线程详细信息就会显示新摄取的跟踪，甚至在线程列表赶上之前。当轮次不可用时，刷新按钮可让您再次检查。* 部署监控选项卡显示跟踪计数、延迟和错误率以及服务器指标，所有这些均由一个时间范围驱动。 “概览”选项卡不再包含跟踪计数图表，因此首先显示部署详细信息。
 * 使用 `authType: mixed` 并禁用 OIDC SSO 和基本身份验证的自托管安装现在可以对每个远程 MCP 工具进行身份验证，包括之前返回 `401 Invalid token` 的数据集、工作区和运行工具。
 * 新的LangSmith体验欢迎模式在迁移工作区中的用户的任何经过身份验证的页面上出现一次，而不是仅在所有代理上出现。
-* Workspace deletion batches project cleanup to avoid request-size errors when a workspace has more than 100 agent-owned tracing projects.
-* LangSmith 为每个登录身份分别恢复最近使用的组织和工作空间，包括单独的 SSO 和常规登录。 Saved preferences survive logout and session expiry.
-* The sandbox list scrolls within the page, so you can reach sandboxes below the visible rows.
-* Studio loads child run inputs and outputs when converting a trace into thread state. Cloned threads keep the values recorded by each graph node.* ClickHouse 迁移作业报告连接错误和 HTTP 状态代码，而不仅仅是就绪超时。 TLS 准备情况检查使用后端的 CA 目录以及配置的 CA 捆绑包。
+* 当工作区有超过 100 个代理拥有的跟踪项目时，工作区删除会批量进行项目清理，以避免请求大小错误。
+* LangSmith 为每个登录身份单独恢复最近使用的组织和工作空间，包括单独的 SSO 和常规登录。保存的首选项在注销和会话到期后仍然有效。
+* 沙箱列表在页面内滚动，因此您可以到达可见行下方的沙箱。
+* Studio 在将跟踪转换为线程状态时加载子运行输入和输出。克隆的线程保留每个图节点记录的值。* ClickHouse 迁移作业报告连接错误和 HTTP 状态代码，而不仅仅是就绪超时。 TLS 准备情况检查使用后端的 CA 目录以及配置的 CA 捆绑包。
 * 一旦工作区达到其每月跟踪限制（与其他摄取端点匹配），发送到 OpenTelemetry 端点的跟踪将被拒绝，并返回 429。多部分和 OpenTelemetry 摄取也计入每小时摄取事件和有效负载大小限制。
 * Sandbox S3 正确挂载包含空格、标点符号和非 ASCII 字符的对象密钥的签名请求，避免读取这些文件时出现签名不匹配错误。
-* 委托沙箱可以访问私有 LangSmith API。* 自托管前端映像现在使用与 LangSmith 云相同的代码分割构建。第一个页面加载下载约 1 MB 的压缩 JavaScript，从约 9 MB 下降，其他页面按需加载代码。资产在图像构建时进行预压缩，内容哈希资产获得不可变的浏览器缓存策略，并且 HTML 保持不缓存，因此运行时配置保持最新。当浏览器选项卡打开代码已更改的页面时，浏览器选项卡在升级重新加载期间保持打开状态。使用严格的 `style-src` 策略启用 `frontend.includeNonce` 的部署也会将随机数应用于按需加载的样式表。
+* 委托沙箱可以访问私有 LangSmith API。* 自托管前端映像现在使用与 LangSmith 云相同的代码分割构建。第一个页面加载下载大约 1 MB 的压缩 JavaScript，从大约 9 MB 下降，其他页面按需加载代码。资产在图像构建时进行预压缩，内容哈希资产获得不可变的浏览器缓存策略，并且 HTML 保持不缓存，因此运行时配置保持最新。当浏览器选项卡打开代码已更改的页面时，浏览器选项卡在升级重新加载期间保持打开状态。使用严格的 `style-src` 策略启用 `frontend.includeNonce` 的部署也会将随机数应用于按需加载的样式表。
 * 在“连接”对话框而不是“设置”对话框中的“自定义标头”下编辑部署的自定义标头。它们仍然仅存储在您的浏览器中。
 * 设置`sandboxes.juicefs.redis.iamAuthProvider: azure`为JuiceFS元数据Redis使用Microsoft Entra ID，与`redis.external.iamAuthProvider`配置核心LangSmithRedis的方式相同。这也适用于客户管理的元数据 URL Secret。* 默认情况下，摄取队列将其 Go 内存限制设置为其容器内存限制的 90%，因此垃圾收集会在 pod 达到其限制并被 OOM 杀死之前释放内存。要更改比率，请在`ingestQueue.deployment.extraEnv`中设置`AUTOMEMLIMIT`，或将其设置为`off`以禁用它。显式的 `GOMEMLIMIT` 仍然优先。
 * 反馈评论和评估者推理呈现 Markdown，因此标题、列表、粗体文本和换行符以跟踪、注释队列和实验视图的格式显示。
@@ -2535,7 +2980,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 当带有自定义 API 密钥名称的模型预设为 Playground 默认值时，Playground 在加载时使用该密钥名称，而不是回退到提供程序的默认密钥，例如 `OPENAI_API_KEY`。
 * 注释队列中的审阅者注释部分是每个审阅者的单个注释，在您键入时自动保存。它取代了发送按钮和已发布注释列表。
 * 拖放到 Studio 聊天编辑器上的文件的附加方式与使用上传按钮选取的文件相同。
-* 自托管部署可以使用 `langsmith-insights-engine-fips` 映像与经 FIPS 验证的加密提供程序一起运行引擎。
+* 自托管部署可以使用 `langsmith-insights-engine-fips` 映像与经过 FIPS 验证的加密提供程序一起运行引擎。
 * 评估器概述显示每个提示变量映射到的内容，或者在未映射时显示“未映射的变量”，而不是自动生成的名称，如 `var1`。
 * 沙箱主机可以通过运营商配置的 HTTP 或 HTTPS 转发代理路由出站 TCP、HTTP 和 HTTPS 连接，在自托管图表中使用 `sandboxes.authProxy.httpProxy` 设置。 `noProxy` 中列出的主机是直接拨号的，并且通过 `config.customCa` 信任 HTTPS 代理。* 当您在示例之间切换时，数据集示例详细信息会刷新嵌套输出值。
 * 基岩模型配置可以使用自动路由或显式选择基岩运行时或基岩地幔端点。当 AWS 权限仅允许一个端点时，这支持通过两个端点可用的模型。
@@ -2545,7 +2990,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 创建部署时，新部署表单上的“提交”按钮被禁用，因此再次单击该按钮将不再发送第二个创建请求。
 * Claude Sonnet 5.5、Claude Opus 5.5、GPT-6.1 Sol 和 Gemini 3.8 Flash 可作为 Fleet 和 Agent Builder 中的直接选择模型使用。新的克劳德模型以适应性思维运行。
 
-**下载 Helm 图表：** [⟦T1277⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.14/langsmith-0.18.0-rc.14.tgz)
+**下载 Helm 图表：** [⟦T1485⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.14/langsmith-0.18.0-rc.14.tgz)
 
 **2026-10-07**
 
@@ -2555,17 +3000,17 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.8 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.8](#langsmith-0-18-0-rc-8)发行说明。
 
-**下载 Helm 图表：** [⟦T1279⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.13/langsmith-0.18.0-rc.13.tgz)
+**下载 Helm 图表：** [⟦T1487⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.13/langsmith-0.18.0-rc.13.tgz)
 
 **2026-10-07**
 
 ## langsmith-0.17.3
 
-**LangSmith版本：** `0.17.30`
+**LangSmith 版本：** `0.17.30`
 
 * 此版本包含与 langsmith-0.17.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.1](#langsmith-0-17-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1281⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.3/langsmith-0.17.3.tgz)
+**下载 Helm 图表：** [⟦T1489⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.3/langsmith-0.17.3.tgz)
 
 **2026-10-06**
 
@@ -2573,7 +3018,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 **LangSmith版本：** `0.18.4rc1`* 此版本打包了与 langsmith-0.18.0-rc.8 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.8](#langsmith-0-18-0-rc-8)发行说明。
 
-**下载 Helm 图表：** [⟦T1283⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.12/langsmith-0.18.0-rc.12.tgz)
+**下载 Helm 图表：** [⟦T1491⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.12/langsmith-0.18.0-rc.12.tgz)
 
 **2026-10-06**
 
@@ -2583,17 +3028,17 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.18.0-rc.8 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.8](#langsmith-0-18-0-rc-8)发行说明。
 
-**下载 Helm 图表：** [⟦T1285⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.11/langsmith-0.18.0-rc.11.tgz)
+**下载 Helm 图表：** [⟦T1493⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.11/langsmith-0.18.0-rc.11.tgz)
 
 **2026-10-06**
 
 ## langsmith-0.18.0-rc.10
 
-**LangSmith版本：**`0.18.4rc1`
+**LangSmith 版本：** `0.18.4rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.8 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.8](#langsmith-0-18-0-rc-8)发行说明。
 
-**下载 Helm 图表：** [⟦T1287⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.10/langsmith-0.18.0-rc.10.tgz)
+**下载 Helm 图表：** [⟦T1495⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.10/langsmith-0.18.0-rc.10.tgz)
 
 **2026-10-06**
 
@@ -2603,56 +3048,56 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.17.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.1](#langsmith-0-17-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1289⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.2/langsmith-0.17.2.tgz)
+**下载 Helm 图表：** [⟦T1497⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.2/langsmith-0.17.2.tgz)
 
 **2026-10-06**
 
 ## langsmith-0.16.41
 
-**LangSmith版本：** `0.16.70`
+**LangSmith 版本：** `0.16.70`
 
 * 此版本包含与 langsmith-0.16.40 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.40](#langsmith-0-16-40)发行说明。
 
-**下载 Helm 图表：** [⟦T1291⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.41/langsmith-0.16.41.tgz)
+**下载 Helm 图表：** [⟦T1499⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.41/langsmith-0.16.41.tgz)
 
 **2026-10-06**
 
 ## langsmith-0.16.40
 
-**LangSmith版本：**`0.16.70`* 内部改进和维护更新。
+**LangSmith版本：** `0.16.70`* 内部改进和维护更新。
 
-**下载 Helm 图表：** [⟦T1293⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.40/langsmith-0.16.40.tgz)
+**下载 Helm 图表：** [⟦T1501⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.40/langsmith-0.16.40.tgz)
 
 **2026-10-05**
 
 ## langsmith-0.18.0-rc.9
 
-**LangSmith 版本：** `0.18.4rc1`
+**LangSmith版本：** `0.18.4rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.8 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.8](#langsmith-0-18-0-rc-8)发行说明。
 
-**下载 Helm 图表：** [⟦T1295⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.9/langsmith-0.18.0-rc.9.tgz)
+**下载 Helm 图表：** [⟦T1503⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.9/langsmith-0.18.0-rc.9.tgz)
 
 **2026-10-05**
 
 ## langsmith-0.18.0-rc.8
 
-**LangSmith版本：**`0.18.4rc1`
+**LangSmith 版本：** `0.18.4rc1`
 
 * 内部改进和维护更新。
 
-**下载 Helm 图表：** [⟦T1297⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.8/langsmith-0.18.0-rc.8.tgz)
+**下载 Helm 图表：** [⟦T1505⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.8/langsmith-0.18.0-rc.8.tgz)
 
 **2026-10-05**
 
 ## langsmith-0.17.1
 
-**LangSmith 版本：** `0.17.30`
+**LangSmith版本：**`0.17.30`
 
 * 评估器测试直接在评估器面板中显示配置错误，例如缺少兼容端点 URL。
 * Azure 上的自托管沙箱可以通过 Azure Workload Identity 连接到具有 Microsoft Entra ID 的 JuiceFS 元数据 Redis，因此 Azure 托管 Redis 可以在禁用访问密钥的情况下运行。将 `?auth-provider=azure` 添加到 `rediss://` `sandboxes.juicefs.redis.metaURL`，无需用户名或密码。
 
-**下载 Helm 图表：** [⟦T1302⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.1/langsmith-0.17.1.tgz)
+**下载 Helm 图表：** [⟦T1510⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.1/langsmith-0.17.1.tgz)
 
 **2026-10-03**
 
@@ -2662,8 +3107,8 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 自托管 Insights 部署可以选择使用 Vertex AI 模型的 Google 应用程序默认凭据，而不是存储服务帐户 JSON。
 * 当没有可用的存储服务帐户凭据或 LLM 身份验证代理凭据时，自托管 LangSmith Chat 可以使用 Google 应用程序默认凭据对 Vertex AI 工作区模型进行身份验证。
 * 自定义应用程序仅在配置沙箱服务 URL 和签名密钥时提供浏览器创建和编辑功能，从而防止在配置不完整的部署中出现配置失败。
-* 自托管 LangSmith 操作员可以将精确的 OpenAI 兼容端点和 Azure 范围列入白名单，因此 Playground 和评估器调用可以使用可刷新的 Azure 工作负载身份令牌进行身份验证。
-* 消息视图显示 OpenAI 响应 API 调用上的用户消息，该调用将其作为纯字符串发送，这就是与 `previous_response_id` 链接的调用或对话发送每个新回合的方式。此前，这些用户消息已被删除。* 模型配置编辑器和网关主页代码示例说明网关应用模型和连接设置，而必须在 API 请求中设置最大令牌和温度等生成参数。
+* 自托管 LangSmith 操作员可以将与 OpenAI 兼容的端点和 Azure 范围列入白名单，因此 Playground 和评估器调用可以使用可刷新的 Azure 工作负载身份令牌进行身份验证。
+* 消息视图显示 OpenAI 响应 API 调用上的用户消息，该消息以纯字符串形式发送，这就是与 `previous_response_id` 链接的调用或对话发送每个新回合的方式。此前，这些用户消息已被删除。* 模型配置编辑器和网关主页代码示例说明网关应用模型和连接设置，而必须在 API 请求中设置最大令牌和温度等生成参数。
 * 在自托管和 BYOC 部署中，组织管理员可以选择引擎在哪些模型提供程序上运行，查看每个提供程序的密钥是否已准备好，并从 **设置** > **引擎** > **模型提供程序** 添加缺少的密钥。
 * V1 仪表板图例保留在 ClickHouse 部署中的图表卡中。当图例空间不足时，菜单中会提供额外的系列。
 * 在 AWS Bedrock 上使用 Claude Opus 5.5 或 Sonnet 5.5 的 LLM 法官评估者不会再因不受支持的强制工具选择而失败。
@@ -2675,22 +3120,22 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 * 当客户托管的模型提供商拒绝引擎扫描时，项目页面会说明是否需要注意凭据、模型访问或提供商配额。* Google Vertex AI 模型配置将 Anthropic Claude 模型路由到 Vertex 的本机 Anthropic Messages API，而 Gemini 和开放模型继续使用 OpenAI 兼容端点。现有的裸 Claude ID 仍然有效，并且发布商合格的 ID 会自动标准化。
 * 创建公共跟踪或线程共享链接需要读取运行的权限，包括其输入和输出。
 * 当您通过统一端点调用已保存的模型配置时，LLM Gateway 将应用现有的自定义提供程序后备策略。现有策略无需修改即可工作，显式模型配置策略优先。
-* LangSmith 聊天在一回合中大约需要四倍的步骤，因此大型自定义应用程序构建可以完成，而不是以“达到递归限制 250”错误结束。
+* LangSmith 聊天在一回合中大约需要四倍的步骤，因此大型自定义应用程序构建可以完成，而不是以“达到 250 的递归限制”错误结束。
 * 当没有附加运行时时，删除跟踪项目会删除其代理环境。当生产环境被删除时，代理读取将继续工作。
-* 单击线程或轨迹评估器上的“测试”会显示导出和验证失败，而不是显示为不执行任何操作。* 自托管引擎可以选择使用本机 Amazon Bedrock 运行时，并为引擎模型显式配置系统推理配置文件。 Mantle 仍然是所有凭证类型的默认设置，并且 Engine 永远不会自动选择全局配置文件。
+* 单击线程或轨迹评估器上的“测试”会显示导出和验证失败，而不是看起来不执行任何操作。* 自托管引擎可以选择使用本机 Amazon Bedrock 运行时，并为引擎模型显式配置系统推理配置文件。 Mantle 仍然是所有凭证类型的默认设置，并且 Engine 永远不会自动选择全局配置文件。
 * 自托管引擎的 GitHub 应用程序设置使用 `ENGINE_GITHUB_*` 名称，例如 `ENGINE_GITHUB_APP_ID` 和 `ENGINE_GITHUB_APP_PRIVATE_KEY`。当新名称未设置或为空时，以前的 `FORGE_GITHUB_*` 名称仍然有效并适用。
 
-**下载 Helm 图表：** [⟦T1310⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.65/langsmith-0.17.0-rc.65.tgz)
+**下载 Helm 图表：** [⟦T1518⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.65/langsmith-0.17.0-rc.65.tgz)
 
 **2026-10-02**
 
 ## langsmith-0.18.0-rc.7
 
-**LangSmith版本：**`0.18.2rc1`
+**LangSmith 版本：** `0.18.2rc1`
 
 * 此版本打包了与 langsmith-0.18.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.1](#langsmith-0-18-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1312⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.7/langsmith-0.18.0-rc.7.tgz)
+**下载 Helm 图表：** [⟦T1520⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.7/langsmith-0.18.0-rc.7.tgz)
 
 **2026-10-02**
 
@@ -2700,7 +3145,7 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 内部改进和维护更新。
 
-**下载 Helm 图表：** [⟦T1314⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.6/langsmith-0.18.0-rc.6.tgz)
+**下载 Helm 图表：** [⟦T1522⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.6/langsmith-0.18.0-rc.6.tgz)
 
 **2026-10-02**
 
@@ -2710,25 +3155,25 @@ LangSmith v0.18 是自托管部署的推荐版本。它将工作区移动到新�
 
 * 此版本打包了与 langsmith-0.17.0-rc.61 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.61](#langsmith-0-17-0-rc-61)发行说明。
 
-**下载 Helm 图表：** [⟦T1316⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.64/langsmith-0.17.0-rc.64.tgz)
+**下载 Helm 图表：** [⟦T1524⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.64/langsmith-0.17.0-rc.64.tgz)
 
 **2026-10-02**
 
 ## langsmith-0.17.0-rc.63
 
-**LangSmith 版本：** `0.17.29rc7`* 此版本打包了与 langsmith-0.17.0-rc.61 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.61](#langsmith-0-17-0-rc-61)发行说明。
+**LangSmith版本：** `0.17.29rc7`* 此版本打包了与 langsmith-0.17.0-rc.61 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.61](#langsmith-0-17-0-rc-61)发行说明。
 
-**下载 Helm 图表：** [⟦T1318⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.63/langsmith-0.17.0-rc.63.tgz)
+**下载 Helm 图表：** [⟦T1526⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.63/langsmith-0.17.0-rc.63.tgz)
 
 **2026-10-02**
 
 ## langsmith-0.17.0-rc.62
 
-**LangSmith版本：** `0.17.29rc7`
+**LangSmith 版本：** `0.17.29rc7`
 
 * 此版本打包了与 langsmith-0.17.0-rc.61 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.61](#langsmith-0-17-0-rc-61)发行说明。
 
-**下载 Helm 图表：** [⟦T1320⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.62/langsmith-0.17.0-rc.62.tgz)
+**下载 Helm 图表：** [⟦T1528⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.62/langsmith-0.17.0-rc.62.tgz)
 
 **2026-10-02**
 
@@ -2740,7 +3185,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 ### 重大变更* 对于沙盒和快照列表，不推荐使用 `limit` 和 `offset` 进行分页。
 * 当创建时省略 `compression` 参数时，自托管批量导出现在默认为 `zstandard` 压缩。以前，默认值为 `gzip`。要在 Helm 图表中覆盖此默认值，请参阅 [Compression](/langsmith/data-export#compression)。
-* 通过跟踪操作创建跟踪项目现在需要`projects:create`和`runs:create`。以前，仅需要`runs:create`。
+* 通过跟踪操作创建跟踪项目现在需要`projects:create`和`runs:create`。以前，只需要`runs:create`。
 * 对于启用 SmithDB 的安装：
   * 默认缓存现在为每个 Pod 使用 PersistentVolumeClaim，而不是本地 SSD `emptyDir`。要保留本地 SSD 存储，请在升级之前应用 v0.17 本地 SSD 值。请参阅[Cache storage](/langsmith/self-host-smithdb-infrastructure#cache-storage)。
   * 查询、摄取和压缩工作线程的 HPA 设置现在位于 `autoscaling.hpa.*` 下。
@@ -2764,7 +3209,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 使用 [Organization Restricted role](/langsmith/rbac#organization-restricted) 为承包商和合作伙伴提供工作空间访问权限，而无需公开账单、设置或使用情况。
 * 组织管理员和操作员可以[deactivate and reactivate members' personal access tokens](/langsmith/create-account-api-key#deactivate-or-delete-a-personal-access-token)。
 
-### 沙盒
+### 沙箱
 
 * 沙箱通常在所有云中可用。
 * 沙箱不再需要显式的 JuiceFS 依赖性。
@@ -2783,17 +3228,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 升级前查看[upgrade guide](/langsmith/self-host-upgrades)。
 
-**下载 Helm 图表：** [⟦T1339⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0/langsmith-0.17.0.tgz)
+**下载 Helm 图表：** [⟦T1547⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0/langsmith-0.17.0.tgz)
 
 **2026-10-02**
 
 ## langsmith-0.16.39
 
-**LangSmith版本：** `0.16.69`
+**LangSmith 版本：** `0.16.69`
 
 * LangSmith 通过更有效地重用模型定价数据，同时保留自定义定价和计算成本，减少了跟踪摄取期间的 Redis 负载。
 
-**下载 Helm 图表：** [⟦T1341⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.39/langsmith-0.16.39.tgz)
+**下载 Helm 图表：** [⟦T1549⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.39/langsmith-0.16.39.tgz)
 
 **2026-10-02**## langsmith-0.18.0-rc.5
 
@@ -2801,7 +3246,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.18.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.1](#langsmith-0-18-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1343⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.5/langsmith-0.18.0-rc.5.tgz)
+**下载 Helm 图表：** [⟦T1551⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.5/langsmith-0.18.0-rc.5.tgz)
 
 **2026-10-02**
 
@@ -2812,7 +3257,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * LLM 法官评估者的提示包含旧的和当前的输出模式，现在根据法官实际使用的模式检查分数，因此他们的分数被保存，错误被记录在正确的反馈键下。
 * 在更新现有示例时，使用`PUT /v1/platform/datasets/{dataset_id}/examples`替换一次请求中的数据集示例再次成功；之前，它在使用较新的示例存储进行安装时返回 500 错误，包括全新的自托管安装。
 
-**下载 Helm 图表：** [⟦T1346⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.61/langsmith-0.17.0-rc.61.tgz)
+**下载 Helm 图表：** [⟦T1554⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.61/langsmith-0.17.0-rc.61.tgz)
 
 **2026-10-02**
 
@@ -2823,7 +3268,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 将模型清除按钮移至模型配置组合框中。
 * 引擎接受操作员配置的 GitHub 应用程序页面 URL，而不限制其路径布局，包括企业范围的 GitHub Enterprise Cloud 应用程序。
 
-**下载 Helm 图表：** [⟦T1348⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.60/langsmith-0.17.0-rc.60.tgz)
+**下载 Helm 图表：** [⟦T1556⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.60/langsmith-0.17.0-rc.60.tgz)
 
 **2026-10-01**
 
@@ -2834,7 +3279,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * V1 仪表板图例在 ClickHouse 部署中保留在图表卡中，当图例空间不足时，菜单中会提供额外的系列。
 * 跟踪和运行列表显示一个垂直滚动条，可滚动表行并反映其位置，无需额外的外部滚动条。
 
-**下载 Helm 图表：** [⟦T1350⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.59/langsmith-0.17.0-rc.59.tgz)
+**下载 Helm 图表：** [⟦T1558⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.59/langsmith-0.17.0-rc.59.tgz)
 
 **2026-10-01**
 
@@ -2842,27 +3287,27 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 **LangSmith 版本：** `0.18.2rc1`* 此版本打包了与 langsmith-0.18.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.1](#langsmith-0-18-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1352⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.4/langsmith-0.18.0-rc.4.tgz)
+**下载 Helm 图表：** [⟦T1560⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.4/langsmith-0.18.0-rc.4.tgz)
 
 **2026-10-01**
 
 ## langsmith-0.16.38
 
-**LangSmith 版本：** `0.16.68`
+**LangSmith版本：** `0.16.68`
 
 * 此版本包含与 langsmith-0.16.37 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.37](#langsmith-0-16-37)发行说明。
 
-**下载 Helm 图表：** [⟦T1354⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.38/langsmith-0.16.38.tgz)
+**下载 Helm 图表：** [⟦T1562⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.38/langsmith-0.16.38.tgz)
 
 **2026-10-01**
 
 ## langsmith-0.17.0-rc.58
 
-**LangSmith版本：** `0.17.29rc4`
+**LangSmith 版本：** `0.17.29rc4`
 
 * 此版本打包了与 langsmith-0.17.0-rc.56 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.56](#langsmith-0-17-0-rc-56)发行说明。
 
-**下载 Helm 图表：** [⟦T1356⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.58/langsmith-0.17.0-rc.58.tgz)
+**下载 Helm 图表：** [⟦T1564⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.58/langsmith-0.17.0-rc.58.tgz)
 
 **2026-10-01**
 
@@ -2872,7 +3317,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.18.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.1](#langsmith-0-18-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1358⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.3/langsmith-0.18.0-rc.3.tgz)
+**下载 Helm 图表：** [⟦T1566⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.3/langsmith-0.18.0-rc.3.tgz)
 
 **2026-10-01**
 
@@ -2882,78 +3327,78 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.56 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.56](#langsmith-0-17-0-rc-56)发行说明。
 
-**下载 Helm 图表：** [⟦T1360⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.57/langsmith-0.17.0-rc.57.tgz)
+**下载 Helm 图表：** [⟦T1568⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.57/langsmith-0.17.0-rc.57.tgz)
 
 **2026-10-01**
 
 ## langsmith-0.17.0-rc.56
 
-**LangSmith 版本：** `0.17.29rc4`* 可选择在 Smith-go 中嵌入轨迹 gRPC 服务器。
-* 自托管 LangSmith 操作员可以将精确的 OpenAI 兼容端点和 Azure 范围列入白名单，以便 Playground 和评估器调用通过可刷新的 Azure 工作负载身份令牌进行身份验证。
+**LangSmith版本：**`0.17.29rc4`* 可选择在 Smith-go 中嵌入轨迹 gRPC 服务器。
+* 自托管 LangSmith 操作员可以将精确的 OpenAI 兼容端点和 Azure 范围列入白名单，以便 Playground 和评估器调用使用可刷新的 Azure 工作负载身份令牌进行身份验证。
 * 消息视图显示 OpenAI 响应 API 调用上的用户消息，该消息以纯字符串形式发送，这就是与 previous_response_id 链接的调用或每个新回合发送的对话的方式；此前，这些用户消息已被删除。
 * 模型配置编辑器和网关主页代码示例解释了网关应用模型和连接设置，而必须在 API 请求中设置最大令牌和温度等生成参数。
 * 在自托管和 BYOC 部署中，组织管理员可以选择引擎运行的模型提供程序，查看每个提供程序的密钥是否已准备好，并从“设置”>“引擎”>“模型提供程序”添加缺少的密钥。
 
-**下载 Helm 图表：** [⟦T1362⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.56/langsmith-0.17.0-rc.56.tgz)
+**下载 Helm 图表：** [⟦T1570⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.56/langsmith-0.17.0-rc.56.tgz)
 
 **2026-10-01**
 
 ## langsmith-0.16.37
 
-**LangSmith版本：** `0.16.68`
+**LangSmith 版本：** `0.16.68`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1364⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.37/langsmith-0.16.37.tgz)
+**下载 Helm 图表：** [⟦T1572⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.37/langsmith-0.16.37.tgz)
 
 **2026-09-30**
 
-## langsmith-0.17.0-rc.55**LangSmith版本：** `0.17.29rc3`
+## langsmith-0.17.0-rc.55**LangSmith 版本：** `0.17.29rc3`
 
 * 此版本打包了与 langsmith-0.17.0-rc.54 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.54](#langsmith-0-17-0-rc-54)发行说明。
 
-**下载 Helm 图表：** [⟦T1366⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.55/langsmith-0.17.0-rc.55.tgz)
+**下载 Helm 图表：** [⟦T1574⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.55/langsmith-0.17.0-rc.55.tgz)
 
 **2026-09-30**
 
 ## langsmith-0.17.0-rc.54
 
-**LangSmith版本：**`0.17.29rc3`
+**LangSmith 版本：** `0.17.29rc3`
 
 * 编辑了 Context Hub Webhook 以加载其保存的自定义标头而不是不相关的响应标头，从而防止保存时覆盖。
 * 允许自托管 Insights 部署明确选择 Vertex AI 模型的 Google 应用程序默认凭据，而不是存储服务帐户 JSON。
-* 在没有可用的存储服务帐户凭据或 LLM 身份验证代理凭据时，启用自托管 LangSmith 聊天，以使用 Google 应用程序默认凭据对 Vertex AI 工作区模型进行身份验证。
+* 在没有存储服务帐户凭据或 LLM 身份验证代理凭据可用时，启用自托管 LangSmith 聊天，以使用 Google 应用程序默认凭据对 Vertex AI 工作区模型进行身份验证。
 * 仅在配置沙箱服务 URL 和签名密钥时才提供自定义应用程序浏览器创建和编辑，从而防止在配置不完整的部署中出现配置失败。有关设置要求，请参阅[Configure self-hosted chat](/langsmith/custom-apps#configure-self-hosted-chat)。
 
-**下载 Helm 图表：** [⟦T1368⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.54/langsmith-0.17.0-rc.54.tgz)
+**下载 Helm 图表：** [⟦T1576⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.54/langsmith-0.17.0-rc.54.tgz)
 
 **2026-09-30**
 
 ## langsmith-0.18.0-rc.2
 
-**LangSmith 版本：** `0.18.2rc1`* 此版本打包了与 langsmith-0.18.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.1](#langsmith-0-18-0-rc-1)发行说明。
+**LangSmith版本：** `0.18.2rc1`* 此版本打包了与 langsmith-0.18.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.18.0-rc.1](#langsmith-0-18-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1370⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.2/langsmith-0.18.0-rc.2.tgz)
+**下载 Helm 图表：** [⟦T1578⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.2/langsmith-0.18.0-rc.2.tgz)
 
 **2026-09-30**
 
 ## langsmith-0.17.0-rc.53
 
-**LangSmith版本：**`0.17.29rc2`
+**LangSmith 版本：** `0.17.29rc2`
 
 * 此版本打包了与 langsmith-0.17.0-rc.52 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.52](#langsmith-0-17-0-rc-52)发行说明。
 
-**下载 Helm 图表：** [⟦T1372⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.53/langsmith-0.17.0-rc.53.tgz)
+**下载 Helm 图表：** [⟦T1580⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.53/langsmith-0.17.0-rc.53.tgz)
 
 **2026-09-30**
 
 ## langsmith-0.16.36
 
-**LangSmith 版本：** `0.16.67`
+**LangSmith版本：** `0.16.67`
 
-* 此版本包含与 langsmith-0.16.34 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.34](#langsmith-0-16-34)发行说明。
+* 此版本打包了与 langsmith-0.16.34 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.34](#langsmith-0-16-34)发行说明。
 
-**下载 Helm 图表：** [⟦T1374⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.36/langsmith-0.16.36.tgz)
+**下载 Helm 图表：** [⟦T1582⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.36/langsmith-0.16.36.tgz)
 
 **2026-09-30**
 
@@ -2979,7 +3424,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 部署后自动运行 BYOC 预览 E2E 并报告 PR。
 * Gemini OpenAI 兼容请求现在使用 Google 记录的skip_thought_signature_validator 哨兵填充缺少的工具调用思想签名，包括配置的 Gemini 路由。所提供的签名被保留。此解决方法允许无法往返签名的客户端继续工具对话，但不会恢复推理状态，并且可能会降低模型质量。
 * 需要附件的在线和预览测试沙箱评估器现在在评分之前通过元数据 HEAD 解析每个附件的 MIME 类型。因此，即使附件密钥没有音频扩展，只要存储报告音频内容类型，内置语音指标就可以选择通话录音。
-* 示例时间戳解析接受紧凑的日历时间戳、不带秒的时间以及其他 UTC 偏移格式。历史示例查询保留了微秒精度和数据集标签处理。元数据过滤器在双引号键内保留撇号。* 定价页面“所有型号”下列出的 OpenAI 型号现已解决成本问题，例如 GPT-5.6 Luna 和 Terra。每日价格同步仅读取页面默认显示的三个型号，因此其余型号保留最初创建的价格。报告没有提供者的运行也得到了纠正：GPT-5.6 Luna 和 Terra 的定价仍然是其发布费率，是 OpenAI 今天收费的 5 倍和 1.25 倍。
+* 示例时间戳解析接受紧凑的日历时间戳、不带秒的时间以及其他 UTC 偏移格式。历史示例查询保留了微秒精度和数据集标签处理。元数据过滤器在双引号键内保留撇号。* 定价页面“所有型号”下列出的 OpenAI 型号现已解决成本问题，例如 GPT-5.6 Luna 和 Terra。每日价格同步仅读取页面默认显示的三个型号，因此其余型号保留最初创建的价格。报告没有提供商的运行也得到了更正：GPT-5.6 Luna 和 Terra 的定价仍然是其发布费率，是 OpenAI 今天收费的 5 倍和 1.25 倍。
 * 监控图表描述现在换行为多行，因此全文仍然可见。
 * 加载已保存的 Bedrock Converse 配置（其模型 ID 是应用程序推理配置文件 ARN）现在将提供程序设置保留在额外参数中，因此预设运行时无需重新输入。
 * 通过 Vertex AI 在 Gemini 3.x 模型上聊天现在完成了连续调用多个工具的回合，而不是一旦模型在调用之间讲述其工作就失败。
@@ -2990,7 +3435,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了没有代理的工作区的路由。
 * LangSmith Chat 现在在修改后的跟踪表上读取和写入 `field:value` 过滤器语法，并根据您的要求选择正确的范围 - 单次运行、根运行、任何运行或线程。它无法在您所在的范围内表达的过滤器被拒绝，而不是默默地清空表。
 
-**下载 Helm 图表：** [⟦T1377⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.1/langsmith-0.18.0-rc.1.tgz)
+**下载 Helm 图表：** [⟦T1585⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.18.0-rc.1/langsmith-0.18.0-rc.1.tgz)
 
 **2026-09-30**
 
@@ -3000,35 +3445,35 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1379⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.52/langsmith-0.17.0-rc.52.tgz)
+**下载 Helm 图表：** [⟦T1587⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.52/langsmith-0.17.0-rc.52.tgz)
 
 **2026-09-30**
 
 ## langsmith-0.17.0-rc.51
 
-**LangSmith版本：** `0.17.28rc1`
+**LangSmith版本：**`0.17.28rc1`
 
-* 此版本打包了与 langsmith-0.17.0-rc.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.42](#langsmith-0-17-0-rc-42)发行说明。**下载 Helm 图表：** [⟦T1381⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.51/langsmith-0.17.0-rc.51.tgz)
+* 此版本打包了与 langsmith-0.17.0-rc.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.42](#langsmith-0-17-0-rc-42)发行说明。**下载 Helm 图表：** [⟦T1589⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.51/langsmith-0.17.0-rc.51.tgz)
 
 **2026-09-29**
 
 ## langsmith-0.17.0-rc.50
 
-**LangSmith版本：** `0.17.28rc1`
+**LangSmith 版本：** `0.17.28rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.42](#langsmith-0-17-0-rc-42)发行说明。
 
-**下载 Helm 图表：** [⟦T1383⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.50/langsmith-0.17.0-rc.50.tgz)
+**下载 Helm 图表：** [⟦T1591⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.50/langsmith-0.17.0-rc.50.tgz)
 
 **2026-09-29**
 
 ## langsmith-0.17.0-rc.49
 
-**LangSmith 版本：** `0.17.28rc1`
+**LangSmith版本：** `0.17.28rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.42](#langsmith-0-17-0-rc-42)发行说明。
 
-**下载 Helm 图表：** [⟦T1385⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.49/langsmith-0.17.0-rc.49.tgz)
+**下载 Helm 图表：** [⟦T1593⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.49/langsmith-0.17.0-rc.49.tgz)
 
 **2026-09-29**
 
@@ -3038,17 +3483,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.44 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.44](#langsmith-0-17-0-rc-44)发行说明。
 
-**下载 Helm 图表：** [⟦T1387⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.48/langsmith-0.17.0-rc.48.tgz)
+**下载 Helm 图表：** [⟦T1595⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.48/langsmith-0.17.0-rc.48.tgz)
 
 **2026-09-29**
 
 ## langsmith-0.17.0-rc.46
 
-**LangSmith版本：** `0.17.28rc1`
+**LangSmith版本：**`0.17.28rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.42](#langsmith-0-17-0-rc-42)发行说明。
 
-**下载 Helm 图表：** [⟦T1389⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.46/langsmith-0.17.0-rc.46.tgz)
+**下载 Helm 图表：** [⟦T1597⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.46/langsmith-0.17.0-rc.46.tgz)
 
 **2026-09-29**
 
@@ -3056,7 +3501,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 **LangSmith 版本：** `0.17.29rc1`* 此版本打包了与 langsmith-0.17.0-rc.44 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.44](#langsmith-0-17-0-rc-44)发行说明。
 
-**下载 Helm 图表：** [⟦T1391⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.47/langsmith-0.17.0-rc.47.tgz)
+**下载 Helm 图表：** [⟦T1599⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.47/langsmith-0.17.0-rc.47.tgz)
 
 **2026-09-29**
 
@@ -3066,7 +3511,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.16.34 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.34](#langsmith-0-16-34)发行说明。
 
-**下载 Helm 图表：** [⟦T1393⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.35/langsmith-0.16.35.tgz)
+**下载 Helm 图表：** [⟦T1601⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.35/langsmith-0.16.35.tgz)
 
 **2026-09-29**
 
@@ -3076,31 +3521,31 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.42](#langsmith-0-17-0-rc-42)发行说明。
 
-**下载 Helm 图表：** [⟦T1395⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.45/langsmith-0.17.0-rc.45.tgz)
+**下载 Helm 图表：** [⟦T1603⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.45/langsmith-0.17.0-rc.45.tgz)
 
 **2026-09-28**
 
 ## langsmith-0.17.0-rc.44
 
-**LangSmith 版本：** `0.17.29rc1`
+**LangSmith版本：**`0.17.29rc1`
 
-*“跟踪工具”选项卡显示功能工具以及提供者服务器工具，例如OpenAI tool_search，并且无法识别的条目不再隐藏运行中的其他工具。
+*“跟踪工具”选项卡显示功能工具以及提供者服务器工具，例如OpenAItool_search，并且无法识别的条目不再隐藏运行中的其他工具。
 
-**下载 Helm 图表：** [⟦T1397⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.44/langsmith-0.17.0-rc.44.tgz)
+**下载 Helm 图表：** [⟦T1605⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.44/langsmith-0.17.0-rc.44.tgz)
 
 **2026-09-26**
 
 ## langsmith-0.17.0-rc.43
 
-**LangSmith 版本：** `0.17.28rc1`
+**LangSmith版本：**`0.17.28rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.42](#langsmith-0-17-0-rc-42)发行说明。
 
-**下载 Helm 图表：** [⟦T1399⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.43/langsmith-0.17.0-rc.43.tgz)
+**下载 Helm 图表：** [⟦T1607⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.43/langsmith-0.17.0-rc.43.tgz)
 
 **2026-09-24**## langsmith-0.17.0-rc.42
 
-**LangSmith版本：** `0.17.28rc1`
+**LangSmith 版本：** `0.17.28rc1`
 
 * 评估器列表 API 接受 agent_id 过滤器以返回附加到代理环境或标记数据集的评估器。
 * 在未配置 API 密钥时，自托管 Playground 和 LLM 评估器可以使用 Azure Kubernetes 服务工作负载身份向 Azure OpenAI 进行身份验证。
@@ -3124,10 +3569,10 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 线程跟踪 API 接受 `trace_filter` 和 `tree_filter` 查询参数，用于过滤根运行并匹配跟踪树中任何位置的运行。
 * 按创建者过滤自定义应用程序列表，并将选择保留在页面 URL 中。* 保留红队探测claims_no_terminal_answer。
 * 隐藏没有匹配键的反馈快捷键。
-* 当配置无效时，评估器侧面板禁用“保存”并显示原因；更正配置后可以再次保存。
+* 当配置无效时，评估器侧面板禁用“保存”并显示原因；更正配置可再次启用保存。
 * 浏览器返回在返回最初加载的页面时保留了导航防护，包括清理空的、未部署的自定义应用程序。
 * 现在，使用“包括注释者姓名和每行注释”下载实验结果时，每个反馈列中都会保留自动评估者分数以及人工注释。
-* 评估者表格在保存工具提示中而不是横幅中解释了验证错误；在配置生效之前，保存保持禁用状态。
+* 评估者表格在保存工具提示中而不是横幅中解释了验证错误；在配置生效之前，“保存”保持禁用状态。
 * 沙箱可以代表您调用LangSmith API，而无需沙箱内的 API 密钥；在创建时传递`access_delegation`，授予您完全访问权限或特定的权限列表；沙箱从来不保存凭证，并且拨款的上限取决于您在每次请求时可以执行的操作。* 从系统快照的共享、只读目录创建沙箱：system/default:latest、system/custom-apps:latest 使用 Smith Apps 工具，以及 system/code-evaluators:latest 使用预安装的 NumPy，从相同的沙箱和队列选择器中选择系统或工作区快照。
 * 使用通过 API 密钥进行身份验证的组织范围模型配置的评估者不再尝试按模型进行 OAuth 令牌交换，并且以这种方式配置的 Amazon Bedrock 模型不再因不受支持而被拒绝。
 * 网关仅请求共享网关项目记录的跟踪，而不是在 API 密钥或特定于用户的项目中创建重复项；现有的特定于调用者的项目及其历史痕迹保持不变。
@@ -3139,7 +3584,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * TypeSafe Jev 调用的 LLM 网关跟踪包括令牌使用情况以及按 TypeSafe 公布的费率计算的成本。
 * 使用 30 分钟的分段 ABAC 延迟窗口。
 * 系统/代码评估器：最新快照包括 pandas、jsonschema、SciPy 和 scikit-learn 以及 NumPy，因此评估器可以使用 ACE 支持的 Python 包，而无需安装它们。* 通过轨迹处理传播可用工具 (2/7)。
-* 从 OpenAI 痕迹中提取可用工具 (3/7)。
+* 从 OpenAI 跟踪中提取可用工具 (3/7)。
 * LangChain 轨迹使用根运行中的消息 ID 来识别主要对话，当没有唯一匹配可用或可选根丰富失败时，回退到现有选择，其他格式不会获取此丰富，并且处理运行和可选根共享一个字节预算，默认消息视图和轨迹贡献限制为 200 MB。
 * 项目统计侧边栏显示缓存命中率高于流速率，帮助您查看提示缓存提供的输入令牌的份额。
 * 侧边栏打开通知，查看平台公告和账户通知，不打扰您的工作；事件警报仍然位于页面顶部。
@@ -3149,21 +3594,21 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 评估器配置表单显示每个支持的输入大小的完整采样率百分比。
 * 保存问题板的 GitHub 设置会清除项目中每个问题的修复分支和拉取请求链接，即使存储库本身没有更改，因此仅编辑基本分支或自动打开 PR 切换会默默地将问题与已打开或合并的拉取请求分离；董事会设置不再触及这些链接。* 当跟踪批次的上传时间比服务器等待的时间长时，/runs/multipart 和 /runs/batch 停止读取并返回 408 请求超时而不是 503；由服务器而不是上传导致的超时返回 504。
 * 组织可以从常规设置中禁用 API 密钥验证的密钥创建；具有组织管理权限的登录用户可以更新设置，并且现有密钥继续有效。
-* 当使用response_schema调用interrupt()的图表时，Studio会呈现简历值的类型字段，而不是自由格式的JSON编辑器；没有模式的中断保留了 JSON 编辑器。
+* 当使用response_schema调用interrupt()的图表时，Studio会呈现简历值的键入字段，而不是自由格式的JSON编辑器；没有模式的中断保留了 JSON 编辑器。
 * 部署表单在提交前修剪环境变量名称周围的空格，防止意外空格导致部署失败；环境变量值保持不变。
 * API 密钥页面上的工作区工具提示保持紧凑，让您滚动浏览完整列表，同时保持标题可见。* LLM 网关从统一 API 请求和回退中省略了温度，除非明确支持目标 OpenAI 模型和推理设置，从而防止较新模型上出现不支持的温度错误；自定义OpenAI兼容提供程序和本机直通请求保持不变。
 
-**下载 Helm 图表：** [⟦T1404⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.42/langsmith-0.17.0-rc.42.tgz)
+**下载 Helm 图表：** [⟦T1612⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.42/langsmith-0.17.0-rc.42.tgz)
 
 **2026-09-24**
 
 ## langsmith-0.16.34
 
-**LangSmith 版本：** `0.16.67`
+**LangSmith版本：**`0.16.67`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1406⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.34/langsmith-0.16.34.tgz)
+**下载 Helm 图表：** [⟦T1614⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.34/langsmith-0.16.34.tgz)
 
 **2026-09-23**
 
@@ -3173,17 +3618,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 将沙箱来宾 Linux 内核更新至 6.1.186，以包含自托管沙箱映像中的安全修复程序。
 
-**下载 Helm 图表：** [⟦T1408⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.33/langsmith-0.16.33.tgz)
+**下载 Helm 图表：** [⟦T1616⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.33/langsmith-0.16.33.tgz)
 
 **2026-09-23**
 
 ## langsmith-0.17.0-rc.41
 
-**LangSmith 版本：** `0.17.25rc1`
+**LangSmith版本：**`0.17.25rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。
 
-**下载 Helm 图表：** [⟦T1410⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.41/langsmith-0.17.0-rc.41.tgz)
+**下载 Helm 图表：** [⟦T1618⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.41/langsmith-0.17.0-rc.41.tgz)
 
 **2026-09-23**
 
@@ -3191,7 +3636,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 **LangSmith 版本：** `0.17.25rc1`
 
-* 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。**下载 Helm 图表：** [⟦T1412⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.40/langsmith-0.17.0-rc.40.tgz)
+* 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。**下载 Helm 图表：** [⟦T1620⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.40/langsmith-0.17.0-rc.40.tgz)
 
 **2026-09-23**
 
@@ -3201,17 +3646,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 实验表中的评估器列标题不再以固定宽度截断 - 加宽列可显示完整的评估器名称，并且拖动列现在会立即更改其宽度，而不是看起来不执行任何操作。
 
-**下载 Helm 图表：** [⟦T1414⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.32/langsmith-0.16.32.tgz)
+**下载 Helm 图表：** [⟦T1622⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.32/langsmith-0.16.32.tgz)
 
 **2026-09-23**
 
 ## langsmith-0.17.0-rc.39
 
-**LangSmith版本：** `0.17.25rc1`
+**LangSmith 版本：** `0.17.25rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。
 
-**下载 Helm 图表：** [⟦T1416⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.39/langsmith-0.17.0-rc.39.tgz)
+**下载 Helm 图表：** [⟦T1624⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.39/langsmith-0.17.0-rc.39.tgz)
 
 **2026-09-22**
 
@@ -3221,7 +3666,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。
 
-**下载 Helm 图表：** [⟦T1418⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.38/langsmith-0.17.0-rc.38.tgz)
+**下载 Helm 图表：** [⟦T1626⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.38/langsmith-0.17.0-rc.38.tgz)
 
 **2026-09-22**
 
@@ -3231,7 +3676,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1420⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.31/langsmith-0.16.31.tgz)
+**下载 Helm 图表：** [⟦T1628⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.31/langsmith-0.16.31.tgz)
 
 **2026-09-22**
 
@@ -3241,7 +3686,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1422⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.30/langsmith-0.16.30.tgz)
+**下载 Helm 图表：** [⟦T1630⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.30/langsmith-0.16.30.tgz)
 
 **2026-09-22**## langsmith-0.17.0-rc.37
 
@@ -3249,17 +3694,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。
 
-**下载 Helm 图表：** [⟦T1424⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.37/langsmith-0.17.0-rc.37.tgz)
+**下载 Helm 图表：** [⟦T1632⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.37/langsmith-0.17.0-rc.37.tgz)
 
 **2026-09-21**
 
 ## langsmith-0.16.29
 
-**LangSmith版本：**`0.16.61`
+**LangSmith版本：** `0.16.61`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1426⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.29/langsmith-0.16.29.tgz)
+**下载 Helm 图表：** [⟦T1634⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.29/langsmith-0.16.29.tgz)
 
 **2026-09-19**
 
@@ -3269,27 +3714,27 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1428⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.28/langsmith-0.16.28.tgz)
+**下载 Helm 图表：** [⟦T1636⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.28/langsmith-0.16.28.tgz)
 
 **2026-09-19**
 
 ## langsmith-0.17.0-rc.36
 
-**LangSmith 版本：** `0.17.25rc1`
+**LangSmith版本：**`0.17.25rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。
 
-**下载 Helm 图表：** [⟦T1430⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.36/langsmith-0.17.0-rc.36.tgz)
+**下载 Helm 图表：** [⟦T1638⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.36/langsmith-0.17.0-rc.36.tgz)
 
 **2026-09-18**
 
 ## langsmith-0.16.27
 
-**LangSmith 版本：** `0.16.59`
+**LangSmith版本：**`0.16.59`
 
-* 此版本包含与 langsmith-0.16.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.26](#langsmith-0-16-26)发行说明。
+* 此版本打包了与 langsmith-0.16.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.26](#langsmith-0-16-26)发行说明。
 
-**下载 Helm 图表：** [⟦T1432⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.27/langsmith-0.16.27.tgz)
+**下载 Helm 图表：** [⟦T1640⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.27/langsmith-0.16.27.tgz)
 
 **2026-09-18**
 
@@ -3297,17 +3742,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 **LangSmith 版本：** `0.17.25rc1`* 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。
 
-**下载 Helm 图表：** [⟦T1434⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.35/langsmith-0.17.0-rc.35.tgz)
+**下载 Helm 图表：** [⟦T1642⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.35/langsmith-0.17.0-rc.35.tgz)
 
 **2026-09-18**
 
 ## langsmith-0.16.26
 
-**LangSmith版本：**`0.16.59`
+**LangSmith 版本：** `0.16.59`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1436⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.26/langsmith-0.16.26.tgz)
+**下载 Helm 图表：** [⟦T1644⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.26/langsmith-0.16.26.tgz)
 
 **2026-09-17**
 
@@ -3315,19 +3760,19 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 **LangSmith 版本：** `0.16.58`
 
-* 此版本打包了与 langsmith-0.16.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.24](#langsmith-0-16-24)发行说明。
+* 此版本包含与 langsmith-0.16.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.24](#langsmith-0-16-24)发行说明。
 
-**下载 Helm 图表：** [⟦T1438⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.25/langsmith-0.16.25.tgz)
+**下载 Helm 图表：** [⟦T1646⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.25/langsmith-0.16.25.tgz)
 
 **2026-09-17**
 
 ## langsmith-0.17.0-rc.34
 
-**LangSmith版本：** `0.17.25rc1`
+**LangSmith 版本：** `0.17.25rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.33 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.33](#langsmith-0-17-0-rc-33)发行说明。
 
-**下载 Helm 图表：** [⟦T1440⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.34/langsmith-0.17.0-rc.34.tgz)
+**下载 Helm 图表：** [⟦T1648⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.34/langsmith-0.17.0-rc.34.tgz)
 
 **2026-09-17**
 
@@ -3336,7 +3781,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 **LangSmith 版本：** `0.16.58`
 
 * 在未配置 API 密钥时，自托管 Playground 和 LLM 评估器可以使用 Azure Kubernetes 服务工作负载身份向 Azure OpenAI 进行身份验证。
-* 自托管升级可以重新运行使用计量迁移，而不会重复触发错误或用默认费率替换现有模型定价。**下载 Helm 图表：** [⟦T1442⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.24/langsmith-0.16.24.tgz)
+* 自托管升级可以重新运行使用计量迁移，而不会重复触发错误或用默认费率替换现有模型定价。**下载 Helm 图表：** [⟦T1650⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.24/langsmith-0.16.24.tgz)
 
 **2026-09-17**
 
@@ -3354,7 +3799,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 按模型提供商在 API 密钥或用户中对 LLM 网关的使用情况进行分组，以比较提供商之间的支出并筛选特定提供商。* 现在，在注释队列中的线程项之间切换会替换前一个线程的消息，而不是将新线程覆盖在它们之上。
 * Context Hub 的 Markdown 预览窗格现在无需编辑即可渲染文件，从而防止富文本编辑器无意中重写存储的字节；编辑发生在“编辑”选项卡中，影响存储库中的确切字节，并且当您在文件之间移动时，您的预览/编辑选择仍然存在。
 * 将每个 OpenAI 客户端固定到部署区域。
-* 经过身份验证的网关请求可以选择在 X-LangSmith-Anthropic-Passthrough 中发送不透明的原始提供商令牌。 LangSmith OAuth 使用标准授权承载身份验证；只有内置 Anthropic 请求将令牌作为持有者转发，而不访问工作区提供者机密，将令牌有效性留给Anthropic。其他提供商和自定义 Anthropic 兼容端点使用典型的获取密钥。保存的模型/路线、目录和混合后备链保留了现有权限、策略、权利和特定于提供商的会计。
+* 经过身份验证的网关请求可以选择在 X-LangSmith-Anthropic-Passthrough 中发送不透明的原始提供商令牌。 LangSmith OAuth 使用标准授权承载身份验证；只有内置 Anthropic 请求将令牌作为承载者转发，而不访问工作区提供者机密，将令牌有效性留给Anthropic。其他提供商和自定义Anthropic兼容端点使用典型的获取密钥。保存的模型/路线、目录和混合后备链保留了现有权限、策略、权利和特定于提供商的会计。
 * 恢复了对组合部署的 EU Vertex 推断。
 * 更正了 Jira 目的地品牌。* 公开共享的线程页面不再显示无法成功的共享操作。
 * 停止对用户组进行片状测试。
@@ -3368,7 +3813,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 为非门控操作启用流式 HTTP MCP。
 * 保留 langgraph-api 的 Trivy 操作权限。
 * 实验表中的编辑和删除现在检查项目权限以匹配 BE。
-* 当导航标志打开时，将消息重命名为轨迹。* 问题详细信息标头现在从问题的上次修改时间读取时间戳，从而防止例行更新（例如链接新证据的引擎）和刷新描述，从而使已关闭的问题看起来刚刚标记为已完成；它现在显示为“已更新\<when>”，其中包含有关谁关闭问题以及何时在下面的历史记录中显示的详细信息。
+* 当导航标志打开时，将消息重命名为轨迹。* 问题详细信息标头现在从问题的上次修改时间读取时间戳，从而防止例行更新（例如链接新证据的引擎）和刷新描述，从而使已关闭的问题看起来刚刚标记为已完成；它现在显示为“已更新\<when>”，其中包含有关谁关闭问题以及何时在历史记录中显示的详细信息。
 * 避免了昂贵的错误补水。
 * 跟踪项目的跟踪和运行表上的“列”菜单现在允许取消选择“状态”和“名称”，并将它们与其他列一起拖动到任意顺序。
 * 禁用亚太地区影子版本。
@@ -3384,12 +3829,12 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * Insights 现在推荐了一个强大的思维模型和一个具有大上下文窗口的快速总结模型，并且没有针对混合提供者的警告。
 * LangSmith Go 和 Java SDK 现在可以保存 Insights 报告配置，使客户能够以编程方式创建 UI 可见的 Insights 报告。* 现在关闭自动化会停止其回填和实时评估，而不是在重新激活时恢复它们；禁用的自动化在关闭时继续推进其位置，这意味着重新激活大致从其暂停点恢复，避免了对关闭时提交的每个跟踪进行冗余评估。
 * 注释队列“查看所有项目”页面上的标头计数和删除确认现在反映了活动时间范围而不是整个队列，项目计数端点接受 min_start_time 和 max_start_time。
-* 当规则、游乐场实验或 UI 代码评估器的评估器分数违反工作区反馈键配置（例如，5 分对应 0-1 范围）时，LangSmith 现在会记录运行的错误反馈，并在注释中注明拒绝原因，而不是默默地删除它。
+* 当规则、playground 实验或 UI 代码评估器的评估器分数违反工作区反馈键配置（例如，5 分对应 0-1 范围）时，LangSmith 现在会记录运行的错误反馈，并在注释中注明拒绝原因，而不是默默地删除它。
 * 添加了空状态提示。
 * 安装了 pnpm 并在非冲突失败时使构建作业失败。
-* 将沙箱服务 URL 握手路由到 smith-go。
+* 将沙盒服务 URL 握手路由到 smith-go。
 * 隐藏单圈轨迹导航。
-* 将继承的螺纹过滤器限制为十圈。* 尽管保存了分数，但更改先前已完成的队列项目的反馈分数仍会引发“无法更新审阅时间”错误；吐司被拿掉了，但分数仍然像以前一样保存。
+* 将继承的螺纹过滤器限制为十圈。* 尽管保存了分数，但更改先前已完成队列项目的反馈分数仍会引发“无法更新审阅时间”错误；吐司被拿掉了，但分数仍然像以前一样保存。
 * 详细信息窗格现在可以填充狭窄的屏幕，而不会浪费左侧边缘的空间，调整大小手柄支持使用箭头键、Home 和 End 进行键盘导航，并显示可见的焦点指示器。
 * 发现页面上的每次运行都已处理的回填现在继续到下一页，而不是提前结束窗口，从而允许评估该页面后面的运行。
 * 切换到摄取队列等待页面而不是挂起计数。
@@ -3408,7 +3853,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 使用输入、输出或错误文本过滤器的警报现在匹配运行，无论 blob 存储和 ClickHouse 搜索设置如何，仅当启用 blob 存储和 ClickHouse 搜索时，搜索令牌仍写入 ClickHouse。
 * 代理概述卡和网关连接面板中的部分分隔符现在在明暗模式下具有更强的对比度。* 在列出线程跟踪时选择 TURN_NUMBER，以返回每个跟踪在页面上的时间顺序位置。轮数也可用于公共共享线程。
 
-**下载 Helm 图表：** [⟦T1444⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.33/langsmith-0.17.0-rc.33.tgz)
+**下载 Helm 图表：** [⟦T1652⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.33/langsmith-0.17.0-rc.33.tgz)
 
 **2026-09-17**
 
@@ -3420,83 +3865,83 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-7210。
 
-**下载 Helm 图表：** [⟦T1446⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.23/langsmith-0.16.23.tgz)
+**下载 Helm 图表：** [⟦T1654⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.23/langsmith-0.16.23.tgz)
 
 **2026-09-17**
 
 ## langsmith-0.17.0-rc.32
 
-**LangSmith 版本：** `0.17.24rc1`
+**LangSmith版本：**`0.17.24rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.26](#langsmith-0-17-0-rc-26)发行说明。
 
-**下载 Helm 图表：** [⟦T1448⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.32/langsmith-0.17.0-rc.32.tgz)
+**下载 Helm 图表：** [⟦T1656⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.32/langsmith-0.17.0-rc.32.tgz)
 
 **2026-09-17**
 
 ## langsmith-0.17.0-rc.31
 
-**LangSmith 版本：** `0.17.24rc1`
+**LangSmith版本：** `0.17.24rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.26](#langsmith-0-17-0-rc-26)发行说明。
 
-**下载 Helm 图表：** [⟦T1450⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.31/langsmith-0.17.0-rc.31.tgz)
+**下载 Helm 图表：** [⟦T1658⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.31/langsmith-0.17.0-rc.31.tgz)
 
 **2026-09-15**
 
 ## langsmith-0.17.0-rc.30
 
-**LangSmith 版本：** `0.17.24rc1`* 此版本打包了与 langsmith-0.17.0-rc.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.26](#langsmith-0-17-0-rc-26)发行说明。
+**LangSmith版本：**`0.17.24rc1`* 此版本打包了与 langsmith-0.17.0-rc.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.26](#langsmith-0-17-0-rc-26)发行说明。
 
-**下载 Helm 图表：** [⟦T1452⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.30/langsmith-0.17.0-rc.30.tgz)
+**下载 Helm 图表：** [⟦T1660⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.30/langsmith-0.17.0-rc.30.tgz)
 
 **2026-09-14**
 
 ## langsmith-0.17.0-rc.29
 
-**LangSmith版本：** `0.17.24rc1`
+**LangSmith 版本：** `0.17.24rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.26](#langsmith-0-17-0-rc-26)发行说明。
 
-**下载 Helm 图表：** [⟦T1454⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.29/langsmith-0.17.0-rc.29.tgz)
+**下载 Helm 图表：** [⟦T1662⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.29/langsmith-0.17.0-rc.29.tgz)
 
 **2026-09-14**
 
 ## langsmith-0.17.0-rc.28
 
-**LangSmith 版本：** `0.17.24rc1`
+**LangSmith版本：**`0.17.24rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.26](#langsmith-0-17-0-rc-26)发行说明。
 
-**下载 Helm 图表：** [⟦T1456⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.28/langsmith-0.17.0-rc.28.tgz)
+**下载 Helm 图表：** [⟦T1664⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.28/langsmith-0.17.0-rc.28.tgz)
 
 **2026-09-14**
 
 ## langsmith-0.17.0-rc.27
 
-**LangSmith 版本：** `0.17.24rc1`
+**LangSmith版本：** `0.17.24rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.26 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.26](#langsmith-0-17-0-rc-26)发行说明。
 
-**下载 Helm 图表：** [⟦T1458⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.27/langsmith-0.17.0-rc.27.tgz)
+**下载 Helm 图表：** [⟦T1666⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.27/langsmith-0.17.0-rc.27.tgz)
 
 **2026-09-14**
 
 ## langsmith-0.16.22
 
-**LangSmith 版本：** `0.16.55`
+**LangSmith版本：** `0.16.55`
 
 * 当启用端点身份验证时，LangSmith 为部署信息端点提供经过身份验证的启动请求。
 
-**下载 Helm 图表：** [⟦T1460⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.22/langsmith-0.16.22.tgz)
+**下载 Helm 图表：** [⟦T1668⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.22/langsmith-0.16.22.tgz)
 
 **2026-09-14**
 
 ## langsmith-0.17.0-rc.26
 
-**LangSmith 版本：** `0.17.24rc1`* 内部改进和维护更新
+**LangSmith版本：**`0.17.24rc1`* 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1462⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.26/langsmith-0.17.0-rc.26.tgz)
+**下载 Helm 图表：** [⟦T1670⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.26/langsmith-0.17.0-rc.26.tgz)
 
 **2026-09-14**
 
@@ -3506,7 +3951,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.16.20 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.20](#langsmith-0-16-20)发行说明。
 
-**下载 Helm 图表：** [⟦T1464⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.21/langsmith-0.16.21.tgz)
+**下载 Helm 图表：** [⟦T1672⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.21/langsmith-0.16.21.tgz)
 
 **2026-09-14**
 
@@ -3516,7 +3961,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1466⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.20/langsmith-0.16.20.tgz)
+**下载 Helm 图表：** [⟦T1674⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.20/langsmith-0.16.20.tgz)
 
 **2026-09-11**
 
@@ -3526,17 +3971,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.16.18 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.18](#langsmith-0-16-18)发行说明。
 
-**下载 Helm 图表：** [⟦T1468⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.19/langsmith-0.16.19.tgz)
+**下载 Helm 图表：** [⟦T1676⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.19/langsmith-0.16.19.tgz)
 
 **2026-09-10**
 
 ## langsmith-0.16.18
 
-**LangSmith 版本：** `0.16.52`
+**LangSmith版本：** `0.16.52`
 
 * 避免在 v16 版本中进行完全安装。
 
-**下载 Helm 图表：** [⟦T1470⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.18/langsmith-0.16.18.tgz)
+**下载 Helm 图表：** [⟦T1678⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.18/langsmith-0.16.18.tgz)
 
 **2026-09-09**
 
@@ -3546,38 +3991,38 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.23 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.23](#langsmith-0-17-0-rc-23)发行说明。
 
-**下载 Helm 图表：** [⟦T1472⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.25/langsmith-0.17.0-rc.25.tgz)
+**下载 Helm 图表：** [⟦T1680⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.25/langsmith-0.17.0-rc.25.tgz)
 
 **2026-09-09**
 
 ## langsmith-0.16.17
 
-**LangSmith版本：**`0.16.50`* 此版本打包了与 langsmith-0.16.16 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.16](#langsmith-0-16-16)发行说明。
+**LangSmith版本：** `0.16.50`* 此版本包含与 langsmith-0.16.16 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.16](#langsmith-0-16-16)发行说明。
 
-**下载 Helm 图表：** [⟦T1474⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.17/langsmith-0.16.17.tgz)
+**下载 Helm 图表：** [⟦T1682⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.17/langsmith-0.16.17.tgz)
 
 **2026-09-09**
 
 ## langsmith-0.17.0-rc.24
 
-**LangSmith版本：**`0.17.20rc1`
+**LangSmith 版本：** `0.17.20rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.23 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.23](#langsmith-0-17-0-rc-23)发行说明。
 
-**下载 Helm 图表：** [⟦T1476⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.24/langsmith-0.17.0-rc.24.tgz)
+**下载 Helm 图表：** [⟦T1684⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.24/langsmith-0.17.0-rc.24.tgz)
 
 **2026-09-09**
 
 ## langsmith-0.17.0-rc.23
 
-**LangSmith 版本：** `0.17.20rc1`
+**LangSmith版本：**`0.17.20rc1`
 
 * 修复了前端部署和警报故障。
 * 无需面向用户的发行说明；仅依赖项维护更新。
 * 允许部署离开托管模式。
 * 按缓存读取速率定价顶点引擎输入令牌。
 * 修复了打开的 Dependabot 警报。
-* 当 Slack 通道事件在到达托管深度代理之前因交付失败、机器人令牌丢失、无法显示的中断或不明确的路线而失败时，它会出现在 `mda logs` 和部署日志 UI 中，而不是静默失败。
+* 当 Slack 通道事件在到达托管深度代理之前因交付失败、机器人令牌丢失、无法显示的中断或路由不明确而失败时，它会在 `mda logs` 和部署日志 UI 中出现，而不是静默失败。
 * 路由 Bedrock xAI 推理配置文件。
 * 将计费警报路由至专用计费渠道。
 * 配置代理身份验证 OAuth 回调。
@@ -3602,7 +4047,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 当代理因连接的集成仍需要 OAuth 而暂停时，Slack 现在会显示一个可直接打开授权链接的连接按钮。以前，运行会因一般通知而暂停，并且无法完成从 Slack 的连接。
 * LangSmith MCP 连接器在支持时使用客户端 ID 元数据文档，并保留动态客户端注册作为兼容性回退。
 * 工作区编辑者现在可以通过“设置”>“资源标签”将资源分配给应用程序标签值。尽管允许编辑者应用应用程序标签，但该页面之前仍因权限错误而失败。
-* 解码轨迹端点上@openai/agents JS SDK的`function_call_result`项和camelCase`callId`字段，解锁管理工具状态客户端的JS代理的消息视图。
+* 解码轨迹端点上的@openai/agents JS SDK的`function_call_result`项和camelCase`callId`字段，解锁管理工具状态客户端的JS代理的消息视图。
 * Alembic git-revisions（删除了 ALEMBIC_HEAD 合并冲突）。
 * 减少嘈杂的 BYOC Kubernetes 警报。
 * 清理失败的线程沙箱。
@@ -3624,7 +4069,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 工作区切换器现在除了工作区名称之外还接受工作区 ID，这样在仅知道工作区 ID 的情况下可以更轻松地找到工作区。
 * 使用新的`/v2/threads/stats`端点来检索跟踪项目的线程和跟踪计数、延迟、令牌、成本和反馈统计信息。* 队列代理现在支持使用您配置的工作区 URL、服务端点和工作区凭据保存的 Databricks 模型配置。您可以通过 Databricks Model Serving 或 AI Gateway 路由进行连接。
 
-**下载 Helm 图表：** [⟦T1488⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.23/langsmith-0.17.0-rc.23.tgz)
+**下载 Helm 图表：** [⟦T1696⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.23/langsmith-0.17.0-rc.23.tgz)
 
 **2026-09-05**
 
@@ -3634,7 +4079,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1490⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.16/langsmith-0.16.16.tgz)
+**下载 Helm 图表：** [⟦T1698⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.16/langsmith-0.16.16.tgz)
 
 **2026-09-03**
 
@@ -3644,7 +4089,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.20 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.20](#langsmith-0-17-0-rc-20)发行说明。
 
-**下载 Helm 图表：** [⟦T1492⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.22/langsmith-0.17.0-rc.22.tgz)
+**下载 Helm 图表：** [⟦T1700⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.22/langsmith-0.17.0-rc.22.tgz)
 
 **2026-09-02**
 
@@ -3654,7 +4099,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.20 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.20](#langsmith-0-17-0-rc-20)发行说明。
 
-**下载 Helm 图表：** [⟦T1494⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.21/langsmith-0.17.0-rc.21.tgz)
+**下载 Helm 图表：** [⟦T1702⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.21/langsmith-0.17.0-rc.21.tgz)
 
 **2026-09-02**
 
@@ -3689,7 +4134,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 对齐 API 前缀平台路线。
 * 添加了组织限制，这是一个新的组织范围、系统定义的角色，可以访问分配的工作区，同时组织级别的设置、计费和使用表面保持隐藏。
 * 减少预览 PR 评论更新插入中 GitHub API 的使用。
-* 将基岩Anthropic配置文件路由到运行时。* 消息视图上的门控转向迁移​​指南。
+* 将 Bedrock Anthropic 配置文件路由到运行时。* 消息视图上的门控转向迁移​​指南。
 * 延迟内部 HPA 饱和警报。
 * 保留用户添加的过滤器范围。
 * 保留概念审计外部表。
@@ -3699,27 +4144,27 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 按推出状态进行门控线程回填。
 * 当引擎将问题标记为重复时，问题标题现在显示原始问题的重复链接，而不是包含其他问题 ID 的历史记录。
 
-**下载 Helm 图表：** [⟦T1498⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.20/langsmith-0.17.0-rc.20.tgz)
+**下载 Helm 图表：** [⟦T1706⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.20/langsmith-0.17.0-rc.20.tgz)
 
 **2026-09-02**
 
 ## langsmith-0.16.15
 
-**LangSmith版本：** `0.16.48`
+**LangSmith 版本：** `0.16.48`
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1500⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.15/langsmith-0.16.15.tgz)
+**下载 Helm 图表：** [⟦T1708⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.15/langsmith-0.16.15.tgz)
 
 **2026-09-01**
 
 ## langsmith-0.17.0-rc.19
 
-**LangSmith版本：** `0.17.17rc1`
+**LangSmith 版本：** `0.17.17rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.17 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.17](#langsmith-0-17-0-rc-17)发行说明。
 
-**下载 Helm 图表：** [⟦T1502⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.19/langsmith-0.17.0-rc.19.tgz)
+**下载 Helm 图表：** [⟦T1710⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.19/langsmith-0.17.0-rc.19.tgz)
 
 **2026-09-01**
 
@@ -3757,7 +4202,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 使用 LangSmith 密钥进行身份验证验证重播。
 * 允许创建审核 Webhook 警报。
 
-**下载 Helm 图表：** [⟦T1506⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.17/langsmith-0.17.0-rc.17.tgz)
+**下载 Helm 图表：** [⟦T1714⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.17/langsmith-0.17.0-rc.17.tgz)
 
 **2026-08-31**
 
@@ -3767,17 +4212,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.13 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.13](#langsmith-0-17-0-rc-13)发行说明。
 
-**下载 Helm 图表：** [⟦T1508⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.16/langsmith-0.17.0-rc.16.tgz)
+**下载 Helm 图表：** [⟦T1716⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.16/langsmith-0.17.0-rc.16.tgz)
 
 **2026-08-28**
 
 ## langsmith-0.17.0-rc.15
 
-**LangSmith 版本：** `0.17.14rc1`
+**LangSmith版本：** `0.17.14rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.13 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.13](#langsmith-0-17-0-rc-13)发行说明。
 
-**下载 Helm 图表：** [⟦T1510⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.15/langsmith-0.17.0-rc.15.tgz)
+**下载 Helm 图表：** [⟦T1718⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.15/langsmith-0.17.0-rc.15.tgz)
 
 **2026-08-28**
 
@@ -3785,7 +4230,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 **LangSmith版本：** `0.16.47`
 
-* 此版本打包了与 langsmith-0.16.13 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.13](#langsmith-0-16-13)发行说明。**下载 Helm 图表：** [⟦T1512⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.14/langsmith-0.16.14.tgz)
+* 此版本打包了与 langsmith-0.16.13 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.13](#langsmith-0-16-13)发行说明。**下载 Helm 图表：** [⟦T1720⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.14/langsmith-0.16.14.tgz)
 
 **2026-08-28**
 
@@ -3795,34 +4240,34 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.13 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.13](#langsmith-0-17-0-rc-13)发行说明。
 
-**下载 Helm 图表：** [⟦T1514⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.14/langsmith-0.17.0-rc.14.tgz)
+**下载 Helm 图表：** [⟦T1722⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.14/langsmith-0.17.0-rc.14.tgz)
 
 **2026-08-27**
 
 ## langsmith-0.16.13
 
-**LangSmith版本：** `0.16.47`
+**LangSmith 版本：** `0.16.47`
 
 * 通过 ABAC 策略授予 `runs:read` 的用户能够在标签与策略匹配的项目中打开跟踪，而对于策略范围之外的项目，跟踪访问仍然被拒绝。
 * 启用 Redis 集群安全模式时，运行规则和自动化避免了跨槽事务失败。
 
-**下载 Helm 图表：** [⟦T1517⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.13/langsmith-0.16.13.tgz)
+**下载 Helm 图表：** [⟦T1725⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.13/langsmith-0.16.13.tgz)
 
 **2026-08-24**
 
 ## langsmith-0.16.12
 
-**LangSmith版本：** `0.16.46`
+**LangSmith 版本：** `0.16.46`
 
 * 自托管队列附加访问配置文件，当部署启用内部 Kubernetes 目标时，其回调 URL 使用 Kubernetes 内部服务名称。
 
-**下载 Helm 图表：** [⟦T1519⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.12/langsmith-0.16.12.tgz)
+**下载 Helm 图表：** [⟦T1727⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.12/langsmith-0.16.12.tgz)
 
 **2026-08-24**
 
 ## langsmith-0.17.0-rc.13
 
-**LangSmith版本：** `0.17.14rc1`* POST /v1/fleet/sandboxes 从快照创建一个沙箱并将其返回以供使用，允许外部 OIDC 上的无头客户端在不访问平台沙箱 API 的情况下配置沙箱；您可以选择带有 snapshot_id 或 name:tag 引用的启动映像，或者在工作区默认值中忽略两者。
+**LangSmith 版本：** `0.17.14rc1`* POST /v1/fleet/sandboxes 从快照创建一个沙箱并将其返回以供使用，允许外部 OIDC 上的无头客户端在不访问平台沙箱 API 的情况下配置沙箱；您可以选择带有 snapshot_id 或 name:tag 引用的启动映像，或者在工作区默认值中忽略这两者。
 * 向兰斯特添加了 Homebase 面包屑。
 * DELETE /v1/fleet/sandboxes/ 删除了一个沙箱，允许外部 OIDC 上的无头客户端清理沙箱，而无需访问平台沙箱 API；它是幂等的——删除已经消失的沙箱仍然返回 204——并且沙箱在后台被拆除，因此立即读取显示它处于删除状态而不是不存在。
 * POST /v1/fleet/sandboxes//files 将文件从 multipart/form-data 主体写入沙箱，在现有列表和读取端点旁边完成 Fleet 文件 API，路径查询参数自行命名目的地，因此上传不再依赖于直接访问沙箱的数据平面 URL；文件被流式传输而不是缓冲，超过 100MB 的文件会被拒绝，返回值 413。* 当部署启用内部 Kubernetes 目标时，自托管队列可以附加其回调 URL 使用 Kubernetes 内部服务名称的访问配置文件。
@@ -3830,13 +4275,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 车队使用图表现在显示支出、工具和模型数据，而不是显示为空白。
 * 部署现在可以让通用代理直接在聊天中构建新代理，写入其名称、描述、工具、触发器和说明，而不是显示将设置交给新代理的“创建代理”按钮，需要在 Fleet API 服务器、Fleet 队列和平台后端上设置 FLEET_INLINE_AGENT_GENERATION 才能将其打开；默认情况下它是关闭的。
 * 受控输入不再创建冗余的本地状态更新，从而防止在跟踪过滤器中输入时罕见的页面崩溃。
-* 在创建或捕获快照时附加自由格式的描述，并附加到代理规则和代理配置，并在读取时存储和返回描述，允许代理对其沙箱映像和网络访问可以执行的操作有一个简单的语言摘要。**下载 Helm 图表：** [⟦T1521⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.13/langsmith-0.17.0-rc.13.tgz)
+* 在创建或捕获快照时附加自由格式的描述，并附加到代理规则和代理配置，并在读取时存储和返回描述，允许代理对其沙箱映像和网络访问可以执行的操作有一个简单的语言摘要。**下载 Helm 图表：** [⟦T1729⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.13/langsmith-0.17.0-rc.13.tgz)
 
 **2026-08-22**
 
 ## langsmith-0.17.0-rc.12
 
-**LangSmith 版本：** `0.17.12rc1`
+**LangSmith版本：** `0.17.12rc1`
 
 * 更新了沙箱的代理配置，使其不再需要沙箱运行；停止的沙箱存储新配置并在下次启动时应用它，而不是拒绝请求。
 * GET /v1/fleet/users 通过电子邮件或姓名列出并搜索您工作区的成员，返回代理共享所占用的用户 ID；仅 API 队列客户端在共享代理之前不再需要来自其他地方的用户 ID。
@@ -3861,33 +4306,33 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 允许代理生成器弹出窗口消失。
 *“模型回退”选项卡现在允许您创建和管理提供者模型的自动回退链，选择有序的备份模型或保存的模型配置，选择触发回退的 HTTP 错误，以及复制现成的网关请求示例。
 * 启用阴影 v1 -> v2 图表来比较数据。* GET /v1/fleet/users 现在适用于通过外部 OIDC 提供商进行身份验证的舰队部署，而不仅仅是 API 密钥调用者； OIDC 上的无头客户端可以解析同事的用户 ID 以进行代理共享。
-* GET /v1/fleet/sandboxes//files 返回沙箱中某个路径下的文件，通过 glob 模式进行匹配，并使用 page_size 和不透明光标进行分页；分页取代了沙箱 glob 所应用的静默结果上限，因此可以完整读取大目录，而不是中途停止。
+* GET /v1/fleet/sandboxes//files 返回沙箱中某个路径下的文件，通过 glob 模式进行匹配，并使用 page_size 和不透明光标进行分页；分页取代了沙盒 glob 所应用的静默结果上限，因此可以完整读取大目录，而不是中途停止。
 * GET /v1/fleet/sandboxes//files/content 返回沙箱中文件的原始字节；字节范围通过 Range 标头支持，HEAD 报告文件的大小而不传输它。
 * 从阴影中排除第一个存储桶。
 * GET /v1/fleet/sandbox-snapshots/ 返回一个沙箱快照，因此客户端可以查看快照的构建状态，而无需重新读取整个列表；路径参数接受快照 ID 或 Docker 风格的引用，其中裸名称意味着 name:latest。
-* 工作区角色可以授予 API 密钥创建和删除权限，而无需授予完整的工作区管理权限；密钥管理人员可以将服务密钥范围限定到允许的工作空间并分配不受限制的角色。* LLM 网关模型后备策略现在可以在使用OpenAI聊天完成、OpenAI响应或Anthropic消息格式的提供商之间路由；统一和直接提供商端点的网关转换请求、非流式响应和流式响应。
-* DELETE /v1/fleet/sandbox-snapshots/ 删除了沙箱快照，该快照与快照创建配对，以便在构建失败后重试删除然后重新创建；它是幂等的并返回 409，同时任何沙箱仍从快照启动，包括停止的沙箱。
+* 工作区角色可以授予 API 密钥创建和删除权限，而无需授予完整的工作区管理权限；密钥管理人员可以将服务密钥范围限定到允许的工作空间并分配不受限制的角色。* LLM 网关模型后备策略现在可以在使用OpenAI聊天完成、OpenAI响应或Anthropic消息格式的提供商之间路由；统一和直接提供商端点的网关转换请求、非流响应和流响应。
+* DELETE /v1/fleet/sandbox-snapshots/ 删除了沙箱快照，该快照与快照创建配对，以便在构建失败后重试删除然后重新创建；它是幂等的，并返回 409，同时任何沙箱仍从快照启动，包括停止的沙箱。
 
-**下载 Helm 图表：** [⟦T1523⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.12/langsmith-0.17.0-rc.12.tgz)
+**下载 Helm 图表：** [⟦T1731⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.12/langsmith-0.17.0-rc.12.tgz)
 
 **2026-08-22**
 
 ## langsmith-0.16.11
 
-**LangSmith版本：** `0.16.45`
+**LangSmith 版本：** `0.16.45`
 
 * 干净地删除代理并删除代理的文件，因为以前在代理已经从代理列表中消失后，删除操作可能会返回权限错误。
 * 更新了 GET /v1/fleet/users 端点，以通过电子邮件或姓名列出和搜索工作区成员，返回代理共享所需的用户 ID；仅 API 队列客户端在共享代理之前不再需要来自其他地方的用户 ID。
 
-**下载 Helm 图表：** [⟦T1525⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.11/langsmith-0.16.11.tgz)
+**下载 Helm 图表：** [⟦T1733⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.11/langsmith-0.16.11.tgz)
 
 **2026-08-21**
 
-## langsmith-0.17.0-rc.11**LangSmith版本：** `0.17.10rc1`
+## langsmith-0.17.0-rc.11**LangSmith 版本：** `0.17.10rc1`
 
 * 此版本打包了与 langsmith-0.17.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.7](#langsmith-0-17-0-rc-7)发行说明。
 
-**下载 Helm 图表：** [⟦T1527⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.11/langsmith-0.17.0-rc.11.tgz)
+**下载 Helm 图表：** [⟦T1735⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.11/langsmith-0.17.0-rc.11.tgz)
 
 **2026-08-20**
 
@@ -3895,7 +4340,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.16.9 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.9](#langsmith-0-16-9)发行说明。
 
-**下载 Helm 图表：** [⟦T1528⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.10/langsmith-0.16.10.tgz)
+**下载 Helm 图表：** [⟦T1736⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.10/langsmith-0.16.10.tgz)
 
 **2026-08-20**
 
@@ -3903,7 +4348,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.7](#langsmith-0-17-0-rc-7)发行说明。
 
-**下载 Helm 图表：** [⟦T1529⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.10/langsmith-0.17.0-rc.10.tgz)
+**下载 Helm 图表：** [⟦T1737⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.10/langsmith-0.17.0-rc.10.tgz)
 
 **2026-08-19**
 
@@ -3911,7 +4356,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.7](#langsmith-0-17-0-rc-7)发行说明。
 
-**下载 Helm 图表：** [⟦T1530⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.9/langsmith-0.17.0-rc.9.tgz)
+**下载 Helm 图表：** [⟦T1738⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.9/langsmith-0.17.0-rc.9.tgz)
 
 **2026-08-19**
 
@@ -3919,7 +4364,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.7](#langsmith-0-17-0-rc-7)发行说明。
 
-**下载 Helm 图表：** [⟦T1531⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.8/langsmith-0.17.0-rc.8.tgz)
+**下载 Helm 图表：** [⟦T1739⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.8/langsmith-0.17.0-rc.8.tgz)
 
 **2026-08-19**
 
@@ -3931,7 +4376,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 除了现有的平均值、最小值和最大值之外，自定义仪表板图表现在还可以按总和、P50、P90、P95 和 P99 汇总反馈分数。
 * 在线评估器定义现在包括一个高级设置，用于打开或关闭评估器执行跟踪，并在禁用跟踪时继续运行反馈生成。
 * 停止重试跟踪查询超时，限制为 5 次尝试。
-* 接受以前的 Fernet 密钥，以便密钥可以轮换。* 现在，删除 LangGraph 部署会在一小时宽限期后删除其运行资源，并在一周后永久删除其数据库和元数据，从而留下一个从意外删除中恢复的窗口。
+* 接受以前的 Fernet 密钥，以便密钥可以轮换。* 现在，删除 LangGraph 部署会在一小时宽限期后拆除其运行资源，并在一周后永久删除其数据库和元数据，从而留下一个从意外删除中恢复的窗口。
 * 无论浏览器报告的内容类型如何，现在都可以上传 .csv 或 .jsonl 数据集； Windows 浏览器将 .csv 文件标记为 Excel 类型，这此前会导致有效上传失败，并且也接受 DATASET.CSV 等大写文件名。
 * 附加到 Slack 消息的文件现在可在 /workspace/uploads 下用于沙箱支持的代理，匹配从 Fleet 上传的文件。
 * LangSmith 公开注释队列项端点，用于通过公共 API 和 SDK 生成流程添加、列出、更新、删除、计数、定位和查看运行或线程队列项。
@@ -3965,15 +4410,15 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 指向 /langchain/v1 的网关积分片段。
 * 成对注释队列运行再次包含禁用 ClickHouse 查询支持时创建反馈所需的跟踪项目 ID。
 * 舰队代理可以使用 slack_send_file 和 slack_send_file_to_user 将工作区文件发送到 Slack 通道、线程和直接消息。
-* Gateway Credits 购买对话框现在会显示您购买时可获得的积分余额，并在单次购买按钮上方直接注明含费用总额；大金额不再将学分读数和总数推到对话框之外。
+* Gateway Credits 购买对话框现在会显示您购买时可获得的积分余额，并在单次购买按钮上方直接注明含费用总额；大量不再将学分读数和总数推到对话框之外。
 * 当 ClickHouse 使用优化的运行表时，负反馈键过滤器现在可以正确返回匹配跟踪。
-* 注释队列项端点现在记录在 /api/v1/platform 下的服务路径中，因此生成的用于列出、添加、更新、计数、删除和放置队列项的 SDK 方法到达了 API，而不是返回 404。* 融合响应产生有损`stream_options.include_usage`。
+* 注释队列项端点现在记录在 /api/v1/platform 下的服务路径中，因此生成的用于列出、添加、更新、计数、删除和放置队列项的 SDK 方法到达了 API，而不是返回 404。* 在融合响应上产生有损`stream_options.include_usage`。
 * 在计划矩阵中添加了网关策略和网关积分行。
 * 记录已完成的 langchain 提供商信用购买。
-* 沙箱中的 `langsmith` CLI 已更新至 v0.2.44，其请求现已在为 `/api` 下的 API 提供服务的自托管部署上得到解决，其中 `trace messages` 等命令和项目问题命令之前失败。
+* 沙盒中的 `langsmith` CLI 已更新至 v0.2.44，其请求现已在为 `/api` 下的 API 提供服务的自托管部署上得到解决，其中 `trace messages` 等命令和项目问题命令之前失败。
 * 当模型提供者拒绝 Playground 运行时，例如错误的 API 密钥或配额耗尽，Playground 现在会显示提供者自己的错误消息，而不是通用服务器错误，从而从错误本身澄清原因。
 * 删除其 LangGraph 部署仍在删除后保留窗口内的跟踪项目现在会安排该项目与部署一起删除，并在错误消息中进行解释，而不是要求您删除已删除的部署。
-* 现在，每个人都可以使用新的代理创建体验，助手会显示“创建代理”按钮，新代理将运行自己的设置对话，而不是内联构建。* 分叉评估者将副本附加到分叉对话框中指定的项目或数据集；以前，可以创建不附加任何内容的副本，让原始评估器运行您刚刚编辑过的版本。
+* 现在，每个人都可以使用新的代理创建体验，助手会显示“创建代理”按钮，新代理将运行自己的设置对话，而不是内联构建。* 分叉评估者将副本附加到分叉对话框中指定的项目或数据集；以前，可以创建不附加任何内容的副本，让原始评估器运行您刚刚编辑的版本。
 * LangGraph 部署的删除确认现在表明，在您确认后会运行底层数据库的清理，并且已删除部署的名称将保持保留状态，直到清理完成。
 * 当您在入职期间选择 Gateway Credits 时，复制到编码代理中的提示现在包含适合您的部署的正确网关 URL。
 * 恢复了 #30448 中删除的重复数据删除/生命周期块。
@@ -4018,11 +4463,11 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 恢复暂停的沙箱现在会检查您组织的真实沙箱配额，包括特定于计划的限制，而不是默认上限；真正超出配额的请求返回 429 并带有配额消息，而不是 502 Bad Gateway。
 * 当标题或描述很长时，仪表板上的图表标题不再溢出或换行：描述现在被截断，悬停工具提示显示全文。展开图表操作还采用了标准的图标按钮悬停处理。* 当提交的值验证失败（例如无效的图像路径）时，“创建新部署”表单现在会显示清晰的每个字段消息，而不是原始后端错误负载。
 * 在引擎打开之前，引擎选项卡在跟踪项目中再次可见，因此管理员可以启用它，成员可以请求访问权限，个人组织可以升级，所有这些都可以通过选项卡本身进行。
-* 启用回拨使用报告后，在线自托管 LangSmith 安装现在会报告最终的沙箱正常运行时间和计费资源使用情况；离线和选择退出安装不会发送沙箱使用情况。
+* 启用回拨使用报告后，在线自托管 LangSmith 安装现在可报告最终的沙箱正常运行时间和计费资源使用情况；离线和选择退出安装不会发送沙箱使用情况。
 * 自托管 LangSmith 现在仅当部署许可证包含沙箱访问时才启用沙箱 API 和 UI 访问。
 * 线程细节中的瀑布过滤器现在保持深度嵌套的匹配可见并保留过滤器控件，同时新摄取的痕迹仍然出现。
 * 根据反馈更新了 FE 代理技能和 lint。
-* 使用 `dataset_id` 创建或验证示例时，如果该示例不是格式良好的 UUID，现在会返回 422，而不是 500。* 添加提供商 API 密钥现在从提供商选择器开始，该选择器为您填写正确的密钥名称，并提供其他任何内容的自定义选项；在 LLM 网关中，您可以添加提供商所需的机密，而无需离开连接屏幕。
+* 使用 `dataset_id` 创建或验证示例时，该示例不是格式正确的 UUID，现在会返回 422 命名该字段，而不是 500。* 添加提供商 API 密钥现在从提供商选择器开始，该选择器为您填写正确的密钥名称，并提供其他任何内容的自定义选项；在 LLM 网关中，您可以添加提供商所需的机密，而无需离开连接屏幕。
 * 允许通过 FF 禁用特定仪表板。
 * 重命名了轨迹图块并命名了其估计窗口。
 * 沙箱支持的 Fleet 代理可以创建电子表格、修改现有工作簿以及回答有关 .xlsx 和 .xlsm 文件的问题，而无需先安装电子表格工具；内置技能指导安全使用 openpyxl，并在交付前验证每个工作簿。
@@ -4052,7 +4497,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 附件和对象下载现在总是声明浏览器应如何处理响应；类型无法识别的文件或存储时没有类型的文件将作为下载提供，而不是在页面中呈现。
 * 非编码代理板上的引擎扫描应用了配置的优先级芯片、用户指令和跟踪范围过滤器，而不是检查整个项目。
 
-**下载 Helm 图表：** [⟦T1548⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.7/langsmith-0.17.0-rc.7.tgz)
+**下载 Helm 图表：** [⟦T1756⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.7/langsmith-0.17.0-rc.7.tgz)
 
 **2026-08-19**
 
@@ -4060,14 +4505,14 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 当启用 Redis 集群 TLS 时，GCP Redis IAM 集群发现现在使用 TLS，允许自托管部署将 IAM 身份验证与需要 TLS 的 Memorystore 集群结合起来。
 
-**下载 Helm 图表：** [⟦T1549⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.9/langsmith-0.16.9.tgz)
+**下载 Helm 图表：** [⟦T1757⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.9/langsmith-0.16.9.tgz)
 
 **2026-08-18**
 
 ## langsmith-0.16.8* 自托管 v16 部署可以通过规范的组织 API 将 ABAC 访问策略与角色附加和分离。
 * Microsoft Teams 回复频道工具现在默认请求批准，与其他 Teams 写入工具相匹配；已将该工具设置为自动运行的代理将保留其当前行为，并且您可以将其切换回“每个代理自动”。
 
-**下载 Helm 图表：** [⟦T1550⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.8/langsmith-0.16.8.tgz)
+**下载 Helm 图表：** [⟦T1758⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.8/langsmith-0.16.8.tgz)
 
 **2026-08-16**
 
@@ -4075,7 +4520,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * LangSmith 使用 Microsoft Entra ID 身份验证进行独立 Redis 的工作人员已成功启动，并在事件循环启动后继续刷新凭据。
 
-**下载 Helm 图表：** [⟦T1551⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.7/langsmith-0.16.7.tgz)
+**下载 Helm 图表：** [⟦T1759⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.7/langsmith-0.16.7.tgz)
 
 **2026-08-14**
 
@@ -4083,7 +4528,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.16.5 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.5](#langsmith-0-16-5)发行说明。
 
-**下载 Helm 图表：** [⟦T1552⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.6/langsmith-0.16.6.tgz)
+**下载 Helm 图表：** [⟦T1760⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.6/langsmith-0.16.6.tgz)
 
 **2026-08-13**
 
@@ -4091,7 +4536,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1553⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.5/langsmith-0.16.5.tgz)
+**下载 Helm 图表：** [⟦T1761⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.5/langsmith-0.16.5.tgz)
 
 **2026-08-12**
 
@@ -4099,13 +4544,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.2 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.2](#langsmith-0-16-2)发行说明。
 
-**下载 Helm 图表：** [⟦T1554⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.4/langsmith-0.16.4.tgz)
+**下载 Helm 图表：** [⟦T1762⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.4/langsmith-0.16.4.tgz)
 
 **2026-08-12**## langsmith-0.17.0-rc.6
 
 * 此版本打包了与 langsmith-0.17.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.1](#langsmith-0-17-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1555⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.6/langsmith-0.17.0-rc.6.tgz)
+**下载 Helm 图表：** [⟦T1763⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.6/langsmith-0.17.0-rc.6.tgz)
 
 **2026-08-11**
 
@@ -4113,7 +4558,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.2 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.2](#langsmith-0-16-2)发行说明。
 
-**下载 Helm 图表：** [⟦T1556⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.3/langsmith-0.16.3.tgz)
+**下载 Helm 图表：** [⟦T1764⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.3/langsmith-0.16.3.tgz)
 
 **2026-08-11**
 
@@ -4121,7 +4566,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.1](#langsmith-0-17-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1557⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.5/langsmith-0.17.0-rc.5.tgz)
+**下载 Helm 图表：** [⟦T1765⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.5/langsmith-0.17.0-rc.5.tgz)
 
 **2026-08-11**
 
@@ -4129,7 +4574,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 自托管舰队代理可以使用沙箱支持的计算机访问，无需云计费计划层。
 
-**下载 Helm 图表：** [⟦T1558⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.2/langsmith-0.16.2.tgz)
+**下载 Helm 图表：** [⟦T1766⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.2/langsmith-0.16.2.tgz)
 
 **2026-08-07**
 
@@ -4137,7 +4582,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.1](#langsmith-0-17-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1559⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.4/langsmith-0.17.0-rc.4.tgz)
+**下载 Helm 图表：** [⟦T1767⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.4/langsmith-0.17.0-rc.4.tgz)
 
 **2026-08-07**
 
@@ -4145,13 +4590,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了沙箱支持的舰队代理上初始文件上传的问题。
 
-**下载 Helm 图表：** [⟦T1560⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.1/langsmith-0.16.1.tgz)
+**下载 Helm 图表：** [⟦T1768⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.1/langsmith-0.16.1.tgz)
 
 **2026-08-05**
 
 ## langsmith-0.16.0LangSmith 自托管 v0.16 是我们为所有自托管部署推荐的版本。它为自托管带来了三大功能：**SmithDB**、**引擎**和**沙箱**，以及我们平台其余部分的广泛改进。
 
-按照升级说明操作即可访问所有内容：[https://docs.langchain.com/langsmith/self-host-upgrades](https://docs.langchain.com/langsmith/self-host-upgrades)。
+按照升级说明获取所有内容：[https://docs.langchain.com/langsmith/self-host-upgrades](https://docs.langchain.com/langsmith/self-host-upgrades)。
 
 如果您想预订升级时间，请随时联系LangChain支持人员`support@langchain.dev`。
 
@@ -4160,7 +4605,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * `agent-bootstrap` 脚本已完全弃用并删除。如果您使用 `agent-bootstrap` 部署 Fleet（以前称为 Agent Builder），请迁移到独立部署。有关更多信息，请参阅[Migrating LangSmith Deployments control plane Fleet to standalone Fleet](https://support.langchain.com/articles/8306585004-migrating-langsmith-deployments-control-plane-fleet-to-standalone-fleet)。
 * 新的`backfillCheck`作业可防止在所需检查完成之前升级版本。如果您依赖其他服务中的基于 IAM 的身份验证等功能，则可能需要添加匹配的注释和标签。
 
-### 基础设施变化* 多个图像被合并到`smith-backend`图像中。您不再需要镜像 `go-backend`、`playground` 和 `host-backend` 等图像。如果您之前覆盖了这些，请将它们从您的 `values.yaml` 中删除。
+### 基础设施变化* 多个图像合并到 `smith-backend` 图像中。您不再需要镜像 `go-backend`、`playground` 和 `host-backend` 等图像。如果您之前覆盖了这些，请将它们从您的 `values.yaml` 中删除。
 * `polly`、`fleet` 和 `insightsEngine` 等代理图像现在与核心可观测性图像相当。它们支持依赖项的 IAM 身份验证以及 FIPS 兼容性。
 * 自托管映像附带 Cosign 签名和签名的 SBOM 证明，因此您可以立即验证来源并满足供应链要求。
 
@@ -4172,12 +4617,12 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
   * 代理工程的代理：引擎根据您的生产痕迹工作，找出重复出现的问题，诊断其根本原因，并推动修复。
   * 持续扫描启用的跟踪项目，识别故障和潜在的改进，并将它们转化为按严重程度排名的可操作问题。* 提出修复建议，在连接源代码的情况下打开 PR，创建评估器和真实示例以捕获回归，并自动监控问题是否再次出现。
   * 使用费按[LangChain Compute Units (LCUs)](/langsmith/pricing-plans) 收费，并在组织和项目级别设置可选的每月支出限额。在自托管上，引擎不会发出 LangSmith 痕迹。
-  * 将跟踪内容发送到 LangSmith Intelligence，这是 LangChain 管理的零数据保留服务。需要出口至 GCP 上的`beacon.langchain.com` 或 AWS 上的`beacon.aws.langchain.com`。气隙安装无法运行引擎。
+  * 将跟踪内容发送到 LangSmith Intelligence，这是 LangChain 管理的零数据保留服务。需要出口到 GCP 上的`beacon.langchain.com` 或 AWS 上的`beacon.aws.langchain.com`。气隙安装无法运行引擎。
 * **自托管沙箱**可在 AWS 和 GCP 中使用。有关安装说明，请参阅[Enable sandboxes](/langsmith/enable-self-hosted-sandboxes)和[LangSmith Sandboxes](/langsmith/sandboxes)。您可能需要联系您的客户代表才能在您的许可证上启用此功能。
-  * 隔离环境，代理可以安全地执行任意代码并与文件系统交互，而无需接触您的主要基础设施。
+  * 隔离环境，代理可以安全地执行任意代码并与文件系统交互，而无需触及主要基础设施。
   * 从基于 Docker 映像、本地`Dockerfile`或捕获的运行沙箱构建的快照启动，并挂载 S3、GCS 和 Git 存储库，而无需向代理公开凭据。
   * 身份验证代理将凭据保留在运行时之外。
-* **平台和工具*** **LangSmith MCP**：将任何支持 MCP 的客户端指向您的实例以读取跟踪、项目、数据集和提示。欲了解更多信息，请参阅[LangSmith Remote MCP](/langsmith/langsmith-remote-mcp)。远程 MCP OAuth 授权现在适用于使用 SSO 的自托管。
+* **平台和工具*** **LangSmith MCP**：将任何支持 MCP 的客户端指向您的实例以读取跟踪、项目、数据集和提示。有关更多信息，请参阅[LangSmith Remote MCP](/langsmith/langsmith-remote-mcp)。远程 MCP OAuth 授权现在适用于使用 SSO 的自托管。
   * **LangSmith OAuth 令牌**：通过 `langsmith auth login` 基于浏览器的登录，发出短期访问令牌和刷新令牌，以及用于跨 CLI 和 SDK 共享端点、工作区和身份验证配置的配置文件。有关更多信息，请参阅[LangSmith CLI](/langsmith/langsmith-cli)。
     * **Terraform 提供程序**：以代码形式管理工作区、自定义角色、组织和工作区成员、评估者、运行规则和警报规则。有关更多信息，请参阅[Manage LangSmith with Terraform](/langsmith/manage-with-terraform)。
   * **部署**：从“设置”中重命名部署，在一个代理上使用相同的表达式创建多个 cron 计划，并查看本地时区的 cron 计划。
@@ -4191,7 +4636,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
   * **实验进度跟踪**：进度条显示运行和评估器执行进度。
   * **数据集分割**：显示为芯片，可从实验和比较表中进行编辑。
   * **批量实验导出**：新的 `all_experiments` 参数导出工作区中的每个实验（每个导出 250 个，可根据请求提出）。
-  * **Context Hub Webhooks**：配置在每个代理或技能提交上触发的工作区范围的 HTTPS Webhook，具有 HMAC-SHA256 签名的有效负载、自定义请求标头和就地秘密轮换。欲了解更多信息，请参阅[Configure Context Hub commit webhooks](/langsmith/context-hub-webhooks)。* **模型支持**：Claude Sonnet 5、Claude Fable 5、Claude Opus 4.8、Gemini 3.6 Flash、Gemini 3.5 Flash Lite 和 Databricks 模型。新的 Anthropic 游乐场会话默认为 Claude Sonnet 5。模型配置支持 OAuth 客户端凭据。
+  * **Context Hub Webhooks**：配置在每个代理或技能提交上触发的工作区范围的 HTTPS Webhook，具有 HMAC-SHA256 签名的有效负载、自定义请求标头和就地秘密轮换。有关更多信息，请参阅[Configure Context Hub commit webhooks](/langsmith/context-hub-webhooks)。* **模型支持**：Claude Sonnet 5、Claude Fable 5、Claude Opus 4.8、Gemini 3.6 Flash、Gemini 3.5 Flash Lite 和 Databricks 模型。新的 Anthropic 游乐场会话默认为 Claude Sonnet 5。模型配置支持 OAuth 客户端凭据。
 * 许多错误修复和较小的改进。
 
 ### 管理员变更
@@ -4199,13 +4644,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 组织管理员可以更新现有的 [service key's](/langsmith/administration-overview#service-keys) 角色，而无需轮换。
 * 从组织设置中重命名您的 [organization](/langsmith/set-up-hierarchy#set-up-an-organization) 并管理 [SCIM tokens](/langsmith/user-management#set-up-scim-for-your-organization)。
 * [Disable model providers](/langsmith/model-configurations#disable-a-provider-for-the-organization) 适用于整个组织。
-* 来自用户界面的[Edit pending member invite roles](/langsmith/user-management#assign-a-role-to-a-user)。
+* [Edit pending member invite roles](/langsmith/user-management#assign-a-role-to-a-user) 来自用户界面。
 * 来自“组织”选项卡的[Restrict roles](/langsmith/rbac#restrict-roles)。
 * 工作区批量邀请处理现有组织成员而不是返回 409，并尊重[disabled organization invites](/langsmith/jit-invite-sso)。
 * 组织和工作区 ID 显示在主页上，[workspace switching](/langsmith/set-up-hierarchy#manage-and-navigate-workspaces) 保留您当前的页面。
 * 每月的 [usage graph](/langsmith/view-usage#aggregate-usage-on-self-hosted) 在在线自托管部署上自动显示。
 
-**下载 Helm 图表：** [⟦T1580⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0/langsmith-0.16.0.tgz)
+**下载 Helm 图表：** [⟦T1788⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0/langsmith-0.16.0.tgz)
 
 **2026-08-04**
 
@@ -4215,23 +4660,23 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 仅当部署许可证包含沙箱访问时，自托管LangSmith才启用沙箱 API 和 UI 访问。
 * 在自托管部署表单中添加了 Redis CPU 和内存请求和限制，应用于 Kubernetes 操作员管理的 Redis 工作负载。
 
-**下载 Helm 图表：** [⟦T1581⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.29/langsmith-0.16.0-rc.29.tgz)
+**下载 Helm 图表：** [⟦T1789⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.29/langsmith-0.16.0-rc.29.tgz)
 
 **2026-08-04**
 
 ## langsmith-0.16.0-rc.28* 从实验结果网格中更正评估者分数会立即更新单元格及其弹出窗口，无需刷新页面。
-* 引擎运行的 webhooks 和沙箱链接从 `LANGSMITH_PUBLIC_API_ENDPOINT` 解析了外部可访问的 API 库，回退到 `LANGCHAIN_PLATFORM_ENDPOINT`，然后是 `LANGCHAIN_ENDPOINT`。仅设置 `LANGSMITH_PUBLIC_API_ENDPOINT` 的安装先前构建了相对 URL，这导致每个非影子引擎运行失败。
+* 引擎运行的 webhook 和沙箱链接从 `LANGSMITH_PUBLIC_API_ENDPOINT` 解析了外部可访问的 API 库，回退到 `LANGCHAIN_PLATFORM_ENDPOINT`，然后是 `LANGCHAIN_ENDPOINT`。仅设置 `LANGSMITH_PUBLIC_API_ENDPOINT` 的安装先前构建了相对 URL，这导致每个非影子引擎运行失败。
 * 添加了一个流沙箱执行请求，为无法持有 WebSocket 的客户端返回 stdout 和 stderr 作为服务器发送的事件。传递命令 ID 重用正在运行的命令，单独的恢复请求将继续中断的流。
 * 具有在线许可证密钥的自托管部署会自动显示每月组织使用情况图表，无需 `enable_monthly_usage_charts` 组织配置。离线部署现在指向“粒度使用”选项卡，以获取本地记录的计费使用情况。
 
-**下载 Helm 图表：** [⟦T1587⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.28/langsmith-0.16.0-rc.28.tgz)
+**下载 Helm 图表：** [⟦T1795⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.28/langsmith-0.16.0-rc.28.tgz)
 
 **2026-08-01**
 
 ## langsmith-0.16.0-rc.27* 配置评估器窗格标题和模板导航在深色模式下绘制了与窗格本身相同的背景。
 * 自托管部署捕获了丢失的跟踪项目上次运行时间戳，因此项目排序反映了最近的历史活动。
 
-**下载 Helm 图表：** [⟦T1588⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.27/langsmith-0.16.0-rc.27.tgz)
+**下载 Helm 图表：** [⟦T1796⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.27/langsmith-0.16.0-rc.27.tgz)
 
 **2026-07-31**
 
@@ -4239,7 +4684,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.0-rc.25 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.0-rc.25](#langsmith-0-16-0-rc-25)发行说明。
 
-**下载 Helm 图表：** [⟦T1589⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.26/langsmith-0.16.0-rc.26.tgz)
+**下载 Helm 图表：** [⟦T1797⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.26/langsmith-0.16.0-rc.26.tgz)
 
 **2026-07-31**
 
@@ -4247,7 +4692,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1590⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.25/langsmith-0.16.0-rc.25.tgz)
+**下载 Helm 图表：** [⟦T1798⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.25/langsmith-0.16.0-rc.25.tgz)
 
 **2026-07-31**
 
@@ -4258,14 +4703,14 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 实验比较网格中的元数据列（包括`example.metadata.<key>`）呈现了它们的值而不是保持为空。
 * 无论浏览器报告的内容类型如何，上传`.csv`或`.jsonl`数据集都有效。 Windows 浏览器将 `.csv` 文件标记为 Excel 类型，此前这会导致有效上传失败。也接受大写文件名，例如 `DATASET.CSV`。
 
-**下载 Helm 图表：** [⟦T1596⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.24/langsmith-0.16.0-rc.24.tgz)
+**下载 Helm 图表：** [⟦T1804⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.24/langsmith-0.16.0-rc.24.tgz)
 
 **2026-07-31**
 
 ## langsmith-0.16.0-rc.23
 
 * 将沙盒中的`langsmith` CLI 更新至 v0.2.44。它的请求现在在为 `/api` 下的 API 提供服务的自托管部署上解析，其中 `trace messages` 等命令和项目问题命令之前失败。
-* 当 ClickHouse 使用优化的运行表时，负反馈键过滤器正确返回匹配跟踪。**下载 Helm 图表：** [⟦T1600⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.23/langsmith-0.16.0-rc.23.tgz)
+* 当 ClickHouse 使用优化的运行表时，负反馈键过滤器正确返回匹配跟踪。**下载 Helm 图表：** [⟦T1808⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.23/langsmith-0.16.0-rc.23.tgz)
 
 **2026-07-29**
 
@@ -4273,7 +4718,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 粒度使用页面显示一条通知，即在自托管部署中不会跟踪长期跟踪使用情况，因此仅长期过滤器预计将返回零结果。
 
-**下载 Helm 图表：** [⟦T1601⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.22/langsmith-0.16.0-rc.22.tgz)
+**下载 Helm 图表：** [⟦T1809⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.22/langsmith-0.16.0-rc.22.tgz)
 
 **2026-07-28**
 
@@ -4281,7 +4726,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.1](#langsmith-0-17-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1602⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.3/langsmith-0.17.0-rc.3.tgz)
+**下载 Helm 图表：** [⟦T1810⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.3/langsmith-0.17.0-rc.3.tgz)
 
 **2026-07-28**
 
@@ -4289,7 +4734,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.0-rc.20 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.0-rc.20](#langsmith-0-16-0-rc-20)发行说明。
 
-**下载 Helm 图表：** [⟦T1603⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.21/langsmith-0.16.0-rc.21.tgz)
+**下载 Helm 图表：** [⟦T1811⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.21/langsmith-0.16.0-rc.21.tgz)
 
 **2026-07-28**
 
@@ -4297,7 +4742,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1604⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.20/langsmith-0.16.0-rc.20.tgz)
+**下载 Helm 图表：** [⟦T1812⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.20/langsmith-0.16.0-rc.20.tgz)
 
 **2026-07-27**
 
@@ -4305,13 +4750,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.17.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.17.0-rc.1](#langsmith-0-17-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1605⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.2/langsmith-0.17.0-rc.2.tgz)
+**下载 Helm 图表：** [⟦T1813⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.2/langsmith-0.17.0-rc.2.tgz)
 
 **2026-07-27**
 
 ## langsmith-0.17.0-rc.1* 引擎在支持的自托管部署中工作，无需 Eppo 部署配置，同时组织启用和现有权限仍然强制执行。
 
-**下载 Helm 图表：** [⟦T1606⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.1/langsmith-0.17.0-rc.1.tgz)
+**下载 Helm 图表：** [⟦T1814⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.0-rc.1/langsmith-0.17.0-rc.1.tgz)
 
 **2026-07-27**
 
@@ -4319,7 +4764,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.0-rc.18 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.0-rc.18](#langsmith-0-16-0-rc-18)发行说明。
 
-**下载 Helm 图表：** [⟦T1607⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.19/langsmith-0.16.0-rc.19.tgz)
+**下载 Helm 图表：** [⟦T1815⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.19/langsmith-0.16.0-rc.19.tgz)
 
 **2026-07-27**
 
@@ -4327,7 +4772,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1608⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.18/langsmith-0.16.0-rc.18.tgz)
+**下载 Helm 图表：** [⟦T1816⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.18/langsmith-0.16.0-rc.18.tgz)
 
 **2026-07-27**
 
@@ -4335,7 +4780,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1609⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.17/langsmith-0.15.17.tgz)
+**下载 Helm 图表：** [⟦T1817⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.17/langsmith-0.15.17.tgz)
 
 **2026-07-26**
 
@@ -4343,7 +4788,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.0-rc.16 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.0-rc.16](#langsmith-0-16-0-rc-16)发行说明。
 
-**下载 Helm 图表：** [⟦T1610⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.17/langsmith-0.16.0-rc.17.tgz)
+**下载 Helm 图表：** [⟦T1818⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.17/langsmith-0.16.0-rc.17.tgz)
 
 **2026-07-25**
 
@@ -4352,12 +4797,12 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 在控制平面升级期间，混合部署仍与旧侦听器兼容，从而防止新部署排队。
 * LLM Gateway 监控支出仪表板上的支出份额列不再截断其标题文本。
 * LLM Gateway 监控页面“支出”选项卡中的统计卡和表标题的每个单词均大写，与其他地方使用的标题样式相匹配。
-* 在 LLM Gateway 监控日期范围选择器中选择特定的开始和结束日期会显示 UTC 格式的日期，并在按钮上附加“(UTC)”。相对范围（例如过去 7 天）不受影响。
+* 在 LLM Gateway 监控日期范围选择器中选择特定的开始和结束日期会显示 UTC 格式的日期，并在按钮上附加“(UTC)”。相对范围（例如最近 7 天）不受影响。
 * 全新部署可以容忍未迁移的计费配置。
 * 自定义输出渲染器 URL 仅限于 HTTPS。
 * 修复了单源部署中`/api/v1/info` 的路由。* 来自跟踪项目的批量添加运行首先在数据集选择器中列出该项目的默认数据集。
 
-**下载 Helm 图表：** [⟦T1612⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.16/langsmith-0.16.0-rc.16.tgz)
+**下载 Helm 图表：** [⟦T1820⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.16/langsmith-0.16.0-rc.16.tgz)
 
 **2026-07-24**
 
@@ -4365,7 +4810,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1613⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.16/langsmith-0.15.16.tgz)
+**下载 Helm 图表：** [⟦T1821⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.16/langsmith-0.15.16.tgz)
 
 **2026-07-24**
 
@@ -4373,7 +4818,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 无（内部引擎分类行为，位于 `ISSUES_AGENT_MAIN_AGENT_SEMANTIC` 标志后面）。
 
-**下载 Helm 图表：** [⟦T1615⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.15/langsmith-0.16.0-rc.15.tgz)
+**下载 Helm 图表：** [⟦T1823⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.15/langsmith-0.16.0-rc.15.tgz)
 
 **2026-07-21**
 
@@ -4382,7 +4827,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了当第一个聚合存储桶不完整时仪表板工具提示时间范围不正确的问题。
 * 通过将发送到评估器沙箱的运行负载修剪为仅评估器实际读取的内容，修复了在大型代理跟踪上失败的引擎问题检测评估器。
 
-**下载 Helm 图表：** [⟦T1616⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.14/langsmith-0.16.0-rc.14.tgz)
+**下载 Helm 图表：** [⟦T1824⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.14/langsmith-0.16.0-rc.14.tgz)
 
 **2026-07-16**
 
@@ -4390,13 +4835,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.0-rc.12 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.0-rc.12](#langsmith-0-16-0-rc-12)发行说明。
 
-**下载 Helm 图表：** [⟦T1617⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.13/langsmith-0.16.0-rc.13.tgz)
+**下载 Helm 图表：** [⟦T1825⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.13/langsmith-0.16.0-rc.13.tgz)
 
 **2026-07-09**
 
 ## langsmith-0.16.0-rc.12
 
-* 评估器分离确认对话框显示“分离”按钮而不是“删除”。* 包括向所有组织的代码评估人员提供的扩展统计信息。
+* 评估器分离确认对话框显示“分离”按钮而不是“删除”。* 包括扩展统计数据可供所有组织的代码评估人员使用。
 
 * 添加了两个专用权限 `bulk-exports:read` 和 `bulk-exports:manage` 用于获取和创建/更新批量导出。
 
@@ -4420,13 +4865,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 默认沙箱 rootfs 镜像包含 Docker Compose 并自动启动 Docker 守护进程。
 
-* 添加了 `gemini-3.6-flash` 的成本跟踪。* 网关支出上限策略现在可以配置为每周一次。
+* 添加了`gemini-3.6-flash`的成本跟踪。* 网关支出上限策略现在可以配置为每周一次。
 
 * 添加 Centralize 作为 MCP 市场集成。
 
 *启用沙箱的代理在其系统提示符中看到配置的代理配置文件（主机、注入的标头密钥、网络规则、OAuth 提供程序），替换了旧的仅主机身份验证代理部分。
 
-* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙箱导航条目和 `/sandboxes` 页面。
+* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙盒导航条目和 `/sandboxes` 页面。
 
 * 自托管 DockerHub 镜像包含 Cosign 签名和签名的 SPDX SBOM 证明。
 
@@ -4518,7 +4963,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1647⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.12/langsmith-0.16.0-rc.12.tgz)
+**下载 Helm 图表：** [⟦T1855⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.12/langsmith-0.16.0-rc.12.tgz)
 
 **2026-07-09**
 
@@ -4596,7 +5041,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 加密/编辑的“推理”内容块不再在跟踪消息视图中显示为空卡或乱码卡。有意义的扩展思维内容继续正常呈现。
 
-* 对于沙箱支持的代理，队列代理 API 现在需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox`。* 允许通过批量导出的新 `all_experiments` 参数导出工作区中的所有实验，每次导出仅限 250 个实验，可以根据要求增加。
+* 对于沙盒支持的代理，队列代理 API 现在需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox`。* 允许通过批量导出的新 `all_experiments` 参数导出工作区中的所有实验，每次导出仅限 250 个实验，可以根据要求增加。
 
 * Fleet 使用 langchain-fireworks 1.4.2 进行 Fireworks 模型调用。
 
@@ -4642,7 +5087,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1678⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.11/langsmith-0.16.0-rc.11.tgz)
+**下载 Helm 图表：** [⟦T1886⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.11/langsmith-0.16.0-rc.11.tgz)
 
 **2026-07-09**
 
@@ -4655,7 +5100,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 实施了新的 API 功能，以支持开发人员的扩展功能和集成选项。
 * 将安全改进与更新的身份验证和授权功能结合起来，以更好地保护自托管实例。
 
-**下载 Helm 图表：** [⟦T1679⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.13/langsmith-0.15.13.tgz)
+**下载 Helm 图表：** [⟦T1887⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.13/langsmith-0.15.13.tgz)
 
 **2026-07-08**
 
@@ -4691,7 +5136,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 支持沙箱的代理现在可以在系统提示符中看到配置的代理配置文件（主机、注入的标头密钥、网络规则、OAuth 提供程序），从而替换旧的仅限主机的身份验证代理部分。
 
-* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙盒导航条目和 `/sandboxes` 页面。
+* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙箱导航条目和 `/sandboxes` 页面。
 
 * 自托管 DockerHub 镜像包含 Cosign 签名和签名的 SPDX SBOM 证明。
 
@@ -4731,7 +5176,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 加密/编辑的“推理”内容块不再在跟踪消息视图中显示为空卡或乱码卡。有意义的扩展思维内容继续正常呈现。
 
-* 对于沙盒支持的代理，需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox` 队列代理 API。
+* 对于沙箱支持的代理，需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox` 队列代理 API。
 
 * 允许通过批量导出的新 `all_experiments` 参数导出工作区中的所有实验。每次导出仅限 250 个实验，可根据要求增加。
 
@@ -4753,11 +5198,11 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 托管 Deep Agents MCP 服务器设置支持 `/v1/deepagents` API 命名空间下的 OAuth。
 
-* Extra Parameters entered for Bedrock Nova 2 (and any other provider requiring camelCase API fields) preserved their original key casing when the model configuration was saved and reloaded in the Playground.
+* 当模型配置保存并在 Playground 中重新加载时，为 Bedrock Nova 2（以及任何其他需要驼峰式 API 字段的提供者）输入的额外参数保留了其原始密钥大小写。
 
 * 自托管 OIDC 用户获得了从 `name` / `given_name`+`family_name` id_token 声明解析的显示名称。
 
-* 修复了 `playground` 服务的 SSRF 策略，使其尊重 `SSRF_ALLOW_K8S_INTERNAL`。
+* 修复了 `playground` 服务的 SSRF 策略，以使其尊重 `SSRF_ALLOW_K8S_INTERNAL`。
 
 * 修复了 LLM 网关数据保护错误，该错误在启用 PII 编辑时可能会损坏Anthropic 图像或文档。
 
@@ -4765,7 +5210,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 引擎支持可选的每月 LCU 支出限额（由财务、计划或组织管理员设置），一旦达到该限额，就会暂停新引擎的运行。
 
-* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传在`/tmp/uploads/`到达沙箱文件系统。
+* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传于`/tmp/uploads/`到达沙箱文件系统。
 
 * 舰队默认值首先出现在符合条件的计划的模型选择器中。
 
@@ -4777,7 +5222,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1710⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.10/langsmith-0.16.0-rc.10.tgz)
+**下载 Helm 图表：** [⟦T1918⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.10/langsmith-0.16.0-rc.10.tgz)
 
 **2026-07-07**
 
@@ -4785,7 +5230,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.0-rc.8 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.0-rc.8](#langsmith-0-16-0-rc-8)发行说明。
 
-**下载 Helm 图表：** [⟦T1711⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.9/langsmith-0.16.0-rc.9.tgz)
+**下载 Helm 图表：** [⟦T1919⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.9/langsmith-0.16.0-rc.9.tgz)
 
 **2026-07-02**
 
@@ -4823,7 +5268,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 支持沙箱的代理现在可以在系统提示符中看到配置的代理配置文件（主机、注入的标头密钥、网络规则、OAuth 提供程序），从而替换旧的仅限主机的身份验证代理部分。
 
-* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙箱导航条目和 `/sandboxes` 页面。* 自托管 DockerHub 映像现在包含 Cosign 签名和签名的 SPDX SBOM 证明。
+* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙盒导航条目和 `/sandboxes` 页面。* 自托管 DockerHub 映像现在包含 Cosign 签名和签名的 SPDX SBOM 证明。
 
 * 修复了线程 ID 中的特殊字符未编码，导致 UI 无法查询这些线程的错误。
 
@@ -4853,7 +5298,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 运行计数、错误、延迟和成本的警报规则现在支持 `<`、`<=`、`>` 和 `>=` 比较运算符（之前 UI 仅允许 `>=`）。
 
-* 队列 `/v1/fleet/auth-agents/{agent_id}/connections` 端点已移至 `/v1/fleet/agents/{agent_id}/connections`，并具有键入响应、请求验证和标准队列错误包络。旧的 URL 返回 404。
+* 队列 `/v1/fleet/auth-agents/{agent_id}/connections` 端点已移至 `/v1/fleet/agents/{agent_id}/connections`，并具有键入响应、请求验证和标准队列错误信封。旧的 URL 返回 404。
 
 * 修复了删除活动代理后舰队重定向的问题。
 
@@ -4885,9 +5330,9 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 托管 Deep Agents MCP 服务器设置现在支持 `/v1/deepagents` API 命名空间下的 OAuth。
 
-* 当模型配置保存并在 Playground 中重新加载时，为 Bedrock Nova 2（以及任何其他需要驼峰命名法 API 字段的提供者）输入的额外参数现在保留其原始密钥大小写。* 自托管 OIDC 用户现在可以从 `name` / `given_name`+`family_name` id_token 声明中解析出显示名称。
+* 当模型配置保存并在 Playground 中重新加载时，为 Bedrock Nova 2（以及任何其他需要驼峰命名法 API 字段的提供者）输入的额外参数现在保留其原始密钥大小写。* 自托管 OIDC 用户现在可以从 `name` / `given_name`+`family_name` id_token 声明解析显示名称。
 
-* 修复了 `playground` 服务的 SSRF 策略，使其尊重 `SSRF_ALLOW_K8S_INTERNAL`。
+* 修复了 `playground` 服务的 SSRF 策略，以使其尊重 `SSRF_ALLOW_K8S_INTERNAL`。
 
 * 修复了 LLM 网关数据保护错误，该错误在启用 PII 编辑时可能会损坏Anthropic 图像或文档。
 
@@ -4911,7 +5356,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1741⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.8/langsmith-0.16.0-rc.8.tgz)
+**下载 Helm 图表：** [⟦T1949⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.8/langsmith-0.16.0-rc.8.tgz)
 
 **2026-07-01**
 
@@ -5003,7 +5448,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 添加了对 Claude Opus 4.8 的代币定价支持。
 
-* Agent Builder 提供 Claude Opus 4.8 作为内置 Anthropic 模型。* 组织管理员现在可以通过服务密钥 API 更新现有 API 密钥的角色，而无需轮换密钥。
+* Agent Builder 提供了 Claude Opus 4.8 作为内置 Anthropic 模型。* 组织管理员现在可以通过服务密钥 API 更新现有 API 密钥的角色，而无需轮换密钥。
 
 * 托管 Deep Agents MCP 服务器设置支持 `/v1/deepagents` API 命名空间下的 OAuth。
 
@@ -5011,15 +5456,15 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 自托管 OIDC 用户收到从 `name` / `given_name`+`family_name` id_token 声明解析的显示名称。
 
-* 修复了 `playground` 服务的 SSRF 政策以尊重 `SSRF_ALLOW_K8S_INTERNAL`。
+* 修复了 `playground` 服务的 SSRF 政策，以尊重 `SSRF_ALLOW_K8S_INTERNAL`。
 
-* 修复了 LLM 网关数据保护错误，该错误在启用 PII 编辑时可能会损坏Anthropic 图像或文档。
+* 修复了 LLM 网关数据保护错误，该错误在启用 PII 编辑时可能会损坏 Anthropic 图像或文档。
 
 * 隐藏沙箱文件资源管理器控件，同时允许显式沙箱摘要下载。
 
 * 引擎支持可选的每月 LCU 支出限额（由财务、计划或组织管理员设置），一旦达到该限额，就会暂停新引擎的运行。
 
-* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传在`/tmp/uploads/`到达沙箱文件系统。
+* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传于`/tmp/uploads/`到达沙箱文件系统。
 
 * 舰队默认值首先出现在符合条件的计划的模型选择器中。
 
@@ -5035,7 +5480,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1771⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.7/langsmith-0.16.0-rc.7.tgz)
+**下载 Helm 图表：** [⟦T1979⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.7/langsmith-0.16.0-rc.7.tgz)
 
 **2026-06-26**
 
@@ -5063,7 +5508,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 默认沙箱 rootfs 映像现在包含 Docker Compose 并自动启动 Docker 守护进程。
 
-* 添加了 `gemini-3.6-flash` 的成本跟踪。
+* 添加了`gemini-3.6-flash`的成本跟踪。
 
 * 网关支出上限策略现在可以配置为每周一次。
 
@@ -5101,7 +5546,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 运行计数、错误、延迟和成本的警报规则现在支持 `<`、`<=`、`>` 和 `>=` 比较运算符（之前 UI 仅允许 `>=`）。
 
-* 对于沙盒支持的代理，队列代理 API 现在需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox`。
+* 对于沙箱支持的代理，队列代理 API 现在需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox`。
 
 * 允许通过批量导出的新 `all_experiments` 参数导出工作区中的所有实验（每次导出仅限 250 个实验，可以根据请求增加选项）。
 
@@ -5127,13 +5572,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了 `playground` 服务的 SSRF 策略，以使其尊重 `SSRF_ALLOW_K8S_INTERNAL`。
 
-* 修复了 LLM 网关数据保护错误，该错误在启用 PII 修订时可能会损坏Anthropic 图像或文档。
+* 修复了 LLM 网关数据保护错误，该错误在启用 PII 编辑时可能会损坏 Anthropic 图像或文档。
 
 * 隐藏沙箱文件资源管理器控件，同时允许显式沙箱摘要下载。
 
 * 引擎现在支持可选的每月 LCU 支出限额（由财务、计划或组织管理员设置），一旦达到该限额，就会暂停新引擎的运行。
 
-* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传现在在`/tmp/uploads/`到达沙箱文件系统。* 舰队默认现在首先出现在符合条件的计划的模型选择器中。
+* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传现在已于 `/tmp/uploads/` 到达沙箱文件系统。* 舰队默认现在首先出现在符合条件的计划的模型选择器中。
 
 * 修复了项目统计侧边栏跟踪计数标签和标题布局。
 
@@ -5145,7 +5590,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1798⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.6/langsmith-0.16.0-rc.6.tgz)
+**下载 Helm 图表：** [⟦T2006⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.6/langsmith-0.16.0-rc.6.tgz)
 
 **2026-06-24**
 
@@ -5153,7 +5598,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修补了依赖项。
 
-**下载 Helm 图表：** [⟦T1799⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.12/langsmith-0.15.12.tgz)
+**下载 Helm 图表：** [⟦T2007⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.12/langsmith-0.15.12.tgz)
 
 **2026-06-24**
 
@@ -5161,7 +5606,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.16.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.16.0-rc.4](#langsmith-0-16-0-rc-4)发行说明。
 
-**下载 Helm 图表：** [⟦T1800⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.5/langsmith-0.16.0-rc.5.tgz)
+**下载 Helm 图表：** [⟦T2008⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.5/langsmith-0.16.0-rc.5.tgz)
 
 **2026-06-18**
 
@@ -5175,7 +5620,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 在 `smith-frontend` 中将 `@langchain/langgraph-sdk` 提升至 1.9.4。
 
-* 在 `SMITH_ACE_SANDBOX_IMPLEMENTATION=v2` 后面添加了一个可选的 Smith-ACE v2 沙箱实现。
+* 在 `SMITH_ACE_SANDBOX_IMPLEMENTATION=v2` 后面添加了一个选择加入的 Smith-ACE v2 沙箱实现。
 
 * 线程表现在在 *Last Output* 列中显示实际的最后输出，并在新的 *Last Error* 列中显示线程级错误。
 
@@ -5197,7 +5642,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 添加 Centralize 作为 MCP 市场集成。* 支持沙箱的代理现在可以在系统提示符中看到配置的代理配置文件（主机、注入的标头密钥、网络规则、OAuth 提供程序），从而替换旧的仅限主机的身份验证代理部分。
 
-* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙箱导航条目和 `/sandboxes` 页面。
+* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏了沙盒导航条目和 `/sandboxes` 页面。
 
 * 自托管 DockerHub 映像现在包含 Cosign 签名和签名的 SPDX SBOM 证明。
 
@@ -5225,7 +5670,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 自托管 OIDC 用户现在可以从 `name` / `given_name`+`family_name` id_token 声明中解析出显示名称。
 
-* 修复了 `playground` 服务的 SSRF 策略，以使其尊重 `SSRF_ALLOW_K8S_INTERNAL`。
+* 修复了 `playground` 服务的 SSRF 策略，使其尊重 `SSRF_ALLOW_K8S_INTERNAL`。
 
 * 修复了 LLM 网关数据保护错误，该错误在启用 PII 编辑时可能会损坏Anthropic 图像或文档。
 
@@ -5233,7 +5678,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 引擎现在支持可选的每月 LCU 支出限额（由财务、计划或组织管理员设置），一旦达到该限额，就会暂停新引擎的运行。
 
-* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传现在在`/tmp/uploads/`到达沙箱文件系统。
+* 当启用沙箱时，代理构建器/队列中的聊天输入文件上传现在于`/tmp/uploads/`到达沙箱文件系统。
 
 * 舰队默认现在首先出现在符合条件的计划的模型选择器中。
 
@@ -5249,7 +5694,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1820⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.4/langsmith-0.16.0-rc.4.tgz)
+**下载 Helm 图表：** [⟦T2028⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.4/langsmith-0.16.0-rc.4.tgz)
 
 **2026-06-18**
 
@@ -5263,7 +5708,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 改进了 Agent Builder 界面，使用更加直观。
 * 更新了身份验证功能以提高自托管部署的安全性。
 
-**下载 Helm 图表：** [⟦T1821⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.11/langsmith-0.15.11.tgz)
+**下载 Helm 图表：** [⟦T2029⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.11/langsmith-0.15.11.tgz)
 
 **2026-06-15**
 
@@ -5293,7 +5738,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 默认沙箱 rootfs 映像现在包含 Docker Compose 并自动启动 Docker 守护进程。
 
-* 添加了 `gemini-3.6-flash` 的成本跟踪。
+* 添加了`gemini-3.6-flash`的成本跟踪。
 
 * 网关支出上限策略现在可以配置为每周一次。
 
@@ -5301,7 +5746,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 支持沙箱的代理现在可以在其系统提示符中看到配置的代理配置文件（主机、注入的标头密钥、网络规则、OAuth 提供程序），替换旧的仅主机身份验证代理部分。
 
-* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏沙盒导航条目和 `/sandboxes` 页面。* 自托管 DockerHub 映像现在包含 Cosign 签名和签名的 SPDX SBOM 证明。
+* 在 `SANDBOX_FEATURE_ENABLED` 关闭的区域隐藏沙箱导航条目和 `/sandboxes` 页面。* 自托管 DockerHub 映像现在包含 Cosign 签名和签名的 SPDX SBOM 证明。
 
 * 修复了线程 ID 中的特殊字符未编码，导致 UI 无法查询这些线程的错误。
 
@@ -5311,7 +5756,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 托管 Deep Agents 私人预览现在支持使用基于标头的身份验证进行 MCP 服务器注册。
 
-* 从 `queue` 工作人员发出 Prometheus 指标。
+* 从 `queue` ​​工作人员发出 Prometheus 指标。
 
 * 澄清了应用文本过滤器时统计数据不可用的消息。
 
@@ -5333,7 +5778,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 运行计数、错误、延迟和成本的警报规则现在支持 `<`、`<=`、`>` 和 `>=` 比较运算符（之前 UI 仅允许 `>=`）。
 
-* 队列 `/v1/fleet/auth-agents/{agent_id}/connections` 端点已移至`/v1/fleet/agents/{agent_id}/connections`，并具有键入响应、请求验证和标准队列错误信封；旧的 URL 返回 404。
+* 队列`/v1/fleet/auth-agents/{agent_id}/connections`端点已移至`/v1/fleet/agents/{agent_id}/connections`，并具有键入响应、请求验证和标准队列错误信封；旧的 URL 返回 404。
 
 * 修复了删除活动代理后舰队重定向的问题。
 
@@ -5383,21 +5828,21 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 运行规则 Webhook 有效负载现在包含每次运行的 `trace_url` 深层链接。
 
-* 实验加载进度条现在显示实验表中已完成和评估的运行次数。
+* 实验加载进度条现在显示实验表中完成和评估的运行次数。
 
 * 沙箱现在允许非 root 用户使用基于密码的 SSH，同时仅保留 root SSH 登录密钥。
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1852⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.3/langsmith-0.16.0-rc.3.tgz)
+**下载 Helm 图表：** [⟦T2060⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.3/langsmith-0.16.0-rc.3.tgz)
 
 **2026-06-11**
 
 ## langsmith-0.16.0-rc.2
 
-* 有关 0.16.0 候选版本的完整更改列表，请参阅下面的 [langsmith-0.16.0-rc.1](#langsmith-0-16-0-rc-1) 发行说明。
+* 有关 0.16.0 候选版本中更改的完整列表，请参阅下面的 [langsmith-0.16.0-rc.1](#langsmith-0-16-0-rc-1) 发行说明。
 
-**下载 Helm 图表：** [⟦T1853⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.2/langsmith-0.16.0-rc.2.tgz)
+**下载 Helm 图表：** [⟦T2061⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.2/langsmith-0.16.0-rc.2.tgz)
 
 **2026-06-11**
 
@@ -5407,7 +5852,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-25087、CVE-2026-45134、CVE-2026-9256。
 
-**下载 Helm 图表：** [⟦T1854⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.10/langsmith-0.15.10.tgz)
+**下载 Helm 图表：** [⟦T2062⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.10/langsmith-0.15.10.tgz)
 
 **2026-06-09**
 
@@ -5477,13 +5922,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 运行计数、错误、延迟和成本的警报规则现在支持 `<`、`<=`、`>` 和 `>=` 比较运算符（之前 UI 仅允许 `>=`）。
 
-* 队列 `/v1/fleet/auth-agents/{agent_id}/connections` 端点已移至 `/v1/fleet/agents/{agent_id}/connections`，并具有键入响应、请求验证和标准队列错误包络。旧的 URL 返回 404。
+* 队列 `/v1/fleet/auth-agents/{agent_id}/connections` 端点已移至 `/v1/fleet/agents/{agent_id}/connections`，并具有键入响应、请求验证和标准队列错误信封。旧的 URL 返回 404。
 
 * 修复了删除活动代理后舰队重定向的问题。
 
 * 从 LangSmith 数据集表中删除了类型列。* 加密/编辑的“推理”内容块不再在跟踪消息视图中显示为空卡或乱码卡。有意义的扩展思维内容继续正常呈现。
 
-* 对于沙箱支持的代理，队列代理 API 现在需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox`。
+* 对于沙盒支持的代理，队列代理 API 现在需要 `thread_scoped_sandbox` 或 `agent_scoped_sandbox`。
 
 * 允许通过批量导出的新 `all_experiments` 参数导出工作区中的所有实验。每次导出仅限 250 个实验，可根据要求增加。
 
@@ -5533,7 +5978,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664、CVE-2025-71176。
 
-**下载 Helm 图表：** [⟦T1885⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.1/langsmith-0.16.0-rc.1.tgz)
+**下载 Helm 图表：** [⟦T2093⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.16.0-rc.1/langsmith-0.16.0-rc.1.tgz)
 
 **2026-06-09**
 
@@ -5541,7 +5986,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.15.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.7](#langsmith-0-15-7)发行说明。
 
-**下载 Helm 图表：** [⟦T1886⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.9/langsmith-0.15.9.tgz)
+**下载 Helm 图表：** [⟦T2094⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.9/langsmith-0.15.9.tgz)
 
 **2026-06-08**
 
@@ -5549,14 +5994,14 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.15.7 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.7](#langsmith-0-15-7)发行说明。
 
-**下载 Helm 图表：** [⟦T1887⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.8/langsmith-0.15.8.tgz)
+**下载 Helm 图表：** [⟦T2095⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.8/langsmith-0.15.8.tgz)
 
 **2026-06-06**
 
 ## langsmith-0.15.7* 添加了对 Playground 中 Amazon Bedrock 的 API 密钥身份验证的支持。 Bedrock API 密钥可让您使用不记名令牌（而不是 AWS 凭证）对请求进行身份验证。
 * 修复了以下两种情况的 LLM 身份验证代理：评估器批量请求和基岩模型配置。
 
-**下载 Helm 图表：** [⟦T1888⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.7/langsmith-0.15.7.tgz)
+**下载 Helm 图表：** [⟦T2096⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.7/langsmith-0.15.7.tgz)
 
 **2026-06-03**
 
@@ -5566,7 +6011,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 添加了结构化服务器日志，用于识别哪些工作区组声明已解决，哪些未解决，从而简化了 SSO 组同步诊断。
 * 修补了依赖项。
 
-**下载 Helm 图表：** [⟦T1889⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.6/langsmith-0.15.6.tgz)
+**下载 Helm 图表：** [⟦T2097⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.6/langsmith-0.15.6.tgz)
 
 **2026-06-02**
 
@@ -5576,7 +6021,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修补了依赖项。
 * 修复了安全漏洞。有关详细信息，请参阅 CVE-2026-45736、CVE-2026-44664。
 
-**下载 Helm 图表：** [⟦T1892⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.5/langsmith-0.15.5.tgz)
+**下载 Helm 图表：** [⟦T2100⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.5/langsmith-0.15.5.tgz)
 
 **2026-06-01**
 
@@ -5584,13 +6029,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.2 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.2](#langsmith-0-15-2)发行说明。
 
-**下载 Helm 图表：** [⟦T1893⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.4/langsmith-0.15.4.tgz)
+**下载 Helm 图表：** [⟦T2101⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.4/langsmith-0.15.4.tgz)
 
 **2026-05-29**
 
 ## langsmith-0.15.3* 此版本打包了与 langsmith-0.15.2 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.2](#langsmith-0-15-2)发行说明。
 
-**下载 Helm 图表：** [⟦T1894⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.3/langsmith-0.15.3.tgz)
+**下载 Helm 图表：** [⟦T2102⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.3/langsmith-0.15.3.tgz)
 
 **2026-05-29**
 
@@ -5598,7 +6043,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了使用带有 `form_post` 回调的混合流的身份提供商的 OIDC 登录重定向循环 (`ERR_TOO_MANY_REDIRECTS`)。
 
-**下载 Helm 图表：** [⟦T1897⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.2/langsmith-0.15.2.tgz)
+**下载 Helm 图表：** [⟦T2105⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.2/langsmith-0.15.2.tgz)
 
 **2026-05-29**
 
@@ -5607,20 +6052,20 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了 Blob 存储横幅在页面加载时错误闪烁的错误。
 * 修复了自托管 OIDC (v15) 中的问题，其中 SSO 组同步在登录期间静默无操作。
 
-**下载 Helm 图表：** [⟦T1898⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.1/langsmith-0.15.1.tgz)
+**下载 Helm 图表：** [⟦T2106⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.1/langsmith-0.15.1.tgz)
 
 **2026-05-26**
 
-## langsmith-0.15.0LangSmith 自托管 v0.15 带来了**可重用评估器和包含 30 多个评估器模板的库**，可在整个工作区集中评估，在注释队列中随参考输出提供**每个示例断言**，允许您下载 **Insights 报告** 作为 PDF 进行离线分析，并引入 **Context Hub** 用于对代理指令和工具进行版本控制、环境感知管理。升级前值得检查几个重大更改：`agent-bootstrap` 脚本已弃用，Agent Builder 重命名为 [Fleet](/langsmith/fleet) 可能需要工作负载身份服务帐户更新，以及 `projects:update-retention` 权限分为 `projects:increase-trace-tier` 和 `projects:decrease-trace-tier`。
+## langsmith-0.15.0LangSmith 自托管 v0.15 带来了**可重用评估器和包含 30 多个评估器模板的库**，可在整个工作区集中评估，在注释队列中附带**每个示例断言**以及参考输出，允许您下载 **Insights 报告** 作为 PDF 进行离线分析，并引入 **Context Hub** 用于对代理指令和工具进行版本控制、环境感知管理。升级前值得检查几个重大更改：`agent-bootstrap` 脚本已弃用，Agent Builder 重命名为 [Fleet](/langsmith/fleet) 可能需要工作负载身份服务帐户更新，以及 `projects:update-retention` 权限分为 `projects:increase-trace-tier` 和 `projects:decrease-trace-tier`。
 
 按照 [upgrade instructions](/langsmith/self-host-upgrades) 即可访问所有内容。要预订 LangChain 支持升级的时间，请通过 [Support Portal](https://support.langchain.com) 联系团队。
 
-### 重大变更* 弃用了 `agent-bootstrap` 脚本。 LangSmith 代理现在是独立服务，使用 Helm 图表进行部署，而不是通过 LangSmith 部署控制平面进行部署。如果您之前通过此脚本使用 [Fleet](/langsmith/fleet)，则可能需要迁移。请参阅 [Fleet rename and migration guide](https://kb.langchain.com/articles/9482666900-upgrading-self-hosted-langsmith-to-v0-15-fleet-rename-and-migration-guide) 或联系支持人员以逐步完成迁移。
+### 重大变更* 弃用了 `agent-bootstrap` 脚本。 LangSmith 代理现在是独立服务，使用 Helm 图表部署，而不是通过 LangSmith 部署控制平面。如果您之前通过此脚本使用 [Fleet](/langsmith/fleet)，则可能需要迁移。请参阅 [Fleet rename and migration guide](https://kb.langchain.com/articles/9482666900-upgrading-self-hosted-langsmith-to-v0-15-fleet-rename-and-migration-guide) 或联系支持人员以逐步完成迁移。
 * 将 Agent Builder 重命名为 [Fleet](/langsmith/fleet)。如果您使用工作负载身份，则可能需要更新任何服务帐户。
 * 对于支持 [RBAC](/langsmith/rbac) 的组织，`POST /workspaces/current/members` 现在需要 `role_id`。没有它的请求返回`400`，而不是默认为`WORKSPACE_ADMIN`。
 * 弃用了 `USAGE_EXPORT_ADMIN_EMAILS` 环境变量。请使用 `INSTANCE_ADMIN_EMAILS` 代替。
 * 将 `projects:update-retention` 权限替换为 `projects:increase-trace-tier` 和 `projects:decrease-trace-tier`，以单独控制提高和降低跟踪保留。权限已回填到现有角色，因此不需要对现有角色进行任何更改。新角色应使用新权限。请参阅[RBAC permissions](/langsmith/rbac)。
-* 添加了 `fleet-admin:read` 权限，用于控制新的舰队管理部分。现有租户的管理员需要授予它。权限已回填到现有角色，因此无需对现有角色进行任何更改。新角色应使用新权限。请参阅[RBAC permissions](/langsmith/rbac)。
+* 添加了 `fleet-admin:read` 权限，用于控制新的舰队管理部分。现有租户的管理员需要授予它。权限已回填到现有角色，因此不需要对现有角色进行任何更改。新角色应使用新权限。请参阅[RBAC permissions](/langsmith/rbac)。
 
 ### 基础设施变化* **来自舰队重命名的部分重命名** - 作为 Agent Builder 的一部分，多个部分被重命名为 [Fleet](/langsmith/fleet) 重命名（请参阅 [Breaking changes](#breaking-changes)）。您可能需要更新服务帐户或更改配置中的值。
 * **没有公共入口的 LLM 身份验证代理** - 如果部署的 LLM 身份验证代理没有公共入口，并且只能通过内部 Kubernetes 网络访问，则必须将 `SSRF_ALLOW_K8S_INTERNAL` 添加到进行 LLM 调用的所有服务，并将 `SSRF_ALLOW_PRIVATE_IPS_PLAYGROUND` 添加到 `playground` 服务。如果没有这些设置，内置 SSRF 保护将阻止对私有 IP 的请求。有关完整配置详细信息，请参阅[Deploy without a public ingress](/langsmith/llm-auth-proxy-self-hosted#deploy-without-a-public-ingress)。
@@ -5635,13 +6080,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * **扩大了 ABAC 覆盖范围**—[ABAC](/langsmith/abac) 现在适用于 `POST /runs` 和 `POST /runs/batch` 上的 `runs:create`，以及其余的 `/sessions/{session_id}/` 端点。
 * **SCIM 电子邮件大小写不匹配修复** - 发送不同电子邮件大小写的身份提供商不再因电子邮件更改尝试而被拒绝。
 
-**下载 Helm 图表：** [⟦T1923⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0/langsmith-0.15.0.tgz)
+**下载 Helm 图表：** [⟦T2131⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0/langsmith-0.15.0.tgz)
 
 **2026-05-26**## langsmith-0.15.0-rc.17
 
 * 此版本打包了与 langsmith-0.15.0-rc.14 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.14](#langsmith-0-15-0-rc-14)发行说明。
 
-**下载 Helm 图表：** [⟦T1924⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.17/langsmith-0.15.0-rc.17.tgz)
+**下载 Helm 图表：** [⟦T2132⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.17/langsmith-0.15.0-rc.17.tgz)
 
 **2026-05-21**
 
@@ -5649,7 +6094,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.14 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.14](#langsmith-0-15-0-rc-14)发行说明。
 
-**下载 Helm 图表：** [⟦T1925⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.16/langsmith-0.15.0-rc.16.tgz)
+**下载 Helm 图表：** [⟦T2133⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.16/langsmith-0.15.0-rc.16.tgz)
 
 **2026-05-20**
 
@@ -5657,7 +6102,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.14 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.14](#langsmith-0-15-0-rc-14)发行说明。
 
-**下载 Helm 图表：** [⟦T1926⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.15/langsmith-0.15.0-rc.15.tgz)
+**下载 Helm 图表：** [⟦T2134⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.15/langsmith-0.15.0-rc.15.tgz)
 
 **2026-05-20**
 
@@ -5665,7 +6110,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.8.30 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.8.30](#langsmith-0-8-30)发行说明。
 
-**下载 Helm 图表：** [⟦T1927⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.8.31/langsmith-0.8.31.tgz)
+**下载 Helm 图表：** [⟦T2135⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.8.31/langsmith-0.8.31.tgz)
 
 **2026-05-18**
 
@@ -5685,7 +6130,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 添加了通过新端点邀请用户加入组织的功能。
 * 使用 SubAgentDetails 增强消息处理，促进更好的上下文捕获和管理。
 
-**下载 Helm 图表：** [⟦T1928⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.14/langsmith-0.15.0-rc.14.tgz)
+**下载 Helm 图表：** [⟦T2136⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.14/langsmith-0.15.0-rc.14.tgz)
 
 **2026-05-14**
 
@@ -5693,7 +6138,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.12 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.12](#langsmith-0-15-0-rc-12)发行说明。
 
-**下载 Helm 图表：** [⟦T1929⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.13/langsmith-0.15.0-rc.13.tgz)
+**下载 Helm 图表：** [⟦T2137⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.13/langsmith-0.15.0-rc.13.tgz)
 
 **2026-05-14**
 
@@ -5702,7 +6147,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 通过将 S3 CopyObject KMS 标头向后移植到 v14 修复了存储问题，提高了 S3 集成的数据传输安全性。
 * 修复安全漏洞：CVE-2026-40192、CVE-2026-40347、CVE-2026-41205、CVE-2026-42561
 
-**下载 Helm 图表：** [⟦T1930⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.6/langsmith-0.14.6.tgz)
+**下载 Helm 图表：** [⟦T2138⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.6/langsmith-0.14.6.tgz)
 
 **2026-05-13**
 
@@ -5722,7 +6167,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 这些更新侧重于改进自托管部署的用户体验、性能、安全性和功能集。
 
-**下载 Helm 图表：** [⟦T1931⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.12/langsmith-0.15.0-rc.12.tgz)
+**下载 Helm 图表：** [⟦T2139⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.12/langsmith-0.15.0-rc.12.tgz)
 
 **2026-05-11**
 
@@ -5730,7 +6175,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.4](#langsmith-0-15-0-rc-4)发行说明。
 
-**下载 Helm 图表：** [⟦T1932⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.10/langsmith-0.15.0-rc.10.tgz)
+**下载 Helm 图表：** [⟦T2140⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.10/langsmith-0.15.0-rc.10.tgz)
 
 **2026-05-09**
 
@@ -5738,7 +6183,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.4](#langsmith-0-15-0-rc-4)发行说明。
 
-**下载 Helm 图表：** [⟦T1933⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.9/langsmith-0.15.0-rc.9.tgz)
+**下载 Helm 图表：** [⟦T2141⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.9/langsmith-0.15.0-rc.9.tgz)
 
 **2026-05-08**
 
@@ -5746,7 +6191,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.4](#langsmith-0-15-0-rc-4)发行说明。
 
-**下载 Helm 图表：** [⟦T1934⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.8/langsmith-0.15.0-rc.8.tgz)
+**下载 Helm 图表：** [⟦T2142⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.8/langsmith-0.15.0-rc.8.tgz)
 
 **2026-05-08**
 
@@ -5754,13 +6199,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.4](#langsmith-0-15-0-rc-4)发行说明。
 
-**下载 Helm 图表：** [⟦T1935⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.7/langsmith-0.15.0-rc.7.tgz)
+**下载 Helm 图表：** [⟦T2143⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.7/langsmith-0.15.0-rc.7.tgz)
 
 **2026-05-06**## langsmith-0.15.0-rc.6
 
-* 此版本包含与 langsmith-0.15.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.4](#langsmith-0-15-0-rc-4)发行说明。
+* 此版本打包了与 langsmith-0.15.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.4](#langsmith-0-15-0-rc-4)发行说明。
 
-**下载 Helm 图表：** [⟦T1936⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.6/langsmith-0.15.0-rc.6.tgz)
+**下载 Helm 图表：** [⟦T2144⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.6/langsmith-0.15.0-rc.6.tgz)
 
 **2026-05-05**
 
@@ -5768,7 +6213,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.4 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.4](#langsmith-0-15-0-rc-4)发行说明。
 
-**下载 Helm 图表：** [⟦T1937⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.5/langsmith-0.15.0-rc.5.tgz)
+**下载 Helm 图表：** [⟦T2145⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.5/langsmith-0.15.0-rc.5.tgz)
 
 **2026-05-04**
 
@@ -5784,7 +6229,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了使用 group_by thread_id 错误创建的数据集评估器
 * 为没有现有规则的工作区添加了新的运行规则逻辑
 * 删除了舰队使用页面的自托管门
-* 游乐场中 GPT-5.x 模型的隐藏最小推理工作选项**下载 Helm 图表：** [⟦T1938⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.4/langsmith-0.15.0-rc.4.tgz)
+* 游乐场中 GPT-5.x 模型的隐藏最小推理工作选项**下载 Helm 图表：** [⟦T2146⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.4/langsmith-0.15.0-rc.4.tgz)
 
 **2026-05-01**
 
@@ -5792,7 +6237,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了由于 `langgraph-api 0.8.3` 基础映像捆绑 `LangSmith 0.7.37`（通过固定 `LangSmith<0.7.34` 降级到兼容版本而删除了 `SandboxTemplate`）导致代理构建器无法在 v14 自托管 0.14.6 上启动的问题。
 
-**下载 Helm 图表：** [⟦T1943⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.5/langsmith-0.14.5.tgz)
+**下载 Helm 图表：** [⟦T2151⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.5/langsmith-0.14.5.tgz)
 
 **2026-04-30**
 
@@ -5800,16 +6245,16 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.1](#langsmith-0-15-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1944⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.3/langsmith-0.15.0-rc.3.tgz)
+**下载 Helm 图表：** [⟦T2152⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.3/langsmith-0.15.0-rc.3.tgz)
 
 **2026-04-29**
 
 ## langsmith-0.14.3
 
-* 修复了 OTLP/JSON (`Content-Type: application/json`) 跟踪摄取的 `traceId`、`spanId` 和 `parentSpanId` 的静默损坏。
+* 修复了 OTLP/JSON (`Content-Type: application/json`) 跟踪摄取的 `traceId`、`spanId` 和 `parentSpanId` 静默损坏。
 * 降低了 Microsoft 365 文档和 Teams 私人消息工具的 Microsoft Graph 权限要求。
 
-**下载 Helm 图表：** [⟦T1949⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.3/langsmith-0.14.3.tgz)
+**下载 Helm 图表：** [⟦T2157⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.3/langsmith-0.14.3.tgz)
 
 **2026-04-24**
 
@@ -5817,7 +6262,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.15.0-rc.1 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.15.0-rc.1](#langsmith-0-15-0-rc-1)发行说明。
 
-**下载 Helm 图表：** [⟦T1950⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.2/langsmith-0.15.0-rc.2.tgz)
+**下载 Helm 图表：** [⟦T2158⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.2/langsmith-0.15.0-rc.2.tgz)
 
 **2026-04-24**
 
@@ -5856,7 +6301,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 添加集成用户流程和提示信息，以便顺利操作和理解。
 * 修复了对 Fleet 的默认跟踪项目选择，以防止不一致。
 
-**下载 Helm 图表：** [⟦T1951⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.1/langsmith-0.15.0-rc.1.tgz)
+**下载 Helm 图表：** [⟦T2159⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.15.0-rc.1/langsmith-0.15.0-rc.1.tgz)
 
 **2026-04-20**
 
@@ -5864,23 +6309,23 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.14.0 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.14.0](#langsmith-0-14-0)发行说明。
 
-**下载 Helm 图表：** [⟦T1952⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.2/langsmith-0.14.2.tgz)
+**下载 Helm 图表：** [⟦T2160⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.2/langsmith-0.14.2.tgz)
 
 **2026-04-20**
 
 ## langsmith-0.14.1
 
-* 此版本包含与 langsmith-0.14.0 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.14.0](#langsmith-0-14-0)发行说明。
+* 此版本打包了与 langsmith-0.14.0 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.14.0](#langsmith-0-14-0)发行说明。
 
-**下载 Helm 图表：** [⟦T1953⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.1/langsmith-0.14.1.tgz)
+**下载 Helm 图表：** [⟦T2161⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.1/langsmith-0.14.1.tgz)
 
 **2026-04-20**
 
-## langsmith-0.14.0LangSmith 自托管 v0.14 将 **Chat**（用于跟踪和运行的产品内聊天）引入自托管，采用 **ABAC 和审核日志** GA（默认情况下启用），并默认启用 **LLM Auth 代理**，并提供 URL 白名单和更丰富的 JWT 声明。管理员可以获得在 Agent Builder、Chat、Insights、Playground 和 Evaluators 之间共享的**统一模型配置**，以及细粒度的**提示所有者**，用于锁定谁可以升级或删除单个提示。评估人员获得**多模式支持**，工作区现在可以在跟踪项目上设置**成本警报**。 Playground 模型支持扩展（Anthropic 通过 Gemini Enterprise Agent Platform、自定义 Azure 模型、Bedrock 推理配置文件、Gemini 3.1 Pro、GPT-5.3 / 5.4、Baseten + GLM-5），并且适用于 Google Sheets & Docs、Outlook、Teams 和 Salesforce SOQL 的新代理工具和触发器。在基础设施方面，v0.14 增加了对 blob 存储的 **GCS Workload Identity** 支持、**Valkey** 作为直接的 Redis 替代品，以及用于更安全部署的预升级迁移挂钩。
+## langsmith-0.14.0LangSmith 自托管 v0.14 将 **Chat**（用于跟踪和运行的产品内聊天）引入自托管，采用 **ABAC 和审核日志** GA（默认情况下启用），并默认启用 **LLM Auth 代理**，并提供 URL 白名单和更丰富的 JWT 声明。管理员可以获得在 Agent Builder、Chat、Insights、Playground 和 Evaluators 之间共享的**统一模型配置**，以及细粒度的**提示所有者**，用于锁定谁可以升级或删除单个提示。评估人员获得**多模式支持**，工作区现在可以在跟踪项目上设置**成本警报**。 Playground 模型支持扩展（Anthropic 通过 Gemini Enterprise Agent Platform、自定义 Azure 模型、Bedrock 推理配置文件、Gemini 3.1 Pro、GPT-5.3 / 5.4、Baseten + GLM-5），并且针对 Google Sheets & Docs、Outlook、Teams 和 Salesforce SOQL 推出了新的代理工具和触发器。在基础设施方面，v0.14 增加了对 blob 存储的 **GCS Workload Identity** 支持、**Valkey** 作为直接的 Redis 替代品，以及用于更安全部署的预升级迁移挂钩。
 
 按照 [upgrade instructions](/langsmith/self-host-upgrades) 即可访问所有内容。要预订 LangChain 支持升级的时间，请通过 [Support Portal](https://support.langchain.com) 联系团队。
 
-### 重大变更* 修复了`host-backend`未接听`commonEnv`的问题。这可能会导致需要删除重复的环境变量。
+### 重大变更* 修复了`host-backend`未拾取`commonEnv`的问题。这可能会导致需要删除重复的环境变量。
 
 ### 基础设施变化
 
@@ -5906,15 +6351,15 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * **精细的使用情况报告** - 精细的计费使用 API，允许您检索按工作区、项目、用户或 API 密钥细分的详细跟踪使用数据。
 
-**下载 Helm 图表：** [⟦T1960⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.0/langsmith-0.14.0.tgz)
+**下载 Helm 图表：** [⟦T2168⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.14.0/langsmith-0.14.0.tgz)
 
 **2026-04-17**
 
 ## langsmith-0.13.43
 
-* 此版本包含与 langsmith-0.13.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.42](#langsmith-0-13-42)发行说明。
+* 此版本打包了与 langsmith-0.13.42 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.42](#langsmith-0-13-42)发行说明。
 
-**下载 Helm 图表：** [⟦T1961⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.43/langsmith-0.13.43.tgz)
+**下载 Helm 图表：** [⟦T2169⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.43/langsmith-0.13.43.tgz)
 
 **2026-04-14**
 
@@ -5922,7 +6367,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 修复了元数据过滤中的问题，以将 json.Number 识别为原始类型，从而提高数据摄取的准确性。
 
-**下载 Helm 图表：** [⟦T1962⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.42/langsmith-0.13.42.tgz)
+**下载 Helm 图表：** [⟦T2170⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.42/langsmith-0.13.42.tgz)
 
 **2026-04-14**
 
@@ -5930,7 +6375,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T1963⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.41/langsmith-0.13.41.tgz)
+**下载 Helm 图表：** [⟦T2171⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.41/langsmith-0.13.41.tgz)
 
 **2026-04-09**
 
@@ -5940,7 +6385,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 添加了对 Redis 集群的支持，提高了自托管部署的可扩展性。
 * 改进了 PostgreSQL IAM 集成，以便在自托管实例中实现更好的数据库管理。
 
-**下载 Helm 图表：** [⟦T1964⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.40/langsmith-0.13.40.tgz)
+**下载 Helm 图表：** [⟦T2172⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.40/langsmith-0.13.40.tgz)
 
 **2026-04-07**
 
@@ -5983,13 +6428,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 在会话 API 中添加了会话级反馈统计信息，以与 Python 后端保持一致。
 * 改进了代理运行时请求的 MCP 代理授权和 URL 安全检查。
 
-**下载 Helm 图表：** [⟦T1975⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.39/langsmith-0.13.39.tgz)
+**下载 Helm 图表：** [⟦T2183⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.39/langsmith-0.13.39.tgz)
 
 **2026-04-03**
 
 ## langsmith-0.13.38
 
-* 修复了当 `HOST_BACKEND_ENDPOINT_PUBLIC` 缺少 `https://` 方案时 MCP OAuth 工具（例如 Hex、Notion）在自托管部署上失败的问题。
+* 修复了当 `HOST_BACKEND_ENDPOINT_PUBLIC` 缺少 `https://` 方案时，MCP OAuth 工具（例如 Hex、Notion）在自托管部署上失败的问题。
 * Insights 代理现在在分析跟踪时包含完整的反馈注释。
 * 删除了Fleet中原有的Feed页面；收件箱现在是所有租户的默认线程视图。
 * 修复了使用评估器重用功能时阻止用户创建评估器的权限错误。
@@ -6004,7 +6449,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 在保存提示对话框的“触发 Webhook”部分添加了文档链接按钮，以便更轻松地访问 webhook 文档。
 * 修复了在流媒体期间卸载复制按钮导致的代理聊天布局变化。
 
-**下载 Helm 图表：** [⟦T1987⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.38/langsmith-0.13.38.tgz)
+**下载 Helm 图表：** [⟦T2195⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.38/langsmith-0.13.38.tgz)
 
 **2026-04-01**
 
@@ -6014,37 +6459,37 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 默认情况下为自托管部署启用 ABAC。
 * 修复了OpenAI工具渲染的错误。
 
-**下载 Helm 图表：** [⟦T1988⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.37/langsmith-0.13.37.tgz)
+**下载 Helm 图表：** [⟦T2196⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.37/langsmith-0.13.37.tgz)
 
 **2026-03-30**
 
 ## langsmith-0.13.36
 
-* 此版本包含与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。
+* 此版本打包了与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。
 
-**下载 Helm 图表：** [⟦T1989⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.36/langsmith-0.13.36.tgz)
+**下载 Helm 图表：** [⟦T2197⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.36/langsmith-0.13.36.tgz)
 
 **2026-03-27**
 
 ## langsmith-0.13.35
 
-* 此版本打包了与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。
+* 此版本包含与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。
 
-**下载 Helm 图表：** [⟦T1990⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.35/langsmith-0.13.35.tgz)
+**下载 Helm 图表：** [⟦T2198⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.35/langsmith-0.13.35.tgz)
 
 **2026-03-27**
 
 ## langsmith-0.13.34
 
-* 此版本包含与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。
+* 此版本打包了与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。
 
-**下载 Helm 图表：** [⟦T1991⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.34/langsmith-0.13.34.tgz)
+**下载 Helm 图表：** [⟦T2199⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.34/langsmith-0.13.34.tgz)
 
 **2026-03-27**
 
 ## langsmith-0.13.33
 
-* 此版本包含与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。**下载 Helm 图表：** [⟦T1992⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.33/langsmith-0.13.33.tgz)
+* 此版本包含与 langsmith-0.13.32 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.32](#langsmith-0-13-32)发行说明。**下载 Helm 图表：** [⟦T2200⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.33/langsmith-0.13.33.tgz)
 
 **2026-03-27**
 
@@ -6079,17 +6524,17 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 有线 Arcade 与 Agent Builder 中的真实 OAuth 流程集成。
 * 修复了重新验证期间在主机修订表中加载闪存的问题。
 * 修复了信任库主机后端的导入。
-* 在 Agent Builder 中向身份验证中间件错误日志添加了请求上下文。
+* 在 Agent Builder 中的身份验证中间件错误日志中添加了请求上下文。
 * 修复了评估器中的编辑提示功能。
 * 在新的实验详细信息窗格中获取完整的运行数据。
 
-**下载 Helm 图表：** [⟦T1993⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.32/langsmith-0.13.32.tgz)
+**下载 Helm 图表：** [⟦T2201⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.32/langsmith-0.13.32.tgz)
 
 **2026-03-23**
 
 ## langsmith-0.13.31
 
-* 此版本包含与 langsmith-0.13.28 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.28](#langsmith-0-13-28)发行说明。**下载 Helm 图表：** [⟦T1994⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.31/langsmith-0.13.31.tgz)
+* 此版本包含与 langsmith-0.13.28 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.28](#langsmith-0-13-28)发行说明。**下载 Helm 图表：** [⟦T2202⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.31/langsmith-0.13.31.tgz)
 
 **2026-03-23**
 
@@ -6097,7 +6542,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.13.28 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.28](#langsmith-0-13-28)发行说明。
 
-**下载 Helm 图表：** [⟦T1995⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.30/langsmith-0.13.30.tgz)
+**下载 Helm 图表：** [⟦T2203⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.30/langsmith-0.13.30.tgz)
 
 **2026-03-21**
 
@@ -6105,7 +6550,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.13.28 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.28](#langsmith-0-13-28)发行说明。
 
-**下载 Helm 图表：** [⟦T1996⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.29/langsmith-0.13.29.tgz)
+**下载 Helm 图表：** [⟦T2204⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.29/langsmith-0.13.29.tgz)
 
 **2026-03-21**
 
@@ -6125,7 +6570,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 为沙盒声明添加了静态 TTL 过期，以改进管理。
 * 在 Agent Builder 中为个人代理启用 Slack 通道。* 调整了浅色模式下运行状态图标的前端对比度，以获得更好的可视性。
 * 为法学硕士法官评估实施 JWT 生成，以增强评估安全性。
-* 始终在代理工作区卡上显示创建者姓名，以提高透明度。
+* 始终在代理工作区卡片上显示创建者姓名，以提高透明度。
 * 重新排序收件箱选项卡以改进导航。
 * 支持自托管环境中的 Google IAP 会话刷新。
 * 替换了各个部分中的 MUI 复选框，以提高 UI 一致性。
@@ -6136,7 +6581,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 添加了对运行、会话和沙箱端点的服务密钥身份验证，以增强安全性。
 * 新增LangChain供应商提取器，增强消息处理能力。
 * 修复了与缓存读取相关的解析错误，该错误会影响更好的性能指标的成本。
-* 引入了对从秘密引用指定环境变量的支持，以改进配置管理。**下载 Helm 图表：** [⟦T2000⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.28/langsmith-0.13.28.tgz)
+* 引入了对从秘密引用指定环境变量的支持，以改进配置管理。**下载 Helm 图表：** [⟦T2208⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.28/langsmith-0.13.28.tgz)
 
 **2026-03-18**
 
@@ -6150,7 +6595,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了 Slack 集成上的连接/断开按钮。
 * 添加提示环境支持。
 
-**下载 Helm 图表：** [⟦T2001⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.27/langsmith-0.13.27.tgz)
+**下载 Helm 图表：** [⟦T2209⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.27/langsmith-0.13.27.tgz)
 
 **2026-03-13**
 
@@ -6168,7 +6613,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了聊天助手工具提示在聊天框后面的渲染。
 * 添加ABAC授权中间件。
 
-**下载 Helm 图表：** [⟦T2002⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.26/langsmith-0.13.26.tgz)
+**下载 Helm 图表：** [⟦T2210⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.26/langsmith-0.13.26.tgz)
 
 **2026-03-12**
 
@@ -6176,13 +6621,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.13.24 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.24](#langsmith-0-13-24)发行说明。
 
-**下载 Helm 图表：** [⟦T2003⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.25/langsmith-0.13.25.tgz)
+**下载 Helm 图表：** [⟦T2211⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.25/langsmith-0.13.25.tgz)
 
 **2026-03-10**
 
 ## langsmith-0.13.24
 
-* 在 Fleet 中添加了带有工具栏和斜杠命令的丰富 Markdown 编辑器。
+* 在 Fleet 中添加了带有工具栏和斜线命令的丰富 Markdown 编辑器。
 * 添加了技能创建流程，包括舰队中的页面输入和导航。
 * 注释队列 CSV 导出现在包括每个注释者的反馈分数和审阅者注释列。
 * 修复了数据集元数据过滤器不匹配跨页面的数字字段的问题。
@@ -6200,7 +6645,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 重新启用 ABAC 以列出数据集。
 * 添加了ABAC 运行删除端点。
 
-**下载 Helm 图表：** [⟦T2005⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.24/langsmith-0.13.24.tgz)
+**下载 Helm 图表：** [⟦T2213⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.24/langsmith-0.13.24.tgz)
 
 **2026-03-07**
 
@@ -6213,7 +6658,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 通过在 RichTextEditor 中转义 URL 修复了 XSS 漏洞。
 * 修复了自托管环境中的 Playground 功能。
 
-**下载 Helm 图表：** [⟦T2007⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.23/langsmith-0.13.23.tgz)
+**下载 Helm 图表：** [⟦T2215⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.23/langsmith-0.13.23.tgz)
 
 **2026-03-06**
 
@@ -6221,7 +6666,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.13.20 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.20](#langsmith-0-13-20)发行说明。
 
-**下载 Helm 图表：** [⟦T2008⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.21/langsmith-0.13.21.tgz)
+**下载 Helm 图表：** [⟦T2216⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.21/langsmith-0.13.21.tgz)
 
 **2026-03-06**## langsmith-0.13.20
 
@@ -6229,7 +6674,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 改进了前端的线程跟踪打开行为，不再需要扩展按钮。
 * 消除了后端列出个人访问令牌的 n+1 查询问题，提高了性能。
 * 修复了对带有 smith-polly 集成的 OpenAI 兼容端点的支持。
-* 超时批量导出卡在`CREATED`状态以避免无限期处理。
+* 超时批量导出卡在`CREATED`状态，以避免无限期处理。
 * 解决了创建存储库端点时阻止服务身份访问的问题。
 * 在实验会话元数据中记录集线器提示提交，以实现更好的会话跟踪。
 * 改进了 /sessions 影子查询的身份验证。
@@ -6248,7 +6693,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 更新了 Agent Builder 中的收件箱计数和线程获取逻辑以获取实时信息。
 * 添加了通过提示对实验进行分组的功能，以简化数据管理。
 
-**下载 Helm 图表：** [⟦T2012⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.20/langsmith-0.13.20.tgz)
+**下载 Helm 图表：** [⟦T2220⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.20/langsmith-0.13.20.tgz)
 
 **2026-03-06**
 
@@ -6256,7 +6701,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.13.18 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.18](#langsmith-0-13-18)发行说明。
 
-**下载 Helm 图表：** [⟦T2013⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.19/langsmith-0.13.19.tgz)
+**下载 Helm 图表：** [⟦T2221⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.19/langsmith-0.13.19.tgz)
 
 **2026-03-05**
 
@@ -6280,7 +6725,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 引入了会话 API 的兼容性测试，并增加了对 PostgreSQL 和 Redis 连接的安全检查。
 * 新增动态绑定Slack代理的功能，增强集成体验。
 
-**下载 Helm 图表：** [⟦T2014⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.18/langsmith-0.13.18.tgz)
+**下载 Helm 图表：** [⟦T2222⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.18/langsmith-0.13.18.tgz)
 
 **2026-03-03**
 
@@ -6309,7 +6754,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 增强了入门片段，以便更好地与 Langchain Python 集成。
 * 添加了对[custom separators in SCIM group names](/langsmith/user-management#configure-custom-separator)的支持。
 
-**下载 Helm 图表：** [⟦T2015⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.17/langsmith-0.13.17.tgz)
+**下载 Helm 图表：** [⟦T2223⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.17/langsmith-0.13.17.tgz)
 
 **2026-02-26**
 
@@ -6317,14 +6762,14 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.13.15 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.15](#langsmith-0-13-15)发行说明。
 
-**下载 Helm 图表：** [⟦T2016⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.16/langsmith-0.13.16.tgz)
+**下载 Helm 图表：** [⟦T2224⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.16/langsmith-0.13.16.tgz)
 
 **2026-02-26**
 
 ## langsmith-0.13.15* 在前端 UI 中的功能标志下为按钮添加了重新命名的原色。
 * 将数据集自动完成替换为标签输入，以改善用户体验。
 * 根据数据在前端自动隐藏和定位模型列。
-* 修复了 Smith 前端中的重新验证冲突。
+* 修复了 Smith 前端的重新验证冲突。
 * 改进了工作区模型配置，以防止工具提示文本溢出。
 * 在功能标志下的“分组依据”弹出窗口中显示“模型”选项。
 * 支持在 Smith-Polly 中加载 ChatAnthropicVertex 模型配置。
@@ -6333,7 +6778,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 解决了游乐场和评估器提供者选择器未过滤掉禁用提供者的问题。
 * 改进了消息模式的用户体验和样式。
 * 为内联过滤器实现了原始查询模式。
-* 允许`K8sEnvVarSource`中的`secret_key_ref`变为`None`以进行后端改进。
+* 允许`K8sEnvVarSource`中的`secret_key_ref`变为`None`以实现后端改进。
 * 修复了代理构建器 UI，以将问题文本包装在狭窄的视口上并关闭“添加 API 密钥以开始”对话框。
 * 更新了用户体验，使评估器按钮高度与工具按钮图案相匹配。* 将选定的模型保留在本地存储中，以获得一致的 UI 体验。
 * 自动生成线程标题以改进线程管理。
@@ -6341,7 +6786,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 在代理生成器中实施了 Outlook 电子邮件工具。
 * 改进了 Agent Builder UI 收件箱功能中的键盘快捷键。
 
-**下载 Helm 图表：** [⟦T2020⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.15/langsmith-0.13.15.tgz)
+**下载 Helm 图表：** [⟦T2228⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.15/langsmith-0.13.15.tgz)
 
 **2026-02-24**
 
@@ -6365,7 +6810,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 支持查询影子日志改进的多个路径。
 * 添加了用于在 Playground 中管理和编辑模型 API 键名称的 UI。
 
-**下载 Helm 图表：** [⟦T2021⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.14/langsmith-0.13.14.tgz)
+**下载 Helm 图表：** [⟦T2229⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.14/langsmith-0.13.14.tgz)
 
 **2026-02-14**
 
@@ -6382,7 +6827,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 向通用代理添加了入门对话框，以改进用户指导。
 * 在加载触发器骨架中添加了微调器，以获得更好的加载指示。
 
-**下载 Helm 图表：** [⟦T2022⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.13/langsmith-0.13.13.tgz)
+**下载 Helm 图表：** [⟦T2230⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.13/langsmith-0.13.13.tgz)
 
 **2026-02-12**
 
@@ -6391,7 +6836,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了查看具有反馈分数对象的实验的问题。
 * 增强了对deploy_image 任务的跟踪。
 * 为新的综合过滤器下拉列表添加了搜索栏。
-* 添加了环境变量，用于全局禁用个人访问令牌创建。
+* 添加了用于全局禁用个人访问令牌创建的环境变量。
 * 增加了成本图表功能。
 * 改进了主页样式并修复了相关设计问题。
 * 修复了通用 API (GPA) 中的重新渲染问题。
@@ -6402,9 +6847,9 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了样式问题，包括邀请模式中的电子邮件计数和代理编辑器中的加载状态显示。
 * 实现了带有功能标志的工具页面的初始设计。
 * 在前端过滤器 UI 中添加了仅图标过滤器弹出模式。
-* 添加了用于自托管代理生成器运行限制的信标端点。* 启用新的“粒度使用”选项卡，用于按工作区、项目、用户和 API 密钥报告计费使用情况（使用 `DEFAULT_ORG_FEATURE_ENABLE_GRANULAR_USAGE_REPORTING=true` 和 `GRANULAR_USAGE_TABLE_ENABLED=true` 环境变量在 `commonEnv` 中启用）
+* 添加了用于自托管代理生成器运行限制的信标端点。* 启用新的“粒度使用”选项卡，用于按工作区、项目、用户和 API 密钥报告计费使用情况（通过 `commonEnv` 中的 `DEFAULT_ORG_FEATURE_ENABLE_GRANULAR_USAGE_REPORTING=true` 和 `GRANULAR_USAGE_TABLE_ENABLED=true` 环境变量启用）
 
-**下载 Helm 图表：** [⟦T2026⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.12/langsmith-0.13.12.tgz)
+**下载 Helm 图表：** [⟦T2234⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.12/langsmith-0.13.12.tgz)
 
 **2026-02-12**
 
@@ -6420,20 +6865,20 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 改进了 Playground 实验表 UI 和对齐方式。
 * 修复了批量删除数据集以正确更新表的问题。
 * 添加了新的 API：工作区范围的工具注册表 API。
-* 改进了对多场 runFields 的支持。
+* 改进了对多场 runField 的支持。
 * 通过后端更改增强了洞察调度程序。
 * 增加了在 Polly 中导航页面和一组初始基本评估的功能。
 * 为 Agent Builder 添加了跟踪增强功能，包括工具调用跟踪。* 集成更改以暂时支持自定义模型配置。
 
-**下载 Helm 图表：** [⟦T2027⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.11/langsmith-0.13.11.tgz)
+**下载 Helm 图表：** [⟦T2235⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.11/langsmith-0.13.11.tgz)
 
 **2026-02-10**
 
 ## langsmith-0.13.10
 
-* 此版本包含与 langsmith-0.13.9 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.9](#langsmith-0-13-9)发行说明。
+* 此版本打包了与 langsmith-0.13.9 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.9](#langsmith-0-13-9)发行说明。
 
-**下载 Helm 图表：** [⟦T2028⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.10/langsmith-0.13.10.tgz)
+**下载 Helm 图表：** [⟦T2236⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.10/langsmith-0.13.10.tgz)
 
 **2026-02-09**
 
@@ -6460,7 +6905,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了反馈和注释队列列表中潜在的 SQL 注入风险。
 * 为 OAuth HTTP 客户端添加了 15 秒超时，以提高连接可靠性。
 
-**下载 Helm 图表：** [⟦T2029⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.9/langsmith-0.13.9.tgz)
+**下载 Helm 图表：** [⟦T2237⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.9/langsmith-0.13.9.tgz)
 
 **2026-02-06**
 
@@ -6468,7 +6913,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.13.6 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.6](#langsmith-0-13-6)发行说明。
 
-**下载 Helm 图表：** [⟦T2030⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.7/langsmith-0.13.7.tgz)
+**下载 Helm 图表：** [⟦T2238⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.7/langsmith-0.13.7.tgz)
 
 **2026-02-05**
 
@@ -6485,7 +6930,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 更新了跟踪相关查询的措辞以提高清晰度。
 * 增强了向 S3 的单次运行 POST/PATCH 端点的大字段上传。
 
-**下载 Helm 图表：** [⟦T2031⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.6/langsmith-0.13.6.tgz)
+**下载 Helm 图表：** [⟦T2239⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.6/langsmith-0.13.6.tgz)
 
 **2026-02-05**
 
@@ -6506,7 +6951,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 将 gRPC 流块大小从 1MB 减少到 64KB，以提高性能。* 在 Agent Builder Explorer 中添加了下载 zip 按钮。
 * 通过将 URL 添加到 Datadog RUM 配置中，可以增强跟踪 URL。
 
-**下载 Helm 图表：** [⟦T2034⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.5/langsmith-0.13.5.tgz)
+**下载 Helm 图表：** [⟦T2242⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.5/langsmith-0.13.5.tgz)
 
 **2026-02-04**
 
@@ -6516,7 +6961,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了编辑 SSO 设置失败的问题
 * 通过使用 BarSeries 而不是 AnimatedBarSeries 来实现精细使用选项卡，从而提高了前端性能。
 * 在新注释队列中添加了 Cmd + Enter 热键，以增强用户交互。
-* 在 Playground UI 中添加了一个选项，以通过默认为 `use_responses_api=true` 来减轻加载错误。
+* 在 Playground UI 中添加了一个选项，以通过默认为 `use_responses_api=true` 来缓解加载错误。
 * 添加了对自定义 Azure 模型的支持。
 * 更新了 Playground UI 以改善用户体验。
 * 通过自动调整文本区域大小和键盘快捷键改进了工作室聊天用户体验。
@@ -6532,11 +6977,11 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 在 Agent Builder 中提供了下载 ZIP 文件按钮以方便用户。
 * 为 Agent Builder 的代理生成器图表添加了简化的加载状态。
 * 允许专门在自托管环境中更新和创建 SSO 设置。
-* 添加了对显示 SCIM 用户的`displayName`属性的支持。
+* 添加了对显示 SCIM 用户的 `displayName` 属性的支持。
 
 这些变化改善了用户交互，增强了系统性能，并扩展了对自定义模型和基础设施的支持，从而有利于自托管部署。
 
-**下载 Helm 图表：** [⟦T2037⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.4/langsmith-0.13.4.tgz)
+**下载 Helm 图表：** [⟦T2245⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.4/langsmith-0.13.4.tgz)
 
 **2026-01-26**
 
@@ -6559,7 +7004,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 改进了前端以优雅地处理格式错误的 LLM 输出。
 * 通过允许 DateTimeRangePicker 组件使用粗体“上次”值，改进了日期/时间选择 UI。
 
-**下载 Helm 图表：** [⟦T2038⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.3/langsmith-0.13.3.tgz)
+**下载 Helm 图表：** [⟦T2246⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.3/langsmith-0.13.3.tgz)
 
 **2026-01-21**
 
@@ -6573,26 +7018,26 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 添加了新的内联 UX 过滤器和视图下拉组件以增强用户交互。
 * 增加了 XS 文本变体的行高，以防止前端出现剪切问题。
 
-**下载 Helm 图表：** [⟦T2039⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.2/langsmith-0.13.2.tgz)
+**下载 Helm 图表：** [⟦T2247⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.2/langsmith-0.13.2.tgz)
 
 **2026-01-16**
 
 ## langsmith-0.13.1
 
-* 此版本打包了与 langsmith-0.13.0 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.0](#langsmith-0-13-0)发行说明。
+* 此版本包含与 langsmith-0.13.0 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.13.0](#langsmith-0-13-0)发行说明。
 
-**下载 Helm 图表：** [⟦T2040⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.1/langsmith-0.13.1.tgz)
+**下载 Helm 图表：** [⟦T2248⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.1/langsmith-0.13.1.tgz)
 
 **2026-01-16**
 
 ## langsmith-0.13.0* 在自托管部署中添加了对[Agent Builder](/langsmith/fleet/index)的支持
 * 添加了可配置的跟踪 TTL，以实现长期跟踪
-* 添加了有条件地启用 OAuth 工具和触发器的功能
-* 添加了入职期间创建示例应用程序
+* Added ability to conditionally enable OAuth tools and triggers
+* Added sample application creation during onboarding
 * 修复反馈分页和自动分页的错误
 * 修复了跟踪抽屉骨架没有立即出现的问题
 
-**下载 Helm 图表：** [⟦T2041⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.0/langsmith-0.13.0.tgz)
+**下载 Helm 图表：** [⟦T2249⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.0/langsmith-0.13.0.tgz)
 
 **2026-01-12**
 
@@ -6600,22 +7045,22 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.12.36 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.12.36](#langsmith-0-12-36)发行说明。
 
-**下载 Helm 图表：** [⟦T2042⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.37/langsmith-0.12.37.tgz)
+**下载 Helm 图表：** [⟦T2250⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.37/langsmith-0.12.37.tgz)
 
 **2026-01-09**
 
 ## langsmith-0.12.36
 
-* 在 Agent Builder 中添加了对具有 OAuth 的自定义 MCP 服务器的支持
-* 添加了在 Agent Builder 中查看和编辑内存文件的功能
+* Added support for custom MCP servers with OAuth in Agent Builder
+* Added ability to view and edit memory files in Agent Builder
 * 增加了对前端附件的支持
-* 改进了跟踪查看器中的流树性能
+* Improved streaming tree performance in trace viewer
 * 修复了跟踪树中的滚动行为
 * 修复了跟踪显示中的 unicode 截断问题
-* 修复了运行存在时登录屏幕显示不正确的问题
+* Fixed onboarding screen showing incorrectly when runs exist
 * 将每个工作区的最大自动化规则增加到 200 个
 
-**下载 Helm 图表：** [⟦T2043⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.36/langsmith-0.12.36.tgz)
+**下载 Helm 图表：** [⟦T2251⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.36/langsmith-0.12.36.tgz)
 
 **2026-01-08**
 
@@ -6627,7 +7072,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 修复了比较页面上的差异模式回退
 * 修复了 OAuth 身份验证请求中的竞争条件
 
-**下载 Helm 图表：** [⟦T2044⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.35/langsmith-0.12.35.tgz)
+**下载 Helm 图表：** [⟦T2252⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.35/langsmith-0.12.35.tgz)
 
 **2025-12-26**
 
@@ -6647,15 +7092,15 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 反馈图表默认可见
 * 使 SCIM 组名称匹配不区分大小写
 
-**下载 Helm 图表：** [⟦T2045⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.34/langsmith-0.12.34.tgz)
+**下载 Helm 图表：** [⟦T2253⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.34/langsmith-0.12.34.tgz)
 
 **2025-12-20**
 
-## langsmith-0.12.33* 安全修复：通过要求用户定义允许的来源来修复 Studio 对恶意 `baseUrl` 参数的漏洞
+## langsmith-0.12.33* 安全修复：通过要求用户定义允许的来源，修复了 Studio 对恶意 `baseUrl` 参数的漏洞
 * 允许启用邀请以及 SSO 的 JIT 配置（仅限具有客户端密钥模式的 OAuth）
-* 添加了管理操作的自助审核日志（私人预览）
+* 添加了用于管理操作的自助审核日志（私人预览）
 
-**下载 Helm 图表：** [⟦T2047⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.33/langsmith-0.12.33.tgz)
+**下载 Helm 图表：** [⟦T2255⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.33/langsmith-0.12.33.tgz)
 
 **2025-12-12**
 
@@ -6665,7 +7110,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 为 Playground 添​​加了 GPT-5.2 模型支持。
 * 添加了对执行程序 Pod 上设置内存限制的支持。
 
-**下载 Helm 图表：** [⟦T2048⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.32/langsmith-0.12.32.tgz)
+**下载 Helm 图表：** [⟦T2256⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.32/langsmith-0.12.32.tgz)
 
 **2025-12-11**
 
@@ -6675,7 +7120,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 添加了组织操作员角色支持。
 * 修复了流数据集端点的问题。
 
-**下载 Helm 图表：** [⟦T2049⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.31/langsmith-0.12.31.tgz)
+**下载 Helm 图表：** [⟦T2257⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.31/langsmith-0.12.31.tgz)
 
 **2025-12-09**
 
@@ -6683,7 +7128,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.12.29 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.12.29](#langsmith-0-12-29)发行说明。
 
-**下载 Helm 图表：** [⟦T2050⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.30/langsmith-0.12.30.tgz)
+**下载 Helm 图表：** [⟦T2258⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.30/langsmith-0.12.30.tgz)
 
 **2025-12-08**
 
@@ -6691,15 +7136,15 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 为 ClickHouse 连接添加了 mTLS（相互 TLS）支持，以增强数据库通信的安全性。
 
-**下载 Helm 图表：** [⟦T2051⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.29/langsmith-0.12.29.tgz)**2025-12-05**
+**下载 Helm 图表：** [⟦T2259⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.29/langsmith-0.12.29.tgz)**2025-12-05**
 
 ## langsmith-0.12.28
 
 * 添加了对 PostgreSQL 连接的 mTLS（相互 TLS）支持，以增强数据库通信的安全性。
-* 添加了对 ClickHouse 客户端的 mTLS 支持。
+* Added mTLS support for ClickHouse clients.
 * 修复了在自托管部署中禁用时的 Agent Builder 入门和侧面导航可见性。
 
-**下载 Helm 图表：** [⟦T2052⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.28/langsmith-0.12.28.tgz)
+**Download the Helm chart:** [⟦T2260⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.28/langsmith-0.12.28.tgz)
 
 **2025-12-04**
 
@@ -6707,9 +7152,9 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 添加了对 Redis 连接的 mTLS（相互 TLS）支持以增强安全性。
 * 添加了对自托管部署中的空触发服务器配置的支持。
-* 改进了事件横幅样式和内容。
+* Improved incident banner styling and content.
 
-**下载 Helm 图表：** [⟦T2053⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.27/langsmith-0.12.27.tgz)
+**Download the Helm chart:** [⟦T2261⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.27/langsmith-0.12.27.tgz)
 
 **2025-12-02**
 
@@ -6717,7 +7162,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2054⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.8.30/langsmith-0.8.30.tgz)
+**Download the Helm chart:** [⟦T2262⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.8.30/langsmith-0.8.30.tgz)
 
 **2025-12-01**
 
@@ -6726,22 +7171,22 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 * 为自托管部署启用了 Agent Builder UI 功能标志。
 * 添加了 Redis 集群支持，以提高可扩展性和高可用性。
 
-**下载 Helm 图表：** [⟦T2055⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.25/langsmith-0.12.25.tgz)
+**Download the Helm chart:** [⟦T2263⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.25/langsmith-0.12.25.tgz)
 
 **2025-11-27**
 
 ## langsmith-0.12.24
 
 * 为所有 SAQ（简单异步队列）队列添加了出队超时，以提高可靠性。
-* 性能改进和错误修复。
+* Performance improvements and bug fixes.
 
-**下载 Helm 图表：** [⟦T2056⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.24/langsmith-0.12.24.tgz)
+**Download the Helm chart:** [⟦T2264⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.24/langsmith-0.12.24.tgz)
 
 **2025-11-26**## langsmith-0.12.23
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2057⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.23/langsmith-0.12.23.tgz)
+**下载 Helm 图表：** [⟦T2265⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.23/langsmith-0.12.23.tgz)
 
 **2025-11-26**
 
@@ -6749,7 +7194,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.12.21 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.12.21](#langsmith-0-12-21)发行说明。
 
-**下载 Helm 图表：** [⟦T2058⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.22/langsmith-0.12.22.tgz)
+**下载 Helm 图表：** [⟦T2266⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.22/langsmith-0.12.22.tgz)
 
 **2025-11-26**
 
@@ -6757,7 +7202,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 为算子部署模板添加了显式的`revisionHistoryLimit`配置。
 
-**下载 Helm 图表：** [⟦T2060⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.21/langsmith-0.12.21.tgz)
+**下载 Helm 图表：** [⟦T2268⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.21/langsmith-0.12.21.tgz)
 
 **2025-11-24**
 
@@ -6765,7 +7210,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.12.18 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.12.18](#langsmith-0-12-18)发行说明。
 
-**下载 Helm 图表：** [⟦T2061⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.20/langsmith-0.12.20.tgz)
+**下载 Helm 图表：** [⟦T2269⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.20/langsmith-0.12.20.tgz)
 
 **2025-11-24**
 
@@ -6773,7 +7218,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本包含与 langsmith-0.12.18 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.12.18](#langsmith-0-12-18)发行说明。
 
-**下载 Helm 图表：** [⟦T2062⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.19/langsmith-0.12.19.tgz)
+**下载 Helm 图表：** [⟦T2270⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.19/langsmith-0.12.19.tgz)
 
 **2025-11-20**
 
@@ -6781,7 +7226,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2063⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.18/langsmith-0.12.18.tgz)
+**下载 Helm 图表：** [⟦T2271⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.18/langsmith-0.12.18.tgz)
 
 **2025-11-19**
 
@@ -6789,13 +7234,13 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2064⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.17/langsmith-0.12.17.tgz)
+**下载 Helm 图表：** [⟦T2272⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.17/langsmith-0.12.17.tgz)
 
 **2025-11-19**
 
 ## langsmith-0.12.16* 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2065⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.16/langsmith-0.12.16.tgz)
+**下载 Helm 图表：** [⟦T2273⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.16/langsmith-0.12.16.tgz)
 
 **2025-11-17**
 
@@ -6803,7 +7248,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2066⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.15/langsmith-0.12.15.tgz)
+**下载 Helm 图表：** [⟦T2274⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.15/langsmith-0.12.15.tgz)
 
 **2025-11-17**
 
@@ -6811,7 +7256,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2067⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.14/langsmith-0.12.14.tgz)
+**下载 Helm 图表：** [⟦T2275⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.14/langsmith-0.12.14.tgz)
 
 **2025-11-13**
 
@@ -6819,7 +7264,7 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 此版本打包了与 langsmith-0.12.12 相同的 LangSmith 应用程序版本。请参阅下面的[langsmith-0.12.12](#langsmith-0-12-12)发行说明。
 
-**下载 Helm 图表：** [⟦T2068⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.13/langsmith-0.12.13.tgz)
+**下载 Helm 图表：** [⟦T2276⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.13/langsmith-0.12.13.tgz)
 
 **2025-11-13**
 
@@ -6827,10 +7272,10 @@ LangSmith v0.17 是自托管部署的推荐版本。升级以获得最新的安�
 
 * 内部改进和维护更新
 
-**下载 Helm 图表：** [⟦T2069⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.12/langsmith-0.12.12.tgz)
+**下载 Helm 图表：** [⟦T2277⟧](https://github.com/langchain-ai/helm/releases/download/langsmith-0.12.12/langsmith-0.12.12.tgz)
 
 ***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-hosted-changelog.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-hosted-changelog.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

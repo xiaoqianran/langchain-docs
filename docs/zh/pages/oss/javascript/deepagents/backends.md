@@ -29,9 +29,9 @@ Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `
 
 > [!提示]
 >
-> 当您在 [LangSmith Agent Server](/langsmith/agent-server#persistence) 上部署时，会自动配置商店。使用 [LangSmith](/langsmith/observability) 跟踪来调试文件路径、权限拒绝和跨线程存储。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
+> 当您在 [LangSmith Agent Server](/langsmith/agent-server#persistence) 上部署时，会自动配置商店。使用 [LangSmith](/langsmith/observability) 跟踪来调试文件路径、权限拒绝和跨线程存储。按照[observability quickstart](/langsmith/observability-quickstart)​​进行设置。
 >
-> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监控您的痕迹、检测问题并提出修复建议。
+> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
 > [!提示]
 >
@@ -136,7 +136,7 @@ const agent2 = createDeepAgent({
 >
 > 1. 开启[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)审核敏感操作。
 > 2. 从可访问的文件系统路径中排除机密（尤其是在 CI/CD 中）。
-> 3. 对于需要文件系统交互的生产环境，使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
+> 3. 对于需要文件系统交互的生产环境使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
 > 4. **始终** 将 `virtual_mode=True` 与 `root_dir` 一起使用以启用基于路径的访问限制（阻止 `..`、`~` 和根目录之外的绝对路径）。
 >
 > 请注意，即使设置了 `root_dir`，默认值 (`virtual_mode=False`) 也不提供安全性。
@@ -264,7 +264,7 @@ const agent = createDeepAgent({
 >
 > **建议的保障措施：**
 >
-> 1. 启用[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)以在执行前审核并批准操作。这是**强烈推荐**。> 2. 仅在专用开发环境中运行。切勿在共享或生产系统上使用。
+> 1. 启用[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)在执行前审核并批准操作。这是**强烈推荐**。> 2. 仅在专用开发环境中运行。切勿在共享或生产系统上使用。
 > 3. 对于需要 shell 执行的生产环境，使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
 >
 > **注意：** `virtual_mode=True` 在启用 shell 访问的情况下不提供安全性，因为命令可以访问系统上的任何路径。
@@ -570,7 +570,7 @@ const staticBackend = new StoreBackend({
 
 * 首次使用时延迟拉动 Hub 存储库树，然后从内存缓存中读取数据。
 * 在 Hub 提交时保留写入和编辑，并在成功提交后更新缓存。
-* 使用乐观的父提交写入 (`parent_commit`)：每次推送都针对最新的已知提交哈希。
+* 使用乐观的父提交写入 (`parent_commit`)：每次推送都以最新的已知提交哈希为目标。
 
 **行为和限制：*** 如果repo不存在，第一次pull会被视为空；第一次成功写入可以创建存储库。
 * 如果另一个写入者首先推进存储库，则过时的父提交写入可能会失败。重新拉动并重试冲突。
@@ -787,11 +787,11 @@ const agent = createDeepAgent({
 
 二进制内容卸载将内联媒体存储在后端，而不是将 Base64 有效负载保留在消息历史记录中。这可以减少读取二进制文件或接收用户消息中的内联媒体的代理的检查点大小。默认情况下，卸载是选择加入并禁用的。
 
-在`createFilesystemMiddleware`中设置`offloadBinaryContent: true`，并将`middleware`数组中的中间件传递给`createDeepAgent`。代理和中间件使用相同的后端。
+在`createFilesystemMiddleware`中设置`offloadBinaryContent: true`，并将`middleware`数组中的中间件传递给`createDeepAgent`。代理和中间件使用相同的后端。仅卸载 `read_file` 结果和内联人工消息媒体。
 
 有效负载存储在`/blobs/<sha256>`下。
 
-消息历史记录保留内容寻址引用。在每次模型调用之前，中间件都会从其缓存或后端恢复原始媒体。重新读取未更改的内容会重用相同的 blob；更改的内容会创建一个新的 blob。使用在图状态之外存储 blob 的后端，例如沙箱或`FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
+消息历史记录保留内容寻址引用。在每次模型调用之前，中间件都会从其缓存或后端恢复原始媒体。重新读取未更改的内容会重用相同的 blob；更改的内容会创建一个新的 blob。使用在图状态之外存储 blob 的后端，例如沙箱或 `FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
 
 > [!注意]
 >
@@ -803,19 +803,19 @@ const agent = createDeepAgent({
 
 ### 实现后端协议
 
-实现[⟦T174⟧](https://reference.langchain.com/javascript/deepagents/backends/BackendProtocol)（`BackendProtocolV2`）并提供以下方法：|方法|签名|它有什么作用 |
+实现[⟦T175⟧](https://reference.langchain.com/javascript/deepagents/backends/BackendProtocol)（`BackendProtocolV2`）并提供以下方法：|方法|签名|它有什么作用 |
 | - | - | - |
 | `ls` | `(path: string) => Promise<LsResult>` |列出给定路径中的文件和目录。 |
-| `read` | `(filePath: string, offset?, limit?) => Promise<ReadResult>` |返回文件内容，可以选择分页。二进制文件返回 `Uint8Array` 内容以及 `mimeType`。 |
+| `read` | `(filePath: string, offset?, limit?) => Promise<ReadResult>` |返回文件内容，可以选择分页。二进制文件返回带有 `mimeType` 的 `Uint8Array` 内容。 |
 | `readRaw` | `(filePath: string) => Promise<ReadRawResult>` |返回原始`FileData`（由框架内部使用）。 |
 | `write` | `(filePath: string, content: string) => Promise<WriteResult>` |创建或覆盖文件。 |
 | `edit` | `(filePath: string, oldString: string, newString: string, replaceAll?: boolean) => Promise<EditResult>` |在现有文件中查找并替换。 |
 | `glob` | `(pattern: string, path?: string) => Promise<GlobResult>` |返回与全局模式匹配的路径。 |
 | `grep` | `(pattern: string, path?, glob?) => Promise<GrepResult>` |在文件内容中搜索文字字符串。 |
 
-要还支持 `execute` 工具（运行 shell 命令），请改为实现 [⟦T194⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
+要同时支持 `execute` 工具（运行 shell 命令），请实现 [⟦T195⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
 
-所有方法都必须返回带有可选 `error` 字段的结构化结果对象 - 不要抛出丢失文件或无效模式。
+所有方法都必须返回带有可选 `error` 字段的结构化 Result 对象，不要抛出丢失文件或无效模式。
 
 > [accordion] 示例：S3 风格的后端骨架
 >
@@ -878,7 +878,7 @@ const agent = createDeepAgent({
 
 ## 添加策略挂钩
 
-对于超出基于路径的允许/拒绝规则（速率限制、审核日志记录、内容检查）的自定义验证逻辑，通过子类化或包装后端来强制实施企业规则。
+对于超出基于路径的允许/拒绝规则（速率限制、审核日志记录、内容检查）的自定义验证逻辑，通过子类化或包装后端来强制执行企业规则。
 
 阻止在选定前缀（子类）下写入/编辑：
 
@@ -956,9 +956,9 @@ class PolicyWrapper implements BackendProtocolV2 {
 
 > [!注意]
 >
-> 多模式文件支持（PDF、音频、视频）需要`deepagents>=1.9.0`。
+> 多模式文件支持（PDF、音频、视频）需要 `deepagents>=1.9.0`。
 
-V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文件扩展名的MIME类型确定）时，它返回一个带有`Uint8Array`内容和相应的`mimeType`的`ReadResult`。文本文件返回`string`内容。
+V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文件扩展名的MIME类型确定）时，它返回一个带有`Uint8Array`内容的`ReadResult`和相应的`mimeType`。文本文件返回`string`内容。
 
 ### 支持的 MIME 类型|类别 |扩展 | MIME 类型 |
 | - | - | - |
@@ -966,7 +966,7 @@ V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文
 |音频| `.mp3`、`.wav`、`.aiff`、`.aac`、`.ogg`、`.flac` | `audio/mpeg`、`audio/wav`、`audio/aiff`、`audio/aac`、`audio/ogg`、`audio/flac` |
 |视频 | `.mp4`、`.webm`、`.mpeg`/`.mpg`、`.mov`、`.avi`、`.flv`、`.wmv`、`.3gpp` | `video/mp4`、`video/webm`、`video/mpeg`、`video/quicktime`、`video/x-msvideo`、`video/x-flv`、`video/x-ms-wmv`、`video/3gpp` |
 |文件 | `.pdf`、`.ppt`、`.pptx` | `application/pdf`、`application/vnd.ms-powerpoint`、`application/vnd.openxmlformats-officedocument.presentationml.presentation` |
-|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等 |
+|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等|
 
 ### 读取二进制文件
 
@@ -1093,7 +1093,7 @@ const agent = createDeepAgent({
   * 返回与 glob 模式匹配的文件作为 `FileInfo` 条目。
 
 * **`write(filePath: string, content: string) → WriteResult`**
-  * 仅创建语义。发生冲突时，返回`{ error: "..." }`。成功后，设置`path`，对于状态后端设置`filesUpdate={...}`；外部后端应使用`filesUpdate=null`。
+  * 仅创建语义。如果发生冲突，则返回`{ error: "..." }`。成功后，设置`path`，对于状态后端设置`filesUpdate={...}`；外部后端应使用`filesUpdate=null`。
 
 * **`edit(filePath: string, oldString: string, newString: string, replaceAll?: boolean) → EditResult`**
   * 强制`oldString`的唯一性，除非`replaceAll=true`。如果没有找到，则返回错误。成功时包含`occurrences`。
@@ -1137,7 +1137,7 @@ const agent = createDeepAgent({
 > | `readRaw(filePath)` | `readRaw(filePath)` | `FileData` → `ReadRawResult` |
 > | `grepRaw(pattern, path, glob)` | `grep(pattern, path, glob)` | `GrepMatch[] \| string` → `GrepResult` |
 > | `globInfo(pattern, path)` | `glob(pattern, path)` | `FileInfo[]` → `GlobResult` |
-> | `write(...)` | `write(...)` |不变 (`WriteResult`) |
+> | `write(...)` | `write(...)` |不变（`WriteResult`）|
 > | `edit(...)` | `edit(...)` |不变 (`EditResult`) |
 >
 > ### 类型重命名

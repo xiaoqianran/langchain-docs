@@ -15,11 +15,11 @@
 ## 开始之前
 
 您需要：* **A LangSmith [Plus or Enterprise plan](https://www.langchain.com/pricing).**
-* **The Workspace Admin [role](/langsmith/rbac#workspace-roles).** This quickstart adds servers and a tool kit for the whole workspace, which requires a Workspace Admin.工作区编辑者只能添加个人服务器和套件。如果这适用于您，请按照以下说明中的个人选项进行操作。
+* **工作区管理员[role](/langsmith/rbac#workspace-roles)。**此快速入门为整个工作区添加了服务器和工具包，这需要工作区管理员。工作区编辑者只能添加个人服务器和套件。如果这适用于您，请按照以下说明中的个人选项进行操作。
 * **A [personal access token](/langsmith/create-account-api-key).** 创建服务器和工具包需要用户凭据。服务密钥不适用于这些步骤。
-* **您的工作区 ID**。 Every API request sends it in the `X-Tenant-Id` header.
+* **您的工作区 ID**。每个 API 请求都会在 `X-Tenant-Id` 标头中发送它。
 * **提供远程 MCP 服务器的两项服务上的帐户。** 本快速入门使用 Linear 和 Notion。要使用其他服务，请替换其 MCP URL 和工具名称。如果您遵循线性示例，请使用测试线性工作区，因为该套件包含一个可能会产生问题的工具。
-* **An MCP client that supports Streamable HTTP and lets you set a custom header**, which carries your LangSmith API key.本快速入门使用 [Claude Code](https://code.claude.com/docs/en/overview)。 To call the tools without a client, you can send HTTP requests with `curl` instead.
+* **支持 Streamable HTTP 并允许您设置自定义标头的 MCP 客户端**，其中包含您的 LangSmith API 密钥。本快速入门使用 [Claude Code](https://code.claude.com/docs/en/overview)。要在没有客户端的情况下调用这些工具，您可以使用 `curl` 发送 HTTP 请求。
 * **[jq](https://jqlang.org/)**，如果您遵循 API 步骤。命令使用它来保存每个响应的 ID。> [!提示]
 >
 > 如果您没有 Linear 或 Notion 帐户，请使用公共 [LangChain docs MCP server](/use-these-docs) 代替。将其添加为 **公共** 服务器 (`"connection": {"type": "none"}`)，其 URL `https://docs.langchain.com/mcp`。跳过第 2 步，因为它不需要登录，并将其 `search_docs_by_lang_chain` 工具添加到您的套件中。
@@ -56,7 +56,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
 > 5. 选择“**OAuth**”，然后单击“**添加服务器**”。
 > 6. 对 Notion 重复上述操作，使用 URL `https://mcp.notion.com/mcp`。
 >
-> 两台服务器的“状态”列中都会显示“**连接**”按钮。> [选项卡] API
+> 两台服务器的状态列中都会显示 **连接** 按钮。> [选项卡] API
 >
 > 将 Linear 和 Notion 注册为使用 OAuth 登录的工作区服务器。每个命令都会将新服务器的 ID 保存在环境变量中，以供后续步骤使用：
 >
@@ -170,7 +170,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
 >
 > 运行`claude mcp list`并确认`quickstart-kit`显示为已连接。然后启动 Claude Code，并要求它在 Notion 中搜索某个主题，或者列出您的线性问题。每个调用都使用您的帐户在服务上运行。
 >
-> The kit's panel on **Tools** > **Tool kits** shows this command with your kit's URL filled in. It also shows setup for Cursor and Managed Deep Agents.对于其他客户端，请参阅[Connect an MCP client](/langsmith/tool-gateway-clients)。
+> **工具** 上的套件面板 > **工具套件** 显示此命令，并填写了套件的 URL。它还显示了光标和 LangSmith 托管代理的设置。对于其他客户端，请参阅[Connect an MCP client](/langsmith/tool-gateway-clients)。
 
 > [选项卡] HTTP
 >

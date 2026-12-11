@@ -52,11 +52,11 @@
 > * `docs-langchain`: [https://docs.langchain.com/mcp](https://docs.langchain.com/mcp)
 > * `reference-langchain`: [https://reference.langchain.com/mcp](https://reference.langchain.com/mcp)
 >
-> 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用[https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md)中的匹配设置：
+> 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用 [https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md) 中的匹配设置：
 >
-> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下是项目范围；仅当我要求全局访问时才使用`--scope user`）。
+> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下项目范围；仅当我要求全局访问时才使用`--scope user`）。
 > * Codex CLI：`codex mcp add` 以及每个服务器 URL。
-> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
+> * 光标、Deep Agents 代码、VS 代码或反重力：使用该页面上为我的客户显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 > * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 >
 > 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。
@@ -235,7 +235,9 @@ pip install -U langchain
 
 ## 构建一个基本代理
 
-首先创建一个可以回答问题和调用工具的简单代理。本示例中的代理使用所选的语言模型、基本天气函数作为工具，以及指导其行为的简单提示：
+首先创建一个可以回答问题和调用工具的简单代理。此示例中的代理使用所选的语言模型、基本天气函数作为工具以及指导其行为的简单提示。
+
+在项目目录中创建 `agent.py`（如果您计划使用 [Studio](/oss/python/langchain/studio)，则创建 `src/agent.py`）。
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -452,25 +454,27 @@ print(result["messages"][-1].content_blocks)
 5. **Deep Agents** 用于内置功能
 6. **测试**您的代理
 
-**1.定义系统提示**
+将本节中的片段放入`src/research_agent.py`（或项目根目录下的单个`research_agent.py`）中。
 
-系统提示定义了座席的角色和行为。保持具体且可操作：
+**1.定义系统提示**系统提示定义了座席的角色和行为。保持具体且可操作：
 
-```python wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 SYSTEM_PROMPT = """You are a literary data assistant.
 
 ## Capabilities
 
 - `fetch_text_from_url`: loads document text from a URL into the conversation.
 Do not guess line counts or positions—ground them in tool results from the saved file."""
-```**2.创建工具**
+```
+
+**2.创建工具**
 
 [Tools](/oss/python/langchain/tools) 让模型通过调用您定义的函数与外部系统交互。
 工具可以依赖于[runtime context](/oss/python/langchain/runtime)，也可以与[agent memory](/oss/python/langchain/short-term-memory)交互。
 
 此示例使用一个工具从给定 URL 加载文档：
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import urllib.error
 import urllib.request
 
@@ -497,12 +501,12 @@ def fetch_text_from_url(url: str) -> str:
 > [!提示]
 >
 > 工具应该有详细的文档记录：它们的名称、描述和参数名称成为模型提示的一部分。
-> LangChain 的 [⟦T94⟧ decorator](https://reference.langchain.com/python/langchain-core/tools/convert/tool) 添加元数据并使用 `ToolRuntime` 参数启用运行时注入。
+> LangChain 的 [⟦T98⟧ decorator](https://reference.langchain.com/python/langchain-core/tools/convert/tool) 添加元数据并使用 `ToolRuntime` 参数启用运行时注入。
 > 在[tools guide](/oss/python/langchain/tools)了解更多信息。
 
 **3.配置您的模型**
 
-使用适合您的用例的正确参数设置您的 [language model](/oss/python/langchain/models)。例如：
+为完整脚本选择以下 [language model](/oss/python/langchain/models) 配置之一：
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -625,10 +629,10 @@ model = init_chat_model(
 
 **4.添加内存**
 
-将 [memory](/oss/python/langchain/short-term-memory) 添加到您的代理以在交互中维护状态。这允许
+将 [memory](/oss/python/langchain/short-term-memory) 添加到您的代理以维护交互中的状态。这允许
 代理记住之前的对话和上下文。
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.checkpoint.memory import InMemorySaver
 
 checkpointer = InMemorySaver()
@@ -639,9 +643,9 @@ checkpointer = InMemorySaver()
 > 在生产中，使用持久检查指针将消息历史记录保存到数据库中。
 > 更多详情请参阅[Add and manage memory](/oss/python/langgraph/add-memory#manage-short-term-memory)。
 
-**5.创建并运行代理**
+**5.创建并运行代理**现在将您的代理与所有组件组装起来并运行它。
 
-现在将您的代理与所有组件组装起来并运行它。有两种不同的框架用于创建代理：LangChain代理和深度代理。
+有两种不同的框架用于创建代理：LangChain代理和深度代理。
 LangChain 和深度代理都可以为您提供对工具、内存等的细粒度控制。
 两者之间的主要区别在于，深度代理已经内置了一系列常用的有用功能，例如规划、文件系统工具和子代理。
 
@@ -663,7 +667,7 @@ pip install -U deepagents
 
 让我们尝试一下：
 
-```python wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python title="src/research_agent.py" wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from deepagents import create_deep_agent
 
@@ -710,7 +714,7 @@ print("\ncreate_deep_agent:")
 print(deep_agent_result["messages"][-1].content_blocks)
 ```
 
-以下扩展器将所有内容都集中在一个可运行脚本中：
+如果您更喜欢单个粘贴而不是组装步骤，请使用下面的完整脚本：
 
 **完整示例代码**
 
@@ -844,18 +848,18 @@ print(deep_agent_result["messages"][-1].content_blocks)
 
 另一方面，深度代理可以：
 
-1. **规划其方法**，使用内置的[⟦T97⟧](/oss/python/deepagents/harness#task-planning)工具来分解研究任务。
+1. **规划其方法**，使用内置的[⟦T101⟧](/oss/python/deepagents/harness#task-planning)工具来分解研究任务。
 2. **通过调用`fetch_text_from_url`工具收集信息来加载文件**。
-3. **使用文件系统工具（[⟦T99⟧](/oss/python/deepagents/harness#virtual-filesystem-access) 和 [⟦T100⟧](/oss/python/deepagents/harness#virtual-filesystem-access)）管理上下文**。
+3. **使用文件系统工具（[⟦T103⟧](/oss/python/deepagents/harness#virtual-filesystem-access) 和 [⟦T104⟧](/oss/python/deepagents/harness#virtual-filesystem-access)）管理上下文**。
 4. **根据需要生成子代理**，将复杂的子任务委托给专门的子代理。
 
-对于 LangChain 代理，您必须实现更多功能才能获得类似的服务级别，并且可以根据需要自定义它们。
+对于LangChain代理，您必须实现更多功能才能获得类似的服务级别，并且可以根据需要自定义它们。
 
 ## 跟踪代理调用
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T102⟧](/langsmith/create-an-agent#use-an-environment-project)。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T106⟧](/langsmith/create-an-agent#use-an-environment-project)。
 
 您使用LangChain构建的最有趣的代理会多次调用LLM。随着这些代理变得越来越复杂，能够检查代理内部到底发生了什么变得很重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart)。注册一个 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart) 帐户并设置这些以开始记录跟踪：
 
@@ -889,9 +893,10 @@ export LANGSMITH_API_KEY="..."
 
 * **LangChain代理**：[Add and manage memory](/oss/python/langgraph/add-memory#manage-short-term-memory)、[deploy to production](/oss/python/langgraph/deploy)
 * **Deep Agents**：[Customization options](/oss/python/deepagents/customization)、[persistent memory](/oss/python/deepagents/memory)、[deploy to production](/oss/python/langgraph/deploy)
+* **工作室布局**：[LangSmith Studio](/oss/python/langchain/studio) 为 `src/agent` + `langgraph.json` 布局
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/quickstart.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
