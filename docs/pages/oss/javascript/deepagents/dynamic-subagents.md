@@ -1340,7 +1340,7 @@ const agent = createDeepAgent({
 
 * [Interpreters](/oss/javascript/deepagents/interpreters): QuickJS setup, programmatic tool calling, persistence, security, and middleware configuration
 * [Subagents](/oss/javascript/deepagents/subagents): Configure subagent names, descriptions, and system prompts
-* [Event streaming](/oss/javascript/deepagents/event-streaming): Stream updates from the coordinator and delegated subagents
+* [Streaming](/oss/javascript/deepagents/streaming): Stream updates from the coordinator and delegated subagents
 
 ***
 

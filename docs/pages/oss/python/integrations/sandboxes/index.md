@@ -44,6 +44,8 @@ Arrows show a typical retrieval flow. The highlighted component is the one this 
 | [`ComputeSDKSandbox`](https://docs.computesdk.com/agent-frameworks/deep-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/computesdk/month)](https://pypi.org/project/computesdk/) |
 | [`WBXSandbox`](https://github.com/WBX-Sandbox/langchain-wbxsandbox#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-wbxsandbox/month)](https://pypi.org/project/langchain-wbxsandbox/) |
 | [`HeavenSandbox`](https://heaven.dev/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-heaven/month)](https://pypi.org/project/langchain-heaven/) |
+| [`AmberSandbox`](https://pypi.org/project/langchain-amber/) | N/A |
+| [`ReduSandbox`](https://pypi.org/project/langchain-redu/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-redu/month)](https://pypi.org/project/langchain-redu/) |
 | [`BoxdSandbox`](https://github.com/boxd-sh/boxd-langchain#readme) | N/A |
 | [`FlooSandbox`](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo-sandbox#readme) | N/A |
 | [`InstaboxSandbox`](https://github.com/InsForge/instabox-integrations/tree/main/langchain#readme) | N/A |

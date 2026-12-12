@@ -6,7 +6,7 @@
 
 本指南假设您了解什么是双重短信，您可以在 [double-texting conceptual guide](/langsmith/double-texting) 中了解。
 
-该指南介绍了双文本发送的 `interrupt` 选项，该选项会中断图形的先前运行并使用双文本开始新的运行。此选项不会删除第一次运行，而是将其保留在数据库中，但将其状态设置为`interrupted`。下面是使用 `interrupt` 选项的快速示例。
+`interrupt` 策略停止当前运行并使用新输入开始新的运行。 Agent Server 保留第一次运行并将其标记为`interrupted`。新的运行从最新保存的检查点开始。仍在运行的节点的输出不在该检查点中。
 
 ## 设置
 
@@ -87,7 +87,9 @@
 
 ## 创建运行
 
-现在我们可以开始两次运行并加入第二次运行，直到它完成：
+此示例在中断第一次运行之前等待两秒钟。延迟并不能保证第一次运行到达特定的检查点。
+
+开始第一次运行，等待两秒钟，然后使用 `interrupt` 策略开始第二次运行。加入第二次运行以等待其完成：
 
 > [选项卡] Python
 >
@@ -98,7 +100,6 @@
 >     assistant_id,
 >     input={"messages": [{"role": "user", "content": "what's the weather in sf?"}]},
 > )
-> # sleep a bit to get partial outputs from the first run
 > await asyncio.sleep(2)
 > run = await client.runs.create(
 >     thread["thread_id"],
@@ -119,7 +120,6 @@
 >   assistantId,
 >   { input: { messages: [{ role: "human", content: "what's the weather in sf?" }] } }
 > );
-> // sleep a bit to get partial outputs from the first run
 > await new Promise(resolve => setTimeout(resolve, 2000));
 >
 > let run = await client.runs.create(
@@ -155,9 +155,7 @@
 > --url <DEPLOYMENT_URL>/threads/<THREAD_ID>/runs/<RUN_ID>/join
 > ```
 
-## 查看运行结果
-
-我们可以看到线程有第一次运行的部分数据+第二次运行的数据
+## 查看运行结果第二次运行完成后检查线程状态。第一次运行的消息取决于代理服务器在中断之前保存的内容。
 
 > [选项卡] Python
 >
@@ -190,7 +188,7 @@
 > done
 > ```
 
-输出：
+在此示例中，第一次运行会保存中断前的 San Francisco 工具调用及其结果。最终的回应是第二轮，关于纽约市。
 
 ```
 ================================ Human Message =================================
@@ -233,7 +231,9 @@ The search results provide weather forecasts and information for New York City. 
 * More detailed daily or hourly forecasts with precipitation chances, humidity, wind, etc. can be found by visiting the AccuWeather page.
 
 In summary, the search provides a convenient overview of the expected weather conditions in New York City over the next month to give you an idea of what to prepare for if traveling or making plans there. Let me know if you need any other details!
-```验证原来的中断运行是否被中断
+```
+
+验证原来的中断运行是否被中断
 
 > [选项卡] Python
 >

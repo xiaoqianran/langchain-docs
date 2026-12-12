@@ -10,6 +10,10 @@ Use this guide when you want to run the agent locally, deploy it to LangSmith, a
 
 Source: [`js-langsmith`](https://github.com/langchain-ai/deployment-cookbook/tree/main/js-langsmith) in the deployment cookbook.
 
+> [!NOTE]
+>
+> Apps based on the retired Next.js, SvelteKit, Nuxt, Cloudflare Workers, and Deno Deploy guides keep working on the package versions they already use. Those apps host the [event streaming protocol](/langsmith/event-streaming), which is deprecated, and a future release removes it. With `@langchain/react` 2.0, a custom backend plugs in through a [custom transport](https://github.com/langchain-ai/langgraphjs/blob/main/libs/sdk-react/docs/custom-transport.md).
+
 ## What you are deploying
 
 An **Agent Server** runs a LangGraph graph on LangSmith's hosted infrastructure. In this example:
@@ -291,7 +295,6 @@ The agent and the UI deploy separately. After `pnpm run deploy` succeeds, host t
 
 ## See also
 
-* [Frameworks and platforms overview](/langsmith/deploy-frameworks-and-platforms)
 * [Deploy agents](/langsmith/deploy-overview)
 * [LangGraph CLI](/langsmith/cli)
 * [Deep Agents going to production](/oss/python/deepagents/going-to-production)

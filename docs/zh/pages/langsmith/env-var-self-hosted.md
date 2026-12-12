@@ -6,7 +6,7 @@
 
 部署在自托管基础设施上时，LangSmith代理服务器支持的环境变量。
 
-当部署在[self-hosted](/langsmith/deploy-to-self-hosted-overview)基础设施上时，代理服务器支持以下环境变量。有关特定于云部署的变量，请参阅[Cloud Agent Server environment variables](/langsmith/env-var-cloud)。
+部署在[self-hosted](/langsmith/deploy-to-self-hosted-overview)基础设施上时，代理服务器支持以下环境变量。有关特定于云部署的变量，请参阅[Cloud Agent Server environment variables](/langsmith/env-var-cloud)。
 
 ## `BG_JOB_ISOLATED_LOOPS`
 
@@ -14,7 +14,7 @@
 
 > [!警告]
 >
-> 启用此标志并不能消除根本问题。它将同步阻塞工作从服务 API 的事件循环中移出，以便运行状况检查不再失败，但阻塞代码继续在后台循环上运行，并且**将**继续导致生产中出现问题，例如吞吐量下降、尾部延迟峰值、工作人员饥饿或连接池耗尽（请参阅下面的池大小警告）以及负载下扩展不佳。
+> 启用此标志并不能消除根本问题。它将同步阻塞工作移出服务 API 的事件循环，以便运行状况检查不再失败，但阻塞代码继续在后台循环上运行，并且**将**继续导致生产中出现问题，例如吞吐量下降、尾部延迟峰值、工作人员饥饿或连接池耗尽（请参阅下面的池大小警告）以及负载下扩展不佳。
 >> 要正确解决这些问题，请在整个代理中使用本机异步驱动程序和异步代码。这意味着像`httpx`或`aiohttp`这样的异步HTTP客户端（尽管我们建议缓存客户端以避免加载SSL上下文的CPU开销），像`asyncpg`或`psycopg[async]`这样的异步数据库驱动程序，以及异步模型SDK。对于不可避免的同步库，请将特定调用包装在 `asyncio.to_thread(...)` 或 `loop.run_in_executor(...)` 中，而不是为整个部署启用此标志。
 
 如果图/节点的实现包含同步代码，则应将此环境变量设置为`True`。在这种情况下，同步代码将阻塞服务 API 事件循环，这可能会导致 API 不可用。 API 不可用的一个症状是由于运行状况检查失败而导致应用程序不断重新启动。> [!警告]
@@ -86,15 +86,15 @@
 >
 > `FF_OPTIMIZED_STREAMING` 需要代理服务器 v0.7.93 或更高版本。从 v0.19.0rc1 开始，存储 v0.19.0 候选版本中每次运行的事件和 `true` 默认首舰。
 
-从 Agent Server v0.19.0rc1 开始，服务器将每次运行的流事件存储在 Redis Streams 中，无论 `FF_OPTIMIZED_STREAMING` 的值是多少。客户端可以恢复任何运行的流，而不仅仅是使用`stream_resumable=True`创建的运行。 [⟦T77⟧](#resumable_stream_ttl_seconds) 设置Redis 保留事件的时间。要调整它们的 Redis 内存大小，请参阅 [Size Redis memory for streaming](/langsmith/agent-server-scale#size-redis-memory-for-streaming)。设置 `FF_OPTIMIZED_STREAMING=false` 以通过 Redis Pub/Sub 继续读取。一旦部署运行 v0.19.0rc1 或更高版本，请更改其自己的部署中的值。如果部署从早期版本升级并更改值，则打开的流可能会错过仍在早期版本上的副本中的实时事件，直到客户端重新连接。对于 Redis 集群，如果变量设置为 `true`，请在一次部署中将其删除，然后在下一次部署中将其设置为 `false`。在集群模式下，变量显式为 `true` 的服务器不会发送实时 Pub/Sub 事件，因此标记关闭的服务器上的读取器会错过其事件，直到重新连接为止。
+从 Agent Server v0.19.0rc1 开始，服务器将每次运行的流事件存储在 Redis Streams 中，无论 `FF_OPTIMIZED_STREAMING` 的值是多少。客户端可以恢复任何运行的流，而不仅仅是使用`stream_resumable=True`创建的运行。 [⟦T77⟧](#resumable_stream_ttl_seconds) 设置Redis 保留事件的时间。要调整它们的 Redis 内存大小，请参阅[Size Redis memory for streaming](/langsmith/agent-server-scale#size-redis-memory-for-streaming)。设置 `FF_OPTIMIZED_STREAMING=false` 以通过 Redis Pub/Sub 继续读取。一旦部署运行 v0.19.0rc1 或更高版本，请更改其自己的部署中的值。如果部署从早期版本升级并更改值，则打开的流可能会错过仍在早期版本上的副本中的实时事件，直到客户端重新连接。对于 Redis 集群，如果变量设置为 `true`，请在一次部署中将其删除，然后在下一次部署中将其设置为 `false`。在集群模式下，变量显式为 `true` 的服务器不会发送实时 Pub/Sub 事件，因此标记关闭的服务器上的读取器会错过其事件，直到重新连接为止。
 
-在早期版本中，服务器仅在禁用该标志时存储可恢复运行的事件。在启用标志继续通过 Redis Pub/Sub 流式传输之前，不可恢复运行已开始。
+在早期版本中，服务器仅在禁用该标志时存储可恢复运行的事件。在启用标志继续通过 Redis Pub/Sub 传输之前，不可恢复运行已开始。
 
 接受布尔值 `true` 和 `false`。从 Agent Server v0.19.0rc1 开始默认为 `true`，在早期版本中默认为 `false`。
 
 ## `FF_PROFILE_IMPORTS`
 
-将 `FF_PROFILE_IMPORTS` 设置为 `true` 以找出图表加载缓慢的原因。默认为`false`。添加到`langgraph-api==0.6.8`。代理服务器在启动时导入图形模块时运行图形代码，因此导入时发生的工作会延迟准备时间。示例包括网络调用、数据库或客户端设置、读取大文件以及大量依赖项导入。当图形导入时间超过 3 秒时，服务器会记录一条警告，建议设置此变量。
+将 `FF_PROFILE_IMPORTS` 设置为 `true` 以找出图表加载缓慢的原因。默认为 `false`。添加到`langgraph-api==0.6.8`。代理服务器在启动时导入图形模块时运行图形代码，因此导入时发生的工作会延迟准备时间。示例包括网络调用、数据库或客户端设置、读取大文件以及大量依赖项导入。当图形导入时间超过 3 秒时，服务器会记录一条警告，建议设置此变量。
 
 通过设置变量，服务器会分析从您的配置加载的每个 Python 模块的导入。这涵盖了您的图表、自定义应用程序、身份验证处理程序、存储、检查点和加密模块。如果导入中的任何函数至少需要 1 秒，服务器会记录一条 `slow_import_profile` 警告，其中列出最多 10 个最慢的函数。每个条目都会显示该函数、其累积时间以及在模块中调用该函数的位置。该报告采用以下格式，并附有说明性值：
 
@@ -348,11 +348,27 @@ Redis 中可恢复流数据的生存时间（以秒为单位）。创建运行�
 
 轨迹转到 `DD_AGENT_HOST` 和 `DD_TRACE_AGENT_PORT`，或 `DD_TRACE_AGENT_URL`，默认为 `localhost:8126`。 `DD_API_KEY`不是必需的，如果设置了，嵌入式代理仍然不会启动。在 Datadog Agent 上配置 `DD_SITE` 并收集日志。
 
+## `LS_GIN_CLEANUP_ENABLED`
+
+将 `LS_GIN_CLEANUP_ENABLED` 设置为 `true` 以运行后台作业，该作业使用 PostgreSQL 的 `gin_clean_pending_list` 函数刷新 `thread_values_idx` 和 `thread_metadata_idx` GIN 索引的挂起列表。如果没有这项作业，PostgreSQL 会在填充它的 `UPDATE` 中合并一个完整的挂起列表，该列表持有当时的线程行锁。在具有较大 `thread_values_idx` 的数据库上，在同一线程上创建的运行可能会因锁定超时而失败（PostgreSQL 错误 `55P03`）。如果在线程上的上一次运行完成后运行创建间歇性失败并出现此错误，则启用作业。
+
+> [!注意]
+>
+> 仅支持 PostgreSQL。数据库用户必须拥有这两个索引或者是超级用户。否则，服务器会记录 `GIN pending-list cleaner lacks privileges on the thread indexes, stopping` 并且作业将停止，直到服务器重新启动。
+
+当多个副本共享一个数据库时，一个副本会运行每一遍，而其他副本则跳过它。对大型索引的首次刷新可能需要几秒钟并增加 I/O 负载。
+
+默认为`false`。
+
+## `LS_GIN_CLEANUP_INTERVAL_MS`
+
+GIN 清理作业运行的频率（以毫秒为单位）。仅当 [⟦T277⟧](#ls_gin_cleanup_enabled) 为 `true` 时适用。
+
+默认为 `15000`（15 秒）。 `0` 或更小的值使用默认值。
+
 ## `MOUNT_PREFIX`
 
-设置 `MOUNT_PREFIX` 以在特定路径前缀下为代理服务器提供服务。这对于服务器位于需要特定路径前缀的反向代理或负载均衡器后面的部署非常有用。
-
-例如，如果服务器要在`https://example.com/langgraph`下提供服务，请将`MOUNT_PREFIX`设置为`/langgraph`。
+设置 `MOUNT_PREFIX` 以在特定路径前缀下为代理服务器提供服务。这对于服务器位于需要特定路径前缀的反向代理或负载均衡器后面的部署非常有用。例如，如果服务器要在`https://example.com/langgraph`下提供服务，请将`MOUNT_PREFIX`设置为`/langgraph`。
 
 ## `POSTGRES_URI_CUSTOM`
 
@@ -361,7 +377,9 @@ Redis 中可恢复流数据的生存时间（以秒为单位）。创建运行�
 Postgres：
 
 * 版本 15.8 或更高版本。
-* 必须存在初始数据库，并且连接 URI 必须引用该数据库。控制平面功能：
+* 必须存在初始数据库，并且连接 URI 必须引用该数据库。
+
+控制平面功能：
 
 * 如果指定`POSTGRES_URI_CUSTOM`，控制平面将不会为服务器提供数据库。
 * 如果删除`POSTGRES_URI_CUSTOM`，控制平面将不会为服务器提供数据库，也不会删除外部管理的Postgres实例。
@@ -377,9 +395,7 @@ Postgres：
 
 > [!警告]
 >
-> 此功能处于 Alpha 版本。
-
-将 `REDIS_CLUSTER` 设置为 `True` 以启用 Redis 集群模式。启用后，系统将使用集群模式连接到Redis。这在连接到 Redis 集群部署时非常有用。
+> 此功能处于 Alpha 版本。将`REDIS_CLUSTER`设置为`True`以启用Redis集群模式。启用后，系统将使用集群模式连接到Redis。这在连接到 Redis 集群部署时非常有用。
 
 默认为`False`。
 
@@ -389,4 +405,6 @@ Postgres：
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/env-var-self-hosted.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/env-var-self-hosted.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

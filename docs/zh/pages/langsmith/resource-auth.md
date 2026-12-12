@@ -188,7 +188,7 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2. 用户无法看到彼此的话题
 3. 列出线程仅显示您自己的线程
 
-## 3. 添加范围授权处理程序广泛的 `@auth.on` 处理程序与所有 [authorization events](/langsmith/auth#supported-resources) 匹配。这很简洁，但这意味着 `value` 字典的内容范围不明确，并且相同的用户级访问控制应用于每个资源。如果想要更细粒度，还可以控制对资源的具体操作。
+## 3. 添加范围授权处理程序广泛的 `@auth.on` 处理程序与所有 [authorization events](/langsmith/auth#supported-resources) 匹配。这很简洁，但这意味着 `value` 字典的内容范围不明确，并且相同的用户级访问控制应用于每个资源。如果想要更细粒度，还可以控制对资源的特定操作。
 
 更新 `src/security/auth.py` 添加特定资源类型的处理程序：
 
@@ -266,8 +266,9 @@ async def authorize_store(ctx: Auth.types.AuthContext, value: dict):
 1. 创建线程
 2. 读取线程
 3. 访问助手
+4. 访问商店
 
-其中前三个匹配每个资源上的特定**操作（请参阅[resource actions](/langsmith/auth#resource-specific-handlers)），而后两个（`@auth.on.assistants`和`@auth.on.store`）匹配`assistants`和`store`资源上的*任何*操作。对于每个请求，LangGraph 将运行与正在访问的资源和操作相匹配的最具体的处理程序。这意味着上面的四个处理程序将运行，而不是范围广泛的“`@auth.on`”处理程序。
+其中前两个匹配每个资源上的特定**操作（请参阅[resource actions](/langsmith/auth#resource-specific-handlers)），而后两个（`@auth.on.assistants`和`@auth.on.store`）匹配`assistants`和`store`资源上的*任何*操作。对于每个请求，LangGraph 运行与正在访问的资源和操作相匹配的最具体的处理程序。这意味着上面的四个处理程序运行而不是范围广泛的“`@auth.on`”处理程序。
 
 存储授权的工作方式与线程和助手不同。有关存储隔离模式和权衡，请参阅[Isolate store per user](/langsmith/store-auth)。
 

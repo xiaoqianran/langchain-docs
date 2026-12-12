@@ -32,47 +32,7 @@ The recommended path for taking a Deep Agent to production is [LangSmith Managed
 
 For teams that need custom application code, custom routes, advanced authentication, you can configure [LangSmith Agent Server](/langsmith/agent-server) directly. Either path provisions the infrastructure your agent needs: [threads](/langsmith/use-threads), [runs](/langsmith/runs), a store, and a checkpointer, so you don't have to set these up yourself. A custom Agent Server also gives you [authentication](/langsmith/auth), [webhooks](/langsmith/use-webhooks), [cron jobs](/langsmith/cron-jobs), and [observability](/langsmith/observability) out of the box, and can expose your agent via [MCP](/langsmith/server-mcp) or [A2A](/langsmith/server-a2a).
 
-You can also deploy on JavaScript frameworks and hosting platforms without LangSmith Cloud.
-
-Frameworks and platforms
-
-[View all guides](/langsmith/deploy-frameworks-and-platforms)
-
-![](https://mintcdn.com/langchain-5e9cc07a/ZPKed1feKJ8F6LVo/images/providers/light/langchain.svg?fit=max\&auto=format\&n=ZPKed1feKJ8F6LVo\&q=85\&s=b910ed9cd0b6b8adb4b6da400882e92c)
-
-LangSmith
-
-[Open](/langsmith/deploy-vite-langsmith)
-
-![](https://mintcdn.com/langchain-5e9cc07a/h9vvRKKSgCSjvd_Y/images/providers/light/nextjs.svg?fit=max\&auto=format\&n=h9vvRKKSgCSjvd_Y\&q=85\&s=4f3336e9534db50f25f87173a41322d5)
-
-Next.js
-
-[Open](/langsmith/deploy-nextjs)
-
-![](https://mintcdn.com/langchain-5e9cc07a/h9vvRKKSgCSjvd_Y/images/providers/light/svelte.svg?fit=max\&auto=format\&n=h9vvRKKSgCSjvd_Y\&q=85\&s=07e7e35c40e4522f739feea9ef3e33b7)
-
-SvelteKit
-
-[Open](/langsmith/deploy-sveltekit)
-
-![](https://mintcdn.com/langchain-5e9cc07a/h9vvRKKSgCSjvd_Y/images/providers/light/nuxt.svg?fit=max\&auto=format\&n=h9vvRKKSgCSjvd_Y\&q=85\&s=5d965ed1f93f51ac604e66b935a65368)
-
-Nuxt
-
-[Open](/langsmith/deploy-nuxt)
-
-![](https://mintcdn.com/langchain-5e9cc07a/h9vvRKKSgCSjvd_Y/images/providers/light/cloudflare.svg?fit=max\&auto=format\&n=h9vvRKKSgCSjvd_Y\&q=85\&s=ae129fcbfc78ccaece42b1c4d3699311)
-
-Cloudflare
-
-[Open](/langsmith/deploy-cloudflare-workers)
-
-![](https://mintcdn.com/langchain-5e9cc07a/Tz8fh3A43FeUPf69/images/providers/light/deno.svg?fit=max\&auto=format\&n=Tz8fh3A43FeUPf69\&q=85\&s=8d213b0000104542fcaa7ab160595224)
-
-Deno
-
-[Open](/langsmith/deploy-deno)
+For a full-stack example, pair LangSmith Agent Server with a [Vite + React UI](/langsmith/deploy-vite-langsmith).
 
 > [!TIP]
 >
@@ -1363,9 +1323,9 @@ For the default Deep Agents middleware stack, see [Customization](/oss/javascrip
 
 ## Frontend
 
-Deep Agents use [`useStream`](/oss/javascript/langchain/frontend/overview) to connect your UI to the agent backend. [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) is a frontend hook (available for React, Vue, Svelte, and Angular) that streams messages, subagent progress, and custom state from your agent in real time.
+Deep Agents use [`useStream`](/oss/javascript/langchain/frontend/overview) to connect your UI to the agent backend. [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) is a React hook from `@langchain/react` that streams messages, subagent progress, and custom state from your agent in real time.
 
-Locally, `useStream` points at `http://localhost:2024`. In production, point it at your [Agent Server](/langsmith/agent-server) and configure reconnection so users don't lose progress if their connection drops.
+Locally, `useStream` points at `http://localhost:2024`. In production, point it at your [Agent Server](/langsmith/agent-server). A run keeps going on the server when the connection drops, so users do not lose progress. `useStream` reconnects up to `maxReconnectAttempts` times (5 by default), and a page that loads the thread again joins its running run. See [Join & rejoin streams](/oss/javascript/langchain/frontend/join-rejoin).
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
@@ -1378,15 +1338,12 @@ function App() {
 }
 ```
 
-For deep agent workflows that spawn many subagents, set a high `recursionLimit` when submitting to avoid cutting off long-running executions:
+For deep agent workflows that spawn many subagents, set a high `recursion_limit` when submitting to avoid cutting off long-running executions:
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 stream.submit(
   { messages: [{ type: "human", content: text }] },
-  {
-    streamSubgraphs: true,
-    config: { recursionLimit: 10000 },
-  },
+  { config: { recursion_limit: 10000 } },
 );
 ```
 

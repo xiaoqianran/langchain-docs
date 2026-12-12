@@ -208,8 +208,9 @@ For real-time UIs, use `.stream()` instead of `.invoke()` to display tokens and 
 > For a typical `interrupt_on` HITL pause, resume with a flat `{"decisions": [...]}` payload, the same shape as with `.invoke()`. When multiple interrupts are pending at once (for example, parallel branches), map each interrupt ID to its resume value instead. See [Handling multiple interrupts](/oss/javascript/langgraph/interrupts#handling-multiple-interrupts).
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { v7 as uuid7 } from "uuid";
+import { AIMessage } from "langchain";
 import { Command } from "@langchain/langgraph";
+import { v7 as uuid7 } from "uuid";
 
 const config = { configurable: { thread_id: uuid7() } };
 let streamInput: Record<string, any> | Command = {
@@ -230,8 +231,8 @@ while (true) {
 
     if (mode === "messages") {
       const [token] = data;
-      // Display tokens in real time
-      if (token.text) {
+      // Display AI tokens in real time (`messages` also carries tool messages)
+      if (AIMessage.isInstance(token) && token.text) {
         process.stdout.write(token.text);
       }
     }

@@ -4,7 +4,7 @@
 
 # 沙箱
 
-为沙箱环境支持的编码代理构建类似 IDE 的 UI
+为沙盒环境支持的编码代理构建类似 IDE 的 UI
 
 编码代理需要的不仅仅是聊天窗口。他们需要一个文件浏览器、一个代码
 查看器、差异面板、IDE 体验。这种模式连接了很深的
@@ -16,7 +16,7 @@
 此页面涵盖 **三面板 UI**（文件树、代码查看器和聊天）和
 **自定义 API 路由**，将沙箱文件系统暴露给它。对于沙箱
 提供商、生命周期范围、种子文件、机密、部署和生产
-`useStream`配置参见[Going to production](/oss/javascript/deepagents/going-to-production)。
+`useStream`配置，参见[Going to production](/oss/javascript/deepagents/going-to-production)。
 
 ## 架构
 
@@ -293,7 +293,7 @@ export async function agent(config: LangGraphRunnableConfig) {
 >
 > 与[Going to production](/oss/javascript/deepagents/going-to-production#lifecycle)中的示例类似，
 > 代理是每次运行时调用的异步图工厂。将沙箱 ID 存储在
-> 线程元数据，因此自定义`http.app`路由可以调用相同的
+> 线程元数据，因此自定义 `http.app` 路由可以调用相同的
 > `getOrCreateSandboxForThread` 帮手。进入生产使用提供商标签
 > 当 LangGraph SDK 是唯一入口点时，改为查找。
 
@@ -307,7 +307,7 @@ export async function agent(config: LangGraphRunnableConfig) {
 > [!提示]
 >
 > 上传后运行`sandbox.execute("cd /app && npm install")`
-> `package.json` 因此依赖关系在第一个代理轮流之前就已准备好。
+> `package.json` 因此依赖项在第一个代理轮流之前就已准备好。
 
 ## 添加文件浏览API
 
@@ -319,7 +319,7 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 沙箱 API 端点使用线程 ID 作为 URL 路径参数。这个
 确保前端始终访问当前的正确沙箱
-对话，使用与 相同的 `getOrCreateSandboxForThread` 功能
+对话，使用与 `getOrCreateSandboxForThread` 相同的功能
 代理后台：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -379,7 +379,7 @@ app.get("/sandbox/:threadId/file", async (c) => {
 > 给定线程的同一沙箱。线程元数据中的沙箱 ID
 > 是唯一的事实来源——不需要内存缓存。
 
-### 配置`langgraph.json`注册代理图和 API 服务器。 `http.app`字段告诉我们
+### 配置`langgraph.json`Register both the agent graph and the API server. `http.app`字段告诉我们
 代理服务器为您的自定义路由和默认路由提供服务。
 参见 [application structure](/oss/javascript/langgraph/application-structure) 和
 [LangSmith Agent Server](/oss/javascript/deepagents/going-to-production#langsmith-deployments)
@@ -398,8 +398,8 @@ app.get("/sandbox/:threadId/file", async (c) => {
 }
 ```
 
-您的自定义路由可在与 LangGraph API 相同的主机上使用。对于
-使用`langgraph dev`进行本地开发，即`http://localhost:2024`。
+Your custom routes are available at the same host as the LangGraph API.对于
+local development with `langgraph dev`, that's `http://localhost:2024`.
 
 > [!注意]
 >
@@ -410,21 +410,21 @@ app.get("/sandbox/:threadId/file", async (c) => {
 ## 构建前端
 
 前端具有三个面板：文件树侧边栏、代码/差异查看器和
-聊天面板。它使用 [⟦T52⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
+聊天面板。它使用 [⟦T49⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
 文件浏览的端点。
 
-对于生产部署，请将 `apiUrl` 指向您的
+For production deployment, point `apiUrl` at your
 [Agent Server URL](/langsmith/agent-server)，并通过稳定
-每次运行`thread_id`。参见
+每次运行时`thread_id`。参见
 [Frontend](/oss/javascript/deepagents/going-to-production#frontend) 在
 [Going to production](/oss/javascript/deepagents/going-to-production) 对于这些设置
-对于[invoking the agent](/oss/javascript/deepagents/going-to-production#invoking-the-agent)
+和[invoking the agent](/oss/javascript/deepagents/going-to-production#invoking-the-agent)
 与 `thread_id` 和运行时 `context`。
 
 ### 线程创建
 
-页面加载时创建一个LangGraph线程，并将其ID持久化在
-`sessionStorage` 因此页面重新加载重新连接到同一个沙箱：
+Create a LangGraph thread when the page loads and persist its ID in
+`sessionStorage` so page reloads reconnect to the same sandbox:
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const THREAD_KEY = "sandbox-thread-id";
@@ -459,7 +459,7 @@ function IDEPreview() {
 }
 ```
 
-“新线程”按钮会清除存储的 ID，以便下一次安装创建一个
+The "new thread" button clears the stored ID so the next mount creates a
 新线程（和沙箱）：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -500,7 +500,7 @@ IDE 体验的关键是在代理工作时更新文件，而不是
 完成后，刷新该特定文件。当`execute`完成后，刷新
 一切（因为 shell 命令可以修改任何文件）：
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { ToolMessage, AIMessage } from "langchain";
 
@@ -546,153 +546,6 @@ export function IDEPreview() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { ToolMessage, AIMessage } from "langchain";
-import { watch } from "vue";
-
-const FILE_MUTATING_TOOLS = new Set(["write_file", "edit_file", "execute"]);
-const processedIds = new Set<string>();
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "deep_agent_ide",
-});
-
-watch(
-  () => stream.messages.value,
-  (messages) => {
-    const toolCallMap = new Map();
-    for (const msg of messages) {
-      if (AIMessage.isInstance(msg)) {
-        for (const tc of msg.tool_calls ?? []) {
-          if (tc.id && FILE_MUTATING_TOOLS.has(tc.name)) {
-            toolCallMap.set(tc.id, { name: tc.name, args: tc.args });
-          }
-        }
-      }
-    }
-
-    for (const msg of messages) {
-      if (!ToolMessage.isInstance(msg)) continue;
-      const id = msg.id ?? msg.tool_call_id;
-      if (!id || processedIds.has(id)) continue;
-
-      const call = toolCallMap.get(msg.tool_call_id);
-      if (!call) continue;
-      processedIds.add(id);
-
-      if (call.name === "write_file" || call.name === "edit_file") {
-        refreshSingleFile(call.args.path ?? call.args.file_path);
-      } else if (call.name === "execute") {
-        refreshTreeAndFiles();
-      }
-    }
-  },
-  { deep: true },
-);
-</script>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { ToolMessage, AIMessage } from "langchain";
-
-  const FILE_MUTATING_TOOLS = new Set(["write_file", "edit_file", "execute"]);
-  const processedIds = new Set<string>();
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_ide",
-  });
-
-  $effect(() => {
-    const msgs = stream.messages;
-    const toolCallMap = new Map();
-    for (const msg of msgs) {
-      if (AIMessage.isInstance(msg)) {
-        for (const tc of msg.tool_calls ?? []) {
-          if (tc.id && FILE_MUTATING_TOOLS.has(tc.name)) {
-            toolCallMap.set(tc.id, { name: tc.name, args: tc.args });
-          }
-        }
-      }
-    }
-
-    for (const msg of msgs) {
-      if (!ToolMessage.isInstance(msg)) continue;
-      const id = msg.id ?? msg.tool_call_id;
-      if (!id || processedIds.has(id)) continue;
-
-      const call = toolCallMap.get(msg.tool_call_id);
-      if (!call) continue;
-      processedIds.add(id);
-
-      if (call.name === "write_file" || call.name === "edit_file") {
-        refreshSingleFile(call.args.path ?? call.args.file_path);
-      } else if (call.name === "execute") {
-        refreshTreeAndFiles();
-      }
-    }
-  });
-</script>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, effect } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import { ToolMessage, AIMessage } from "langchain";
-
-const FILE_MUTATING_TOOLS = new Set(["write_file", "edit_file", "execute"]);
-
-@Component({
-  selector: "app-ide-preview",
-  template: `<!-- ... -->`,
-})
-export class IdePreviewComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_ide",
-  });
-
-  private processedIds = new Set<string>();
-
-  constructor() {
-    effect(() => {
-      const messages = this.stream.messages();
-      const toolCallMap = new Map();
-      for (const msg of messages) {
-        if (AIMessage.isInstance(msg)) {
-          for (const tc of (msg as AIMessage).tool_calls ?? []) {
-            if (tc.id && FILE_MUTATING_TOOLS.has(tc.name)) {
-              toolCallMap.set(tc.id, { name: tc.name, args: tc.args });
-            }
-          }
-        }
-      }
-
-      for (const msg of messages) {
-        if (!ToolMessage.isInstance(msg)) continue;
-        const id = (msg as ToolMessage).id ?? (msg as ToolMessage).tool_call_id;
-        if (!id || this.processedIds.has(id)) continue;
-
-        const call = toolCallMap.get((msg as ToolMessage).tool_call_id);
-        if (!call) continue;
-        this.processedIds.add(id);
-
-        if (call.name === "write_file" || call.name === "edit_file") {
-          this.refreshSingleFile(call.args.path ?? call.args.file_path);
-        } else if (call.name === "execute") {
-          this.refreshTreeAndFiles();
-        }
-      }
-    });
-  }
-}
-```
-
 ### 检测已更改的文件
 
 在每个代理运行之前，对当前文件内容进行快照。文件刷新后，
@@ -719,14 +572,9 @@ function detectChanges(
 
 ### 显示差异
 
-使用适合框架的 diff 库来呈现统一的 diff：|框架|图书馆 |组件|
-| - | - | - |
-|反应 | [⟦T62⟧](https://diffs.com) | `<FileDiff>` 与 `parseDiffFromFile` |
-|视图 | [⟦T65⟧](https://github.com/MrWangJustToDo/git-diff-view) | `<DiffView>` 与 `generateDiffFile` 来自 `@git-diff-view/file` |
-|苗条| [⟦T69⟧](https://github.com/MrWangJustToDo/git-diff-view) | `<DiffView>` 与 `generateDiffFile` 来自 `@git-diff-view/file` |
-|角度| [⟦T73⟧](https://github.com/rars/ngx-diff) | `<ngx-unified-diff>` 与 `[before]` 和 `[after]` |
-
-`@pierre/diffs` 示例（React）：
+使用 diff 库来呈现统一的 diff。本示例使用
+[⟦T59⟧](https://diffs.com)，其 `<FileDiff>` 组件渲染
+`parseDiffFromFile`的结果：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { FileDiff } from "@pierre/diffs/react";
@@ -747,9 +595,7 @@ function DiffPanel({ original, current, fileName }) {
 }
 ```
 
-### 更改文件摘要
-
-显示所有已修改文件的摘要以及行级添加/删除计数。
+### 更改文件摘要显示所有已修改文件的摘要以及行级添加/删除计数。
 这使用户可以快速了解代理的影响，类似于“git”
 状态`：
 
@@ -795,28 +641,30 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 前端特定：
 
 * **将 `threadId` 保留在 `sessionStorage`** 中，以便页面重新加载并重新连接到
-  相同的线程和沙箱，而不是创建新的。* **在每个相关工具调用时同步文件**，而不仅仅是在运行完成时同步。留意 `write_file`、`edit_file` 和 `execute`
+  相同的线程和沙箱，而不是创建新的。
+
+* **在每个相关工具调用时同步文件**，而不仅仅是在运行完成时同步。留意 `write_file`、`edit_file` 和 `execute`
   工具消息并立即刷新。
 
 * **默认为已更改文件的差异视图**。当用户单击一个文件时
-  被代理修改了，首先显示差异——这就是他们关心的。
-
-* **显示只读操作的紧凑工具结果**。而不是倾销
+  被代理修改了，首先显示差异——这就是他们关心的。* **Show compact tool results for read-only operations**.而不是倾销
   聊天中`read_file`的完整输出，显示一行字
-  `Read router.js L1-42`。为变异工具保留完整的输出显示。
+  `Read router.js L1-42`。 Reserve the full output display for mutating tools.
 
 * **从文件树中过滤`node_modules`**。没有人愿意浏览
   数千个依赖文件。获取树时将它们过滤掉。
 
-对于后端和沙箱：* **对生产应用程序使用线程范围的沙箱**。参见
+对于后端和沙箱：
+
+* **Use thread-scoped sandboxes** for production apps.参见
   [Sandbox lifecycle](/oss/javascript/deepagents/going-to-production#lifecycle)。
-* **通过代理后端和 API 服务器之间共享沙箱解析**
+* **在代理后端和 API 服务器之间共享沙箱解析**
   线程元数据，因此两者都解析相同的环境，没有内存缓存。
 * **用真实的项目为沙箱播种**。参见
   [File transfers](/oss/javascript/deepagents/going-to-production#file-transfers)。
 * **将秘密保密在沙箱之外**。使用
   [sandbox auth proxy](/oss/javascript/deepagents/going-to-production#managing-secrets)
-  而不是 API 密钥的环境变量或文件上传。
+  instead of environment variables or file uploads for API keys.
 * **发射前添加护栏**。配置
   [rate limits](/oss/javascript/deepagents/fault-tolerance#rate-limiting),
   [error handling](/oss/javascript/deepagents/fault-tolerance#error-handling)，以及
@@ -827,13 +675,11 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 
 > [卡][Going to production](/oss/javascript/deepagents/going-to-production)
 >
-> 使用持久沙箱、身份验证、护栏和生产 `useStream` 设置来部署代理。
+> Deploy the agent with persistent sandboxes, auth, guardrails, and production `useStream` settings.
 
 > [卡][Sandboxes](/oss/javascript/deepagents/sandboxes)
 >
-> 沙箱提供程序、安全模型和文件传输 API。
-
-> [卡][Frontend overview](/oss/javascript/deepagents/frontend/overview)
+> Sandbox providers, security model, and file transfer APIs.> [卡][Frontend overview](/oss/javascript/deepagents/frontend/overview)
 >
 > 其他深层代理 UI 模式：子代理流、待办事项列表和自定义状态。
 
@@ -843,12 +689,14 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 
 ## 相关LangChain指南
 
-沙箱 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
+沙盒 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
 本页使用相同的 `useStream` 原语：
 
 > [卡][Tool calling](/oss/javascript/langchain/frontend/tool-calling)
 >
-> 将文件和执行工具调用渲染为具有类型安全结果的专用 UI 卡。> [卡][Headless tools](/oss/javascript/langchain/frontend/headless-tools)
+> 将文件和执行工具调用渲染为具有类型安全结果的专用 UI 卡。
+
+> [卡][Headless tools](/oss/javascript/langchain/frontend/headless-tools)
 >
 > 在客户端运行浏览器和设备 API — 对于在 IDE 面板中嵌入实时预览或终端输出非常有用。
 
@@ -856,7 +704,7 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 >
 > 在生成 UI 范围的开放端渲染沙盒应用程序预览和 MCP 生成的界面。
 
-> [卡][Join & rejoin streams](/oss/javascript/langchain/frontend/join-rejoin)
+> [卡] [Join & rejoin streams](/oss/javascript/langchain/frontend/join-rejoin)
 >
 > 页面重新加载后重新连接到正在运行的编码会话，而不会丢失沙箱状态。
 

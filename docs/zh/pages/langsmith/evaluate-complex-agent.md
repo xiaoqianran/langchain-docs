@@ -78,7 +78,7 @@ import sqlite3
 
 ### 定义客户支持代理
 
-我们将创建一个 [LangGraph](/oss/python/langgraph/overview) 代理，对数据库的访问权限有限。出于演示目的，我们的代理将支持两种基本类型的请求：
+我们将创建一个对数据库具有有限访问权限的 [LangGraph](/oss/python/langgraph/overview) 代理。出于演示目的，我们的代理将支持两种基本类型的请求：
 
 * 查找：客户可以根据其他识别信息查找歌曲名称、艺术家姓名和专辑。例如：“你有吉米·亨德里克斯的哪些歌曲？”
 * 退款：客户可以针对过去的购买申请退款。例如：“我的名字是克劳德·香农，我想对上周购买的商品进行退款，你能帮我吗？”
@@ -116,7 +116,7 @@ def _lookup( ...
 
    * 退款途径：如果我们有足够的购买详细信息（发票 ID 或发票行 ID）来处理退款
    * 查找路径：如果我们有足够的客户信息（姓名和电话）来搜索他们的购买历史记录
-   * 响应路径：如果我们需要更多信息，则响应用户请求所需的具体详细信息
+   * 响应路径：如果我们需要更多信息，请响应用户请求所需的具体详细信息
 
 图表的状态将跟踪：
 
@@ -344,7 +344,7 @@ router_llm = init_chat_model("gpt-5.4-mini").with_structured_output(
 # Instructions for routing.
 route_instructions = """You are managing an online music store that sells song tracks. \
 You can help customers in two types of ways: (1) answering general questions about \
-tracks sold at your store, (2) helping them get a refund on a purhcase they made at your store.
+tracks sold at your store, (2) helping them get a refund on a purchase they made at your store.
 
 Based on the following conversation, determine if the user is currently seeking general \
 information about song tracks or if they are trying to refund a specific purchase.
@@ -1265,7 +1265,7 @@ experiment_results = await client.aevaluate(
 > # Instructions for routing.
 > route_instructions = """You are managing an online music store that sells song tracks. \
 > You can help customers in two types of ways: (1) answering general questions about \
-> tracks sold at your store, (2) helping them get a refund on a purhcase they made at your store.
+> tracks sold at your store, (2) helping them get a refund on a purchase they made at your store.
 >
 > Based on the following conversation, determine if the user is currently seeking general \
 > information about song tracks or if they are trying to refund a specific purchase.
@@ -1523,7 +1523,7 @@ experiment_results = await client.aevaluate(
 >                     "content": "i bought some tracks recently and i dont like them",
 >                 }
 >             ],
->         }
+>         },
 >         "outputs": {"route": "refund_agent"},
 >     },
 >     {

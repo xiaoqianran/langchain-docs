@@ -443,7 +443,7 @@ console.log(result.messages[result.messages.length - 1].content);
 
 ## 流媒体
 
-Deep Agents 内置 [streaming](/oss/javascript/langchain/event-streaming)，用于使用 LangGraph 从代理执行中进行实时更新。
+Deep Agents 内置 [streaming](/oss/javascript/deepagents/streaming)，用于使用 LangGraph 从代理执行中进行实时更新。
 这使您可以逐步观察输出并检查和调试代理和子代理的工作，例如工具调用、工具结果和 LLM 响应。
 
 ## 后续步骤

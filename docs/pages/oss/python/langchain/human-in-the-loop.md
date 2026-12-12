@@ -869,46 +869,70 @@ When multiple actions are under review, provide a decision for each action in th
 
 ## Streaming with human-in-the-loop
 
-You can stream real-time updates while the agent runs and handles interrupts using `stream_events()`. Use `stream.messages` to stream LLM tokens and `stream.values` to check agent state snapshots for interrupts.
+You can use `stream()` instead of `invoke()` to get real-time updates while the agent runs and handles interrupts.
+
+Use `stream_mode=["updates", "messages"]` with `version="v2"` to stream both agent progress and LLM tokens in the unified v2 format.
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.messages import AIMessage
 from langgraph.types import Command
 
 config = {"configurable": {"thread_id": "some_id"}}
 
 # Stream agent progress and LLM tokens until interrupt
-stream = agent.stream_events(
+for chunk in agent.stream(
     {"messages": [{"role": "user", "content": "Delete old records from the database"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for message in stream.messages:  # [!code highlight]
-    for token in message.text:  # [!code highlight]
-        print(token, end="", flush=True)
-
-# Check whether the run paused for human input
-if stream.interrupted:  # [!code highlight]
-    print(f"\n\nInterrupt: {stream.interrupts}")  # [!code highlight]
+    stream_mode=["updates", "messages"],  # [!code highlight]
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "messages":  # [!code highlight]
+        # LLM token
+        token, metadata = chunk["data"]  # [!code highlight]
+        if isinstance(token, AIMessage) and token.text:
+            print(token.text, end="", flush=True)
+    elif chunk["type"] == "updates":  # [!code highlight]
+        # Check for interrupt
+        if "__interrupt__" in chunk["data"]:  # [!code highlight]
+            print(f"\n\nInterrupt: {chunk['data']['__interrupt__']}")
 
 # Resume with streaming after human decision
-stream = agent.stream_events(
+for chunk in agent.stream(
     Command(resume={"decisions": [{"type": "approve"}]}),
     config=config,
-    version="v3",  # [!code highlight]
-)
-for message in stream.messages:  # [!code highlight]
-    for token in message.text:
-        print(token, end="", flush=True)
+    stream_mode=["updates", "messages"],
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "messages":  # [!code highlight]
+        token, metadata = chunk["data"]  # [!code highlight]
+        if isinstance(token, AIMessage) and token.text:
+            print(token.text, end="", flush=True)
 ```
 
-In [per-call mode](#pause-once-per-tool-call), `stream.interrupts` holds one interrupt per gated tool call. Resume with a dict keyed by interrupt ID:
+In [per-call mode](#pause-once-per-tool-call), each gated tool call arrives in its own `__interrupt__` update. Collect them, then resume with a dict keyed by interrupt ID:
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-decisions = {interrupt.id: {"type": "approve"} for interrupt in stream.interrupts}
-stream = agent.stream_events(Command(resume=decisions), config=config, version="v3")
-for message in stream.messages:
-    for token in message.text:
-        print(token, end="", flush=True)
+interrupts = []
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Archive old orders, then delete them."}]},
+    config=config,
+    stream_mode=["updates", "messages"],
+    version="v2",
+):
+    if chunk["type"] == "updates" and "__interrupt__" in chunk["data"]:
+        interrupts.extend(chunk["data"]["__interrupt__"])
+
+decisions = {interrupt.id: {"type": "approve"} for interrupt in interrupts}
+for chunk in agent.stream(
+    Command(resume=decisions),
+    config=config,
+    stream_mode=["updates", "messages"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, metadata = chunk["data"]
+        if token.text:
+            print(token.text, end="", flush=True)
 ```
 
 See the [Streaming](/oss/python/langchain/streaming) guide for more details on stream modes.

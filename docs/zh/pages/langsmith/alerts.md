@@ -19,11 +19,11 @@ LLM 应用程序中的有效可观察性需要主动检测故障、性能下降�
 
 警报的范围为 1 个 [environment](/langsmith/agent-environments#select-an-environment) 或 1 个 [agent](/langsmith/agent-registry#agent)，因此您监控的每个环境都需要有自己的警报。因此，对生产行为发出警报不需要排除测试流量的过滤器，因为环境已经排除了它。从 LLM Gateway 或 **Evaluators** 页面创建的警报是例外。网关警报监视通过网关路由的所有流量，评估器警报监视工作区评估器（而不是代理环境）的运行。有关网关警报的更多信息，请参阅[Alert on gateway traffic](/langsmith/llm-gateway-monitoring#alert-on-gateway-traffic)。
 
-Follow these steps to configure an alert.
+请按照以下步骤配置警报。
 
-## Step 1: Open the alert builder
+## 第 1 步：打开警报生成器
 
-您可以从 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) 中的以下任意位置创建警报。 Each one opens the same alert builder.* **追踪**：在[agent switcher](/langsmith/navigate-agents)中选择您的代理。转到 **跟踪**，然后选择您要发出警报的环境。单击 **+ 新建** > **新警报**。要查看环境的现有警报，请单击右上角的 **警报** 图标，这将在新选项卡的 **监控** 页面上打开它们。
+您可以从 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) 中的以下任意位置创建警报。每个警报都会打开相同的警报生成器。* **追踪**：在[agent switcher](/langsmith/navigate-agents)中选择您的代理。转到 **跟踪**，然后选择您要发出警报的环境。单击 **+ 新建** > **新警报**。要查看环境的现有警报，请单击右上角的 **警报** 图标，这将在新选项卡的 **监控** 页面上打开它们。
 * **监控**：转到**监控**，选择**警报**选项卡，然后单击**+警报**。该选项卡列出了代理的所有警报，您可以按环境进行过滤。
 * **LLM 网关**：在 LLM 网关中，选择 **警报** 选项卡并单击 **+ 警报**。这些警报始终针对网关流量，因此构建器不需要代理或环境。
 * **评估者**：转到左侧边栏中的**评估者**，单击**警报**，然后单击**+ 警报**。这些警报针对工作区的[evaluators](/langsmith/evaluators)的运行，例如捕获评估者错误或LLM作为法官的成本上升。在评估程序运行之前，**警报** 视图为空。
@@ -208,12 +208,12 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 > * [Dynatrace Events API v2 Documentation](https://docs.dynatrace.com/docs/dynatrace-api/environment-api/events-v2/post-event)
 > * [Dynatrace Access Tokens](https://docs.dynatrace.com/docs/manage/access-control/access-tokens)> [选项卡] Webhook
 >
-> Webhooks 通过在触发警报条件时发送 HTTP POST 请求来实现与自定义服务和第三方平台的集成。使用 Webhook 将警报数据转发到票务系统、聊天应用程序或自定义监控解决方案。
+> Webhooks 通过在触发警报条件时发送 HTTP POST 请求来实现与自定义服务和第三方平台的集成。使用 Webhooks 将警报数据转发到票务系统、聊天应用程序或自定义监控解决方案。
 >
 > **先决条件**
 >
 > * 可以接收 HTTP POST 请求的端点。
-> * 适合您的接收服务的身份验证凭据（如果需要）。
+> * 适用于您的接收服务的身份验证凭据（如果需要）。
 >
 > ### 1. 准备您的接收端点
 >
@@ -283,7 +283,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 >
 > * 验证 Webhook URL 是否正确且可访问。
 >
-> * 确保所有身份验证标头的格式正确。
+> * 确保任何身份验证标头的格式正确。
 >
 > * 检查您的接收端点是否接受 POST 请求。
 >> * 检查端点日志中是否有已接收但被拒绝的请求。
@@ -327,7 +327,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 > > 2. 向下滚动到“范围**”下的“机器人令牌范围”，然后单击“添加 OAuth 范围”。
 >> 3. 添加以下范围：
 >> * `chat:write`（作为应用程序发送消息）。
->> * `chat:write.public`（向应用程序不在的频道发送消息）。
+>> * `chat:write.public`（向应用程序不在的公共频道发送消息）。
 >> * `channels:read`（查看频道基本信息）。
 >>
 >> **步骤 3：将应用程序安装到您的工作区**
@@ -338,7 +338,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 > > 4. 复制出现的 **Bot User OAuth Token**（以 `xoxb-` 开头）。
 >>
 >> **步骤 4：将机器人添加到 Slack 频道**
->>>> 将机器人添加到您想要接收警报的特定频道。您可以通过在消息字段中提及机器人将其添加到 Slack 频道（例如，`@botname`）。
+>>>> 要将警报发送到私人频道，请先邀请机器人加入该频道。要添加机器人，请在频道中提及（例如，`@botname`）。
 >>
 >> 您还需要通道 ID 来在 LangSmith 中配置 Webhook 警报。您可以通过打开频道详细信息 > 关于来找到频道 ID。
 >>
@@ -579,7 +579,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 >> **步骤 4：测试集成**
 >>>> 1. 在LangSmith警报配置中，点击**发送测试通知**。
 >> 2. 检查收件人收件箱中是否有测试通知。
->> 3. 验证电子邮件是否包含预期的警报信息。
+>> 3. 验证电子邮件包含预期的警报信息。
 >>
 >> **使用其他电子邮件提供商**
 >>
@@ -607,7 +607,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 >>
 >> **先决条件**
 >>
->> * 配置了传入 webhook 的 Google Chat 空间。在 Google Chat 中，打开空间，然后转到 **应用和集成** > **添加 Webhooks**，创建 Webhook，然后复制 URL。
+>> * 配置了传入 webhook 的 Google Chat 空间。在 Google Chat 中，打开空间，然后转到 **应用和集成** > **添加 Webhook**，创建 Webhook，然后复制 URL。
 >> * 启用了 Cloud Run 或 Cloud Functions 的 Google Cloud 项目，或同等托管。
 >>
 >> **第 1 步：部署处理程序**

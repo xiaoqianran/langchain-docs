@@ -135,6 +135,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Browserless`](https://browserless.io) | N/A |
 | [`Cite42`](https://www.cite42.dev/docs/guides/langchain) | N/A |
 | [`Crossly`](https://github.com/crossly-dev/langchain-crossly-js) | N/A |
+| [`GainflowToolkit`](https://docs.gainflow.ai/sdks/langchain) | N/A |
 | [`GloryCloud`](https://github.com/GoProxyTeam/langchain-glorycloud#readme) | N/A |
 | [`Gnani Speech`](https://github.com/ANAMASGARD/gnani-langchain#readme) | N/A |
 | [`JSON agent toolkit`](/oss/javascript/integrations/tools/json) | N/A |

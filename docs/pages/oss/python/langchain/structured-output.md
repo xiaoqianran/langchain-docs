@@ -56,6 +56,8 @@ When a schema type is provided directly, LangChain automatically chooses:
 
 The structured response is returned in the `structured_response` key of the agent's final state.
 
+To read the validated response from a streaming run, see [Stream structured output](/oss/python/langchain/streaming#stream-structured-output).
+
 ## Provider strategy
 
 Some model providers support structured output natively through their APIs (e.g. OpenAI, xAI (Grok), Gemini, Anthropic (Claude)). This is the most reliable method when available.

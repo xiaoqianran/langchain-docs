@@ -14,7 +14,7 @@
 
 ## 创建应用程序
 
-从 **现有** LangSmith 应用程序开始，将以下自定义路由代码添加到您的应用程序文件中。如果您从头开始，则可以使用 CLI 从模板创建新应用程序。
+从 **现有** LangSmith 应用程序开始，将以下自定义路由代码添加到您的应用程序文件中。如果您是从头开始，则可以使用 CLI 从模板创建新应用程序。
 
 > [选项卡] Python
 >
@@ -122,7 +122,7 @@ TypeScript `http.app` 配置适用于使用 `langgraph dev` 的本地开发和�
 
 ## 后续步骤
 
-现在您已经向部署添加了自定义路由，您可以使用相同的技术来进一步自定义服务器的行为方式，例如定义 [custom middleware](/langsmith/custom-middleware) 和 [custom lifespan events](/langsmith/custom-lifespan)。
+现在您已经向部署添加了自定义路由，您可以使用相同的技术来进一步自定义服务器的行为方式，例如定义 [custom server middleware](/langsmith/custom-middleware) 和 [custom lifespan events](/langsmith/custom-lifespan)。
 
 ***
 

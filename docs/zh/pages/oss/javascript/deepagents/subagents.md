@@ -34,7 +34,7 @@ graph TB
 * ✅ 多步骤任务会扰乱主要代理的上下文
 * ✅ 需要自定义说明或工具的专业领域
 * ✅ 需要不同模型能力的任务
-* ✅ 当你想让主要代理人专注于高层协调时**何时不使用子代理：**
+* ✅ 当你想让主要代理专注于高层协调时**何时不使用子代理：**
 
 * ❌ 简单的单步任务
 * ❌当你需要维护中间上下文时
@@ -932,7 +932,7 @@ const result = await agent.invoke({
 
 ## 动态子代理
 
-默认情况下，主代理通过`task`工具调用委托给子代理（它可以一次性发出多个子代理以并行运行它们）。连接[interpreter](/oss/javascript/deepagents/interpreters)后，代理可以从代码**分派子代理——使用循环、分支和并行批处理来跨多个项目展开计算并以编程方式合成结果。这称为[dynamic subagents](/oss/javascript/deepagents/dynamic-subagents)。当工作跨越多个独立单元（查看目录中的每个文件、对一批工单进行分类）、需要多个视角或从递归分析中受益时，可以使用动态子代理。
+默认情况下，主代理通过`task`工具调用委托给子代理（它可以一次发出多个子代理以并行运行它们）。附加了[interpreter](/oss/javascript/deepagents/interpreters)后，代理可以从代码**分派子代理——使用循环、分支和并行批处理来跨多个项目展开计算并以编程方式合成结果。这就是所谓的[dynamic subagents](/oss/javascript/deepagents/dynamic-subagents)。当工作跨越多个独立单元（查看目录中的每个文件、对一批工单进行分类）、需要多个视角或从递归分析中受益时，可以使用动态子代理。
 
 ### 启用动态子代理
 
@@ -1089,7 +1089,7 @@ curl -LsSf https://langch.in/dcode | bash
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 dcode
-```要触发动态子代理，请要求“工作流程”。代理不会编写工作本身或通过其本机 `task` 工具管理扇出，而是编写一个编排脚本，调用内置的 `task()` 全局并在代码解释器中运行它。例如：“运行工作流来检查 src/ 中的每个文件以进行 SQL 注入。”
+```要触发动态子代理，请要求“工作流程”。代理不会编写工作本身或通过其本机 `task` 工具管理扇出，而是编写一个编排脚本，调用内置 `task()` 全局并在代码解释器中运行它。例如：“运行工作流来检查 src/ 中的每个文件以进行 SQL 注入。”
 
 当子代理生成时，`dcode` 在动态子代理面板中显示它们，并按调度分组为阶段。
 
@@ -1101,13 +1101,12 @@ dcode
 
 Deep Agents 支持来自协调器和每个委托子代理的流式更新。
 
-使用 [⟦T211⟧](/oss/javascript/deepagents/event-streaming) 获取类型化投影（子代理、消息、工具调用和值的单独迭代器），以便您可以独立使用每一个。
+将 `subgraphs: true` 传递到 `stream()` 以接收来自委托子代理以及协调器的事件。请参阅 [Streaming](/oss/javascript/deepagents/streaming) 了解流模式、命名空间和更多模式。
 
-### 流式传输子代理进度
-
-最简单的模式是迭代 `stream.subagents` 来跟踪每个委托任务的启动、运行和完成。每个子代理句柄都公开 `.name`、`.messages`、`.tool_calls` 和 `.output`。
+### 流式传输子代理进度使用 `messages` 流模式流式传输 LLM 令牌。每个令牌的元数据都会在`lc_agent_name`下命名生成它的代理，因此您可以在委派任务启动和运行时标记代理的输出。子代理令牌带有子代理的名称。仅当您将 `name` 传递给主代理时，主代理令牌才带有名称，如本例所示。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1129,7 +1128,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1138,37 +1138,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1190,7 +1174,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1199,37 +1184,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1251,7 +1220,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1260,37 +1230,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1312,7 +1266,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1321,37 +1276,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1373,7 +1312,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1382,37 +1322,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1434,7 +1358,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1443,37 +1368,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1495,7 +1404,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1504,37 +1414,22 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
-### 任务结果上的检查点命名空间当子代理完成检查点活动时，`task`工具的`ToolMessage`携带`artifact.checkpoint_ns`，即子代理保存的命名空间。客户端可以从命名空间加载该子代理的历史记录，而不是扫描线程。
+### 任务结果上的检查点命名空间
+
+当子代理完成检查点活动时，`task`工具的`ToolMessage`携带`artifact.checkpoint_ns`，即子代理保存的命名空间。客户端可以从命名空间加载该子代理的历史记录，而不是扫描线程。
 
 > [!注意]
 >
@@ -1546,9 +1441,7 @@ async function streamSubagentProgress() {
 
 子代理运行还携带一个 `lc_subagent_tool_call_id` 元数据密钥，该密钥保存生成子代理的 `task` 工具调用的 ID。
 
-在跟踪和流元数据中使用它，将子代理运行回关联到父代理中的委托调用。
-
-> [!注意]
+在跟踪和流元数据中使用它，将子代理运行回关联到父代理中的委托调用。> [!注意]
 >
 > `lc_subagent_tool_call_id` 元数据密钥需要 `deepagents>=1.16.4`。
 
@@ -1558,11 +1451,13 @@ async function streamSubagentProgress() {
 >
 > 在 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-subagents) 中打开运行，将协调器跟踪与每个子代理运行进行比较。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
 
-## 按LangSmith中的子代理过滤由于每个子代理的 `name` 在其生成的每次运行中都会写入 `lc_agent_name` 元数据键，因此您可以使用 LangSmith 的元数据过滤将所有运行与特定子代理隔离 — 对于调试、监控或比较子代理随时间的行为非常有用。
+## 按LangSmith中的子代理过滤
 
-要将结果缩小为单个 `task` 调用，请过滤 `lc_subagent_tool_call_id` 而不是（或除了）`lc_agent_name`。
+由于每个子代理的 `name` 在其生成的每次运行中都会写入 `lc_agent_name` 元数据键，因此您可以使用 LangSmith 的元数据过滤将所有运行与特定子代理隔离 — 对于调试、监控或比较子代理随时间的行为非常有用。
 
-### 在LangSmith UI 中过滤
+要将结果缩小到单个 `task` 调用，请过滤 `lc_subagent_tool_call_id` 而不是（或除了）`lc_agent_name`。
+
+### LangSmith UI 中的过滤器
 
 1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-subagents)中，选择您的代理，转到**跟踪**，然后选择环境。
 2. 将视图切换到 **Runs** 以查看各个跨度。
@@ -1573,9 +1468,7 @@ async function streamSubagentProgress() {
 
 这仅显示该子代理生成的运行。您可以将过滤器保存为命名视图以供重复使用。有关过滤选项的完整参考，请参阅[Filter traces](/langsmith/filter-traces)。
 
-### 使用 SDK 以编程方式过滤
-
-使用 LangSmith 过滤器查询语言中的 `has` 比较器按元数据键值对匹配运行。将 `<environment-tracer-session-name>` 替换为代理环境的 [⟦T237⟧](/langsmith/create-an-agent#use-an-environment-project)：
+### 使用 SDK 以编程方式过滤使用 LangSmith 过滤器查询语言中的 `has` 比较器按元数据键值对匹配运行。将 `<environment-tracer-session-name>` 替换为代理环境的 [⟦T236⟧](/langsmith/create-an-agent#use-an-environment-project)：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Client } from "langsmith";
@@ -1588,7 +1481,9 @@ const runs = client.listRuns({
 });
 ```
 
-迭代结果以打印每次运行的名称、开始时间和状态。要从*任何*命名的子代理（不包括主代理）获取运行，请过滤根本具有 `lc_agent_name` 键的运行：
+迭代结果以打印每次运行的名称、开始时间和状态。
+
+要从 *任何* 命名的子代理（不包括主代理）获取运行，请过滤根本具有 `lc_agent_name` 键的运行：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const runs = client.listRuns({
@@ -1607,7 +1502,7 @@ const runs = client.listRuns({
 >
 > 子代理的结构化输出需要 `deepagents>=1.8.4`。
 
-在子代理配置上传递 `responseFormat`。当子代理完成时，其结构化响应将被 JSON 序列化并作为 ⟦​​T241⟧ 内容返回到父代理。该模式接受 `createAgent` 支持的任何内容：Zod 模式、JSON 模式对象、`toolStrategy(...)` 或 `providerStrategy(...)`。
+在子代理配置上传递 `responseFormat`。当子代理完成时，其结构化响应将被 JSON 序列化并作为 ⟦​​T240⟧ 内容返回到父代理。该模式接受 `createAgent` 支持的任何内容：Zod 模式、JSON 模式对象、`toolStrategy(...)` 或 `providerStrategy(...)`。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { z } from "zod";
@@ -1912,13 +1807,13 @@ const result = await agent.invoke({
 
 > [卡][View example trace](https://smith.langchain.com/public/7f95dbaa-d80e-4cde-a783-7870da3c7394/r)
 >
-> 为此示例打开公共 LangSmith 运行。
-
-如果没有 `response_format`，父代理将按原样接收子代理的最后一条消息文本。有了它，父级始终会获得与架构匹配的有效 JSON，这在父级需要以编程方式处理结果或将其传递给下游工具时非常有用。
+> 为此示例打开公共 LangSmith 运行。如果没有`response_format`，父代理将按原样接收子代理的最后一条消息文本。有了它，父级始终会获得与架构匹配的有效 JSON，这在父级需要以编程方式处理结果或将其传递给下游工具时非常有用。
 
 有关模式类型和策略（工具调用与原生提供者）的完整详细信息，请参阅[Structured output](/oss/javascript/langchain/structured-output)。
 
-## 拒绝模型当子代理的模型拒绝时，父代理会收到带有拒绝的简短任务结果，而不是空结果或失败的运行。然后，家长可以重新措辞任务或不继续任务：
+## 拒绝模型
+
+当子代理的模型拒绝时，父代理会收到带有拒绝的简短任务结果，而不是空结果或失败的运行。然后，家长可以重新措辞任务或不继续任务：
 
 ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 The subagent stopped because a model refused the request. Retrying the same request is unlikely to succeed; rephrase it or continue without it.
@@ -1926,9 +1821,7 @@ The subagent stopped because a model refused the request. Retrying the same requ
 
 对于Anthropic型号，结果还包括拒绝类别，例如`Category: cyber.`
 
-这涵盖了最后一条消息是[⟦T247⟧ content block](/oss/javascript/langchain/messages#content-block-reference)的子代理、抛出[⟦T248⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)的子代理（例如，使用[⟦T249⟧](/oss/javascript/langchain/middleware/built-in#model-refusal)的子代理）以及拒绝无法解析的结构化输出子代理。异步子代理以同样的方式在其最终消息中报告拒绝。当子代理抛出异常时，父代理在拒绝之前不会收到子代理更改的任何状态。
-
-当自己的模型拒绝时，主代理会抛出[⟦T250⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)，因为[⟦T251⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)在[Deep Agents stack](/oss/javascript/deepagents/customization#full-stack)中。您传递的 [⟦T252⟧](https://reference.langchain.com/javascript/langchain/index/modelFallbackMiddleware) 首先捕获拒绝并在下一个模型上重试请求。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
+这涵盖了最后一条消息是[⟦T246⟧ content block](/oss/javascript/langchain/messages#content-block-reference)的子代理、抛出[⟦T247⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)的子代理（例如，使用[⟦T248⟧](/oss/javascript/langchain/middleware/built-in#model-refusal)的子代理）以及拒绝无法解析的结构化输出子代理。异步子代理以同样的方式在其最终消息中报告拒绝。当子代理抛出异常时，父代理在拒绝之前不会收到子代理更改的任何状态。主代理在自己的模型拒绝时抛出[⟦T249⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)，因为[⟦T250⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)在[Deep Agents stack](/oss/javascript/deepagents/customization#full-stack)中。您传递的 [⟦T251⟧](https://reference.langchain.com/javascript/langchain/index/modelFallbackMiddleware) 首先捕获拒绝并在下一个模型上重试请求。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解回应方式。
 
 > [!注意]
 >
@@ -1936,14 +1829,16 @@ The subagent stopped because a model refused the request. Retrying the same requ
 
 ## 通用子代理
 
-除了任何用户定义的子代理之外，每个深度代理都可以随时访问`general-purpose`子代理。该子代理：* 使用自己的[default system prompt with profile overlays applied](/oss/javascript/deepagents/customization#system-prompt)
+除了任何用户定义的子代理之外，每个深度代理都可以随时访问`general-purpose`子代理。该子代理：
+
+* 使用自己的[default system prompt with profile overlays applied](/oss/javascript/deepagents/customization#system-prompt)
 * 可以使用所有相同的工具
 * 使用相同的模型（除非被覆盖）
 * 继承主代理的技能（配置技能时）
 
 ### 覆盖通用子代理
 
-在 `subagents` 列表中包含带有 `name: "general-purpose"` 的子代理以替换默认值。使用它可以为通用子代理配置不同的模型、工具或系统提示：
+在 `subagents` 列表中包含带有 `name: "general-purpose"` 的子代理以替换默认值。使用它为通用子代理配置不同的模型、工具或系统提示：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -2159,9 +2054,9 @@ const agent = await createDeepAgent({
 
 要完全删除内置通用子代理而不是替换它，请将活动线束配置文件的通用子代理 `enabled` 标志设置为 `False`。
 
-### 何时使用它
+### 何时使用它通用子代理非常适合上下文隔离，无需专门的行为。主代理可以将复杂的多步骤任务委托给该子代理，并返回简洁的结果，而不会因中间工具调用而导致臃肿。
 
-通用子代理非常适合上下文隔离，无需专门的行为。主代理可以将复杂的多步骤任务委托给该子代理，并返回简洁的结果，而不会因中间工具调用而导致臃肿。> [卡片] 示例
+> [卡片] 示例
 >
 > 它不是由主代理进行 10 次网络搜索并用结果填充其上下文，而是委托给通用子代理：`task(name="general-purpose", task="Research quantum computing trends")`。子代理在内部执行所有搜索并仅返回摘要。
 
@@ -2200,9 +2095,7 @@ const agent = await createDeepAgent({
 
 主代理使用描述来决定调用哪个子代理。具体一点：
 
-✅ **好：** `"Analyzes financial data and generates investment insights with confidence scores"`
-
-❌ **不好：** `"Does finance stuff"`
+✅ **好：** `"Analyzes financial data and generates investment insights with confidence scores"`❌ **不好：** `"Does finance stuff"`
 
 ### 保持系统提示详细
 
@@ -2248,7 +2141,9 @@ const emailAgentBad = {
   name: "email-sender",
   tools: [sendEmail, webSearch, databaseQuery, fileUpload], // Unfocused
 };
-```### 按任务选择模型
+```
+
+### 按任务选择模型
 
 不同的模型擅长不同的任务：
 
@@ -2647,9 +2542,7 @@ const agent = createDeepAgent({
 
 ## 上下文管理
 
-当您使用 [runtime context](/oss/javascript/langchain/runtime) 调用父代理时，该上下文会自动传播到所有子代理。每个子代理运行都会接收您在父 `invoke` / `ainvoke` 调用中传递的相同运行时上下文。
-
-这意味着在任何子代理内运行的工具都可以访问您提供给父代理的相同上下文值：
+当您使用 [runtime context](/oss/javascript/langchain/runtime) 调用父代理时，该上下文会自动传播到所有子代理。每个子代理运行都会接收您在父 `invoke` / `ainvoke` 调用中传递的相同运行时上下文。这意味着在任何子代理内运行的工具都可以访问您提供给父代理的相同上下文值：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -2952,7 +2845,9 @@ const result = await agent.invoke(
 );
 ```
 
-### 每个子代理上下文所有子代理都接收相同的父上下文。要传递特定于特定子代理的配置，请在平面 `context` 映射中使用 **命名空间键**（带有子代理名称的前缀键，例如 `researcher:max_depth`），**或** 将这些设置建模为上下文类型上的单独字段：
+### 每个子代理上下文
+
+所有子代理都接收相同的父上下文。要传递特定于特定子代理的配置，请在平面 `context` 映射中使用 **命名空间键**（带有子代理名称的前缀键，例如 `researcher:max_depth`），**或** 将这些设置建模为上下文类型上的单独字段：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -2987,7 +2882,7 @@ const verifyClaim = tool(
 
 ### 识别哪个子代理调用了工具
 
-当父代理和多个子代理之间共享同一工具时，您可以使用 `lc_agent_name` 元数据（与 [streaming](#streaming) 中使用的相同值）来确定哪个代理发起了呼叫：
+当父代理和多个子代理之间共享同一工具时，您可以使用 `lc_agent_name` 元数据（与 [streaming](#streaming) 中使用的值相同）来确定哪个代理发起了呼叫：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -3055,9 +2950,7 @@ const flexibleSearch = tool(
 
 **问题**：主代理尝试自己完成工作而不是委派工作。
 
-**解决方案**：
-
-1. **使描述更具体：**
+**解决方案**：1. **使描述更具体：**
 
    ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    // ✅ Good
@@ -3096,7 +2989,9 @@ const flexibleSearch = tool(
    });
    ```
 
-### 上下文仍然变得臃肿**问题**：尽管使用了子代理，上下文仍被填满。
+### 上下文仍然变得臃肿
+
+**问题**：尽管使用了子代理，上下文仍被填满。
 
 **解决方案**：
 

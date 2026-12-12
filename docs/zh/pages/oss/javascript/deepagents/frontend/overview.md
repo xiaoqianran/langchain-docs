@@ -4,24 +4,24 @@
 
 # 概述
 
-为 Deep Agents 构建显示实时子代理流、任务进度和沙箱的 UI
+构建显示实时子代理流、任务进度和Deep Agents沙箱的 UI
 
 构建实时可视化深层代理工作流程的前端。这些图案
 展示如何呈现子代理进度、任务规划、流内容以及
 使用 `createDeepAgent` 创建的代理提供类似 IDE 的沙箱体验。
 
-当 UI 使委托可见时，深度代理最为有用。而不是
+当 UI 使委派可见时，深度代理最为有用。而不是
 显示一个不透明的助手气泡，LangChain SDK 公开了
 协调器、子代理发现、自定义状态和沙箱支持的工件，以便
 用户可以检查长时间运行的任务是如何分解和完成的。
 
 > [!注意]
 >
-> 这些模式使用 v1 前端 SDK 包。如果您使用的是早期版本，请参阅 [React](https://github.com/langchain-ai/langgraphjs/blob/main/libs/sdk-react/docs/v1-migration.md)、[Vue](https://github.com/langchain-ai/langgraphjs/blob/main/libs/sdk-vue/docs/v1-migration.md)、[Svelte](https://github.com/langchain-ai/langgraphjs/blob/main/libs/sdk-svelte/docs/v1-migration.md) 和 [Angular](https://github.com/langchain-ai/langgraphjs/blob/main/libs/sdk-angular/docs/v1-migration.md) 的迁移指南。
+> 这些模式使用 `@langchain/react` 2.0。如果您使用的是早期版本，请参阅[⟦T5⟧ 2.0 migration guide](/oss/javascript/migrate/react-v2)。 Vue、Svelte 和 Angular 软件包没有 2.0。对于它们，请使用 0.4.x 行（npm 标记 `lts`），它通过代理服务器的运行流进行流式传输，就像 `@langchain/react` 2.0 一样。
 
 ## 架构
 
-Deep Agents 使用协调者-工作者架构。主代理计划任务并将其委托给专门的子代理，每个子代理独立运行。在前端，v1 流句柄在根流上显示协调器消息，并公开作用域子代理视图的子代理发现快照。
+Deep Agents 使用协调者-工作者架构。主代理计划任务并将其委托给专门的子代理，每个子代理独立运行。在前端，`useStream` 在根流上显示协调器消息，并公开作用域子代理视图的子代理发现快照。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 %%{
@@ -71,7 +71,7 @@ const agent = createDeepAgent({
     },
   ],
 });
-```在前端，以与`createAgent`相同的方式连接[⟦T4⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)。传递 [type parameter](/oss/javascript/langchain/frontend/overview) 以获得类型安全的流状态。深度代理模式使用 `stream.subagents`、选择器帮助器（例如 `useMessages(stream, subagent)`）以及自定义状态值（例如 `stream.values.todos`）来呈现特定于子代理的 UI。
+```在前端，以与`createAgent`相同的方式连接[⟦T9⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)。传递 [type parameter](/oss/javascript/langchain/frontend/overview) 以获得类型安全的流状态。深度代理模式使用 `stream.subagents`、选择器帮助器（例如 `useMessages(stream, subagent)`）以及自定义状态值（例如 `stream.values.todos`）来呈现特定于子代理的 UI。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
@@ -98,8 +98,8 @@ function App() {
 | `stream.messages` |协调员对话和最终综合。 |
 | `stream.subagents` |实时发现专业工作人员，包括状态和任务元数据。 |
 | `stream.values` |共享状态，例如待办事项、计划、报告部分、沙箱元数据或代理编写的任何自定义密钥。 |
-|工具调用状态|将文件系统、搜索、浏览器或域工具呈现为带有进度和结果的卡片。 |
-|中断|暂停委派的工作以供用户批准或丢失输入，而不会丢失运行状态。 |
+|工具调用状态 |将文件系统、搜索、浏览器或域工具呈现为带有进度和结果的卡片。 |
+|中断 |暂停委派的工作以供用户批准或丢失输入，而不会丢失运行状态。 |
 
 这使您可以构建感觉更接近 IDE、任务板或
 工作流程监视器而不是简单的聊天记录。

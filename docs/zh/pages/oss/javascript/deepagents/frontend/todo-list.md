@@ -16,14 +16,14 @@
 
 ## 它是如何工作的
 
-当您选择加入 [⟦T20⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) 时，深度代理可以公开 **`todos` 状态** 通道。该中间件添加了 `write_todos` 工具，并在代理执行其计划时保留任务进度。当代理执行时，它会更新每个
-todo 的状态从 `"pending"` 到 `"in_progress"` 到 `"completed"`。的
-[⟦T25⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子通过 `stream.values.todos` 公开此状态，并且您的 UI
+当您选择加入 [⟦T17⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) 时，深度代理可以公开 **`todos` 状态** 通道。该中间件添加了 `write_todos` 工具，并在代理执行其计划时保留任务进度。当代理执行时，它会更新每个
+待办事项的状态从`"pending"`到`"in_progress"`到`"completed"`。的
+[⟦T22⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子通过 `stream.values.todos` 公开此状态，并且您的 UI
 反应性地渲染它。
 
 > [!注意]
 >
-> 任务计划是可选择的。如果没有 [⟦T27⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)，则不存在 `stream.values.todos`。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
+> 任务计划是可选择的。如果没有 [⟦T24⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)，则不存在 `stream.values.todos`。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
 
 流程如下所示：1. 用户提交请求
 2. Agent 创建计划并在其状态中填充 `todos`
@@ -34,7 +34,7 @@ todo 的状态从 `"pending"` 到 `"in_progress"` 到 `"completed"`。的
 
 ## 设置`useStream`
 
-在代理上启用[⟦T35⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。
+在代理上启用[⟦T32⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -106,14 +106,14 @@ const agent = await createDeepAgent({
 });
 ```
 
-然后将 [⟦T36⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 指向该代理并
+然后将 [⟦T33⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 指向该代理并
 从`stream.values`读取`todos`。
 
 > [!注意]
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 const AGENT_URL = "http://localhost:2024";
@@ -134,82 +134,6 @@ export function TodoAgent() {
       ))}
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { computed } from "vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "deep_agent_todo_list",
-});
-
-const todos = computed(() => stream.values.value?.todos ?? []);
-</script>
-
-<template>
-  <div>
-    <TodoList :todos="todos" />
-    <Message
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :message="msg"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_todo_list",
-  });
-
-  const todos = $derived(stream.values?.todos ?? []);
-</script>
-
-<div>
-  <TodoList {todos} />
-  {#each stream.messages as msg (msg.id)}
-    <Message message={msg} />
-  {/each}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-todo-agent",
-  template: `
-    <div>
-      <app-todo-list [todos]="todos()" />
-      @for (msg of stream.messages(); track msg.id) {
-        <app-message [message]="msg" />
-      }
-    </div>
-  `,
-})
-export class TodoAgentComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_todo_list",
-  });
-
-  todos = computed(() => this.stream.values()?.todos ?? []);
 }
 ```
 

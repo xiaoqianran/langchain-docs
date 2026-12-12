@@ -2,7 +2,7 @@
 
 # Build a custom frontend for a Managed Agent
 
-Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDKs and the LangGraph SDK.
+Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDK and the LangGraph SDK.
 
 A custom frontend is any application you write that calls a deployment directly instead of reaching the agent through a [channel](/langsmith/python/managed-agents-channels) or [LangSmith Studio](/langsmith/python/managed-agents-local-development#start-local-studio). Use one when the agent belongs inside a product surface you control, such as a support console, an internal dashboard, or a customer-facing chat page.
 
@@ -18,7 +18,7 @@ Where your frontend code runs determines which [identity](/langsmith/python/mana
 
 | Frontend | Credential lives in | Identity mode |
 | - | - | - |
-| Browser application (React, Vue, Svelte, Angular) | The user's browser | [Supabase](/langsmith/python/managed-agents-identity#configure-identity-with-supabase) |
+| Browser application (such as a React app) | The user's browser | [Supabase](/langsmith/python/managed-agents-identity#configure-identity-with-supabase) |
 | Server route or proxy that forwards browser requests | Your server | [LangSmith API key](/langsmith/python/managed-agents-identity#configure-identity-with-a-langsmith-api-key) or [your own backend](/langsmith/python/managed-agents-identity#configure-identity-with-your-own-backend) |
 | Python application (Streamlit, Gradio, Dash) | Your server | LangSmith API key |
 | Local development with `mda dev` | No credential required | Any |
@@ -50,14 +50,11 @@ Clients address an agent named `research-assistant` as `assistantId: "research-a
 
 ## Build a web frontend
 
-The [LangChain frontend SDKs](/oss/python/langchain/frontend/overview) connect a browser application to an Agent Server deployment. `useStream` exposes messages, tool calls, interrupts, and thread state as reactive values:
+The [LangChain frontend SDK](/oss/python/langchain/frontend/overview) connects a React application to an Agent Server deployment. Install `@langchain/react`, whose `useStream` hook exposes messages, tool calls, interrupts, and thread state as reactive values:
 
-| Framework | Package | Entry point |
-| - | - | - |
-| React | `@langchain/react` | `useStream` |
-| Vue | `@langchain/vue` | `useStream` |
-| Svelte | `@langchain/svelte` | `useStream` |
-| Angular | `@langchain/angular` | `injectStream` |
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+npm install @langchain/react @langchain/core
+```
 
 A frontend is a web application, so these examples are TypeScript whether the agent is written in Python or TypeScript.
 

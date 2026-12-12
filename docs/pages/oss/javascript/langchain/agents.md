@@ -999,7 +999,7 @@ const result = await agent.invoke(
 `invoke` returns the final response at the end of a run. If an agent executes multiple tool calls, users often need progress updates before completion. Use streaming to surface intermediate messages and tool activity as they happen.
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   {
     messages: [
       {
@@ -1008,12 +1008,10 @@ const stream = await agent.streamEvents(
       },
     ],
   },
-  { version: "v3" },
-);
-
-for await (const snapshot of stream.values) {
-  // Each snapshot contains the full state at that point
-  const latestMessage = snapshot.messages.at(-1);
+  { streamMode: "values" },
+)) {
+  // Each chunk contains the full state at that point
+  const latestMessage = chunk.messages.at(-1);
   if (latestMessage?.content) {
     if (latestMessage.type === "human") {
       console.log(`User: ${latestMessage.content}`);

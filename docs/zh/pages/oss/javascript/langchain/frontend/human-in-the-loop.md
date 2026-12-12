@@ -25,10 +25,10 @@
 
 LangGraph 代理支持**中断**，代理在其中明确的暂停点
 将控制权交还给客户端。当代理遇到中断时：1. 代理停止执行并发出中断负载
-2. [⟦T16⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)钩子通过`stream.interrupt`表面中断
+2. [⟦T13⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)钩子通过`stream.interrupt`表面中断
 3. 您的 UI 呈现带有批准/拒绝/编辑选项的审核卡
 4. 用户做出决定
-5. 您的代码使用恢复命令调用 `stream.submit()`
+5. 你的代码调用`stream.respond()`做出决定
 6. 代理从上次中断的地方继续
 
 前端 SDK 将中断与线程状态的其余部分保持在一起，因此
@@ -38,17 +38,17 @@ LangGraph 代理支持**中断**，代理在其中明确的暂停点
 
 ## 设置`useStream`
 
-将 [⟦T20⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到您的人机交互代理。当图表达到
-中断时，挂钩会公开 `stream.interrupt` 上的待处理负载。渲染一个
+将 [⟦T17⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到您的人机交互代理。当图表达到
+中断，钩子公开`stream.interrupt`上的待处理负载。渲染一个
 设置该值后批准卡，然后恢复运行
-`stream.submit(null, { command: { resume: response } })` 用户之后
-批准、拒绝或编辑操作。
+`stream.respond(response)` 用户批准、拒绝或编辑后
+行动。
 
 > [!注意]
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 const AGENT_URL = "http://localhost:2024";
@@ -69,9 +69,7 @@ export function Chat() {
       {interrupt && (
         <ApprovalCard
           interrupt={interrupt}
-          onRespond={(response) =>
-            stream.submit(null, { command: { resume: response } })
-          }
+          onRespond={(response) => stream.respond(response)}
         />
       )}
     </div>
@@ -79,101 +77,9 @@ export function Chat() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "human_in_the_loop",
-});
-
-function handleRespond(response: HITLResponse) {
-  stream.submit(null, { command: { resume: response } });
-}
-</script>
-
-<template>
-  <div>
-    <Message
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :message="msg"
-    />
-    <ApprovalCard
-      v-if="stream.interrupt.value"
-      :interrupt="stream.interrupt.value"
-      @respond="handleRespond"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "human_in_the_loop",
-  });
-
-  function handleRespond(response: HITLResponse) {
-    stream.submit(null, { command: { resume: response } });
-  }
-</script>
-
-<div>
-  {#each stream.messages as msg (msg.id)}
-    <Message message={msg} />
-  {/each}
-
-  {#if stream.interrupt}
-    <ApprovalCard interrupt={stream.interrupt} onRespond={handleRespond} />
-  {/if}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import type { HITLResponse } from "langchain";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    @for (msg of stream.messages(); track msg.id) {
-      <app-message [message]="msg" />
-    }
-    @if (stream.interrupt()) {
-      <app-approval-card
-        [interrupt]="stream.interrupt()"
-        (respond)="handleRespond($event)"
-      />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "human_in_the_loop",
-  });
-
-  handleRespond(response: HITLResponse) {
-    this.stream.submit(null, { command: { resume: response } });
-  }
-}
-```
-
 ## 中断负载
 
-当代理暂停时，`stream.interrupt`包含一个[HITLRequest](https://reference.langchain.com/javascript/langchain/index/HITLRequest)，其中
+当代理暂停时，`stream.interrupt.value`包含一个[HITLRequest](https://reference.langchain.com/javascript/langchain/index/HITLRequest)，其中
 以下结构：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -213,7 +119,7 @@ const response: HITLResponse = {
   decisions: [{ type: "approve" }],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 ### 拒绝
@@ -230,7 +136,7 @@ const response: HITLResponse = {
   ],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 > [!注意]
@@ -263,7 +169,7 @@ const response: HITLResponse = {
   ],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 ### 回应用户为“询问用户”风格的工具提供直接回复。 `message` 成为工具结果，工具本身不被执行：
@@ -273,12 +179,12 @@ const response: HITLResponse = {
   decisions: [{ type: "respond", message: "Blue." }],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 > [!注意]
 >
-> 当该工具有意充当人工输入的占位符时，请使用 `respond`，例如提示代理从用户收集信息的 `ask_user` 工具。不要使用 `respond` 拒绝建议的操作，因为它会作为成功的工具结果返回到模型。
+> 当该工具有意充当人工输入的占位符时，请使用 `respond` 决策，例如，提示代理从用户收集信息的 `ask_user` 工具。不要使用 `respond` 决策来拒绝提议的操作，因为它会作为成功的工具结果返回到模型。
 
 ## 构建批准卡
 
@@ -291,7 +197,7 @@ async function approveAll() {
   const resume: HITLResponse = {
     decisions: actionRequests.map(() => ({ type: "approve" })),
   };
-  await stream.submit(null, { command: { resume } });
+  await stream.respond(resume);
 }
 
 async function rejectOne(index: number, message: string) {
@@ -302,7 +208,7 @@ async function rejectOne(index: number, message: string) {
         : { type: "reject", message: "Rejected along with other actions" },
     ),
   };
-  await stream.submit(null, { command: { resume } });
+  await stream.respond(resume);
 }
 
 async function editOne(index: number, editedArgs: Record<string, unknown>) {
@@ -317,21 +223,23 @@ async function editOne(index: number, editedArgs: Record<string, unknown>) {
         : { type: "approve" },
     ),
   };
-  await stream.submit(null, { command: { resume } });
+  await stream.respond(resume);
 }
 ```
 
 ## 恢复流程
 
-用户做出决定后，完整的周期如下所示：1.拨打`stream.submit(null, { command: { resume: hitlResponse } })`
-2. [⟦T44⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)钩子向LangGraph后端发送resume命令
+用户做出决定后，完整的周期如下所示：1.拨打`stream.respond(hitlResponse)`
+2. [⟦T41⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子将决策作为决策发送到 LangGraph 后端
+   恢复命令
 3. Agent收到`HITLResponse`并继续执行。每个条目在
    `decisions` 可能是以下之一：
    * `{ type: "approve" }`：代理继续执行动作
    * `{ type: "reject", message }`：工具不执行，代理收到拒绝消息后再决定下一步
    * `{ type: "edit", editedAction }`：代理使用编辑后的参数运行工具
    * `{ type: "respond", message }`：人的消息直接作为工具结果返回，而不执行工具
-4. 当代理恢复流式传输时，`interrupt` 属性重置为 `null`
+4. `stream.interrupt`接听后立即清除，如果接听则再次显示
+   恢复运行失败
 
 > [!提示]
 >
@@ -386,9 +294,15 @@ function MultiActionReview({
     </div>
   );
 }
-```
+````MultiActionReview` 应答一个列出多个操作的中断。当一个
+run 在同一检查点处的多个中断上暂停，例如并行
+批准，用 `stream.respondAll` 一次性回答它们，由中断键控
+身份证。用`respond`一一回答是行不通的：第一个答案
+开始跑步，其他人已经没有什么可继续的了。
 
-## 自定义中断形式[resume flow](#the-resume-flow) 使用 `humanInTheLoopMiddleware`，它用一个
+## 自定义中断形式
+
+[resume flow](#the-resume-flow) 使用 `humanInTheLoopMiddleware`，它用一个
 通用批准/拒绝/编辑/响应卡。有时单组
 按钮是不够的：预订航班、批准退款和查看订单
 每个社交帖子都需要一个*不同的*表单，有自己的字段、验证和
@@ -396,9 +310,7 @@ function MultiActionReview({
 有效负载描述了 UI 应呈现的确切形式。每个工具都可以表面
 完全不同的界面。
 
-### 描述中断负载中的形式
-
-`interrupt()` 接受任何 JSON 可序列化值，这允许您提供“卡片”
+### 描述中断负载中的形式`interrupt()` 接受任何 JSON 可序列化值，这允许您提供“卡片”
 前端知道如何呈现，例如表单类型、标题、上下文
 人类正在审查，而领域正在收集。 `interrupt()` 是通用的
 输入和返回类型 (`interrupt<I, R>(value: I): R`)，因此您可以同时输入
@@ -484,7 +396,9 @@ const bookFlight = tool(
 `"content-review"`)，这样前端就可以打开它并渲染匹配的内容
 形式。
 
-### 每个工具渲染不同的表单在客户端上，卡到达时为 `stream.interrupt.value`。导入
+### 每个工具渲染不同的表单
+
+在客户端上，卡到达时为 `stream.interrupt.value`。导入
 `InterruptCard` 和 `ReviewDecision` 来自代理模块的类型，因此形式
 并且有效负载保持同步，打开 `formType` 选择正确的形式，并且
 将 `fields` 输入到您的输入中：
@@ -522,7 +436,7 @@ function Chat() {
 中断清除，仅返回工具结果。这意味着一张丰富的评论卡
 会在运行中消失。要将其保留在屏幕上，请解决中断**并**提交
 携带卡在*相同*超级步骤中声明的消息，使用
-[⟦T70⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)的`respond`：
+[⟦T69⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)的`respond`：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessage } from "langchain";
@@ -539,13 +453,12 @@ function handleResolve(decision: ReviewDecision) {
   // LangGraph's `Command(resume, update)`: one checkpoint, no extra state write.
   stream.respond(decision, { update: { messages: [cardMessage] } });
 }
-```
-
-`respond(response, { update })` **乐观地**应用`update`：
-一旦恢复运行与以下内容相呼应，卡片会立即绘制并通过 ID 进行协调
-回复同样的消息。后端永远不会重新发出该卡，因此它会保持渲染状态
-当（可能很慢）工具运行时不会出现闪烁。渲染已解决的
-通过读回卡上的消息：
+````respond(response, { update })` 在与 `update` 相同的步骤中应用
+答案，就像 LangGraph 的 `Command(update=...)` 所做的那样，所以一个检查点同时包含两者
+没有单独的状态写入。应答的中断立即隐藏，卡
+消息以恢复运行流的第一个状态到达，之前
+（可能很慢）工具运行。通过读回来渲染已解析的卡片
+消息：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {stream.messages.map((msg) => {
@@ -561,9 +474,9 @@ function handleResolve(decision: ReviewDecision) {
 > 并且对于读取线程和人类决策的每个组件都是可见的
 > 成为持久记录的一部分，而不仅仅是短暂的 UI 状态。
 
-## 最佳实践实施 HITL 工作流程时请记住这些准则：
+## 最佳实践
 
-* **显示清晰的上下文**。始终显示客服人员想要做什么以及
+实施 HITL 工作流程时请记住这些准则：* **显示清晰的上下文**。始终显示客服人员想要做什么以及
   *为什么*。包括操作描述和完整参数。
 * **使批准成为最简单的路径**。如果该操作看起来正确，则批准
   应该是单击一下。保留多步骤流程以供拒绝/编辑。

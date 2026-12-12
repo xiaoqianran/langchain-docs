@@ -273,7 +273,7 @@ var agent = createAgent({
 
 ### 结构化输出
 
-使用 `response_format=` 从代理返回经过验证的模式。有关策略和示例，请参阅[Structured output](/oss/javascript/langchain/structured-output)。
+使用 `response_format=` 从代理返回经过验证的架构。有关策略和示例，请参阅[Structured output](/oss/javascript/langchain/structured-output)。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const Answer = z.object({ summary: z.string(), confidence: z.number() });
@@ -995,7 +995,7 @@ const result = await agent.invoke(
 `invoke` 返回运行结束时的最终响应。如果代理执行多个工具调用，用户通常需要在完成之前更新进度。使用流式传输来显示发生的中间消息和工具活动。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   {
     messages: [
       {
@@ -1004,12 +1004,10 @@ const stream = await agent.streamEvents(
       },
     ],
   },
-  { version: "v3" },
-);
-
-for await (const snapshot of stream.values) {
-  // Each snapshot contains the full state at that point
-  const latestMessage = snapshot.messages.at(-1);
+  { streamMode: "values" },
+)) {
+  // Each chunk contains the full state at that point
+  const latestMessage = chunk.messages.at(-1);
   if (latestMessage?.content) {
     if (latestMessage.type === "human") {
       console.log(`User: ${latestMessage.content}`);
@@ -1663,7 +1661,7 @@ var agent = createAgent({
 
 ### 命名您的代理人
 
-可以选择使用代理的标识符。当将代理作为子图嵌入到 [multi-agent](/oss/javascript/langchain/multi-agent) 系统中时，这特别有用。
+可以选择使用代理的标识符。当将代理作为子图嵌入到[multi-agent](/oss/javascript/langchain/multi-agent)系统中时，这特别有用。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 var agent = createAgent({

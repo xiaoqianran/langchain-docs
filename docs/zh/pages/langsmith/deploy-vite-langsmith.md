@@ -12,6 +12,10 @@
 
 来源：部署手册中的[⟦T17⟧](https://github.com/langchain-ai/deployment-cookbook/tree/main/js-langsmith)。
 
+> [!注意]
+>
+> 基于已停用的 Next.js、SvelteKit、Nuxt、Cloudflare Workers 和 Deno Deploy 指南的应用程序将继续使用它们已使用的软件包版本。这些应用程序托管 [event streaming protocol](/langsmith/event-streaming)，但已弃用，未来版本将删除它。在 `@langchain/react` 2.0 中，自定义后端通过 [custom transport](https://github.com/langchain-ai/langgraphjs/blob/main/libs/sdk-react/docs/custom-transport.md) 插入。
+
 ## 您正在部署什么
 
 **代理服务器** 在 LangSmith 的托管基础设施上运行 LangGraph 图。在这个例子中：
@@ -19,9 +23,7 @@
 * `agent/` 包含深层代理图、子代理、中间件和工具。
 * `langgraph.json` 告诉 LangGraph CLI 要提供和部署哪个图。
 * `src/` 包含 React 聊天 UI。
-* UI 通过 LangGraph SDK 和 `@langchain/react` 与代理服务器 API 进行通信。
-
-部署的代理是一个具有两个子代理的协调器：
+* UI 通过 LangGraph SDK 和 `@langchain/react` 与代理服务器 API 进行通信。部署的代理是一个具有两个子代理的协调器：
 
 * `researcher` 使用本地`search_web` 工具。
 * `math-whiz` 使用本地`calculator` 工具。
@@ -38,7 +40,9 @@ flowchart LR
   classDef output fill:#EBD0F0,stroke:#885270,stroke-width:2px,color:#441E33
   class A,C process
   class B output
-```在本地开发过程中，`pnpm run dev`同时启动LangGraph开发服务器和Vite应用程序。在生产环境中，LangSmith 托管代理，静态主机服务于 Vite 构建的 UI。
+```
+
+在本地开发过程中，`pnpm run dev`同时启动LangGraph开发服务器和Vite应用程序。在生产环境中，LangSmith 托管代理，静态主机服务于 Vite 构建的 UI。
 
 ### 先决条件
 
@@ -105,15 +109,15 @@ LANGSMITH_API_KEY=<your LangSmith API key>
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 LANGSMITH_DEPLOYMENT_NAME=deployment-cookbook-agent
-```
-
-如果未设置 `LANGSMITH_DEPLOYMENT_NAME`，则部署名称默认为目录名称。
+```如果未设置 `LANGSMITH_DEPLOYMENT_NAME`，则部署名称默认为目录名称。
 
 **2.将代理部署到LangSmith**
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 pnpm run deploy
-```这运行`langgraphjs deploy`。 CLI 使用 `langgraph.json` 部署来自 `agent/index.ts` 的 `agent` 图。
+```
+
+这运行`langgraphjs deploy`。 CLI 使用 `langgraph.json` 部署来自 `agent/index.ts` 的 `agent` 图。
 
 **3.复制部署 API URL**
 
@@ -151,9 +155,9 @@ pnpm run dev
 >
 > **1。导入存储库**
 >
-> 单击下面的 **使用 Vercel 部署**，或手动导入 [⟦T46⟧](https://github.com/langchain-ai/deployment-cookbook)。
+> 单击下面的 **使用 Vercel 部署**，或手动导入 [⟦T47⟧](https://github.com/langchain-ai/deployment-cookbook)。
 >
-> [⟦T93⟧](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flangchain-ai%2Fdeployment-cookbook\&root-directory=js-langsmith\&env=VITE_AGENT_API_URL,LANGSMITH_API_KEY\&envDescription=LangSmith%20deployment%20URL%20and%20API%20key)
+> [⟦T94⟧](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flangchain-ai%2Fdeployment-cookbook\&root-directory=js-langsmith\&env=VITE_AGENT_API_URL,LANGSMITH_API_KEY\&envDescription=LangSmith%20deployment%20URL%20and%20API%20key)
 >
 > **2。配置项目**
 >
@@ -167,13 +171,13 @@ pnpm run dev
 >
 > **1。导入存储库**
 >
-> 单击下面的 **部署到 Netlify**，或手动导入 [⟦T51⟧](https://github.com/langchain-ai/deployment-cookbook)。
+> 单击下面的 **部署到 Netlify**，或手动导入 [⟦T52⟧](https://github.com/langchain-ai/deployment-cookbook)。
 >
-> [⟦T94⟧](https://app.netlify.com/start/deploy?repository=https://github.com/langchain-ai/deployment-cookbook\&base=js-langsmith)
+> [⟦T95⟧](https://app.netlify.com/start/deploy?repository=https://github.com/langchain-ai/deployment-cookbook\&base=js-langsmith)
 >
 > **2。配置项目**
 >
-> 将 **基目录** 设置为 `js-langsmith`。使用默认构建命令（`pnpm build`或`npm run build`）并发布目录`dist/`。
+> 将**基目录**设置为`js-langsmith`。使用默认构建命令（`pnpm build`或`npm run build`）并发布目录`dist/`。
 >
 > **3。设置环境变量**
 >
@@ -184,7 +188,7 @@ pnpm run dev
 >
 > **1。连接存储库**
 >
-> 在 [Cloudflare dashboard](https://dash.cloudflare.com/) 中，从 [⟦T58⟧](https://github.com/langchain-ai/deployment-cookbook) 创建 **Workers & Pages** 项目。
+> 在 [Cloudflare dashboard](https://dash.cloudflare.com/) 中，从 [⟦T59⟧](https://github.com/langchain-ai/deployment-cookbook) 创建 **Workers & Pages** 项目。
 >
 > **2。配置构建**
 >
@@ -246,7 +250,7 @@ pnpm run dev
 > * `client.threads.create()` 和 `client.threads.delete()` 用于对话管理。
 > * `StreamProvider` 与 `assistantId: "agent"` 用于流式聊天。
 >
-> 请参阅[Agent Server API reference](/langsmith/server-api-ref)了解底层线程和流API。
+> 请参阅 [Agent Server API reference](/langsmith/server-api-ref) 了解底层线程和流 API。
 
 > [手风琴] 本地命令
 >
@@ -272,7 +276,7 @@ pnpm run dev
 >
 > 当 `js-langsmith/agent/` 下的文件或共享配置文件发生更改时，代理会通过 GitHub Actions 进行部署：
 >
-> * 工作流程：[⟦T89⟧](https://github.com/langchain-ai/deployment-cookbook/blob/main/.github/workflows/deploy-agent.yml)
+> * 工作流程：[⟦T90⟧](https://github.com/langchain-ai/deployment-cookbook/blob/main/.github/workflows/deploy-agent.yml)
 > * 动作：`langgraphjs deploy` 至 LangSmith。
 > * 所需秘密：`LANGSMITH_API_KEY`。
 > * 可选变量：`LANGSMITH_DEPLOYMENT_NAME`。
@@ -281,7 +285,6 @@ pnpm run dev
 
 ## 另请参阅
 
-* [Frameworks and platforms overview](/langsmith/deploy-frameworks-and-platforms)
 * [Deploy agents](/langsmith/deploy-overview)
 * [LangGraph CLI](/langsmith/cli)
 * [Deep Agents going to production](/oss/python/deepagents/going-to-production)

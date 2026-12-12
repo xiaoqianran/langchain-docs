@@ -16,7 +16,7 @@
 
 > [!提示]
 >
-> 背景工程新手？请参阅 [conceptual overview](/oss/javascript/concepts/context) 了解不同类型的上下文以及何时使用它们。
+> 背景工程新手？请参阅[conceptual overview](/oss/javascript/concepts/context)了解不同类型的上下文以及何时使用它们。
 
 ## 上下文类型|上下文类型 |你控制什么 |范围 |
 | - | - | - |
@@ -118,7 +118,7 @@ const agent = await createDeepAgent({
 });
 ```
 
-`systemPrompt` 参数是静态的，这意味着每次调用它都不会改变。
+`systemPrompt` 参数是静态的，这意味着它在每次调用时都不会改变。
 对于某些用例，您可能需要动态提示：例如，告诉模型“您具有管理员访问权限”与“您具有只读访问权限”，或者注入用户首选项，例如来自 [long-term memory](#long-term-memory) 的“用户更喜欢简洁的响应”。
 如果您的提示取决于上下文或 `runtime.store`，请使用 `dynamicSystemPromptMiddleware` 构建上下文感知指令。
 您的中间件可以读取`request.runtime.context`和`request.runtime.store`。
@@ -128,9 +128,9 @@ const agent = await createDeepAgent({
 
 > [!提示]
 >
-> 要调整特定提供商或模型的组装系统提示符，请使用 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles)：`base_system_prompt` 完全替换基本提示符，并附加 `system_prompt_suffix`。
+> 要调整特定提供商或模型的组装系统提示符，请使用 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles)： `base_system_prompt` 完全替换基本提示符，并附加 `system_prompt_suffix`。
 
-＃＃＃ 记忆内存文件 ([⟦T51⟧](https://agents.md/)) 提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
+＃＃＃ 记忆内存文件 ([⟦T50⟧](https://agents.md/)) 提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -201,7 +201,7 @@ const agent = await createDeepAgent({
 
 ### 技能
 
-技能提供**按需**功能。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
+技能提供**按需**能力。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -622,7 +622,7 @@ const agent = createDeepAgent({
 >
 > Delta 消息存储需要`deepagents>=1.17.0`。
 
-`createDeepAgent` 用 `deepAgentStateSchema()` 包装`stateSchema`（或默认值），这会应用 `MessagesDeltaValue` 和 `snapshotFrequency: 50`。自定义 `stateSchema` 保留此增量通道，除非它声明 `messages` 本身。
+`createDeepAgent` 用 `deepAgentStateSchema()` 包装您的 `stateSchema`（或默认值），这会应用 `MessagesDeltaValue` 和 `snapshotFrequency: 50`。自定义 `stateSchema` 保留此增量通道，除非它声明 `messages` 本身。
 
 现有线程继续原地不动。删除 ID 不在状态中的消息将被忽略，而不是抛出。
 
@@ -677,7 +677,7 @@ const agent = createDeepAgent({
 >
 > 当前的汇总行为（通过`wrapModelCall`进行模型内汇总、准确的令牌计数和自动`ContextOverflowError`回退）需要`deepagents>=1.6.0`。
 
-每个 `create_deep_agent` 调用都会在 [bare stack](/oss/javascript/deepagents/customization#bare-stack) 中包含 [⟦T119⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
+每个 `create_deep_agent` 调用都会在 [bare stack](/oss/javascript/deepagents/customization#bare-stack) 中包含 [⟦T118⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
 
 这个过程有两个组成部分：
 
@@ -698,29 +698,16 @@ const agent = createDeepAgent({
 
 > [!提示]
 >
-> 来自代理的[Streaming tokens](/oss/javascript/deepagents/streaming#llm-tokens)通常会包含汇总步骤生成的令牌。您可以使用相关元数据过滤掉这些令牌：
->
-> ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> for await (const [message, metadata] of await agent.stream(
->   { messages: [...] },
->   { streamMode: "messages" },
-> )) {
->   if (metadata?.lcSource === "summarization") {  // [!code highlight]
->     continue;
->   } else {
->     ...
->   }
-> }
-> ```
+> 对于`deepagents>=1.17.1`，汇总步骤的标记不会出现在[⟦T124⟧ stream](/oss/javascript/deepagents/streaming#llm-tokens) 中。
 
 ## 使用子代理进行上下文隔离
 
 子代理解决了**上下文膨胀问题**。当主代理使用具有大量输出的工具（网络搜索、文件读取、数据库查询）时，上下文窗口很快就会填满。子代理隔离了这项工作——主代理仅接收最终结果，而不是产生该结果的数十个工具调用。您还可以独立于主代理配置每个子代理（例如，模型、工具、系统提示和技能）。
 
 **它是如何工作的：*** 主代理有一个`task`工具来委派工作
-* 子代理以其自己的新上下文运行
+* 子代理以自己的新上下文运行
 * 子代理自主执行直至完成
-* 子代理向主代理返回一份最终报告
+* 子代理返回一份最终报告给主代理
 * 主要代理的上下文保持干净
 
 **最佳实践：**
@@ -753,7 +740,7 @@ const agent = createDeepAgent({
 深度代理可以使用长期记忆来存储用户偏好、积累的知识、研究进展或任何应在单个会话之后持续存在的信息。
 
 要使用长期内存，您必须使用 `CompositeBackend` 将特定路径（通常为 `/memories/`）路由到 LangGraph 存储，从而提供持久的跨线程持久性。
-`CompositeBackend` 是一种混合存储系统，其中一些文件无限期地保留，而其他文件则保留在单个线程范围内。
+`CompositeBackend` 是一种混合存储系统，其中一些文件无限期地保留，而其他文件则保持在单个线程范围内。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -906,7 +893,7 @@ const agent = await createDeepAgent({
 >
 > 为此示例打开公共 LangSmith 运行。您不需要使用文件预先填充 `/memories/`。
 您提供后端配置、存储和系统提示指令，告诉代理“保存什么”和“在哪里”。
-例如，您可以提示代理将首选项存储在`/memories/preferences.txt`中。
+例如，您可以提示客服人员将首选项存储在`/memories/preferences.txt`中。
 该路径开始为空，当用户共享值得记住的信息时，代理会使用其文件系统工具（`write_file`、`edit_file`）按需创建文件。
 
 要预先播种内存，请在 LangSmith 上部署时使用 [Store API](/langsmith/custom-store)。
@@ -915,8 +902,8 @@ const agent = await createDeepAgent({
 ## 最佳实践1. **从正确的输入上下文开始**：为始终相关的约定保持最小的内存；使用专注技能来实现特定任务的能力。
 2. **利用子代理完成繁重的工作**：委派多步骤、输出繁重的任务，以保持主代理的上下文干净。
 3. **在配置中调整子代理输出**：如果您在调试时注意到子代理生成长输出，您可以向子代理的 `system_prompt` 添加指导以创建摘要和综合结果。
-4. **使用文件系统**：将大量输出保留到文件中（例如子代理写入或[automatic offloading](#offloading)），以便活动上下文保持较小；当模型需要细节时，可以使用`read_file`和`grep`拉取片段。
-5. **记录长期记忆结构**：告诉代理`/memories/`里有什么以及如何使用它。
+4. **使用文件系统**：将大量输出持久保存到文件中（例如子代理写入或[automatic offloading](#offloading)），以便活动上下文保持较小；当模型需要细节时，可以使用`read_file`和`grep`拉取片段。
+5. **记录长期记忆结构**：告诉代理`/memories/`中有什么以及如何使用它。
 6. **传递工具的运行时上下文**：使用 `context` 来获取用户元数据、API 密钥和工具所需的其他静态配置。
 
 ## 相关资源* [Harness](/oss/javascript/deepagents/overview)：上下文管理概述、卸载、

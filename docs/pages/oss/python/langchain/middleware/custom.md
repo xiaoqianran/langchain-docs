@@ -366,11 +366,10 @@ agent = create_agent(
 
 More powerful for complex middleware with multiple hooks or configuration. Use classes when you need to define both sync and async implementations for the same hook, or when you want to combine multiple hooks in a single middleware.
 
-An `AgentMiddleware` subclass can declare three class attributes that the agent factory picks up at compile time:
+An `AgentMiddleware` subclass can declare two class attributes that the agent factory picks up at compile time:
 
 * `state_schema` — extend the agent state with custom fields. See [Custom state schema](#custom-state-schema).
 * `tools` — register additional tools that ship with the middleware (e.g., `write_todos` on the to-do list middleware).
-* `transformers` — register scope-aware stream transformer factories. See [Custom stream transformers](#custom-stream-transformers).
 
 **Example:**
 
@@ -517,36 +516,6 @@ If your middleware needs to track state across hooks, middleware can extend the 
 >     "user_id": "user-123",
 > })
 > ```
-
-## Custom stream transformers
-
-> [!NOTE]
->
-> Middleware-registered transformers require `langchain>=1.3.2`.
-
-Middleware can register stream transformer factories that project events from the live agent stream onto typed extension channels. This is useful for surfacing counters, side-channel artifacts, partial outputs, or wire-level redaction without coupling to the framework's built-in projections.
-
-At compile time, middleware-registered factories merge with anything the caller passes directly to the agent factory. The [final ordering rules](/oss/python/langchain/event-streaming#register-transformers-on-middleware) keep the built-in `ToolCallTransformer` in front and let caller-supplied entries land last.
-
-Set the `transformers` class attribute to a tuple of factory callables. Each factory has the shape `Callable[[tuple[str, ...]], StreamTransformer]` and is invoked as `factory(scope)`, where `scope` is the mini-mux scope tuple (`()` for the root, non-empty for subgraphs); returning a fresh transformer per call keeps each subgraph isolated.
-
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langchain.agents import create_agent
-from langchain.agents.middleware import AgentMiddleware
-
-
-class ToolActivityMiddleware(AgentMiddleware):
-    transformers = (ToolActivityTransformer,)
-
-
-agent = create_agent(
-    model="gpt-5-nano",
-    tools=[...],
-    middleware=[ToolActivityMiddleware()],
-)
-```
-
-See [Register transformers on middleware](/oss/python/langchain/event-streaming#register-transformers-on-middleware) for the full ordering rules and the PII redaction example.
 
 ## Execution order
 

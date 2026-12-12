@@ -365,7 +365,7 @@ For sandbox setup, providers, and file transfer APIs, see [Sandboxes](/oss/pytho
 
 ### Streaming
 
-[Event streaming](/oss/python/deepagents/event-streaming) exposes agent runs as typed projections for messages, tool calls, values, and output. Deep Agents add `stream.subagents` so each delegated task gets its own handle with independent message, tool-call, and nested subagent streams.
+[Streaming](/oss/python/deepagents/streaming) surfaces agent runs as they happen: state updates after each step, LLM tokens, and custom events. With subgraph streaming turned on, each event also carries a namespace that tells you whether the main agent or a delegated subagent produced it.
 
 ## Context management
 
@@ -415,7 +415,9 @@ For configuration details, see [Context engineering](/oss/python/deepagents/cont
 
 For Anthropic and Amazon Bedrock models, `create_deep_agent` automatically applies prompt caching to static sections of the system prompt—the base agent instructions, memory, and skill content that repeat on every turn. This avoids reprocessing the same tokens across calls, reducing both latency and cost on long-running agents.
 
-Prompt caching is enabled by default when using an Anthropic model, or a Bedrock model (Claude or Nova). No configuration is required.
+Prompt caching is enabled by default when the model is a `ChatAnthropic` instance, such as one created from an `anthropic:` model string, or a Bedrock model (Claude or Nova). No configuration is required.
+
+A `langsmith:anthropic/...` model string for [LLM Gateway](/langsmith/llm-gateway) creates a `ChatOpenAI` instance, so this caching does not apply. To keep it, use an `anthropic:` model string with the gateway's [`LANGSMITH_GATEWAY` environment variable](/langsmith/llm-gateway-direct-model-access#configure-langchain-and-deep-agents). For other options, see [Use prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching).
 
 For other providers, see [Middleware integrations](/oss/python/integrations/middleware) for available provider-specific caching middleware.
 

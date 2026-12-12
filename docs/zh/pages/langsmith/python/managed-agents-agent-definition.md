@@ -10,7 +10,7 @@
 
 > [!注意]
 >
-> LangSmith 托管代理位于 [beta](/langsmith/release-stages)、[LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
+> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 
 代理条目位于项目根目录：
 
@@ -71,7 +71,7 @@ agent = define_deep_agent(
 
 通过项目文件而不是代理定义来配置系统提示、技能、内存、沙箱、身份、通道和计划。参见[Project structure](/langsmith/python/managed-agents-project-structure)。要为每次运行选择系统提示、技能、MCP 服务器、内存或沙箱，请参阅[Select configuration per run](#select-configuration-per-run)。
 
-`define_deep_agent` 不编译代理。它返回一个定义，托管运行时在部署时使用 [create_deep_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 对其进行编译。下面的参数是 [create_deep_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 表面，不包含运行时拥有的参数。参见[Relationship to Deep Agents](/langsmith/python/managed-agents-overview#relationship-to-deep-agents)。
+`define_deep_agent` 不编译代理。它返回一个定义，托管运行时在部署时使用 [create_deep_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 对其进行编译。下面的参数是[create_deep_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent)表面，不包含运行时拥有的参数。参见[Relationship to Deep Agents](/langsmith/python/managed-agents-overview#relationship-to-deep-agents)。
 
 ＃＃ 参数|参数|它有什么作用 |
 | - | - |
@@ -106,7 +106,7 @@ agent = define_deep_agent(
 )
 ```
 
-通过此路由，代理的文件工具在商店后端中将 `/documents/a.md` 读取并写入为 `/a.md`。
+通过此路由，代理的文件工具在商店后端中将 `/documents/a.md` 读写为 `/a.md`。
 
 * 每个前缀必须是以`/`开头和结尾的绝对目录，例如`"/documents/"`。
 * 前缀不能与 LangSmith 托管代理安装自身的路径重叠：`/instructions.md`、`/skills/` 和 `/memories/`。
@@ -207,14 +207,14 @@ def agent(runtime: ManagedServerRuntime[AppContext]):
 
 ### 保持工厂可重复
 
-LangSmith 托管代理在每次运行开始时调用工厂，并在运行恢复或重试时再次调用工厂。代理服务器还调用它来读取架构和状态。请遵循以下规则：
+LangSmith 托管代理会在每次运行开始时调用工厂，并在运行恢复或重试时再次调用工厂。代理服务器还调用它来读取架构和状态。请遵循以下规则：
 
 * **无副作用**：为相同的上下文返回相同的定义。不要创建记录、调用外部 API 或更改工厂中的共享状态。
 * **稳定中断**：保留可以在每个配置中中断运行的中间件。当运行恢复时，引发中断的中间件必须仍然存在。
 * **内联名称**：将 `name` 设置为内联字符串。 `mda build` 无需调用工厂即可读取它，并将其用作图 ID 和默认部署名称。
 * **模型依赖项**：为工厂可以返回的每个模型安装集成包。构建不会检测到它们。
 
-要更改运行中模型调用之间的行为，请使用[custom middleware](/langsmith/python/managed-agents-middleware)。### 缓存编译图
+要更改运行中模型调用之间的行为，请使用 [custom middleware](/langsmith/python/managed-agents-middleware)。### 缓存编译图
 
 `cached_agent` 保留工厂编译的图表，并在以后使用相同参数的运行中重用它。如果没有它，工厂会在每次运行时编译一个新图，并且每次运行都会等待该编译。
 
@@ -266,10 +266,10 @@ agent = define_deep_agent(
 
 网关按型号 ID 路由每个请求。 `moonshotai/kimi-k3` 是LangChain 托管模型，因此它不需要提供者密钥并利用 [Gateway Credits](/langsmith/llm-gateway-credits)。以您的工作区已配置的提供商开头的模型 ID（例如 `anthropic/claude-opus-5`）使用该 [provider secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 并向您自己的提供商帐户计费。
 
-欲了解更多信息，请参阅[LLM Gateway](/langsmith/llm-gateway)。要搭建一个从一开始就使用 Gateway 的项目，请在初始化时传递 `--gateway`：
+有关更多信息，请参阅[LLM Gateway](/langsmith/llm-gateway)。要构建从一开始就使用 Gateway 的项目，请传递带有 `--model` 的 `langsmith:` 模型：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-mda init my-agent --gateway
+mda init my-agent --model langsmith:moonshotai/kimi-k3
 ```
 
 ***

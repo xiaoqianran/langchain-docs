@@ -154,7 +154,13 @@ async def divide_by_zero(server) -> dict:
     return result
 ```
 
-A server-reported error reaches the model as a failed tool message, but a transport or session failure raises instead.
+> [!NOTE]
+>
+> Timeout and transport error recovery require `langchain[mcp]>=1.5.3`.
+
+When `MCPAdapter` creates the FastMCP client, it sets a timeout of 300 seconds per request. This applies to tool discovery as well as tool calls. If you pass an existing FastMCP client, the adapter keeps its timeout settings. To allow longer requests, configure `timeout` on your client before passing it to `MCPAdapter`.
+
+During tool calls, the adapter returns timeouts, dropped connections, and most JSON-RPC errors as `ToolMessage` objects with `status="error"`. The model can decide whether to retry or continue without the tool. A timed-out call may still be running on the server, so retrying can repeat its work.
 
 ## Tool metadata
 

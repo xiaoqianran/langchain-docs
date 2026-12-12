@@ -28,7 +28,7 @@ yields control back to the client. When the agent hits an interrupt:
 2. The [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) hook surfaces the interrupt via `stream.interrupt`
 3. Your UI renders a review card with approve/reject/edit options
 4. The user makes a decision
-5. Your code calls `stream.submit()` with a resume command
+5. Your code calls `stream.respond()` with the decision
 6. The agent picks up where it left off
 
 The frontend SDK keeps the interrupt alongside the rest of the thread state, so
@@ -41,14 +41,14 @@ action until the decision is made.
 Connect [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) to your human-in-the-loop agent. When the graph hits an
 interrupt, the hook exposes the pending payload on `stream.interrupt`. Render an
 approval card while that value is set, then resume the run with
-`stream.submit(null, { command: { resume: response } })` after the user
-approves, rejects, or edits the action.
+`stream.respond(response)` after the user approves, rejects, or edits the
+action.
 
 > [!NOTE]
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](/oss/python/langchain/frontend/overview#type-inference) or [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) backends.
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 const AGENT_URL = "http://localhost:2024";
@@ -69,9 +69,7 @@ export function Chat() {
       {interrupt && (
         <ApprovalCard
           interrupt={interrupt}
-          onRespond={(response) =>
-            stream.submit(null, { command: { resume: response } })
-          }
+          onRespond={(response) => stream.respond(response)}
         />
       )}
     </div>
@@ -79,102 +77,10 @@ export function Chat() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "human_in_the_loop",
-});
-
-function handleRespond(response: HITLResponse) {
-  stream.submit(null, { command: { resume: response } });
-}
-</script>
-
-<template>
-  <div>
-    <Message
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :message="msg"
-    />
-    <ApprovalCard
-      v-if="stream.interrupt.value"
-      :interrupt="stream.interrupt.value"
-      @respond="handleRespond"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "human_in_the_loop",
-  });
-
-  function handleRespond(response: HITLResponse) {
-    stream.submit(null, { command: { resume: response } });
-  }
-</script>
-
-<div>
-  {#each stream.messages as msg (msg.id)}
-    <Message message={msg} />
-  {/each}
-
-  {#if stream.interrupt}
-    <ApprovalCard interrupt={stream.interrupt} onRespond={handleRespond} />
-  {/if}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import type { HITLResponse } from "langchain";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    @for (msg of stream.messages(); track msg.id) {
-      <app-message [message]="msg" />
-    }
-    @if (stream.interrupt()) {
-      <app-approval-card
-        [interrupt]="stream.interrupt()"
-        (respond)="handleRespond($event)"
-      />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "human_in_the_loop",
-  });
-
-  handleRespond(response: HITLResponse) {
-    this.stream.submit(null, { command: { resume: response } });
-  }
-}
-```
-
 ## The interrupt payload
 
-When the agent pauses, `stream.interrupt` contains a [HITLRequest](https://reference.langchain.com/javascript/langchain/index/HITLRequest) with the
-following structure:
+When the agent pauses, `stream.interrupt.value` contains a [HITLRequest](https://reference.langchain.com/javascript/langchain/index/HITLRequest) with
+the following structure:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 interface HITLRequest {
@@ -215,7 +121,7 @@ const response: HITLResponse = {
   decisions: [{ type: "approve" }],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 ### Reject
@@ -232,7 +138,7 @@ const response: HITLResponse = {
   ],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 > [!NOTE]
@@ -265,7 +171,7 @@ const response: HITLResponse = {
   ],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 ### Respond
@@ -277,12 +183,12 @@ const response: HITLResponse = {
   decisions: [{ type: "respond", message: "Blue." }],
 };
 
-stream.submit(null, { command: { resume: response } });
+stream.respond(response);
 ```
 
 > [!NOTE]
 >
-> Use `respond` when the tool is intentionally a placeholder for human input, for example, an `ask_user` tool that prompts the agent to collect information from the user. Do not use `respond` to deny a proposed action, because it is returned to the model as a successful tool result.
+> Use a `respond` decision when the tool is intentionally a placeholder for human input, for example, an `ask_user` tool that prompts the agent to collect information from the user. Do not use a `respond` decision to deny a proposed action, because it is returned to the model as a successful tool result.
 
 ## Building the ApprovalCard
 
@@ -295,7 +201,7 @@ async function approveAll() {
   const resume: HITLResponse = {
     decisions: actionRequests.map(() => ({ type: "approve" })),
   };
-  await stream.submit(null, { command: { resume } });
+  await stream.respond(resume);
 }
 
 async function rejectOne(index: number, message: string) {
@@ -306,7 +212,7 @@ async function rejectOne(index: number, message: string) {
         : { type: "reject", message: "Rejected along with other actions" },
     ),
   };
-  await stream.submit(null, { command: { resume } });
+  await stream.respond(resume);
 }
 
 async function editOne(index: number, editedArgs: Record<string, unknown>) {
@@ -321,7 +227,7 @@ async function editOne(index: number, editedArgs: Record<string, unknown>) {
         : { type: "approve" },
     ),
   };
-  await stream.submit(null, { command: { resume } });
+  await stream.respond(resume);
 }
 ```
 
@@ -329,15 +235,17 @@ async function editOne(index: number, editedArgs: Record<string, unknown>) {
 
 After the user makes a decision, the full cycle looks like this:
 
-1. Call `stream.submit(null, { command: { resume: hitlResponse } })`
-2. The [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) hook sends the resume command to the LangGraph backend
+1. Call `stream.respond(hitlResponse)`
+2. The [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) hook sends the decision to the LangGraph backend as a
+   resume command
 3. The agent receives the `HITLResponse` and continues execution. Each entry in
    `decisions` may be one of:
    * `{ type: "approve" }`: The agent continues executing the action
    * `{ type: "reject", message }`: The tool is not executed, and the agent receives the rejection message before deciding its next step
    * `{ type: "edit", editedAction }`: The agent runs the tool with edited arguments
    * `{ type: "respond", message }`: The human's message is returned directly as the tool result without executing the tool
-4. The `interrupt` property resets to `null` as the agent resumes streaming
+4. `stream.interrupt` clears as soon as you answer, and shows again if the
+   resumed run fails
 
 > [!TIP]
 >
@@ -393,6 +301,12 @@ function MultiActionReview({
   );
 }
 ```
+
+`MultiActionReview` answers one interrupt that lists several actions. When a
+run pauses on several interrupts at the same checkpoint, such as parallel
+approvals, answer them in one run with `stream.respondAll`, keyed by interrupt
+ID. Answering them one by one with `respond` does not work: the first answer
+starts a run, and the others have nothing left to resume.
 
 ## Custom interrupt forms
 
@@ -551,11 +465,12 @@ function handleResolve(decision: ReviewDecision) {
 }
 ```
 
-`respond(response, { update })` applies the `update` **optimistically**: the
-card paints immediately and is reconciled by ID once the resumed run echoes the
-same message back. The backend never re-emits the card, so it stays rendered
-without a flicker while the (potentially slow) tool runs. Render the resolved
-card by reading it back off the message:
+`respond(response, { update })` applies the `update` in the same step as the
+answer, as LangGraph's `Command(update=...)` does, so one checkpoint holds both
+with no separate state write. The answered interrupt hides at once, and the card
+message arrives with the first state the resumed run streams, before the
+(potentially slow) tool runs. Render the resolved card by reading it back off
+the message:
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {stream.messages.map((msg) => {

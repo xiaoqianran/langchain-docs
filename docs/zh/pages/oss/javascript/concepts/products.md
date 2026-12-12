@@ -113,14 +113,14 @@ Deep Agents 专为需要规划和分解的复杂、多步骤任务而设计。
 
 虽然您可以使用 LangChain、LangGraph 和 Deep Agents 完成类似的任务，但集成它们的级别有所不同：
 
-|特色 | LangGraph | LangChain | Deep Agents |
+|特色| LangGraph | LangChain | Deep Agents |
 | - | - | - | - |
 |短期记忆 | [Short-term memory](/oss/javascript/langgraph/add-memory#add-short-term-memory) | [Short-term memory](/oss/javascript/langchain/short-term-memory) | [⟦T0⟧](/oss/javascript/deepagents/backends#statebackend) |
 |长期记忆 | [Long-term memory](/oss/javascript/langgraph/add-memory#add-long-term-memory) | [Long-term memory](/oss/javascript/langchain/long-term-memory) | [Long-term memory](/oss/javascript/deepagents/memory) |
 |技能 | - | [Multi-agent skills](/oss/javascript/langchain/multi-agent/skills) | [Skills](/oss/javascript/deepagents/skills) |
 |子代理 | [Subgraphs](/oss/javascript/langgraph/use-subgraphs) | [Multi-agent subagents](/oss/javascript/langchain/multi-agent/subagents) | [Subagents](/oss/javascript/deepagents/subagents) |
 |人机交互 | [Interrupts](/oss/javascript/langgraph/interrupts) | [Human-in-the-loop middleware](/oss/javascript/langchain/human-in-the-loop) | [⟦T1⟧ parameter](/oss/javascript/deepagents/harness#human-in-the-loop) |
-|流媒体 | [Streaming](/oss/javascript/langgraph/streaming) | [Agent Streaming](/oss/javascript/langchain/event-streaming) | [Streaming](/oss/javascript/deepagents/event-streaming) |
+|流媒体| [Streaming](/oss/javascript/langgraph/streaming) | [Agent Streaming](/oss/javascript/langchain/streaming) | [Streaming](/oss/javascript/deepagents/streaming) |
 
 ## 了解更多
 
@@ -131,6 +131,6 @@ Deep Agents 专为需要规划和分解的复杂、多步骤任务而设计。
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/concepts/products.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

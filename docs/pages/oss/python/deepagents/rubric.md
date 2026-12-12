@@ -162,11 +162,11 @@ agent = create_deep_agent(
 | `system_prompt` | No | Built-in grader prompt | Custom grading instructions. Falls back to a default system prompt that teaches the grader the verdict format and what tools it has at its disposal. |
 | `tools` | No | `None` | Tools the grader may call to gather evidence (run tests, count tokens, read files) before producing a verdict. With none, the grader reasons from the transcript alone. |
 | `max_iterations` | No | `3` | Maximum grader iterations per rubric attempt; must be a positive integer. When the cap is reached without a `satisfied` verdict, the agent terminates with status `max_iterations_reached`. |
-| `on_evaluation` | No | `None` | Optional callback invoked with each `RubricEvaluation` after every grading iteration, whether you use `invoke()`, `stream()` or `stream_events()`. Useful for logging, custom metrics, eval datasets, or UI updates. |
+| `on_evaluation` | No | `None` | Optional callback invoked with each `RubricEvaluation` after every grading iteration, whether you use `invoke()` or `stream()`. Useful for logging, custom metrics, eval datasets, or UI updates. |
 
 ## Pass rubric on invocation
 
-Pass a `rubric` string on invocation state to start the self-evaluation loop. Use `invoke()` for a single blocking call, or [`stream_events(..., version="v3")`](/oss/python/langchain/event-streaming) with [`CustomTransformer`](/oss/python/langchain/event-streaming#custom-updates) to receive grading events on `stream.custom` as they occur:
+Pass a `rubric` string on invocation state to start the self-evaluation loop. Use `invoke()` for a single blocking call, or [`stream()` with `stream_mode="custom"`](/oss/python/langchain/streaming#custom-updates) to receive grading events as they occur:
 
 > [tab] invoke()
 >
@@ -187,14 +187,13 @@ Pass a `rubric` string on invocation state to start the self-evaluation loop. Us
 > )
 > ```
 
-> [tab] stream_events()
+> [tab] stream()
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.messages import HumanMessage
-> from langgraph.stream import CustomTransformer
 >
 > config = {"configurable": {"thread_id": "my-rubric-thread"}}
-> stream = agent.stream_events(
+> for chunk in agent.stream(
 >     {
 >         "messages": [HumanMessage("Write a haiku about spring.")],
 >         "rubric": (
@@ -204,11 +203,10 @@ Pass a `rubric` string on invocation state to start the self-evaluation loop. Us
 >         ),
 >     },
 >     config=config,
->     version="v3",
->     transformers=[CustomTransformer],
-> )
->
-> for event in stream.custom:
+>     stream_mode="custom",
+>     version="v2",
+> ):
+>     event = chunk["data"]
 >     event_type = event.get("type")
 >     if event_type == "rubric_evaluation_start":
 >         print(
@@ -219,7 +217,7 @@ Pass a `rubric` string on invocation state to start the self-evaluation loop. Us
 >         print(f"Verdict: {event['result']} — {event.get('explanation', '')}")
 > ```
 >
-> Rubric grading emits the following custom events on `stream.custom`:
+> Rubric grading emits the following custom events:
 >
 > | Event | When fired | Payload fields |
 > | - | - | - |
@@ -242,7 +240,7 @@ On `needs_revision`, the middleware adds the grader feedback as a `HumanMessage`
 
 ## Observe iteration progress
 
-`on_evaluation` is a callback that fires after each grading iteration with the grader's verdict, whether you call `invoke()` or `stream_events()`. If you are not reading rubric events from `stream.custom` (with `CustomTransformer`) or [tracing the run with LangSmith](/langsmith/trace-with-langgraph), it is the main way to inspect what happened during grading.
+`on_evaluation` is a callback that fires after each grading iteration with the grader's verdict, whether you call `invoke()` or `stream()`. If you are not reading rubric events from the `custom` stream mode or [tracing the run with LangSmith](/langsmith/trace-with-langgraph), it is the main way to inspect what happened during grading.
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import RubricMiddleware, create_deep_agent
@@ -509,11 +507,11 @@ The middleware calls your function with a `RubricEvaluation` dictionary after ea
 
 ## Persist rubrics across invocations
 
-A single `agent.invoke()` or `agent.stream_events()` call runs the rubric loop to completion and finishes with a terminal verdict: `satisfied`, `failed`, or `max_iterations_reached`.
+A single `agent.invoke()` or `agent.stream()` call runs the rubric loop to completion and finishes with a terminal verdict: `satisfied`, `failed`, or `max_iterations_reached`.
 
-To carry rubrics over to follow up invocations, attach a [checkpointer](/oss/python/langgraph/checkpointers#checkpoints) and pass the same `thread_id` alongside the invocation. In these cases, the same `rubric` persists across future `invoke()` or `stream_events()` calls until you pass a new one in.
+To carry rubrics over to follow up invocations, attach a [checkpointer](/oss/python/langgraph/checkpointers#checkpoints) and pass the same `thread_id` alongside the invocation. In these cases, the same `rubric` persists across future `invoke()` or `stream()` calls until you pass a new one in.
 
-Interrupts (`KeyboardInterrupt`, `asyncio.CancelledError`) propagate out of `agent.invoke()` and `agent.stream_events()` uncaught. On a checkpointed thread, the next call with the same rubric resumes the in-flight grading run.
+Interrupts (`KeyboardInterrupt`, `asyncio.CancelledError`) propagate out of `agent.invoke()` and `agent.stream()` uncaught. On a checkpointed thread, the next call with the same rubric resumes the in-flight grading run.
 
 ## Example: generate vetted Python code
 

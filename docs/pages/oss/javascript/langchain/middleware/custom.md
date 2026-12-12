@@ -209,11 +209,10 @@ const innerMiddleware = createMiddleware({
 
 ## Create middleware
 
-`createMiddleware` accepts three configuration fields that the agent factory picks up at compile time:
+`createMiddleware` accepts two configuration fields that the agent factory picks up at compile time:
 
 * `stateSchema` — extend the agent state with custom fields. See [Custom state schema](#custom-state-schema).
 * `tools` — register additional tools that ship with the middleware.
-* `streamTransformers` — register scope-aware stream transformer factories. See [Custom stream transformers](#custom-stream-transformers).
 
 Use the `createMiddleware` function to define custom middleware:
 
@@ -323,35 +322,6 @@ const result = await agent.invoke({
 console.log(result.publicCounter); // 1
 console.log(result._internalFlag); // undefined
 ```
-
-## Custom stream transformers
-
-> [!NOTE]
->
-> Middleware-registered transformers require `langchain@1.4.3` or later.
-
-Middleware can register stream transformer factories that project events from the live agent stream onto typed extension channels. This is useful for surfacing counters, side-channel artifacts, partial outputs, or wire-level redaction without coupling to the framework's built-in projections.
-
-At compile time, middleware-registered factories merge with anything the caller passes directly to the agent factory. The [final ordering rules](/oss/javascript/langchain/event-streaming#register-transformers-on-middleware) keep the built-in `ToolCallTransformer` in front and let caller-supplied entries land last.
-
-Pass `streamTransformers` to `createMiddleware` as a tuple of factories. Each factory has the shape `() => StreamTransformer<any>` (zero arguments) and is invoked once per scope; returning a fresh transformer per call keeps each subgraph isolated.
-
-```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { createAgent, createMiddleware } from "langchain";
-
-const toolActivityMiddleware = createMiddleware({
-  name: "ToolActivityMiddleware",
-  streamTransformers: [toolActivityTransformer],
-});
-
-const agent = createAgent({
-  model: "gpt-5-nano",
-  tools: [...],
-  middleware: [toolActivityMiddleware],
-});
-```
-
-See [Register transformers on middleware](/oss/javascript/langchain/event-streaming#register-transformers-on-middleware) for the full ordering rules and the PII redaction example.
 
 ## Custom context
 

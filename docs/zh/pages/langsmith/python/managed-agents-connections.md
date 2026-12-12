@@ -10,7 +10,7 @@
 
 连接让您：
 
-* **将凭据保留在项目之外**：`mda deploy` 收集 `.env` 值作为每次部署的部署机密。连接值仍保留在工作区中。
+* **将凭据保留在项目之外**：`mda deploy` 在每次部署时收集 `.env` 值作为部署机密。连接值仍保留在工作区中。
 * **为每个呼叫者提供自己的身份**：用户拥有的连接可以解析发出请求的人的凭据，因此代理可以读取该人的文档并以他们的名义进行操作。环境变量为每个人保留一个值。
 * **跳过 OAuth 管道**：LangSmith 托管代理运行授权往返，因此项目不需要回调路由、令牌存储或同意屏幕。这些流程由您的托管代理自动处理。* **跨代理重用一个 slug**：连接属于工作区，因此多个部署可以解析相同的 slug。每个部署都在该 slug 下保存自己的凭据：从每个项目根运行 `mda connections create <slug>` 一次。轮换部署的值会在下次运行时生效，无需重新部署。
 
@@ -34,7 +34,7 @@ api_key = await connections.get("organization-tavily", {"type": "agent"})
 
 ## 选择凭证所有者
 
-每个 `connections.get(...)` 调用名称都拥有它解析的凭证：|业主|决定 |使用时 |
+每个 `connections.get(...)` 调用名称都拥有它解析的凭证：|业主|决定|使用时 |
 | - | - | - |
 | `agent` |属于部署的一份凭证。每个呼叫者都使用它。 |每个呼叫者都需要相同的功能：使用 Tavily（共享知识库）进行网络搜索，或发布到一个团队频道。 |
 | `user` |呼叫者自己的凭据。每个人都授权自己的帐户。 |代理充当提出问题的人：搜索只有他们可以看到的 Notion 页面、以他们的名义提交问题或以他们的身份发送电子邮件。 |
@@ -52,7 +52,7 @@ notion_token = await connections.get("engineering-notion", {"type": "user"})
 
 连接将凭据分组到一个 slug 下。它属于工作空间而不是所有者。它持有的每个凭证都有其自己的所有者。没有 `--owner` 标志：您使用的 [create mode](#choose-a-create-mode) 设置所有者。
 
-`connections.get(...)` 选择所有者。它不会创造一个。请求没有自己凭证的所有者无法运行 `agent`，并为 `user` 提出 [⟦T39⟧ interrupt](#handle-the-authorization-interrupt)。存储在不同所有者的同一 slug 下的凭证不满足查找。代理拥有的凭据属于项目的部署，因此在至少成功一次[⟦T41⟧](/langsmith/python/managed-agents-deploy)后创建它们。部署仅读取其拥有的凭证。要解决第二个部署中的相同 slug，请从该项目根目录再次运行 `mda connections create <slug>`：在现有 slug 上，该命令会附加新的代理拥有的凭据，而不是失败。
+`connections.get(...)` 选择所有者。它不会创造一个。请求没有自己凭证的所有者无法运行 `agent`，并为 `user` 提出 [⟦T36⟧ interrupt](#handle-the-authorization-interrupt)。存储在不同所有者的同一 slug 下的凭证不满足查找。代理拥有的凭据属于项目的部署，因此在至少成功一次[⟦T38⟧](/langsmith/python/managed-agents-deploy)后创建它们。部署仅读取其拥有的凭证。要解决第二个部署中的相同 slug，请从该项目根目录再次运行 `mda connections create <slug>`：在现有 slug 上，该命令会附加新的代理拥有的凭据，而不是失败。
 
 ### 识别来电者
 
@@ -62,7 +62,7 @@ notion_token = await connections.get("engineering-notion", {"type": "user"})
 | - | - |
 | [Slack channel](/langsmith/python/managed-agents-channels-slack) |发送消息的 Slack 用户。 |
 | LangSmith 工作室 |已登录的 LangSmith 用户。 |
-| SDK 客户端或自定义前端 |项目[identity declaration](/langsmith/python/managed-agents-identity)认证的身份。 |
+| SDK 客户端或自定义前端 |项目的[identity declaration](/langsmith/python/managed-agents-identity)验证的身份。 |
 
 默认身份声明验证LangSmith API 密钥。该密钥对调用客户端（而不是个人）进行身份验证，因此提供该密钥的每个调用者都会解析为相同的身份。要为每个登录者提供自己的凭据，请声明 [Supabase identity](/langsmith/python/managed-agents-identity#configure-identity-with-supabase)。
 
@@ -77,8 +77,8 @@ notion_token = await connections.get("engineering-notion", {"type": "user"})
 |模式|使用时 |使用 | 创建凭证所有者 |
 | - | - | - | - |
 | **不透明的秘密** |该服务使用固定的 API 密钥或其他静态秘密。 | `--secret-from-env`、`--secret-from-file`、stdin 或交互式提示 |代理|
-| **通用 OAuth** |您注册自己的 OAuth 应用程序 (BYOT)，例如使用 GitHub 或 Google。 |目录中的 `--oauth <service>`，或自定义提供商的 `--authorize-url` 和 `--token-url` |每个呼叫者或带有 [⟦T49⟧](#authorize-an-agent-owned-oauth-account) 或 [client credentials](#create-a-client-credentials-connection) 的座席 |
-| **MCP OAuth** | MCP 服务器通告 OAuth 并自动注册客户端。 | `--mcp <url>`，或者当项目已经声明用户拥有的 MCP 服务器时单独使用 slug |每个呼叫者或带有[⟦T51⟧](#authorize-an-agent-owned-oauth-account)的代理 |
+| **通用 OAuth** |您注册自己的 OAuth 应用程序 (BYOT)，例如使用 GitHub 或 Google。 |目录中的 `--oauth <service>`，或自定义提供商的 `--authorize-url` 和 `--token-url` |每个呼叫者或带有 [⟦T46⟧](#authorize-an-agent-owned-oauth-account) 或 [client credentials](#create-a-client-credentials-connection) 的座席 |
+| **MCP OAuth** | MCP 服务器通告 OAuth 并自动注册客户端。 | `--mcp <url>`，或者当项目已经声明用户拥有的 MCP 服务器时单独使用 slug |每个呼叫者，或具有 [⟦T48⟧](#authorize-an-agent-owned-oauth-account) 的代理 |
 
 以下决策树选择服务所需的创建模式并显示该模式支持哪个所有者：![Decision tree for the create mode. A fixed API key gives a shared opaque secret. An agent that acts as each caller gives MCP OAuth for an OAuth MCP server, or general OAuth otherwise, both per caller. An agent that does not gives client credentials when the provider issues app credentials, or OAuth with --authorize, both shared.](https://mintcdn.com/langchain-5e9cc07a/3q5FS3Rl6Grxuv-3/langsmith/images/mda-connections-create-mode-light.png?fit=max\&auto=format\&n=3q5FS3Rl6Grxuv-3\&q=85\&s=9220d993c735cee46e4408dfcd843970)
 
@@ -125,7 +125,7 @@ uv run mda connections create organization-tavily --secret-from-env TAVILY_API_K
 * **stdin**：管道或重定向值，例如 `printf '%s' "$ACME_API_KEY" | mda connections create acme-api`。
 * **交互式提示**：在 TTY 上省略值标志。 CLI 隐藏输入，因此秘密不会出现在屏幕上或 shell 历史记录中。
 
-使用 CLI 创建的不透明机密始终归代理所有。对于每个调用者的凭据，请使用 [OAuth connection](#create-a-general-oauth-connection)。
+使用 CLI 创建的不透明机密始终归代理所有。对于每个呼叫者的凭据，请使用 [OAuth connection](#create-a-general-oauth-connection)。
 
 颁发属于代理的密钥，而不是重复使用个人密钥。可以对专用密钥进行范围界定、轮换和撤销，而不会影响共享它的其他任何内容。
 
@@ -200,7 +200,7 @@ uv run mda connections catalog
 | `twitch` | [Twitch](https://dev.twitch.tv/console/apps) | `user:read:email` |
 | `x` | [X](https://developer.x.com/en/portal/dashboard) | `tweet.read` `users.read` `offline.access` |
 
-没有默认范围的服务需要 `--scope`。
+没有默认范围的服务需要`--scope`。
 
 > [accordion] 某些服务为其 API 和 MCP 服务器运行单独的 OAuth 应用程序
 >
@@ -213,7 +213,7 @@ uv run mda connections create frontend-github \
   --secret-from-env GITHUB_CLIENT_SECRET
 ```
 
-创建时，CLI 会打印重定向 URI 以向提供者注册。在调用者授权之前，在提供商的应用程序设置页面上注册该 URI。 URI 遵循您的 LangSmith 主机，例如生产环境中的 `https://api.smith.langchain.com/v1/agent-auth/oauth/callback`。在 [BYOC](/langsmith/byoc) 上，它遵循您的数据平面端点。
+创建时，CLI 会打印重定向 URI 以向提供程序注册。在调用者授权之前，在提供商的应用程序设置页面上注册该 URI。 URI 遵循您的 LangSmith 主机，例如生产环境中的 `https://api.smith.langchain.com/v1/agent-auth/oauth/callback`。在 [BYOC](/langsmith/byoc) 上，它会跟随您的数据平面端点。
 
 可选标志：
 
@@ -361,7 +361,7 @@ uv run mda connections create engineering-notion
 
 ### 从显式 MCP URL 创建
 
-当您想要显式命名服务器 URL 时，或者当 slug 尚未在项目中声明时，请传递 `--mcp`：
+当您想显式命名服务器 URL 时，或者当 slug 尚未在项目中声明时，请传递 `--mcp`：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 uv run mda connections create engineering-notion --mcp https://mcp.notion.com/mcp
@@ -369,7 +369,7 @@ uv run mda connections create engineering-notion --mcp https://mcp.notion.com/mc
 
 无方案值（例如 `mcp.notion.com/mcp`）存储为 `https://mcp.notion.com/mcp`。
 
-如果服务器无法自动注册客户端，CLI 会这样提示您并指示您使用常规 OAuth（`--oauth` 或手动端点）。
+如果服务器无法自动注册客户端，CLI 会这么说并指向您通用 OAuth（`--oauth` 或手动端点）。
 
 `mda deploy` 将相同的推论应用于丢失的用户拥有的 MCP 连接。它保持现有连接不变，通过 OAuth 发现创建每个唯一的缺失 MCP 连接，并在发现或注册不可用时在部署之前失败。## 处理授权中断
 
@@ -385,7 +385,7 @@ LangSmith 托管代理为您运行 OAuth 往返。项目不需要回调路由，
 
 ### 中断负载
 
-对于[⟦T179⟧](/oss/python/langchain/frontend/human-in-the-loop#setting-up-usestream) (`@langchain/react`、`@langchain/vue`、`@langchain/svelte`) 或`injectStream` (`@langchain/angular`)，待处理中断位于`stream.interrupt`。凭证门有效负载为`stream.interrupt.value`。对于缺少的 OAuth 授权，`credentials` 中的每个条目都携带调用者完成同意的 URL：
+对于`@langchain/react`的[⟦T176⟧](/oss/python/langchain/frontend/human-in-the-loop#setting-up-usestream)，待处理中断位于`stream.interrupt`。凭证门有效负载为`stream.interrupt.value`。对于缺少的 OAuth 授权，`credentials` 中的每个条目都包含调用者完成同意的 URL：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -416,11 +416,11 @@ LangSmith 托管代理为您运行 OAuth 往返。项目不需要回调路由，
 
 ### 读取 UI 中的中断
 
-呈现此中断的前端是一个 Web 应用程序，因此无论代理是用 Python 还是 TypeScript 编写的，这些示例都是 TypeScript。
+呈现此中断的前端是一个 Web 应用程序，因此无论代理是用 Python 还是 TypeScript 编写的，此示例都是 TypeScript。
 
-检测 `stream.interrupt` 上的凭证门负载，渲染连接卡，然后在存储每个授权后使用 `stream.respond` 恢复：
+检测`stream.interrupt`上的凭证门负载，渲染连接卡，然后在存储每个授权后使用`stream.respond`恢复：
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 type CredentialAuthorizationRequired = {
@@ -473,115 +473,6 @@ export function Chat() {
       )}
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { computed } from "vue";
-import { useStream } from "@langchain/vue";
-
-const stream = useStream({
-  apiUrl: "https://your-deployment.example",
-  assistantId: "agent",
-});
-
-const credentialAuth = computed(() => {
-  const value = stream.interrupt.value?.value;
-  return value?.type === "credential_authorization_required" ? value : null;
-});
-
-async function onComplete(connectedSlugs: string[]) {
-  await stream.respond(
-    {
-      type: "credential_authorization_completed",
-      connected_slugs: connectedSlugs,
-    },
-    { interruptId: stream.interrupt.value?.id }
-  );
-}
-</script>
-
-<template>
-  <div>
-    <!-- messages … -->
-    <ConnectCard
-      v-if="credentialAuth"
-      :payload="credentialAuth"
-      @complete="onComplete"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const stream = useStream({
-    apiUrl: "https://your-deployment.example",
-    assistantId: "agent",
-  });
-
-  $: payload = stream.interrupt?.value;
-  $: credentialAuth =
-    payload?.type === "credential_authorization_required" ? payload : null;
-
-  async function onComplete(connectedSlugs: string[]) {
-    await stream.respond(
-      {
-        type: "credential_authorization_completed",
-        connected_slugs: connectedSlugs,
-      },
-      { interruptId: stream.interrupt?.id }
-    );
-  }
-</script>
-
-<div>
-  <!-- messages … -->
-  {#if credentialAuth}
-    <ConnectCard payload={credentialAuth} onComplete={onComplete} />
-  {/if}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <!-- messages … -->
-    @if (credentialAuth(); as auth) {
-      <app-connect-card
-        [payload]="auth"
-        (complete)="onComplete($event)"
-      />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream({
-    apiUrl: "https://your-deployment.example",
-    assistantId: "agent",
-  });
-
-  credentialAuth = computed(() => {
-    const value = this.stream.interrupt()?.value;
-    return value?.type === "credential_authorization_required" ? value : null;
-  });
-
-  async onComplete(connectedSlugs: string[]) {
-    await this.stream.respond(
-      {
-        type: "credential_authorization_completed",
-        connected_slugs: connectedSlugs,
-      },
-      { interruptId: this.stream.interrupt()?.id }
-    );
-  }
 }
 ```一般中断生命周期（`stream.interrupt`、恢复、检查点）请参见[Human-in-the-loop](/oss/python/langchain/frontend/human-in-the-loop)。
 

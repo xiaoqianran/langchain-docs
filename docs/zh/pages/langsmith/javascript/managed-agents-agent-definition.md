@@ -77,8 +77,8 @@ export const agent = defineDeepAgent({
 
 ＃＃ 参数|参数|它有什么作用 |
 | - | - |
-| `name` |必需的。设置代理和默认部署名称。传递以字母开头且仅包含字母、数字、下划线或连字符的静态字符串，例如 `"research-assistant"`。  托管代理使用该名称作为代理的图形 ID 和默认的 LangSmith 部署名称，客户端在调用部署时将其作为 `assistantId` 传递。您可以使用 `mda deploy --name` 覆盖部署名称，而无需更改代理定义。 |
-| `model` |设置代理使用的聊天模型。最简单的选项是 `provider:model` 字符串。将提供商的 API 密钥添加到 `.env`，以便模型在本地和部署中运行。  当您需要在代码中配置模型参数时，请传递LangChain聊天模型实例。有关型号选项和支持的提供程序，请参阅[Models](/oss/javascript/deepagents/models)。  要连接到 LLM Gateway，请参阅[Use LLM Gateway](#use-llm-gateway)。 |
+| `name` |必需的。设置代理和默认部署名称。传递以字母开头且仅包含字母、数字、下划线或连字符的静态字符串，例如`"research-assistant"`。  托管代理使用该名称作为代理的图形 ID 和默认的 LangSmith 部署名称，客户端在调用部署时将其作为 `assistantId` 传递。您可以使用 `mda deploy --name` 覆盖部署名称，而无需更改代理定义。 |
+| `model` |设置代理使用的聊天模型。最简单的选项是 `provider:model` 字符串。将提供商的 API 密钥添加到 `.env`，以便模型在本地和部署中运行。  当您需要在代码中配置模型参数时，请传递LangChain聊天模型实例。有关型号选项和支持的提供商，请参阅[Models](/oss/javascript/deepagents/models)。  要连接到 LLM Gateway，请参阅[Use LLM Gateway](#use-llm-gateway)。 |
 | `tools` |添加代理可以调用​​的工具。在 `tools` 数组中传递工具，以便代理可以调用​​应用程序逻辑或外部服务。  在本地模块中定义工具，将它们导入到代理条目中，并将它们添加到定义中。参见[Custom tools](/langsmith/javascript/managed-agents-tools)。要从远程 MCP 服务器添加工具而不将其导入代理条目，请使用 [MCP connectors](/langsmith/javascript/managed-agents-mcp-connectors)。 || `middleware` |添加围绕模型调用、工具调用和代理生命周期的行为。在 `middleware` 数组中传递中间件。中间件按数组顺序运行。参见[Custom middleware](/langsmith/javascript/managed-agents-middleware)。 |
 | `subagents` |为委派的任务定义专门的代理。当代理应委派专门或上下文繁重的工作时，传递子代理定义。每个子代理可以有自己的提示、模型和工具。请参阅[Subagents](/langsmith/javascript/managed-agents-subagents)，包括如何在后台运行子代理。 |
 | `permissions` |控制文件系统工具的路径级访问。传递文件系统权限规则来控制代理的内置文件系统工具可以读取或写入哪些路径。当项目声明[sandbox](/langsmith/javascript/managed-agents-sandboxes)时清除，因为权限规则禁用了沙箱`execute`工具。参见[Permissions](/oss/javascript/deepagents/permissions)。 |
@@ -116,7 +116,7 @@ export const agent = defineDeepAgent({
 
 ## 选择每次运行的配置
 
-要为每次运行选择代理的配置，请将函数导出为 `agent` 而不是定义。然后，一种部署可以适应不同的用户、任务或存储库。该函数是一个图工厂，与 LangGraph 用于 [rebuild a graph at runtime](/langsmith/graph-rebuild) 的模式相同：它接收运行时并返回定义。此示例选择运行所处理的存储库的说明和技能。它假设该项目有`skills/python-service/`和`skills/typescript-web/`，每个都有一个[⟦T48⟧](/langsmith/javascript/managed-agents-skills)。
+要为每次运行选择代理的配置，请将函数导出为 `agent` 而不是定义。然后，一种部署可以适应不同的用户、任务或存储库。该函数是一个图形工厂，与 LangGraph 用于 [rebuild a graph at runtime](/langsmith/graph-rebuild) 的模式相同：它接收运行时并返回定义。此示例选择运行所处理的存储库的说明和技能。它假设该项目有`skills/python-service/`和`skills/typescript-web/`，每个都有一个[⟦T48⟧](/langsmith/javascript/managed-agents-skills)。
 
 ```ts agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { defineDeepAgent, type ManagedServerRuntime } from "managed-deepagents";
@@ -208,14 +208,14 @@ export function agent(
 
 ### 保持工厂可重复
 
-LangSmith 托管代理在每次运行开始时调用工厂，并在运行恢复或重试时再次调用工厂。代理服务器还调用它来读取架构和状态。请遵循以下规则：
+LangSmith 托管代理会在每次运行开始时调用工厂，并在运行恢复或重试时再次调用工厂。代理服务器还调用它来读取架构和状态。请遵循以下规则：
 
 * **无副作用**：为相同的上下文返回相同的定义。不要创建记录、调用外部 API 或更改工厂中的共享状态。
 * **稳定中断**：保留可以在每个配置中中断运行的中间件。当运行恢复时，引发中断的中间件必须仍然存在。
 * **内联名称**：将 `name` 设置为内联字符串。 `mda build` 无需调用工厂即可读取它，并将其用作图形 ID 和默认部署名称。
 * **模型依赖项**：为工厂可以返回的每个模型安装集成包。构建不会检测到它们。
 
-要更改运行中模型调用之间的行为，请使用[custom middleware](/langsmith/javascript/managed-agents-middleware)。
+要更改运行中模型调用之间的行为，请使用 [custom middleware](/langsmith/javascript/managed-agents-middleware)。
 
 ### 缓存编译图`cachedAgent` 保留工厂编译的图表，并在以后使用相同参数的运行中重用它。如果没有它，工厂会在每次运行时编译一个新图，并且每次运行都会等待该编译。
 
@@ -260,14 +260,14 @@ export const agent = defineDeepAgent({
 
 > [!注意]
 >
-> 网关型号 ID 在提供商和型号之间使用斜杠 (`langsmith:provider/model-name`)。直接调用提供程序的模型字符串使用冒号 (`provider:model-name`)。
+> 网关型号 ID 在提供商和型号之间使用斜线 (`langsmith:provider/model-name`)。直接调用提供程序的模型字符串使用冒号 (`provider:model-name`)。
 
 网关按型号 ID 路由每个请求。 `moonshotai/kimi-k3` 是LangChain 托管模型，因此它不需要提供者密钥并利用 [Gateway Credits](/langsmith/llm-gateway-credits)。以您的工作区已配置的提供商开头的模型 ID（例如 `anthropic/claude-opus-5`）使用该 [provider secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 并向您自己的提供商帐户计费。
 
-有关更多信息，请参阅[LLM Gateway](/langsmith/llm-gateway)。要搭建一个从一开始就使用 Gateway 的项目，请在初始化时传递 `--gateway`：
+有关更多信息，请参阅[LLM Gateway](/langsmith/llm-gateway)。要构建从一开始就使用 Gateway 的项目，请传递带有 `--model` 的 `langsmith:` 模型：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-mda init my-agent --gateway
+mda init my-agent --model langsmith:moonshotai/kimi-k3
 ```
 
 ***

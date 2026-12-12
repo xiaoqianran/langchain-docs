@@ -284,6 +284,8 @@ The sandbox filesystem is separate from your laptop. You must upload the files y
 import csv
 import io
 
+from langchain.messages import AIMessage
+
 rows = [
     ["Date", "Product", "Units", "Revenue"],
     ["2025-08-01", "Widget A", 10, 250],
@@ -295,7 +297,7 @@ buf = io.StringIO()
 csv.writer(buf).writerows(rows)
 backend.upload_files([("/sales.csv", buf.getvalue().encode())])
 
-upload_stream = agent.stream_events(
+for chunk in agent.stream(
     {
         "messages": [
             {
@@ -307,12 +309,13 @@ upload_stream = agent.stream_events(
             }
         ]
     },
-    version="v3",
     config={"recursion_limit": 8},
-)
-for item in upload_stream.messages:
-    print(item.text)
-upload_stream.output
+    stream_mode="messages",
+    version="v2",
+):
+    token, metadata = chunk["data"]
+    if isinstance(token, AIMessage) and token.text:
+        print(token.text, end="", flush=True)
 ```
 
 > [!NOTE]

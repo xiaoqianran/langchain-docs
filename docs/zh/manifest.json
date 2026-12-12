@@ -209,8 +209,8 @@
       "translatedAt": "2026-08-09T09:02:43.993Z"
     },
     "langsmith/access-current-span.md": {
-      "hash": "3d5a1b7677c41a1574bd3499f6fd07b78a1d46e0",
-      "translatedAt": "2026-11-30T21:45:32.080Z"
+      "hash": "5ea4760234a98c331de4491a788b0032bfe87e4b",
+      "translatedAt": "2026-12-12T01:58:38.468Z"
     },
     "langsmith/add-auth-server.md": {
       "hash": "db0c79a81b9cbce80560bc52a62596705e9e204b",
@@ -537,8 +537,8 @@
       "translatedAt": "2026-12-04T17:32:07.596Z"
     },
     "langsmith/alerts.md": {
-      "hash": "985d2406911591006923d214a1656178b1fe1170",
-      "translatedAt": "2026-12-11T02:09:08.959Z"
+      "hash": "9acb789f29c0185f065ad435d9efe7042342a1c1",
+      "translatedAt": "2026-12-12T01:59:08.019Z"
     },
     "langsmith/attach-user-feedback.md": {
       "hash": "9e97b50ed40f318a617fd4e6229bdfbef98fb9e5",
@@ -617,8 +617,8 @@
       "translatedAt": "2026-09-29T15:14:35.760Z"
     },
     "langsmith/agent-server-changelog.md": {
-      "hash": "f2a8052b54b2a28309ada87b3d6811c934bb595b",
-      "translatedAt": "2026-12-09T23:46:57.477Z"
+      "hash": "01b29887cb8b706dd57d9a2d78c1c32e51d23d09",
+      "translatedAt": "2026-12-12T02:02:12.219Z"
     },
     "langsmith/chat.md": {
       "hash": "23e8b930a29b3f98e0f25acce7006d91852474b9",
@@ -741,12 +741,12 @@
       "translatedAt": "2026-10-21T14:15:54.284Z"
     },
     "langsmith/custom-lifespan.md": {
-      "hash": "fd136d9d6f6f9367beb241d9168d7c4faffbde60",
-      "translatedAt": "2026-10-21T14:15:58.848Z"
+      "hash": "552f325c4238f0f2bdb7b9dbddd401be1c75b271",
+      "translatedAt": "2026-12-12T01:59:10.312Z"
     },
     "langsmith/custom-middleware.md": {
-      "hash": "9b8dde8c58870aaec408edb64f4137c94b30b8f5",
-      "translatedAt": "2026-10-21T14:16:00.929Z"
+      "hash": "76f682fb84268c04f239285108a97317dffcc5bd",
+      "translatedAt": "2026-12-12T01:59:12.901Z"
     },
     "langsmith/custom-openai-compliant-model.md": {
       "hash": "a8287a1dc6e4e1eb821948e434adc8e37e9dab50",
@@ -757,8 +757,8 @@
       "translatedAt": "2026-12-02T06:16:50.562Z"
     },
     "langsmith/custom-routes.md": {
-      "hash": "182ee29029b478cdf47b89254c87dfb7faa3958d",
-      "translatedAt": "2026-11-12T17:13:24.371Z"
+      "hash": "e6ecc5b754dd91afcbf6d03b5433b8813f4a2cd6",
+      "translatedAt": "2026-12-12T01:59:14.875Z"
     },
     "langsmith/custom-store.md": {
       "hash": "005b60193c2cdd7b2c015bd16115611eef8c1058",
@@ -849,12 +849,12 @@
       "translatedAt": "2026-12-02T06:17:20.971Z"
     },
     "langsmith/changelog.md": {
-      "hash": "b5198794e714c9a507dec23222276fdaed6e6e41",
-      "translatedAt": "2026-12-09T23:48:49.358Z"
+      "hash": "05d59ce70c363d93d7e92eee37b2e95f93fedccf",
+      "translatedAt": "2026-12-12T02:05:33.792Z"
     },
     "langsmith/deploy-vite-langsmith.md": {
-      "hash": "59aaee33103fd45e32b6872d5b68397f36962909",
-      "translatedAt": "2026-11-16T19:02:40.070Z"
+      "hash": "f9dcd811e6d468b7377dd240d246db7249692e0e",
+      "translatedAt": "2026-12-12T01:59:27.484Z"
     },
     "langsmith/deploy-with-control-plane.md": {
       "hash": "da1dc09ea5f0d325057baca3c4ac8b2b99404eaf",
@@ -873,8 +873,8 @@
       "translatedAt": "2026-12-03T10:48:06.165Z"
     },
     "langsmith/double-texting.md": {
-      "hash": "60bd71e7f37444de2a5fce4d7d8b91a0cb5fde6f",
-      "translatedAt": "2026-11-12T17:13:39.744Z"
+      "hash": "024522ff0cefabb30d648d10ca22a5afcdeb57fb",
+      "translatedAt": "2026-12-12T01:59:29.424Z"
     },
     "langsmith/diagnostics-self-hosted.md": {
       "hash": "7b22df4d6016058e060f0572464325f5e5e40be4",
@@ -925,8 +925,8 @@
       "translatedAt": "2026-12-04T17:33:41.508Z"
     },
     "langsmith/env-var-self-hosted.md": {
-      "hash": "3922acfd82d2c9a40dc3248b9b6470b871a9f333",
-      "translatedAt": "2026-12-04T17:33:49.046Z"
+      "hash": "16e29ddbd47655e617b44e763acdeedfc7159939",
+      "translatedAt": "2026-12-12T01:59:53.242Z"
     },
     "langsmith/evaluate-chatbot-tutorial.md": {
       "hash": "7c825431a19b3a9a2247caa61dee265a72950a11",
@@ -949,8 +949,8 @@
       "translatedAt": "2026-11-13T16:54:19.507Z"
     },
     "langsmith/evaluate-complex-agent.md": {
-      "hash": "bee828bad38bdd036f45121c6d4d383402909566",
-      "translatedAt": "2026-10-31T14:57:15.610Z"
+      "hash": "43b1e0946e226dda136579cd035b4933c9dd43e7",
+      "translatedAt": "2026-12-12T02:00:02.776Z"
     },
     "langsmith/evaluate-llm-application.md": {
       "hash": "d7168fd7be8eea57de8e5d7ef926aca634f1207c",
@@ -1173,8 +1173,8 @@
       "translatedAt": "2026-12-09T23:47:02.798Z"
     },
     "langsmith/interrupt-concurrent.md": {
-      "hash": "b8b39faccb360c5837bfe1363a91299e10d99e44",
-      "translatedAt": "2026-10-31T14:58:32.002Z"
+      "hash": "9dfd45db12f2a62fa8e181cbfe238d4e8d51b3c2",
+      "translatedAt": "2026-12-12T02:00:04.968Z"
     },
     "langsmith/improve-judge-evaluator-feedback.md": {
       "hash": "4af81cb9122d0072060e6bf05faea6903ed3b3f6",
@@ -1313,8 +1313,8 @@
       "translatedAt": "2026-10-22T14:15:27.067Z"
     },
     "langsmith/llm-gateway-api-formats.md": {
-      "hash": "46b1bc966f733bc6cd65b3b9ca59f2dbe26f5d17",
-      "translatedAt": "2026-11-25T18:54:41.223Z"
+      "hash": "4804270ea76c19a2e7f64e8710c7d4aee9f5cf6d",
+      "translatedAt": "2026-12-12T02:02:20.305Z"
     },
     "langsmith/llm-gateway-coding-agents.md": {
       "hash": "bdc8e5303d09307fd0932f808398401cacfa67bd",
@@ -1325,8 +1325,8 @@
       "translatedAt": "2026-11-06T16:27:30.410Z"
     },
     "langsmith/llm-gateway-direct-model-access.md": {
-      "hash": "47c127d539ed9b29fef07103cc3244f628d41c9f",
-      "translatedAt": "2026-11-25T18:54:42.654Z"
+      "hash": "96f0718601796177f185297fb661d126c34a40b8",
+      "translatedAt": "2026-12-12T02:02:21.209Z"
     },
     "langsmith/llm-gateway-custom-providers.md": {
       "hash": "5062c9a812de390cb8e6f4a7db01f49cf63da120",
@@ -1361,8 +1361,8 @@
       "translatedAt": "2026-11-13T16:55:54.783Z"
     },
     "langsmith/llm-gateway.md": {
-      "hash": "749b06697967f06cd1a7bfe6b8070d85ce1b72b6",
-      "translatedAt": "2026-11-25T18:54:44.982Z"
+      "hash": "c40efe9acd9d9bc6fca8238800fb985077bb44f6",
+      "translatedAt": "2026-12-12T02:02:22.697Z"
     },
     "langsmith/log-multimodal-traces.md": {
       "hash": "98d365261963ea9b6104f424e756f4838afcd24e",
@@ -1701,8 +1701,8 @@
       "translatedAt": "2026-11-01T15:35:51.412Z"
     },
     "langsmith/resource-auth.md": {
-      "hash": "e819152b2cd6615f70707f4e8de5a897b337bf01",
-      "translatedAt": "2026-11-13T16:57:58.371Z"
+      "hash": "5cc65f9fe566bbb4b986f183554d62d17db09332",
+      "translatedAt": "2026-12-12T02:02:48.578Z"
     },
     "langsmith/run-evals-api-only.md": {
       "hash": "1cca7536f178b62d1c4463d5aedb119c067ea2d1",
@@ -1773,8 +1773,8 @@
       "translatedAt": "2026-12-07T22:16:53.701Z"
     },
     "langsmith/script-delete-a-workspace.md": {
-      "hash": "3c4cd75bb51d0a96c380dddf9b7f24e257bf2092",
-      "translatedAt": "2026-11-13T16:58:01.779Z"
+      "hash": "aaa95ee3b36f3b3629324ab23f9fde0c70778c73",
+      "translatedAt": "2026-12-12T02:02:48.575Z"
     },
     "langsmith/scalability-and-resilience.md": {
       "hash": "c977d5fcfb08e5c5ed24a3fdfa3766600d32d1e2",
@@ -1849,8 +1849,8 @@
       "translatedAt": "2026-10-23T13:56:52.582Z"
     },
     "langsmith/self-host-playground-environment-settings.md": {
-      "hash": "ff28f1db98d33b6d93b317a0ddf5d254b6be4f0f",
-      "translatedAt": "2026-11-22T16:49:58.406Z"
+      "hash": "5a924933fad4bd8626f9a1cc3e2435f4af31b6bc",
+      "translatedAt": "2026-12-12T02:02:50.759Z"
     },
     "langsmith/self-host-mirroring-images.md": {
       "hash": "4ac5989d480d9783c4b7110da2b6e819d1136e4d",
@@ -2193,8 +2193,8 @@
       "translatedAt": "2026-10-01T15:52:13.741Z"
     },
     "langsmith/smith-api/annotation_queues/list-annotation-queue-items.md": {
-      "hash": "0379012f3907337e4e2a0bd50a8d5458073c06b8",
-      "translatedAt": "2026-12-02T06:20:50.755Z"
+      "hash": "8f99beebdf01cbb6a50cd36b0671f0eb3cdb9997",
+      "translatedAt": "2026-12-12T02:02:51.999Z"
     },
     "langsmith/smith-api/annotation_queues/remove-a-reviewer-from-an-annotation-queue.md": {
       "hash": "6009a74f38dab9e8cfbefb75169c5202f6699293",
@@ -3609,8 +3609,8 @@
       "translatedAt": "2026-08-09T09:03:16.254Z"
     },
     "langsmith/smith-api/runs/list-runs-in-a-trace.md": {
-      "hash": "bc8a0355c6314acc008a101c15bf31a300396154",
-      "translatedAt": "2026-08-09T09:03:16.268Z"
+      "hash": "b114963e79a139175731a730ae967f21def689c9",
+      "translatedAt": "2026-12-12T02:02:52.408Z"
     },
     "langsmith/smith-api/runs/query-public-shared-trace-runs.md": {
       "hash": "f743de9838a5c4f4c493eb015e841a987490ffed",
@@ -4229,8 +4229,8 @@
       "translatedAt": "2026-11-12T17:16:39.985Z"
     },
     "langsmith/streaming.md": {
-      "hash": "a263c7f7a3254dc0c50e29217d6afac9cbc045af",
-      "translatedAt": "2026-11-12T17:16:39.248Z"
+      "hash": "9f05e022d100ae67bbe40392106809388d0352a4",
+      "translatedAt": "2026-12-12T02:03:11.047Z"
     },
     "langsmith/threads.md": {
       "hash": "f8c279fdcf72aed3d612c9dbc63d201969c144b0",
@@ -4337,8 +4337,8 @@
       "translatedAt": "2026-11-26T18:44:26.135Z"
     },
     "langsmith/trace-with-langchain.md": {
-      "hash": "1a777e78dca6d0688ee53eabadeab987534aa888",
-      "translatedAt": "2026-12-03T10:50:26.162Z"
+      "hash": "8e4804ff90468b1d53421fe8ec0f9842fe67762f",
+      "translatedAt": "2026-12-12T02:03:19.804Z"
     },
     "langsmith/trace-with-n8n.md": {
       "hash": "02e1bcb05576459731030c6a661b0e4737220694",
@@ -4545,8 +4545,8 @@
       "translatedAt": "2026-11-03T16:45:47.039Z"
     },
     "oss/javascript/concepts/products.md": {
-      "hash": "f57f8c0add8c30186b04678ccb4ef8eef59ef105",
-      "translatedAt": "2026-12-11T02:10:31.455Z"
+      "hash": "d7448f0abd0fa3b21f5124a04e91c7f87548dec2",
+      "translatedAt": "2026-12-12T02:03:25.231Z"
     },
     "oss/javascript/concepts/providers-and-models.md": {
       "hash": "21f4f3eb87358b6b8c6de753f0723184c974e0fd",
@@ -4617,24 +4617,24 @@
       "translatedAt": "2026-12-11T02:10:53.573Z"
     },
     "oss/javascript/deepagents/context-engineering.md": {
-      "hash": "ab6aa038aee460722ce26c2cb35e3b1426f0e2bb",
-      "translatedAt": "2026-12-07T22:19:22.565Z"
+      "hash": "1fd1e10c562c8194fa2bed19bbbba43831784630",
+      "translatedAt": "2026-12-12T02:03:46.452Z"
     },
     "oss/javascript/deepagents/deep-research.md": {
-      "hash": "36fea0cb1e97249991d06ef8b74a485989bada0e",
-      "translatedAt": "2026-12-11T02:10:57.837Z"
+      "hash": "8c14e60cb4e6bbddcde4de12e7b6dba48a2f9e30",
+      "translatedAt": "2026-12-12T02:04:10.376Z"
     },
     "oss/javascript/deepagents/event-streaming.md": {
       "hash": "a00f7de2fb3d39e5eb7b32149b707e59dddc83cf",
       "translatedAt": "2026-12-03T10:52:21.097Z"
     },
     "oss/javascript/deepagents/customization.md": {
-      "hash": "eced151c1a80e0064a4d725bd28c9b30be1e4435",
-      "translatedAt": "2026-12-07T22:19:46.616Z"
+      "hash": "414b8a25dff67d7cef0f5ece51bf03f0a429f016",
+      "translatedAt": "2026-12-12T02:04:05.069Z"
     },
     "oss/javascript/deepagents/dynamic-subagents.md": {
-      "hash": "e06a6b1321c649fdfc21a1ec203f5ee1d0ab1a15",
-      "translatedAt": "2026-12-03T10:52:19.880Z"
+      "hash": "4f8febebea376500c36666e5a0f386811f2b4104",
+      "translatedAt": "2026-12-12T02:04:18.141Z"
     },
     "oss/javascript/deepagents/fault-tolerance.md": {
       "hash": "b52f801a347f247108524a4cd9501f8fcc4f7b4e",
@@ -4645,24 +4645,24 @@
       "translatedAt": "2026-12-11T02:10:03.213Z"
     },
     "oss/javascript/deepagents/frontend/subagent-streaming.md": {
-      "hash": "6fbbb8aa4913d762ece129e184d41c6b6db41c9f",
-      "translatedAt": "2026-11-03T16:46:56.924Z"
+      "hash": "4bbe0973c11a94eb7d2f1ab0cf6b4f4812d66257",
+      "translatedAt": "2026-12-12T02:04:36.766Z"
     },
     "oss/javascript/deepagents/frontend/todo-list.md": {
-      "hash": "96a8b8c0cb855d0a1c60ea7f136b4c787e73c1e6",
-      "translatedAt": "2026-11-14T15:29:36.665Z"
+      "hash": "697d32ce66b64c2da177d31b88acf3a11348f30c",
+      "translatedAt": "2026-12-12T02:04:42.163Z"
     },
     "oss/javascript/deepagents/frontend/sandbox.md": {
-      "hash": "a0a4c9c6fc3877d45778e362abf626dbc70a2c53",
-      "translatedAt": "2026-11-16T19:04:53.337Z"
+      "hash": "c26e9c06de5ae64ab611c097934642044949bc0d",
+      "translatedAt": "2026-12-12T02:04:29.615Z"
     },
     "oss/javascript/deepagents/mcp.md": {
       "hash": "2d06156b9c1b6d24179ba54df5dd10475ad3f03c",
       "translatedAt": "2026-10-02T15:14:09.998Z"
     },
     "oss/javascript/deepagents/human-in-the-loop.md": {
-      "hash": "ec1c6735cc12de14a07f95b5589685866b4ee29c",
-      "translatedAt": "2026-11-14T15:29:43.271Z"
+      "hash": "07224a2a851c45568e6fbb5f9f33e7942bae7690",
+      "translatedAt": "2026-12-12T02:05:07.765Z"
     },
     "oss/javascript/deepagents/models.md": {
       "hash": "b4736f4fd58b7ff88a4982133d6a72b479a78d47",
@@ -4689,8 +4689,8 @@
       "translatedAt": "2026-10-24T13:03:48.758Z"
     },
     "oss/javascript/deepagents/going-to-production.md": {
-      "hash": "b1e474e7cab817ac92bac7b476b3077a0ab96741",
-      "translatedAt": "2026-12-11T02:11:07.274Z"
+      "hash": "de0238f3e09319d011c31d3b1674a54086cf0f97",
+      "translatedAt": "2026-12-12T02:05:02.144Z"
     },
     "oss/javascript/deepagents/profiles.md": {
       "hash": "04ce75afe6448cf269f6f75b59849790a7afd09c",
@@ -4701,8 +4701,8 @@
       "translatedAt": "2026-12-05T17:36:33.689Z"
     },
     "oss/javascript/deepagents/streaming.md": {
-      "hash": "c28c2ce7dbceae92e4ab9049d38d6da5bd2ce390",
-      "translatedAt": "2026-12-03T10:53:10.087Z"
+      "hash": "c0c7eedfc0873b6658cea8b7bb82731becf08ce7",
+      "translatedAt": "2026-12-12T02:05:33.257Z"
     },
     "oss/javascript/deepagents/rag.md": {
       "hash": "fdb0d4c69df7dd178cfd37554df5c01521855b25",
@@ -4741,8 +4741,8 @@
       "translatedAt": "2026-12-03T10:53:29.517Z"
     },
     "oss/javascript/deepagents/subagents.md": {
-      "hash": "0290cb4d98cf529bfefa45ea69763c9c03bb4cb7",
-      "translatedAt": "2026-12-11T02:11:22.022Z"
+      "hash": "c4a057c7d444361fcbf5171e17060e4f7527b9f0",
+      "translatedAt": "2026-12-12T02:05:54.801Z"
     },
     "oss/javascript/integrations/chat/google_vertex_ai.md": {
       "hash": "56dcea3efafdfe49f050e433c13bb16c55558517",
@@ -4785,16 +4785,16 @@
       "translatedAt": "2026-11-15T15:58:43.467Z"
     },
     "oss/javascript/integrations/providers/all_providers.md": {
-      "hash": "277dcebb15b043f26a9611a286d4553cd3878952",
-      "translatedAt": "2026-12-11T02:11:31.347Z"
+      "hash": "301928b0bbaf90bcdb82756402d99735e7c43a12",
+      "translatedAt": "2026-12-12T02:05:52.703Z"
     },
     "oss/javascript/integrations/tools/google.md": {
       "hash": "ec565086cf62a1040db3bd5bd9ec8053a2695352",
       "translatedAt": "2026-12-03T10:53:42.576Z"
     },
     "oss/javascript/integrations/tools/index.md": {
-      "hash": "7d2f19f49b19f7f01eebe87888bd90b80a323b3e",
-      "translatedAt": "2026-12-11T02:11:24.864Z"
+      "hash": "e950afe4939ac3bf873525d2ccee81fd02bdb678",
+      "translatedAt": "2026-12-12T02:05:56.233Z"
     },
     "oss/javascript/integrations/tools/anthropic.md": {
       "hash": "dd2c63ebe14bd24f4f5c54a27cd2f928bfe4ed14",
@@ -4821,20 +4821,20 @@
       "translatedAt": "2026-10-25T13:27:02.757Z"
     },
     "oss/javascript/langchain/deploy.md": {
-      "hash": "094792b5b1559f83d6fa3a3dcc91a66de115f073",
-      "translatedAt": "2026-11-16T19:05:07.833Z"
+      "hash": "61689d9b1c78460f9d798bc3ea181d27bda9009b",
+      "translatedAt": "2026-12-12T02:06:03.585Z"
     },
     "oss/javascript/langchain/frontend/branching-chat.md": {
-      "hash": "64def454eaa57ed9030fc846fbd129d8c54ae195",
-      "translatedAt": "2026-11-16T19:05:09.881Z"
+      "hash": "4c9c8936aeedc5989940c8e5dc48b789dbc87c26",
+      "translatedAt": "2026-12-12T02:06:08.888Z"
     },
     "oss/javascript/langchain/event-streaming.md": {
       "hash": "f56f67a2d8593e16f8030f2a946bb60b407b452a",
       "translatedAt": "2026-11-15T15:59:12.877Z"
     },
     "oss/javascript/langchain/agents.md": {
-      "hash": "f1a81783c83a2254d340d167f5967e36d7ce81ff",
-      "translatedAt": "2026-12-11T02:11:28.277Z"
+      "hash": "fd63821b3bc77463e523be7d05ab541318c07131",
+      "translatedAt": "2026-12-12T02:06:01.925Z"
     },
     "oss/javascript/langchain/frontend/controlled-generative-ui.md": {
       "hash": "66f20ad87321396f6bfd0d517c54c47799732bcc",
@@ -4845,20 +4845,20 @@
       "translatedAt": "2026-11-15T15:59:08.023Z"
     },
     "oss/javascript/langchain/frontend/declarative-generative-ui.md": {
-      "hash": "d93138bfdc7aba9d09c96e5d324724a320956b7a",
-      "translatedAt": "2026-10-25T13:27:21.171Z"
+      "hash": "cdf8ed57017c30a4b8497419e2127192579471a5",
+      "translatedAt": "2026-12-12T02:06:08.890Z"
     },
     "oss/javascript/langchain/frontend/generative-ui-overview.md": {
       "hash": "915cb48ac26546cb46a8b4c103622976a026eb00",
       "translatedAt": "2026-11-05T17:00:53.150Z"
     },
     "oss/javascript/langchain/frontend/integrations/ai-elements.md": {
-      "hash": "9c61b98654c465a5ec7769db8b0b18f805f813a9",
-      "translatedAt": "2026-10-25T13:27:24.892Z"
+      "hash": "32c7bab7512907c55d53dec744fddfb7f247816c",
+      "translatedAt": "2026-12-12T02:06:14.339Z"
     },
     "oss/javascript/langchain/frontend/headless-tools.md": {
-      "hash": "43ab05d7698e31f148fd320edeec50edd1f97d5b",
-      "translatedAt": "2026-11-15T15:59:11.458Z"
+      "hash": "8bf69b92bc48936eae81af98eb234a9b91ce3270",
+      "translatedAt": "2026-12-12T02:06:12.228Z"
     },
     "oss/javascript/langchain/frontend/integrations/assistant-ui.md": {
       "hash": "1b53bae9a61a15a14c13f18a430b39ef82866098",
@@ -4873,8 +4873,8 @@
       "translatedAt": "2026-11-26T18:44:50.419Z"
     },
     "oss/javascript/langchain/frontend/human-in-the-loop.md": {
-      "hash": "9298ce7c161766e8331153b75442367b37f562d5",
-      "translatedAt": "2026-10-25T13:27:33.142Z"
+      "hash": "1591f5baac95934a99e73e7b5a605877259efe68",
+      "translatedAt": "2026-12-12T02:06:18.781Z"
     },
     "oss/javascript/langchain/frontend/integrations/openui.md": {
       "hash": "4a98212ce8556f11e04645b98fefbc20ca4207d5",
@@ -6093,8 +6093,8 @@
       "translatedAt": "2026-12-06T17:34:30.294Z"
     },
     "index.md": {
-      "hash": "ddbdd6f63659daaea9fa7bbe2591d4322bf2acdb",
-      "translatedAt": "2026-12-11T02:08:52.401Z"
+      "hash": "57c9ff70493cfb6a2d93899bf243d402470c288d",
+      "translatedAt": "2026-12-12T01:58:38.474Z"
     },
     "build-overview.md": {
       "hash": "0d6514ab17c1c88ccd88e126cd19e4acbe7224f2",
@@ -6185,24 +6185,24 @@
       "translatedAt": "2026-12-03T10:51:31.643Z"
     },
     "oss/javascript/deepagents/frontend/overview.md": {
-      "hash": "eed2f03e94ddb56e0b66da4d29a7a48d57e03dc9",
-      "translatedAt": "2026-11-03T16:46:53.784Z"
+      "hash": "316f08affd9f28c122732198c056eb70f171a0c3",
+      "translatedAt": "2026-12-12T02:04:20.285Z"
     },
     "oss/deepagents/code/quickstart.md": {
       "hash": "0aab00bbf6ea3136de8c4f4d80a13b1389b9e18f",
       "translatedAt": "2026-11-21T16:29:33.642Z"
     },
     "oss/javascript/deepagents/quickstart.md": {
-      "hash": "6a088b64b544ad5517eba336f8f81467edd9f778",
-      "translatedAt": "2026-12-11T02:11:10.730Z"
+      "hash": "e8ad614f1f94f24a110e94ad642eba25eee4767f",
+      "translatedAt": "2026-12-12T02:05:29.288Z"
     },
     "oss/javascript/integrations/backends/index.md": {
       "hash": "93306114819a35f6f538d3a0257223d22084d9e0",
       "translatedAt": "2026-11-03T16:47:50.439Z"
     },
     "oss/javascript/deepagents/overview.md": {
-      "hash": "896ea62977579a03e587b3680123eab4cb07a82f",
-      "translatedAt": "2026-12-11T02:11:08.729Z"
+      "hash": "85c493ab7a42d2d8d44cf0c71a6b37bc86c13ce3",
+      "translatedAt": "2026-12-12T02:05:22.942Z"
     },
     "oss/javascript/integrations/document_loaders/index.md": {
       "hash": "333876be36efc8df8706c0bf2a24f47c48f8c99b",
@@ -7048,8 +7048,8 @@
       "failed": true
     },
     "oss/javascript/langchain/deep-agent-from-scratch.md": {
-      "hash": "542d822b96f5580ba19b8c519e94aa9b77850670",
-      "translatedAt": "2026-11-15T15:59:06.598Z"
+      "hash": "7eb829a1c419c24441c98f67fb994d915741cac8",
+      "translatedAt": "2026-12-12T02:06:04.404Z"
     },
     "oss/javascript/langgraph/sql-agent.md": {
       "hash": "3a7262ee0943546b1701b5125c10e63abad8cbe5",
@@ -7443,8 +7443,8 @@
       "translatedAt": "2026-12-04T17:31:45.337Z"
     },
     "langsmith/deploy-overview.md": {
-      "hash": "bdc96be390b184d547d283525a2e3e98f3f3c6fc",
-      "translatedAt": "2026-12-09T23:45:57.072Z"
+      "hash": "727c9cef313c94d4eef1aa7cc83c39c0fe0d669c",
+      "translatedAt": "2026-12-12T01:59:19.190Z"
     },
     "langsmith/enable-self-hosted-agent-server.md": {
       "hash": "a7911a42bb71543e2c798ff35b4cb75ec096f0b5",
@@ -8127,8 +8127,8 @@
       "translatedAt": "2026-12-09T23:46:00.353Z"
     },
     "langsmith/javascript/managed-agents-agent-definition.md": {
-      "hash": "15b5bc409d87bca408de64a7bb22e9f889b7e667",
-      "translatedAt": "2026-12-09T23:47:06.757Z"
+      "hash": "9b08099be9e0d11d150b7f8fb7287f44f639aabb",
+      "translatedAt": "2026-12-12T02:00:14.013Z"
     },
     "langsmith/javascript/managed-agents-browser-use.md": {
       "hash": "2d71c441d15797b12045372cc26da8361286cda5",
@@ -8151,20 +8151,20 @@
       "translatedAt": "2026-12-09T23:47:15.478Z"
     },
     "langsmith/javascript/managed-agents-connections.md": {
-      "hash": "18df6c9d511998521612ed53e2129b929a371671",
-      "translatedAt": "2026-12-09T23:47:23.711Z"
+      "hash": "989619d2d9bb6a5af07ef5f6ab929827db3d5a99",
+      "translatedAt": "2026-12-12T02:02:10.139Z"
     },
     "langsmith/javascript/managed-agents-cli.md": {
-      "hash": "3bfde90f05db6839bc9273ce9ad4ddc70d5fc552",
-      "translatedAt": "2026-12-11T02:09:23.212Z"
+      "hash": "c5224b6675d8198d316a630fa290455a6cdd62ae",
+      "translatedAt": "2026-12-12T02:01:49.581Z"
     },
     "langsmith/javascript/managed-agents-context-hub.md": {
       "hash": "34036af54ab669252fe850e29a0ebd1ec06c631d",
       "translatedAt": "2026-12-09T23:47:25.430Z"
     },
     "langsmith/javascript/managed-agents-custom-frontend.md": {
-      "hash": "c41dab2fe6b30c40773bf6b675149173f48cc4d6",
-      "translatedAt": "2026-12-09T23:47:26.170Z"
+      "hash": "0cf20374c55d1dc1783c454433c24d0aea6de992",
+      "translatedAt": "2026-12-12T02:02:16.202Z"
     },
     "langsmith/javascript/managed-agents-design-agent.md": {
       "hash": "6a9547cf15e99c74a485e4763bbe5a0fb3cd9385",
@@ -8287,8 +8287,8 @@
       "translatedAt": "2026-12-09T23:48:04.182Z"
     },
     "langsmith/python/managed-agents-agent-definition.md": {
-      "hash": "f3a9b2f785b7445ae74727391e6d5102e140dbc1",
-      "translatedAt": "2026-12-09T23:48:09.854Z"
+      "hash": "e4d8e623cc7a4bdc0894256026e8c5f0dddf19bb",
+      "translatedAt": "2026-12-12T02:02:28.093Z"
     },
     "langsmith/python/managed-agents-agent-owned-interrupts.md": {
       "hash": "ba6f08d4f33c28a8b6ea07ac2193f4193099ccbe",
@@ -8311,16 +8311,16 @@
       "translatedAt": "2026-12-09T23:48:19.993Z"
     },
     "langsmith/python/managed-agents-cli.md": {
-      "hash": "10fc26af0537b6b2af008cf64f131e37ee167307",
-      "translatedAt": "2026-12-11T02:09:31.982Z"
+      "hash": "2797a9db66eef181bb1251f2f51717099e5bc4c8",
+      "translatedAt": "2026-12-12T02:02:43.989Z"
     },
     "langsmith/python/managed-agents-context-hub.md": {
       "hash": "ab25dc94e7c9e184b436c196b6b7c38f3decc2a4",
       "translatedAt": "2026-12-09T23:48:23.085Z"
     },
     "langsmith/python/managed-agents-custom-frontend.md": {
-      "hash": "a00223e584a4d2492df464463217796baca7fe56",
-      "translatedAt": "2026-12-09T23:48:23.419Z"
+      "hash": "802b17dcfdfaec3741a0d0f309b9f7a4c171d362",
+      "translatedAt": "2026-12-12T02:02:44.218Z"
     },
     "langsmith/python/managed-agents-deploy.md": {
       "hash": "b880f8dec6b01d0673359dcda8b1bc4317b46854",
@@ -8331,8 +8331,8 @@
       "translatedAt": "2026-12-09T23:48:26.780Z"
     },
     "langsmith/python/managed-agents-connections.md": {
-      "hash": "c4c9d8a330e511631c18bb50ab87e76df7dc6bdb",
-      "translatedAt": "2026-12-09T23:48:27.013Z"
+      "hash": "d49ac91e9fcb2d59b4fb15ab31bf3e79b0478fc6",
+      "translatedAt": "2026-12-12T02:02:45.920Z"
     },
     "langsmith/python/managed-agents-dreaming.md": {
       "hash": "2b786a86d500992314b0f3b05df25ac2e3515972",
@@ -8488,13 +8488,44 @@
     "langsmith/smith-api/sessions/delete-projects.md": {
       "hash": "df201233ee11dd403f0886d7b00d49671cc6a884",
       "translatedAt": "2026-12-11T02:09:54.817Z"
+    },
+    "api-reference/integrations-v2/list-github-installation-refs.md": {
+      "hash": "e22b0044724921b3f346e0a6c72b2135134f6117",
+      "translatedAt": "2026-12-12T01:58:38.454Z"
+    },
+    "langsmith/javascript/managed-agents-changelog.md": {
+      "hash": "7be9c1cb65a24e1e85a713021f2b113f4e6bdb55",
+      "translatedAt": "2026-12-12T02:01:31.830Z"
+    },
+    "langsmith/python/managed-agents-changelog.md": {
+      "hash": "a1df6679a2dbd0230207626bcc70ad7b0543bc66",
+      "translatedAt": "2026-12-12T02:02:27.286Z"
+    },
+    "langsmith/streaming-behavior-changes.md": {
+      "hash": "f303132ed891ab8af59be11990cb268c37c13740",
+      "translatedAt": "2026-12-12T02:03:02.946Z"
+    },
+    "oss/javascript/migrate/event-streaming.md": {
+      "hash": "910f13af5110e057e8e6db056f13eb077d2cd3b5",
+      "translatedAt": "2026-12-12T02:07:23.754Z",
+      "failed": true
+    },
+    "oss/javascript/migrate/react-v2.md": {
+      "hash": "89a6909b4ff1e17f7d5dee37cb90eef54f51cfa7",
+      "translatedAt": "2026-12-12T02:07:26.404Z",
+      "failed": true
+    },
+    "oss/python/migrate/event-streaming.md": {
+      "hash": "56492409a8ec49a8bc28cbd8134c40f0e848cc01",
+      "translatedAt": "2026-12-12T02:09:29.658Z",
+      "failed": true
     }
   },
-  "updatedAt": "2026-12-11T02:13:23.549Z",
+  "updatedAt": "2026-12-12T02:09:40.342Z",
   "stats": {
-    "translated": 136,
-    "skipped": 1729,
-    "failed": 3,
-    "total": 1868
+    "translated": 61,
+    "skipped": 1701,
+    "failed": 101,
+    "total": 1863
   }
 }

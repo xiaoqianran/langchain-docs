@@ -6,18 +6,17 @@
 
 将代理部署到LangSmith时，您通常需要在服务器启动时初始化数据库连接等资源，并确保它们在服务器关闭时正确关闭。生命周期事件可让您连接到服务器的启动和关闭序列来处理这些关键的设置和拆卸任务。
 
-这与 [adding custom routes](/langsmith/custom-routes) 的工作方式相同。您只需提供自己的[⟦T4⟧](https://starlette.dev/applications/)应用程序（包括[⟦T5⟧](https://fastapi.tiangolo.com/)、[⟦T6⟧](https://fastht.ml/)及其他兼容应用程序）。
+这与 [adding custom routes](/langsmith/custom-routes) 的工作方式相同。提供您自己的[⟦T4⟧](https://starlette.dev/applications/)应用程序（包括[⟦T5⟧](https://fastapi.tiangolo.com/)、[⟦T6⟧](https://fastht.ml/)和其他兼容应用程序）。
 
 下面是使用 FastAPI 的示例。
 
 > [!注意]
 >
->“仅限Python”
-> 目前，我们仅支持使用 `langgraph-api>=0.0.26` 的 Python 部署中的自定义生命周期事件。
+> 自定义生命周期事件仅在 Python 部署中可用，并且需要 `langgraph-api>=0.0.26`。
 
 ## 创建应用程序
 
-从 **现有** LangSmith 应用程序开始，将以下生命周期代码添加到您的 `webapp.py` 文件中。如果您从头开始，则可以使用 CLI 从模板创建新应用程序。
+从 **现有** LangSmith 应用程序开始，将以下生命周期代码添加到您的 `webapp.py` 文件中。如果您是从头开始，则可以使用 CLI 从模板创建新应用程序。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langgraph new --template=new-langgraph-project-python my_new_project
@@ -73,15 +72,15 @@ app = FastAPI(lifespan=lifespan)
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langgraph dev --no-browser
-```当服务器启动时，您应该看到打印的启动消息，当您使用 `Ctrl+C` 停止服务器时，您应该看到打印的清理消息。
+```
 
-## 部署
+当服务器启动时，您应该看到打印的启动消息，当您使用 `Ctrl+C` 停止服务器时，您应该看到打印的清理消息。## 部署
 
 您可以将应用程序按原样部署到云或自托管平台。
 
 ## 后续步骤
 
-现在您已将生命周期事件添加到部署中，您可以使用类似的技术添加 [custom routes](/langsmith/custom-routes) 或 [custom middleware](/langsmith/custom-middleware) 来进一步自定义服务器的行为。
+现在您已将生命周期事件添加到部署中，您可以使用类似的技术添加 [custom routes](/langsmith/custom-routes) 或 [custom server middleware](/langsmith/custom-middleware) 来进一步自定义服务器的行为。
 
 ***
 

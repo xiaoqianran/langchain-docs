@@ -21,8 +21,8 @@
 工具和仪表板，其中显示有用的内容比精确更重要
 控制。本页涵盖了声明式生成 UI
 [json-render](https://json-render.dev)，生成式 UI 框架
-定义组件目录、使用 AI 生成规格并安全地渲染它们
-跨越 React、Vue、Svelte 和 Angular。对于 Google 的 A2UI 规范（集成
+它定义组件目录，使用人工智能生成规格，并安全地渲染它们。
+对于 Google 的 A2UI 规范（集成
 通过 CopilotKit），请参阅下面的[A2UI](#a2ui-an-alternative-declarative-spec)。
 
 ## 何时使用此方法
@@ -102,7 +102,7 @@ const catalog = defineCatalog(schema, {
 使用 `defineRegistry` 获取目录 props 和
 你的组件功能：
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { defineRegistry, Renderer, JSONUIProvider } from "@json-render/react";
 
 const { registry } = defineRegistry(catalog, {
@@ -133,37 +133,11 @@ const { registry } = defineRegistry(catalog, {
 });
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { h } from "vue";
-import { defineRegistry, Renderer, JSONUIProvider } from "@json-render/vue";
-
-const { registry } = defineRegistry(catalog, {
-  components: {
-    Card: ({ props, children }) =>
-      h("div", { class: "card" }, [
-        props.title ? h("h2", null, props.title) : null,
-        children,
-      ]),
-    Stack: ({ props, children }) =>
-      h("div", { class: `stack stack-${props.direction ?? "vertical"} gap-${props.gap ?? "md"}` }, children),
-    TextInput: ({ props }) =>
-      h("div", null, [
-        props.label ? h("label", null, props.label) : null,
-        h("input", { type: props.type ?? "text", placeholder: props.placeholder }),
-      ]),
-    Button: ({ props }) =>
-      h("button", { class: props.variant ?? "primary" }, props.label),
-  },
-});
-</script>
-```
-
 ## 连接到代理该代理使用结构化输出返回 json-render 规范。设置`useStream`
 与您的代理的助理 ID，然后从 AI 消息中提取规范
 `tool_calls`：
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { AIMessage } from "langchain";
 
@@ -177,59 +151,6 @@ function GenerativeUI() {
   const rawSpec = aiMessage?.tool_calls?.[0]?.args;
 
   // ... filter and render (see streaming section below)
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { AIMessage } from "langchain";
-import { computed } from "vue";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "generative_ui",
-});
-
-const aiMessage = computed(() => stream.messages.value.find(AIMessage.isInstance));
-const rawSpec = computed(() => aiMessage.value?.tool_calls?.[0]?.args);
-</script>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { AIMessage } from "langchain";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "generative_ui",
-  });
-
-  const aiMessage = $derived(stream.messages.find((m) => AIMessage.isInstance(m)));
-  const rawSpec = $derived(aiMessage?.tool_calls?.[0]?.args);
-</script>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import { AIMessage } from "langchain";
-
-@Component({
-  selector: "app-generative-ui",
-  template: `...`,
-})
-export class GenerativeUIComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "generative_ui",
-  });
-
-  get rawSpec() {
-    const ai = this.stream.messages().find(AIMessage.isInstance);
-    return ai?.tool_calls?.[0]?.args;
-  }
 }
 ```
 
@@ -329,7 +250,7 @@ Google 的声明式流优先生成 UI 规范，通过集成
 * **固定架构**：组件树在前端和代理上定义
   仅将数据传输到其中，以实现最快且最可预测的渲染。
 
-有关详细信息，请参阅 CopilotKit 的 [A2UI](https://docs.copilotkit.ai/generative-ui/a2ui) 文档，
+有关详细信息，请参阅 CopilotKit 关于 [A2UI](https://docs.copilotkit.ai/generative-ui/a2ui) 的文档，
 [dynamic schema](https://docs.copilotkit.ai/generative-ui/a2ui/dynamic-schema)，以及
 [fixed schema](https://docs.copilotkit.ai/generative-ui/a2ui/fixed-schema)。至
 将 CopilotKit 连接到 LangGraph 部署，请参阅 [CopilotKit](/oss/javascript/langchain/frontend/integrations/copilotkit)。
@@ -339,7 +260,7 @@ Google 的声明式流优先生成 UI 规范，通过集成
 * **渲染前验证**：始终检查元素是否具有有效的 `type` 和
   在传递给渲染器之前非空`props`，因为流传输会传递部分数据。
 * **流式传输设计**：在流式传输期间传递`loading={true}`，以便渲染器
-  优雅地照顾尚未到来的孩子。用户看到 UI 构建
+  优雅地接待尚未到来的孩子。用户看到 UI 构建
   实时而不是等待完整响应。
 * **具有设计标记的样式**：使用 CSS 自定义属性来渲染组件
   自动适应浅色和深色主题。

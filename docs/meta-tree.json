@@ -363,6 +363,12 @@
           "rel": "api-reference/integrations-v2/list-forge-github-installations.md"
         }
       ],
+      "list-github-installation-refs": [
+        {
+          "title": "List Github Installation Refs",
+          "rel": "api-reference/integrations-v2/list-github-installation-refs.md"
+        }
+      ],
       "list-github-installation-repositories": [
         {
           "title": "List Github Installation Repositories",
@@ -1121,7 +1127,7 @@
       ],
       "custom-middleware": [
         {
-          "title": "How to add custom middleware",
+          "title": "How to add custom server middleware",
           "rel": "langsmith/custom-middleware.md"
         }
       ],
@@ -1221,40 +1227,10 @@
           "rel": "langsmith/define-target-function.md"
         }
       ],
-      "deploy-cloudflare-workers": [
-        {
-          "title": "Deploy with Cloudflare Workers",
-          "rel": "langsmith/deploy-cloudflare-workers.md"
-        }
-      ],
-      "deploy-deno": [
-        {
-          "title": "Deploy with Deno Deploy",
-          "rel": "langsmith/deploy-deno.md"
-        }
-      ],
-      "deploy-frameworks-and-platforms": [
-        {
-          "title": "Deploy full-stack web apps",
-          "rel": "langsmith/deploy-frameworks-and-platforms.md"
-        }
-      ],
       "deploy-google-adk": [
         {
           "title": "Deploy Google ADK agents",
           "rel": "langsmith/deploy-google-adk.md"
-        }
-      ],
-      "deploy-nextjs": [
-        {
-          "title": "Deploy with Next.js",
-          "rel": "langsmith/deploy-nextjs.md"
-        }
-      ],
-      "deploy-nuxt": [
-        {
-          "title": "Deploy with Nuxt",
-          "rel": "langsmith/deploy-nuxt.md"
         }
       ],
       "deploy-other-frameworks": [
@@ -1279,12 +1255,6 @@
         {
           "title": "Self-host standalone servers",
           "rel": "langsmith/deploy-standalone-server.md"
-        }
-      ],
-      "deploy-sveltekit": [
-        {
-          "title": "Deploy with SvelteKit",
-          "rel": "langsmith/deploy-sveltekit.md"
         }
       ],
       "deploy-to-agent-environment": [
@@ -3171,6 +3141,12 @@
           "rel": "langsmith/streaming.md"
         }
       ],
+      "streaming-behavior-changes": [
+        {
+          "title": "Streaming behavior changes",
+          "rel": "langsmith/streaming-behavior-changes.md"
+        }
+      ],
       "studio": [
         {
           "title": "LangSmith Studio",
@@ -4317,6 +4293,12 @@
           "rel": "langsmith/javascript/managed-agents-browser-use.md"
         }
       ],
+      "managed-agents-changelog": [
+        {
+          "title": "Managed Agents changelog",
+          "rel": "langsmith/javascript/managed-agents-changelog.md"
+        }
+      ],
       "managed-agents-channels": [
         {
           "title": "Connect Managed Agents to channels",
@@ -4561,6 +4543,12 @@
         {
           "title": "Browser use",
           "rel": "langsmith/python/managed-agents-browser-use.md"
+        }
+      ],
+      "managed-agents-changelog": [
+        {
+          "title": "Managed Agents changelog",
+          "rel": "langsmith/python/managed-agents-changelog.md"
         }
       ],
       "managed-agents-channels": [
@@ -7589,10 +7577,6 @@
           "rel": "oss/javascript/deepagents/dynamic-subagents.md"
         },
         {
-          "title": "Event streaming",
-          "rel": "oss/javascript/deepagents/event-streaming.md"
-        },
-        {
           "title": "Fault tolerance",
           "rel": "oss/javascript/deepagents/fault-tolerance.md"
         },
@@ -7855,10 +7839,6 @@
         {
           "title": "Deployment",
           "rel": "oss/javascript/langchain/deploy.md"
-        },
-        {
-          "title": "Event streaming",
-          "rel": "oss/javascript/langchain/event-streaming.md"
         },
         {
           "title": "Branching chat",
@@ -8143,10 +8123,6 @@
           "rel": "oss/javascript/langgraph/deploy.md"
         },
         {
-          "title": "Event streaming",
-          "rel": "oss/javascript/langgraph/event-streaming.md"
-        },
-        {
           "title": "Fault tolerance",
           "rel": "oss/javascript/langgraph/fault-tolerance.md"
         },
@@ -8271,6 +8247,10 @@
       ],
       "migrate": [
         {
+          "title": "Move from event streaming to stream()",
+          "rel": "oss/javascript/migrate/event-streaming.md"
+        },
+        {
           "title": "Migrate to @langchain/mcp-adapters 2.0",
           "rel": "oss/javascript/migrate/langchain-mcp-adapters.md"
         },
@@ -8281,6 +8261,10 @@
         {
           "title": "LangGraph v1 migration guide",
           "rel": "oss/javascript/migrate/langgraph-v1.md"
+        },
+        {
+          "title": "Migrate to @langchain/react 2.0",
+          "rel": "oss/javascript/migrate/react-v2.md"
         }
       ],
       "reference": [
@@ -8515,10 +8499,6 @@
           "rel": "oss/python/deepagents/dynamic-subagents.md"
         },
         {
-          "title": "Event streaming",
-          "rel": "oss/python/deepagents/event-streaming.md"
-        },
-        {
           "title": "Fault tolerance",
           "rel": "oss/python/deepagents/fault-tolerance.md"
         },
@@ -8737,10 +8717,6 @@
         {
           "title": "Deployment",
           "rel": "oss/python/langchain/deploy.md"
-        },
-        {
-          "title": "Event streaming",
-          "rel": "oss/python/langchain/event-streaming.md"
         },
         {
           "title": "Branching chat",
@@ -9025,10 +9001,6 @@
           "rel": "oss/python/langgraph/deploy.md"
         },
         {
-          "title": "Event streaming",
-          "rel": "oss/python/langgraph/event-streaming.md"
-        },
-        {
           "title": "Fault tolerance",
           "rel": "oss/python/langgraph/fault-tolerance.md"
         },
@@ -9152,6 +9124,10 @@
         }
       ],
       "migrate": [
+        {
+          "title": "Move from event streaming to stream()",
+          "rel": "oss/python/migrate/event-streaming.md"
+        },
         {
           "title": "Migrate from langchain-mcp-adapters",
           "rel": "oss/python/migrate/langchain-mcp-adapters.md"

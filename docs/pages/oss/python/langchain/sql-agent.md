@@ -518,21 +518,12 @@ Run the agent on a sample query and observe its behavior:
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 question = "Which genre on average has the longest tracks?"
 
-stream = agent.stream_events(
+for step in agent.stream(
     {"messages": [{"role": "user", "content": question}]},
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output
+    stream_mode="values",
+    version="v2",
+):
+    step["data"]["messages"][-1].pretty_print()
 ```
 
 ```
@@ -843,7 +834,7 @@ agent = create_agent(
 
 > [!NOTE]
 >
-> We've added a [checkpointer](/oss/python/langchain/short-term-memory) to our agent to allow execution to be paused and resumed. See the [human-in-the-loop guide](/oss/python/langchain/human-in-the-loop) for detalis on this as well as available middleware configurations.
+> We've added a [checkpointer](/oss/python/langchain/short-term-memory) to our agent to allow execution to be paused and resumed. See the [human-in-the-loop guide](/oss/python/langchain/human-in-the-loop) for details on this as well as available middleware configurations.
 
 On running the agent, it will now pause for review before executing the `sql_db_query` tool:
 
@@ -851,22 +842,19 @@ On running the agent, it will now pause for review before executing the `sql_db_
 question = "Which genre on average has the longest tracks?"
 config = {"configurable": {"thread_id": "1"}} # [!code highlight]
 
-stream = agent.stream_events( # [!code highlight]
+for step in agent.stream(
     {"messages": [{"role": "user", "content": question}]},
     config, # [!code highlight]
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-if stream.interrupted: # [!code highlight]
-    print("INTERRUPTED:") # [!code highlight]
-    interrupt = stream.interrupts[0] # [!code highlight]
-    for request in interrupt.value["action_requests"]: # [!code highlight]
-        print(request["description"]) # [!code highlight]
+    stream_mode="values",
+    version="v2",
+):
+    if step["interrupts"]: # [!code highlight]
+        print("INTERRUPTED:") # [!code highlight]
+        interrupt = step["interrupts"][0] # [!code highlight]
+        for request in interrupt.value["action_requests"]: # [!code highlight]
+            print(request["description"]) # [!code highlight]
+    else:
+        step["data"]["messages"][-1].pretty_print()
 ```
 
 ```
@@ -884,22 +872,19 @@ We can resume execution, in this case accepting the query, using [Command](/oss/
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.types import Command # [!code highlight]
 
-stream = agent.stream_events( # [!code highlight]
+for step in agent.stream(
     Command(resume={"decisions": [{"type": "approve"}]}), # [!code highlight]
     config,
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-if stream.interrupted:
-    print("INTERRUPTED:")
-    interrupt = stream.interrupts[0]
-    for request in interrupt.value["action_requests"]:
-        print(request["description"])
+    stream_mode="values",
+    version="v2",
+):
+    if step["interrupts"]:
+        print("INTERRUPTED:")
+        interrupt = step["interrupts"][0]
+        for request in interrupt.value["action_requests"]:
+            print(request["description"])
+    else:
+        step["data"]["messages"][-1].pretty_print()
 ```
 
 ```

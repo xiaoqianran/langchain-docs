@@ -4,7 +4,7 @@
 
 This guide assumes knowledge of what double-texting is, which you can learn about in the [double-texting conceptual guide](/langsmith/double-texting).
 
-The guide covers the `interrupt` option for double texting, which interrupts the prior run of the graph and starts a new one with the double-text. This option does not delete the first run, but rather keeps it in the database but sets its status to `interrupted`. Below is a quick example of using the `interrupt` option.
+The `interrupt` strategy stops the current run and starts a new run with the new input. Agent Server keeps the first run and marks it as `interrupted`. The new run starts from the latest saved checkpoint. Output from a node that was still running is not in that checkpoint.
 
 ## Setup
 
@@ -85,7 +85,9 @@ Now, let's import our required packages and instantiate our client, assistant, a
 
 ## Create runs
 
-Now we can start our two runs and join the second one until it has completed:
+This example waits two seconds before interrupting the first run. The delay does not guarantee that the first run reaches a particular checkpoint.
+
+Start the first run, wait two seconds, then start the second run with the `interrupt` strategy. Join the second run to wait for it to complete:
 
 > [tab] Python
 >
@@ -96,7 +98,6 @@ Now we can start our two runs and join the second one until it has completed:
 >     assistant_id,
 >     input={"messages": [{"role": "user", "content": "what's the weather in sf?"}]},
 > )
-> # sleep a bit to get partial outputs from the first run
 > await asyncio.sleep(2)
 > run = await client.runs.create(
 >     thread["thread_id"],
@@ -117,7 +118,6 @@ Now we can start our two runs and join the second one until it has completed:
 >   assistantId,
 >   { input: { messages: [{ role: "human", content: "what's the weather in sf?" }] } }
 > );
-> // sleep a bit to get partial outputs from the first run
 > await new Promise(resolve => setTimeout(resolve, 2000));
 >
 > let run = await client.runs.create(
@@ -155,7 +155,7 @@ Now we can start our two runs and join the second one until it has completed:
 
 ## View run results
 
-We can see that the thread has partial data from the first run + data from the second run
+Inspect the thread state after the second run completes. The messages from the first run depend on what Agent Server saved before the interruption.
 
 > [tab] Python
 >
@@ -188,7 +188,7 @@ We can see that the thread has partial data from the first run + data from the s
 > done
 > ```
 
-Output:
+In this example, the first run saves the San Francisco tool call and its result before the interruption. The final response is for the second run, about New York City.
 
 ```
 ================================ Human Message =================================

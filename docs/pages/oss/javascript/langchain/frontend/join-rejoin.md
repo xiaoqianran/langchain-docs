@@ -22,14 +22,15 @@ Traditional streaming APIs tightly couple the client and server: if the client d
 
 ## Core concepts
 
-The join/rejoin pattern involves three key mechanisms:
+The join/rejoin pattern uses these options and methods:
 
 | Method / Option | Purpose |
 | - | - |
 | `threadId` | Bind the stream to the LangGraph thread you want to observe |
 | `onThreadId` | Persist newly-created thread IDs so a remount can reconnect |
 | `stream.disconnect()` | Leave the stream client-side while the agent keeps running server-side |
-| Remount with the same `threadId` | Reattach to in-flight work for that thread |
+| `stream.hydrate()` | Read the thread again and join its running run |
+| Remount with the same `threadId` | Reattach to in-flight work after navigation or a page reload |
 
 > [!NOTE]
 >
@@ -47,13 +48,12 @@ in-flight run.
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](/oss/python/langchain/frontend/overview#type-inference) or [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) backends.
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { useCallback, useState } from "react";
 
 function Chat() {
   const [connected, setConnected] = useState(true);
-  const [mountKey, setMountKey] = useState(0);
   const [threadId, setThreadId] = useState<string | null>(
     () => sessionStorage.getItem("activeThreadId"),
   );
@@ -73,13 +73,13 @@ function Chat() {
     setConnected(false);
   }, [stream]);
 
-  const rejoin = useCallback(() => {
-    setMountKey((key) => key + 1);
+  const rejoin = useCallback(async () => {
+    await stream.hydrate();
     setConnected(true);
-  }, []);
+  }, [stream]);
 
   return (
-    <div key={mountKey}>
+    <div>
       <ConnectionStatus connected={connected} />
       <MessageList messages={stream.messages} />
       <ChatControls
@@ -91,137 +91,6 @@ function Chat() {
       />
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { ref } from "vue";
-
-const connected = ref(true);
-const mountKey = ref(0);
-const threadId = ref<string | null>(sessionStorage.getItem("activeThreadId"));
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "join_rejoin",
-  threadId,
-  onThreadId(id) {
-    threadId.value = id;
-    if (id) sessionStorage.setItem("activeThreadId", id);
-  },
-});
-
-function disconnect() {
-  void stream.disconnect();
-  connected.value = false;
-}
-
-function rejoin() {
-  mountKey.value += 1;
-  connected.value = true;
-}
-</script>
-
-<template>
-  <div :key="mountKey">
-    <ConnectionStatus :connected="connected" />
-    <MessageList :messages="stream.messages" />
-    <ChatControls
-      :stream="stream"
-      :threadId="threadId"
-      :connected="connected"
-      @disconnect="disconnect"
-      @rejoin="rejoin"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  let connected = $state(true);
-  let mountKey = $state(0);
-  let threadId = $state<string | null>(sessionStorage.getItem("activeThreadId"));
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "join_rejoin",
-    threadId: () => threadId,
-    onThreadId(id) {
-      threadId = id;
-      if (id) sessionStorage.setItem("activeThreadId", id);
-    },
-  });
-
-  function disconnect() {
-    void stream.disconnect();
-    connected = false;
-  }
-
-  function rejoin() {
-    mountKey += 1;
-    connected = true;
-  }
-</script>
-
-<div key={mountKey}>
-  <ConnectionStatus {connected} />
-  <MessageList messages={stream.messages} />
-  <ChatControls
-    {threadId}
-    {connected}
-    onDisconnect={disconnect}
-    onRejoin={rejoin}
-  />
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, signal } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <connection-status [connected]="connected()" />
-    <message-list [messages]="stream.messages()" />
-    <chat-controls
-      [stream]="stream"
-      [threadId]="threadId()"
-      [connected]="connected()"
-      (disconnect)="disconnect()"
-      (rejoin)="rejoin()"
-    />
-  `,
-})
-export class ChatComponent {
-  threadId = signal<string | null>(sessionStorage.getItem("activeThreadId"));
-  connected = signal(true);
-  mountKey = signal(0);
-
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "join_rejoin",
-    threadId: this.threadId,
-    onThreadId: (id) => {
-      this.threadId.set(id);
-      if (id) sessionStorage.setItem("activeThreadId", id);
-    },
-  });
-
-  disconnect() {
-    void this.stream.disconnect();
-    this.connected.set(false);
-  }
-
-  rejoin() {
-    this.mountKey.update((key) => key + 1);
-    this.connected.set(true);
-  }
 }
 ```
 
@@ -243,26 +112,27 @@ await stream.disconnect();
 // equivalent to: await stream.stop({ cancel: false })
 ```
 
-Do **not** use `stream.stop()` here — by default it cancels the run on the server.
+Do **not** use `stream.stop()` here. By default, it cancels the run on the server.
 
 After calling `disconnect()`:
 
 * `stream.isLoading` becomes `false`
 * Your own `connected` flag should also become `false`
-* The message list retains all messages received up to the disconnect point
+* The messages already shown stay, except a reply cut off mid-step, which disappears
 * The agent continues running on the server
-* No new messages are received until you rejoin
+* No new tokens stream until you rejoin
 
 ## Rejoining a stream
 
-Remount the stream consumer with the saved thread ID to reconnect. In React, the
-demo bumps a `mountKey`; in other frameworks, use the equivalent remount or
-conditional-render pattern:
+Call `stream.hydrate()` to read the thread again and join its running run:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-setMountKey((key) => key + 1);
+await stream.hydrate();
 setConnected(true);
 ```
+
+A component that mounts with the saved thread ID, for example after navigation
+or a page reload, joins the running run the same way.
 
 After rejoining:
 

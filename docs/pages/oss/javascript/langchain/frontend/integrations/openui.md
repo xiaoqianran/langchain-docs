@@ -496,7 +496,7 @@ root = Stack([..., followUpCard])
 
 ## Build a parallel dashboard with Deep Agents
 
-The flow above renders one OpenUI program into one surface. For richer apps, a [Deep Agents](/oss/javascript/deepagents/overview) coordinator can delegate to several specialist agents that each stream their own OpenUI panel concurrently, all over one [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) connection. The [OpenUI parallel dashboard example](https://github.com/langchain-ai/streaming-cookbook/tree/main/typescript/openui) turns one dashboard brief into independently streaming Stripe, PostHog, GitHub, and Calendar panels, with no custom graph or stream-demultiplexing code.
+The flow above renders one OpenUI program into one surface. For richer apps, a [Deep Agents](/oss/javascript/deepagents/overview) coordinator can delegate to several specialist agents that each stream their own OpenUI panel concurrently, all over one [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) connection. The example below turns one dashboard brief into independently streaming Stripe, PostHog, GitHub, and Calendar panels, with no custom graph or stream-demultiplexing code.
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 %%{
@@ -610,8 +610,12 @@ One `useStream` connection carries the coordinator and every panel. The panels a
 ```tsx expandable App.tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { memo } from "react";
 
-import type { SubagentDiscoverySnapshot } from "@langchain/langgraph-sdk/stream";
-import { useMessages, useStream } from "@langchain/react";
+import {
+  useMessages,
+  useStream,
+  type AnyStream,
+  type SubagentDiscoverySnapshot,
+} from "@langchain/react";
 import { Renderer, type ActionEvent } from "@openuidev/react-lang";
 
 import { library } from "./library";
@@ -624,7 +628,7 @@ const Panel = memo(function Panel({
   isStreaming,
   onAction,
 }: {
-  stream: ReturnType<typeof useStream>;
+  stream: AnyStream;
   snapshot: SubagentDiscoverySnapshot;
   isStreaming: boolean;
   onAction: (event: ActionEvent) => void;

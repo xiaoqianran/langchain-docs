@@ -4,7 +4,7 @@
 
 > [!NOTE]
 >
-> Deleting a workspace is supported **nativley in LangSmith Self-Hosted v0.10**. View [instructions for deleting a workspace](/langsmith/set-up-hierarchy#delete-a-workspace).
+> Deleting a workspace is supported **natively in LangSmith Self-Hosted v0.10**. View [instructions for deleting a workspace](/langsmith/set-up-hierarchy#delete-a-workspace).
 >
 > Follow the guide below for Self-Hosted versions before v0.10.
 

@@ -21,8 +21,8 @@ trading pixel-perfection for breadth, which suits secondary interactions, intern
 tools, and dashboards where showing something useful matters more than exact
 control. This page covers declarative generative UI with
 [json-render](https://json-render.dev), a generative UI framework
-that defines component catalogs, generates specs with AI, and renders them safely
-across React, Vue, Svelte, and Angular. For Google's A2UI specification (integrated
+that defines component catalogs, generates specs with AI, and renders them safely.
+For Google's A2UI specification (integrated
 via CopilotKit), see [A2UI](#a2ui-an-alternative-declarative-spec) below.
 
 ## When to use this approach
@@ -104,7 +104,7 @@ The registry maps each catalog component to its actual rendering implementation.
 Use `defineRegistry` to get type-safe bindings between the catalog props and
 your component functions:
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { defineRegistry, Renderer, JSONUIProvider } from "@json-render/react";
 
 const { registry } = defineRegistry(catalog, {
@@ -135,39 +135,13 @@ const { registry } = defineRegistry(catalog, {
 });
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { h } from "vue";
-import { defineRegistry, Renderer, JSONUIProvider } from "@json-render/vue";
-
-const { registry } = defineRegistry(catalog, {
-  components: {
-    Card: ({ props, children }) =>
-      h("div", { class: "card" }, [
-        props.title ? h("h2", null, props.title) : null,
-        children,
-      ]),
-    Stack: ({ props, children }) =>
-      h("div", { class: `stack stack-${props.direction ?? "vertical"} gap-${props.gap ?? "md"}` }, children),
-    TextInput: ({ props }) =>
-      h("div", null, [
-        props.label ? h("label", null, props.label) : null,
-        h("input", { type: props.type ?? "text", placeholder: props.placeholder }),
-      ]),
-    Button: ({ props }) =>
-      h("button", { class: props.variant ?? "primary" }, props.label),
-  },
-});
-</script>
-```
-
 ## Connect to the agent
 
 The agent uses structured output to return a json-render spec. Set up `useStream`
 with your agent's assistant ID, then extract the spec from the AI message's
 `tool_calls`:
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { AIMessage } from "langchain";
 
@@ -181,59 +155,6 @@ function GenerativeUI() {
   const rawSpec = aiMessage?.tool_calls?.[0]?.args;
 
   // ... filter and render (see streaming section below)
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { AIMessage } from "langchain";
-import { computed } from "vue";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "generative_ui",
-});
-
-const aiMessage = computed(() => stream.messages.value.find(AIMessage.isInstance));
-const rawSpec = computed(() => aiMessage.value?.tool_calls?.[0]?.args);
-</script>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { AIMessage } from "langchain";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "generative_ui",
-  });
-
-  const aiMessage = $derived(stream.messages.find((m) => AIMessage.isInstance(m)));
-  const rawSpec = $derived(aiMessage?.tool_calls?.[0]?.args);
-</script>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import { AIMessage } from "langchain";
-
-@Component({
-  selector: "app-generative-ui",
-  template: `...`,
-})
-export class GenerativeUIComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "generative_ui",
-  });
-
-  get rawSpec() {
-    const ai = this.stream.messages().find(AIMessage.isInstance);
-    return ai?.tool_calls?.[0]?.args;
-  }
 }
 ```
 

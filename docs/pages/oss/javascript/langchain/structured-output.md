@@ -56,6 +56,8 @@ The structured response is returned in the `structuredResponse` key of the agent
 >
 > If tools are specified, the model must support simultaneous use of tools and structured output.
 
+To read the validated response from a streaming run, see [Stream structured output](/oss/javascript/langchain/streaming#stream-structured-output).
+
 ## Provider strategy
 
 Some model providers support structured output natively through their APIs (e.g. OpenAI, xAI (Grok), Gemini, Anthropic (Claude)). This is the most reliable method when available.

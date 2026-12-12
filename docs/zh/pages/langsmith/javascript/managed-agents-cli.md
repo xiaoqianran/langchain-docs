@@ -6,13 +6,13 @@
 
 mda 命令、项目文件和部署行为的参考。
 
-`mda` CLI 编译并部署代码优先 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)。
+`mda` CLI 编译并部署代码优先[LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)。
 
 它包含在 `managed-deepagents` npm 包中。
 
 > [!注意]
 >
-> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
+> LangSmith 托管代理位于 [beta](/langsmith/release-stages) 上的 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 
 要了解最快的端到端路径，请参阅[quickstart](/langsmith/javascript/managed-agents-quickstart)。有关工作流程指南，请参阅 [Identity](/langsmith/javascript/managed-agents-identity)、[Memory](/langsmith/javascript/managed-agents-memory)、[Evals](/langsmith/javascript/managed-agents-evals)、[Custom tools](/langsmith/javascript/managed-agents-tools)、[Connections](/langsmith/javascript/managed-agents-connections)、[Custom middleware](/langsmith/javascript/managed-agents-middleware)、[Sandboxes](/langsmith/javascript/managed-agents-sandboxes)、[Channels](/langsmith/javascript/managed-agents-channels)、[Schedules](/langsmith/javascript/managed-agents-schedules) 和[Deploy an agent](/langsmith/javascript/managed-agents-deploy)。
 
@@ -64,7 +64,7 @@ LangSmith API 密钥对部署进行身份验证。代理的模型提供者在运
 
 `mda deploy` 转发非保留的 `.env` 条目，例如 `OPENAI_API_KEY`、MCP 令牌和自定义工具凭证，作为托管部署机密。保留的平台变量（包括 `LANGSMITH_API_KEY`、`LANGGRAPH_HOST_API_KEY`、`LANGCHAIN_API_KEY` 和 `LANGSMITH_WORKSPACE_ID`）用于 CLI 身份验证和部署路由，但不会作为用户管理的部署机密上传。
 
-## 命令概述|命令|使用|
+## 命令概述|命令 |使用|
 | - | - |
 | `mda --help` |显示 CLI 帮助。 |
 | `mda --version` |显示已安装的 CLI 版本。 |
@@ -79,7 +79,7 @@ LangSmith API 密钥对部署进行身份验证。代理的模型提供者在运
 | `mda channels init slack` |将 Slack 通道声明添加到当前项目。 |
 | `mda channels setup [channel]` |为已部署的代理设置项目通道，而无需进行部署。 |
 | `mda logs [path]` |已部署代理的尾部代理服务器日志。 |
-| `mda delete [path]` / `mda destroy [path]` |删除已部署的代理及其创建的 LangSmith 资源。 |
+| `mda delete [path]` / `mda destroy [path]` |删除已部署的代理及其创建的LangSmith资源。 |
 
 ## 初始化项目
 
@@ -100,9 +100,8 @@ bunx managed-deepagents init my-agent
 | `name` |所需的项目目录名称。如果目标已存在，则该命令失败。 |
 | `--instructions TEXT` |系统提示写入`instructions.md`。 |
 | `--instructions-file PATH` |从文件中读取 `instructions.md` 的系统提示，或者当设置为 `-` 时从标准输入中读取。 |
-| `--identity` |使用用户拥有的线程添加托管身份验证。 |
 | `--memory agent\|none` |可以选择编写根内存声明。如果省略，则不会创建内存文件并且持久内存将关闭。 |
-| `--model SPEC` |对代理运行的模型进行建模，如`provider:model`。 |
+| `--model SPEC` |对代理运行的模型进行建模，如`provider:model`。对于 [LLM Gateway](/langsmith/javascript/managed-agents-agent-definition#use-llm-gateway)，传递 `langsmith:provider/model` ID。 |
 | `--no-sandbox` |省略托管沙箱声明。 |
 | `--channel slack` |使用 Slack 通道声明初始化代理。可重复； `--channels` 是别名。 |
 | `--from AGENT_ID` |将保存的舰队代理导出到新项目中。无法与脚手架自定义标志结合使用。 |
@@ -111,9 +110,9 @@ bunx managed-deepagents init my-agent
 
 > [!注意]
 >
-> 队列导出需要 LangSmith Managed Agents CLI v0.10.5 或更高版本。对于自托管 LangSmith，请使用 v0.10.7 或更高版本。有关 Studio 工作流程、身份验证和导出限制，请参阅 [Export a Studio agent](/langsmith/javascript/managed-agents-export-from-fleet)。 CLI 会写入 `FLEET_EXPORT.md`，其中包含警告和部署前需要完成的手动步骤。
+> 队列导出需要 LangSmith Managed Agents CLI v0.10.5 或更高版本。对于自托管 LangSmith，请使用 v0.10.7 或更高版本。
 
-要将 Slack 包含在新项目中：
+有关 Studio 工作流程、身份验证和导出限制，请参阅 [Export a Studio agent](/langsmith/javascript/managed-agents-export-from-fleet)。 CLI 会写入 `FLEET_EXPORT.md`，其中包含警告和部署前需要完成的手动步骤。要将 Slack 包含在新项目中：
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx managed-deepagents init my-agent --channel slack
@@ -135,6 +134,8 @@ bunx managed-deepagents init my-agent --channel slack
 | - | - |
 | `agent.ts` |命名为`agent`从`defineDeepAgent(...)`导出。 |
 | `instructions.md` |托管系统提示。 |
+| `identity.ts` | [Identity](/langsmith/javascript/managed-agents-identity) 声明，要求调用者提供 LangSmith API 密钥。 |
+| `sandbox/index.ts` |管理[sandbox](/langsmith/javascript/managed-agents-sandboxes)声明。将其保留为 `--no-sandbox`。 |
 | `package.json` |最小的特定于语言的清单。 |
 | `README.md` |本地项目说明。 |
 | `AGENTS.md` |在项目中工作的编码代理的说明：项目的命令，除非用户要求，否则不要运行`mda deploy`。构建和部署将其保留。 |
@@ -178,7 +179,7 @@ bunx mda build
 |参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--out OUT` |已编译应用程序的输出目录。默认为 `<path>/.mda/build`。该目录在构建之前被清空，因此它必须丢失、为空或者是先前构建写入的目录。 |
+| `--out OUT` |已编译应用程序的输出目录。默认为`<path>/.mda/build`。该目录在构建之前被清空，因此它必须丢失、为空或者是先前构建写入的目录。 |
 
 ## 评估项目
 
@@ -236,7 +237,7 @@ bunx mda dev
 | - | - |
 |打字稿 | `npx --yes @langchain/langgraph-cli dev` |配置沙箱后，`mda dev` 会尝试配置的提供程序。如果提供程序凭据不可用或提供程序创建失败，它将回退到本地临时目录沙箱并打印所选路径。
 
-对于本地开发，`mda dev`将项目`.env`文件暂存在`.mda/build/.env`中，以便LangGraph可以加载模型提供程序密钥和其他运行时凭据。
+对于本地开发，`mda dev`将项目`.env`文件暂存在`.mda/build/.env`中，以便LangGraph可以加载模型提供程序密钥和其他运行时凭证。
 
 ## 从终端聊天
 
@@ -257,8 +258,8 @@ bunx mda chat
 |参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--url URL` |要使用的代理服务器 URL，而不是本地 URL。必须是本地开发服务器或通往其中的隧道，因为 `mda chat` 不发送凭据。 |
-| `--assistant ID` |助理 ID。默认为上演的`mda dev`，然后是代理`name`。 |
+| `--url URL` |要使用的代理服务器 URL，而不是本地 URL。必须是本地开发服务器或到其中之一的隧道，因为 `mda chat` 不发送凭据。 |
+| `--assistant ID` |助理 ID。默认为上演的一个`mda dev`，然后是代理`name`。 |
 | `-t`、`--thread ID` |继续现有线程。 |
 | `--env-file PATH` |当`mda chat`启动开发服务器时，从此文件而不是项目`.env`读取环境变量。需要 `mda` 0.10.0 或更高版本。 |
 
@@ -266,7 +267,7 @@ bunx mda chat
 
 以三种模式之一创建连接：不透明机密（固定 API 密钥）、常规 OAuth（来自目录或自定义端点的 BYOT 应用程序）或 MCP OAuth（从 MCP 服务器 URL 发现并注册）。使用 `mda connections` 管理当前工作区中的这些凭据。
 
-|命令|使用|
+|命令 |使用|
 | - | - |
 | `mda connections catalog` |列出具有预配置 OAuth 设置的服务。 |
 | `mda connections create <slug>` |创建不透明机密、常规 OAuth 或 MCP OAuth 连接。 |
@@ -331,7 +332,7 @@ bunx mda connections create organization-tavily --secret-from-env TAVILY_API_KEY
 
 ## 部署项目
 
-使用`mda deploy`编译并部署项目到LangSmith：
+使用`mda deploy`编译项目并部署到LangSmith：
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx mda deploy
@@ -346,10 +347,10 @@ bunx mda deploy
 ```|参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--name NAME` |代理服务器名称。默认为 `defineDeepAgent` 的代理`name`。 |
+| `--name NAME` |代理服务器名称。默认为`defineDeepAgent` 的代理`name`。 |
 | `--agent-server-type serverless\|dedicated` |创建代理服务器时的代理服务器类型。默认为`serverless`。 |
 | `--workspace-id WORKSPACE_ID` |要部署到的工作区 ID。覆盖`LANGSMITH_WORKSPACE_ID`。 |
-| `--context-strategy overwrite\|keep-hub` |解决自上次同步以来 Hub 中的 `instructions.md` 或 `skills/` 发生更改时的 Context Hub 冲突。在非交互式 shell 中需要。参见[Context Hub](/langsmith/javascript/managed-agents-context-hub#source-of-truth)。 |
+| `--context-strategy overwrite\|keep-hub` |解决自上次同步以来 Hub 中的 `instructions.md` 或 `skills/` 发生更改时的 Context Hub 冲突。在非交互式 shell 中需要。请参阅[Context Hub](/langsmith/javascript/managed-agents-context-hub#source-of-truth)。 |
 | `--push-to IMAGE_REPOSITORY` |构建代理映像并将其推送到此映像存储库。在 [BYOC](/langsmith/javascript/managed-agents-deploy#select-a-byoc-data-plane) 和 [self-hosted](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) LangSmith 上使用，它们从您管理的注册表中的映像进行部署。创建专用代理服务器。 |
 | `--no-wait` |触发远程构建并退出，无需轮询部署完成情况。 |
 
@@ -364,7 +365,7 @@ Python 和 JavaScript 包使用相同的 `mda` CLI。它接受 `--deployment-typ
 7. 按名称创建或查找 LangSmith 托管部署。
 8. 归档构建、上传并触发远程构建。
 9. 轮询修订版本，直到达到 `DEPLOYED`，除非设置了 `--no-wait`。
-10. 协调计划的托管 LangSmith cron 作业，除非设置了 `--no-wait`。
+10. 协调计划的托管 LangSmith​​ cron 作业，除非设置了 `--no-wait`。
 11. 配置已声明的 Slack 通道。如果需要 Slack 授权或工作区批准，请显示操作并在完成后继续。
 
 具有 Slack 通道的项目无法使用 `--no-wait`，因为 Slack 配置需要部署的代理服务器 URL。有关完整的工作流程，请参阅[Connect a Managed Agent to Slack](/langsmith/javascript/managed-agents-channels-slack)。
@@ -398,7 +399,7 @@ bunx mda pull --dry-run
 | `--dry-run` |显示更改而不更改文件。 |
 | `-y`、`--yes` |无需询问即可应用更改。无需终端即可需要。 |
 | `--workspace-id ID` |从中读取的工作区。覆盖`LANGSMITH_WORKSPACE_ID`。 |
-| `--agent-environment ENV` |从中读取的代理环境。默认为`.env`中的`LANGSMITH_AGENT_ENVIRONMENT`。 |
+| `--agent-environment ENV` |从中读取的代理环境。默认为 `.env` 中的 `LANGSMITH_AGENT_ENVIRONMENT`。 |
 | `--env-file PATH` |从此文件而不是项目 `.env` 读取凭据。 |
 
 ## 设置通道而不部署
@@ -425,11 +426,11 @@ bunx mda channels setup
 
 |参数或标志 |使用|
 | - | - |
-| `channel` |要设置的频道，如`slack`。默认为项目中的每个通道。 |
+| `channel` |要设置的通道，如`slack`。默认为项目中的每个通道。 |
 | `-n`、`--name NAME` |部署名称。默认为代理`name`。 |
 | `--json` |将每个通道的状态打印为 JSON。不设置任何东西。 |
 | `--workspace-id ID` |部署的工作区。覆盖`LANGSMITH_WORKSPACE_ID`。 |
-| `--agent-environment ENV` |目标代理环境。默认为`.env`中的`LANGSMITH_AGENT_ENVIRONMENT`。 |
+| `--agent-environment ENV` |目标代理环境。默认为 `.env` 中的 `LANGSMITH_AGENT_ENVIRONMENT`。 |
 | `--env-file PATH` |从此文件而不是项目`.env`读取环境变量。 |
 
 `mda deploy` 还在上传新版本之前设置现有部署的通道。无法设置的通道会在上传之前停止部署。
@@ -477,7 +478,7 @@ bunx mda delete
 |参数或标志 |使用|
 | - | - |
 | `path` |项目目录。默认为当前目录。 |
-| `--name NAME` |代理服务器名称。默认为`defineDeepAgent` 的代理`name`。 |
+| `--name NAME` |代理服务器名称。默认为 `defineDeepAgent` 的代理`name`。 |
 | `--workspace-id WORKSPACE_ID` |部署所在的工作区 ID。覆盖 `LANGSMITH_WORKSPACE_ID`。 |
 | `--yes` |删除时无需询问确认。 |
 
@@ -486,9 +487,9 @@ bunx mda delete
 | `project root ... is not a directory` |将目录路径传递给`mda dev`或`mda deploy`。 |
 | `no agent entry file found` |在项目根目录添加`agent.ts`或`agent.tsx`。 |
 | `No LangSmith API key found` |设置`LANGSMITH_API_KEY`或将其添加到项目`.env`。 |
-|部署失败并显示 401 或 403 |确认 API 密钥属于具有部署访问权限的工作区。请参阅[Pricing plans](/langsmith/pricing-plans)。 |
+|部署失败并显示 401 或 403 |确认 API 密钥属于具有部署访问权限的工作区。参见[Pricing plans](/langsmith/pricing-plans)。 |
 |部署报告缺少模型提供程序 API 密钥 |将提供程序密钥（例如 `OPENAI_API_KEY`）添加到 `.env`，将其导出到 shell 中，或将其配置为 LangSmith 工作区密钥。 |
-|部署报告 Context Hub 冲突 |自上次同步以来，Context Hub 中的 `instructions.md` 或 `skills/` 发生了更改，或者存储库在同步期间发生了更改。在交互式终端中，回答覆盖提示。在非交互式 shell 中，使用 `--context-strategy overwrite` 或 `--context-strategy keep-hub` 重新运行。请参阅[Context Hub](/langsmith/javascript/managed-agents-context-hub#source-of-truth)。 |
+|部署报告 Context Hub 冲突 |自上次同步以来，Context Hub 中的 `instructions.md` 或 `skills/` 发生了更改，或者存储库在同步期间发生了更改。在交互式终端中，回答覆盖提示。在非交互式 shell 中，使用 `--context-strategy overwrite` 或 `--context-strategy keep-hub` 重新运行。参见[Context Hub](/langsmith/javascript/managed-agents-context-hub#source-of-truth)。 |
 |构建超过 200 MB |在部署之前从项目中删除生成的工件或大文件。 |
 |部署达到`BUILD_FAILED`或`DEPLOY_FAILED` |打开 LangSmith 中打印的部署 URL 并检查修订日志。 |
 

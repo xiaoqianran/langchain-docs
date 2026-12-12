@@ -897,7 +897,7 @@ This guide shows how to build this agent with [LangSmith Managed Agents](/langsm
 > > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > {
 > >   async function main() {
-> >     const stream = await agent.streamEvents(
+> >     for await (const chunk of await agent.stream(
 > >       {
 > >         messages: [
 > >           {
@@ -906,11 +906,16 @@ This guide shows how to build this agent with [LangSmith Managed Agents](/langsm
 > >           },
 > >         ],
 > >       },
-> >       { version: "v3" },
-> >     );
-> >     for await (const message of stream.messages) {
-> >       for await (const token of message.text) {
-> >         process.stdout.write(token);
+> >       { streamMode: "updates" },
+> >     )) {
+> >       for (const [, update] of Object.entries(chunk)) {
+> >         const messages = (update as any)?.messages;
+> >         if (!messages) continue;
+> >         for (const msg of messages) {
+> >           if (msg.content) {
+> >             console.log(msg.content);
+> >           }
+> >         }
 > >       }
 > >     }
 > >   }

@@ -25,9 +25,9 @@
 
 每个步骤都会为同一数据分析代理添加一项功能：|步骤|没有它的问题 |您添加的内容 |
 | - | - | - |
-|最小代理 | — |基线循环：模型+工具，无线束|
+|最小代理| — |基线循环：模型+工具，无线束|
 |沙箱+文件系统|代理无法读取 CSV 或运行 Python |隔离[backend](/oss/javascript/deepagents/backends) + 文件和执行工具 |
-|总结|长时间会话达到上下文限制 |自动历史压缩 |
+|总结|长时间会话达到上下文限制 |自动历史压缩|
 |技能 |域规则使系统提示变得臃肿|通过 [progressive disclosure](/oss/javascript/langchain/multi-agent/skills-sql-assistant) 按需获取专业知识 |
 |子代理 |图表迭代挤满主线程 |隔离工作者+并行委托|
 
@@ -305,6 +305,8 @@ agent = createAgent({
 沙箱文件系统与您的笔记本电脑是分开的。在调用代理之前，您必须将所需的文件上传到其中：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "langchain";
+
 const rows = [
   ["Date", "Product", "Units", "Revenue"],
   ["2025-08-01", "Widget A", "10", "250"],
@@ -317,7 +319,7 @@ const csv = rows.map((row) => row.join(",")).join("\n");
 const encoder = new TextEncoder();
 await backend.uploadFiles([["/sales.csv", encoder.encode(csv)]]);
 
-const uploadStream = await agent.streamEvents(
+for await (const [message] of await agent.stream(
   {
     messages: [
       {
@@ -327,17 +329,12 @@ const uploadStream = await agent.streamEvents(
       },
     ],
   },
-  { version: "v3", recursionLimit: 8 },
-);
-
-await Promise.all([
-  (async () => {
-    for await (const message of uploadStream.messages) {
-      console.log(await message.text);
-    }
-  })(),
-  uploadStream.output,
-]);
+  { streamMode: "messages", recursionLimit: 8 },
+)) {
+  if (AIMessage.isInstance(message) && message.text) {
+    process.stdout.write(message.text);
+  }
+}
 ```
 
 > [!注意]
@@ -348,7 +345,7 @@ await Promise.all([
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx tsx analyze-sales.ts
-```第一次运行时，LangSmith 会配置一个沙箱（这可能需要几秒钟）。该脚本上传 `sales.csv`，流式传输代理运行，并在助理消息到达时打印它们。您应该看到示例销售数据的分析：产品级收入、哪些小部件销量最高，以及简要趋势说明。确切的措辞因模型运行而异。
+```第一次运行时，LangSmith 会配置一个沙箱（这可能需要几秒钟）。该脚本上传 `sales.csv`，流式传输代理运行，并在助理消息到达时打印它们。您应该看到示例销售数据的分析：产品级收入、哪些小部件销量最高以及简要的趋势说明。确切的措辞因模型运行而异。
 
 在 [LangSmith](https://smith.langchain.com/?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch) 中打开运行，并观察代理在回复之前使用文件系统工具（`read_file` 和 `execute`，如果它在沙箱中运行 Python）。
 

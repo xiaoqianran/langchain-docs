@@ -40,7 +40,7 @@ the LangGraph client for the active thread. Resuming from a checkpoint uses
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](/oss/python/langchain/frontend/overview#type-inference) or [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) backends.
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { useEffect, useState } from "react";
 
@@ -74,140 +74,6 @@ export function TimeTravelChat() {
       <TimelineSidebar history={history} onSelect={resumeFrom} />
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { ref, watch } from "vue";
-
-const AGENT_URL = "http://localhost:2024";
-const threadId = ref<string | null>(null);
-const history = ref<ThreadState[]>([]);
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "time_travel",
-  threadId,
-  onThreadId: (id) => (threadId.value = id),
-});
-
-watch(
-  [threadId, stream.isLoading],
-  async ([id, isLoading]) => {
-    if (isLoading) return;
-    history.value = id
-      ? ((await stream.client.threads.getHistory(id)) as ThreadState[])
-      : [];
-  },
-  { immediate: true },
-);
-
-function resumeFrom(cp: ThreadState) {
-  if (!cp.checkpoint.checkpoint_id) return;
-  stream.submit(undefined, {
-    forkFrom: cp.checkpoint.checkpoint_id,
-  });
-}
-</script>
-
-<template>
-  <div class="flex h-screen">
-    <ChatPanel :messages="stream.messages.value" />
-    <TimelineSidebar :history="history" @select="resumeFrom" />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-  let threadId = $state<string | null>(null);
-  let history = $state<ThreadState[]>([]);
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "time_travel",
-    threadId: () => threadId,
-    onThreadId: (id) => (threadId = id),
-  });
-
-  $effect(() => {
-    if (!threadId) {
-      history = [];
-      return;
-    }
-    if (stream.isLoading) return;
-    stream.client.threads.getHistory(threadId).then((states) => {
-      history = states as ThreadState[];
-    });
-  });
-
-  function resumeFrom(cp: ThreadState) {
-    if (!cp.checkpoint.checkpoint_id) return;
-    stream.submit(undefined, {
-      forkFrom: cp.checkpoint.checkpoint_id,
-    });
-  }
-</script>
-
-<div class="flex h-screen">
-  <ChatPanel messages={stream.messages} />
-  <TimelineSidebar {history} onSelect={resumeFrom} />
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, effect, signal } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-time-travel-chat",
-  template: `
-    <div class="flex h-screen">
-      <app-chat-panel [messages]="stream.messages()" />
-      <app-timeline-sidebar
-        [history]="history()"
-        (select)="resumeFrom($event)"
-      />
-    </div>
-  `,
-})
-export class TimeTravelChatComponent {
-  threadId = signal<string | null>(null);
-  history = signal<ThreadState[]>([]);
-
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "time_travel",
-    threadId: this.threadId,
-    onThreadId: (id) => this.threadId.set(id),
-  });
-
-  constructor() {
-    effect(() => {
-      if (this.stream.isLoading()) return;
-      void this.refreshHistory(this.threadId());
-    });
-  }
-
-  async refreshHistory(id: string | null) {
-    this.history.set(id
-      ? ((await this.stream.client.threads.getHistory(id)) as ThreadState[])
-      : []);
-  }
-
-  resumeFrom(cp: ThreadState) {
-    if (!cp.checkpoint.checkpoint_id) return;
-    this.stream.submit(undefined, {
-      forkFrom: cp.checkpoint.checkpoint_id,
-    });
-  }
 }
 ```
 

@@ -126,6 +126,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Ultra-fast inference with Groq's specialized hardware.
 
+> [card] [Helmcode](https://helmcode.com/docs/langchain?utm_source=langchain)
+>
+> OpenAI-compatible API (`https://api.helmcode.com/v1`) for GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen and Gemma, served in the EU with zero logs, via `ChatOpenAI`.
+
 > [card] [Inference.net](https://inference.net/docs/integrations/langchain/)
 >
 > OpenAI-compatible LLM inference API (`https://api.inference.net/v1`) for open-weight models including DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM-5.3, and Schematron V2 Turbo via `ChatOpenAI`.
@@ -527,6 +531,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Fizzl](https://fizzl.eu/agents/langchain-js/)
 >
 > Fizzl checks transactions, signatures, tokens, wallet approvals, and x402 paid endpoints before AI agents sign or pay.
+
+> [card] [GainflowToolkit](https://docs.gainflow.ai/sdks/langchain)
+>
+> Gainflow provides tools to read web pages and PDFs as Markdown or JSON.
 
 > [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader)
 >

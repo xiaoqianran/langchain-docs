@@ -8,9 +8,9 @@
 
 当协调代理产生专业子代理（研究员、
 分析师、作家），您需要单独渲染协调器的消息
-来自每个子代理的流输出。 v1 SDK 保持协调器消息开启
-根流并将子代理公开为发现快照。将快照传递给
-选择器挂钩或可组合项，例如用于渲染的`useMessages(stream, subagent)`
+来自每个子代理的流输出。 [⟦T5⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 保存协调器消息
+在根流上并将子代理公开为发现快照。传递快照
+到选择器挂钩，例如 `useMessages(stream, subagent)` 来渲染
 专家的范围流。
 
 这就是 LangChain 前端 SDK 超越平面聊天记录的地方：
@@ -34,18 +34,19 @@
 协调员的高层计划，仅扩展他们关心的专业工作，
 并且仍然保留完整的子代理跟踪以进行调试、审核或重放。
 
-## 设置`useStream`不需要额外的流选项。将溪流指向你的深层代理人，
+## 设置`useStream`
+
+不需要额外的流选项。将溪流指向你的深层代理人，
 渲染来自`stream.messages`的协调器消息，并使用`stream.subagents`
 为活跃的专家安装卡片。在聊天布局中，按以下方式索引子代理
 生成它们的工具调用 ID，以便每张卡都出现在协调员回合下
-将流指向您的深度代理，渲染来自 `stream.messages` 的协调器消息，并使用 `stream.subagents` 为活跃专家挂载卡。在聊天布局中，按以下方式索引子代理
-生成它们的工具调用 ID，因此每张卡都会出现在委派工作的协调员轮次下。
+委派了工作。
 
 > [!注意]
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { AIMessage, HumanMessage } from "langchain";
 
@@ -85,106 +86,7 @@ export function DeepAgentChat() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { computed } from "vue";
-import { useStream } from "@langchain/vue";
-import { AIMessage, HumanMessage } from "langchain";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "deep_agent_subagent_cards",
-});
-
-const subagentsByCallId = computed(
-  () => new Map([...stream.subagents.value.values()].map((s) => [s.id, s]))
-);
-
-function subagentsForMessage(msg: unknown) {
-  if (!AIMessage.isInstance(msg)) return [];
-  return (msg.tool_calls ?? [])
-    .map((tc) => subagentsByCallId.value.get(tc.id ?? ""))
-    .filter(Boolean);
-}
-</script>
-
-<template>
-  <div>
-    <div
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-    >
-      <HumanBubble v-if="HumanMessage.isInstance(msg)">
-        {{ msg.text }}
-      </HumanBubble>
-      <AIBubble v-else-if="AIMessage.isInstance(msg) && msg.text.trim()">
-        {{ msg.text }}
-      </AIBubble>
-      <SubagentCard
-        v-for="subagent in subagentsForMessage(msg)"
-        :key="subagent.id"
-        :stream="stream"
-        :subagent="subagent"
-      />
-    </div>
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_subagent_cards",
-  });
-</script>
-
-<div>
-  {#each stream.messages as msg (msg.id)}
-    <Message {msg} />
-  {/each}
-  {#each [...stream.subagents.values()] as subagent (subagent.id)}
-    <SubagentCard {stream} {subagent} />
-  {/each}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-deep-agent-chat",
-  template: `
-    @for (msg of stream.messages(); track msg.id) {
-      <app-message [message]="msg" />
-    }
-    @for (subagent of subagents(); track subagent.id) {
-      <app-subagent-card [stream]="stream" [subagent]="subagent" />
-    }
-  `,
-})
-export class DeepAgentChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_subagent_cards",
-  });
-
-  subagents = computed(() => [...this.stream.subagents().values()]);
-}
-```
-
-## 提交消息
-
-通过根流提交消息。深度代理工作流程通常涉及
+## 提交消息通过根流提交消息。深度代理工作流程通常涉及
 多层嵌套子图，因此设置适当的递归限制，如果
 您的代理人可以深度委托：
 
@@ -201,15 +103,24 @@ stream.submit(
 > 大多数多专家设置。您可以通过 `config.recursion_limit` 覆盖它，如果
 > 需要。
 
-## 子代理发现快照每个[SubagentDiscoverySnapshot](https://reference.langchain.com/javascript/langchain-react/SubagentDiscoverySnapshot)都是一个轻量级的发现记录
+## 子代理发现快照
+
+每个[SubagentDiscoverySnapshot](https://reference.langchain.com/javascript/langchain-react/SubagentDiscoverySnapshot)都是一个轻量级的发现记录
 子代理在线程内运行。它告诉您的 UI 存在子代理，
 它位于子代理树中的位置，以及它处于什么生命周期状态。
 
-快照**不**包括子代理的流式消息或工具调用。
+该快照**不**包括子代理的流式消息或工具调用。
 相反，将快照传递给选择器挂钩，例如
 `useMessages(stream, subagent)` 或 `useToolCalls(stream, subagent)`。这些钩子
 仅使用快照命名空间订阅子代理的流原语
-当安装相应的卡或面板时。
+当安装相应的卡或面板时。在代理服务器 0.19 或更高版本上，
+打开的卡共享一个仅承载其子代理事件的连接。
+在较旧的服务器上，运行会流式传输每个子代理的事件，并且每张卡都会选择
+出自己的。快照的 `status` 是 `"running"`、`"complete"`、`"error"`，或
+`"incomplete"`。当子代理没有结果并且没有运行时，它是`"incomplete"`
+流式传输，例如当其运行等待中断时。一次跑步
+恢复它再次使其`"running"`。完成后，`output` 保存文本
+副代理人回答道。
 
 ## 构建子代理卡
 
@@ -242,7 +153,8 @@ function SubagentCard({
     .at(-1);
 
   const displayContent =
-    lastAIMessage?.text ?? subagent.output ?? "";
+    lastAIMessage?.text ??
+    (typeof subagent.output === "string" ? subagent.output : "");
 
   return (
     <div className="rounded-lg border bg-white shadow-sm">
@@ -315,7 +227,7 @@ function SubagentProgress({
 ## 使用子代理卡渲染消息
 
 关键的布局模式是从根流渲染协调器消息
-并将子代理卡附加到其工具调用生成它们的 AI 消息中：
+并将子代理卡附加到工具调用生成它们的 AI 消息中：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function DeepAgentLayout({ stream }: { stream: AnyStream }) {
@@ -348,14 +260,14 @@ function DeepAgentLayout({ stream }: { stream: AnyStream }) {
     </div>
   );
 }
-```您可以将内联卡与全局子代理视图结合起来：索引子代理
+```
+
+您可以将内联卡与全局子代理视图结合起来：索引子代理
 协调器工具调用为成绩单卡生成它们，并使用
-`stream.subagents` 用于汇总所有活跃工作人员的持久侧边栏。
+`stream.subagents` 用于总结所有活跃工作人员的持久侧边栏。
 这为用户提供了本地上下文和整个运行的鸟瞰图。
 
-## 最佳实践
-
-* **仅在需要的地方安装选择器**。作用域消息和工具调用流
+## 最佳实践* **仅在需要的地方安装选择器**。作用域消息和工具调用流
   当卡调用`useMessages(stream, subagent)`或`useToolCalls(stream, subagent)`时。
 * **显示专家姓名**。 `subagent.name` 告诉用户哪个工作线程处于活动状态。
 * **使用可折叠卡片**。在具有 5 个以上子代理的工作流程中，自动折叠
@@ -370,8 +282,10 @@ function DeepAgentLayout({ stream }: { stream: AnyStream }) {
 ## 相关LangChain指南
 
 这些 LangChain 前端模式与子代理卡的工作方式相同
-使用单代理流。 Deep Agents 构建于相同的 `useStream`
-API，因此这些指南直接适用：> [卡][Tool calling](/oss/javascript/langchain/frontend/tool-calling)
+使用单代理流。 Deep Agents 建立在相同的 `useStream` 之上
+API，因此这些指南直接适用：
+
+> [卡][Tool calling](/oss/javascript/langchain/frontend/tool-calling)
 >
 > 将每个子代理的工具调用呈现为丰富的、类型安全的 UI 卡，具有待处理、已完成和失败状态。
 
@@ -379,11 +293,9 @@ API，因此这些指南直接适用：> [卡][Tool calling](/oss/javascript/lan
 >
 > 将协调器和子代理消息显示为格式化的降价，并具有适当的流支持。
 
-> [卡片][Human-in-the-Loop](/oss/javascript/langchain/frontend/human-in-the-loop)
+> [卡][Human-in-the-Loop](/oss/javascript/langchain/frontend/human-in-the-loop)
 >
-> 使用相同的中断 API 暂停委托子代理以供用户批准或输入。
-
-> [卡][Reasoning tokens](/oss/javascript/langchain/frontend/reasoning-tokens)
+> 使用相同的中断 API 暂停委托子代理以供用户批准或输入。> [卡][Reasoning tokens](/oss/javascript/langchain/frontend/reasoning-tokens)
 >
 > 使用可折叠推理块在子代理卡内进行表面模型思考。
 

@@ -6,11 +6,11 @@
 
 从深度代理运行和子代理执行中传输实时更新
 
-Deep Agents 构建于 LangGraph 的流基础架构之上，为子代理流提供一流的支持。当深度代理将工作委托给子代理时，您可以独立地传输来自每个子代理的更新 - 实时跟踪进度、LLM 令牌和工具调用。
+Deep Agents 构建在 LangGraph 的流基础架构上，为子代理流提供一流的支持。当深度代理将工作委托给子代理时，您可以独立地传输来自每个子代理的更新 - 实时跟踪进度、LLM 令牌和工具调用。
 
 深度代理流可以实现什么：
 
-* [**Stream subagent progress**](#subagent-progress)—跟踪每个子代理并行运行时的执行情况。
+* [**Stream subagent progress**](#subagent-progress)—跟踪每个并行运行的子代理的执行情况。
 * [**Stream LLM tokens**](#llm-tokens)——来自主代理和每个子代理的流令牌。
 * [**Stream tool calls**](#tool-calls)—查看子代理执行中的工具调用和结果。
 * [**Stream custom updates**](#custom-updates)—从内部子代理节点发出用户定义的信号。
@@ -287,7 +287,9 @@ for await (const [namespace, chunk] of await agent.stream(
 当启用`subgraphs`时，每个流事件都包含一个**命名空间**，用于标识哪个代理生成了它。命名空间是代表代理层次结构的节点名称和任务 ID 的路径。|命名空间 |来源 |
 | - | - |
 | `()`（空）|主代理|
-| `("tools:abc123",)` |由主代理的 `task` 工具调用 `abc123` 生成的子代理 |
+| `("tools:<task_id>",)` |由主代理的 `task` 工具启动的子代理。 `<task_id>` 是运行该工具的`tools` 节点任务的 ID，而不是工具调用 ID。 |
+
+要查找启动子代理的 `task` 工具调用，请从子代理的 `messages` 块的元数据中读取 `lc_subagent_tool_call_id`。需要`deepagents>=1.16.4`。
 
 在每个更新块中，字典键是[graph node names](#inspect-graph-nodes)，例如`tools`和模型节点（`model_request`）。
 
@@ -304,11 +306,11 @@ for await (const [namespace, chunk] of await agent.stream(
   );
 
   if (isSubagent) {
-    // Extract the tool call ID from the namespace
-    const toolCallId = namespace
+    // The ID of the tools node task, not the task tool call ID
+    const taskId = namespace
       .find((s: string) => s.startsWith("tools:"))
       ?.split(":")[1];
-    console.log(`Subagent ${toolCallId}:`, chunk);
+    console.log(`Subagent ${taskId}:`, chunk);
   } else {
     console.log("Main agent:", chunk);
   }
@@ -323,9 +325,7 @@ for await (const [namespace, chunk] of await agent.stream(
 
 `createDeepAgent` 返回一个 DeepAgent。通过 `agent.graph` 访问编译后的 LangGraph 图。
 
-使用`streamMode: "updates"`，每个块都由节点名称作为键控，因此您需要这些名称来过滤或渲染进度。
-
-当您不需要原始更新密钥时，首选[event streaming](/oss/javascript/deepagents/event-streaming)。
+使用 `streamMode: "updates"`，每个块都由节点名称作为键控，因此您需要这些名称来过滤或渲染进度。
 
 列出代理配置的节点：
 
@@ -344,9 +344,7 @@ console.log(Object.keys(agent.graph.nodes));
 
 对于根据这些相同键进行过滤的LangChain代理进度流，请参阅[Agent progress](/oss/javascript/langchain/streaming#agent-progress)。
 
-## 子代理进度
-
-使用 `stream_mode="updates"` 跟踪每个步骤完成时的子代理进度。这对于显示哪些子代理处于活动状态以及它们已完成哪些工作非常有用。
+## 子代理进度使用 `stream_mode="updates"` 跟踪每个步骤完成时的子代理进度。这对于显示哪些子代理处于活动状态以及它们已完成哪些工作非常有用。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -508,7 +506,9 @@ for await (const [namespace, chunk] of await agent.stream(
     }
   }
 }
-``````ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```
+
+```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -729,14 +729,19 @@ for await (const [namespace, chunk] of await agent.stream(
 > 为此示例打开公共 LangSmith 运行。
 
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+[main agent] step: FilesystemMiddleware.before_agent
+[main agent] step: patchToolCallsMiddleware.before_agent
 [main agent] step: model_request
-  [tools:call_abc123] step: model_request
-  [tools:call_abc123] step: tools
-  [tools:call_abc123] step: model_request
+  [tools:<task_id>] step: FilesystemMiddleware.before_agent
+  [tools:<task_id>] step: patchToolCallsMiddleware.before_agent
+  [tools:<task_id>] step: model_request
+  [tools:<task_id>] step: tools
+  [tools:<task_id>] step: model_request
 
 Subagent complete: task
   Result: ## AI Safety Report...
 [main agent] step: model_request
+[main agent] step: parentNotifierMiddleware.after_agent
 ```
 
 ## LLM 代币
@@ -744,6 +749,8 @@ Subagent complete: task
 使用 `stream_mode="messages"` 从主代理和子代理流式传输各个令牌。每个消息事件都包含标识源代理的元数据。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "langchain";
+
 let currentSource = "";
 
 for await (const [namespace, chunk] of await agent.stream(
@@ -769,7 +776,7 @@ for await (const [namespace, chunk] of await agent.stream(
       process.stdout.write(`\n\n--- [subagent: ${subagentNs}] ---\n`);
       currentSource = subagentNs;
     }
-    if (message.text) {
+    if (AIMessage.isInstance(message) && message.text) {
       process.stdout.write(message.text);
     }
   } else {
@@ -778,7 +785,7 @@ for await (const [namespace, chunk] of await agent.stream(
       process.stdout.write(`\n\n--- [main agent] ---\n`);
       currentSource = "main";
     }
-    if (message.text) {
+    if (AIMessage.isInstance(message) && message.text) {
       process.stdout.write(message.text);
     }
   }
@@ -1381,9 +1388,13 @@ for await (const [namespace, chunk] of await agent.stream(
 > 为此示例打开公共 LangSmith 运行。
 
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-[tools:call_abc123] { status: 'fetching', progress: 0 }
-[tools:call_abc123] { status: 'analyzing', progress: 50 }
-[tools:call_abc123] { status: 'complete', progress: 100 }
+[tools:<task_id>] {
+  status: 'starting',
+  topic: 'customer satisfaction trends',
+  progress: 0
+}
+[tools:<task_id>] { status: 'analyzing', progress: 50 }
+[tools:<task_id>] { status: 'complete', progress: 100 }
 ```
 
 ## 多种流模式
@@ -1453,9 +1464,7 @@ process.stdout.write("\n");
 
 ## 常见模式
 
-### 跟踪子代理生命周期
-
-监视子代理何时启动、运行和完成：
+### 跟踪子代理生命周期监视子代理何时启动、运行和完成：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function getToolCalls(message: unknown): Array<{
@@ -1575,7 +1584,9 @@ for (const [id, sub] of activeSubagents) {
 >
 > 为此示例打开公共 LangSmith 运行。
 
-### 处理人机交互中断When [⟦T54⟧](/oss/javascript/deepagents/human-in-the-loop) is configured, the `updates` stream may contain `__interrupt__` entries that pause execution for human approval. Detect them by checking for the `__interrupt__` key in update chunks. Resume with the same flat `{"decisions": [...]}` payload you use with `.invoke()`:
+### 处理人机交互中断
+
+配置 [⟦T59⟧](/oss/javascript/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { v7 as uuid7 } from "uuid";
@@ -1594,18 +1605,18 @@ for await (const [mode, data] of await agent.stream(
 }
 ```
 
-See [Human-in-the-loop: Handle interrupts with streaming](/oss/javascript/deepagents/human-in-the-loop#handle-interrupts-with-streaming) for the complete stream-resume loop pattern.
+有关完整的流恢复循环模式，请参阅[Human-in-the-loop: Handle interrupts with streaming](/oss/javascript/deepagents/human-in-the-loop#handle-interrupts-with-streaming)。
 
 ## 流块形状
 
-With `subgraphs: true`, chunk shape depends on whether you pass one stream mode or several:
+对于 `subgraphs: true`，块形状取决于您是否传递一种或多种流模式：
 
-| `streamMode` |块状 |
+| `streamMode` |块状|
 | - | - |
 |单模式（例如`"updates"`）| `[namespace, data]` |
 |多种模式（例如`["messages", "updates"]`）| `[namespace, mode, data]` |
 
-Without `subgraphs`, a single mode yields `data` directly, and multiple modes yield `[mode, data]`.
+如果没有`subgraphs`，单模直接产生`data`，多模产生`[mode, data]`。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // Single mode + subgraphs
@@ -1634,10 +1645,10 @@ for await (const [namespace, mode, data] of await agent.stream(
 
 ## 相关
 
-* [Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)—为敏感工具操作配置审批工作流程
-* [Subagents](/oss/javascript/deepagents/subagents)—Configure and use subagents with Deep Agents
-* [Frontend streaming](/oss/javascript/deepagents/frontend/overview)—Build React UIs with [⟦T69⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) for Deep Agents
-* [LangChain Event Streaming](/oss/javascript/langchain/event-streaming)—General streaming concepts with LangChain agents
+* [Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)：为敏感工具操作配置审批工作流程
+* [Subagents](/oss/javascript/deepagents/subagents)：通过 Deep Agents 配置和使用子代理
+* [Frontend streaming](/oss/javascript/deepagents/frontend/overview)：使用 [⟦T74⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
+* [LangChain streaming](/oss/javascript/langchain/streaming)：使用LangChain代理的一般流媒体概念
 
 ***
 

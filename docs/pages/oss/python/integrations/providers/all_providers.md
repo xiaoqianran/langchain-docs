@@ -246,6 +246,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Alibaba's cloud computing and AI services.
 
+> [card] [AmberSandbox](https://pypi.org/project/langchain-amber/)
+>
+> Firecracker microVM sandboxes for running agent-generated code
+
 > [card] [AMUVectorStore](https://github.com/sangaraju1988/amu-pgvector#readme)
 >
 > PostgreSQL + pgvector store where row-level security gates retrieval on a cached result's derivation lineage, not only content tags.
@@ -906,6 +910,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Keyless DEX market-data API from CoinPaprika: token search, market data, pool discovery, and OHLCV price history.
 
+> [card] [DexTradingToolkit](https://dextrading.com/mcp)
+>
+> Read-only tools for on-chain trader rankings, wallet report cards, wallet comparisons, copy squads and smart-money buys. No API key.
+
 > [card] [Diffbot](https://github.com/diffbot/langchain-diffbot)
 >
 > Structured web knowledge for developers and LLM applications.
@@ -1038,6 +1046,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Runtime policy enforcement for LangChain agents: checks each tool call before it runs and can monitor, warn, block, or route it for human approval.
 
+> [card] [EyalSecGuardMiddleware](https://github.com/EyalSec/langchain-eyalsec)
+>
+> EyalSecGuardMiddleware uses Python audit hooks to report or block tool calls reaching shell commands, eval/exec, pickle loads, or non-allow-listed hosts.
+
 > [card] [Findcheap](https://github.com/llmbender/findcheap-sdks/tree/main/langchain#readme)
 >
 > AI-powered product search and content extraction for agents.
@@ -1165,6 +1177,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [FXMacroData](https://github.com/fxmacrodata/langchain-fxmacrodata?utm_source=langchain\&utm_medium=integration\&utm_campaign=langchain-fxmacrodata\&utm_content=directory-listing#readme)
 >
 > LangChain tools for official-source macroeconomic data, release calendars, FX rates, positioning, commodities and point-in-time research.
+
+> [card] [GainflowToolkit](https://docs.gainflow.ai/sdks/langchain)
+>
+> Gainflow provides tools to read web pages and PDFs as Markdown or JSON.
 
 > [card] [GAIP](https://pypi.org/project/langchain-gaip/)
 >
@@ -1329,6 +1345,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Helicone](/oss/python/integrations/providers/helicone)
 >
 > LLM observability and monitoring platform.
+
+> [card] [Helmcode](https://helmcode.com/docs/langchain?utm_source=langchain)
+>
+> OpenAI-compatible API (`https://api.helmcode.com/v1`) for GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen and Gemma, served in the EU with zero logs, via `ChatOpenAI`.
 
 > [card] [HelmSwap](https://github.com/gambrelcolby63/langchain-helmswap#readme)
 >
@@ -1601,6 +1621,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Leap0](https://leap0.dev/docs)
 >
 > Cloud sandboxes for AI agents with fast cold starts.
+
+> [card] [LeashgateMiddleware](https://github.com/AMARealone/leashgate/tree/main/integrations/langchain)
+>
+> Leashgate checks each agent tool call against user-defined rules before it runs, then allows it, holds it for human approval, or blocks it.
 
 > [card] [LFG Alarm](https://github.com/lfg-gm/langchain-lfg#readme)
 >
@@ -2426,6 +2450,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > In-memory data structure store and cache.
 
+> [card] [ReduSandbox](https://pypi.org/project/langchain-redu/)
+>
+> ReduSandbox provides redu.cloud microVM sandboxes with their own Linux kernel and root access.
+
 > [card] [ReefAPIToolkit](https://reefapi.com/docs/langchain)
 >
 > One API key for 600+ site-specific live web-data APIs (Amazon, eBay, Zillow, Reddit, Google Maps, ...) that return JSON.
@@ -2521,6 +2549,14 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SafePrompt](https://safeprompt.dev/docs/langchain)
 >
 > Callback handler that sends each prompt and tool output to the SafePrompt API and stops the run when it finds a prompt injection.
+
+> [card] [SafeToCallCheckTool](https://github.com/AvrahamAdvisory/safetocall-integrations/tree/main/langchain-safetocall#readme)
+>
+> Read-only EVM token and contract risk check before a swap, approval or deposit: honeypot simulation, owner powers, upgrades, timelocks.
+
+> [card] [SafeToCallMiddleware](https://github.com/AvrahamAdvisory/safetocall-integrations/tree/main/langchain-safetocall#readme)
+>
+> Agent middleware that checks the destination contract of transaction-sending tool calls before they run and can block on a stop verdict.
 
 > [card] [ScraperAPI](https://docs.scraperapi.com/)
 >

@@ -241,7 +241,9 @@ When `subgraphs` is enabled, each streaming event includes a **namespace** that 
 | Namespace | Source |
 | - | - |
 | `()` (empty) | Main agent |
-| `("tools:abc123",)` | A subagent spawned by the main agent's `task` tool call `abc123` |
+| `("tools:<task_id>",)` | A subagent started by the main agent's `task` tool. `<task_id>` is the ID of the `tools` node task that ran the tool, not the tool call ID. |
+
+To find the `task` tool call that started a subagent, read `lc_subagent_tool_call_id` from the metadata of the subagent's `messages` chunks. Requires `deepagents>=0.7.33`.
 
 Within each update chunk, the dict keys are [graph node names](#inspect-graph-nodes) such as `tools` and the model node (`model`).
 
@@ -261,11 +263,11 @@ for chunk in agent.stream(
         )
 
         if is_subagent:
-            # Extract the tool call ID from the namespace
-            tool_call_id = next(
+            # The ID of the tools node task, not the task tool call ID
+            task_id = next(
                 s.split(":")[1] for s in chunk["ns"] if s.startswith("tools:")
             )
-            print(f"Subagent {tool_call_id}: {chunk['data']}")
+            print(f"Subagent {task_id}: {chunk['data']}")
         else:
             print(f"Main agent: {chunk['data']}")
 ```
@@ -275,8 +277,6 @@ for chunk in agent.stream(
 `create_deep_agent` returns a compiled LangGraph graph.
 
 With `stream_mode="updates"`, each chunk is keyed by node name, so you need those names to filter or render progress.
-
-Prefer [event streaming](/oss/python/deepagents/event-streaming) when you do not need the raw update keys.
 
 To list the nodes for your agent configuration:
 
@@ -636,14 +636,17 @@ for chunk in agent.stream(
 ```
 
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+[main agent] step: PatchToolCallsMiddleware.before_agent
 [main agent] step: model
-  [tools:call_abc123] step: model
-  [tools:call_abc123] step: tools
-  [tools:call_abc123] step: model
+  [tools:<task_id>] step: PatchToolCallsMiddleware.before_agent
+  [tools:<task_id>] step: model
+  [tools:<task_id>] step: tools
+  [tools:<task_id>] step: model
 
 Subagent complete: task
   Result: ## AI Safety Report...
 [main agent] step: model
+[main agent] step: _ParentNotifierMiddleware.after_agent
 ```
 
 ## LLM tokens
@@ -651,6 +654,8 @@ Subagent complete: task
 Use `stream_mode="messages"` to stream individual tokens from both the main agent and subagents. Each message event includes metadata that identifies the source agent.
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.messages import AIMessage
+
 current_source = ""
 
 for chunk in agent.stream(
@@ -671,15 +676,15 @@ for chunk in agent.stream(
             if subagent_ns != current_source:
                 print(f"\n\n--- [subagent: {subagent_ns}] ---")
                 current_source = subagent_ns
-            if token.content:
-                print(token.content, end="", flush=True)
+            if isinstance(token, AIMessage) and token.text:
+                print(token.text, end="", flush=True)
         else:
             # Token from the main agent
             if "main" != current_source:
                 print("\n\n--- [main agent] ---")
                 current_source = "main"
-            if token.content:
-                print(token.content, end="", flush=True)
+            if isinstance(token, AIMessage) and token.text:
+                print(token.text, end="", flush=True)
 
 print()
 ```
@@ -1202,9 +1207,9 @@ for chunk in agent.stream(
 ```
 
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-[tools:call_abc123] {'status': 'starting', 'topic': 'customer satisfaction trends', 'progress': 0}
-[tools:call_abc123] {'status': 'analyzing', 'progress': 50}
-[tools:call_abc123] {'status': 'complete', 'progress': 100}
+[tools:<task_id>] {'status': 'starting', 'topic': 'customer satisfaction trends', 'progress': 0}
+[tools:<task_id>] {'status': 'analyzing', 'progress': 50}
+[tools:<task_id>] {'status': 'complete', 'progress': 100}
 ```
 
 ## Stream multiple modes
@@ -1339,14 +1344,15 @@ from langchain_core.utils.uuid import uuid7
 
 config = {"configurable": {"thread_id": str(uuid7())}}
 
-for mode, data in agent.stream(
+for chunk in agent.stream(
     {"messages": [{"role": "user", "content": "Delete temp.txt"}]},
     stream_mode=["messages", "updates"],
+    version="v2",
     config=config,
 ):
-    if mode == "updates" and isinstance(data, dict):
-        if "__interrupt__" in data:  # [!code highlight]
-            for interrupt_obj in data["__interrupt__"]:
+    if chunk["type"] == "updates" and isinstance(chunk["data"], dict):
+        if "__interrupt__" in chunk["data"]:  # [!code highlight]
+            for interrupt_obj in chunk["data"]["__interrupt__"]:
                 print(f"Approval needed: {interrupt_obj.value}")
 ```
 
@@ -1388,14 +1394,14 @@ for namespace, mode, data in agent.stream(
 >
 > Open a public LangSmith run for this example.
 
-LangGraph 1.1 and later also support a unified `version="v2"` `StreamPart` dict format. See [Stream output format (v2)](/oss/python/langgraph/streaming#stream-output-format-v2). Deep Agents examples on this page use the tuple format, which matches the LangGraph version Deep Agents currently depends on.
+LangGraph 1.1 and later also support a unified `StreamPart` dict format: pass `version="v2"`, as the examples on this page do. See [Stream output format (v2)](/oss/python/langgraph/streaming#stream-output-format-v2).
 
 ## Related
 
-* [Human-in-the-loop](/oss/python/deepagents/human-in-the-loop)—Configure approval workflows for sensitive tool operations
-* [Subagents](/oss/python/deepagents/subagents)—Configure and use subagents with Deep Agents
-* [Frontend streaming](/oss/python/deepagents/frontend/overview)—Build React UIs with [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) for Deep Agents
-* [LangChain Event Streaming](/oss/python/langchain/event-streaming)—General streaming concepts with LangChain agents
+* [Human-in-the-loop](/oss/python/deepagents/human-in-the-loop): Configure approval workflows for sensitive tool operations
+* [Subagents](/oss/python/deepagents/subagents): Configure and use subagents with Deep Agents
+* [Frontend streaming](/oss/python/deepagents/frontend/overview): Build React UIs with [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) for Deep Agents
+* [LangChain streaming](/oss/python/langchain/streaming): General streaming concepts with LangChain agents
 
 ***
 

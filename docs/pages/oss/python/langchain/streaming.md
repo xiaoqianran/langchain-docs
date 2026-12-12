@@ -59,22 +59,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -92,22 +86,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 ```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -125,22 +113,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 ```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -158,22 +140,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 ```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -191,22 +167,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 ```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -224,22 +194,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 ```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -257,22 +221,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 > [card] [View example trace](https://smith.langchain.com/public/d03fd07d-595e-403a-9ac0-9aed4b9d5e6d/r)
@@ -536,6 +494,7 @@ To stream thinking tokens from an agent, use `stream_mode="messages"` and filter
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
+from langchain.messages import AIMessageChunk
 from langchain_anthropic import ChatAnthropic
 from langchain_core.runnables import Runnable
 
@@ -556,15 +515,20 @@ agent: Runnable = create_agent(
     tools=[get_weather],
 )
 
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
-    version="v3",
-)
-for message in stream.messages:
-    for token in message.reasoning:
-        print(f"[thinking] {token}", end="")
-    for token in message.text:
-        print(token, end="", flush=True)
+    stream_mode="messages",  # [!code highlight]
+    version="v2",  # [!code highlight]
+):
+    token, metadata = chunk["data"]
+    if not isinstance(token, AIMessageChunk):
+        continue
+    reasoning = [b for b in token.content_blocks if b["type"] == "reasoning"]
+    text = [b for b in token.content_blocks if b["type"] == "text"]
+    if reasoning:
+        print(f"[thinking] {reasoning[0]['reasoning']}", end="")
+    if text:
+        print(text[0]["text"], end="")
 ```
 
 > [card] [View example trace](https://smith.langchain.com/public/bd79ab0d-e2eb-4775-838a-7404d3c8a453/r)
@@ -581,6 +545,322 @@ The weather in San Francisco is: It's always sunny in San Francisco!
 This works the same way regardless of the model provider—LangChain normalizes provider-specific formats (Anthropic `thinking` blocks, OpenAI `reasoning` summaries, etc.) into a standard `"reasoning"` content block type via the [`content_blocks`](/oss/python/langchain/messages#standard-content-blocks) property.
 
 To stream reasoning tokens directly from a chat model (without an agent), see [streaming with chat models](/oss/python/langchain/models#reasoning).
+
+### Stream structured output
+
+Use the final agent state to read the validated [structured output](/oss/python/langchain/structured-output). With the [tool calling strategy](/oss/python/langchain/structured-output#tool-calling-strategy), you can also stream tool-call argument chunks as the model generates them. A chunk may contain only a JSON fragment, not a standalone JSON object. The message stream can include other tool calls, so do not use it to identify the final response.
+
+The following examples use an agent configured with the tool calling strategy. They log argument chunks from the `messages` stream mode, then read the structured response from the `values` stream mode. `values` streams full state snapshots; see [LangGraph streaming](/oss/python/langgraph/streaming) for details.
+
+```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model="google_genai:gemini-4-hydrogen",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model="anthropic:claude-sonnet-5",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model="openrouter:z-ai/glm-5.2",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model="fireworks:accounts/fireworks/models/glm-5p2",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model="baseten:zai-org/GLM-5.2",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model="ollama:north-mini-code-1.0",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+With the [provider strategy](/oss/python/langchain/structured-output#provider-strategy), read the same field from the final state. This strategy does not use a tool call to return the structured response.
 
 ### Streaming tool calls
 

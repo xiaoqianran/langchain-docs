@@ -77,7 +77,7 @@ use `stream.submit()` to send the next prompt.
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](/oss/python/langchain/frontend/overview#type-inference) or [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) backends.
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { AIMessage } from "langchain";
 
@@ -100,101 +100,6 @@ function MathSolutionChat() {
       {solution && <SolutionCard solution={solution} />}
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { AIMessage } from "langchain";
-import { computed } from "vue";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "structured_output_latex",
-});
-
-const solution = computed(() =>
-  extractStructuredOutput<MathSolution>(stream.messages.value)
-);
-
-function handleSubmit(text: string) {
-  stream.submit({ messages: [{ type: "human", content: text }] });
-}
-</script>
-
-<template>
-  <div>
-    <PromptInput v-if="!solution && !stream.isLoading" @submit="handleSubmit" />
-    <LoadingIndicator v-if="stream.isLoading" />
-    <SolutionCard v-if="solution" :solution="solution" />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { AIMessage } from "langchain";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "structured_output_latex",
-  });
-
-  const solution = $derived(extractStructuredOutput<MathSolution>(stream.messages));
-
-  function handleSubmit(text: string) {
-    stream.submit({ messages: [{ type: "human", content: text }] });
-  }
-</script>
-
-<div>
-  {#if !solution && !stream.isLoading}
-    <PromptInput on:submit={(e) => handleSubmit(e.detail)} />
-  {/if}
-  {#if stream.isLoading}
-    <LoadingIndicator />
-  {/if}
-  {#if solution}
-    <SolutionCard {solution} />
-  {/if}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-@Component({
-  selector: "app-math-solution-chat",
-  template: `
-    @if (!solution() && !stream.isLoading()) {
-      <prompt-input (onSubmit)="handleSubmit($event)" />
-    }
-    @if (stream.isLoading()) {
-      <loading-indicator />
-    }
-    @if (solution()) {
-      <solution-card [solution]="solution()" />
-    }
-  `,
-})
-export class MathSolutionChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "structured_output_latex",
-  });
-
-  solution = computed(() =>
-    extractStructuredOutput<MathSolution>(this.stream.messages())
-  );
-
-  handleSubmit(text: string) {
-    this.stream.submit({
-      messages: [{ type: "human", content: text }],
-    });
-  }
 }
 ```
 

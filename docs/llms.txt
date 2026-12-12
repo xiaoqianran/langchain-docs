@@ -2,7 +2,7 @@
 
 > Documentation for LangSmith, Fleet, and our open source packages.
 
-- [AGENT RUNTIME (788 pages)](https://docs.langchain.com/_llms/agent-runtime.txt): No-code agents, Build, Deploy.
+- [AGENT RUNTIME (783 pages)](https://docs.langchain.com/_llms/agent-runtime.txt): No-code agents, Build, Deploy.
 - [AGENT IMPROVEMENT (842 pages)](https://docs.langchain.com/_llms/agent-improvement.txt): Test, Monitor, Engine.
 - [AGENT GOVERNANCE (237 pages)](https://docs.langchain.com/_llms/agent-governance.txt): LangSmith setup, LLM Gateway, Tool Gateway.
 
@@ -17,12 +17,12 @@
 
 ## Indexes
 
-- [AGENT RUNTIME (788 pages)](https://docs.langchain.com/_llms/agent-runtime.txt): No-code agents, Build, Deploy.
-- [AGENT RUNTIME / Build (493 pages)](https://docs.langchain.com/_llms/agent-runtime/build.txt): Build agents with open source
-- [AGENT RUNTIME / Build / Python (249 pages)](https://docs.langchain.com/_llms/agent-runtime/build/python.txt): Overview, Managed Agents, Deep Agents, LangChain, LangGraph, OpenWiki, Integrations, Learn, Reference, Contribute.
+- [AGENT RUNTIME (783 pages)](https://docs.langchain.com/_llms/agent-runtime.txt): No-code agents, Build, Deploy.
+- [AGENT RUNTIME / Build (492 pages)](https://docs.langchain.com/_llms/agent-runtime/build.txt): Build agents with open source
+- [AGENT RUNTIME / Build / Python (248 pages)](https://docs.langchain.com/_llms/agent-runtime/build/python.txt): Overview, Managed Agents, Deep Agents, LangChain, LangGraph, OpenWiki, Integrations, Learn, Reference, Contribute.
 - [AGENT RUNTIME / Build / TypeScript (244 pages)](https://docs.langchain.com/_llms/agent-runtime/build/type-script.txt): Managed Agents, Deep Agents, LangChain, LangGraph, Integrations, Learn, Reference, Contribute.
-- [AGENT RUNTIME / Deploy (270 pages)](https://docs.langchain.com/_llms/agent-runtime/deploy.txt): Ship agents to production
-- [AGENT RUNTIME / Deploy / Get started (152 pages)](https://docs.langchain.com/_llms/agent-runtime/deploy/get-started.txt): Deployment components, Develop & test, Frameworks and platforms, Reference.
+- [AGENT RUNTIME / Deploy (266 pages)](https://docs.langchain.com/_llms/agent-runtime/deploy.txt): Ship agents to production
+- [AGENT RUNTIME / Deploy / Get started (147 pages)](https://docs.langchain.com/_llms/agent-runtime/deploy/get-started.txt): Deployment components, Develop & test, Frameworks and platforms, Reference.
 - [AGENT IMPROVEMENT (842 pages)](https://docs.langchain.com/_llms/agent-improvement.txt): Test, Monitor, Engine.
 - [AGENT IMPROVEMENT / Monitor (752 pages)](https://docs.langchain.com/_llms/agent-improvement/monitor.txt): Trace, debug, and observe agents
 - [AGENT IMPROVEMENT / Monitor / Reference (646 pages)](https://docs.langchain.com/_llms/agent-improvement/monitor/reference.txt): SmithDB API migration, LangSmith REST API.

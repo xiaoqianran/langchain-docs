@@ -1123,13 +1123,14 @@ As subagents spawn, `dcode` shows them live in the dynamic subagents panel, grou
 
 Deep Agents support streaming updates from both the coordinator and every delegated subagent.
 
-Use [`streamEvents`](/oss/javascript/deepagents/event-streaming) to get typed projections—separate iterators for subagents, messages, tool calls, and values—so you can consume each independently.
+Pass `subgraphs: true` to `stream()` to receive events from delegated subagents as well as from the coordinator. See [Streaming](/oss/javascript/deepagents/streaming) for stream modes, namespaces, and more patterns.
 
 ### Stream subagent progress
 
-The simplest pattern is to iterate `stream.subagents` to track each delegated task as it starts, runs, and completes. Each subagent handle exposes `.name`, `.messages`, `.tool_calls`, and `.output`.
+Stream LLM tokens with the `messages` stream mode. The metadata of each token names the agent that produced it under `lc_agent_name`, so you can label output by agent as delegated tasks start and run. Subagent tokens carry the subagent's name. Main agent tokens carry a name only when you pass `name` to the main agent, as this example does.
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1151,7 +1152,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1160,37 +1162,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1212,7 +1198,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1221,37 +1208,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1273,7 +1244,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1282,37 +1254,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1334,7 +1290,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1343,37 +1300,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1395,7 +1336,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1404,37 +1346,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1456,7 +1382,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1465,37 +1392,21 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "@langchain/core/messages";
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -1517,7 +1428,8 @@ const agent = createDeepAgent({
 });
 
 async function streamSubagentProgress() {
-  const stream = await agent.streamEvents(
+  let currentAgent: string | undefined;
+  for await (const [, [message, metadata]] of await agent.stream(
     {
       messages: [
         {
@@ -1526,33 +1438,16 @@ async function streamSubagentProgress() {
         },
       ],
     },
-    { version: "v3" },
-  );
-
-  const coordinatorMessages: string[] = [];
-  const subagentHandles: { name: string }[] = [];
-
-  await Promise.all([
-    (async () => {
-      for await (const message of stream.messages) {
-        const text = await message.text;
-        console.log("[coordinator]", text);
-        coordinatorMessages.push(text);
-      }
-    })(),
-    (async () => {
-      for await (const subagent of stream.subagents) {
-        console.log(`[${subagent.name}] started`);
-        subagentHandles.push({ name: subagent.name });
-        for await (const message of subagent.messages) {
-          console.log(`[${subagent.name}]`, await message.text);
-        }
-      }
-    })(),
-    stream.output,
-  ]);
-
-  return { coordinatorMessages, subagentHandles };
+    { streamMode: "messages", subgraphs: true },
+  )) {
+    if (!AIMessage.isInstance(message) || !message.text) continue;
+    const agentName = metadata.lc_agent_name;
+    if (agentName !== currentAgent) {
+      currentAgent = agentName;
+      process.stdout.write(`\n[${agentName}] `);
+    }
+    process.stdout.write(message.text);
+  }
 }
 ```
 

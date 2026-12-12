@@ -32,7 +32,7 @@ const apiKey = await connections.get("organization-tavily", { type: "agent" });
 
 ## 选择凭证所有者
 
-每个 `connections.get(...)` 调用名称都拥有它解析的凭证：|业主|决定 |使用时 |
+每个 `connections.get(...)` 调用名称谁拥有它解析的凭证：|业主|决定|使用时 |
 | - | - | - |
 | `agent` |属于部署的一份凭证。每个呼叫者都使用它。 |每个呼叫者都需要相同的功能：使用 Tavily（共享知识库）进行网络搜索，或发布到一个团队频道。 |
 | `user` |呼叫者自己的凭据。每个人都授权自己的帐户。 |代理充当提出问题的人：搜索只有他们可以看到的 Notion 页面、以他们的名义提交问题或以他们的身份发送电子邮件。 |
@@ -50,7 +50,7 @@ const notionToken = await connections.get("engineering-notion", { type: "user" }
 
 连接将凭据分组到一个 slug 下。它属于工作空间而不是所有者。它持有的每个凭证都有其自己的所有者。没有 `--owner` 标志：您使用的 [create mode](#choose-a-create-mode) 设置所有者。
 
-`connections.get(...)` 选择所有者。它不会创造一个。请求没有自己凭证的所有者无法运行 `agent`，并为 `user` 提出 [⟦T59⟧ interrupt](#handle-the-authorization-interrupt)。存储在不同所有者的同一 slug 下的凭证不满足查找。代理拥有的凭据属于项目的部署，因此在至少成功一次[⟦T61⟧](/langsmith/javascript/managed-agents-deploy)后创建它们。部署仅读取其拥有的凭证。要解决第二个部署中的相同 slug，请从该项目根目录再次运行 `mda connections create <slug>`：在现有 slug 上，该命令会附加新的代理拥有的凭据，而不是失败。
+`connections.get(...)` 选择所有者。它不会创造一个。要求没有自己凭证的所有者无法运行 `agent`，并为 `user` 提出 [⟦T56⟧ interrupt](#handle-the-authorization-interrupt)。存储在不同所有者的同一 slug 下的凭证不满足查找。代理拥有的凭据属于项目的部署，因此在至少成功一次[⟦T58⟧](/langsmith/javascript/managed-agents-deploy)后创建它们。部署仅读取其拥有的凭证。要从第二个部署中解析相同的 slug，请从该项目根目录再次运行 `mda connections create <slug>`：在现有 slug 上，该命令会附加新的代理拥有的凭据，而不是失败。
 
 ### 识别来电者
 
@@ -60,7 +60,7 @@ const notionToken = await connections.get("engineering-notion", { type: "user" }
 | - | - |
 | [Slack channel](/langsmith/javascript/managed-agents-channels-slack) |发送消息的 Slack 用户。 |
 | LangSmith 工作室 |已登录的 LangSmith 用户。 |
-| SDK 客户端或自定义前端 |项目[identity declaration](/langsmith/javascript/managed-agents-identity)验证的身份。 |
+| SDK 客户端或自定义前端 |项目的[identity declaration](/langsmith/javascript/managed-agents-identity)验证的身份。 |
 
 默认身份声明验证LangSmith API 密钥。该密钥对调用客户端（而不是个人）进行身份验证，因此提供该密钥的每个调用者都会解析为相同的身份。要为每个登录者提供自己的凭据，请声明 [Supabase identity](/langsmith/javascript/managed-agents-identity#configure-identity-with-supabase)。
 
@@ -75,8 +75,8 @@ const notionToken = await connections.get("engineering-notion", { type: "user" }
 |模式|使用时 |使用 | 创建凭证所有者 |
 | - | - | - | - |
 | **不透明的秘密** |该服务使用固定的 API 密钥或其他静态秘密。 | `--secret-from-env`、`--secret-from-file`、stdin 或交互式提示 |代理|
-| **通用 OAuth** |您注册自己的 OAuth 应用程序 (BYOT)，例如使用 GitHub 或 Google。 |目录中的 `--oauth <service>`，或自定义提供商的 `--authorize-url` 和 `--token-url` |每个呼叫者或具有 [⟦T69⟧](#authorize-an-agent-owned-oauth-account) 或 [client credentials](#create-a-client-credentials-connection) 的座席 |
-| **MCP OAuth** | MCP 服务器通告 OAuth 并自动注册客户端。 | `--mcp <url>`，或者当项目已经声明用户拥有的 MCP 服务器时单独使用 slug |每个呼叫者或带有[⟦T71⟧](#authorize-an-agent-owned-oauth-account)的代理 |
+| **通用 OAuth** |您注册自己的 OAuth 应用程序 (BYOT)，例如使用 GitHub 或 Google。 |目录中的 `--oauth <service>`，或自定义提供商的 `--authorize-url` 和 `--token-url` |每个呼叫者或带有[⟦T66⟧](#authorize-an-agent-owned-oauth-account)或[client credentials](#create-a-client-credentials-connection)的座席 |
+| **MCP OAuth** | MCP 服务器通告 OAuth 并自动注册客户端。 | `--mcp <url>`，或者当项目已经声明用户拥有的 MCP 服务器时单独使用 slug |每个呼叫者，或具有 [⟦T68⟧](#authorize-an-agent-owned-oauth-account) 的座席 |
 
 以下决策树选择服务所需的创建模式并显示该模式支持哪个所有者：![Decision tree for the create mode. A fixed API key gives a shared opaque secret. An agent that acts as each caller gives MCP OAuth for an OAuth MCP server, or general OAuth otherwise, both per caller. An agent that does not gives client credentials when the provider issues app credentials, or OAuth with --authorize, both shared.](https://mintcdn.com/langchain-5e9cc07a/3q5FS3Rl6Grxuv-3/langsmith/images/mda-connections-create-mode-light.png?fit=max\&auto=format\&n=3q5FS3Rl6Grxuv-3\&q=85\&s=9220d993c735cee46e4408dfcd843970)
 
@@ -122,7 +122,7 @@ bunx mda connections create engineering-notion --mcp https://mcp.notion.com/mcp
 
 ### 命名连接
 
-`mda connections create` 的第一个参数是一个 slug：您的连接名称，以及您的代码传递给 `connections.get(...)` 的名称。它不是提供商名称，而是 `--oauth`：
+`mda connections create` 的第一个参数是一个 slug：您的连接名称，以及您的代码传递给 `connections.get(...)` 的名称。它不是提供商名称，它指向 `--oauth`：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 mda connections create frontend-github --oauth github
@@ -151,7 +151,7 @@ bunx mda connections create organization-tavily --secret-from-env TAVILY_API_KEY
 
 这会将 `TAVILY_API_KEY` 的值存储为代理拥有的秘密。运行时代码使用 `connections.get(...)` 来解析它。
 
-其他提供价值的方式：* **`--secret-from-file PATH`**：从仅包含秘密的文件中读取一个值。
+其他提供价值的方式：* **`--secret-from-file PATH`**：从仅包含机密的文件中读取一个值。
 * **stdin**：管道或重定向值，例如 `printf '%s' "$ACME_API_KEY" | mda connections create acme-api`。
 * **交互式提示**：在 TTY 上省略值标志。 CLI 隐藏输入，因此秘密不会出现在屏幕上或 shell 历史记录中。
 
@@ -267,12 +267,12 @@ bunx mda connections create frontend-github \
   --secret-from-env GITHUB_CLIENT_SECRET
 ```
 
-创建时，CLI 会打印重定向 URI 以向提供者注册。在调用者授权之前，在提供商的应用程序设置页面上注册该 URI。 URI 遵循您的 LangSmith 主机，例如生产环境中的 `https://api.smith.langchain.com/v1/agent-auth/oauth/callback`。在 [BYOC](/langsmith/byoc) 上，它遵循您的数据平面端点。
+创建时，CLI 会打印重定向 URI 以向提供程序注册。在调用者授权之前，在提供商的应用程序设置页面上注册该 URI。 URI 遵循您的 LangSmith 主机，例如生产环境中的 `https://api.smith.langchain.com/v1/agent-auth/oauth/callback`。在 [BYOC](/langsmith/byoc) 上，它遵循您的数据平面端点。
 
 可选标志：
 
 * **`--scope SCOPE`**：替换目录默认值。对每个范围重复此操作。
-* **`--allowed-scope SCOPE`**：取消可能要求的任何后续授权。默认为 `--scope` 值，并且必须覆盖每个 `--scope`。
+* **`--allowed-scope SCOPE`**：限制任何以后可能请求的授权。默认为 `--scope` 值，并且必须覆盖每个 `--scope`。
 * **`--authorization-param KEY=VALUE`**：额外授权查询参数。对每个参数重复此操作。
 * **`--auth-method METHOD`**：客户端如何向令牌端点进行身份验证：对于公共客户端，`client_secret_basic`、`client_secret_post` 或 `none`。默认为目录服务的方法。### 使用自定义端点注册提供者
 
@@ -465,7 +465,7 @@ export const mcp = defineMcp({
 });
 ```
 
-欲了解更多信息，请参阅[Connect to MCP servers](/langsmith/javascript/managed-agents-mcp-connectors)。
+有关更多信息，请参阅[Connect to MCP servers](/langsmith/javascript/managed-agents-mcp-connectors)。
 
 ### 从项目声明创建
 
@@ -485,7 +485,7 @@ bunx mda connections create engineering-notion
 
 ### 从显式 MCP URL 创建
 
-当您想显式命名服务器 URL 时，或者当 slug 尚未在项目中声明时，请传递 `--mcp`：
+当您想要显式命名服务器 URL 时，或者当 slug 尚未在项目中声明时，请传递 `--mcp`：
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx mda connections create engineering-notion --mcp https://mcp.notion.com/mcp
@@ -501,7 +501,7 @@ bunx mda connections create engineering-notion --mcp https://mcp.notion.com/mcp
 
 无方案值（例如 `mcp.notion.com/mcp`）存储为 `https://mcp.notion.com/mcp`。
 
-如果服务器无法自动注册客户端，CLI 会提示您使用常规 OAuth（`--oauth` 或手动端点）。
+如果服务器无法自动注册客户端，CLI 会这样说明并指向您通用 OAuth（`--oauth` 或手动端点）。
 
 `mda deploy` 将相同的推论应用于丢失的用户拥有的 MCP 连接。它保持现有连接不变，通过 OAuth 发现创建每个唯一的缺失 MCP 连接，并在发现或注册不可用时在部署之前失败。## 处理授权中断
 
@@ -515,9 +515,9 @@ LangSmith 托管代理为您运行 OAuth 往返。项目不需要回调路由，
 
 用户拥有的连接需要经过身份验证的调用者。匿名或仅代理运行无法完成凭证门。请参阅[Identify the caller](#identify-the-caller)了解该身份的来源。
 
-### 中断负载
+### Interrupt payload
 
-对于[⟦T199⟧](/oss/javascript/langchain/frontend/human-in-the-loop#setting-up-usestream) (`@langchain/react`、`@langchain/vue`、`@langchain/svelte`) 或`injectStream` (`@langchain/angular`)，待处理中断位于`stream.interrupt`。凭证门有效负载为`stream.interrupt.value`。对于缺少的 OAuth 授权，`credentials` 中的每个条目都携带调用者完成同意的 URL：
+对于`@langchain/react`的[⟦T196⟧](/oss/javascript/langchain/frontend/human-in-the-loop#setting-up-usestream)，待处理中断位于`stream.interrupt`。凭证门有效负载为`stream.interrupt.value`。对于缺少的 OAuth 授权，`credentials` 中的每个条目都包含调用者完成同意的 URL：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -534,7 +534,7 @@ LangSmith 托管代理为您运行 OAuth 往返。项目不需要回调路由，
 }
 ```
 
-一个中断会列出每一项缺失的授权。在恢复之前处理每个条目。带有 `"kind": "secret"` 的条目代表用户拥有的 API 密钥，而不是 OAuth 授权。 Slack 和 Studio 不收集这些。有关更多信息，请参阅[Review current limitations](#review-current-limitations)。
+一个中断会列出每一项缺失的授权。在恢复之前处理每个条目。带有 `"kind": "secret"` 的条目代表用户拥有的 API 密钥，而不是 OAuth 授权。 Slack 和 Studio 不收集这些。欲了解更多信息，请参阅[Review current limitations](#review-current-limitations)。
 
 |领域 |礼物给 |意义|
 | - | - | - |
@@ -548,11 +548,11 @@ LangSmith 托管代理为您运行 OAuth 往返。项目不需要回调路由，
 
 ### 读取 UI 中的中断
 
-呈现此中断的前端是一个 Web 应用程序，因此无论代理是用 Python 还是 TypeScript 编写的，这些示例都是 TypeScript。
+呈现此中断的前端是一个 Web 应用程序，因此无论代理是用 Python 还是 TypeScript 编写的，此示例都是 TypeScript。
 
-检测 `stream.interrupt` 上的凭证门负载，渲染连接卡，然后在存储每个授权后使用 `stream.respond` 恢复：
+检测`stream.interrupt`上的凭证门负载，渲染连接卡，然后在存储每个授权后使用`stream.respond`恢复：
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 type CredentialAuthorizationRequired = {
@@ -605,115 +605,6 @@ export function Chat() {
       )}
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { computed } from "vue";
-import { useStream } from "@langchain/vue";
-
-const stream = useStream({
-  apiUrl: "https://your-deployment.example",
-  assistantId: "agent",
-});
-
-const credentialAuth = computed(() => {
-  const value = stream.interrupt.value?.value;
-  return value?.type === "credential_authorization_required" ? value : null;
-});
-
-async function onComplete(connectedSlugs: string[]) {
-  await stream.respond(
-    {
-      type: "credential_authorization_completed",
-      connected_slugs: connectedSlugs,
-    },
-    { interruptId: stream.interrupt.value?.id }
-  );
-}
-</script>
-
-<template>
-  <div>
-    <!-- messages … -->
-    <ConnectCard
-      v-if="credentialAuth"
-      :payload="credentialAuth"
-      @complete="onComplete"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const stream = useStream({
-    apiUrl: "https://your-deployment.example",
-    assistantId: "agent",
-  });
-
-  $: payload = stream.interrupt?.value;
-  $: credentialAuth =
-    payload?.type === "credential_authorization_required" ? payload : null;
-
-  async function onComplete(connectedSlugs: string[]) {
-    await stream.respond(
-      {
-        type: "credential_authorization_completed",
-        connected_slugs: connectedSlugs,
-      },
-      { interruptId: stream.interrupt?.id }
-    );
-  }
-</script>
-
-<div>
-  <!-- messages … -->
-  {#if credentialAuth}
-    <ConnectCard payload={credentialAuth} onComplete={onComplete} />
-  {/if}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <!-- messages … -->
-    @if (credentialAuth(); as auth) {
-      <app-connect-card
-        [payload]="auth"
-        (complete)="onComplete($event)"
-      />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream({
-    apiUrl: "https://your-deployment.example",
-    assistantId: "agent",
-  });
-
-  credentialAuth = computed(() => {
-    const value = this.stream.interrupt()?.value;
-    return value?.type === "credential_authorization_required" ? value : null;
-  });
-
-  async onComplete(connectedSlugs: string[]) {
-    await this.stream.respond(
-      {
-        type: "credential_authorization_completed",
-        connected_slugs: connectedSlugs,
-      },
-      { interruptId: this.stream.interrupt()?.id }
-    );
-  }
 }
 ```一般中断生命周期（`stream.interrupt`、恢复、检查点）请参见[Human-in-the-loop](/oss/javascript/langchain/frontend/human-in-the-loop)。
 
@@ -786,7 +677,7 @@ bunx mda connections delete organization-tavily
 连接是 LangSmith 托管代理 [beta](/langsmith/release-stages) 的一部分。当前版本存在以下差距：* **用户拥有的 API 密钥**：用户拥有的连接拥有 OAuth 授权。 Slack 和 Studio 不会收集每个调用者的 API 密钥，并且 CLI 不会为其创建一个空槽。请改用代理拥有的密钥，或在自定义前端中收集密钥，如下节所述。
 * **自定义渠道**：Slack 和 Studio 解析呼叫者身份并完成呼叫者的授权。自定义前端处理 [authorization interrupt](#handle-the-authorization-interrupt) 本身。
 * **工作区 UI**：LangSmith 不在 UI 中列出连接。使用 `mda connections list` 和 `mda connections get` 作为连接元数据。
-* **授予可见性**：`mda connections list` 是工作区范围的，不会报告哪些部署在 slug 下持有凭证。运行失败并显示 `no agent connection is set for slug '<slug>'` 意味着此部署不拥有其凭证，即使 `list` 显示了 slug。从项目根目录运行`mda connections create <slug>`来创建一个。> [accordion] 通过代理身份验证存储用户拥有的 API 密钥
+* **授予可见性**：`mda connections list` 是工作区范围的，不会报告哪些部署在 slug 下持有凭证。运行失败并显示 `no agent connection is set for slug '<slug>'` 意味着此部署不拥有其凭证，即使 `list` 显示 slug 也是如此。从项目根目录运行`mda connections create <slug>`来创建一个。> [accordion] 通过代理身份验证存储用户拥有的 API 密钥
 >
 > 具有`"kind": "secret"` 的中断入口没有`connect_url`。要在自定义前端中收集一个，请提示输入隐藏输入的值，然后根据现有连接 slug 创建凭据：
 >

@@ -27,10 +27,10 @@ npx ai-elements@latest add conversation message prompt-input tool reasoning sugg
 
 ## Wiring useStream
 
-Render AI Elements components directly from `stream.messages`. Each LangChain `BaseMessage` maps to a component:
+Render AI Elements components directly from `stream.messages`. Each LangChain `BaseMessage` maps to a component, and `stream.toolCalls` supplies each tool call's status and result:
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { useStream } from "@langchain/react";
+import { useStream, type AssembledToolCall } from "@langchain/react";
 import { HumanMessage, AIMessage } from "langchain";
 
 import {
@@ -71,13 +71,24 @@ function getTextContent(msg: AIMessage) {
   return msg.text;
 }
 
-function getToolCalls(msg: AIMessage) {
-  return (msg.tool_calls ?? []).map((tc) => ({
-    id: tc.id,
-    name: tc.name,
-    args: tc.args,
-    state: "input-available" as const,
-  }));
+function getToolCalls(msg: AIMessage, toolCalls: AssembledToolCall[]) {
+  return (msg.tool_calls ?? []).map((tc) => {
+    const call = toolCalls.find((c) => c.callId === tc.id);
+    const state =
+      call?.status === "error"
+        ? ("output-error" as const)
+        : call?.status === "finished"
+          ? ("output-available" as const)
+          : ("input-available" as const);
+    return {
+      id: tc.id,
+      name: tc.name,
+      args: tc.args,
+      output: call?.output,
+      error: call?.error,
+      state,
+    };
+  });
 }
 
 export function Chat() {
@@ -108,13 +119,13 @@ export function Chat() {
                   </Reasoning>
 
                   {/* Inline tool calls with input/output display */}
-                  {getToolCalls(msg).map((tc) => (
+                  {getToolCalls(msg, stream.toolCalls).map((tc) => (
                     <Tool key={tc.id} defaultOpen>
                       <ToolHeader type={`tool-${tc.name}`} state={tc.state} />
                       <ToolContent>
                         <ToolInput input={tc.args} />
-                        {tc.output && (
-                          <ToolOutput output={tc.output} errorText={undefined} />
+                        {tc.state !== "input-available" && (
+                          <ToolOutput output={tc.output} errorText={tc.error} />
                         )}
                       </ToolContent>
                     </Tool>

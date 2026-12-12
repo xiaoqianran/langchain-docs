@@ -1344,7 +1344,7 @@ agent = create_deep_agent(
 
 * [Interpreters](/oss/python/deepagents/interpreters): QuickJS setup, programmatic tool calling, persistence, security, and middleware configuration
 * [Subagents](/oss/python/deepagents/subagents): Configure subagent names, descriptions, and system prompts
-* [Event streaming](/oss/python/deepagents/event-streaming): Stream updates from the coordinator and delegated subagents
+* [Streaming](/oss/python/deepagents/streaming): Stream updates from the coordinator and delegated subagents
 
 ***
 

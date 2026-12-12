@@ -37,7 +37,7 @@ checkpoint ID to fork from.
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](/oss/python/langchain/frontend/overview#type-inference) or [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) backends.
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 const AGENT_URL = "http://localhost:2024";
@@ -58,77 +58,6 @@ export function Chat() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "simple_agent",
-});
-</script>
-
-<template>
-  <div>
-    <MessageWithForkControls
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :stream="stream"
-      :message="msg"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "simple_agent",
-  });
-</script>
-
-<div>
-  {#each stream.messages as msg (msg.id)}
-    <Message
-      message={msg}
-      {stream}
-    />
-  {/each}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    @for (msg of stream.messages(); track msg.id) {
-      <app-message
-        [message]="msg"
-        [stream]="stream"
-      />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "simple_agent",
-  });
-}
-```
-
 ## Understand message metadata
 
 The `useMessageMetadata(stream, messageId)` helper returns [MessageMetadata](https://reference.langchain.com/javascript/langchain-react/MessageMetadata)
@@ -138,7 +67,7 @@ metadata stays scoped to that message ID:
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { BaseMessage } from "langchain";
 import { useState } from "react";
-import { useMessageMetadata, useStream } from "@langchain/react";
+import { useMessageMetadata, useStream, type AnyStream } from "@langchain/react";
 
 function Chat() {
   const stream = useStream<typeof myAgent>({
@@ -159,7 +88,7 @@ function MessageWithForkControls({
   stream,
   message,
 }: {
-  stream: ReturnType<typeof useStream>;
+  stream: AnyStream;
   message: BaseMessage;
 }) {
   const metadata = useMessageMetadata(stream, message.id);
@@ -190,8 +119,19 @@ function MessageWithForkControls({
 }
 ```
 
-`parentCheckpointId` is the checkpoint just before the message. Use it as the
-fork point for edits and regenerations.
+`parentCheckpointId` is the checkpoint right before the message first appeared.
+Use it as the fork point for edits and regenerations.
+
+Once a component reads `parentCheckpointId`, `useMessageMetadata` reads fork
+points from the thread's history whenever no run is streaming, so:
+
+* A message that is still streaming has no `parentCheckpointId` yet.
+* A message more than about 500 steps back gets none.
+* A click handler that reads it first starts the read, and gets none on that
+  click.
+
+Read `parentCheckpointId` while rendering, and disable the edit or regenerate
+control while it is missing, as the example above does.
 
 ## Edit a message
 
@@ -203,8 +143,7 @@ To edit a user message and fork the conversation:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function handleEdit(
-  stream: ReturnType<typeof useStream>,
-  originalMsg: HumanMessage,
+  stream: AnyStream,
   metadata: MessageMetadata | undefined,
   newText: string
 ) {
@@ -234,7 +173,7 @@ To regenerate an AI response without changing the input:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function handleRegenerate(
-  stream: ReturnType<typeof useStream>,
+  stream: AnyStream,
   metadata: MessageMetadata | undefined
 ) {
   if (!metadata?.parentCheckpointId) return;
@@ -259,6 +198,59 @@ Each regeneration creates a new path in the same thread.
 > Regeneration is useful for non-deterministic agents. Since LLM outputs vary
 > with temperature, regenerating the same prompt often produces meaningfully
 > different responses.
+
+## Switch between branches
+
+[`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) shows the thread's latest branch. After an edit or a
+regeneration, the earlier version stays in the thread as another branch. To let
+users switch back to it, read the thread's history after each run and build the
+branch tree with `getBranchContext` from `@langchain/langgraph-sdk/ui`:
+
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { useEffect, useMemo, useState } from "react";
+import type { Message, ThreadState } from "@langchain/langgraph-sdk";
+import { getBranchContext } from "@langchain/langgraph-sdk/ui";
+import type { AnyStream } from "@langchain/react";
+
+type HistoryState = ThreadState<{ messages?: Message[] }>;
+
+function useBranches(stream: AnyStream) {
+  const [history, setHistory] = useState<HistoryState[]>([]);
+  const [selectedBranch, setSelectedBranch] = useState("");
+
+  useEffect(() => {
+    if (stream.threadId === null || stream.isLoading) return;
+    stream.client.threads
+      .getHistory<{ messages?: Message[] }>(stream.threadId, { limit: 100 })
+      .then(setHistory);
+  }, [stream.threadId, stream.isLoading, stream.client]);
+
+  const branchContext = useMemo(
+    () => getBranchContext(selectedBranch, history),
+    [selectedBranch, history],
+  );
+
+  return { history, branchContext, setSelectedBranch };
+}
+```
+
+`getBranchContext` returns the following:
+
+* **`threadHead`**: The newest state on the selected branch. History is newest
+  first, so the thread's latest state is `history[0]`.
+* **`branchByCheckpoint`**: Each checkpoint's `branch`, and at a fork, the
+  sibling branches in `branchOptions`. Pass one of them to `setSelectedBranch`
+  to switch.
+
+When `threadHead` is not `history[0]` and no run is streaming, render the
+messages in `threadHead.values.messages` instead of `stream.messages`. History
+holds them as plain objects, so convert them with `coerceMessageLikeToMessage`
+from `@langchain/core/messages` first. `useMessageMetadata` covers only the
+messages the stream shows. For a message on an older branch, read its fork
+point from `getMessagesMetadataMap` in the same module, as
+`firstSeenState.parent_checkpoint.checkpoint_id`. To continue an older branch,
+submit with `forkFrom` set to its `threadHead` checkpoint ID. A submit without
+`forkFrom` continues from the thread's latest checkpoint.
 
 ## How branching works under the hood
 

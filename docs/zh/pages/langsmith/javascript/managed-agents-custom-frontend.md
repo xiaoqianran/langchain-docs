@@ -16,12 +16,12 @@ LangSmith 托管代理部署在 [LangSmith Agent Server](/langsmith/agent-server
 
 ## 选择身份模式
 
-前端代码的运行位置决定了它可以使用哪种 [identity](/langsmith/javascript/managed-agents-identity) 模式。 LangSmith API 密钥授予对整个工作区的访问权限，因此它绝不能到达浏览器。|前端 |凭证存在于 |身份模式 |
+前端代码的运行位置决定了它可以使用哪种 [identity](/langsmith/javascript/managed-agents-identity) 模式。 LangSmith API 密钥授予对整个工作区的访问权限，因此它绝不能到达浏览器。|前端 |凭证存在于 |身份模式|
 | - | - | - |
-|浏览器应用程序（React、Vue、Svelte、Angular）|用户的浏览器 | [Supabase](/langsmith/javascript/managed-agents-identity#configure-identity-with-supabase) |
+|浏览器应用程序（例如 React 应用程序）|用户的浏览器 | [Supabase](/langsmith/javascript/managed-agents-identity#configure-identity-with-supabase) |
 |转发浏览器请求的服务器路由或代理 |您的服务器 | [LangSmith API key](/langsmith/javascript/managed-agents-identity#configure-identity-with-a-langsmith-api-key) 或 [your own backend](/langsmith/javascript/managed-agents-identity#configure-identity-with-your-own-backend) |
 | Python 应用程序（Streamlit、Gradio、Dash）|您的服务器 | LangSmith API 密钥 |
-| `mda dev` 本地开发 |无需任何凭证 |任何 |
+|使用 `mda dev` 进行本地开发 |无需任何凭证 |任何|
 
 通过后端身份，浏览器永远不会调用部署。您的 API 对用户进行身份验证，然后使用入口密钥调用部署。 Supabase 和后端身份还为每个登录用户提供私有线程。 API 密钥默认情况并非如此：持有密钥的每个调用者共享相同的线程空间。
 
@@ -31,7 +31,7 @@ LangSmith 托管代理部署在 [LangSmith Agent Server](/langsmith/agent-server
 
 ## 连接到部署
 
-前端需要两个值。**部署 API URL。** `mda deploy` 打印 LangSmith 部署仪表板 URL，而不是 API URL。打开该仪表板，然后从部署详细信息视图中复制 **API URL**。由 [⟦T7⟧](/langsmith/javascript/managed-agents-local-development) 启动的本地服务器在 CLI 打印的 URL 处提供相同的路由。
+前端需要两个值。**部署 API URL。** `mda deploy` 打印 LangSmith 部署仪表板 URL，而不是 API URL。打开该仪表板，然后从部署详细信息视图中复制 **API URL**。由 [⟦T8⟧](/langsmith/javascript/managed-agents-local-development) 启动的本地服务器在 CLI 打印的 URL 处提供相同的路由。
 
 **助理 ID。** 客户端从 [agent definition](/langsmith/javascript/managed-agents-agent-definition#parameters) 传递代理的 `name`，LangSmith 托管代理也将其用作图形 ID：
 
@@ -48,14 +48,11 @@ export const agent = defineDeepAgent({
 
 ## 构建一个 Web 前端
 
-[LangChain frontend SDKs](/oss/javascript/langchain/frontend/overview) 将浏览器应用程序连接到代理服务器部署。 `useStream` 将消息、工具调用、中断和线程状态公开为反应值：
+[LangChain frontend SDK](/oss/javascript/langchain/frontend/overview) 将 React 应用程序连接到代理服务器部署。安装`@langchain/react`，其`useStream`钩子将消息、工具调用、中断和线程状态公开为反应值：
 
-|框架|套餐 |切入点|
-| - | - | - |
-|反应 | `@langchain/react` | `useStream` |
-|视图 | `@langchain/vue` | `useStream` |
-|苗条| `@langchain/svelte` | `useStream` |
-|角度| `@langchain/angular` | `injectStream` |
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+npm install @langchain/react @langchain/core
+```
 
 前端是一个 Web 应用程序，因此无论代理是用 Python 还是 TypeScript 编写的，这些示例都是 TypeScript。
 
@@ -94,9 +91,9 @@ export function Chat() {
     </main>
   );
 }
-````defaultHeaders` 携带登录用户从您的身份验证流程获取的 Supabase 访问令牌。对于默认 API 密钥，请传递 `apiKey`，SDK 将其作为 `x-api-key` 发送。仅通过在服务器上运行的代码执行此操作。
+```
 
-这些模式不变地适用于 LangSmith 托管代理部署：[tool-call rendering](/oss/javascript/langchain/frontend/tool-calling)、[generative UI](/oss/javascript/langchain/frontend/generative-ui-overview)、[human-in-the-loop approval](/oss/javascript/langchain/frontend/human-in-the-loop)、[queued submissions](/oss/javascript/langchain/frontend/message-queues) 和 [durable rejoin](/oss/javascript/langchain/frontend/join-rejoin)。
+`defaultHeaders` 携带登录用户从您的身份验证流程获取的 Supabase 访问令牌。对于默认 API 密钥，请传递 `apiKey`，SDK 将其作为 `x-api-key` 发送。仅通过在服务器上运行的代码执行此操作。这些模式不变地适用于 LangSmith 托管代理部署：[tool-call rendering](/oss/javascript/langchain/frontend/tool-calling)、[generative UI](/oss/javascript/langchain/frontend/generative-ui-overview)、[human-in-the-loop approval](/oss/javascript/langchain/frontend/human-in-the-loop)、[queued submissions](/oss/javascript/langchain/frontend/message-queues) 和 [durable rejoin](/oss/javascript/langchain/frontend/join-rejoin)。
 
 ### 处理授权中断
 
@@ -104,7 +101,7 @@ export function Chat() {
 
 ## 构建一个 Python 前端
 
-Streamlit、Gradio 和 Dash 在服务器上渲染，因此 LangSmith API 密钥不会出现在浏览器中，并且 API 密钥默认即可工作，无需额外设置。这三个都使用相同的 [LangGraph SDK](https://reference.langchain.com/python/langgraph-sdk) 客户端，因此下面的连接代码适用于其中任何一个。
+Streamlit、Gradio 和 Dash 在服务器上渲染，因此 LangSmith API 密钥远离浏览器，并且 API 密钥默认工作，无需额外设置。这三个都使用相同的 [LangGraph SDK](https://reference.langchain.com/python/langgraph-sdk) 客户端，因此下面的连接代码适用于其中任何一个。
 
 将 SDK 与您的应用程序框架一起安装：
 
@@ -200,7 +197,7 @@ if prompt := st.chat_input("Message the agent"):
 
 突出显示的行替换每个事件上的气泡内容。附加到那里会产生重复的文本，因为每个事件都会从头开始重复该消息。
 
-`text_of` 读取内容块而不是纯字符串。代理消息以类型块列表的形式到达，因此期望 `message["content"]` 为文本的前端不会渲染任何内容。 Web SDK 将每个事件反序列化为公开 `text` 访问器的消息对象，这就是上面的 React 示例读取为 `message.text` 的原因。 LangGraph SDK 生成纯字典，因此 Python 前端会自行提取文本。Gradio 和 Dash 使用相同的客户端和相同的循环。将 Streamlit 占位符替换为流原语：`gr.ChatInterface` 的生成器函数，或 Dash 的 `dcc.Interval` 回调。
+`text_of` 读取内容块而不是纯字符串。代理消息以类型块列表的形式到达，因此期望 `message["content"]` 为文本的前端不会渲染任何内容。 Web SDK 将每个事件反序列化为公开 `text` 访问器的消息对象，这就是上面的 React 示例读取 `message.text` 的原因。 LangGraph SDK 生成纯字典，因此 Python 前端会自行提取文本。Gradio 和 Dash 使用相同的客户端和相同的循环。将 Streamlit 占位符替换为流原语：`gr.ChatInterface` 的生成器函数，或 Dash 的 `dcc.Interval` 回调。
 
 ## 另请参阅
 

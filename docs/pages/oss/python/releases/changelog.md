@@ -6,6 +6,14 @@ Log of updates and improvements to our Python packages
 
 **Subscribe**: Our changelog includes an [RSS feed](https://docs.langchain.com/oss/python/releases/changelog/rss.xml) that can integrate with [Slack](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack), [email](https://zapier.com/apps/email/integrations/rss/1441/send-new-rss-feed-entries-via-email), Discord bots like [Readybot](https://readybot.io/) or [RSS Feeds to Discord Bot](https://rss.app/en/bots/rssfeeds-discord-bot), and other subscription tools.
 
+**Dec 10, 2026**
+
+## `langchain` v1.6.0
+
+* **[Tool search (beta)](/oss/python/langchain/middleware/built-in#tool-search)**: `ToolSearchMiddleware` lets agents discover tools on demand instead of sending every tool schema up front. Use keyword or embedding search on the client, or native search on supported Anthropic and OpenAI models.
+* **[Selective model fallback](/oss/python/langchain/middleware/built-in#model-fallback)**: Set `fallback_on` in `ModelFallbackMiddleware` to exception types or a predicate. Exceptions that do not match propagate without trying another model.
+* **[MCP timeouts and recovery](/oss/python/langchain/mcp/tools#errors)**: Clients created by `MCPAdapter` use a five-minute timeout per request. Tool-call timeouts and dropped connections reach the model as error `ToolMessage`s instead of ending the run.
+
 **Nov 11, 2026**
 
 ## `langchain` v1.5.0

@@ -6,7 +6,7 @@
 
 了解如何为敏感工具操作配置人工审批
 
-某些工具操作可能很敏感，需要人工批准才能执行。 Deep Agents 通过LangGraph 的中断功能支持人机交互工作流程。您可以使用 `interrupt_on` 参数配置哪些工具需要批准。当设置`interrupt_on`时，`HumanInTheLoopMiddleware`将添加到[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack)。如果在工具返回结果之前运行被取消或中断，同一堆栈中的 ⟦​​T53⟧ 会自动修复消息历史记录。
+某些工具操作可能很敏感，需要人工批准才能执行。 Deep Agents 通过LangGraph 的中断功能支持人机交互工作流程。您可以使用 `interrupt_on` 参数配置哪些工具需要批准。当设置`interrupt_on`时，`HumanInTheLoopMiddleware`将添加到[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack)。如果在工具返回结果之前运行被取消或中断，同一堆栈中的[⟦T14⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)会自动修复消息历史记录。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -144,7 +144,7 @@ const interruptOn = {
 };
 ```
 
-## 处理中断当中断被触发时，代理暂停执行并返回控制权。检查结果中是否存在中断并进行相应处理。如果用户拒绝某个操作，请包含一个明确的 `message`，告诉代理该工具未执行以及下一步要做什么。
+## 处理中断当中断被触发时，代理暂停执行并返回控制权。检查结果中是否有中断并进行相应处理。如果用户拒绝某个操作，请包含一个明确的 `message`，告诉代理该工具未执行以及下一步要做什么。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { v7 as uuid7 } from "uuid";
@@ -206,8 +206,9 @@ console.log(result.messages[result.messages.length - 1].content);
 > 对于典型的 `interrupt_on` HITL 暂停，以平坦的 `{"decisions": [...]}` 有效负载恢复，其形状与 `.invoke()` 相同。当多个中断同时挂起时（例如，并行分支），请将每个中断 ID 映射到其恢复值。参见[Handling multiple interrupts](/oss/javascript/langgraph/interrupts#handling-multiple-interrupts)。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { v7 as uuid7 } from "uuid";
+import { AIMessage } from "langchain";
 import { Command } from "@langchain/langgraph";
+import { v7 as uuid7 } from "uuid";
 
 const config = { configurable: { thread_id: uuid7() } };
 let streamInput: Record<string, any> | Command = {
@@ -228,8 +229,8 @@ while (true) {
 
     if (mode === "messages") {
       const [token] = data;
-      // Display tokens in real time
-      if (token.text) {
+      // Display AI tokens in real time (`messages` also carries tool messages)
+      if (AIMessage.isInstance(token) && token.text) {
         process.stdout.write(token.text);
       }
     }
@@ -376,7 +377,7 @@ const agent = createDeepAgent({
 });
 ```
 
-当子代理触发中断时，处理是相同的 - 检查结果中的 `__interrupt__` 并使用 `Command` 恢复。流式传输时，子代理中断也会作为父 `updates` 流中的 `__interrupt__` 条目出现。您不需要 `subgraphs=True` 来进行中断传送。如果您还想流式传输子代理令牌和进度事件，请启用 `subgraphs=True`。完整图案请参见[Handle interrupts with streaming](#handle-interrupts-with-streaming)。
+当子代理触发中断时，处理是相同的 - 检查结果中的 `__interrupt__` 并使用 `Command` 恢复。流式传输时，子代理中断也会作为父 `updates` 流中的 `__interrupt__` 条目出现。您不需要 `subgraphs=True` 来进行中断传送。如果您还想流式传输子代理令牌和进度事件，请启用`subgraphs=True`。完整图案请参见[Handle interrupts with streaming](#handle-interrupts-with-streaming)。
 
 ### 工具调用中的中断
 
