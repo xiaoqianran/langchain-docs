@@ -13,7 +13,7 @@
 
 我们还将合并[human-in-the-loop review](/oss/javascript/langchain/human-in-the-loop)，以允许用户根据需要批准、编辑和拒绝操作（例如出站电子邮件）。
 
-### 为什么要使用主管？多代理架构允许您在工作人员之间划分[tools](/oss/javascript/langchain/tools)，每个工作人员都有自己单独的提示或说明。考虑一个可以直接访问所有日历和电子邮件 API 的代理：它必须从许多类似的工具中进行选择，了解每个 API 的确切格式，并同时处理多个域。如果性能下降，将相关工具和关联提示分成逻辑组可能会有所帮助（部分是为了管理迭代改进）。
+### 为什么要使用主管？多代理架构允许您在工作人员之间划分 [tools](/oss/javascript/langchain/tools)，每个工作人员都有自己单独的提示或说明。考虑一个可以直接访问所有日历和电子邮件 API 的代理：它必须从许多类似的工具中进行选择，了解每个 API 的确切格式，并同时处理多个域。如果性能下降，将相关工具和关联提示分成逻辑组可能会有所帮助（部分是为了管理迭代改进）。
 
 ### 概念
 
@@ -352,26 +352,19 @@ const calendarAgent = createAgent({
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const query = "Schedule a team meeting next Tuesday at 2pm for 1 hour";
 
-const stream = await calendarAgent.streamEvents(
-  { messages: [{ role: "user", content: query }] },
-  { version: "v3" }
-);
+const stream = await calendarAgent.stream({
+  messages: [{ role: "user", content: query }]
+});
 
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+for await (const step of stream) {
+  for (const update of Object.values(step)) {
+    if (update && typeof update === "object" && "messages" in update) {
+      for (const message of update.messages) {
+        console.log(message.toFormattedString());
       }
     }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
+  }
+}
 ```
 
 ```
@@ -430,26 +423,19 @@ const emailAgent = createAgent({
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const query = "Send the design team a reminder about reviewing the new mockups";
 
-const stream = await emailAgent.streamEvents(
-  { messages: [{ role: "user", content: query }] },
-  { version: "v3" }
-);
+const stream = await emailAgent.stream({
+  messages: [{ role: "user", content: query }]
+});
 
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+for await (const step of stream) {
+  for (const update of Object.values(step)) {
+    if (update && typeof update === "object" && "messages" in update) {
+      for (const message of update.messages) {
+        console.log(message.toFormattedString());
       }
     }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
+  }
+}
 ```
 
 ```
@@ -562,26 +548,19 @@ const supervisorAgent = createAgent({
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const query = "Schedule a team standup for tomorrow at 9am";
 
-const stream = await supervisorAgent.streamEvents(
-  { messages: [{ role: "user", content: query }] },
-  { version: "v3" }
-);
+const stream = await supervisorAgent.stream({
+  messages: [{ role: "user", content: query }]
+});
 
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+for await (const step of stream) {
+  for (const update of Object.values(step)) {
+    if (update && typeof update === "object" && "messages" in update) {
+      for (const message of update.messages) {
+        console.log(message.toFormattedString());
       }
     }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
+  }
+}
 ```
 
 ```
@@ -613,26 +592,19 @@ const query =
   "Schedule a meeting with the design team next Tuesday at 2pm for 1 hour, " +
   "and send them an email reminder about reviewing the new mockups.";
 
-const stream = await supervisorAgent.streamEvents(
-  { messages: [{ role: "user", content: query }] },
-  { version: "v3" }
-);
+const stream = await supervisorAgent.stream({
+  messages: [{ role: "user", content: query }]
+});
 
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+for await (const step of stream) {
+  for (const update of Object.values(step)) {
+    if (update && typeof update === "object" && "messages" in update) {
+      for (const message of update.messages) {
+        console.log(message.toFormattedString());
       }
     }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
+  }
+}
 ```
 
 ```
@@ -868,26 +840,19 @@ const userRequest =
 console.log("User Request:", userRequest);
 console.log(`\n${"=".repeat(80)}\n`);
 
-const stream = await supervisorAgent.streamEvents(
-  { messages: [{ role: "user", content: userRequest }] },
-  { version: "v3" }
-);
+const stream = await supervisorAgent.stream({
+  messages: [{ role: "user", content: userRequest }],
+});
 
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+for await (const step of stream) {
+  for (const update of Object.values(step)) {
+    if (update && typeof update === "object" && "messages" in update) {
+      for (const message of update.messages) {
+        console.log(message.toFormattedString());
       }
     }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
+  }
+}
 ```
 
 ### 理解架构
@@ -949,29 +914,22 @@ const query =
 const config = { configurable: { thread_id: "6" } };
 
 const interrupts: any[] = [];
-const stream = await supervisorAgent.streamEvents(
+const stream = await supervisorAgent.stream(
   { messages: [{ role: "user", content: query }] },
-  { ...config, version: "v3" }
+  config
 );
 
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+for await (const step of stream) {
+  for (const update of Object.values(step)) {
+    if (Array.isArray(update)) {
+      const interrupt = update[0];
+      interrupts.push(interrupt);
+      console.log(`\nINTERRUPTED: ${interrupt.id}`);
+    } else {
+      for (const message of update.messages ?? []) {
+        console.log(message.toFormattedString());
       }
     }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-    }
-  })(),
-]);
-if (stream.interrupted) {
-  for (const interrupt of stream.interrupts) {
-    interrupts.push(interrupt);
-    console.log(`\nINTERRUPTED: ${interrupt.interruptId}`);
   }
 }
 ```
@@ -997,8 +955,8 @@ INTERRUPTED: 2b56f299be313ad8bc689eff02973f16
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 for (const interrupt of interrupts) {
-  for (const request of interrupt.payload.actionRequests) {
-    console.log(`INTERRUPTED: ${interrupt.interruptId}`);
+  for (const request of interrupt.value.actionRequests) {
+    console.log(`INTERRUPTED: ${interrupt.id}`);
     console.log(`${request.description}\n`);
   }
 }
@@ -1025,40 +983,35 @@ import { Command } from "@langchain/langgraph"; // [!code highlight]
 
 const resume: Record<string, any> = {};
 for (const interrupt of interrupts) {
-  const actionRequest = interrupt.payload.actionRequests[0];
+  const actionRequest = interrupt.value.actionRequests[0];
   if (actionRequest.name === "send_email") {
     // Edit email
     const editedAction = {
       name: actionRequest.name,
       args: { ...actionRequest.args, subject: "Mockups reminder" },
     };
-    resume[interrupt.interruptId] = {
+    resume[interrupt.id] = {
       decisions: [{ type: "edit", editedAction }]
     };
   } else {
-    resume[interrupt.interruptId] = { decisions: [{ type: "approve" }] };
+    resume[interrupt.id] = { decisions: [{ type: "approve" }] };
   }
 }
 
-const resumeStream = await supervisorAgent.streamEvents(
+const resumeStream = await supervisorAgent.stream(
   new Command({ resume }), // [!code highlight]
-  { ...config, version: "v3" }
+  config
 );
 
-await Promise.all([
-  (async () => {
-    for await (const message of resumeStream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+for await (const step of resumeStream) {
+  for (const update of Object.values(step)) {
+    if (update && typeof update === "object" && "messages" in update) {
+      for (const message of update.messages) {
+        console.log(message.toFormattedString());
       }
     }
-  })(),
-  (async () => {
-    for await (const call of resumeStream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-    }
-  })(),
-]);
+  }
+}
 ```
 
 ```

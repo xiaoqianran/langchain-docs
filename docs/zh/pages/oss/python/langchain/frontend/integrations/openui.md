@@ -43,7 +43,7 @@ graph LR
 npm install @langchain/react @openuidev/react-ui @openuidev/react-headless @openuidev/react-lang
 ```> [!提示]
 >
-> OpenUI 需要 React 19+ 和 [⟦T21⟧](https://www.npmjs.com/package/zustand)。前端代码仅限 React； LangGraph 代理后端可以用 TypeScript 或 Python 编写。
+> OpenUI 需要 React 19+ 和 [⟦T21⟧](https://www.npmjs.com/package/zustand)。前端代码仅限 React； LangGraph代理后端可以用 TypeScript 或 Python 编写。
 
 ## 导入组件样式
 
@@ -159,7 +159,7 @@ function MessageList({ messages, isLoading }) {
 
 在活动流期间传递 `isStreaming={true}`，以便渲染器在定义到达时优雅地处理未解析的引用。
 
-## openui-lang 格式该模型编写的是程序而不是 JSON 规范。每个语句都是一个赋值； `root`是入口点。官方提示教模型这种格式，包括提升 - 首先写入 `root`，以便 UI shell 立即出现：
+## openui-lang 格式该模型编写的是程序而不是 JSON 规范。每个语句都是一个赋值； `root`是入口点。官方提示教模型这种格式，包括提升 - 首先写入 `root`，以便立即出现 UI shell：
 
 ```
 root = Stack([header, execSummary, kpis, marketSection])
@@ -188,7 +188,7 @@ marketSection = Card([CardHeader("Market Breakdown"), tbl, ch1])
 | **部分字符串文字** | `truncateAtOpenString` / `closeOrTruncateOpenString` — 在解析之前删除或关闭不完整的字符串 |
 | **中期代币流失** | `useStableText` — 门渲染器更新完整语句边界 (`name = Expr(…)`)，而不是每个标记 |
 | **图表空数据崩溃** | `chartDataRefsResolved` — 在将图表包含在快照中之前验证图表的 `Series` 和标签数组是否已定义 |
-| **还没有`root`/后备** | `buildProgressiveRoot` — 当模型尚未编写时，从顶级变量合成一个 `root = Stack([…])` |
+| **还没有`root`/后备** | `buildProgressiveRoot` — 当模型尚未编写时，从顶级变量合成 `root = Stack([…])` |
 | **Snake_case 标识符** | `sanitizeIdentifiers` — 解析器仅接受驼峰命名法；转换模型发出的任何 `snake_case` 名称 |
 
 将完整块复制到您的项目中并将 `stable` 传递给 `<Renderer>`：
@@ -490,7 +490,7 @@ followUpCard  = Card([CardHeader("Explore Further"), followUpBtns], "sunk")
 root = Stack([..., followUpCard])
 ```
 
-## 使用 Deep Agents 构建并行仪表板上面的流程将一个 OpenUI 程序渲染到一个表面上。对于更丰富的应用程序，[Deep Agents](/oss/python/deepagents/overview) 协调器可以委托给多个专业代理，每个代理都通过一个 [⟦T54⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接同时传输自己的 OpenUI 面板。 [OpenUI parallel dashboard example](https://github.com/langchain-ai/streaming-cookbook/tree/main/typescript/openui) 将一个仪表板简介转变为独立的流式 Stripe、PostHog、GitHub 和日历面板，无需自定义图形或流解复用代码。
+## 使用 Deep Agents 构建并行仪表板上面的流程将一个 OpenUI 程序渲染到一个表面上。对于更丰富的应用程序，[Deep Agents](/oss/python/deepagents/overview) 协调器可以委托给多个专业代理，每个代理都通过一个 [⟦T54⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接同时传输自己的 OpenUI 面板。下面的示例将一个仪表板摘要转换为独立流式传输 Stripe、PostHog、GitHub 和日历面板，无需自定义图形或流解复用代码。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 %%{
@@ -527,7 +527,7 @@ export const promptOptions = openuiChatPromptOptions;
 
 ### 定义协调员和面板代理
 
-[⟦T56⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 构建一个协调器，其唯一的工作是路由：它选择专家的简要需求，并在一条消息中发出他们所有的 `task()` 调用，以便面板同时运行。每个面板子代理共享一个预生成的 OpenUI 系统提示符，并且仅接收其数据域的工具。
+[⟦T56⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 构建了一个协调器，其唯一的工作是路由：它选择专家的简要需求，并在一条消息中发出他们所有的 `task()` 调用，以便面板同时运行。每个面板子代理共享一个预生成的 OpenUI 系统提示符，并且仅接收其数据域的工具。
 
 ```ts expandable agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, type SubAgent } from "deepagents";
@@ -602,8 +602,12 @@ export const dashboard = createDeepAgent({
 ```tsx expandable App.tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { memo } from "react";
 
-import type { SubagentDiscoverySnapshot } from "@langchain/langgraph-sdk/stream";
-import { useMessages, useStream } from "@langchain/react";
+import {
+  useMessages,
+  useStream,
+  type AnyStream,
+  type SubagentDiscoverySnapshot,
+} from "@langchain/react";
 import { Renderer, type ActionEvent } from "@openuidev/react-lang";
 
 import { library } from "./library";
@@ -616,7 +620,7 @@ const Panel = memo(function Panel({
   isStreaming,
   onAction,
 }: {
-  stream: ReturnType<typeof useStream>;
+  stream: AnyStream;
   snapshot: SubagentDiscoverySnapshot;
   isStreaming: boolean;
   onAction: (event: ActionEvent) => void;

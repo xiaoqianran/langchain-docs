@@ -36,7 +36,7 @@
 
 > [卡][Memory](#memory)
 >
-> 配置时始终加载持久 `AGENTS.md` 文件。
+> 持久 `AGENTS.md` 文件在配置时始终加载。
 
 > [卡][Skills](#skills)
 >
@@ -137,13 +137,13 @@ agent = create_deep_agent(
 如果您的提示取决于上下文或 `runtime.store`，请使用 `@dynamic_prompt` 构建上下文感知指令。您的中间件可以读取`request.runtime.context`和`request.runtime.store`。
 有关 [Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack) 和添加 [custom middleware](/oss/python/langchain/middleware)，请参阅 [Customization](/oss/python/deepagents/customization#middleware)。有关示例，请参阅 [LangChain context engineering](/oss/python/langchain/context-engineering#system-prompt) 指南。
 
-当工具单独使用上下文或`runtime.store`时，你**不需要**需要中间件； tools receive the [ToolRuntime](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime) object (including `runtime.context` and `runtime.store`) directly.仅当工具应与系统提示符更新一起打包时才添加中间件。
+当工具单独使用上下文或`runtime.store`时，你**不需要**需要中间件；工具直接接收[ToolRuntime](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime)对象（包括`runtime.context`和`runtime.store`）。仅当工具应与系统提示符更新一起打包时才添加中间件。
 
 > [!提示]
 >
 > 要调整特定提供商或模型的组装系统提示符，请使用 [harness profile](/oss/python/deepagents/profiles#harness-profiles)：`base_system_prompt` 完全替换基本提示符，并附加 `system_prompt_suffix`。
 
-＃＃＃ 记忆内存文件 ([⟦T63⟧](https://agents.md/)) 提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
+＃＃＃ 记忆内存文件 ([⟦T62⟧](https://agents.md/)) 提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_deep_agent(
@@ -200,7 +200,7 @@ agent = create_deep_agent(
 
 ### 技能
 
-技能提供**按需**功能。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
+技能提供**按需**能力。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_deep_agent(
@@ -303,7 +303,7 @@ def search_orders(
 
 ### 完成系统提示
 
-深度代理的系统消息（模型在运行开始时收到的组装系统提示）由以下部分组成：1. 定制`system_prompt`（如果提供）
+深度代理的系统消息（模型在运行开始时收到的组装系统提示）由以下部分组成：1.定制`system_prompt`（如果提供）
 2.[Base agent prompt](https://github.com/langchain-ai/deepagents/blob/e18e9dcd0e6edc72c0a4a5b76ae752c4bc539752/libs/deepagents/deepagents/graph.py#L37)
 3.内存提示：`AGENTS.md`+内存使用指南（仅当提供`memory`时）
 4.技能提示：技能位置+技能列表及前置信息+用法（仅当提供技能时）
@@ -557,7 +557,7 @@ result = agent.invoke(
 * **实现横切关注点**：添加速率限制、使用跟踪或审核日志记录等功能，而无需修改核心代理逻辑
 * **在调用时传递初始值**：每次运行开始时种子状态字段，然后让代理在执行期间更新它们
 
-当数据必须是代理可变图状态的一部分、通过线程设置检查点或通过 `runtime.state` 可用时，请使用 `state_schema`。对于不可变的每次运行输入，例如用户 ID、凭据或功能标志，首选 [runtime context](#runtime-context)。自定义状态模式必须子类[DeepAgentState](https://reference.langchain.com/python/deepagents/graph/DeepAgentState)。这保留了 `messages` 上内置的 `DeltaChannel` 减速器，这使得长时间运行的会话的检查点变得更小。
+当数据必须是代理可变图状态的一部分、通过线程设置检查点或通过 `runtime.state` 可用时，请使用 `state_schema`。对于不可变的每次运行输入，例如用户 ID、凭据或功能标志，首选 [runtime context](#runtime-context)。自定义状态模式必须子类[DeepAgentState](https://reference.langchain.com/python/deepagents/graph/DeepAgentState)。这保留了 `messages` 上的内置 `DeltaChannel` 减速器，这使得长时间运行的会话的检查点变得更小。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import DeepAgentState, create_deep_agent
@@ -817,7 +817,7 @@ Deep Agents 使用 [built-in filesystem tools](/oss/python/deepagents/overview#v
 >
 > 内置上下文压缩不会调整图像大小、降低图像分辨率或生成视觉嵌入。有关多模式输入、工具输出以及压缩如何与媒体交互，请参阅[Multimodal](/oss/python/deepagents/multimodal)。
 
-### 总结每个 `create_deep_agent` 调用都会在 [bare stack](/oss/python/deepagents/customization#bare-stack) 中包含 [⟦T108⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
+### 总结每个 `create_deep_agent` 调用都会在 [bare stack](/oss/python/deepagents/customization#bare-stack) 中包含 [⟦T107⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
 
 这个过程有两个组成部分：
 
@@ -834,7 +834,7 @@ Deep Agents 使用 [built-in filesystem tools](/oss/python/deepagents/overview#v
 
 **配置：**
 
-* 在模型 `max_input_tokens` 与 [model profile](/oss/python/langchain/models#model-profiles) 的 85% 时触发
+* 在模型 `max_input_tokens` 的 [model profile](/oss/python/langchain/models#model-profiles) 的 85% 处触发
 * 保留 10% 的 token 作为最近的上下文
 * 如果模型配置文件不可用，则回落至 170,000 个令牌触发/保留 6 条消息
 * 如果任何模型调用提出标准[ContextOverflowError](https://reference.langchain.com/python/langchain-core/exceptions/ContextOverflowError)，深度代理会立即回退到摘要并使用摘要+最近保留的消息重试
@@ -844,23 +844,12 @@ Deep Agents 使用 [built-in filesystem tools](/oss/python/deepagents/overview#v
 
 > [!提示]
 >
-> 来自代理的[Streaming tokens](/oss/python/deepagents/streaming#llm-tokens)通常会包含汇总步骤生成的令牌。您可以使用相关元数据过滤掉这些令牌：
->
-> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> for token, metadata in agent.stream(
->     {"messages": [...]},
->     stream_mode="messages",
-> ):
->     if metadata.get("lc_source") == "summarization":  # [!code highlight]
->         continue
->     else:
->         ...
-> ```
+> 对于`langchain>=1.4.10`，汇总步骤的标记不会出现在[⟦T117⟧ stream](/oss/python/deepagents/streaming#llm-tokens) 中。
 
 ##### 按需压缩工具默认情况下，自动摘要会在达到上下文阈值时运行。
 另外，您可以为代理提供 `compact_conversation` [tool](/oss/python/langchain/tools)，以便它可以按需触发压缩（例如在任务之间），而不是等待 85% 阈值。
 
-通过使用 `create_deep_agent` 上的 `middleware` 参数传递 [⟦T118⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware) 来启用该工具。自定义中间件插入到[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack)之后[⟦T121⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)：
+通过使用 `create_deep_agent` 上的 `middleware` 参数传递 [⟦T119⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware) 来启用该工具。自定义中间件插入到[⟦T122⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)之后的[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack)中：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -976,14 +965,14 @@ agent = create_deep_agent(
 
 添加压缩工具不会在模型上下文限制的 85% 时禁用自动摘要。两者共享相同的摘要引擎和状态。
 
-有关详细信息，请参阅 API 参考中的[⟦T122⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/SummarizationToolMiddleware) 和 [⟦T123⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware)。
+有关详细信息，请参阅 API 参考中的[⟦T123⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/SummarizationToolMiddleware) 和 [⟦T124⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware)。
 
 ## 使用子代理进行上下文隔离
 
 子代理解决了**上下文膨胀问题**。当主代理使用具有大量输出的工具（网络搜索、文件读取、数据库查询）时，上下文窗口很快就会填满。子代理隔离了这项工作——主代理仅接收最终结果，而不是产生该结果的数十个工具调用。您还可以独立于主代理配置每个子代理（例如，模型、工具、系统提示和技能）。
 
 **它是如何工作的：*** 主代理有一个`task`工具来委派工作
-* 子代理以其自己的新上下文运行
+* 子代理以自己的新上下文运行
 * 子代理自主执行直至完成
 * 子代理向主代理返回一份最终报告
 * 主要代理的上下文保持干净
@@ -1014,7 +1003,7 @@ agent = create_deep_agent(
 使用默认文件系统时，深度代理将其工作内存文件存储在代理状态中，该状态仅在单个线程中持续存在。
 长期记忆使您的深度代理能够跨不同线程和对话保存信息。
 深度代理可以使用长期记忆来存储用户偏好、积累的知识、研究进展或任何应在单个会话之后持续存在的信息。要使用长期内存，您必须使用 `CompositeBackend` 将特定路径（通常为 `/memories/`）路由到 LangGraph 存储，从而提供持久的跨线程持久性。
-`CompositeBackend` 是一种混合存储系统，其中一些文件无限期地保留，而其他文件则保留在单个线程范围内。
+`CompositeBackend` 是一种混合存储系统，其中一些文件无限期地保留，而其他文件则保持在单个线程范围内。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -1165,7 +1154,7 @@ agent = create_deep_agent(
 
 您不需要使用文件预先填充 `/memories/`。
 您提供后端配置、存储和系统提示指令，告诉代理“保存什么”和“在哪里”。
-例如，您可以提示代理将首选项存储在`/memories/preferences.txt`中。
+例如，您可以提示客服人员将首选项存储在`/memories/preferences.txt`中。
 该路径开始为空，当用户共享值得记住的信息时，代理会使用其文件系统工具（`write_file`、`edit_file`）按需创建文件。
 
 要预先播种内存，请在 LangSmith 上部署时使用 [Store API](/langsmith/custom-store)。
@@ -1175,7 +1164,7 @@ agent = create_deep_agent(
 2. **利用子代理完成繁重的工作**：委派多步骤、输出繁重的任务，以保持主代理的上下文干净。
 3. **在配置中调整子代理输出**：如果您在调试时注意到子代理生成长输出，您可以向子代理的 `system_prompt` 添加指导以创建摘要和综合结果。
 4. **使用文件系统**：将大量输出保留到文件（例如子代理写入或[automatic offloading](#offloading)），以便活动上下文保持较小；当模型需要细节时，可以使用`read_file`和`grep`拉取片段。
-5. **记录长期记忆结构**：告诉代理`/memories/`里有什么以及如何使用它。
+5. **记录长期记忆结构**：告诉智能体`/memories/`里有什么以及如何使用它。
 6. **传递工具的运行时上下文**：使用 `context` 来获取用户元数据、API 密钥和工具所需的其他静态配置。
 
 ## 相关资源* [Harness](/oss/python/deepagents/overview)：上下文管理概述、卸载、

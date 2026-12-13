@@ -56,6 +56,8 @@ const agent = createAgent({
 >
 > 如果指定了工具，则模型必须支持同时使用工具和结构化输出。
 
+要从流运行中读取经过验证的响应，请参阅[Stream structured output](/oss/javascript/langchain/streaming#stream-structured-output)。
+
 ## 提供商策略
 
 一些模型提供者通过其 API 原生支持结构化输出（例如 OpenAI、xAI (Grok)、Gemini、Anthropic (Claude)）。这是可用时最可靠的方法。

@@ -6,9 +6,9 @@
 
 使用解释器从代码中调度和编排 Deep Agents 子代理
 
-动态子代理让代理从解释器代码中分派 [subagents](/oss/python/deepagents/subagents)。代理可以使用 JavaScript 循环、分支和并行批处理来跨配置的子代理路由工作并综合结果，而不是要求模型一次选择一个子代理调用。
+动态子代理让代理从解释器代码中分派[subagents](/oss/python/deepagents/subagents)。代理可以使用 JavaScript 循环、分支和并行批处理来跨配置的子代理路由工作并综合结果，而不是要求模型一次选择一个子代理调用。
 
-当工作跨越许多独立单元、需要多个视角或从递归分析中受益时，请使用此模式。对于一般解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
+当工作跨越许多独立单元、需要多个视角或受益于递归分析时，请使用此模式。对于一般解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
 
 > [!注意]
 >
@@ -1247,7 +1247,7 @@ graph LR
 
 > [!警告]
 >
-> `task()` 从已运行的 `eval` 调用内部调度。它不经过正常的工具调用路径，因此每次调度时不会强制执行父代理上的 `interrupt_on` 批准工作流。如果您在子代理编排运行之前需要批准，请控制`eval`工具本身。
+> `task()` 从已运行的 `eval` 调用内部调度。它不经过正常的工具调用路径，因此每次调度时不会强制执行父代理上的 `interrupt_on` 批准工作流程。如果您在子代理编排运行之前需要批准，请控制`eval`工具本身。
 
 ## 禁用动态子代理
 
@@ -1334,7 +1334,7 @@ agent = create_deep_agent(
 
 * [Interpreters](/oss/python/deepagents/interpreters)：QuickJS 设置、编程工具调用、持久性、安全性和中间件配置
 * [Subagents](/oss/python/deepagents/subagents)：配置子代理名称、描述和系统提示
-* [Event streaming](/oss/python/deepagents/event-streaming)：从协调器和委托子代理流式传输更新
+* [Streaming](/oss/python/deepagents/streaming)：从协调器和委托子代理流式传输更新
 
 ***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 

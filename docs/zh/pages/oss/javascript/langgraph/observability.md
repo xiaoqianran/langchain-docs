@@ -14,7 +14,7 @@
 
 在开始之前，请确保您具备以下条件：
 
-* **LangSmith帐户**：注册（免费）或在[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability)登录。
+* **LangSmith帐户**：注册（免费）或登录[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability)。
 * **A LangSmith API 密钥**：遵循 [Create an API key](/langsmith/create-account-api-key) 指南。
 
 ## 启用跟踪
@@ -76,7 +76,8 @@ await agent.invoke(
   {
     messages: [{role: "user", content: "Send a test email to alice@example.com"}]
   },
-  config: {
+  {
+    callbacks: [tracer],
     tags: ["production", "email-assistant", "v1.0"],
     metadata: {
       userId: "user123",

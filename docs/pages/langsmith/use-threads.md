@@ -99,7 +99,7 @@ To run your graph with state persistence, you must first create a thread:
 >     --data '{}'
 > ```
 >
-> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/create) and [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/create) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/create-thread) reference.
+> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/create) and [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/create) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/create-thread) reference.
 >
 > Output:
 >
@@ -135,7 +135,7 @@ To run your graph with state persistence, you must first create a thread:
 > --header 'Content-Type: application/json'
 > ```
 >
-> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/copy) and [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/copy) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/copy-thread) reference.
+> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/copy) and [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/copy) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/copy-thread) reference.
 >
 > ### Prepopulated state
 >
@@ -345,7 +345,7 @@ To run your graph with state persistence, you must first create a thread:
 > --data '{"status": "idle", "limit": 1}'
 > ```
 >
-> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/search) and [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/search) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/search-threads) reference.
+> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/search) and [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/search) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/search-threads) reference.
 >
 > Output:
 >
@@ -523,7 +523,7 @@ To run your graph with state persistence, you must first create a thread:
 > }
 > ```
 >
-> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient#member-get-0) and [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient#member-get-0) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/get-thread) reference.
+> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient#member-get-0) and [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/get) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/get-thread) reference.
 >
 > ### Inspect thread state
 >
@@ -612,7 +612,7 @@ To run your graph with state persistence, you must first create a thread:
 > }
 > ```
 >
-> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_state) and [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_state) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/get-thread-state) reference.
+> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_state) and [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/getState) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/get-thread-state) reference.
 >
 > Optionally, to view the state of a thread at a given checkpoint, pass in the checkpoint ID. This is useful for inspecting the thread state at a specific point in its execution history.
 >
@@ -708,7 +708,7 @@ To run your graph with state persistence, you must first create a thread:
 > * Auditing conversation history and state changes.
 > * Replaying or analyzing past interactions.
 >
-> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_history) and [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_history) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/get-thread-history) reference.
+> For more information, refer to the [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_history) and [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/getHistory) SDK docs, or the [REST API](/langsmith/agent-server-api/threads/get-thread-history) reference.
 
 > [tab] UI
 >

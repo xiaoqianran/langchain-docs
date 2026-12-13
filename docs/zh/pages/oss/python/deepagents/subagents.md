@@ -8,7 +8,7 @@
 
 深度代理可以创建子代理来委派工作。您可以在 `subagents` 参数中指定自定义子代理。子代理对于[context quarantine](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html#context-quarantine)（保持主代理的上下文干净）和提供专门的指令很有用。
 
-本页介绍**同步**子代理，其中主管程序会阻塞，直到子代理完成。对于长时间运行的任务、并行工作流或需要中途转向和取消的情况，请参阅[Async subagents](/oss/python/deepagents/async-subagents)。
+本页涵盖**同步**子代理，其中主管程序会阻塞，直到子代理完成。对于长时间运行的任务、并行工作流或需要中途转向和取消的情况，请参阅[Async subagents](/oss/python/deepagents/async-subagents)。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph TB
@@ -71,7 +71,7 @@ Deep Agents 自动添加同步 `general-purpose` 子代理，除非您已经提�
 
 您可以使用`subagents`参数使用特定工具定义专门的子代理。例如，担任代码审查员、网络研究员或测试运行员。
 
-对于大多数用例，将子代理定义为带有 [SubAgent dictionaries](#subagent-dictionary-based) 的字典。对于复杂的工作流程，请使用 [⟦T108⟧](#compiledsubagent)：
+对于大多数用例，将子代理定义为带有 [SubAgent dictionaries](#subagent-dictionary-based) 的字典。对于复杂的工作流程，请使用[⟦T108⟧](#compiledsubagent)：
 
 ### 子代理（基于字典）
 
@@ -448,7 +448,7 @@ graph TD
 
 > [!注意]
 >
-> 子代理分叉需要`deepagents>=0.7.13`。位于[**beta**](/oss/python/versioning)； API 和行为可能会在版本之间发生变化。
+> 子代理分叉需要`deepagents>=0.7.13`。它位于[**beta**](/oss/python/versioning)； API 和行为可能会在版本之间发生变化。
 
 ### 配置分叉子代理
 
@@ -521,7 +521,7 @@ result = agent.invoke(
 
 叉子接收父级的有效对话历史记录以及委派的任务描述。 Deep Agents 删除尾随委托调用，并在任务描述中附加连续前导码。如果分叉设置了自己的`system_prompt`，那么这些指令会出现在同一条消息中，位于序言和任务描述之间。如果父级已压缩其历史记录，则分叉会收到压缩后的上下文，而不是每条原始消息。
 
-在这里，分叉意味着继承委托工作的上下文，而不是复制持久线程的检查点历史记录。子代理接收为其调用准备的状态，不包括父级字段。当它完成时，它的答案作为正常工具结果返回，并且父级继续。
+在这里，分叉意味着继承委托工作的上下文，而不是复制持久线程的检查点历史记录。子代理接收为其调用准备的状态，但不包括父级字段。当它完成时，它的答案作为正常工具结果返回，并且父级继续。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # What the parent has, right before delegating
@@ -545,7 +545,7 @@ result = agent.invoke(
 ]
 ```分叉可以重用父级的提示缓存来匹配其请求的前缀。更改工具或早期消息会缩短提供商之间的共享前缀。在 fork 上设置 `system_prompt` 不会更改继承的系统提示符。这些说明会出现在任务消息中。分叉不会继承父级的 `response_format`；在 fork 上设置 `response_format` 以进行结构化输出，并匹配父级的格式以使两个请求更接近。尽管不能保证缓存命中，但保持分叉的工具和模型不变以最大限度地重用。
 
-[⟦T210⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/CompiledSubAgent)也支持`mode: "fork"`，尽管它保留自己的系统提示，因为图形已经构建。
+[⟦T210⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/CompiledSubAgent)也支持`mode: "fork"`，尽管它保留了自己的系统提示，因为图表已经构建好了。
 
 ### 何时使用分叉
 
@@ -558,7 +558,7 @@ result = agent.invoke(
 
 ## 动态子代理
 
-默认情况下，主代理通过`task`工具调用委托给子代理（它可以一次性发出多个子代理以并行运行它们）。连接[interpreter](/oss/python/deepagents/interpreters)后，代理可以从代码**分派子代理——使用循环、分支和并行批处理在多个项目上展开计算并以编程方式合成结果。这称为[dynamic subagents](/oss/python/deepagents/dynamic-subagents)。当工作跨越多个独立单元（查看目录中的每个文件、对一批工单进行分类）、需要多个视角或从递归分析中受益时，可以使用动态子代理。
+默认情况下，主代理通过`task`工具调用委托给子代理（它可以一次性发出多个子代理以并行运行它们）。附加了[interpreter](/oss/python/deepagents/interpreters)后，代理可以从代码**分派子代理——使用循环、分支和并行批处理来跨多个项目展开计算并以编程方式合成结果。这就是所谓的[dynamic subagents](/oss/python/deepagents/dynamic-subagents)。当工作跨越多个独立单元（查看目录中的每个文件、对一批工单进行分类）、需要多个视角或从递归分析中受益时，可以使用动态子代理。
 
 ### 启用动态子代理
 
@@ -723,16 +723,15 @@ dcode
 
 Deep Agents 支持来自协调器和每个委托子代理的流式更新。
 
-使用 [⟦T227⟧](/oss/python/deepagents/event-streaming) 获取类型化投影（子代理、消息、工具调用和值的单独迭代器），以便您可以独立使用每一个。
+将 `subgraphs=True` 传递到 `stream()` 以接收来自委托子代理以及协调器的事件。有关流模式、命名空间和更多模式，请参阅[Streaming](/oss/python/deepagents/streaming)。
 
-### 流式传输子代理进度
-
-最简单的模式是迭代 `stream.subagents` 来跟踪每个委托任务的启动、运行和完成。每个子代理句柄都公开 `.name`、`.messages`、`.tool_calls` 和 `.output`。
+### 流式传输子代理进度使用 `messages` 流模式流式传输 LLM 令牌。每个令牌的元数据都会在`lc_agent_name`下命名生成它的代理，因此您可以在委派任务启动和运行时标记代理的输出。子代理令牌带有子代理的名称。仅当您将 `name` 传递给主代理时，主代理令牌才带有名称，如本例所示。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="google_genai:gemini-4-hydrogen",
@@ -757,7 +756,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -766,28 +766,25 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="openai:gpt-6.1-sol",
@@ -812,7 +809,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -821,28 +819,25 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 ```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="anthropic:claude-sonnet-5",
@@ -867,7 +862,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -876,28 +872,25 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 ```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="openrouter:z-ai/glm-5.2",
@@ -922,7 +915,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -931,28 +925,25 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 ```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="fireworks:accounts/fireworks/models/glm-5p2",
@@ -977,7 +968,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -986,28 +978,25 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 ```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="baseten:zai-org/GLM-5.2",
@@ -1032,7 +1021,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -1041,28 +1031,25 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 ```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
@@ -1087,7 +1074,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -1096,27 +1084,25 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 > [卡][View example trace](https://smith.langchain.com/public/71a8e770-09d6-4960-94da-9408e07be2c7/r)
 >
-> 为此示例打开公共 LangSmith 运行。### 任务结果上的检查点命名空间
+> 为此示例打开公共 LangSmith 运行。
+
+### 任务结果上的检查点命名空间
 
 当子代理完成检查点活动时，`task`工具的`ToolMessage`携带`artifact.checkpoint_ns`，即子代理保存的命名空间。客户端可以从命名空间加载该子代理的历史记录，而不是扫描线程。
 
@@ -1126,11 +1112,9 @@ if __name__ == "__main__":
 
 ### LangSmith 追踪
 
-当您的深度代理运行时，子代理或协调器执行的所有运行都将在其元数据中的 `lc_agent_name` 键下包含代理名称，例如 `{'lc_agent_name': 'research-agent'}`。这使您可以通过 LangSmith 中的子代理来识别和过滤运行。
+当您的深度代理运行时，子代理或协调器执行的所有运行都将在 `lc_agent_name` 键下的元数据中包含代理名称，例如 `{'lc_agent_name': 'research-agent'}`。这使您可以通过 LangSmith 中的子代理来识别和过滤运行。
 
-子代理运行还携带一个 `lc_subagent_tool_call_id` 元数据密钥，该密钥保存生成子代理的 `task` 工具调用的 ID。
-
-复制配置元数据的检查点和流使用者可以使用此密钥将子代理运行关联回父代理中的确切委托调用。
+子代理运行还携带一个 `lc_subagent_tool_call_id` 元数据密钥，该密钥保存生成子代理的 `task` 工具调用的 ID。复制配置元数据的检查点和流使用者可以使用此密钥将子代理运行关联回父代理中的确切委托调用。
 
 > [!注意]
 >
@@ -1142,7 +1126,9 @@ if __name__ == "__main__":
 >
 > 在 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-subagents) 中打开运行，将协调器跟踪与每个子代理运行进行比较。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
 
-## 按LangSmith中的子代理过滤由于每个子代理的 `name` 在其生成的每次运行中都会写入 `lc_agent_name` 元数据键，因此您可以使用 LangSmith 的元数据过滤将所有运行与特定子代理隔离 — 对于调试、监控或比较子代理随时间的行为非常有用。
+## 按LangSmith中的子代理过滤
+
+由于每个子代理的 `name` 在其生成的每次运行中都会写入 `lc_agent_name` 元数据键，因此您可以使用 LangSmith 的元数据过滤将所有运行与特定子代理隔离 — 对于调试、监控或比较子代理随时间的行为非常有用。
 
 要将结果缩小到单个 `task` 调用，请过滤 `lc_subagent_tool_call_id` 而不是（或除了）`lc_agent_name`。
 
@@ -1153,13 +1139,11 @@ if __name__ == "__main__":
 3. 单击“**添加过滤器**”并选择“**元数据**”。
 4. 将 **Key** 设置为 `lc_agent_name`，将 **Value** 设置为子代理名称，例如 `coordinator`。
 
-![LangSmith Runs view with a metadata filter on lc_agent_name set to coordinator](https://mintcdn.com/langchain-5e9cc07a/t_yuR4Fo_XGdcWGH/langsmith/images/deepagents-lc-agent-name-filter.png?fit=max\&auto=format\&n=t_yuR4Fo_XGdcWGH\&q=85\&s=ffc65c0b9b5292fce5f0589b8f2478ce)
-
-这仅显示该子代理生成的运行。您可以将过滤器保存为命名视图以供重复使用。有关过滤选项的完整参考，请参阅[Filter traces](/langsmith/filter-traces)。
+![LangSmith Runs view with a metadata filter on lc_agent_name set to coordinator](https://mintcdn.com/langchain-5e9cc07a/t_yuR4Fo_XGdcWGH/langsmith/images/deepagents-lc-agent-name-filter.png?fit=max\&auto=format\&n=t_yuR4Fo_XGdcWGH\&q=85\&s=ffc65c0b9b5292fce5f0589b8f2478ce)这仅显示该子代理生成的运行。您可以将过滤器保存为命名视图以供重复使用。有关过滤选项的完整参考，请参阅[Filter traces](/langsmith/filter-traces)。
 
 ### 使用 SDK 以编程方式过滤
 
-使用 LangSmith 过滤器查询语言中的 `has` 比较器按元数据键值对匹配运行。将 `<environment-tracer-session-name>` 替换为代理环境的 [⟦T253⟧](/langsmith/create-an-agent#use-an-environment-project)：
+使用 LangSmith 过滤器查询语言中的 `has` 比较器按元数据键值对匹配运行。将 `<environment-tracer-session-name>` 替换为代理环境的 [⟦T252⟧](/langsmith/create-an-agent#use-an-environment-project)：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import Client
@@ -1172,7 +1156,9 @@ runs = client.list_runs(
 )
 ```
 
-迭代结果以打印每次运行的名称、开始时间和状态。要从*任何*命名的子代理（不包括主代理）获取运行，请过滤根本具有 `lc_agent_name` 键的运行：
+迭代结果以打印每次运行的名称、开始时间和状态。
+
+要从*任何*命名的子代理（不包括主代理）获取运行，请过滤根本具有 `lc_agent_name` 键的运行：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 runs = client.list_runs(
@@ -1191,7 +1177,7 @@ runs = client.list_runs(
 >
 > 子代理的结构化输出需要 `deepagents>=0.5.3`。
 
-在子代理配置上传递 `response_format`。当子代理完成时，其结构化响应将被 JSON 序列化并作为 ⟦​​T257⟧ 内容返回到父代理。该模式接受 [⟦T258⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 支持的任何内容：Pydantic 模型、`ToolStrategy(...)`、`ProviderStrategy(...)` 或原始模式类型。
+在子代理配置上传递 `response_format`。当子代理完成时，其结构化响应将被 JSON 序列化并作为 ⟦​​T256⟧ 内容返回到父代理。该模式接受 [⟦T257⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 支持的任何内容：Pydantic 模型、`ToolStrategy(...)`、`ProviderStrategy(...)` 或原始模式类型。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -1513,13 +1499,13 @@ result = asyncio.run(main())
 
 # The parent's ToolMessage contains JSON-serialized structured data:
 # '{"summary": "...", "confidence": 0.87, "sources": ["https://..."]}'
-```
+```如果没有 `response_format`，父代理将按原样接收子代理的最后一条消息文本。有了它，父级始终会获得与架构匹配的有效 JSON，这在父级需要以编程方式处理结果或将其传递给下游工具时非常有用。
 
-如果没有`response_format`，父代理将按原样接收子代理的最后一条消息文本。有了它，父级始终会获得与架构匹配的有效 JSON，这在父级需要以编程方式处理结果或将其传递给下游工具时非常有用。
+有关模式类型和策略（工具调用与原生提供者）的完整详细信息，请参阅[Structured output](/oss/python/langchain/structured-output)。
 
-有关架构类型和策略（工具调用与原生提供者）的完整详细信息，请参阅[Structured output](/oss/python/langchain/structured-output)。
+## 拒绝模型
 
-## 拒绝模型当子代理的模型拒绝时，父代理会收到一个简短的任务结果，而不是空结果或失败的运行。然后，家长可以重新措辞任务或不继续任务：
+当子代理的模型拒绝时，父代理会收到一个简短的任务结果，而不是空结果或失败的运行。然后，家长可以重新措辞任务或不继续任务：
 
 ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 The subagent stopped because a model refused the request. Retrying the same request is unlikely to succeed; rephrase it or continue without it.
@@ -1527,24 +1513,24 @@ The subagent stopped because a model refused the request. Retrying the same requ
 
 对于Anthropic型号，结果还包括拒绝类别，例如`Category: cyber.`
 
-这涵盖了最后一条消息是[⟦T263⟧ content block](/oss/python/langchain/messages#content-block-reference)的子代理、引发[⟦T264⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)的子代理（例如，使用[⟦T265⟧](/oss/python/langchain/middleware/built-in#model-refusal)的子代理）以及拒绝无法解析的结构化输出子代理。异步子代理报告相同的结果。当子代理提出时，父代理不会收到子代理在拒绝之前更改的任何状态。
+这涵盖了最后一条消息为[⟦T262⟧ content block](/oss/python/langchain/messages#content-block-reference)的子代理、引发[⟦T263⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)的子代理（例如，使用[⟦T264⟧](/oss/python/langchain/middleware/built-in#model-refusal)的子代理）以及拒绝无法解析的结构化输出子代理。异步子代理报告相同的结果。当子代理提出时，父代理不会收到子代理在拒绝之前更改的任何状态。
 
-主代理在自己的模型拒绝时提高[⟦T266⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)，因为[⟦T267⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)在[Deep Agents stack](/oss/python/deepagents/customization#full-stack)中。您传递的 [⟦T268⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先捕获拒绝并在下一个模型上重试请求。请参阅[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
-
-> [!注意]
+主代理在自己的模型拒绝时提高[⟦T265⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)，因为[⟦T266⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)在[Deep Agents stack](/oss/python/deepagents/customization#full-stack)中。您传递的 [⟦T267⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先捕获拒绝并在下一个模型上重试请求。请参阅[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)了解应对方法。> [!注意]
 >
 > 子代理拒绝结果需要`deepagents>=0.7.33`。
 
 ## 通用子代理
 
-除了任何用户定义的子代理之外，每个深度代理都可以随时访问`general-purpose`子代理。该子代理：* 使用自己的[default system prompt with profile overlays applied](/oss/python/deepagents/customization#system-prompt)
+除了任何用户定义的子代理之外，每个深度代理都可以随时访问`general-purpose`子代理。该子代理：
+
+* 使用自己的[default system prompt with profile overlays applied](/oss/python/deepagents/customization#system-prompt)
 * 可以使用所有相同的工具
 * 使用相同的模型（除非被覆盖）
 * 继承主代理的技能（配置技能时）
 
 ### 覆盖通用子代理
 
-在 `subagents` 列表中包含带有 `name="general-purpose"` 的子代理以替换默认值。使用它可以为通用子代理配置不同的模型、工具或系统提示：
+在 `subagents` 列表中包含带有 `name="general-purpose"` 的子代理以替换默认值。使用它为通用子代理配置不同的模型、工具或系统提示：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -1725,9 +1711,9 @@ agent = create_deep_agent(
 
 要完全删除内置通用子代理而不是替换它，请将活动线束配置文件的通用子代理 `enabled` 标志设置为 `False`。
 
-### 何时使用它
+### 何时使用它通用子代理非常适合上下文隔离，无需专门的行为。主代理可以将复杂的多步骤任务委托给该子代理，并返回简洁的结果，而不会因中间工具调用而导致臃肿。
 
-通用子代理非常适合上下文隔离，无需专门的行为。主代理可以将复杂的多步骤任务委托给该子代理，并返回简洁的结果，而不会因中间工具调用而导致臃肿。> [卡片] 示例
+> [卡片] 示例
 >
 > 它不是由主代理进行 10 次网络搜索并用结果填充其上下文，而是委托给通用子代理：`task(name="general-purpose", task="Research quantum computing trends")`。子代理在内部执行所有搜索并仅返回摘要。
 
@@ -1766,9 +1752,7 @@ agent = create_deep_agent(
 
 主代理使用描述来决定调用哪个子代理。具体一点：
 
-✅ **好：** `"Analyzes financial data and generates investment insights with confidence scores"`
-
-❌ **不好：** `"Does finance stuff"`
+✅ **好：** `"Analyzes financial data and generates investment insights with confidence scores"`❌ **不好：** `"Does finance stuff"`
 
 ### 保持系统提示详细
 
@@ -1813,7 +1797,9 @@ email_agent = {
     "name": "email-sender",
     "tools": [send_email, web_search_tool, database_query, format_document],  # Unfocused
 }
-```### 按任务选择模型
+```
+
+### 按任务选择模型
 
 不同的模型擅长不同的任务：
 
@@ -2298,9 +2284,7 @@ result = agent.invoke(
     {"messages": [HumanMessage("Look up my recent activity")]},
     context=Context(user_id="user-123", session_id="abc"),
 )
-```
-
-```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+``````python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from dataclasses import dataclass
 
 from deepagents import create_deep_agent
@@ -2382,7 +2366,9 @@ result = agent.invoke(
 )
 ```
 
-### 每个子代理上下文所有子代理都接收相同的父上下文。要传递特定于特定子代理的配置，请在平面 `context` 映射中使用 **命名空间键**（带有子代理名称的前缀键，例如 `researcher:max_depth`），**或** 将这些设置建模为上下文类型上的单独字段：
+### 每个子代理上下文
+
+所有子代理都接收相同的父上下文。要传递特定于特定子代理的配置，请在平面 `context` 映射中使用 **命名空间键**（带有子代理名称的前缀键，例如 `researcher:max_depth`），**或** 将这些设置建模为上下文类型上的单独字段：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from dataclasses import dataclass
@@ -2715,7 +2701,7 @@ result = agent.invoke(
 
 ### 识别哪个子代理调用了工具
 
-当父代理和多个子代理之间共享同一工具时，您可以使用 `lc_agent_name` 元数据（与 [streaming](#streaming) 中使用的相同值）来确定哪个代理发起了呼叫：
+当父代理和多个子代理之间共享同一工具时，您可以使用 `lc_agent_name` 元数据（与 [streaming](#streaming) 中使用的值相同）来确定哪个代理发起了呼叫：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 
@@ -2926,9 +2912,7 @@ def flexible_search(query: str, runtime: ToolRuntime[Context]) -> str:
 
 **问题**：尽管使用了子代理，上下文仍被填满。
 
-**解决方案**：
-
-1. **指示子代理返回简洁的结果：**
+**解决方案**：1. **指示子代理返回简洁的结果：**
 
    ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    system_prompt = """...
@@ -2936,7 +2920,9 @@ def flexible_search(query: str, runtime: ToolRuntime[Context]) -> str:
    IMPORTANT: Return only the essential summary.
    Do NOT include raw data, intermediate search results, or detailed tool outputs.
    Your response should be under 500 words."""
-   ```2. **使用文件系统处理大数据：**
+   ```
+
+2. **使用文件系统处理大数据：**
 
    ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    system_prompt = """When you gather large amounts of data:

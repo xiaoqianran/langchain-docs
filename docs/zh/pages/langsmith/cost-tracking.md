@@ -18,7 +18,7 @@
 
 ## 在LangSmith UI 中查看费用
 
-在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cost-tracking) 中，您可以通过三种方式探索使用情况和支出：作为单个跟踪中的细分、作为代理环境统计数据中的聚合指标以及在仪表板中。
+在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cost-tracking) 中，您可以通过三种方式探索使用情况和支出：作为单个跟踪中的细分、作为代理环境统计信息中的聚合指标以及在仪表板中。
 
 ### 代币和成本明细
 
@@ -59,14 +59,14 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
 |方法|运行类型：法学硕士|运行类型: 其他|
 | - | - | - |
-| **自动** | <ul><li>使用 [LangChain](/oss/python/langchain/overview)</li><li>调用 LLM 跟踪对 OpenAI、Anthropic 或遵循 OpenAI 兼容格式的模型的 LLM 调用`@traceable`</li><li> 使用 [OpenAI](/langsmith/trace-openai) 或 [Anthropic](/langsmith/trace-anthropic)</li><li> 对于其他模型提供程序，请阅读[token and cost information guide](/langsmith/log-llm-trace#provide-token-and-cost-information)</li></ul> |不适用。 |
+| **自动** | <ul><li>使用 [LangChain](/oss/python/langchain/overview)</li><li>调用 LLM 跟踪对 OpenAI、Anthropic 或遵循 OpenAI 兼容格式的模型的 LLM 调用`@traceable`</li><li> 使用LangSmith包装器[OpenAI](/langsmith/trace-openai)或[Anthropic](/langsmith/trace-anthropic)</li><li>对于其他模型提供者，请阅读[token and cost information guide](/langsmith/log-llm-trace#provide-token-and-cost-information)</li></ul> |不适用。 |
 | **手动** |如果LLM通话成本是非线性的（例如遵循自定义成本函数）|发送任何运行类型的成本，例如工具调用、检索步骤|
 
 ### LLM 调用：根据代币计数自动跟踪成本要根据代币使用情况自动计算成本，您需要提供**代币计数**、**模型和提供商**以及**模型价格**。
 
 > [!注意]
 >
-> 如果您使用 [LangChain](/oss/python/langchain/overview) 调用 LLM，将 `@traceable` 与 OpenAI 或 Anthropic（或 OpenAI 兼容模型）一起使用，或使用 [OpenAI](/langsmith/trace-openai) 或 [Anthropic](/langsmith/trace-anthropic) 的 LangSmith 包装器，请跳过此部分。
+> 如果您使用 [LangChain](/oss/python/langchain/overview) 调用 LLM，将 `@traceable` 与 OpenAI 或 Anthropic（或 OpenAI 兼容模型）一起使用，或者使用 LangSmith 包装器[OpenAI](/langsmith/trace-openai) 或[Anthropic](/langsmith/trace-anthropic)。
 
 1. 发送令牌计数。许多模型都将令牌计数作为响应的一部分。您必须使用以下方法之一提取此信息并将其包含在运行中：
 
@@ -151,7 +151,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
      await chatModel({ messages: inputs });
      ```
 
-     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.LangsmithClient;
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
      import com.langchain.smith.tracing.RunTree;
@@ -239,7 +239,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
      }
      ```
 
-     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
      import com.langchain.smith.tracing.RunType
      import com.langchain.smith.tracing.TraceConfig
@@ -384,7 +384,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
      await chatModel({ messages });
      ```
 
-     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.LangsmithClient;
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
      import com.langchain.smith.tracing.RunType;
@@ -470,7 +470,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
      }
      ```
 
-     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
      import com.langchain.smith.tracing.RunType
      import com.langchain.smith.tracing.TraceConfig
@@ -559,16 +559,25 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
    >
    > 已知字段包括：`audio`、`text`、`image`、`cache_read`、`cache_creation`、`cache_read_over_200k`（Gemini）、`ephemeral_5m_input_tokens`、`ephemeral_1h_input_tokens`（Anthropic 临时缓存）层）。根据型号或提供商的不同，可能还会有其他字段。
    >
-   > **输出令牌详细信息** `object`
+   >> [!警告]
+   >>>> **LangChain Python 重命名 OpenAI 优先级和弹性层的缓存字段。** 当 `ChatOpenAI` 或 LangSmith OpenAI 包装器为 `"priority"` 或 `"flex"` 服务层构建 `usage_metadata` 时，它使用层名称作为缓存读取键的前缀。 `cache_read` 变为 `priority_cache_read` 或 `flex_cache_read`。 `ChatOpenAI` 还将 `cache_creation` 重命名为 `priority_cache_creation` 或 `flex_cache_creation`。 LangSmith OpenAI 包装器仅报告缓存读取。两者都将推理标记添加为 `priority_reasoning` 或 `flex_reasoning` 前缀，并为其余未缓存的非推理标记添加 `priority` 或 `flex` 键。 OpenAI 的 API 和 Anthropic SDK 使缓存令牌字段名称在各层之间保持一致，并单独报告层。任何仅查找标准密钥的 `usage_metadata` 消费者都会将 Flex 和优先级令牌视为未缓存或未定价，即使已经应用了层级乘数。其中包括仅定价 `cache_read` 或 `reasoning` 的自定义 LangSmith 型号价格条目。内置 LangSmith OpenAI 价格已包含层级前缀密钥。读取或定价与您使用的层匹配的字段名称。
+   >>
+   > > |服务等级|缓存读取字段|缓存创建字段（仅限`ChatOpenAI`）|
+   > > | - | - | - |
+   > > |标准（默认）| `cache_read` | `cache_creation` |
+   > > |优先| `priority_cache_read` | `priority_cache_creation` |
+   > > |弹性| `flex_cache_read` | `flex_cache_creation` |
+   >> **输出令牌详细信息** `object`
    >
    > 输出令牌类型的细分。键是标记类型的字符串，值是计数。示例`{"reasoning": 5}`。
-   >> 已知字段包括：`audio`、`text`、`image`、`reasoning`。根据型号或提供商的不同，可能还会有其他字段。
+   >
+   > 已知字段包括：`audio`、`text`、`image`、`reasoning`。根据型号或提供商的不同，可能还会有其他字段。
    >
    > **输入成本** `number`
    >
    > 输入代币的成本。
    >
-   > **产出成本** `number`
+   > **输出成本** `number`
    >
    > 输出代币的成本。
    >
@@ -605,9 +614,9 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
    > input_cost = 5 * 1e-6 + (20 - 5) * 2e-6  # 3.5e-5
    > output_cost = 10 * 3e-6  # 3e-5
    > total_cost = input_cost + output_cost  # 6.5e-5
-   > ```2. 指定型号名称。使用自定义模型时，需要在[run's metadata](/langsmith/add-metadata-tags)中指定以下字段，以便将令牌计数与成本相关联。在查看跟踪和过滤时提供这些元数据字段来识别模型也很有帮助。
+   > ```2. 指定型号名称。使用自定义模型时，需要在 [run's metadata](/langsmith/add-metadata-tags) 中指定以下字段，以便将令牌计数与成本相关联。在查看跟踪和过滤时提供这些元数据字段来识别模型也很有帮助。
 
-   * `ls_provider`：模型的提供者，例如“openai”、“anthropic”
+   * `ls_provider`：模型提供者，例如“openai”、“anthropic”
    * `ls_model_name`：型号名称，例如“gpt-5.4-mini”、“claude-opus-4-8”
 
 3.设定型号价格。 LangSmith 使用其 [model pricing table](https://smith.langchain.com/settings/workspaces/models) 将模型名称映射到每个代币价格，以根据代币计数计算成本。
@@ -618,7 +627,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
    对于针对不同令牌类型（例如多模式或缓存令牌）具有不同定价的模型，您可以指定每种令牌类型的价格细目。将鼠标悬停在 **输入价格** 和 **输出价格** 条目旁边的 **...** 上会显示按代币类型划分的价格细分。> [!注意]
    >
-   > LangSmith 不会在**已**记录的跟踪成本中反映模型定价图的更新。不支持回填模型定价更改。
+   > LangSmith 不会在已记录的跟踪成本中反映模型定价图的更新。不支持回填模型定价更改。
 
 #### 创建新的或修改现有的模型价格条目
 
@@ -637,7 +646,7 @@ UI 将代币使用和成本分为三类：* **输入**：发送到模型的提�
 
 ### LLM 电话：直接发送费用
 
-Gemini 2.5 Pro Preview 和 Gemini 2.5 Pro 使用逐步成本函数，LangSmith 默认支持。对于任何其他具有非线性定价的模型，计算客户端成本并将其作为 `usage_metadata` 发送，如以下代码所示：
+Gemini 2.5 Pro Preview 和 Gemini 2.5 Pro 使用逐步成本函数，LangSmith 默认支持。对于任何其他具有非线性定价的模型，计算客户端成本并将其作为`usage_metadata`发送，如以下代码所示：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import traceable, get_current_run_tree
@@ -722,7 +731,7 @@ const chatModel = traceable(
 await chatModel(messages);
 ```
 
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.LangsmithClient;
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
 import com.langchain.smith.tracing.RunTree;
@@ -798,7 +807,7 @@ class CostTrackingLlmCostDirect {
 }
 ```
 
-```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
 import com.langchain.smith.tracing.RunType
 import com.langchain.smith.tracing.TraceConfig
@@ -921,7 +930,7 @@ const getWeather = traceable(
 const toolResponse = await getWeather({ city: "San Francisco" });
 ```
 
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.LangsmithClient;
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
 import com.langchain.smith.tracing.RunTree;
@@ -976,7 +985,7 @@ class CostTrackingToolCostRun {
 }
 ```
 
-```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
 import com.langchain.smith.tracing.RunType
 import com.langchain.smith.tracing.TraceConfig
@@ -1076,7 +1085,7 @@ const getWeather = traceable(
 const toolResponse = await getWeather({ city: "San Francisco" });
 ```
 
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.LangsmithClient;
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
 import com.langchain.smith.tracing.RunType;
@@ -1133,7 +1142,7 @@ class CostTrackingToolCostOutput {
 }
 ```
 
-```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
 import com.langchain.smith.tracing.RunType
 import com.langchain.smith.tracing.TraceConfig

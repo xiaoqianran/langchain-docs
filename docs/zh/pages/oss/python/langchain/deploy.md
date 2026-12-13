@@ -4,7 +4,7 @@
 
 # 部署
 
-使用 LangSmith 云或 JavaScript 框架和托管平台将 LangChain 代理部署到生产环境。
+使用 LangSmith 云将 LangChain 代理部署到生产环境。
 
 当您准备好将 LangChain 代理部署到生产环境时，请选择适合您的堆栈的托管模型。 **[LangSmith Cloud](/langsmith/deploy-to-cloud)** 为有状态、长期运行的代理提供完全托管的基础设施，具有持久状态和后台执行。
 
@@ -31,9 +31,9 @@
 
 #### 2. 部署到LangSmith
 
-**1.导航到代理服务器**登录[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=snippets-oss-deploy-py)。在左侧边栏中，选择 **代理服务器**。
+**1.导航到代理服务器**
 
-**2.创建代理服务器**
+登录[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=snippets-oss-deploy-py)。在左侧边栏中，选择 **代理服务器**。**2.创建代理服务器**
 
 单击 **+ 代理服务器** 按钮。将打开一个窗格，您可以在其中填写必填字段。
 
@@ -58,9 +58,11 @@
 
 #### 5. 测试 API
 
-您现在可以测试 API：> [选项卡] Python
+您现在可以测试 API：
+
+> [选项卡] Python
 >
-> 1. Install LangGraph Python:
+> 1.安装LangGraphPython：
 >
 > ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U langgraph-sdk
@@ -112,11 +114,9 @@
 >         },
 >         \"stream_mode\": \"updates\"
 >     }"
-> ```
-
-> [!提示]
+> ```> [!提示]
 >
-> LangSmith 提供额外的托管选项，包括自托管和混合托管。 For more information, please see the [Platform setup overview](/langsmith/platform-setup).
+> LangSmith 提供额外的托管选项，包括自托管和混合托管。欲了解更多信息，请参阅[Platform setup overview](/langsmith/platform-setup)。
 
 ***
 

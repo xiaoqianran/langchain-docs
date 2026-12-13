@@ -101,7 +101,7 @@ async with MCPAdapter(config) as adapter:
 
 ### 客户端方法
 
-| `MultiServerMCPClient`方法 | `langchain.mcp` |
+| `MultiServerMCPClient`方法| `langchain.mcp` |
 | - | - |
 | `get_tools(server_name=...)` | `MCPAdapter(...).list_tools()`。通过将适配器指向该服务器来将范围限制到一台服务器。 |
 | `get_prompt(server_name, prompt_name, arguments=...)` | **不支持。** 请参阅[Prompts and resources](#prompts-and-resources)。 |
@@ -112,29 +112,29 @@ async with MCPAdapter(config) as adapter:
 | - | - |
 | `connections`（连接配置字典）|适配器的 `target`：URL、`Path`、进程内服务器、`MCPConfig` 字典、预构建的 `fastmcp.Client` 或 `ClientGroup`。 |
 | `tool_name_prefix` |对于多服务器 `MCPConfig` 或 `ClientGroup` (`{server}_{tool}`)，前缀是自动的。参见[multiple servers](/oss/python/langchain/mcp/connections#multiple-servers)。 |
-| `handle_tool_errors` | **作为标志删除。** 行为现已修复：`isError=True` 变为 `ToolMessage(status="error")`；运输故障增加。参见[Tools](/oss/python/langchain/mcp/tools#errors)。 |
+| `handle_tool_errors` | **作为标志删除。** 请参阅 [Error handling](#error-handling) 了解适配器如何报告故障。 |
 | `callbacks` (`Callbacks`) |在`fastmcp.Client`上设置相应的处理程序。参见[Callbacks](#callbacks)。 |
-| `tool_interceptors` (`ToolCallInterceptor`) |使用LangChain[⟦T80⟧](#tool-interceptors)中间件。 |
+| `tool_interceptors` (`ToolCallInterceptor`) |使用LangChain[⟦T78⟧](#tool-interceptors)中间件。 |
 
 ## 连接配置
 
-`langchain-mcp-adapters` 使用类型化连接类。 [⟦T82⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 推断传输，或者您通过 `fastmcp` 传输进行完全控制。
+`langchain-mcp-adapters` 使用类型化连接类。 [⟦T80⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 推断传输，或者您通过 `fastmcp` 传输进行完全控制。
 
 | `langchain-mcp-adapters` | `langchain.mcp` |
 | - | - |
 | `StdioConnection` | `Path` 目标，或带有 `command`/`args` 的 `MCPConfig` 条目。 |
 | `StreamableHttpConnection` | `http`/`https` URL 目标，或带有 `url` 的 `MCPConfig` 条目。 |
-| `SSEConnection` | `Client(SSETransport(url))`，传递至[⟦T98⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)。支持，但传输已弃用。参见[Deprecated transports](#deprecated-transports)。 |
+| `SSEConnection` | `Client(SSETransport(url))`，传递到[⟦T96⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)。支持，但传输已弃用。参见[Deprecated transports](#deprecated-transports)。 |
 | `WebsocketConnection` |无 FastMCP 传输。将服务器迁移到 Streamable HTTP。参见[Deprecated transports](#deprecated-transports)。 |
-| `httpx_client_factory` |设置在`fastmcp`交通工具上。参见[shared connection pool](/oss/python/langchain/mcp/connections#shared-connection-pool)。 |
+| `httpx_client_factory` |搭乘`fastmcp`交通工具。参见[shared connection pool](/oss/python/langchain/mcp/connections#shared-connection-pool)。 |
 | `auth`（每个连接）|将 `auth` 设置在 `fastmcp.Client` 上。参见[Authentication](/oss/python/langchain/mcp/auth)。 |
-| `headers`（每个连接）|设置在 `fastmcp` 交通工具 (`StreamableHttpTransport(url, headers=...)`) 上。 |### 已弃用的传输
+| `headers`（每个连接）|设置在 `fastmcp` 交通工具 (`StreamableHttpTransport(url, headers=...)`) 上。 |
 
-MCP 规范[deprecated the HTTP+SSE transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#backwards-compatibility)（协议版本 2024-11-05）支持 Streamable HTTP。 FastMCP 仍然提供 `SSETransport` 以实现向后兼容性，因此 SSE 服务器可以通过 `MCPAdapter(Client(SSETransport(url)))` 继续工作，但更愿意将服务器迁移到 Streamable HTTP。 WebSocket 没有 FastMCP 传输。
+### 已弃用的传输MCP 规范[deprecated the HTTP+SSE transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#backwards-compatibility)（协议版本 2024-11-05）支持 Streamable HTTP。 FastMCP 仍然提供 `SSETransport` 以实现向后兼容性，因此 SSE 服务器可以通过 `MCPAdapter(Client(SSETransport(url)))` 继续工作，但更愿意将服务器迁移到 Streamable HTTP。 WebSocket 没有 FastMCP 传输。
 
 ## 启发
 
-诱导从客户端上注册的回调移至 LangGraph [⟦T110⟧](https://reference.langchain.com/python/langgraph/types/interrupt)，并且现在默认处于启用状态。 [⟦T111⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 武装它构建的每个客户端来宣传该功能并驱动中断循环；当运行暂停时回答服务器的请求，并使用 `Command(resume={"responses": {key: answer}})` 恢复。
+诱导从客户端上注册的回调移至 LangGraph [⟦T108⟧](https://reference.langchain.com/python/langgraph/types/interrupt)，并且现在默认处于启用状态。 [⟦T109⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 武装它构建的每个客户端来宣传该功能并驱动中断循环；当运行暂停时回答服务器的请求，并使用 `Command(resume={"responses": {key: answer}})` 恢复。
 
 | `langchain-mcp-adapters` | `langchain.mcp` |
 | - | - |
@@ -148,11 +148,11 @@ MCP 规范[deprecated the HTTP+SSE transport](https://modelcontextprotocol.io/sp
 
 ## 回调
 
-`langchain-mcp-adapters` `Callbacks` 对象消失了，但底层处理程序却没有：FastMCP 直接在其 `Client` 上获取它们。使用您需要的处理程序构建一个`fastmcp.Client`并将其传递给[⟦T125⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)。
+`langchain-mcp-adapters` `Callbacks` 对象消失了，但底层处理程序却没有：FastMCP 直接在其 `Client` 上获取它们。使用您需要的处理程序构建一个`fastmcp.Client`并将其传递给[⟦T123⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)。
 
 | `Callbacks`领域| `langchain.mcp` |
 | - | - |
-| `on_elicitation` |作为中断自动处理；无需处理程序。相反，预建客户自己的 `elicitation_handler` 会受到尊重。参见[Elicitation](/oss/python/langchain/mcp/tools#elicitation)。 |
+| `on_elicitation` |作为中断自动处理；无需处理程序。相反，预建客户自己的`elicitation_handler` 会受到尊重。参见[Elicitation](/oss/python/langchain/mcp/tools#elicitation)。 |
 | `on_progress` | `Client(transport, progress_handler=...)`。 |
 | `on_logging_message` | `Client(transport, log_handler=...)`。 |
 
@@ -170,7 +170,7 @@ async with MCPAdapter(client) as adapter:
 
 ## 工具拦截器
 
-`langchain-mcp-adapters`拦截器类型（`tool_interceptors`、`ToolCallInterceptor`、`MCPToolCallRequest`、`MCPToolCallResult`）消失了。拦截工具使用LangChain[⟦T139⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/wrap_tool_call)中间件调用代理端，该中间件包装`create_agent`运行的每个工具，而不仅仅是MCP工具。 MCP 出处可在`metadata["mcp"]`下的工具元数据中找到，因此拦截器仍然可以在其上分支：
+`langchain-mcp-adapters`拦截器类型（`tool_interceptors`、`ToolCallInterceptor`、`MCPToolCallRequest`、`MCPToolCallResult`）消失了。拦截工具使用 LangChain [⟦T137⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/wrap_tool_call) 中间件调用代理端，该中间件包装了 `create_agent` 运行的每个工具，而不仅仅是 MCP 工具。 MCP 出处可在 `metadata["mcp"]` 下的工具元数据中找到，因此拦截器仍然可以在其上分支：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
@@ -202,11 +202,11 @@ async def agent_with_interception(target):
         return create_agent("claude-sonnet-5", tools, middleware=[log_mcp_calls])
 ```
 
-## 错误处理`handle_tool_errors` 标志消失了。行为现已修复：报告 `isError=True` 作为 [⟦T144⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) 到达模型，其中 `status="error"` 携带服务器消息，同时会引发传输故障。参见[Tools](/oss/python/langchain/mcp/tools#errors)。
+## 错误处理`MCPAdapter` 没有 `handle_tool_errors` 标志。当 MCP 工具报告 `isError=True` 时，适配器会返回带有 `status="error"` 的 [⟦T143⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) 以及服务器消息。有关适配器如何处理超时和传输失败的信息，请参阅[MCP tool errors](/oss/python/langchain/mcp/tools#errors)。
 
 ## 身份验证
 
-Auth 转移到了`fastmcp.Client`。构建一个客户端，将 `auth` 设置为不记名令牌、文字 `"oauth"` 或任何 `httpx.Auth`，而不是连接配置上的 `auth` 和 `headers`，并将该客户端传递给 [⟦T152⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)。支持每服务器和每用户身份验证。参见[Authentication](/oss/python/langchain/mcp/auth)。
+Auth 转移到了`fastmcp.Client`。构建一个客户端，将 `auth` 设置为不记名令牌、文字 `"oauth"` 或任何 `httpx.Auth`，而不是连接配置上的 `auth` 和 `headers`，并将该客户端传递给 [⟦T151⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)。支持每服务器和每用户身份验证。参见[Authentication](/oss/python/langchain/mcp/auth)。
 
 ## 工具结果
 
@@ -217,7 +217,7 @@ Auth 转移到了`fastmcp.Client`。构建一个客户端，将 `auth` 设置为
 | `MCPToolArtifact`（结构化内容）| **保留。** 从`langchain.mcp` 导出。参见[structured content](/oss/python/langchain/mcp/tools#structured-content)。 |
 |多模式内容块 | **保留。** 请参阅[multimodal content](/oss/python/langchain/mcp/tools#multimodal-content)。 |
 |工具元数据 | **扩展。** 分组在工具元数据的 `mcp` 命名空间下，带有注释和服务器标识。参见[tool metadata](/oss/python/langchain/mcp/tools#tool-metadata)。 |
-| `convert_mcp_tool_to_langchain_tool` |重命名为[⟦T159⟧](https://reference.langchain.com/python/langchain/mcp/tools/as_langchain_tool)，现在是一个协程：`await as_langchain_tool(tool, client)`。 |
+| `convert_mcp_tool_to_langchain_tool` |重命名为[⟦T158⟧](https://reference.langchain.com/python/langchain/mcp/tools/as_langchain_tool)，现在是一个协程：`await as_langchain_tool(tool, client)`。 |
 | `to_fastmcp`（LangChain工具→FastMCP工具）|尚无 `langchain.mcp` 等效项。如果您将 LangChain 工具转换为 MCP 工具，[open an issue](https://github.com/langchain-ai/langchain/issues) — 我们希望了解使用案例。 |
 
 ## 提示和资源`langchain.mcp` 专注于工具，尚未包装 MCP [prompts](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts) 或 [resources](https://modelcontextprotocol.io/specification/2025-06-18/server/resources)。这些 `langchain-mcp-adapters` 助手目前没有 `langchain.mcp` 等效项：

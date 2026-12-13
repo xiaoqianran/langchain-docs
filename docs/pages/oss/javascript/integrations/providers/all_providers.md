@@ -54,6 +54,10 @@ Connect LangGraph agents to front ends and observability platforms.
 
 ## Chat models
 
+> [card] [airub](https://airub.ru/docs/clients/langchain)
+>
+> OpenAI-compatible API (`https://api.airub.ru/v1`) with one key for GPT, Claude, Gemini and Grok models, available from Russia, via `ChatOpenAI`.
+
 > [card] [Anthropic](/oss/javascript/integrations/chat/anthropic)
 >
 > Claude models for advanced conversational AI and reasoning.

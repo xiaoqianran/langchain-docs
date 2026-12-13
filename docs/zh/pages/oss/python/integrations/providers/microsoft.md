@@ -14,7 +14,7 @@
 >
 > 对于以 [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/) 为中心的新 LangChain、LangGraph 或 Deep Agents 应用程序，请从 [⟦T4⟧](/oss/python/integrations/providers/azure_ai) 开始。它添加了 Foundry 项目端点、Azure 凭据集成、代理服务、托管、工具、内容安全、检索和 Azure 可观察性。
 >
-> 对于直接 [Azure OpenAI v1 API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?tabs=python) 模型访问、在 OpenAI 和 Azure 之间切换的代码、传统 Azure OpenAI API 版本、完成 LLM 或较小的依赖关系表面，请使用 `langchain-openai` 包。
+> 对于直接 [Azure OpenAI v1 API](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle?tabs=python) 模型访问、在 OpenAI 和 Azure 之间切换的代码、传统 Azure OpenAI API 版本、完成 LLM 或较小的依赖关系表面，请使用 `langchain-openai` 包。
 
 ## 探索集成
 
@@ -108,7 +108,7 @@ result["messages"][-1].pretty_print()
 
 [Microsoft Foundry hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) 在托管基础设施上运行您的 LangGraph 代码。 Foundry 管理计算、会话生命周期和扩展。响应托管选项可以启用后台执行、进程中断后的故障恢复、流重播、新用户输入的引导以及响应分支。这些选项默认处于关闭状态。
 
-通过与 OpenAI 兼容的响应端点或具有自定义 JSON 输入和输出的调用端点公开您的代理。 LangGraph 托管适配器处理请求转换、响应映射和流式传输。响应还提供托管对话历史记录。托管代理可以使用专用的 Microsoft Entra 代理身份调用 Foundry 模型和 Toolbox 工具。 Foundry 还支持 RBAC、专用网络和内容安全护栏。 Application Insights 跟踪有助于调查故障。
+通过具有自定义 JSON 输入和输出的 OpenAI 兼容响应端点或调用端点公开您的代理。 LangGraph 托管适配器处理请求转换、响应映射和流式传输。响应还提供托管对话历史记录。托管代理可以使用专用的 Microsoft Entra 代理身份调用 Foundry 模型和 Toolbox 工具。 Foundry 还支持 RBAC、专用网络和内容安全护栏。 Application Insights 跟踪有助于调查故障。
 
 > [卡][Microsoft Foundry hosted agents](/oss/python/integrations/providers/azure_ai#microsoft-foundry-hosted-agents)
 >

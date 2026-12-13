@@ -155,7 +155,7 @@ To compute cost automatically from token usage, you need to provide **token coun
      await chatModel({ messages: inputs });
      ```
 
-     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.LangsmithClient;
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
      import com.langchain.smith.tracing.RunTree;
@@ -243,7 +243,7 @@ To compute cost automatically from token usage, you need to provide **token coun
      }
      ```
 
-     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
      import com.langchain.smith.tracing.RunType
      import com.langchain.smith.tracing.TraceConfig
@@ -388,7 +388,7 @@ To compute cost automatically from token usage, you need to provide **token coun
      await chatModel({ messages });
      ```
 
-     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```java Java expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.LangsmithClient;
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
      import com.langchain.smith.tracing.RunType;
@@ -474,7 +474,7 @@ To compute cost automatically from token usage, you need to provide **token coun
      }
      ```
 
-     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+     ```kotlin Kotlin expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
      import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
      import com.langchain.smith.tracing.RunType
      import com.langchain.smith.tracing.TraceConfig
@@ -564,6 +564,16 @@ To compute cost automatically from token usage, you need to provide **token coun
    > Breakdown of input token types. Keys are token-type strings, values are counts. Example `{"cache_read": 5}`.
    >
    > Known fields include: `audio`, `text`, `image`, `cache_read`, `cache_creation`, `cache_read_over_200k` (Gemini), `ephemeral_5m_input_tokens`, `ephemeral_1h_input_tokens` (Anthropic ephemeral caching tiers). Additional fields are possible depending on the model or provider.
+   >
+   > > [!WARNING]
+   > >
+   > > **LangChain Python renames cache fields for OpenAI priority and flex tiers.** When `ChatOpenAI` or the LangSmith OpenAI wrapper builds `usage_metadata` for the `"priority"` or `"flex"` service tier, it prefixes cache-read keys with the tier name. `cache_read` becomes `priority_cache_read` or `flex_cache_read`. `ChatOpenAI` also renames `cache_creation` to `priority_cache_creation` or `flex_cache_creation`. The LangSmith OpenAI wrapper reports only cache reads. Both also prefix reasoning tokens as `priority_reasoning` or `flex_reasoning`, and add a `priority` or `flex` key for the remaining uncached, non-reasoning tokens. OpenAI's API and the Anthropic SDK keep cache-token field names consistent across tiers and report the tier separately. Any consumer of `usage_metadata` that only looks for the standard keys treats flex and priority tokens as uncached or unpriced, even when a tier multiplier is already applied. That includes custom LangSmith model price entries that only price `cache_read` or `reasoning`. Built-in LangSmith OpenAI prices already include the tier-prefixed keys. Read or price the field name that matches the tier you use.
+   > >
+   > > | Service tier | Cache read field | Cache creation field (`ChatOpenAI` only) |
+   > > | - | - | - |
+   > > | Standard (default) | `cache_read` | `cache_creation` |
+   > > | Priority | `priority_cache_read` | `priority_cache_creation` |
+   > > | Flex | `flex_cache_read` | `flex_cache_creation` |
    >
    > **output_token_details** `object`
    >
@@ -737,7 +747,7 @@ const chatModel = traceable(
 await chatModel(messages);
 ```
 
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.LangsmithClient;
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
 import com.langchain.smith.tracing.RunTree;
@@ -813,7 +823,7 @@ class CostTrackingLlmCostDirect {
 }
 ```
 
-```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
 import com.langchain.smith.tracing.RunType
 import com.langchain.smith.tracing.TraceConfig
@@ -936,7 +946,7 @@ const getWeather = traceable(
 const toolResponse = await getWeather({ city: "San Francisco" });
 ```
 
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.LangsmithClient;
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
 import com.langchain.smith.tracing.RunTree;
@@ -991,7 +1001,7 @@ class CostTrackingToolCostRun {
 }
 ```
 
-```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
 import com.langchain.smith.tracing.RunType
 import com.langchain.smith.tracing.TraceConfig
@@ -1091,7 +1101,7 @@ const getWeather = traceable(
 const toolResponse = await getWeather({ city: "San Francisco" });
 ```
 
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.LangsmithClient;
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient;
 import com.langchain.smith.tracing.RunType;
@@ -1148,7 +1158,7 @@ class CostTrackingToolCostOutput {
 }
 ```
 
-```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```kotlin Kotlin theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import com.langchain.smith.client.okhttp.LangsmithOkHttpClient
 import com.langchain.smith.tracing.RunType
 import com.langchain.smith.tracing.TraceConfig

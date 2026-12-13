@@ -71,7 +71,7 @@ session_cost_threshold_usd = 25
 
 缓存提示允许您在提供程序的缓存保留窗口到期后，在启动汇总线程和继续当前对话之间进行选择。 Deep Agents 代码跟踪受支持的 Anthropic 和 OpenAI 型号的保留情况。它显示了在定价可用时，继续的估计输入成本以及与热缓存命中相比的额外成本。
 
-### 计时器到期后继续默认情况下，当页脚的缓存保留计时器达到零并且Deep Agents代码空闲时，会打开提示。当代理正在工作或另一个模式打开时，它会等待。经过的计时器表明可能存在缓存未命中，但不能保证。
+### 计时器到期后继续默认情况下，当页脚的缓存保留计时器达到零并且Deep Agents代码空闲时，会打开提示。当代理正在工作或另一个模式打开时，它会等待。经过的计时器指示可能存在缓存未命中，但不能保证。
 
 当提示打开时，选择如何继续：
 
@@ -92,7 +92,7 @@ cache_prompt = "expiry"
 ```
 
 * **`"expiry"`（默认）**：当缓存定时器到期并且应用程序空闲时显示提示。如果您在提示出现之前提交，请在发送前显示它。
-* **`"send"`**：等到过期后提交消息，然后显示相同的提示。 `Esc` 恢复提交的草稿而不发送；再次提交以在当前线程中继续。 `Enter` 打开摘要线程并在那里恢复草稿供您提交。
+* **`"send"`**：等到过期后提交消息，然后显示相同的提示。 `Esc` 恢复提交的草稿而不发送；再次提交以在当前线程中继续。 `Enter` 打开汇总线程并在那里恢复草稿供您提交。
 * **`"off"`**：禁用缓存提示，包括发送时缓存成本确认。这不会禁用单独的会话成本警告。
 
 这些设置适用于交互式聊天，不适用于无头模式。旧的 `warnings.cache_expiry_prompt = false` 首选项映射到 `"send"`，除非您显式设置 `warnings.cache_prompt`。
@@ -117,7 +117,7 @@ cold_cache_min_delta_usd = 1.00
 
 这些通知选项不会禁用到期提示。使用 `warnings.cache_prompt` 控制该工作流程。### 信任缓存策略的网关端点
 
-如果请求通过网关或代理而不是官方 API 到达提供商，则冷缓存警告将保持沉默。声明端点受信任，断言它会原封不动地转发缓存设置并尊重提供者记录的保留：
+如果请求通过网关或代理而不是官方 API 到达提供商，则冷缓存警告将保持静默。声明端点受信任，断言它会原封不动地转发缓存设置并尊重提供者记录的保留：
 
 ```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [warnings]
@@ -168,7 +168,7 @@ tab_title = "{app_name} - {thread_name} | {cwd} [{branch}]"
 * **`{app_name}`**：用于启动应用程序的命令名称，例如`dcode`或自定义垫片名称。
 * **`{thread_name}`**：活动对话名称，或未命名对话的空字符串。
 * **`{cwd}`**：活动工作目录。
-* **`{branch}`**：活动的 Git 分支。标题随着对话名称、目录或分支的更改而更新。设置 `tab_title = "{app_name}"` 仅保留命令名称。编辑模板后重新启动Deep Agents代码。
+* **`{branch}`**：活动的 Git 分支。标题会随着对话名称、目录或分支的更改而更新。设置 `tab_title = "{app_name}"` 仅保留命令名称。编辑模板后重新启动Deep Agents代码。
 
 有关如何分配名称的信息，请参阅[Name a thread](/oss/deepagents/code/cli-reference#name-a-thread)和[Name threads automatically](#name-threads-automatically)。
 
@@ -183,7 +183,7 @@ rename_model = "anthropic:claude-haiku-5-5"  # optional; empty inherits the conv
 ```
 
 * **`auto_rename`**：当`true`（默认）时，在第一个完成的响应后生成名称。设置 `false` 让新线程保持未命名状态，直到运行 `/rename`。
-* **`rename_model`**：用于自动命名和不带参数的 `/rename` 的模型。当为空或省略时，Deep Agents代码将使用所选的对话模型。
+* **`rename_model`**：用于自动命名和不带参数的`/rename`的模型。当为空或省略时，Deep Agents代码使用选定的对话模型。
 
 使用 `/rename <name>` 手动设置名称，或单独使用 `/rename` 生成可编辑的建议。参见[Name a thread](/oss/deepagents/code/cli-reference#name-a-thread)。
 
@@ -233,7 +233,7 @@ allowed = []   # no model may be used
 >
 > ```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > [models]
-> allowed = ["bedrock:anthropic.claude-3-5-sonnet-20241022-v2:0"]
+> allowed = ["bedrock:anthropic.claude-sonnet-4-5-20250929-v1:0"]
 > ```
 
 ## 编辑 LangSmith 跟踪秘密
@@ -274,7 +274,7 @@ allowed = []   # no model may be used
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > export DEEPAGENTS_CODE_GIT_ATTRIBUTION=false
-> ```环境变量会覆盖用户配置文件。禁用 Git 归因不会禁用 LangSmith 跟踪或阻止代理运行 Git 命令。
+> ```环境变量覆盖用户配置文件。禁用 Git 归因不会禁用 LangSmith 跟踪或阻止代理运行 Git 命令。
 
 ## 提供者配置
 
@@ -304,7 +304,7 @@ temperature = 0.7
 
 要在定义为 `<name>` 的提供程序的交互式 `/model` 切换器中显示的模型名称列表。对于已经附带模型配置文件的提供程序，除了捆绑的名称之外，您在此处添加的任何名称也会显示（对于尚未添加到包中的新发布的模型很有用）。对于[arbitrary providers](#arbitrary-providers)，此列表是切换器中唯一的型号来源。
 
-此处列出的型号**绕过**任何应用的基于配置文件的[filtering criteria](/oss/deepagents/code/providers#which-models-appear-in-the-switcher)，始终出现在切换器中。这使得它成为显示被排除的模型的推荐方法，因为它们的配置文件缺乏 `tool_calling` 支持或尚不存在。
+此处列出的型号**绕过**任何基于配置文件的[filtering criteria](/oss/deepagents/code/providers#which-models-appear-in-the-switcher)，始终出现在切换器中。这使得它成为显示被排除的模型的推荐方法，因为它们的配置文件缺乏 `tool_calling` 支持或尚不存在。
 
 该键是可选的。您始终可以将任何型号名称直接传递给`/model`或`--model`，无论它是否出现在切换器中；提供者在请求时验证名称。
 
@@ -342,7 +342,7 @@ base_url_env = "EXAMPLE_BASE_URL"        # ignored while base_url is set
 
 请勿将凭据（例如，`api_key`）放入`params`。使用 [⟦T181⟧](#provider-configuration) 来指向环境变量。
 
-**简介** `object`（高级）覆盖模型运行时中的字段[profile](/oss/python/langchain/models#model-profiles)（例如`max_input_tokens`）。平键适用于该提供商的每个型号。模型键控子表（例如，`[profile."claude-sonnet-4-5"]`）仅覆盖该模型的各个值；合并很浅（模型在冲突中获胜）。这些覆盖在创建模型后应用，因此它们对上下文限制显示、自动摘要以及读取配置文件的任何其他功能生效。请参阅 [Profile overrides](#profile-overrides-advanced) 示例和 `--profile-override` 标志。
+**简介** `object`（高级）覆盖模型运行时中的字段[profile](/oss/python/langchain/models#model-profiles)（例如`max_input_tokens`）。平键适用于该提供商的每个型号。模型键控子表（例如，`[profile."claude-sonnet-5-5"]`）仅覆盖该模型的各个值；合并很浅（模型在冲突中获胜）。这些覆盖在创建模型后应用，因此它们对上下文限制显示、自动摘要以及读取配置文件的任何其他功能生效。请参阅 [Profile overrides](#profile-overrides-advanced) 示例和 `--profile-override` 标志。
 
 **类路径** `string`
 
@@ -460,7 +460,7 @@ max_input_tokens = 4096
 max_input_tokens = 4096
 
 # This model gets a higher limit
-[models.providers.anthropic.profile."claude-sonnet-4-5"]
+[models.providers.anthropic.profile."claude-sonnet-5-5"]
 max_input_tokens = 8192
 ```
 
@@ -658,7 +658,7 @@ enable_interpreter = true       # default
 timeout_seconds = 5.0           # default
 memory_limit_mb = 64            # default
 max_ptc_calls = 256             # default
-max_result_chars = 4000         # default
+max_result_chars = 40000        # default
 ptc = "safe"                    # default: "safe"
 ptc_acknowledge_unsafe = false  # default
 ```**enable_interpreter** `boolean`（默认值：true）
@@ -677,7 +677,7 @@ QuickJS 堆内存上限（以 MB 为单位），在会话中共享。
 
 每个 `js_eval` 调用最多 `tools.*` 主机桥调用。
 
-**max_result_chars** `integer`（默认值：4000）
+**max_result_chars** `integer`（默认值：40000）
 
 在 `js_eval` 结果上设置字符上限并在截断之前捕获标准输出。
 
@@ -724,7 +724,7 @@ extra_paths = [
 
 超时的操作可能仍在服务器上运行。在重试之前检查其状态以避免重复工作。
 
-## 代理运行时间限制LangGraph图步预算是`dcode`代理图在单轮中可以执行的最大节点调用数。使用 `[runtime]` 部分配置此递归限制：
+## 代理运行时间限制LangGraph图步骤预算是`dcode`代理图在单轮中可以执行的最大节点调用数。使用 `[runtime]` 部分配置此递归限制：
 
 ```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [runtime]

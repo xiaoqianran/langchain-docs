@@ -7461,6 +7461,78 @@
       ]
     }
   },
+  "oss-deepagents": {
+    "id": "oss-deepagents",
+    "name": "OSS · DeepAgents",
+    "groups": {
+      "code": [
+        {
+          "title": "Approval modes",
+          "rel": "oss/deepagents/code/approval-modes.md"
+        },
+        {
+          "title": "Command reference",
+          "rel": "oss/deepagents/code/cli-reference.md"
+        },
+        {
+          "title": "Config file",
+          "rel": "oss/deepagents/code/config-file.md"
+        },
+        {
+          "title": "Configuration",
+          "rel": "oss/deepagents/code/configuration.md"
+        },
+        {
+          "title": "Provider credentials",
+          "rel": "oss/deepagents/code/credentials.md"
+        },
+        {
+          "title": "Python extensions",
+          "rel": "oss/deepagents/code/extensions.md"
+        },
+        {
+          "title": "Goals and rubrics",
+          "rel": "oss/deepagents/code/goals-and-rubrics.md"
+        },
+        {
+          "title": "Hooks",
+          "rel": "oss/deepagents/code/hooks.md"
+        },
+        {
+          "title": "MCP tools",
+          "rel": "oss/deepagents/code/mcp-tools.md"
+        },
+        {
+          "title": "Memory and Skills",
+          "rel": "oss/deepagents/code/memory-and-skills.md"
+        },
+        {
+          "title": "Deep Agents Code",
+          "rel": "oss/deepagents/code/overview.md"
+        },
+        {
+          "title": "Plugins and marketplaces",
+          "rel": "oss/deepagents/code/plugins.md"
+        },
+        {
+          "title": "Model providers",
+          "rel": "oss/deepagents/code/providers.md"
+        },
+        {
+          "title": "Quickstart",
+          "rel": "oss/deepagents/code/quickstart.md"
+        },
+        {
+          "title": "Use remote sandboxes",
+          "rel": "oss/deepagents/code/remote-sandboxes.md"
+        },
+        {
+          "title": "Use subagents in Deep Agents Code",
+          "rel": "oss/deepagents/code/subagents.md"
+        }
+      ]
+    }
+  },
   "oss-js": {
     "id": "oss-js",
     "name": "OSS · JavaScript",

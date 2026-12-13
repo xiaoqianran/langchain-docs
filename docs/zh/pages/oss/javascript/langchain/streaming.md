@@ -6,7 +6,7 @@
 
 从代理运行流式传输实时更新
 
-LangChain 实现了流媒体系统来显示实时更新。
+LangChain 实现了一个流系统来显示实时更新。
 
 流媒体对于增强基于 LLM 构建的应用程序的响应能力至关重要。通过逐步显示输出，甚至在完整响应准备好之前，流式传输可以显着改善用户体验 (UX)，特别是在处理 LLM 的延迟时。
 
@@ -26,23 +26,23 @@ LangChain 流媒体可以实现什么：
 
 ## 支持的流模式
 
-将以下一种或多种流模式作为列表传递给 [⟦T18⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/CompiledStateGraph/stream) 方法：|模式|描述 |
+将以下一种或多种流模式作为列表传递给 [⟦T25⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/CompiledStateGraph/stream) 方法：|模式|描述 |
 | - | - |
-| `updates` |每个代理步骤后流状态更新。如果在同一步骤中进行多个更新（例如，运行多个节点），则这些更新将单独流式传输。 |
-| `messages` |从调用 LLM 的任何图节点流式传输 `(token, metadata)` 的元组。 |
+| `updates` |每个代理步骤后流状态更新。如果在同一步骤中进行多个更新（例如，运行多个节点），则这些更新将单独进行流式传输。 |
+| `messages` |从调用 LLM 的任何图形节点流式传输 `(token, metadata)` 的元组。 |
 | `custom` |使用流编写器从图形节点内部流式传输自定义数据。 |
 
 ## 代理进度
 
-要流式传输代理进度，请使用 [⟦T23⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/CompiledStateGraph/stream) 方法和 `streamMode: "updates"`。这会在每个代理步骤之后发出一个事件。
+要流式传输代理进度，请使用 [⟦T30⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/CompiledStateGraph/stream) 方法和 `streamMode: "updates"`。这会在每个代理步骤之后发出一个事件。
 
 例如，如果您有一个代理调用一次工具，您应该会看到以下更新：
 
-* **LLM 节点**：[⟦T25⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 带有工具调用请求
-* **工具节点**：[⟦T26⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)及执行结果
+* **LLM 节点**：[⟦T32⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 带有工具调用请求
+* **工具节点**：[⟦T33⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)及执行结果
 * **LLM节点**：最终AI响应
 
-通过 `configurable` 传递 `thread_id`，以便对话被检查点并且后续轮次可以恢复相同的历史记录。 `thread_id` 独立于`streamMode`；您还可以将 `context` 与它一起传递，以获取工具从 `runtime.context` 读取的每次运行数据。
+通过 `configurable` 传递 `thread_id`，以便对话被检查点并且后续回合可以恢复相同的历史记录。 `thread_id` 独立于`streamMode`；您还可以将 `context` 与其一起传递，以获取工具从 `runtime.context` 读取的每次运行数据。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, tool } from "langchain";
@@ -71,30 +71,60 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: uuid7() } };
 
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   { messages: [{ role: "user", content: "what is the weather in sf" }] },
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
-// Tool call: get_weather({"city":"San Francisco"})
-// Tool result: [object ToolMessage]
-// According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
 ```
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -124,30 +154,60 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: uuid7() } };
 
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   { messages: [{ role: "user", content: "what is the weather in sf" }] },
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
-// Tool call: get_weather({"city":"San Francisco"})
-// Tool result: [object ToolMessage]
-// According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
 ```
 
 ```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -177,30 +237,60 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: uuid7() } };
 
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   { messages: [{ role: "user", content: "what is the weather in sf" }] },
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
-// Tool call: get_weather({"city":"San Francisco"})
-// Tool result: [object ToolMessage]
-// According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
 ```
 
 ```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -230,30 +320,60 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: uuid7() } };
 
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   { messages: [{ role: "user", content: "what is the weather in sf" }] },
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
-// Tool call: get_weather({"city":"San Francisco"})
-// Tool result: [object ToolMessage]
-// According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
 ```
 
 ```ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -283,30 +403,60 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: uuid7() } };
 
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   { messages: [{ role: "user", content: "what is the weather in sf" }] },
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
-// Tool call: get_weather({"city":"San Francisco"})
-// Tool result: [object ToolMessage]
-// According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
 ```
 
 ```ts Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -336,30 +486,60 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: uuid7() } };
 
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   { messages: [{ role: "user", content: "what is the weather in sf" }] },
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
-// Tool call: get_weather({"city":"San Francisco"})
-// Tool result: [object ToolMessage]
-// According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
 ```
 
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -389,30 +569,60 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: uuid7() } };
 
-const stream = await agent.streamEvents(
+for await (const chunk of await agent.stream(
   { messages: [{ role: "user", content: "what is the weather in sf" }] },
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
-// Tool call: get_weather({"city":"San Francisco"})
-// Tool result: [object ToolMessage]
-// According to the data I have, the weather in San Francisco is always sunny! Would you like current conditions or a short forecast for today or the next few days?
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
 ```
 
 > [卡][View example trace](https://smith.langchain.com/public/1a44de1f-817d-4511-9eaa-912b7c8a0053/r)
@@ -458,7 +668,7 @@ for await (const [token, metadata] of await agent.stream(
 
 > [!注意]
 >
-> **将代理包装为父节点 `StateGraph`？** [⟦T38⟧](https://reference.langchain.com/javascript/langchain/index/createAgent) 返回一个 `ReactAgent` 包装器；添加为节点时传递`agent.graph`。使用`subgraphs: true`，因此消息块包含子图命名空间。参见[Subgraph outputs](/oss/javascript/langgraph/streaming#subgraph-outputs)。
+> **将代理包装为父级 `StateGraph` 中的节点？** [⟦T45⟧](https://reference.langchain.com/javascript/langchain/index/createAgent) 返回一个 `ReactAgent` 包装器；添加为节点时传递`agent.graph`。使用`subgraphs: true`，因此消息块包含子图名称空间。参见[Subgraph outputs](/oss/javascript/langgraph/streaming#subgraph-outputs)。
 
 ## 自定义更新
 
@@ -512,7 +722,7 @@ Acquired data for city: San Francisco
 
 您可以通过将streamMode作为数组传递来指定多种流模式：`streamMode: ["updates", "messages", "custom"]`。
 
-流式输出将是 `[mode, chunk]` 的元组，其中 `mode` 是流模式的名称，`chunk` 是该模式流式传输的数据。
+流式输出将是`[mode, chunk]`的元组，其中`mode`是流模式的名称，`chunk`是该模式流式传输的数据。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import z from "zod";
@@ -567,7 +777,7 @@ for await (const [streamMode, chunk] of await agent.stream(
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import z from "zod";
-import { createAgent, tool } from "langchain";
+import { AIMessage, createAgent, tool } from "langchain";
 import { ChatAnthropic } from "@langchain/anthropic";
 
 const getWeather = tool(
@@ -589,16 +799,18 @@ const agent = createAgent({
   tools: [getWeather],
 });
 
-const stream = await agent.streamEvents(
+for await (const [token, metadata] of await agent.stream(
   { messages: [{ role: "user", content: "What is the weather in SF?" }] },
-  { version: "v3" }, // [!code highlight]
-);
-for await (const message of stream.messages) {
-  for await (const token of message.reasoning) {
-    process.stdout.write(`[thinking] ${token}`);
+  { streamMode: "messages" }, // [!code highlight]
+)) {
+  if (!AIMessage.isInstance(token)) continue;
+  const reasoning = token.contentBlocks.filter((b) => b.type === "reasoning");
+  const text = token.contentBlocks.filter((b) => b.type === "text");
+  if (reasoning.length) {
+    process.stdout.write(`[thinking] ${reasoning[0].reasoning}`);
   }
-  for await (const token of message.text) {
-    process.stdout.write(token);
+  if (text.length) {
+    process.stdout.write(text[0].text);
   }
 }
 ```
@@ -614,13 +826,329 @@ for await (const message of stream.messages) {
 The weather in San Francisco is: It's always sunny in San Francisco!
 ```
 
-无论模型提供者如何，这都以相同的方式工作 - LangChain 通过 [⟦T55⟧](/oss/javascript/langchain/messages#standard-content-blocks) 属性将特定于提供者的格式（Anthropic `thinking` 块、OpenAI `reasoning` 摘要等）标准化为标准 `"reasoning"` 内容块类型。
+无论模型提供者如何，这都以相同的方式工作 - LangChain 通过 [⟦T62⟧](/oss/javascript/langchain/messages#standard-content-blocks) 属性将特定于提供者的格式（Anthropic `thinking` 块、OpenAI `reasoning` 摘要等）标准化为标准 `"reasoning"` 内容块类型。
 
 要直接从聊天模型流式传输推理令牌（无需代理），请参阅[streaming with chat models](/oss/javascript/langchain/models#reasoning)。
 
+### 流结构化输出使用最终的代理状态来读取经过验证的[structured output](/oss/javascript/langchain/structured-output)。使用 [tool calling strategy](/oss/javascript/langchain/structured-output#tool-calling-strategy)，您还可以在模型生成工具调用参数块时对其进行流式传输。块可能只包含 JSON 片段，而不是独立的 JSON 对象。消息流可以包含其他工具调用，因此不要使用它来标识最终响应。
+
+以下示例使用配置有工具调用策略的代理。它们从 `messages` 流模式记录参数块，然后从 `values` 流模式读取结构化响应。 `values` 流式传输完整状态快照；详情请参阅[LangGraph streaming](/oss/javascript/langgraph/streaming)。
+
+```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "google:gemini-4-hydrogen",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "openai:gpt-6.1-sol",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "anthropic:claude-sonnet-5",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "openrouter:z-ai/glm-5.2",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+```ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "fireworks:accounts/fireworks/models/glm-5p2",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+```ts Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "baseten:zai-org/GLM-5.2",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "ollama:north-mini-code-1.0",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+使用[provider strategy](/oss/javascript/langchain/structured-output#provider-strategy)，从最终状态读取相同的字段。此策略不使用工具调用来返回结构化响应。
+
 ## 禁用流媒体
 
-在某些应用程序中，您可能需要禁用给定模型的单个令牌的流式传输。这在以下情况下很有用：* 使用[multi-agent](/oss/javascript/langchain/multi-agent)系统来控制哪些代理流式传输其输出
+在某些应用程序中，您可能需要禁用给定模型的单个令牌的流式传输。这在以下情况下很有用：
+
+* 使用[multi-agent](/oss/javascript/langchain/multi-agent)系统来控制哪些代理流式传输其输出
 * 混合支持流媒体和不支持流媒体的模型
 * 部署到[LangSmith](/langsmith/observability)并希望阻止某些模型输出流式传输到客户端
 
@@ -633,9 +1161,7 @@ const model = new ChatOpenAI({
   model: "gpt-6.1-sol",
   streaming: false,  // [!code highlight]
 });
-```
-
-> [!提示]
+```> [!提示]
 >
 > 部署到 LangSmith 时，在您不希望其输出流式传输到客户端的任何模型上设置 `streaming=False`。这是在部署之前在图形代码中配置的。
 
@@ -647,13 +1173,15 @@ const model = new ChatOpenAI({
 
 ## 相关
 
-* [Frontend streaming](/oss/javascript/langchain/frontend/overview)—使用 [⟦T60⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 构建 React UI 以实现实时代理交互
+* [Frontend streaming](/oss/javascript/langchain/frontend/overview)—使用 [⟦T70⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 构建 React UI 以实现实时代理交互
 * [Streaming with chat models](/oss/javascript/langchain/models#stream)—直接从聊天模型流式传输令牌，无需使用代理或图
 * [Reasoning with chat models](/oss/javascript/langchain/models#reasoning)—配置和访问聊天模型的推理输出
 * [Standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks)—了解用于推理、文本和其他内容类型的标准化内容块格式
 * [Streaming with human-in-the-loop](/oss/javascript/langchain/human-in-the-loop#streaming-with-human-in-the-loop)—在处理中断以供人工审核时流式传输代理进度
 * [LangGraph streaming](/oss/javascript/langgraph/streaming)—高级流选项，包括 `values`、`debug` 模式和子图流
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/streaming.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

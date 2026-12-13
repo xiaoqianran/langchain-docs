@@ -99,7 +99,7 @@ agent = create_deep_agent(
 | [⟦T192⟧](#tools) |代理可以调用​​的领域工具 |
 | [⟦T193⟧](#memory) |启动时加载的 AGENTS.md 文件 |
 | [⟦T194⟧](#skills) |按需知识的技能目录 |
-| [⟦T195⟧](#backends) |文件系统后端（默认为 StateBackend） |
+| [⟦T195⟧](#backends) |文件系统后端（默认为 StateBackend）|
 | [⟦T196⟧](/oss/python/deepagents/permissions) |文件系统的路径级访问控制|
 | [⟦T197⟧](#subagents) |用于委派任务的自定义子代理 |
 | [⟦T198⟧](#middleware) |额外的中间件合并到[Deep Agents stack](#deep-agents-stack)； `.name` 与内置条目匹配的实例会就地替换它，其他任何内容都会在最后一个核心中间件条目之后、配置文件、提示缓存和内存之前落地 |
@@ -1038,7 +1038,7 @@ agent = create_deep_agent(
 
 ### Deep Agents 堆栈
 
-`create_deep_agent` 以固定的顺序构建中间件。只需一个模型即可获得 [bare stack](#bare-stack)。 [full stack](#full-stack)​​ 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/python/deepagents/profiles) 贡献它们时才出现的槽。
+`create_deep_agent` 以固定的顺序构建中间件。 [bare stack](#bare-stack)​​ 只需一个型号即可获得。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/python/deepagents/profiles) 贡献它们时才出现的槽。
 
 #### 裸栈
 
@@ -1049,7 +1049,7 @@ agent = create_deep_agent(
 5. **提示缓存**中间件（始终注册；每个条目在它不支持的型号上无操作）
 6. **线束配置文件附加**，如果解析的模型配置文件定义了它们
 7. [⟦T234⟧](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)
-8.[⟦T235⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)
+8. [⟦T235⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)
 9. **排除工具过滤**，如果解析的模型配置文件定义了它们
 
 #### 全栈
@@ -1068,9 +1068,9 @@ agent = create_deep_agent(
 
 7. **利用配置文件附加**：来自解析的模型配置文件的特定于提供商的中间件（如果有）。
 
-8. [⟦T245⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware)：仅当您通过`skills`时。在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。传递一个名为 `SkillsMiddleware` 的中间件会就地替换它。9. **提示缓存**（[⟦T248⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware)和[⟦T249⟧](https://reference.langchain.com/python/langchain-aws/middleware/prompt_caching/BedrockPromptCachingMiddleware)）：两者始终在**补丁之后和中间件之后注册并运行，以便缓存的前缀与实际发送到模型的内容相匹配。它不支持的模型上的每个无操作 (`unsupported_model_behavior="ignore"`)，因此 Anthropic 中间件适用于 Anthropic 模型，而 Bedrock 中间件适用于具有缓存支持的 AWS Bedrock 模型。
+8. [⟦T245⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware)：仅当您通过`skills`时。在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。传递一个名为 `SkillsMiddleware` 的中间件会就地替换它。9. **提示缓存**（[⟦T248⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware)和[⟦T249⟧](https://reference.langchain.com/python/langchain-aws/middleware/prompt_caching/BedrockPromptCachingMiddleware)）：两者始终在**补丁之后和中间件之后注册并运行，以便缓存的前缀与实际发送到模型的内容相匹配。它不支持的模型上的每个无操作 (`unsupported_model_behavior="ignore"`)，因此 Anthropic 中间件适用于 `ChatAnthropic` 模型，而 Bedrock 中间件适用于具有缓存支持的 AWS Bedrock 模型。
 
-10. [⟦T251⟧](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware)：仅当您通过`memory`时。
+10. [⟦T252⟧](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware)：仅当您通过`memory`时。
 
     > [!注意]
     >
@@ -1078,9 +1078,9 @@ agent = create_deep_agent(
 
 11. `HumanInTheLoopMiddleware`：仅当您通过`interrupt_on`时。在配置的工具调用时暂停以供人工批准或输入。
 
-12. [⟦T257⟧](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
+12. [⟦T258⟧](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
 
-13. [⟦T258⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)：当模型拒绝时提高[⟦T259⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T260⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
+13. [⟦T259⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)：当模型拒绝时提高[⟦T260⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T261⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
 
 14. **排除工具过滤**：当线束配置文件列出排除工具时，中间件将从代理中删除这些工具。> [!注意]
 >
@@ -1088,13 +1088,13 @@ agent = create_deep_agent(
 
 ### 同步子代理堆栈
 
-内置的**通用**子代理和每个声明性同步`SubAgent`图使用`create_deep_agent`在代码中构建的堆栈。它与主要代理在广义上匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T267⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)（只有父代理公开`task`工具）。
+内置的**通用**子代理和每个声明性同步`SubAgent`图使用`create_deep_agent`在代码中构建的堆栈。它与主要代理在广义上匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T268⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)（只有父代理公开`task`工具）。
 
 当声明性子代理设置 `interrupt_on` 时，该值将转发到子代理的 `create_agent`，从而为已配置的工具调用连接人机交互处理。
 
 ### 预构建中间件
 
-LangChain 公开了额外的预构建中间件，让您可以添加各种功能，例如重试、回退或 PII 检测。更多信息请参见[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。`deepagents` 库还公开了 [⟦T272⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware)，使代理能够在适当的时间（例如在任务之间）触发汇总，而不是按照固定的令牌间隔。欲了解更多详情，请参阅[Summarization](/oss/python/deepagents/context-engineering#summarization)。
+LangChain 公开了额外的预构建中间件，让您可以添加各种功能，例如重试、回退或 PII 检测。更多信息请参见[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。`deepagents` 库还公开了 [⟦T273⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware)，使代理能够在适当的时间（例如在任务之间）触发汇总，而不是按照固定的令牌间隔。欲了解更多详情，请参阅[Summarization](/oss/python/deepagents/context-engineering#summarization)。
 
 ### 特定于提供商的中间件
 
@@ -1424,7 +1424,7 @@ agent = create_deep_agent(
 
 > [!注意]
 >
-> 通过匹配 `.name` 来覆盖默认中间件需要 `deepagents>=0.7`。传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T278⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
+> 通过匹配 `.name` 来覆盖默认中间件需要 `deepagents>=0.7`。传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T279⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -1448,15 +1448,15 @@ agent = create_deep_agent(
 
 > [!注意]
 >
-> 覆盖**替换**默认的中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T287⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
+> 覆盖 **替换** 默认中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递到您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T288⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
 
-Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents=`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T289⟧](/oss/python/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware=` 与主要代理的匹配方式相同。
+Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents=`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T290⟧](/oss/python/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware=` 与主代理的匹配方式相同。
 
 #### 示例
 
 > [手风琴] 汇总触发时调整
 >
-> 使用自定义 `trigger` 和 `keep` 阈值覆盖 [⟦T291⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以早于或晚于默认值压缩对话历史记录，并控制每次压缩后有多少条最新消息。
+> 使用自定义 `trigger` 和 `keep` 阈值覆盖 [⟦T292⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以早于或晚于默认值压缩对话历史记录，并控制每次压缩后有多少条最新消息。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1479,7 +1479,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > )
 > ```
 >
-> `trigger` 还接受 `("fraction", ...)` 作为模型上下文窗口的百分比，并且阈值列表将它们与 OR 语义结合起来。有关全套选项，请参阅[⟦T296⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)参考。
+> `trigger` 还接受 `("fraction", ...)` 作为模型上下文窗口的百分比，并且阈值列表将它们与 OR 语义结合起来。有关全套选项，请参阅[⟦T297⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 参考。
 
 > [手风琴] 用更便宜的型号总结一下
 >
@@ -1487,9 +1487,9 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 >>
 >> `summarizer` 参数需要`deepagents>=0.7.26`。
 >
-> 使用 `summarizer=` 覆盖 [⟦T299⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 以生成具有不同模型或自定义可调用的摘要。主`model`仍然提供配置文件和令牌计数。
+> 使用 `summarizer=` 覆盖 [⟦T300⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 以生成具有不同模型或自定义可调用的摘要。主`model`仍然提供配置文件和令牌计数。
 >
-> 传递模型名称字符串或 `BaseChatModel` 实例，以使用 `summary_prompt` 对该模型进行汇总。传递一个`Runnable`或者callable直接生成摘要文本；不使用`summary_prompt`。
+> 传递模型名称字符串或 `BaseChatModel` 实例，以使用 `summary_prompt` 对该模型进行汇总。传递一个`Runnable`或者callable直接生成摘要文本；未使用`summary_prompt`。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1511,7 +1511,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > )
 > ```> [手风琴] 更新提示缓存TTL
 >
-> 覆盖[⟦T306⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware)以将缓存生命周期延长到默认的`5m` TTL之外，这对于轮次间隔较长的代理很有用。请参阅 [Prompt caching](/oss/python/deepagents/overview#prompt-caching) 了解默认情况下如何应用缓存。
+> 覆盖 [⟦T307⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware) 以将缓存生命周期延长到默认的 `5m` TTL 之外，这对于轮次间隔较长的代理很有用。请参阅 [Prompt caching](/oss/python/deepagents/overview#prompt-caching) 了解默认情况下如何应用缓存。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1529,9 +1529,9 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 >
 >> [!注意]
 >>
->> `FilesystemMiddleware` 上的 `tools` 允许名单需要 `deepagents>=0.7`。
+>> `FilesystemMiddleware` 上的 `tools` 允许列表需要 `deepagents>=0.7`。
 >
-> 使用 `tools` 白名单覆盖 [⟦T311⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)，以仅向模型公开文件系统工具的子集，而不是完整的默认集。
+> 使用 `tools` 白名单覆盖 [⟦T312⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)，以仅向模型公开文件系统工具的子集，而不是完整的默认集。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1552,7 +1552,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 >
 > 更多详情请参阅[Restricting filesystem tools](/oss/python/deepagents/overview#virtual-filesystem-access)。> [手风琴] 自定义技能目录在系统提示中的显示方式
 >
-> 使用自定义 `system_prompt=` 模板覆盖 [⟦T313⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来控制如何
+> 使用自定义 `system_prompt=` 模板覆盖 [⟦T314⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来控制如何
 > 自动生成的技能目录被框架起来——例如，添加周围的上下文，
 > 重新排序部分，或将路由提示（优先级、类别偏差）放在同一部分中
 > 块作为目录。模板必须包含`{skills_locations}`，
@@ -1599,12 +1599,12 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > 已拥有 `backend` 和 `sources`。任何缺失的插槽（`{skills_locations}`，
 > `{skills_list}`、`{skills_load_warnings}`) 在构建时提高 `ValueError`。> [手风琴] 抑制自动生成的技能目录
 >
-> 使用 `system_prompt=None` 覆盖 [⟦T326⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来加载技能，无需
-> appending a skills section to the system prompt at all.技能保留在
-> `state["skills_metadata"]` and skill files stay reachable through the filesystem
-> tools, so callers who prefer to write their own description block (for example, a
-> compact hand-written routing summary) in `create_deep_agent(system_prompt=...)` can
-> add exactly the guidance they need without the built-in one.
+> 使用 `system_prompt=None` 覆盖 [⟦T327⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来加载技能，无需
+> 在系统提示中添加技能部分。技能保留在
+> `state["skills_metadata"]` 和技能文件通过文件系统保持可访问
+> 工具，因此喜欢编写自己的描述块的调用者（例如，
+> 紧凑的手写路由总结）在`create_deep_agent(system_prompt=...)`可以
+> 准确添加他们需要的指导，而无需内置指导。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1632,12 +1632,12 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > )
 > ```
 >
-> Skill names, paths, and any hand-written hints in `create_deep_agent`'s `system_prompt`
+> `create_deep_agent`的`system_prompt`中的技能名称、路径和任何手写提示
 > 呼叫者有责任在技能发生变化时保持同步。
 
 ### 口译员
 
-Use [interpreters](/oss/python/deepagents/interpreters) to add an `eval` tool that runs JavaScript in a scoped QuickJS runtime.当代理需要以编程方式组合工具、批处理工作、处理代码中的错误或在没有完整 shell 环境的情况下转换结构化数据时，解释器非常有用。
+使用 [interpreters](/oss/python/deepagents/interpreters) 添加在作用域 QuickJS 运行时中运行 JavaScript 的 `eval` 工具。当代理需要以编程方式组合工具、批处理工作、处理代码中的错误或在没有完整 shell 环境的情况下转换结构化数据时，解释器非常有用。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -1709,7 +1709,7 @@ agent = create_deep_agent(
 )
 ```
 
-For setup, programmatic tool calling, subagent orchestration, and limits, see [Interpreters](/oss/python/deepagents/interpreters).
+有关设置、编程工具调用、子代理编排和限制，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
 
 ## 子代理
 
@@ -1757,13 +1757,13 @@ agent = create_deep_agent(
 
 有关更多信息，请参阅[Subagents](/oss/python/deepagents/subagents)。
 
-## 后端深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T333⟧](https://reference.langchain.com/python/deepagents/backends/state/StateBackend)。
+## 后端深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T334⟧](https://reference.langchain.com/python/deepagents/backends/state/StateBackend)。
 
 如果您使用[skills](#skills)或[memory](#memory)，则必须在创建代理之前将所需的技能或内存文件添加到后端。
 
 > [选项卡] 状态后端
 >
-> 存储在 `langgraph` 状态的线程范围文件系统后端。
+> 存储在`langgraph`状态的线程范围文件系统后端。
 >
 > 文件在线程内持续存在（通过检查点），并且不会跨线程共享。
 >
@@ -1873,7 +1873,7 @@ agent = create_deep_agent(
 >>
 >> 该后端授予代理直接文件系统读/写访问权限。
 >> 请谨慎使用，并且仅在适当的环境中使用。
->> 更多信息，请参阅[⟦T335⟧](/oss/python/deepagents/backends#filesystembackend-local-disk)。
+>> 更多信息，请参阅[⟦T336⟧](/oss/python/deepagents/backends#filesystembackend-local-disk)。
 >
 > ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1955,7 +1955,7 @@ agent = create_deep_agent(
 >>
 >> 该后端授予代理直接文件系统读/写访问权限**和**在您的主机上不受限制的 shell 执行。
 >> 请极其谨慎地使用，并且仅在适当的环境中使用。
->> 更多信息，请参阅[⟦T339⟧](/oss/python/deepagents/backends#localshellbackend-local-shell)。
+>> 更多信息请参见[⟦T340⟧](/oss/python/deepagents/backends#localshellbackend-local-shell)。
 >
 > ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -2211,7 +2211,7 @@ agent = create_deep_agent(
 > )
 > ```
 >
-> 欲了解更多详情，请参阅[⟦T342⟧](/oss/python/deepagents/backends#contexthubbackend)。> [选项卡] 复合后端
+> 欲了解更多详情，请参阅[⟦T343⟧](/oss/python/deepagents/backends#contexthubbackend)。> [选项卡] 复合后端
 >
 > 灵活的后端，您可以在文件系统中指定不同的路由以指向不同的后端。
 >
@@ -3201,7 +3201,7 @@ agent = create_deep_agent(
 
 ## 内存
 
-使用 [⟦T346⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
+使用 [⟦T347⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
 
 > [!提示]
 >
@@ -4093,7 +4093,7 @@ print(result["structured_response"])
 # location='San Francisco, California' temperature=18.3 condition='Sunny' humidity=48 wind_speed=7.6 forecast='Pleasant sunny conditions expected to continue with temperatures around 64°F (18°C) during the day, dropping to around 52°F (11°C) at night. Clear skies with minimal precipitation expected.'
 ```
 
-> [卡] [View example trace](https://smith.langchain.com/public/23bf51d1-28fa-45fc-b329-6fb32a1104f5/r)
+> [卡][View example trace](https://smith.langchain.com/public/23bf51d1-28fa-45fc-b329-6fb32a1104f5/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -4101,7 +4101,7 @@ print(result["structured_response"])
 
 ## 高级
 
-`create_deep_agent` 在[⟦T355⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 之上预组装中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/python/langchain/agents#configure-the-harness)。
+`create_deep_agent` 在[⟦T356⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 之上预组装中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/python/langchain/agents#configure-the-harness)。
 
 ***
 

@@ -25,7 +25,7 @@
 
 每个步骤都会为同一数据分析代理添加一项功能：|步骤|没有它的问题 |您添加的内容 |
 | - | - | - |
-|最小代理 | — |基线循环：模型+工具，无线束|
+|最小代理| — |基线循环：模型+工具，无线束|
 |沙箱+文件系统|代理无法读取 CSV 或运行 Python |隔离[backend](/oss/python/deepagents/backends) + 文件和执行工具 |
 |总结|长时间会话达到上下文限制 |自动历史压缩 |
 |技能 |域规则使系统提示变得臃肿|通过 [progressive disclosure](/oss/python/langchain/multi-agent/skills-sql-assistant) 按需获取专业知识 |
@@ -280,6 +280,8 @@ agent = create_agent(
 import csv
 import io
 
+from langchain.messages import AIMessage
+
 rows = [
     ["Date", "Product", "Units", "Revenue"],
     ["2025-08-01", "Widget A", 10, 250],
@@ -291,7 +293,7 @@ buf = io.StringIO()
 csv.writer(buf).writerows(rows)
 backend.upload_files([("/sales.csv", buf.getvalue().encode())])
 
-upload_stream = agent.stream_events(
+for chunk in agent.stream(
     {
         "messages": [
             {
@@ -303,12 +305,13 @@ upload_stream = agent.stream_events(
             }
         ]
     },
-    version="v3",
     config={"recursion_limit": 8},
-)
-for item in upload_stream.messages:
-    print(item.text)
-upload_stream.output
+    stream_mode="messages",
+    version="v2",
+):
+    token, metadata = chunk["data"]
+    if isinstance(token, AIMessage) and token.text:
+        print(token.text, end="", flush=True)
 ```
 
 > [!注意]
@@ -319,7 +322,7 @@ upload_stream.output
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 python analyze_sales.py
-```第一次运行时，LangSmith 会配置一个沙箱（这可能需要几秒钟）。该脚本上传 `sales.csv`，流式传输代理运行，并在助理消息到达时打印它们。您应该看到示例销售数据的分析：产品级收入、哪些小部件销量最高，以及简要趋势说明。确切的措辞因模型运行而异。
+```第一次运行时，LangSmith 会配置一个沙箱（这可能需要几秒钟）。该脚本上传 `sales.csv`，流式传输代理运行，并在助理消息到达时打印它们。您应该看到示例销售数据的分析：产品级收入、哪些小部件销量最高以及简要的趋势说明。确切的措辞因模型运行而异。
 
 在 [LangSmith](https://smith.langchain.com/?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch) 中打开运行，并观察代理在回复之前使用文件系统工具（如果在沙箱中运行 Python，则为 `read_file` 和 `execute`）。
 
@@ -434,7 +437,7 @@ agent = create_agent(
         SummarizationMiddleware(model=model, backend=backend),
     ],
 )
-```运行多轮会话以查看摘要的实际效果。初步分析后，提出引发更多文件读取或脚本运行的后续问题。在LangSmith中，在后续模型调用之前查找汇总步骤。 For more information, [Context engineering](/oss/python/langchain/context-engineering).
+```运行多轮会话以查看摘要的实际效果。初步分析后，提出引发更多文件读取或脚本运行的后续问题。在LangSmith中，在后续模型调用之前查找汇总步骤。欲了解更多信息，[Context engineering](/oss/python/langchain/context-engineering)。
 
 ## 添加技能
 
@@ -835,9 +838,9 @@ agent = create_agent(
         SubAgentMiddleware(backend=backend, subagents=[visualizer]),
     ],
 )
-```尝试使用诸如“分析 sales.csv，然后按产品创建收入条形图”之类的提示。 The main agent handles analysis and planning and delegates chart generation to the `visualizer` subagent via the `task` tool.
+```尝试使用诸如“分析 sales.csv，然后按产品创建收入条形图”之类的提示。主代理处理分析和规划，并通过`task`工具将图表生成委托给`visualizer`子代理。
 
-If you enabled tracing in [Setup](#setup), open the run in [LangSmith](https://smith.langchain.com/?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch). You should see a `task` call to `visualizer`, a separate sub-run with its own tool loop, and a short result returned to the supervisor.
+如果您在[Setup](#setup)中启用了跟踪，请在[LangSmith](https://smith.langchain.com/?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch)中打开运行。您应该看到对 `visualizer` 的 `task` 调用，一个具有自己的工具循环的单独子运行，以及返回给主管的简短结果。
 
 ## 你构建了什么
 
@@ -850,14 +853,14 @@ If you enabled tracing in [Setup](#setup), open the run in [LangSmith](https://s
 | [⟦T104⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) |领域知识按需加载 |
 | [⟦T105⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) + [⟦T106⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware) |并行可视化子代理 |
 
-This is the same foundation as [⟦T107⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent): assembled manually so you control exactly what's included.
+这与 [⟦T107⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 具有相同的基础：手动组装，因此您可以准确控制所包含的内容。
 
 可能性并不止于此：请参阅 [Prebuilt middleware](/oss/python/langchain/middleware/built-in) 了解可组合功能的完整列表，以及 [⟦T108⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 参考了解所有配置选项。
 
-To work with the pre-assembled version, see [Customize Deep Agents](/oss/python/deepagents/customization). For the full data analysis example using `create_deep_agent`, see [Data analysis](/oss/python/deepagents/data-analysis).
+要使用预组装版本，请参阅[Customize Deep Agents](/oss/python/deepagents/customization)。有关使用`create_deep_agent`的完整数据分析示例，请参阅[Data analysis](/oss/python/deepagents/data-analysis)。
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/deep-agent-from-scratch.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

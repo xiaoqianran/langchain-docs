@@ -97,7 +97,7 @@ sequenceDiagram
 >     --data '{}'
 > ```
 >
-> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/create) 和 [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/create) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/create-thread) 参考。
+> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/create) 和 [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/create) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/create-thread) 参考。
 >
 > 输出：
 >
@@ -133,7 +133,7 @@ sequenceDiagram
 > --header 'Content-Type: application/json'
 > ```
 >
-> 如需了解更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/copy) 和 [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/copy) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/copy-thread) 参考。
+> 如需了解更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/copy) 和 [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/copy) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/copy-thread) 参考。
 >
 > ### 预填充状态
 >
@@ -342,7 +342,7 @@ sequenceDiagram
 > --data '{"status": "idle", "limit": 1}'
 > ```
 >
-> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/search) 和 [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/search) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/search-threads) 参考。
+> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/search) 和 [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/search) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/search-threads) 参考。
 >
 > 输出：
 >
@@ -517,7 +517,7 @@ sequenceDiagram
 > }
 > ```
 >
-> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient#member-get-0) 和 [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient#member-get-0) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/get-thread) 参考。
+> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient#member-get-0) 和 [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/get) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/get-thread) 参考。
 >
 > ### 检查线程状态
 >
@@ -606,7 +606,7 @@ sequenceDiagram
 > }
 > ```
 >
-> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_state) 和 [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_state) SDK 文档，或 [REST API](/langsmith/agent-server-api/threads/get-thread-state) 参考。
+> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_state) 和 [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/getState) SDK 文档，或 [REST API](/langsmith/agent-server-api/threads/get-thread-state) 参考。
 >
 > 或者，要查看给定检查点处线程的状态，请传入检查点 ID。这对于检查执行历史记录中特定点的线程状态非常有用。
 >
@@ -701,7 +701,7 @@ sequenceDiagram
 > * 审核对话历史记录和状态更改。
 > * 重播或分析过去的交互。
 >
-> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_history) 和 [JS](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_history) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/get-thread-history) 参考。
+> 有关更多信息，请参阅 [Python](https://reference.langchain.com/python/langgraph-sdk/_async/threads/ThreadsClient/get_history) 和 [JS](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/ThreadsClient/getHistory) SDK 文档，或[REST API](/langsmith/agent-server-api/threads/get-thread-history) 参考。
 
 > [选项卡] 用户界面
 >

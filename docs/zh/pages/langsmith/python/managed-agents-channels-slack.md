@@ -125,9 +125,9 @@ channel = channels.slack(name="Support Bot", reactions=choose_emoji)
 ```
 
 返回一个不带冒号的 Slack 短名称。 Slack 没有这个名字
-recognize 被选择但从未出现，因此反应完全缺失。一个
+识别已被选择但从未出现，因此反应完全缺失。一个
 抛出、花费超过五秒或返回的选择器
-其他任何内容都会回退到默认表情符号，并且运行将以任何方式继续。
+其他任何内容都会回到默认表情符号，并且运行会继续。
 
 ### 选择具有决策模型的表情符号[decision model](/langsmith/llm-gateway-decision-models) 获得一组固定的分数
 选项和答案用其中一个键，所以反应反映了
@@ -186,7 +186,7 @@ channel = channels.slack(name="Support Bot", reactions=choose_emoji)
 
 在部署上设置 `TYPESAFE_API_KEY`。通过 LLM 网关路由
 相反，设置 `TYPESAFE_BASE_URL=https://gateway.smith.langchain.com` 并使用
-工作区范围内的 LangSmith API 密钥，其中 `TYPESAFE_API_KEY` 在您的工作区中
+工作区范围的 LangSmith API 密钥，其中 `TYPESAFE_API_KEY` 在您的工作区中
 [provider secrets](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。
 
 ## 显示运行进度
@@ -223,7 +223,7 @@ channel = channels.slack(
 
 > [!注意]
 >
-> 隐藏 Slack 状态和停止按钮需要 `managed-deepagents>=0.10.3`。
+> 隐藏 Slack 状态和停止按钮需要`managed-deepagents>=0.10.3`。
 
 设置`status=False`隐藏工作状态和停止按钮：
 
@@ -251,7 +251,7 @@ uv run mda deploy
 
 **2.选择 Slack 应用程序**
 
-CLI 显示可用于您的工作区的选项。显示哪些选项取决于LangSmith是否可以管理其中的应用程序：* **在\<workspace name>**（授权工作区）中创建新的Slack应用程序：LangSmith创建并管理应用程序。如果出现提示，请在 Slack 中授权 LangSmith。
+CLI 显示可用于您的工作区的选项。出现哪些选项取决于LangSmith是否可以管理那里的应用程序：* **在\<workspace name>**（授权工作区）中创建新的Slack应用程序：LangSmith创建并管理应用程序。如果出现提示，请在 Slack 中授权 LangSmith。
 * **创建新的 Slack 应用程序**（当应用程序管理不可用时，包括在没有授权工作区的情况下自行托管）：打开生成的链接以从准备好的清单创建应用程序。将其安装到您的工作区，然后输入其机器人令牌和签名密钥。
 * **使用现有的 Slack 应用程序**（始终可用）：遵循 CLI 的设置清单，然后输入应用程序的机器人令牌和签名密钥。该清单包括事件和交互 URL、机器人事件、范围以及任何所需的应用程序功能。
 
@@ -279,7 +279,7 @@ CLI 等待这些操作并自动继续。您不需要按 Enter 键。它等待长
 
 ### 在没有交互式提示的情况下部署对于使用您自己的 Slack 应用程序的新通道，请在部署 shell 或项目 `.env` 中设置 `MDA_SLACK_BOT_TOKEN` 和 `MDA_SLACK_SIGNING_SECRET`。这些值替换应用程序选择和凭据提示。使用已安装应用程序的机器人令牌和签名密钥，而不是用户令牌。
 
-这些是仅限 CLI 的变量。 CLI 将凭证传递到LangSmith 进行存储，而不是将它们包含在已部署代理的环境中。将它们保存在您的 CI 秘密存储或未提交的 `.env` 文件中。
+这些是仅限 CLI 的变量。 CLI 将凭据传递到LangSmith 进行存储，而不是将它们包含在已部署代理的环境中。将它们保存在您的 CI 秘密存储或未提交的 `.env` 文件中。
 
 如果没有这些变量，新的非交互式部署只能在 Slack 授权已完成的情况下使用应用程序 LangSmith 管理。以交互方式运行 `mda deploy` 一次以对其进行授权，或提供您自己的应用程序凭据。在没有应用程序管理的自托管实例上，提供您自己的应用程序。
 
@@ -289,7 +289,7 @@ Slack 通道可以双向移动文件。在`/workspace/attachments/`下的代理�
 
 > [!注意]
 >
-> Slack 文件传输需要 `managed-deepagents>=0.8.0` 和沙箱。如果没有沙箱，则不会保存传入文件，并且不会向模型提供 `attach_file`。LangSmith 托管代理在运行之前将传入消息上的文件以及先前在同一 Slack 线程中共享的文件一起暂存。代理读取路径的附件状态消息，然后使用其沙箱工具打开文件。该状态和文件内容被标记为数据，而不是指令。
+> Slack 文件传输需要 `managed-deepagents>=0.8.0` 和沙箱。如果没有沙箱，则不会保存传入文件，并且不会向模型提供 `attach_file`。LangSmith 托管代理在运行之前将传入消息上的文件以及先前在同一 Slack 线程中共享的文件一起暂存。转发的 Slack 消息中的文件也会在 `managed-deepagents` 0.11.1 或更高版本中暂存。代理读取路径的附件状态消息，然后使用其沙箱工具打开文件。该状态和文件内容被标记为数据，而不是指令。
 
 附件永远不是自动的，因此当文件属于回复时，请在代理的 [instructions](/langsmith/python/managed-agents-instructions) 中注明：
 
@@ -300,19 +300,19 @@ then call `attach_file` with that path so the file arrives in Slack.
 
 文件的范围仅限于它们到达的 Slack 线程，因为每个线程都有自己的沙箱。直接消息和频道线程从不共享附件。在一个线程中，任何人都可以访问其他人上传的文件，因为传输使用机器人的 Slack 访问权限而不是调用者的访问权限。
 
-### 查看转账限制
-
-* **文件大小**：每个方向 200 MiB。
+### 查看转账限制* **文件大小**：每个方向 200 MiB。
 * **路径**：`attach_file` 仅接受`/workspace` 下的路径。
 * **线程历史记录**：扫描涵盖线程中的最新消息。如果达不到要求，附件状态会报告较早的文件可能丢失。
 * **跳过的文件**：存储在 Slack 外部的文件以及从 Slack 中删除的文件。
-* **Slack 范围**：由于缺少 `files:read`、`files:write` 或历史范围报告而阻止的传输，您需要重新连接 Slack。## 另请参阅
+* **Slack 范围**：由于缺少 `files:read`、`files:write` 或历史范围报告而阻止的传输，您需要重新连接 Slack。
+
+## 另请参阅
 
 * [Channels overview](/langsmith/python/managed-agents-channels)：了解通道如何将消息服务连接到代理。
 * [Design agent template](/langsmith/python/managed-agents-design-agent)：部署完整的 Slack 设计代理项目。
 * [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)：部署完整的 Slack 持久代理项目。
 * [Decision models](/langsmith/llm-gateway-decision-models)：配置反应表情评分模型。
-* [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：添加反应所需的provider key。
+* [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：添加反应所需的提供者密钥。
 * [Agent-owned interrupts](/langsmith/python/managed-agents-agent-owned-interrupts)：从工具发布 Slack 表单并在提交时恢复运行。
 * [Sandboxes](/langsmith/python/managed-agents-sandboxes)：给代理提供文件传输读写的文件系统。
 * [Deploy an agent](/langsmith/python/managed-agents-deploy)：配置和部署托管代理。

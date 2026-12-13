@@ -10,14 +10,14 @@ Deep Agents 构建于 LangGraph 的流基础架构之上，为子代理流提供
 
 深度代理流可以实现什么：
 
-* [**Stream subagent progress**](#subagent-progress)—跟踪每个并行运行的子代理的执行情况。
-* [**Stream LLM tokens**](#llm-tokens)——来自主代理和每个子代理的流令牌。
+* [**Stream subagent progress**](#subagent-progress)—跟踪每个子代理并行运行时的执行情况。
+* [**Stream LLM tokens**](#llm-tokens)—来自主代理和每个子代理的流令牌。
 * [**Stream tool calls**](#tool-calls)—查看子代理执行中的工具调用和结果。
 * [**Stream custom updates**](#custom-updates)—从内部子代理节点发出用户定义的信号。
 
 ## 启用子图流
 
-Deep Agents 使用LangGraph 的子图流来处理子代理执行中的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
+Deep Agents 使用 LangGraph 的子图流来处理来自子代理执行的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -241,7 +241,9 @@ for chunk in agent.stream(
 当启用`subgraphs`时，每个流事件都包含一个**命名空间**，用于标识哪个代理生成了它。命名空间是代表代理层次结构的节点名称和任务 ID 的路径。|命名空间 |来源 |
 | - | - |
 | `()`（空）|主代理|
-| `("tools:abc123",)` |由主代理的 `task` 工具调用 `abc123` 生成的子代理 |
+| `("tools:<task_id>",)` |由主代理的 `task` 工具启动的子代理。 `<task_id>` 是运行该工具的`tools` 节点任务的 ID，而不是工具调用 ID。 |
+
+要查找启动子代理的 `task` 工具调用，请从子代理的 `messages` 块的元数据中读取 `lc_subagent_tool_call_id`。需要`deepagents>=0.7.33`。
 
 在每个更新块中，字典键是[graph node names](#inspect-graph-nodes)，例如`tools`和模型节点（`model`）。
 
@@ -261,11 +263,11 @@ for chunk in agent.stream(
         )
 
         if is_subagent:
-            # Extract the tool call ID from the namespace
-            tool_call_id = next(
+            # The ID of the tools node task, not the task tool call ID
+            task_id = next(
                 s.split(":")[1] for s in chunk["ns"] if s.startswith("tools:")
             )
-            print(f"Subagent {tool_call_id}: {chunk['data']}")
+            print(f"Subagent {task_id}: {chunk['data']}")
         else:
             print(f"Main agent: {chunk['data']}")
 ```
@@ -275,8 +277,6 @@ for chunk in agent.stream(
 `create_deep_agent` 返回编译后的 LangGraph 图。
 
 使用`stream_mode="updates"`，每个块都由节点名称作为键控，因此您需要这些名称来过滤或渲染进度。
-
-当您不需要原始更新密钥时，首选[event streaming](/oss/python/deepagents/event-streaming)。
 
 列出代理配置的节点：
 
@@ -295,9 +295,7 @@ print(list(agent.get_graph().nodes))
 
 对于根据这些相同键进行过滤的LangChain代理进度流，请参阅[Agent progress](/oss/python/langchain/streaming#agent-progress)。
 
-## 子代理进度
-
-使用 `stream_mode="updates"` 跟踪每个步骤完成时的子代理进度。这对于显示哪些子代理处于活动状态以及它们已完成哪些工作非常有用。
+## 子代理进度使用 `stream_mode="updates"` 跟踪每个步骤完成时的子代理进度。这对于显示哪些子代理处于活动状态以及它们已完成哪些工作非常有用。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -636,19 +634,26 @@ for chunk in agent.stream(
 ```
 
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+[main agent] step: PatchToolCallsMiddleware.before_agent
 [main agent] step: model
-  [tools:call_abc123] step: model
-  [tools:call_abc123] step: tools
-  [tools:call_abc123] step: model
+  [tools:<task_id>] step: PatchToolCallsMiddleware.before_agent
+  [tools:<task_id>] step: model
+  [tools:<task_id>] step: tools
+  [tools:<task_id>] step: model
 
 Subagent complete: task
   Result: ## AI Safety Report...
 [main agent] step: model
+[main agent] step: _ParentNotifierMiddleware.after_agent
 ```
 
-## LLM 代币使用 `stream_mode="messages"` 从主代理和子代理流式传输各个令牌。每个消息事件都包含标识源代理的元数据。
+## LLM 代币
+
+使用 `stream_mode="messages"` 从主代理和子代理流式传输各个令牌。每个消息事件都包含标识源代理的元数据。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.messages import AIMessage
+
 current_source = ""
 
 for chunk in agent.stream(
@@ -669,15 +674,15 @@ for chunk in agent.stream(
             if subagent_ns != current_source:
                 print(f"\n\n--- [subagent: {subagent_ns}] ---")
                 current_source = subagent_ns
-            if token.content:
-                print(token.content, end="", flush=True)
+            if isinstance(token, AIMessage) and token.text:
+                print(token.text, end="", flush=True)
         else:
             # Token from the main agent
             if "main" != current_source:
                 print("\n\n--- [main agent] ---")
                 current_source = "main"
-            if token.content:
-                print(token.content, end="", flush=True)
+            if isinstance(token, AIMessage) and token.text:
+                print(token.text, end="", flush=True)
 
 print()
 ```
@@ -728,7 +733,7 @@ print()
 
 ## 自定义更新
 
-在子代理工具中使用 [⟦T52⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer) 来发出自定义进度事件：
+在子代理工具中使用 [⟦T57⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer) 来发出自定义进度事件：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import time
@@ -1200,9 +1205,9 @@ for chunk in agent.stream(
 ```
 
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-[tools:call_abc123] {'status': 'starting', 'topic': 'customer satisfaction trends', 'progress': 0}
-[tools:call_abc123] {'status': 'analyzing', 'progress': 50}
-[tools:call_abc123] {'status': 'complete', 'progress': 100}
+[tools:<task_id>] {'status': 'starting', 'topic': 'customer satisfaction trends', 'progress': 0}
+[tools:<task_id>] {'status': 'analyzing', 'progress': 50}
+[tools:<task_id>] {'status': 'complete', 'progress': 100}
 ```
 
 ## 多种流模式
@@ -1330,29 +1335,30 @@ for sub_id, sub in active_subagents.items():
 
 ### 处理人机交互中断
 
-配置 [⟦T53⟧](/oss/python/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：
+配置 [⟦T58⟧](/oss/python/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_core.utils.uuid import uuid7
 
 config = {"configurable": {"thread_id": str(uuid7())}}
 
-for mode, data in agent.stream(
+for chunk in agent.stream(
     {"messages": [{"role": "user", "content": "Delete temp.txt"}]},
     stream_mode=["messages", "updates"],
+    version="v2",
     config=config,
 ):
-    if mode == "updates" and isinstance(data, dict):
-        if "__interrupt__" in data:  # [!code highlight]
-            for interrupt_obj in data["__interrupt__"]:
+    if chunk["type"] == "updates" and isinstance(chunk["data"], dict):
+        if "__interrupt__" in chunk["data"]:  # [!code highlight]
+            for interrupt_obj in chunk["data"]["__interrupt__"]:
                 print(f"Approval needed: {interrupt_obj.value}")
-```
-
-有关完整的流恢复循环模式，请参阅[Human-in-the-loop: Handle interrupts with streaming](/oss/python/deepagents/human-in-the-loop#handle-interrupts-with-streaming)。
+```有关完整的流恢复循环模式，请参阅[Human-in-the-loop: Handle interrupts with streaming](/oss/python/deepagents/human-in-the-loop#handle-interrupts-with-streaming)。
 
 ## 流块形状
 
-对于 `subgraphs=True`，块的形状取决于您是否传递一种或多种流模式：| `stream_mode` |块状 |
+对于 `subgraphs=True`，块形状取决于您是否传递一种或多种流模式：
+
+| `stream_mode` |块状 |
 | - | - |
 |单模式（例如`"updates"`）| `(namespace, data)` |
 |多种模式（例如`["messages", "updates"]`）| `(namespace, mode, data)` |
@@ -1384,14 +1390,14 @@ for namespace, mode, data in agent.stream(
 >
 > 为此示例打开公共 LangSmith 运行。
 
-LangGraph 1.1 及更高版本还支持统一的 `version="v2"` `StreamPart` dict 格式。参见[Stream output format (v2)](/oss/python/langgraph/streaming#stream-output-format-v2)。本页中的Deep Agents示例使用元组格式，与LangGraph当前依赖的LangGraph版本相匹配。
+LangGraph 1.1 及更高版本还支持统一的 `StreamPart` dict 格式：传递 `version="v2"`，如本页示例所示。参见[Stream output format (v2)](/oss/python/langgraph/streaming#stream-output-format-v2)。
 
 ## 相关
 
-* [Human-in-the-loop](/oss/python/deepagents/human-in-the-loop)—为敏感工具操作配置审批工作流程
-* [Subagents](/oss/python/deepagents/subagents)—通过 Deep Agents 配置和使用子代理
-* [Frontend streaming](/oss/python/deepagents/frontend/overview)—使用 [⟦T70⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
-* [LangChain Event Streaming](/oss/python/langchain/event-streaming)—使用 LangChain 代理的一般流概念
+* [Human-in-the-loop](/oss/python/deepagents/human-in-the-loop)：为敏感工具操作配置审批工作流程
+* [Subagents](/oss/python/deepagents/subagents)：通过 Deep Agents 配置和使用子代理
+* [Frontend streaming](/oss/python/deepagents/frontend/overview)：使用 [⟦T75⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
+* [LangChain streaming](/oss/python/langchain/streaming)：使用 LangChain 代理的一般流媒体概念
 
 ***
 

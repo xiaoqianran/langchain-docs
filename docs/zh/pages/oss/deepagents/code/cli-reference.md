@@ -70,7 +70,7 @@ dcode --clear-default-model
 
 Deep Agents 代码将每个 `provider:model` 的选择保存在 `~/.deepagents/config.toml` 中以供将来的会话使用。运行 `/effort clear` 以删除当前模型保存的首选项和会话覆盖。配置的模型参数仍然可以提供工作量值。
 
-您可以在代理工作时打开 `/effort` 或单击页脚的工作量标签。选择会等待当前任务完成；它不会更改已经正在进行的模型请求。如果模型在应用选择之前发生更改，请重新打开新模型的选取器。For Anthropic models with `thinking.type` set to `between_tools`, the available levels are the model-supported subset of `low`, `medium`, and `high`.
+您可以在代理工作时打开 `/effort` 或单击页脚的工作量标签。选择会等待当前任务完成；它不会更改已经正在进行的模型请求。如果模型在应用选择之前发生更改，请重新打开新模型的选取器。对于 `thinking.type` 设置为 `between_tools` 的 Anthropic 型号，可用级别是`low`、`medium` 和 `high` 模型支持的子集。
 
 ### 选择一个汇总模型
 
@@ -81,7 +81,7 @@ Deep Agents 代码将每个 `provider:model` 的选择保存在 `~/.deepagents/c
 dcode --summarization-model openai:gpt-5.6-sol
 ```
 
-In an interactive session, run `/offload model` to open the model picker, pass a model spec to switch directly, or pass `clear` to reuse the main agent model:
+在交互式会话中，运行 `/offload model` 打开模型选择器，传递模型规范以直接切换，或传递 `clear` 重用主代理模型：
 
 ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 /offload model
@@ -286,7 +286,7 @@ dcode --allow-fs-tools ls,read_file tools list
 dcode --allow-fs-tools ls,read_file tools list --json
 ```
 
-## 诊断和审核会话dcode 公开只读斜线命令，用于检查会话加载和花费的内容：`/tools` 列出活动工具集，`/extensions` 列出加载的 Python 扩展注册，`/context-doctor` 审核会话开始之前注入的上下文，`/cost` 报告线程的估计花费。使用它们来确认工具塑造标志已生效或找到意外上下文增长的来源。
+## 诊断和审核会话dcode 公开了只读斜线命令，用于检查会话加载和花费的内容：`/tools` 列出活动工具集，`/extensions` 列出加载的 Python 扩展注册，`/context-doctor` 审核会话开始前注入的上下文，`/cost` 报告线程的估计花费。使用它们来确认工具塑造标志已生效或找到意外上下文增长的来源。
 
 ### 列出加载的 Python 扩展
 
@@ -376,10 +376,10 @@ By type since this thread was loaded:
 - Subagents: $0.16
 
 By model since this thread was loaded:
-- anthropic:claude-sonnet-4-5: $1.03
-```
+- anthropic:claude-sonnet-5-5: $1.03
+```总数包括来自助理、子代理、卸载、自动分类和评分标准的模型调用。当您恢复或切换线程时它仍然存在。估算使用[genai-prices](https://github.com/pydantic/genai-prices)目录，没有定价的请求不包括在总数中。当某些请求无法定价时，状态栏会在成本旁边显示警告标记。
 
-总数包括来自助手、子代理、卸载、自动分类和评分标准的模型调用。当您恢复或切换线程时它仍然存在。估计使用[genai-prices](https://github.com/pydantic/genai-prices)目录；不包括未定价的请求。使用`/tokens`作为估计背后的令牌计数。对于未覆盖的型号，[add a custom pricing override](/oss/deepagents/code/configuration#custom-pricing-overrides)。
+使用`/tokens`作为估计背后的令牌计数。对于未覆盖的型号，[add a custom pricing override](/oss/deepagents/code/configuration#custom-pricing-overrides)。
 
 ### 问一个附带问题
 
@@ -397,9 +397,7 @@ dcode --startup-cmd "git diff --stat" -m "Summarize these changes"
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 git diff | dcode -n "Review these changes"
-```
-
-`--startup-cmd` 的非零退出和超时会发出警告，但不会中止会话。非交互模式对启动命令应用 60 秒的超时。
+````--startup-cmd` 的非零退出和超时会发出警告，但不会中止会话。非交互模式对启动命令应用 60 秒的超时。
 
 ## 远程沙箱
 
@@ -410,11 +408,13 @@ dcode --sandbox langsmith
 dcode --sandbox runloop --sandbox-id dbx_abc123
 dcode --sandbox modal --sandbox-setup ./setup.sh
 dcode --sandbox
-```> [!注意]
+```
+
+> [!注意]
 >
 > 由于 `--sandbox` 接受可选值，因此请在命令行上保留裸形式**最后**。否则，以下参数（例如，`dcode --sandbox agents`）将被用作标志的值。
 
-使用 `dcode --install` 安装沙盒附加功能（例如 `dcode --install daytona` 或 `dcode --install all-sandboxes`）。有关提供程序设置、工作目录和第三方提供程序，请参阅[Remote sandboxes](/oss/deepagents/code/remote-sandboxes)。
+使用 `dcode --install` 安装沙盒附加功能（例如 `dcode --install daytona` 或 `dcode --install all-sandboxes`）。请参阅 [Remote sandboxes](/oss/deepagents/code/remote-sandboxes) 了解提供程序设置、工作目录和第三方提供程序。
 
 ## MCP 标志
 
@@ -424,9 +424,7 @@ dcode --sandbox
 | - | - |
 | `--mcp-config PATH` |添加显式配置作为最高优先级源（合并在自动发现的配置之上）|
 | `--no-mcp` |完全禁用 MCP |
-| `--trust-project-mcp` |信任项目级服务器，而不提示当前运行。被用户策略拒绝的服务器仍处于禁用状态。 |
-
-`--mcp-config` 和 `--no-mcp` 是互斥的。在非交互模式下，除非通过 `--trust-project-mcp`，否则将静默跳过没有匹配保存或环境批准的项目服务器：
+| `--trust-project-mcp` |信任项目级服务器，而不提示当前运行。被用户策略拒绝的服务器仍处于禁用状态。 |`--mcp-config` 和 `--no-mcp` 是互斥的。在非交互模式下，除非通过 `--trust-project-mcp`，否则将静默跳过没有匹配保存或环境批准的项目服务器：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 dcode --trust-project-mcp
@@ -435,7 +433,9 @@ dcode -n "run tests" --trust-project-mcp
 
 对标记为 `auth: "oauth"` 和 `dcode mcp login <server>` 的 MCP 服务器运行 OAuth 登录。运行不带服务器名称的`dcode mcp login`，列出已配置的需要登录的 OAuth 服务器。参见[MCP tools](/oss/deepagents/code/mcp-tools)。
 
-## 命令行选项|选项|描述 |
+## 命令行选项
+
+|选项 |描述 |
 | - | - |
 | `-a`、`--agent NAME` |使用具有独立内存的命名代理。覆盖 `config.toml` 中的 `[agents].recent` 和 `[agents].default`。默认值：`agent`（如果设置了`[agents].recent`，则为最近使用的代理）|
 | `-M`、`--model MODEL` |使用特定型号（`provider:model`）|
@@ -444,31 +444,31 @@ dcode -n "run tests" --trust-project-mcp
 | `--max-retries N` |发生瞬态模型错误后覆盖重试。默认：`5`；设置为 `0` 以禁用重试 |
 | `--default-model [MODEL]` |设置[default model](/oss/deepagents/code/providers#set-a-default-model)（省略`MODEL`查看当前默认值）|
 | `--clear-default-model` |清除[default model](/oss/deepagents/code/providers#set-a-default-model) |
-| `-r`、`--resume [ID]` |恢复会话：`-r` 对于最近的会话，`-r <ID>` 对于特定线程 |
-| `-m`、`--message TEXT` |会话开始时自动提交的初始提示（交互模式） |
-| `--skill NAME` |在启动时调用技能 || `--startup-cmd CMD` |在启动时、第一个提示符之前运行的 Shell 命令。输出呈现在文字记录中供您参考，但**不**添加到代理的消息历史记录中。要将命令输出传递给代理，请通过标准输入将其输入（例如，`git diff \| dcode -n "Review these changes"`）。非零退出和超时会发出警告但不会中止；非交互模式应用 60 秒超时。 |
+| `-r`、`--resume [ID]` |恢复会话：`-r` 对于最近的会话，`-r <ID>` 对于特定线程 || `-m`、`--message TEXT` |会话开始时自动提交的初始提示（交互模式） |
+| `--skill NAME` |在启动时调用技能 |
+| `--startup-cmd CMD` |在启动时、第一个提示符之前运行的 Shell 命令。输出呈现在文字记录中供您参考，但**不**添加到代理的消息历史记录中。要将命令输出传递给代理，请通过标准输入将其输入（例如，`git diff \| dcode -n "Review these changes"`）。非零退出和超时会发出警告但不会中止；非交互模式应用 60 秒超时。 |
 | `--rubric TEXT\|@PATH` |评分细则的接受标准。接受文字文本或 `@path` 来读取文件。需要 `-n` 或管道标准输入 |
 | `--rubric-model MODEL` |对评分者使用的评分标准进行建模。默认为主代理模型。需要 `-n` 或管​​道标准输入 |
 | `--rubric-max-iterations N` |在停止之前，评分者会根据评分标准进行迭代。需要 `-n` 或管道标准输入 |
 | `-n`、`--non-interactive TEXT` |以非交互方式运行单个任务并退出。除非设置了 `--shell-allow-list`，否则 Shell 将被禁用 |
-| `--recursion-limit N` |设置LangGraph图步骤预算（每轮最大节点调用）。未设置时，LangSmith代理服务器默认值适用 |
-| `--max-turns N` | Cap Agentic 转入非交互模式。超出时以代码 124 退出。需要 `-n` 或管道标准输入。请参阅[Non-interactive mode and piping](#non-interactive-mode-and-piping) || `--timeout SECONDS` |非交互模式的硬挂钟超时。超出时以代码 124 退出。需要 `-n` 或管​​道标准输入。请参阅[Non-interactive mode and piping](#non-interactive-mode-and-piping) |
+| `--recursion-limit N` |设置LangGraph图步骤预算（每轮最大节点调用）。未设置时，LangSmith代理服务器默认值适用 || `--max-turns N` | Cap Agentic 转入非交互模式。超出时以代码 124 退出。需要 `-n` 或管道标准输入。请参阅[Non-interactive mode and piping](#non-interactive-mode-and-piping) |
+| `--timeout SECONDS` |非交互模式的硬挂钟超时。超出时以代码 124 退出。需要 `-n` 或管​​道标准输入。请参阅[Non-interactive mode and piping](#non-interactive-mode-and-piping) |
 | `-q`、`--quiet` |管道的干净输出 - 只有代理的响应才会发送到标准输出。需要 `-n` 或管道标准输入 |
 | `--no-stream` |缓冲完整响应并立即写入标准输出而不是流式传输。需要 `-n` 或管道标准输入 |
 | `--show-reasoning` |在交互式脚本中或非交互式模式下的 stderr 上显示提供者可见的推理。在交互式会话中默认打开，在非交互式模式下默认关闭；覆盖环境和配置首选项 |
 | `--stdin` |显式从 stdin 读取输入而不是自动检测。当 stdin 不可用或者是 TTY 时明显出现错误 |
 | `-y`、`--auto-approve` |启用分类器支持的[Auto](/oss/deepagents/code/approval-modes)模式。需要交互式本地会话；在交互式会话期间使用 `Shift+Tab` 进行切换 |
-| `--auto-classifier-model MODEL` | [Auto classifier](/oss/deepagents/code/approval-modes#select-a-classifier-model) 用于检查门控工具调用的模型（`provider:model` 格式）。覆盖 `config.toml` 中的 `DEEPAGENTS_CODE_AUTO_CLASSIFIER_MODEL` 和 `[models].auto_classifier`。仅限交互式 TUI 会话 |
-| `--yolo` |一次性本地风险确认后，无需审查即可运行门控操作。仅交互模式 || `-S`、`--shell-allow-list LIST` |用于自动批准的以逗号分隔的 shell 命令，`'recommended'` 用于安全默认值，或 `'all'` 用于允许任何命令。适用于`-n`和交互模式 |
+| `--auto-classifier-model MODEL` | [Auto classifier](/oss/deepagents/code/approval-modes#select-a-classifier-model) 用于检查门控工具调用的模型（`provider:model` 格式）。覆盖 `config.toml` 中的 `DEEPAGENTS_CODE_AUTO_CLASSIFIER_MODEL` 和 `[models].auto_classifier`。仅限交互式 TUI 会话 || `--yolo` |一次性本地风险确认后，无需审查即可运行门控操作。仅交互模式 |
+| `-S`、`--shell-allow-list LIST` |用于自动批准的以逗号分隔的 shell 命令，`'recommended'` 用于安全默认值，或 `'all'` 用于允许任何命令。适用于`-n`和交互模式 |
 | `--allow-fs-tools LIST` |要公开的文件系统工具。默认为`all`。请参阅[Restrict filesystem tools](#restrict-filesystem-tools) |
 | `--json` |从支持的管理子命令发出机器可读的 JSON，包括 `tools`、`agents`、`threads`、`skills` 和 `update`。输出包络：`{"schema_version": 1, "command": "...", "data": ...}` |
 | `--sandbox TYPE` |用于代码执行的远程沙箱：`none`（默认）、`langsmith`、`agentcore`、`daytona`、`modal`、`runloop`、`vercel`和第三方提供商。包含LangSmith；其他内置功能需要额外的东西。传递 `--sandbox`，但没有值可以从配置中使用`[sandboxes].default` |
 | `--sandbox-id ID` |重用现有沙箱（跳过创建和清理）|
 | `--sandbox-snapshot-name NAME` |要使用或创建的沙箱快照名称（`langsmith`、`daytona`、`runloop`以及宣传快照支持的提供商）|
 | `--sandbox-setup PATH` |创建后在沙箱中运行的设置脚本的路径 |
-| `--mcp-config PATH` |添加显式 MCP 配置作为最高优先级源（与自动发现的配置合并）|
-| `--no-tracing` |禁用此会话的 LangSmith 代理跟踪。请参阅[Trace with LangSmith](/oss/deepagents/code/quickstart#trace-with-langsmith) |
-| `--no-mcp` |禁用所有 MCP 工具加载 || `--trust-project-mcp` |信任项目级 MCP 服务器，而不提示当前运行。明确否认仍然适用。 |
+| `--mcp-config PATH` |添加显式 MCP 配置作为最高优先级源（与自动发现的配置合并）|| `--no-tracing` |禁用此会话的 LangSmith 代理跟踪。请参阅[Trace with LangSmith](/oss/deepagents/code/quickstart#trace-with-langsmith) |
+| `--no-mcp` |禁用所有 MCP 工具加载 |
+| `--trust-project-mcp` |信任项目级 MCP 服务器，而不提示当前运行。明确否认仍然适用。 |
 | `-e`、`--extension PATH` |为此运行加载 Python 扩展文件或目录。重复添加多个路径。需要 `DEEPAGENTS_CODE_EXPERIMENTAL=1` 并启用扩展发现 (`[extensions].enabled` / `DEEPAGENTS_CODE_EXTENSIONS`)。请参阅[Python extensions](/oss/deepagents/code/extensions) |
 | `--trust-project-extensions` |此次运行信任项目级 `.deepagents/extensions/` Python 扩展。需要`DEEPAGENTS_CODE_EXPERIMENTAL=1`。请参阅[Python extensions](/oss/deepagents/code/extensions#trust-project-extensions) |
 | `--interpreter` |当在配置中禁用 JS 解释器 (`js_eval`) 中间件时，在主代理上启用它。 `js_eval` 默认启用。 |
@@ -554,7 +554,7 @@ dcode completion bash --prog dcode --prog myalias > ~/.myalias-completion.bash
 echo 'source ~/.myalias-completion.bash' >> ~/.bashrc
 ```
 
-## CLI 命令|命令|描述 |
+## CLI 命令|命令 |描述 |
 | - | - |
 | `dcode help` |显示帮助 |
 | `dcode tools list [--json]` |列出已配置代理可用的工具。将顶级工具整形标志，例如 `--allow-fs-tools`、`--no-mcp`、`--mcp-config` 和 `--trust-project-mcp` 放置在 `tools list` 之前 |

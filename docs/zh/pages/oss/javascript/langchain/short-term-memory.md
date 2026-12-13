@@ -14,7 +14,7 @@
 
 对话历史是短期记忆最常见的形式。长时间的对话对当今的法学硕士提出了挑战；完整的历史记录可能不适合法学硕士的上下文窗口，从而导致上下文丢失或错误。
 
-即使您的模型支持完整的上下文长度，大多数法学硕士在长上下文中仍然表现不佳。他们会被陈旧或偏离主题的内容“分散注意力”，同时还要承受响应时间较慢和成本较高的问题。聊天模型使用[messages](/oss/javascript/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，从而导致消息列表随着时间的推移而变长。由于上下文窗口有限，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
+即使您的模型支持完整的上下文长度，大多数法学硕士在长上下文中仍然表现不佳。他们会被陈旧或偏离主题的内容“分散注意力”，同时还要承受响应时间较慢和成本较高的问题。聊天模型使用[messages](/oss/javascript/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，导致消息列表随着时间的推移而变长。由于上下文窗口是有限的，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
 
 > [!提示]
 >
@@ -400,7 +400,7 @@ const agent = createAgent({
 
 您可以从图形状态中删除消息以管理消息历史记录。当您想要删除特定消息或清除整个消息历史记录时，这非常有用。
 
-要从图状态中删除消息，您可以使用`RemoveMessage`。为了使 `RemoveMessage` 工作，您需要使用带有 [⟦T30⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/messagesStateReducer) [reducer](/oss/javascript/langgraph/graph-api#reducers) 的状态密钥，如 `MessagesValue`。
+要从图状态中删除消息，可以使用`RemoveMessage`。为了使 `RemoveMessage` 工作，您需要使用带有 [⟦T30⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/messagesStateReducer) [reducer](/oss/javascript/langgraph/graph-api#reducers) 的状态密钥，如 `MessagesValue`。
 
 要删除特定消息：
 
@@ -458,36 +458,36 @@ const agent = createAgent({
 
 const config = { configurable: { thread_id: "1" } };
 
-const streamA = await agent.streamEvents(
+const streamA = await agent.stream(
   { messages: [{ role: "user", content: "hi! I'm bob" }] },
-  { ...config, version: "v3" }
+  { ...config, streamMode: "values" }
 );
-for await (const snapshot of streamA.values) {
-  const messageDetails = snapshot.messages.map((message) => [
+for await (const event of streamA) {
+  const messageDetails = event.messages.map((message) => [
     message.getType(),
     message.content,
   ]);
   console.log(messageDetails);
 }
 
-const streamB = await agent.streamEvents(
+const streamB = await agent.stream(
   { messages: [{ role: "user", content: "write a short poem about cats" }] },
-  { ...config, version: "v3" }
+  { ...config, streamMode: "values" }
 );
-for await (const snapshot of streamB.values) {
-  const messageDetails = snapshot.messages.map((message) => [
+for await (const event of streamB) {
+  const messageDetails = event.messages.map((message) => [
     message.getType(),
     message.content,
   ]);
   console.log(messageDetails);
 }
 
-const streamC = await agent.streamEvents(
+const streamC = await agent.stream(
   { messages: [{ role: "user", content: "what's my name?" }] },
-  { ...config, version: "v3" }
+  { ...config, streamMode: "values" }
 );
-for await (const snapshot of streamC.values) {
-  const messageDetails = snapshot.messages.map((message) => [
+for await (const event of streamC) {
+  const messageDetails = event.messages.map((message) => [
     message.getType(),
     message.content,
   ]);

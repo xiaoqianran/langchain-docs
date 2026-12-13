@@ -22,18 +22,19 @@
 
 ## 核心概念
 
-加入/重新加入模式涉及三个关键机制：
+加入/重新加入模式使用以下选项和方法：
 
 |方法/选项|目的|
 | - | - |
 | `threadId` |将流绑定到您想要观察的LangGraph线程 |
 | `onThreadId` |保留新创建的线程 ID，以便重新挂载可以重新连接 |
 | `stream.disconnect()` |离开流客户端，而代理继续在服务器端运行 |
-|使用相同的`threadId`重新安装 |重新附加到该线程的正在进行的工作 |> [!注意]
+| `stream.hydrate()` |再次读取该线程并加入其正在运行的运行 |
+|使用相同的`threadId`重新安装|导航或页面重新加载后重新附加到正在进行的工作 |> [!注意]
 >
-> **加入/重新加入使用 `stream.disconnect()`，而不是 `stream.stop()`。** 默认情况下，`stream.stop()` **取消活动运行**：它断开客户端连接*并*取消服务器上的运行。对于加入/重新加入，请致电 `stream.disconnect()`（`stop({ cancel: false })` 的别名），以便客服人员在您离开时继续处理。
+> **加入/重新加入使用 `stream.disconnect()`，而不是 `stream.stop()`。** 默认情况下，`stream.stop()` **取消活动运行**：它会断开客户端连接*并*取消服务器上的运行。对于加入/重新加入，请致电 `stream.disconnect()`（`stop({ cancel: false })` 的别名），以便客服人员在您离开时继续处理。
 >
-> 要从应用程序代码中显式取消执行，请使用 `stream.stop()` 或 [⟦T18⟧](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/RunsClient/cancel)。
+> 要从应用程序代码中显式取消执行，请使用 `stream.stop()` 或 [⟦T16⟧](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/RunsClient/cancel)。
 
 ## 设置`useStream`
 
@@ -45,13 +46,12 @@
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { useCallback, useState } from "react";
 
 function Chat() {
   const [connected, setConnected] = useState(true);
-  const [mountKey, setMountKey] = useState(0);
   const [threadId, setThreadId] = useState<string | null>(
     () => sessionStorage.getItem("activeThreadId"),
   );
@@ -71,13 +71,13 @@ function Chat() {
     setConnected(false);
   }, [stream]);
 
-  const rejoin = useCallback(() => {
-    setMountKey((key) => key + 1);
+  const rejoin = useCallback(async () => {
+    await stream.hydrate();
     setConnected(true);
-  }, []);
+  }, [stream]);
 
   return (
-    <div key={mountKey}>
+    <div>
       <ConnectionStatus connected={connected} />
       <MessageList messages={stream.messages} />
       <ChatControls
@@ -89,137 +89,6 @@ function Chat() {
       />
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { ref } from "vue";
-
-const connected = ref(true);
-const mountKey = ref(0);
-const threadId = ref<string | null>(sessionStorage.getItem("activeThreadId"));
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "join_rejoin",
-  threadId,
-  onThreadId(id) {
-    threadId.value = id;
-    if (id) sessionStorage.setItem("activeThreadId", id);
-  },
-});
-
-function disconnect() {
-  void stream.disconnect();
-  connected.value = false;
-}
-
-function rejoin() {
-  mountKey.value += 1;
-  connected.value = true;
-}
-</script>
-
-<template>
-  <div :key="mountKey">
-    <ConnectionStatus :connected="connected" />
-    <MessageList :messages="stream.messages" />
-    <ChatControls
-      :stream="stream"
-      :threadId="threadId"
-      :connected="connected"
-      @disconnect="disconnect"
-      @rejoin="rejoin"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  let connected = $state(true);
-  let mountKey = $state(0);
-  let threadId = $state<string | null>(sessionStorage.getItem("activeThreadId"));
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "join_rejoin",
-    threadId: () => threadId,
-    onThreadId(id) {
-      threadId = id;
-      if (id) sessionStorage.setItem("activeThreadId", id);
-    },
-  });
-
-  function disconnect() {
-    void stream.disconnect();
-    connected = false;
-  }
-
-  function rejoin() {
-    mountKey += 1;
-    connected = true;
-  }
-</script>
-
-<div key={mountKey}>
-  <ConnectionStatus {connected} />
-  <MessageList messages={stream.messages} />
-  <ChatControls
-    {threadId}
-    {connected}
-    onDisconnect={disconnect}
-    onRejoin={rejoin}
-  />
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, signal } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <connection-status [connected]="connected()" />
-    <message-list [messages]="stream.messages()" />
-    <chat-controls
-      [stream]="stream"
-      [threadId]="threadId()"
-      [connected]="connected()"
-      (disconnect)="disconnect()"
-      (rejoin)="rejoin()"
-    />
-  `,
-})
-export class ChatComponent {
-  threadId = signal<string | null>(sessionStorage.getItem("activeThreadId"));
-  connected = signal(true);
-  mountKey = signal(0);
-
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "join_rejoin",
-    threadId: this.threadId,
-    onThreadId: (id) => {
-      this.threadId.set(id);
-      if (id) sessionStorage.setItem("activeThreadId", id);
-    },
-  });
-
-  disconnect() {
-    void this.stream.disconnect();
-    this.connected.set(false);
-  }
-
-  rejoin() {
-    this.mountKey.update((key) => key + 1);
-    this.connected.set(true);
-  }
 }
 ```
 
@@ -241,24 +110,25 @@ await stream.disconnect();
 // equivalent to: await stream.stop({ cancel: false })
 ```
 
-不要在这里使用`stream.stop()`——默认情况下它会取消服务器上的运行。
+不要在这里使用`stream.stop()`。默认情况下，它会取消服务器上的运行。
 
-拨打`disconnect()`后：* `stream.isLoading` 变为 `false`
+调用`disconnect()`后：* `stream.isLoading` 变为 `false`
 * 你自己的`connected`标志也应该变成`false`
-* 消息列表保留直到断开点为止收到的所有消息
+* 已显示的消息会保留，但回复中途被切断并消失
 * 代理继续在服务器上运行
-* 在您重新加入之前不会收到新消息
+* 在您重新加入之前不会有新的代币流
 
 ## 重新加入流
 
-使用保存的线程 ID 重新挂载流使用者以重新连接。在 React 中，
-演示碰撞了 `mountKey`；在其他框架中，使用等效的 remount 或
-条件渲染模式：
+调用`stream.hydrate()`再次读取线程并加入其正在运行的run：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-setMountKey((key) => key + 1);
+await stream.hydrate();
 setConnected(true);
 ```
+
+使用保存的线程 ID 挂载的组件，例如在导航后
+或者页面重新加载，以同样的方式加入正在运行的运行。
 
 重新加入后：
 
@@ -268,7 +138,7 @@ setConnected(true);
 * 如果代理仍在运行，则`stream.isLoading`变为`true`；如果有
   已经完成，您立即收到最终状态
 
-## 最佳实践* **使用 `disconnect()` 加入/重新加入，`stop()` 取消**：导航离开或后台应用程序应调用 `stream.disconnect()`。面向用户的“停止”或“取消”按钮应调用`stream.stop()`（或[⟦T38⟧](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/RunsClient/cancel)）。
+## 最佳实践* **使用 `disconnect()` 加入/重新加入，`stop()` 取消**：导航离开或后台应用程序应调用 `stream.disconnect()`。面向用户的“停止”或“取消”按钮应调用`stream.stop()`（或[⟦T36⟧](https://reference.langchain.com/javascript/langchain-langgraph-sdk/client/RunsClient/cancel)）。
 * **始终保存线程ID**：没有它，重新加入是不可能的。使用组件状态和持久存储来实现弹性。
 * **显示清晰的连接状态**：用户应该始终知道他们是否正在接收实时更新或查看快照。
 * **可见性更改时自动重新加入**：使用页面可见性 API 在用户返回选项卡时自动重新加入。

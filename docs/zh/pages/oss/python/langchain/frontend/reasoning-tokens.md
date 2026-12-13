@@ -15,7 +15,7 @@
 1. **推理块**：模型内部思路、问题分解、逐步分析
 2. **文本块**：呈现给用户的最终、完善的响应
 
-这些内容作为 `AIMessage` 中的类型化内容块提供，可通过 `contentBlocks` 属性访问：
+这些内容作为 `AIMessage` 中的类型化内容块进行交付，可通过 `contentBlocks` 属性进行访问：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // Reasoning block
@@ -62,7 +62,7 @@ function extractBlocks(msg: AIMessage) {
 
 ## 访问来自 `useStream` 的消息
 
-将 [⟦T16⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到具有推理能力的代理并进行迭代
+将 [⟦T13⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到具有推理能力的代理并进行迭代
 聊天界面中的`stream.messages`。 `HumanMessage.isInstance` 分支和
 `AIMessage.isInstance`，然后将每个辅助消息传递给一个组件
 阅读`contentBlocks`并将推理与文本分开。将 `isStreaming` 设置为开启
@@ -71,7 +71,7 @@ function extractBlocks(msg: AIMessage) {
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { AIMessage, HumanMessage } from "langchain";
 
@@ -100,89 +100,6 @@ function Chat() {
       })}
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { AIMessage, HumanMessage } from "langchain";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "reasoning",
-});
-</script>
-
-<template>
-  <div class="messages">
-    <template v-for="(msg, i) in stream.messages.value" :key="i">
-      <HumanBubble v-if="HumanMessage.isInstance(msg)" :text="msg.text" />
-      <AIResponse
-        v-else-if="AIMessage.isInstance(msg)"
-        :message="msg"
-        :isStreaming="stream.isLoading.value && i === stream.messages.value.length - 1"
-      />
-    </template>
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { AIMessage, HumanMessage } from "langchain";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "reasoning",
-  });
-</script>
-
-<div class="messages">
-  {#each stream.messages as msg, i}
-    {#if HumanMessage.isInstance(msg)}
-      <HumanBubble text={msg.text} />
-    {:else if AIMessage.isInstance(msg)}
-      <AIResponse
-        message={msg}
-        isStreaming={stream.isLoading && i === stream.messages.length - 1}
-      />
-    {/if}
-  {/each}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import { AIMessage, HumanMessage } from "langchain";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <div class="messages">
-      @for (msg of stream.messages(); track $index) {
-        @if (isHuman(msg)) {
-          <human-bubble [text]="msg.text" />
-        } @else if (isAI(msg)) {
-          <ai-response
-            [message]="msg"
-            [isStreaming]="stream.isLoading() && $index === stream.messages().length - 1"
-          />
-        }
-      }
-    </div>
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "reasoning",
-  });
-
-  isHuman = HumanMessage.isInstance;
-  isAI = AIMessage.isInstance;
 }
 ```
 

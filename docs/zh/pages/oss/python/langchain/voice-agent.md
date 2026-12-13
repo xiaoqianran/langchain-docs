@@ -110,7 +110,7 @@ flowchart LR
 * 协调三步管道：
   * [Speech-to-text (STT)](#1-speech-to-text)：将音频转发到 STT 提供者（例如 AssemblyAI），接收转录事件
   * [Agent](#2-langchain-agent)：使用LangChain代理处理成绩单，流响应令牌
-  * [Text-to-speech (TTS)](#3-text-to-speech)：将代理响应发送到 TTS 提供商（例如 Cartesia），接收音频块
+  * [Text-to-speech (TTS)](#3-text-to-speech)：将代理响应发送到 TTS 提供者（例如 Cartesia），接收音频块
 
 * 返回合成音频给客户端播放
 
@@ -217,11 +217,11 @@ async def stt_stream(
 >         return self._ws
 > ```
 
-## 2. LangChain代理代理阶段通过 LangChain [agent](/oss/python/langchain/agents) 处理文本转录并流式传输响应令牌。在这种情况下，我们流式传输代理生成的所有[text content blocks](/oss/python/langchain/messages#content-block-reference)。
+## 2. LangChain代理代理阶段通过 LangChain [agent](/oss/python/langchain/agents) 处理文本转录并流式传输响应令牌。在这种情况下，我们流式传输由代理生成的所有[text content blocks](/oss/python/langchain/messages#content-block-reference)。
 
 ### 关键概念
 
-**流式响应**：代理使用 [⟦T12⟧](/oss/python/langchain/streaming) 和 `stream.messages` 在生成响应令牌时发出响应令牌，而不是等待完整响应。这使得 TTS 阶段能够立即开始合成。
+**流式响应**：代理在 [⟦T12⟧ mode](/oss/python/langchain/streaming#llm-tokens) 中流式传输以在生成响应令牌时发出响应令牌，而不是等待完整的响应。这使得 TTS 阶段能够立即开始合成。
 
 **对话内存**：[checkpointer](/oss/python/langchain/short-term-memory) 使用唯一的线程 ID 维护各个轮次的对话状态。这允许代理参考对话中之前的交换。
 
@@ -230,7 +230,7 @@ async def stt_stream(
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_core.utils.uuid import uuid7
 from langchain.agents import create_agent
-from langchain.messages import HumanMessage
+from langchain.messages import AIMessage, HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
 # Define agent tools
@@ -272,16 +272,18 @@ async def agent_stream(
         # Process final transcripts through the agent
         if event.type == "stt_output":
             # Stream agent response with conversation context
-            stream = await agent.astream_events(
+            stream = agent.astream(
                 {"messages": [HumanMessage(content=event.transcript)]},
                 {"configurable": {"thread_id": thread_id}},
-                version="v3",
+                stream_mode="messages",
+                version="v2",
             )
 
             # Yield agent response chunks as they arrive
-            async for message in stream.messages:
-                async for token in message.text:
-                    yield AgentChunkEvent.create(token)
+            async for chunk in stream:
+                message, _ = chunk["data"]
+                if isinstance(message, AIMessage) and message.text:
+                    yield AgentChunkEvent.create(message.text)
 ```
 
 ## 3. 文本转语音
@@ -416,7 +418,7 @@ async def tts_stream(
 
 ### LangSmith
 
-您使用 LangChain 构建的许多应用程序将包含多个步骤，并多次调用 LLM 调用。随着这些应用程序变得越来越复杂，能够检查链或代理内部到底发生了什么变得至关重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-voice-agent)。
+您使用 LangChain 构建的许多应用程序将包含多个步骤以及多次调用 LLM 调用。随着这些应用程序变得越来越复杂，能够检查链或代理内部到底发生了什么变得至关重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-voice-agent)。
 
 在上面的链接注册后，请确保设置环境变量以开始记录跟踪：
 

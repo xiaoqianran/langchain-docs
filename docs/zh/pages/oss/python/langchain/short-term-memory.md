@@ -417,7 +417,7 @@ If you'd like me to call you a nickname or use a different name, just say the wo
 
 要从图形状态中删除消息，您可以使用`RemoveMessage`。
 
-要使 `RemoveMessage` 工作，您需要将状态密钥与 [⟦T39⟧](https://reference.langchain.com/python/langgraph/graph/message/add_messages) [reducer](/oss/python/langgraph/graph-api#reducers) 一起使用。
+为了使 `RemoveMessage` 工作，您需要将状态密钥与 [⟦T39⟧](https://reference.langchain.com/python/langgraph/graph/message/add_messages) [reducer](/oss/python/langgraph/graph-api#reducers) 一起使用。
 
 默认的 [⟦T40⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 提供了这一点。
 
@@ -478,29 +478,29 @@ agent = create_agent(
 
 config: RunnableConfig = {"configurable": {"thread_id": "1"}}
 
-stream = agent.stream_events(
+for event in agent.stream(
     {"messages": [{"role": "user", "content": "hi! I'm bob"}]},
     config,
-    version="v3",
-)
-for snapshot in stream.values:
-    print([(message.type, message.content) for message in snapshot["messages"]])
+    stream_mode="values",
+    version="v2",
+):
+    print([(message.type, message.content) for message in event["data"]["messages"]])
 
-stream = agent.stream_events(
+for event in agent.stream(
     {"messages": [{"role": "user", "content": "write a short poem about cats"}]},
     config,
-    version="v3",
-)
-for snapshot in stream.values:
-    print([(message.type, message.content) for message in snapshot["messages"]])
+    stream_mode="values",
+    version="v2",
+):
+    print([(message.type, message.content) for message in event["data"]["messages"]])
 
-stream = agent.stream_events(
+for event in agent.stream(
     {"messages": [{"role": "user", "content": "what's my name?"}]},
     config,
-    version="v3",
-)
-for snapshot in stream.values:
-    print([(message.type, message.content) for message in snapshot["messages"]])
+    stream_mode="values",
+    version="v2",
+):
+    print([(message.type, message.content) for message in event["data"]["messages"]])
 ```
 
 ```

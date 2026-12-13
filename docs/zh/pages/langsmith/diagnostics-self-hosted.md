@@ -16,7 +16,7 @@
 
 * `kubectl` 访问您的 Kubernetes 集群。
 * 查看 Pod、部署、服务等的适当权限。
-* 熟悉您的 [Helm chart configuration](/langsmith/kubernetes#configure-your-helm-charts:)。
+* 熟悉您的 [Helm chart configuration](/langsmith/kubernetes#configure-your-helm-charts)。
 
 ## 步骤 1.了解您的部署
 

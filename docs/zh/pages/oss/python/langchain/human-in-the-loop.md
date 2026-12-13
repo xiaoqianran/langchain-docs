@@ -612,7 +612,7 @@ result = agent.invoke(Command(resume=decisions), config=config, version="v2")
 
 您还可以一次应答一个中断。您未应答的中断将保持待处理状态，一旦获得应答，其工具就会运行。> [!警告]
 >
-> 如果一起发送的多个答案之一无效，其他工具可以运行，而它们的中断仍显示为待处理。再次回答他们会运行这些工具两次。在将答案一起发送之前，请根据 `response_schema` 检查答案，或一次发送一个。
+> 如果一起发送的多个答案之一无效，其他工具可以运行，而它们的中断仍显示为待处理。再次回答他们会运行这些工具两次。在将答案一起发送之前，请根据 `response_schema` 检查答案，或者一次发送一个。
 
 ### 更正无效答案
 
@@ -850,46 +850,70 @@ agent.invoke(
 
 ## 通过人机交互进行流式传输
 
-您可以在代理运行时使用 `stream_events()` 传输实时更新并处理中断。使用 `stream.messages` 传输 LLM 令牌，并使用 `stream.values` 检查代理状态快照是否有中断。
+您可以使用 `stream()` 而不是 `invoke()` 在代理运行和处理中断时获取实时更新。
+
+将 `stream_mode=["updates", "messages"]` 与 `version="v2"` 结合使用，以统一 v2 格式传输代理进度和 LLM 令牌。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.messages import AIMessage
 from langgraph.types import Command
 
 config = {"configurable": {"thread_id": "some_id"}}
 
 # Stream agent progress and LLM tokens until interrupt
-stream = agent.stream_events(
+for chunk in agent.stream(
     {"messages": [{"role": "user", "content": "Delete old records from the database"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for message in stream.messages:  # [!code highlight]
-    for token in message.text:  # [!code highlight]
-        print(token, end="", flush=True)
-
-# Check whether the run paused for human input
-if stream.interrupted:  # [!code highlight]
-    print(f"\n\nInterrupt: {stream.interrupts}")  # [!code highlight]
+    stream_mode=["updates", "messages"],  # [!code highlight]
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "messages":  # [!code highlight]
+        # LLM token
+        token, metadata = chunk["data"]  # [!code highlight]
+        if isinstance(token, AIMessage) and token.text:
+            print(token.text, end="", flush=True)
+    elif chunk["type"] == "updates":  # [!code highlight]
+        # Check for interrupt
+        if "__interrupt__" in chunk["data"]:  # [!code highlight]
+            print(f"\n\nInterrupt: {chunk['data']['__interrupt__']}")
 
 # Resume with streaming after human decision
-stream = agent.stream_events(
+for chunk in agent.stream(
     Command(resume={"decisions": [{"type": "approve"}]}),
     config=config,
-    version="v3",  # [!code highlight]
-)
-for message in stream.messages:  # [!code highlight]
-    for token in message.text:
-        print(token, end="", flush=True)
+    stream_mode=["updates", "messages"],
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "messages":  # [!code highlight]
+        token, metadata = chunk["data"]  # [!code highlight]
+        if isinstance(token, AIMessage) and token.text:
+            print(token.text, end="", flush=True)
 ```
 
-在 [per-call mode](#pause-once-per-tool-call) 中，`stream.interrupts` 为每个门控工具调用保留一个中断。使用由中断 ID 键入的字典来恢复：
+在[per-call mode](#pause-once-per-tool-call)中，每个门控工具调用都会在其自己的`__interrupt__`更新中到达。收集它们，然后使用由中断 ID 键入的字典继续：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-decisions = {interrupt.id: {"type": "approve"} for interrupt in stream.interrupts}
-stream = agent.stream_events(Command(resume=decisions), config=config, version="v3")
-for message in stream.messages:
-    for token in message.text:
-        print(token, end="", flush=True)
+interrupts = []
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Archive old orders, then delete them."}]},
+    config=config,
+    stream_mode=["updates", "messages"],
+    version="v2",
+):
+    if chunk["type"] == "updates" and "__interrupt__" in chunk["data"]:
+        interrupts.extend(chunk["data"]["__interrupt__"])
+
+decisions = {interrupt.id: {"type": "approve"} for interrupt in interrupts}
+for chunk in agent.stream(
+    Command(resume=decisions),
+    config=config,
+    stream_mode=["updates", "messages"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, metadata = chunk["data"]
+        if token.text:
+            print(token.text, end="", flush=True)
 ```
 
 有关流模式的更多详细信息，请参阅 [Streaming](/oss/python/langchain/streaming) 指南。
@@ -900,9 +924,9 @@ for message in stream.messages:
 2. 中间件检查工具调用的响应。
 3. 如果任何调用需要人工输入，中间件将使用 `action_requests` 和 `review_configs` 构建 [HITLRequest](https://reference.langchain.com/python/langchain/agents/middleware/human_in_the_loop/HITLRequest) 并调用 [interrupt](https://reference.langchain.com/python/langgraph/types/interrupt)。
 4. 代理等待人类的决定。
-5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，针对拒绝的调用合成[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，直接将人工回复作为[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)针对`respond`决策返回，然后恢复执行。
+5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，合成被拒绝的调用的[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，直接返回人工回复作为`respond`决策的[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，并恢复执行。
 
-在 [per-call mode](#pause-once-per-tool-call) 中，`after_model` 钩子不执行任何操作。相反，中间件会在每个门控调用运行时暂停它，每个调用一个 [interrupt](https://reference.langchain.com/python/langgraph/types/interrupt)，并在调用决策到达后运行该工具。
+在 [per-call mode](#pause-once-per-tool-call) 中，`after_model` 钩子不执行任何操作。相反，中间件会在每个门控调用运行时暂停它，每次调用一个 [interrupt](https://reference.langchain.com/python/langgraph/types/interrupt)，并在调用决策到达后运行该工具。
 
 ## 自定义 HITL 逻辑
 
@@ -912,6 +936,6 @@ for message in stream.messages:
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/human-in-the-loop.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

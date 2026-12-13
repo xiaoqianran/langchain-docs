@@ -2,9 +2,9 @@
 
 <!-- langchain-docs: Sandbox | https://docs.langchain.com/oss/python/deepagents/frontend/sandbox -->
 
-# 沙箱
+# 沙盒
 
-为沙箱环境支持的编码代理构建类似 IDE 的 UI
+为沙盒环境支持的编码代理构建类似 IDE 的 UI
 
 编码代理需要的不仅仅是聊天窗口。他们需要一个文件浏览器、一个代码
 查看器、差异面板、IDE 体验。这种模式连接了很深的
@@ -16,7 +16,7 @@
 此页面涵盖 **三面板 UI**（文件树、代码查看器和聊天）和
 **自定义 API 路由**，将沙箱文件系统暴露给它。对于沙箱
 提供商、生命周期范围、种子文件、机密、部署和生产
-`useStream`配置参见[Going to production](/oss/python/deepagents/going-to-production)。
+`useStream`配置，参见[Going to production](/oss/python/deepagents/going-to-production)。
 
 ## 架构
 
@@ -62,9 +62,9 @@ graph LR
   class API orangeHighlight;
 ```## 沙箱生命周期
 
-在连接前端之前选择沙箱的生存时间以及共享沙箱的人员。
+在连接前端之前，选择沙箱的生存时间以及共享沙箱的人员。
 请参阅 [Sandbox lifecycle](/oss/python/deepagents/going-to-production#lifecycle) 了解线程范围
-与助手范围的沙箱，异步 [graph factory](/langsmith/graph-rebuild)
+与助手范围的沙箱相比，异步 [graph factory](/langsmith/graph-rebuild)
 设置、TTL 行为和 SDK 调用示例。
 
 本指南默认使用**线程范围的沙箱**。前端和
@@ -361,7 +361,7 @@ def agent():
 > [!提示]
 >
 > 上传后运行`sandbox.execute("cd /app && npm install")`
-> `package.json` 因此依赖项在第一个代理轮流之前就已准备好。
+> `package.json` 因此依赖关系在第一个代理轮流之前就已准备好。
 
 ## 添加文件浏览API代理可以读写文件，但前端也需要直接访问
 浏览沙箱文件系统。添加自定义 [FastAPI](https://fastapi.tiangolo.com) API 服务器
@@ -371,7 +371,7 @@ def agent():
 
 沙箱 API 端点使用线程 ID 作为 URL 路径参数。这个
 确保前端始终访问当前的正确沙箱
-对话，使用与 `get_or_create_sandbox_for_thread` 相同的功能
+对话，使用与 相同的 `get_or_create_sandbox_for_thread` 函数
 代理后台：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -451,15 +451,15 @@ async def read_file(
 ## 构建前端
 
 前端具有三个面板：文件树侧边栏、代码/差异查看器和
-聊天面板。它使用 [⟦T49⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
+聊天面板。它使用 [⟦T46⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
 文件浏览的端点。
 
 对于生产部署，请将 `apiUrl` 指向您的
 [Agent Server URL](/langsmith/agent-server)，并通过稳定
-每次运行时`thread_id`。参见
+每次运行`thread_id`。参见
 [Frontend](/oss/python/deepagents/going-to-production#frontend) 在
 [Going to production](/oss/python/deepagents/going-to-production) 对于这些设置
-对于[invoking the agent](/oss/python/deepagents/going-to-production#invoking-the-agent)
+和[invoking the agent](/oss/python/deepagents/going-to-production#invoking-the-agent)
 与 `thread_id` 和运行时 `context`。
 
 ### 线程创建
@@ -511,7 +511,7 @@ function handleNewThread() {
 
 ### 文件状态管理
 
-跟踪沙盒文件系统的两个快照：原始状态（在
+跟踪沙箱文件系统的两个快照：原始状态（在
 代理运行）和当前状态（实时更新）。线程ID是
 包含在 API URL 中，以便请求始终到达正确的沙箱：
 
@@ -536,12 +536,12 @@ async function fetchFile(threadId: string, path: string): Promise<string | null>
 ```
 
 ### 实时文件同步IDE 体验的关键是在代理工作时更新文件，而不是
-完成后。观看 `ToolMessage` 实例的流消息
+完成后。观察 `ToolMessage` 实例的流消息
 来自文件变异工具。当`write_file`或`edit_file`工具调用时
 完成后，刷新该特定文件。当`execute`完成后，刷新
 一切（因为 shell 命令可以修改任何文件）：
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { ToolMessage, AIMessage } from "langchain";
 
@@ -587,153 +587,6 @@ export function IDEPreview() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { ToolMessage, AIMessage } from "langchain";
-import { watch } from "vue";
-
-const FILE_MUTATING_TOOLS = new Set(["write_file", "edit_file", "execute"]);
-const processedIds = new Set<string>();
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "deep_agent_ide",
-});
-
-watch(
-  () => stream.messages.value,
-  (messages) => {
-    const toolCallMap = new Map();
-    for (const msg of messages) {
-      if (AIMessage.isInstance(msg)) {
-        for (const tc of msg.tool_calls ?? []) {
-          if (tc.id && FILE_MUTATING_TOOLS.has(tc.name)) {
-            toolCallMap.set(tc.id, { name: tc.name, args: tc.args });
-          }
-        }
-      }
-    }
-
-    for (const msg of messages) {
-      if (!ToolMessage.isInstance(msg)) continue;
-      const id = msg.id ?? msg.tool_call_id;
-      if (!id || processedIds.has(id)) continue;
-
-      const call = toolCallMap.get(msg.tool_call_id);
-      if (!call) continue;
-      processedIds.add(id);
-
-      if (call.name === "write_file" || call.name === "edit_file") {
-        refreshSingleFile(call.args.path ?? call.args.file_path);
-      } else if (call.name === "execute") {
-        refreshTreeAndFiles();
-      }
-    }
-  },
-  { deep: true },
-);
-</script>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { ToolMessage, AIMessage } from "langchain";
-
-  const FILE_MUTATING_TOOLS = new Set(["write_file", "edit_file", "execute"]);
-  const processedIds = new Set<string>();
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_ide",
-  });
-
-  $effect(() => {
-    const msgs = stream.messages;
-    const toolCallMap = new Map();
-    for (const msg of msgs) {
-      if (AIMessage.isInstance(msg)) {
-        for (const tc of msg.tool_calls ?? []) {
-          if (tc.id && FILE_MUTATING_TOOLS.has(tc.name)) {
-            toolCallMap.set(tc.id, { name: tc.name, args: tc.args });
-          }
-        }
-      }
-    }
-
-    for (const msg of msgs) {
-      if (!ToolMessage.isInstance(msg)) continue;
-      const id = msg.id ?? msg.tool_call_id;
-      if (!id || processedIds.has(id)) continue;
-
-      const call = toolCallMap.get(msg.tool_call_id);
-      if (!call) continue;
-      processedIds.add(id);
-
-      if (call.name === "write_file" || call.name === "edit_file") {
-        refreshSingleFile(call.args.path ?? call.args.file_path);
-      } else if (call.name === "execute") {
-        refreshTreeAndFiles();
-      }
-    }
-  });
-</script>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, effect } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import { ToolMessage, AIMessage } from "langchain";
-
-const FILE_MUTATING_TOOLS = new Set(["write_file", "edit_file", "execute"]);
-
-@Component({
-  selector: "app-ide-preview",
-  template: `<!-- ... -->`,
-})
-export class IdePreviewComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_ide",
-  });
-
-  private processedIds = new Set<string>();
-
-  constructor() {
-    effect(() => {
-      const messages = this.stream.messages();
-      const toolCallMap = new Map();
-      for (const msg of messages) {
-        if (AIMessage.isInstance(msg)) {
-          for (const tc of (msg as AIMessage).tool_calls ?? []) {
-            if (tc.id && FILE_MUTATING_TOOLS.has(tc.name)) {
-              toolCallMap.set(tc.id, { name: tc.name, args: tc.args });
-            }
-          }
-        }
-      }
-
-      for (const msg of messages) {
-        if (!ToolMessage.isInstance(msg)) continue;
-        const id = (msg as ToolMessage).id ?? (msg as ToolMessage).tool_call_id;
-        if (!id || this.processedIds.has(id)) continue;
-
-        const call = toolCallMap.get((msg as ToolMessage).tool_call_id);
-        if (!call) continue;
-        this.processedIds.add(id);
-
-        if (call.name === "write_file" || call.name === "edit_file") {
-          this.refreshSingleFile(call.args.path ?? call.args.file_path);
-        } else if (call.name === "execute") {
-          this.refreshTreeAndFiles();
-        }
-      }
-    });
-  }
-}
-```
-
 ### 检测已更改的文件
 
 在每个代理运行之前，对当前文件内容进行快照。文件刷新后，
@@ -760,16 +613,9 @@ function detectChanges(
 
 ### 显示差异
 
-使用适合框架的 diff 库来呈现统一的 diff：
-
-|框架|图书馆 |组件|
-| - | - | - |
-|反应 | [⟦T59⟧](https://diffs.com) | `<FileDiff>` 与 `parseDiffFromFile` |
-|视图 | [⟦T62⟧](https://github.com/MrWangJustToDo/git-diff-view) | `<DiffView>` 与 `generateDiffFile` 来自 `@git-diff-view/file` |
-|苗条| [⟦T66⟧](https://github.com/MrWangJustToDo/git-diff-view) | `<DiffView>` 与 `generateDiffFile` 来自 `@git-diff-view/file` |
-|角度| [⟦T70⟧](https://github.com/rars/ngx-diff) | `<ngx-unified-diff>` 与 `[before]` 和 `[after]` |
-
-`@pierre/diffs` 示例（React）：
+使用 diff 库来呈现统一的 diff。本示例使用
+[⟦T56⟧](https://diffs.com)，其 `<FileDiff>` 组件渲染
+`parseDiffFromFile`的结果：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { FileDiff } from "@pierre/diffs/react";
@@ -794,7 +640,9 @@ function DiffPanel({ original, current, fileName }) {
 
 显示所有已修改文件的摘要以及行级添加/删除计数。
 这使用户可以快速了解代理的影响，类似于“git”
-状态`：```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+状态`：
+
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
   const stats = [...changedFiles].map((path) => {
     const oldLines = (originalFiles[path] ?? "").split("\n");
@@ -820,9 +668,7 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 
 ## 用例
 
-在以下情况下，沙箱是正确的选择：
-
-* **创建、修改和运行代码的编码代理**需要一个可视化界面
+在以下情况下，沙箱是正确的选择：* **创建、修改和运行代码的编码代理**需要一个可视化界面
   超越聊天
 * **代码审查工作流程**，其中代理建议更改并由用户提出建议
   在接受之前审查差异
@@ -845,7 +691,7 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
   被代理修改了，首先显示差异——这就是他们关心的。
 
 * **显示只读操作的紧凑工具结果**。而不是倾销
-  `read_file`在聊天中的完整输出，显示一行字
+  聊天中`read_file`的完整输出，显示一行字
   `Read router.js L1-42`。为变异工具保留完整的输出显示。* **从文件树中过滤`node_modules`**。没有人愿意浏览
   数千个依赖文件。获取树时将它们过滤掉。
 
@@ -868,15 +714,15 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 
 ## 相关
 
-> [卡][Going to production](/oss/python/deepagents/going-to-production)
+> [卡片][Going to production](/oss/python/deepagents/going-to-production)
 >
 > 使用持久沙箱、身份验证、护栏和生产 `useStream` 设置来部署代理。
 
-> [卡][Sandboxes](/oss/python/deepagents/sandboxes)
+> [卡片][Sandboxes](/oss/python/deepagents/sandboxes)
 >
 > 沙箱提供程序、安全模型和文件传输 API。
 
-> [卡][Frontend overview](/oss/python/deepagents/frontend/overview)
+> [卡片][Frontend overview](/oss/python/deepagents/frontend/overview)
 >
 > 其他深层代理 UI 模式：子代理流、待办事项列表和自定义状态。
 
@@ -884,7 +730,7 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 >
 > 完整的 `langgraph.json` 参考，包括自定义 `http.app` 路线。
 
-## 相关LangChain指南沙盒 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
+## 相关LangChain指南沙箱 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
 本页面使用相同的 `useStream` 原语：
 
 > [卡][Tool calling](/oss/python/langchain/frontend/tool-calling)

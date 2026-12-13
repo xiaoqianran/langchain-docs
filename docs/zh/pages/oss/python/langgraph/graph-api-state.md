@@ -36,7 +36,7 @@ class State(TypedDict):
 
 ## 更新状态
 
-使用单个 [node](/oss/python/langgraph/graph-api#nodes) 构建图表。该节点是一个读取图状态并返回更新的 Python 函数。第一个参数始终是状态：
+使用单个 [node](/oss/python/langgraph/graph-api#nodes) 构建一个图。该节点是一个读取图状态并返回更新的 Python 函数。第一个参数始终是状态：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import AIMessage
@@ -120,7 +120,7 @@ Hello!
 
 状态中的每个键都可以有自己的[reducer](/oss/python/langgraph/graph-api#reducers)函数，该函数控制如何应用节点的更新。如果未指定reducer，则对该键的更新将替换以前的值。
 
-对于`TypedDict`状态模式，通过使用reducer函数注释字段来定义reducer。
+对于`TypedDict`状态模式，通过使用reducer函数注释字段来定义reducers。
 
 在前面的示例中，节点通过返回完整的串联列表来更新 `"messages"`。添加一个减速器，以便自动附加更新：
 
@@ -210,7 +210,7 @@ Hi
 Hello!
 ```
 
-此形状适合使用[chat models](/oss/python/langchain/models)的应用。为了方便起见，对预构建的 `MessagesState` 进行子类化：
+此形状适合使用 [chat models](/oss/python/langchain/models) 的应用。为了方便起见，对预构建的 `MessagesState` 进行子类化：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.graph import MessagesState
@@ -447,7 +447,7 @@ Output of graph invocation: {'a': 'set by node_3'}
 
 ## 私人频道和流媒体
 
-输入、输出和私有模式限制每个节点读取的内容和`invoke`返回的内容。他们**不会**隐藏[streaming](/oss/python/langgraph/streaming)的频道。Values streaming emits **all** state channels by default, including private ones.这适用于从 [event streaming](/oss/python/langgraph/event-streaming)（`stream_events` / `streamEvents` 和 `version="v3"`）到 `graph.stream` 和 `stream_mode="values"` / `streamMode: "values"` 的值投影。值流使用完整状态，而不是输出模式。 A private channel can be missing from `invoke` output but visible in the stream.
+输入、输出和私有模式限制每个节点读取的内容和`invoke`返回的内容。他们**不会**隐藏[streaming](/oss/python/langgraph/streaming)的频道。值流（Python 中的`stream_mode="values"`，JavaScript 中的`streamMode: "values"`）默认发出**所有**状态通道，包括私有通道。值流使用完整状态，而不是输出模式。 `invoke` 输出中可能会缺少专用通道，但在流中可见。
 
 此示例使用不同的输入、输出、整体和私有模式。 `invoke` 仅返回输出模式：
 
@@ -504,47 +504,47 @@ graph.invoke({"user_input": "My"})
 # {'graph_output': 'My name is Lance'}
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/062f4bae-f835-464d-9326-4e8ea662d62b/r)
+> [卡片][View example trace](https://smith.langchain.com/public/062f4bae-f835-464d-9326-4e8ea662d62b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
-使用值投影进行流式传输仍然包括私有 `bar` 通道：
+使用 `stream_mode="values"` 进行流式传输仍包含私有 `bar` 频道：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-stream = graph.stream_events({"user_input": "My"}, version="v3")
-for snapshot in stream.values:
-    print(snapshot)
+for chunk in graph.stream({"user_input": "My"}, stream_mode="values", version="v2"):
+    print(chunk["data"])
 # {'user_input': 'My'}
 # {'foo': 'My name', 'user_input': 'My'}
 # {'foo': 'My name', 'user_input': 'My', 'bar': 'My name is'}        # <-- private channel
 # {'foo': 'My name', 'user_input': 'My', 'graph_output': 'My name is Lance', 'bar': 'My name is'}
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/bc695f27-6b08-4227-9449-9b3c21e2ff9a/r)
+> [卡片][View example trace](https://smith.langchain.com/public/bc695f27-6b08-4227-9449-9b3c21e2ff9a/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
-To restrict streamed values to specific channels (for example, only the output schema), pass `output_keys` to `graph.stream`:
+要将流式值限制到特定通道（例如，仅输出模式），请将 `output_keys` 传递到 `graph.stream`：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-for snapshot in graph.stream(
+for chunk in graph.stream(
     {"user_input": "My"},
     stream_mode="values",
     output_keys=["graph_output"],  # [!code highlight]
+    version="v2",
 ):
-    print(snapshot)
+    print(chunk["data"])
 # {'graph_output': 'My name is Lance'}
 ```
 
-If you only need the channels a node produced in each step (not the full accumulated state), use `stream_mode="updates"` instead.参见[Streaming](/oss/python/langgraph/streaming)。
+如果您只需要节点在每个步骤中生成的通道（而不是完整的累积状态），请改用`stream_mode="updates"`。参见[Streaming](/oss/python/langgraph/streaming)。
 
 ## 使用 pydantic 模型来表示图状态
 
-[StateGraph](https://reference.langchain.com/python/langgraph/graph/state/StateGraph) 接受 [⟦T75⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 参数，该参数指定可以访问和更新的状态节点的形状。
+[StateGraph](https://reference.langchain.com/python/langgraph/graph/state/StateGraph) 接受 [⟦T71⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 参数，该参数指定可以访问和更新的状态节点的形状。
 
-Most examples on this page use a Python-native `TypedDict` or [⟦T77⟧](https://docs.python.org/3/library/dataclasses.html) for `state_schema`. [⟦T79⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 可以是任意 [type](https://docs.python.org/3/library/stdtypes.html#type-objects)。当您需要对**输入**进行运行时验证时，请使用 [Pydantic BaseModel](https://docs.pydantic.dev/latest/api/base_model/) 代替 [⟦T80⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema)。
+本页上的大多数示例都使用 Python 原生 `TypedDict` 或 [⟦T73⟧](https://docs.python.org/3/library/dataclasses.html) 来表示 `state_schema`。 [⟦T75⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 可以是任意 [type](https://docs.python.org/3/library/stdtypes.html#type-objects)。
 
-> [!注意]
+当您需要对 **输入** 进行运行时验证时，请使用 [Pydantic BaseModel](https://docs.pydantic.dev/latest/api/base_model/) 代替 [⟦T76⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema)。> [!注意]
 >
 > **已知限制**
 >
@@ -733,7 +733,6 @@ a
 
 * [Graph API overview](/oss/python/langgraph/graph-api#state)
 * [Working with messages in graph state](/oss/python/langgraph/graph-api#working-with-messages-in-graph-state)
-* [Event streaming](/oss/python/langgraph/event-streaming)
 * [Streaming](/oss/python/langgraph/streaming)
 * [Use the Graph API](/oss/python/langgraph/use-graph-api)
 

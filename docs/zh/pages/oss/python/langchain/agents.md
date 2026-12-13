@@ -4,7 +4,7 @@
 
 # 代理
 
-Build a LangChain agent: a model calling tools in a loop until a task is complete, shaped by a harness of prompt, tools, and middleware.
+构建一个LangChain代理：一个循环调用工具的模型，直到任务完成，由提示、工具和中间件组成。
 
 代理是一个循环调用工具的模型，直到给定的任务完成。
 
@@ -62,11 +62,11 @@ from langchain.agents import create_agent
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools)
 ```
 
-Building on that, you can configure the basics directly with the `model=`, `tools=`, and `system_prompt=` parameters. For more advanced capabilities, extend the harness with [middleware](#configure-the-harness).
+在此基础上，您可以直接使用 `model=`、`tools=` 和 `system_prompt=` 参数配置基础知识。如需更高级的功能，请使用 [middleware](#configure-the-harness) 延长线束。
 
 > [!提示]
 >
-> [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 构建于 `create_agent` 之上，并附带已组装的常用功能，例如规划、文件系统工具、子代理和内存。 For maximum flexibility while using the same Deep Agents harness, use [Deep Agents](/oss/python/deepagents/overview) and host agents yourself, or run a custom [Agent Server](/langsmith/agent-server). Use `create_agent` when you need to configure a smaller harness yourself.
+> [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 构建于 `create_agent` 之上，并附带已组装的常用功能，例如规划、文件系统工具、子代理和内存。为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents](/oss/python/deepagents/overview) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。当您需要自己配置较小的线束时，请使用`create_agent`。
 
 ## 核心组件
 
@@ -220,7 +220,7 @@ agent = create_agent(model="ollama:north-mini-code-1.0", tools=[search])
 
 ###系统提示
 
-塑造代理处理任务的方式。系统提示参数接受字符串或`SystemMessage`。 For dynamic prompts at runtime, use [middleware](/oss/python/langchain/middleware).
+塑造代理处理任务的方式。系统提示参数接受字符串或`SystemMessage`。对于运行时的动态提示，请使用[middleware](/oss/python/langchain/middleware)。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_agent(
@@ -280,7 +280,7 @@ agent = create_agent(
 
 ### 结构化输出
 
-使用`response_format=`从代理返回经过验证的模式。 See [Structured output](/oss/python/langchain/structured-output) for strategies and examples.
+使用`response_format=`从代理返回经过验证的模式。有关策略和示例，请参阅[Structured output](/oss/python/langchain/structured-output)。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from pydantic import BaseModel
@@ -907,13 +907,13 @@ result = agent.invoke(
 from langchain.messages import AIMessage, HumanMessage
 
 
-stream = agent.stream_events(
+for chunk in agent.stream(
     {"messages": [{"role": "user", "content": "Search for AI news and summarize the findings"}]},
-    version="v3",
-)
-for snapshot in stream.values:
-    # Each snapshot contains the full state at that point
-    latest_message = snapshot["messages"][-1]
+    stream_mode="values",
+    version="v2",
+):
+    # Each chunk contains the full state at that point
+    latest_message = chunk["data"]["messages"][-1]
     if latest_message.content:
         if isinstance(latest_message, HumanMessage):
             print(f"User: {latest_message.content}")

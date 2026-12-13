@@ -7,7 +7,7 @@
 使用无头工具实现在客户端上运行浏览器和设备 API
 
 无头工具让您的代理调用工具，其真正执行必须发生在
-用户的应用程序而不是服务器上。代理仍然看到正常的工具架构，
+用户的应用程序而不是服务器上。代理仍然看到正常的工具模式，
 但实现位于前端，可以访问浏览器 API
 例如 IndexedDB、地理位置、剪贴板、画布或文件选择器。
 
@@ -19,7 +19,7 @@
 
 在较高层面上，无头工具将工具模式与仅浏览器实现分开。
 
-1. 在代理上注册一个工具，立即调用`interrupt()`将执行推迟到前端。
+1. 在代理上注册一个工具，立即调用`interrupt()`以将执行推迟到前端。
 2. 在前端定义中镜像相同的工具名称和参数字段。
 3. 在前端使用`.implement(...)`实现匹配工具并通过
    他们到`useStream({ tools: [...] })`。
@@ -216,7 +216,7 @@ export interface AgentState {
 }
 ```
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 import { geolocationGet, memoryGet, memoryPut } from "./impl";
@@ -233,98 +233,32 @@ export function Chat() {
 
   return <ChatView messages={stream.messages} toolCalls={stream.toolCalls} />;
 }
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-import { geolocationGet, memoryGet, memoryPut } from "./impl";
-import type { AgentState } from "./types";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<AgentState>({
-  apiUrl: AGENT_URL,
-  assistantId: "headless_tools",
-  tools: [memoryPut, memoryGet, geolocationGet],
-});
-</script>
-
-<template>
-  <ChatView
-    :messages="stream.messages.value"
-    :tool-calls="stream.toolCalls.value"
-  />
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  import { geolocationGet, memoryGet, memoryPut } from "./impl";
-  import type { AgentState } from "./types";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const { messages, toolCalls } = useStream<AgentState>({
-    apiUrl: AGENT_URL,
-    assistantId: "headless_tools",
-    tools: [memoryPut, memoryGet, geolocationGet],
-  });
-</script>
-
-<ChatView messages={$messages} toolCalls={$toolCalls} />
-``````ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { useStream } from "@langchain/angular";
-
-import { geolocationGet, memoryGet, memoryPut } from "./impl";
-import type { AgentState } from "./types";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <app-chat-view
-      [messages]="stream.messages()"
-      [toolCalls]="stream.toolCalls()"
-    />
-  `,
-})
-export class ChatComponent {
-  stream = useStream<AgentState>({
-    apiUrl: AGENT_URL,
-    assistantId: "headless_tools",
-    tools: [memoryPut, memoryGet, geolocationGet],
-  });
-}
-```
-
-## 内联渲染工具活动
+```## 内联渲染工具活动
 
 Playground 将每个内存或地理定位操作呈现为自己的卡，并且
 在输入附近保留一个小的内存统计面板。关键的一步是匹配每个
 `stream.toolCalls`中的条目返回到触发它的AI消息：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import type { ToolCallWithResult, DefaultToolCall } from "@langchain/react";
+import type { AIMessage } from "langchain";
+import type { AssembledToolCall } from "@langchain/react";
 
-function Message({ message, toolCalls }: {
-  message: AIMessage,
-  toolCalls: ToolCallWithResult[]
+function Message({
+  message,
+  toolCalls,
+}: {
+  message: AIMessage;
+  toolCalls: AssembledToolCall[];
 }) {
   const messageToolCalls = toolCalls.filter((tc) =>
-    message.tool_calls?.some((call) => call.id === tc.call.id),
+    message.tool_calls?.some((call) => call.id === tc.callId),
   );
 
   return (
     <div>
       {message.text && <p>{message.text}</p>}
       {messageToolCalls.map((tc) => (
-        <HeadlessToolCard key={tc.call.id} toolCall={tc} />
+        <HeadlessToolCard key={tc.callId} toolCall={tc} />
       ))}
     </div>
   );

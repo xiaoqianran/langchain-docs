@@ -31,7 +31,7 @@ LangChain 为常见用例提供预构建的中间件。每个中间件均可投�
 | [LLM tool selector](#llm-tool-selector) |在调用主模型之前，使用LLM选择相关工具。 |
 | [Model router](#model-router) |使用决策模型为每个代理运行选择模型。 |
 | [Auto mode](#auto-mode) |使用决策模型在有风险的工具调用运行之前阻止它们。 |
-| [Provider tool search](#provider-tool-search) |将工具推迟到提供商的服务器端工具搜索后面，按需显示它们。 |
+| [Tool search](#tool-search) |按需发现延迟工具，无需将每个工具架构发送到模型。 |
 | [Shell tool](#shell-tool) |向代理公开持久 shell 会话以执行命令。 |
 | [Filesystem](#filesystem-middleware) |为代理提供用于存储上下文和长期记忆的文件系统。 |
 | [Subagent](#subagent) |添加生成子代理的能力。 |
@@ -40,7 +40,7 @@ LangChain 为常见用例提供预构建的中间件。每个中间件均可投�
 | [Context editing](#context-editing) |通过修剪或清除工具的使用来管理对话上下文。 |
 | [LLM tool emulator](#llm-tool-emulator) |使用 LLM 模拟工具执行以进行测试。 |
 
-### 工具错误捕获工具执行期间引发的异常并将其转换为模型可以看到并从中恢复的错误`ToolMessage`，而不是停止代理运行。工具错误对于以下情况很有用：
+### 工具错误捕获工具执行期间引发的异常，并将其转换为模型可以看到并恢复的错误`ToolMessage`，而不是停止代理运行。工具错误对于以下情况很有用：
 
 * 让模型使用更正的参数重试失败的工具调用。
 * 显示受控的、经过清理的错误消息，而不是原始的异常详细信息。
@@ -50,7 +50,7 @@ LangChain 为常见用例提供预构建的中间件。每个中间件均可投�
 >
 > 工具错误中间件不会自动重试失败的调用。对于重试，请使用放置在*inner*（稍后在`middleware`列表中）的[Tool retry](#tool-retry)中间件进行组合，并使用`on_failure="error"`进行配置，以便异常到达工具错误中间件。请参阅下面的[full example](#tool-error-full-example)。
 
-**API参考：** [⟦T62⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_error/ToolErrorMiddleware)
+**API参考：** [⟦T68⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_error/ToolErrorMiddleware)
 
 > [!注意]
 >
@@ -74,7 +74,7 @@ agent = create_agent(
 )
 ```> [手风琴] 配置选项
 >
-> **错误** `Callable[[Exception, ToolCallRequest], str | list[ContentBlock] | None]`
+> **on_error** `Callable[[Exception, ToolCallRequest], str | list[ContentBlock] | None]`
 >
 > 为工具执行引发的每个异常调用同步处理程序。返回内容（`str`或内容块列表）以将异常转换为`ToolMessage(status="error")`。返回 `None` 或省略 return 语句以使异常传播。用于同步路径，除非给出 `aon_error`，否则用于异步路径。
 >
@@ -138,7 +138,7 @@ agent = create_agent(
 * 提高依赖网络的工具的可靠性。
 * 构建能够优雅地处理临时错误的弹性代理。
 
-**API参考：** [⟦T78⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware)
+**API参考：** [⟦T84⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -167,9 +167,9 @@ agent = create_agent(
 >
 > 要应用重试逻辑的工具或工具名称的可选列表。如果`None`，适用于所有工具。
 >
-> **retry_on** `tuple[type[Exception], ...] | callable`（默认：default_retry_on）
+> **retry_on** `tuple[type[Exception], ...] | callable` （默认值：default_retry_on）
 >
-> 要重试的异常类型的元组，或者是接受异常并在应该重试时返回 `True` 的可调用对象。使用`langchain>=1.3.16`，默认重试可重试的[model errors](/oss/python/langchain/models#model-exceptions)和所有未分类的异常，并且不再重试标记为不可重试的模型错误。
+> 要重试的异常类型元组，或者是一个接受异常并在应该重试时返回 `True` 的可调用对象。使用`langchain>=1.3.16`，默认重试可重试的[model errors](/oss/python/langchain/models#model-exceptions)以及所有未分类的异常，并且不再重试标记为不可重试的模型错误。
 >
 > **on_failure** `string | callable`（默认：继续）
 >
@@ -243,7 +243,7 @@ agent = create_agent(
 * 提高网络相关模型请求的可靠性。
 * 构建有弹性的代理，可以优雅地处理临时模型错误。
 
-**API参考：** [⟦T108⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware)
+**API参考：** [⟦T114⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -268,7 +268,7 @@ agent = create_agent(
 >
 > **retry_on** `tuple[type[Exception], ...] | callable`（默认：default_retry_on）
 >
-> 要重试的异常类型元组，或者是接受异常并返回 `True`（如果应该重试）的可调用对象。使用`langchain>=1.3.16`，默认重试可重试的[model errors](/oss/python/langchain/models#model-exceptions)以及所有未分类的异常，并且不再重试标记为不可重试的模型错误。
+> 要重试的异常类型元组，或者是接受异常并返回 `True`（如果应该重试）的可调用对象。使用`langchain>=1.3.16`，默认重试可重试的[model errors](/oss/python/langchain/models#model-exceptions)和所有未分类的异常，并且不再重试标记为不可重试的模型错误。
 >
 > **on_failure** `string | callable`（默认：继续）
 >
@@ -377,7 +377,7 @@ agent = create_agent(
 * 通过使用更便宜的型号来优化成本。
 * OpenAI、Anthropic 等提供者冗余。
 
-**API参考：** [⟦T125⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware)
+**API参考：** [⟦T131⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -395,28 +395,41 @@ agent = create_agent(
 )
 ```
 
-观看这个 [video guide](https://www.youtube.com/watch?v=8rCRO0DUeIM) 演示模型回退中间件行为。
-
-> [手风琴] 配置选项
+观看这个 [video guide](https://www.youtube.com/watch?v=8rCRO0DUeIM) 演示模型回退中间件行为。> [手风琴] 配置选项
 >
 > **first_model** `string | BaseChatModel` *必填*
 >
 > 当主要模型失败时尝试的第一个后备模型。可以是模型标识符字符串（例如，`'openai:gpt-5.4-mini'`）或`BaseChatModel`实例。
 >
-> \***附加模型** `string | BaseChatModel`
+> \***其他_型号** `string | BaseChatModel`
 >
 > 如果以前的模型失败，可以尝试其他后备模型
+>
+> **fallback_on** `tuple[type[Exception], ...] | Callable[[Exception], bool]` （默认值：（例外，））
+>
+> 需要`langchain>=1.6.0`。触发切换到下一个模型的异常类型，或接收异常并返回`True`以前进的同步谓词。不匹配的异常会立即传播，而不尝试其余的回退。 LangGraph 控制流异常总是在不咨询此过滤器的情况下传播。适用于同步和异步调用。
+>
+> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> # Tuple of exception types
+> ModelFallbackMiddleware("gpt-6.1-terra", fallback_on=(TimeoutError, ConnectionError))
+>
+> # Synchronous predicate
+> def should_fallback(exc: Exception) -> bool:
+>     return isinstance(exc, (TimeoutError, ConnectionError))
+>
+> ModelFallbackMiddleware("gpt-6.1-terra", fallback_on=should_fallback)
+> ```
 
 ### 模特拒绝
 
 > [!注意]
 >
-> `ModelRefusalMiddleware` 需要 `langchain>=1.4.9`。当模型拒绝时，提高[⟦T132⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)，而不是将拒绝作为代理的最终答案返回。提供商将拒绝（例如安全策略拒绝）报告为成功响应，因此如果没有此中间件，代理运行就会像成功一样结束。模型拒绝对于以下情况很有用：
+> `ModelRefusalMiddleware` 需要 `langchain>=1.4.9`。
 
-* 当模型拒绝时，运行明显失败。
+当模型拒绝时，提高[⟦T141⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)，而不是将拒绝作为代理的最终答案返回。提供商将拒绝（例如安全策略拒绝）报告为成功响应，因此如果没有此中间件，代理运行就会像成功一样结束。模型拒绝对于以下情况很有用：* 当模型拒绝时，运行明显失败。
 * 使用 [Model fallback](#model-fallback) 在另一个模型上重试被拒绝的请求。
 
-中间件检查 [⟦T133⟧ content block](/oss/python/langchain/messages#content-block-reference) 的每个模型响应，其中 OpenAI、Anthropic 和 Gemini 模型生成。它还捕获在结构化`response_format`下无法解析的拒绝。它不会检测模型以普通文本形式写入的拒绝。
+中间件检查每个模型响应是否有 [⟦T142⟧ content block](/oss/python/langchain/messages#content-block-reference)，其中 OpenAI、Anthropic 和 Gemini 模型生成。它还捕获在结构化`response_format`下无法解析的拒绝。它不会检测模型以普通文本形式写入的拒绝。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -432,13 +445,15 @@ agent = create_agent(
 )
 ```
 
-将 [⟦T135⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware) 列在 [⟦T136⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 之后，以便回退捕获错误并重试下一个模型。 `ModelRetryMiddleware` 不会重试拒绝。流式传输时，模型在拒绝之前发送的文本可以在中间件引发之前到达客户端。
+将 [⟦T144⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware) 列在 [⟦T145⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 之后，以便回退捕获错误并重试下一个模型。 `ModelRetryMiddleware` 不会重试拒绝。流式传输时，模型在拒绝之前发送的文本可以在中间件引发之前到达客户端。
 
 #### 处理拒绝
 
-选择当模型拒绝时应用程序如何响应：> [手风琴] 捕获错误并继续
+选择当模型拒绝时应用程序如何响应：
+
+> [手风琴] 捕获错误并继续
 >
-> 在调用代理的地方捕获[⟦T138⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)。拒绝的回复不会保存到线程中，因此下一条消息会在相同模型或不同模型上正常继续对话：
+> 在调用代理的地方捕获[⟦T147⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)。拒绝的回复不会保存到线程中，因此下一条消息会在相同模型或不同模型上正常继续对话：
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.agents import create_agent
@@ -461,11 +476,9 @@ agent = create_agent(
 >
 > # The thread is still usable
 > agent.invoke({"messages": [{"role": "user", "content": "Try something else"}]}, config)
-> ```
-
-> [手风琴] 回退到另一个模型
+> ```> [手风琴] 回退到另一个模型
 >
-> 将 [⟦T139⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 列在 `ModelRefusalMiddleware` 之前，如上例所示。当模型拒绝时，将在下一个模型上重试该请求，该模型可以来自同一提供商，也可以来自不同的提供商。后备模型仍然可以拒绝相同的请求，因此当每个模型都拒绝时，请将其与其他选项之一结合起来。
+> 将 [⟦T148⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 列在 `ModelRefusalMiddleware` 之前，如上例所示。当模型拒绝时，将在下一个模型上重试该请求，该模型可以来自同一提供商，也可以来自不同的提供商。后备模型仍然可以拒绝相同的请求，因此当每个模型都拒绝时，请将其与其他选项之一结合起来。
 
 > [accordion] 回退后回复用户
 >
@@ -509,15 +522,15 @@ agent = create_agent(
 > )
 > ```
 >
-> 当`claude-sonnet-5-5`拒绝时，请求回退到`gpt-6.1-sol`。如果该模型也拒绝，`reply_on_refusal` 返回消息。
+> 当`claude-sonnet-5-5`拒绝时，请求退回到`gpt-6.1-sol`。如果该模型也拒绝，`reply_on_refusal` 返回消息。
 
 > [手风琴] 编写自定义处理
 >
-> 对于其他处理，例如在状态中记录拒绝或调用 `interrupt()` 询问人员如何继续，请跳过 `ModelRefusalMiddleware` 并在您自己的中间件中检查每个响应是否有 [⟦T147⟧ content block](/oss/python/langchain/messages#content-block-reference)。参见[Custom middleware](/oss/python/langchain/middleware/custom)。
+> 对于其他处理，例如在状态中记录拒绝或调用 `interrupt()` 询问人员如何继续，请跳过 `ModelRefusalMiddleware` 并在您自己的中间件中检查每个响应是否有 [⟦T156⟧ content block](/oss/python/langchain/messages#content-block-reference)。参见[Custom middleware](/oss/python/langchain/middleware/custom)。
 
-### 总结当接近令牌限制时自动总结对话历史记录，保留最近的消息，同时压缩旧的上下文。总结对于以下方面很有用：
+### 总结
 
-* 超出上下文窗口的长时间运行的对话。
+当接近令牌限制时自动总结对话历史记录，保留最近的消息，同时压缩旧的上下文。总结对于以下方面很有用：* 超出上下文窗口的长时间运行的对话。
 * 具有丰富历史的多轮对话。
 * 保留完整对话上下文很重要的应用程序。
 
@@ -525,7 +538,7 @@ agent = create_agent(
 >
 > 摘要是面向文本的上下文压缩。它不会调整大小、缩减采样或以其他方式压缩图像/音频/视频有效负载。 `keep` 保留的最新消息仍然包含其原始多模式块，而汇总的旧多模式消息仅由生成的文本摘要表示。对于图像较多的应用程序，将媒体存储在文件系统或对象存储中，并通过消息历史记录传递 URL 或文件引用。
 
-**API参考：** [⟦T149⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)
+**API参考：** [⟦T158⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -560,14 +573,14 @@ agent = create_agent(
 >
 > **型号** `string | BaseChatModel` *必填*
 >
-> 用于生成摘要的模型。可以是模型标识符字符串（例如，`'openai:gpt-5.4-mini'`）或`BaseChatModel`实例。请参阅[⟦T157⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)了解更多信息。
+> 用于生成摘要的模型。可以是模型标识符字符串（例如，`'openai:gpt-5.4-mini'`）或`BaseChatModel`实例。请参阅[⟦T166⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)了解更多信息。
 >
 > **触发** `ContextSize | TriggerClause | list[ContextSize | TriggerClause] | None`
 >
 > 触发汇总的条件。可以是：
 >
-> * 单个[⟦T159⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize)元组（必须满足指定阈值）
-> * 单个 [⟦T160⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 字典（必须满足所有指定的阈值 - AND 逻辑）
+> * 单个[⟦T168⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize)元组（必须满足指定阈值）
+> * 单个 [⟦T169⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 字典（必须满足所有指定的阈值 - AND 逻辑）
 > * 混合任一形式的列表（任何项目都必须满足 - OR 逻辑）
 >
 > 支持的阈值有：
@@ -576,10 +589,10 @@ agent = create_agent(
 > * `tokens` (int): 绝对令牌数
 > * `messages` (int): 消息计数
 >
-> [⟦T164⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize) 元组恰好表达一个阈值。 [⟦T165⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 字典可以包含一个或多个阈值，例如`{"tokens": 4000, "messages": 10}`，并且必须满足字典中的所有阈值（AND）。
+> [⟦T173⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize) 元组恰好表达一个阈值。 [⟦T174⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 字典可以包含一个或多个阈值，例如`{"tokens": 4000, "messages": 10}`，并且必须满足字典中的所有阈值（AND）。
 >
-> 每个 [⟦T167⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 字典必须指定至少一个阈值。如果不提供`trigger`，则不会自动触发汇总。
->> 有关更多信息，请参阅 [⟦T169⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize) 和 [⟦T170⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 的 API 参考。
+> 每个 [⟦T176⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 字典必须指定至少一个阈值。如果不提供`trigger`，则不会自动触发汇总。
+>> 有关更多信息，请参阅 [⟦T178⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize) 和 [⟦T179⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/TriggerClause) 的 API 参考。
 >
 > **保留** `ContextSize`（默认值：('messages', 20)）
 >
@@ -589,7 +602,7 @@ agent = create_agent(
 > * `tokens` (int): 要保留的绝对令牌计数
 > * `messages` (int): 要保留的最近消息数
 >
-> 有关更多信息，请参阅 [⟦T175⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize) 的 API 参考。
+> 有关更多信息，请参阅 [⟦T184⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/ContextSize) 的 API 参考。
 >
 > **令牌计数器** `function`
 >
@@ -620,7 +633,7 @@ agent = create_agent(
 > * 触发条件列表，任意一项满足时触发（OR逻辑）
 > * 每个阈值可以使用`fraction`（模型上下文大小）、`tokens`（绝对计数）或`messages`（消息计数）
 >
-> **保留条件** 控制要保留的上下文量（准确指定一个）：
+> **保留条件** 控制要保留多少上下文（准确指定一个）：
 >
 > * `fraction` - 要保留的模型上下文大小的分数
 > * `tokens` - 要保留的绝对令牌计数
@@ -710,7 +723,7 @@ agent = create_agent(
 
 * 需要人工批准的高风险操作（例如数据库写入、金融交易）。
 * 强制进行人工监督的合规工作流程。
-* 长时间运行的对话，人工反馈指导代理。**API参考：** [⟦T190⟧](https://reference.langchain.com/python/langchain/agents/middleware/human_in_the_loop/HumanInTheLoopMiddleware)
+* 长时间运行的对话，人工反馈指导代理。**API参考：** [⟦T199⟧](https://reference.langchain.com/python/langchain/agents/middleware/human_in_the_loop/HumanInTheLoopMiddleware)
 
 默认情况下，中间件每个模型轮暂停一次。将 `interrupt_mode="per_call"` 设置为每次工具调用暂停一次，每个中断均由其 ID 应答。参见[Set the interrupt mode](/oss/python/langchain/human-in-the-loop#set-the-interrupt-mode)。
 
@@ -763,7 +776,7 @@ agent = create_agent(
 * 对生产部署实施成本控制。
 * 测试座席在特定呼叫预算内的行为。
 
-**API参考：** [⟦T192⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_call_limit/ModelCallLimitMiddleware)
+**API参考：** [⟦T201⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_call_limit/ModelCallLimitMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -807,7 +820,7 @@ agent = create_agent(
 * 对特定工具的使用实施速率限制。
 * 防止代理失控循环。
 
-**API参考：** [⟦T198⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_call_limit/ToolCallLimitMiddleware)
+**API参考：** [⟦T207⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_call_limit/ToolCallLimitMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -841,9 +854,9 @@ agent = create_agent(
 >
 > **运行限制** `number`
 >
-> 每次调用的最大工具调用数（一条用户消息 → 响应周期）。每条新用户消息都会重置。 `None`表示无运行限制。
+> 每次调用的最大工具调用数（一条用户消息 → 响应周期）。每条新用户消息都会重置。 `None` 表示无运行限制。
 >
-> **注意：** 必须至少指定`thread_limit` 或`run_limit` 之一。
+> **注意：** 必须至少指定 `thread_limit` 或 `run_limit` 之一。
 >
 > **exit_behavior** `string`（默认：继续）
 >
@@ -889,11 +902,9 @@ agent = create_agent(
 * 需要清理日志的客户服务代理。
 * 任何处理敏感用户数据的应用程序。> [!注意]
 >
-> 借助 `apply_to_output=True`，`PIIMiddleware` 还可以通过注册的流转换器编辑流式传输输出（文本增量、工具调用参数、工具输出和状态快照）。需要`langchain>=1.3.2`。参见[Register transformers on middleware](/oss/python/langchain/event-streaming#register-transformers-on-middleware)。
->
-> 流转换器保留每个文本块、工具调用参数和工具输出的最后 128 个字符，直到更多文本到达或块完成，并在保留的文本和新增量上运行检测器。只要整个匹配包含 128 个字符，在发送其任何部分之前就会检测到跨增量分割的匹配。将自定义检测器匹配保持在 128 个字符或更少：较长匹配的开头可以在其余部分到达之前发送。有关背景信息，请参阅[OWASP AI Exchange: sensitive output handling](https://owaspai.org/go/sensitiveoutputhandling)和[Split-Boundary Leaks in Streaming Guardrails](https://doi.org/10.5281/zenodo.22909585)。
+> 使用 `apply_to_output=True`，`PIIMiddleware` 在每次模型调用后检查最后一条 AI 消息，并在代理状态下对其应用策略，因此最终结果和后续模型调用会看到经过编辑的文本。 `stream()` 的输出未经过编辑：`messages` 流模式下的模型标记、`updates` 流模式下的模型步骤条目以及检查前拍摄的 `values` 快照仍包含原始文本。
 
-**API参考：** [⟦T219⟧](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware)
+**API参考：** [⟦T231⟧](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -983,7 +994,9 @@ agent3 = create_agent(
 )
 ```
 
-**自定义检测器函数签名：**检测器函数必须接受字符串（内容）并返回匹配项：
+**自定义检测器函数签名：**
+
+检测器函数必须接受字符串（内容）并返回匹配项：
 
 返回 `PIIMatch` 对象的列表：
 
@@ -1001,9 +1014,7 @@ def detector(content: str) -> list[PIIMatch]:
         },
         # ... more matches
     ]
-```
-
-> [!提示]
+```> [!提示]
 >
 > 对于定制探测器：
 >
@@ -1036,9 +1047,9 @@ def detector(content: str) -> list[PIIMatch]:
 > 模型调用前查看用户留言
 >
 > **apply_to_output** `boolean`（默认值：False）
->> 模型调用后查看AI消息。使用`langchain>=1.3.2`，还可以通过注册的流转换器编辑流式传输输出（文本增量、工具调用参数、工具输出、状态快照）。参见[event streaming](/oss/python/langchain/event-streaming#register-transformers-on-middleware)。
 >
-> **apply_to_tool_results** `boolean`（默认值：False）
+> 模型调用后查看AI消息。密文适用于代理状态，不适用于已使用 `stream()` 进行流式传输的输出。
+>> **apply_to_tool_results** `boolean`（默认值：False）
 >
 > 执行后检查工具结果消息
 
@@ -1053,7 +1064,7 @@ def detector(content: str) -> list[PIIMatch]:
 >
 > 该中间件自动为座席提供`write_todos`工具和系统提示，以指导有效的任务规划。
 
-**API参考：** [⟦T241⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)
+**API参考：** [⟦T253⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -1078,15 +1089,15 @@ agent = create_agent(
 >
 > `write_todos` 工具的自定义描述。如果未指定，则使用内置描述。
 
-### LLM 工具选择器在调用主模型之前，使用LLM智能地选择相关工具。 LLM 工具选择器可用于以下用途：
+### LLM 工具选择器
 
-* 具有许多工具（10+）的代理，其中大多数工具与每个查询都不相关。
+在调用主模型之前，使用LLM智能地选择相关工具。 LLM 工具选择器可用于以下用途：* 具有许多工具（10+）的代理，其中大多数工具与每个查询都不相关。
 * 通过过滤不相关的工具来减少代币使用。
 * 提高模型焦点和准确性。
 
 该中间件使用结构化输出来询问法学硕士哪些工具与当前查询最相关。结构化输出模式定义了可用的工具名称和描述。模型提供者通常会将此结构化输出信息添加到幕后的系统提示中。
 
-**API参考：** [⟦T245⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_selection/LLMToolSelectorMiddleware)
+**API参考：** [⟦T257⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_selection/LLMToolSelectorMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -1107,7 +1118,7 @@ agent = create_agent(
 >
 > **型号** `string | BaseChatModel`
 >
-> 工具选择模型。可以是模型标识符字符串（例如，`'openai:gpt-5.4-mini'`）或`BaseChatModel`实例。请参阅[⟦T249⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)了解更多信息。
+> 工具选择模型。可以是模型标识符字符串（例如，`'openai:gpt-5.4-mini'`）或`BaseChatModel`实例。请参阅[⟦T261⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)了解更多信息。
 >
 > 默认为代理的主要模型。
 >
@@ -1129,7 +1140,7 @@ agent = create_agent(
 >
 > **on_parsing_failure** `'error' | 'none' | 'all' | list[string] | callable` （默认：错误）
 >
-> 一旦 `max_retries` 耗尽并且响应仍然格式错误时的行为：
+> 一旦 `max_retries` 耗尽且响应仍然格式错误时的行为：
 >
 > * `'error'`：提高`ValueError`。
 > * `'none'`：不选择任何工具。
@@ -1144,7 +1155,7 @@ agent = create_agent(
 >
 > `ModelRouterMiddleware` 处于测试阶段，需要 `langchain>=1.5.0`。其 API 可能会更改，恕不另行通知。
 
-为使用决策模型运行的每个代理选择模型。在运行开始之前，中间件会要求决策模型根据最新的人工消息选择一个命名的 `ModelChoice` 条目，然后将该模型用于运行中的每个模型调用。答案以`model_route`的形式存储在代理状态中。
+为使用决策模型运行的每个代理选择模型。在运行开始之前，中间件会要求决策模型根据最新的人工消息选择一个命名的 `ModelChoice` 条目，然后将该模型用于运行中的每个模型调用。答案在代理状态中存储为`model_route`。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -1175,7 +1186,7 @@ agent = create_agent("openai:gpt-6-luna", middleware=[router])
 >
 > 命名模型选择。每个键是决策模型选择的路线标签，每个值是一个包含两个字段的`ModelChoice`：
 >
-> * `model` (`str | BaseChatModel`)：[⟦T271⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 或`BaseChatModel` 实例接受的模型标识符字符串。实例按原样使用。
+> * `model` (`str | BaseChatModel`)：[⟦T283⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 或`BaseChatModel` 实例接受的模型标识符字符串。实例按原样使用。
 > * `criteria`：模型适合的任务的描述。可以是字符串或任何其他 JSON 兼容的值。
 >
 > 必须包含至少一个选择。
@@ -1187,7 +1198,7 @@ agent = create_agent("openai:gpt-6-luna", middleware=[router])
 > **分类器** `BaseDecisionModel` *必填*
 >> 选择路线的决策模型。如果它引发错误，错误将传播并且运行结束，而不是回退到另一个模型。
 
-路由器路由最新的人工消息，如果代理状态没有，则引发`ValueError`。
+路由器路由最新的人工消息，如果代理状态没有，则引发 `ValueError`。
 
 ### 自动模式
 
@@ -1195,7 +1206,7 @@ agent = create_agent("openai:gpt-6-luna", middleware=[router])
 >
 > `AutoModeMiddleware` 处于测试阶段，需要 `langchain>=1.5.0`。其 API 可能会更改，恕不另行通知。
 
-使用决策模型阻止有风险的工具调用。在每次调用您列出的工具之前，中间件都会向决策模型询问该调用有风险或未经用户授权的概率。概率为 `0.5` 或更高的调用返回错误 `ToolMessage` 而不是运行。您未列出的工具在不分类的情况下运行。自动模式阻止呼叫；要让人批准它们，请使用 [Human-in-the-loop](#human-in-the-loop)。
+使用决策模型阻止有风险的工具调用。在每次调用您列出的工具之前，中间件都会向决策模型询问该调用有风险或未经用户授权的概率。概率为 `0.5` 或更高的调用返回错误 `ToolMessage` 而不是运行。您未列出的工具在不分类的情况下运行。自动模式阻止呼叫；要让人批准它们，请使用[Human-in-the-loop](#human-in-the-loop)。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -1224,7 +1235,7 @@ agent = create_agent(
 >
 > **工具** `list[str | BaseTool]` *必需*
 >
-> 在运行之前进行分类的工具名称或`BaseTool`实例。未列出的工具无需分类即可运行。必须包含至少一种工具。
+> 在运行之前进行分类的工具名称或 `BaseTool` 实例。未列出的工具无需分类即可运行。必须包含至少一种工具。
 >
 > **分类器** `BaseDecisionModel` *必填*
 >
@@ -1238,69 +1249,198 @@ agent = create_agent(
 >
 > 阻止的结果 (`true`) 和允许的结果 (`false`) 的描述。如果未指定，则不发送任何条件，并且决策模型依赖于`instructions`。
 
-### 提供商工具搜索
+### 工具搜索
 
-将选定的工具推迟到模型提供者的服务器端工具搜索之后，以便模型按需发现它们，而不是预先接收每个工具模式。提供商工具搜索可用于：* 减少使用许多工具时的上下文膨胀。
-* 通过仅显示相关工具来提高工具选择的准确性。
-
-> [!注意]
+`ToolSearchMiddleware` 让模型按需发现工具，而不是预先接收每个工具模式。当代理拥有大量工具目录但每个请求只需要几个工具时，请使用它。> [!注意]
 >
-> 需要具有服务器端工具搜索支持的模型：Anthropic (Claude Sonnet 4+/Opus 4+/Haiku 4.5+) 或 OpenAI (gpt-5.5+)。其他提供商提出`ValueError`。
+> 工具搜索需要`langchain>=1.6.0`。中间件处于测试阶段。
 
-**API参考：** [⟦T293⟧](https://reference.langchain.com/python/langchain/agents/middleware/provider_tool_search/ProviderToolSearchMiddleware)
+**API参考：** [⟦T306⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_search/ToolSearchMiddleware)
+
+在`searchable_tools`中传递工具名称或实例，或用`extras={"defer_loading": True}`标记工具。您不推迟的工具仍然可供模型使用。默认情况下，`tool_search` 最多返回五个关键字匹配。后续模型调用时模型可以直接调用匹配工具。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
-from langchain.agents.middleware import ProviderToolSearchMiddleware
+from langchain.agents.middleware import ToolSearchMiddleware
+from langchain.tools import tool
+
+
+@tool
+def lookup_order(order_id: str) -> str:
+    """Look up the delivery status of a customer order by ID."""
+    return "OUT_FOR_DELIVERY"
+
 
 agent = create_agent(
-    model="anthropic:claude-opus-4-8",
-    tools=[get_weather, lookup_order],
-    middleware=[
-        ProviderToolSearchMiddleware(searchable_tools=["lookup_order"]),
-    ],
+    model="openai:gpt-6.1-sol",
+    tools=[lookup_order],
+    middleware=[ToolSearchMiddleware(searchable_tools=["lookup_order"])],
 )
 ```
 
-> [手风琴] 配置选项
->
-> **可搜索工具** `list[str | BaseTool]`
->
-> 推迟提供者工具搜索的工具，按名称或实例给出。延迟工具将从模型中保留，直到搜索显示它们为止。无论此选项如何，使用 `extras={"defer_loading": True}` 构建的工具都会被推迟；如果省略`searchable_tools`，则仅推迟那些预先标记的工具。
+| `loading` |模型如何使用搜索结果 |
+| - | - |
+| `"bind"`（默认）|为后续模型请求添加匹配工具，以便模型可以直接调用它们。 |
+| `"dispatch"` |返回与 `call_tool` 一起使用的匹配工具架构。搜索不会更改模型的工具列表，这有助于保留提示缓存。 |
+| `None` |返回匹配的工具模式，而不添加执行它们的方法。将此与 [interpreters](/oss/python/deepagents/interpreters) 或其他工具执行中间件一起使用。 |
+| `"native"` |在支持的 Anthropic 和 OpenAI 型号上使用服务器端搜索。没有自动回退到客户端搜索。 |
 
-> [手风琴] 完整示例
+对于客户端搜索，默认检索器是`BM25ToolRetriever`。请参阅下面的示例，了解语义工具搜索、与代码解释器一起使用以及可搜索工具的运行时确定（例如，由用户）。> [手风琴] 语义工具搜索
 >
-> 中间件选择使用 `searchable_tools` 中包含的所有工具来进行延迟和搜索。工具还可以通过设置 `extras={"defer_loading": True}` 选择在构建时延迟。
+> 对于语义匹配，将 `EmbeddingToolRetriever` 传递为 `retriever`。使用嵌入模型或向量存储对其进行配置。默认内存存储需要 NumPy。不要在本机模式下传递检索器。
+>
+> 此示例传递由 OpenAI 嵌入支持的显式 `InMemoryVectorStore`。安装`langchain-openai`和`numpy`。在第一个示例中使用此中间件来搜索 `lookup_order`。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> from langchain.agents import create_agent
-> from langchain.agents.middleware import ProviderToolSearchMiddleware
-> from langchain.tools import tool
+> from langchain.agents.middleware import EmbeddingToolRetriever, ToolSearchMiddleware
+> from langchain_core.vectorstores import InMemoryVectorStore
+> from langchain_openai import OpenAIEmbeddings
 >
->
-> # Marked `defer_loading` at construction, so it's deferred on its own —
-> # no need to list it in `searchable_tools`.
-> @tool(extras={"defer_loading": True})
-> def send_email(to: str) -> str:
->     """Send an email."""
->     return "sent"
->
->
-> agent = create_agent(
->     model="anthropic:claude-opus-4-8",
->     tools=[send_email],
->     middleware=[ProviderToolSearchMiddleware()],
+> vector_store = InMemoryVectorStore(OpenAIEmbeddings(model="text-embedding-3-small"))
+> middleware = ToolSearchMiddleware(
+>     retriever=EmbeddingToolRetriever(vectorstore=vector_store),
+>     searchable_tools=["lookup_order"],
 > )
 > ```
 
-### 外壳工具
+> [手风琴] 提供商工具搜索
+>
+>> [!注意]
+>>
+>> 需要具有服务器端工具搜索支持的模型：Anthropic (Claude Sonnet 4+/Opus 4+/Haiku 4.5+) 或 OpenAI (gpt-5.5+)。其他提供商提出`ValueError`。
+>
+> 如果您已经使用 [⟦T324⟧](https://reference.langchain.com/python/langchain/agents/middleware/provider_tool_search/ProviderToolSearchMiddleware)，请将 `loading="native"` 设置为 `ToolSearchMiddleware` 以保留提供商端搜索。保留您的 `searchable_tools` 列表或现有的 `defer_loading` 标志。在提供商之间切换时，本机模式不会翻译搜索历史记录。
+>
+> 这些示例使用上面定义的 `lookup_order` 工具。为您使用的提供商安装 `langchain-openai` 或 `langchain-anthropic`。
+>
+> ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from langchain.agents import create_agent
+> from langchain.agents.middleware import ToolSearchMiddleware
+>
+> agent = create_agent(
+>     model="openai:gpt-6.1-sol",
+>     tools=[lookup_order],
+>     middleware=[ToolSearchMiddleware(loading="native", searchable_tools=["lookup_order"])],
+> )
+> ```
+>
+> ```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from langchain.agents import create_agent
+> from langchain.agents.middleware import ToolSearchMiddleware
+>
+> agent = create_agent(
+>     model="anthropic:claude-opus-5-5",
+>     tools=[lookup_order],
+>     middleware=[ToolSearchMiddleware(loading="native", searchable_tools=["lookup_order"])],
+> )
+> ```> [accordion] 构建自定义工具检索器
+>
+> 实施 `ToolRetriever` 来控制客户端搜索排名和过滤工具的方式。中间件将查询、当前可搜索目录和工具运行时传递给您的 `retrieve` 方法。以最佳优先顺序返回 `SearchHit` 对象。每个命中都包含目录中的一个工具和一个可选乐谱。
+>
+> 此示例匹配精确的工具名称，忽略大小写：
+>
+> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from collections.abc import Sequence
+>
+> from langchain.agents.middleware import ToolSearchMiddleware
+> from langchain.agents.middleware.tool_search import SearchHit, ToolRetriever
+> from langchain.tools import BaseTool, ToolRuntime
+>
+>
+> class ExactNameRetriever(ToolRetriever):
+>     def retrieve(
+>         self, query: str, tools: Sequence[BaseTool], runtime: ToolRuntime
+>     ) -> list[SearchHit]:
+>         name = query.strip().casefold()
+>         return [SearchHit(tool=tool) for tool in tools if tool.name.casefold() == name]
+>
+>
+> middleware = ToolSearchMiddleware(
+>     retriever=ExactNameRetriever(),
+>     searchable_tools=["lookup_order"],
+> )
+> ```
+>
+> 使用此中间件代替第一个示例中的默认中间件。要在没有线程执行器的情况下异步运行检索，还可以使用相同的参数和返回类型实现`async def aretrieve`。否则，异步代理在执行器中运行`retrieve`。> [accordion] 在代码解释器中运行发现的工具
+>
+> 当模型应从代码运行已发现的工具时设置`loading=None`。安装 `langchain-quickjs` 并将 `CodeInterpreterMiddleware` 放在 `ToolSearchMiddleware` 之前，以便解释器在搜索将工具从模型中隐藏之前看到这些工具。将该工具添加到 `ptc` 允许列表中，并使用 `defer_loading` 进行标记。该标志使工具架构远离解释器提示，而无需从解释器中删除该工具。
+>
+> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from langchain.agents import create_agent
+> from langchain.agents.middleware import ToolSearchMiddleware
+> from langchain.tools import tool
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+>
+> @tool(extras={"defer_loading": True})
+> def lookup_order(order_id: str) -> str:
+>     """Look up the delivery status of a customer order by ID."""
+>     return "OUT_FOR_DELIVERY"
+>
+>
+> agent = create_agent(
+>     model="openai:gpt-6.1-sol",
+>     tools=[lookup_order],
+>     middleware=[
+>         CodeInterpreterMiddleware(ptc=["lookup_order"]),
+>         ToolSearchMiddleware(loading=None),
+>     ],
+> )
+> ```
+>
+> `tool_search`返回schema后，模型可以在`eval`中运行`await tools.lookupOrder({ order_id: "123" })`。
+>
+>> [!警告]
+>>
+>> 解释器调用绕过每个工具的人工批准。仅公开解释器代码无需批准即可运行的工具。
 
-向代理公开持久 shell 会话以执行命令。 Shell 工具中间件可用于以下用途：
+> [手风琴] 在运行时选择可搜索工具
+>
+> 传递一个 `searchable_tools(state, runtime)` 可调用来定义每个请求的目录。它的返回值替换了从延迟标志构建的目录。在此示例中，上下文设置控制第一个示例中的`lookup_order`工具是延迟还是预先可见。
+>
+> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from collections.abc import Mapping
+> from dataclasses import dataclass
+> from typing import Any
+>
+> from langchain.agents import create_agent
+> from langchain.agents.middleware import ToolSearchMiddleware
+> from langchain.tools import BaseTool
+> from langgraph.runtime import Runtime
+>
+>
+> @dataclass
+> class Context:
+>     defer_order_lookup: bool
+>
+>
+> def order_catalog(_state: Mapping[str, Any], runtime: Runtime[Context]) -> list[BaseTool]:
+>     return [lookup_order] if runtime.context.defer_order_lookup else []
+>
+>
+> agent = create_agent(
+>     model="openai:gpt-6.1-sol",
+>     tools=[lookup_order],
+>     middleware=[ToolSearchMiddleware(searchable_tools=order_catalog)],
+>     context_schema=Context,
+> )
+>
+> agent.invoke(
+>     {"messages": [{"role": "user", "content": "What is the status of order 123?"}]},
+>     context=Context(defer_order_lookup=True),
+> )
+> ```
+>
+> 如果可调用是异步的，则使用异步代理 API，例如 `ainvoke`。推迟工具并不限制访问。要强制谁可以运行工具，请使用[tool-call hook](/oss/python/langchain/middleware/custom#wrap-style-hooks)。
+
+### 外壳工具向代理公开持久 shell 会话以执行命令。 Shell 工具中间件可用于以下用途：
 
 * 需要执行系统命令的代理
 * 开发和部署自动化任务
 * 测试和验证工作流程
-* 文件系统操作和脚本执行> [!警告]
+* 文件系统操作和脚本执行
+
+> [!警告]
 >
 > **安全注意事项**：使用适当的执行策略（`HostExecutionPolicy`、`DockerExecutionPolicy` 或 `CodexSandboxExecutionPolicy`）来匹配您的部署的安全要求。
 
@@ -1308,7 +1448,7 @@ agent = create_agent(
 >
 > **限制**：持久 shell 会话当前不支持中断（人机交互）。我们预计将来会增加对此的支持。
 
-**API参考：** [⟦T302⟧](https://reference.langchain.com/python/langchain/agents/middleware/shell_tool/ShellToolMiddleware)
+**API参考：** [⟦T352⟧](https://reference.langchain.com/python/langchain/agents/middleware/shell_tool/ShellToolMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -1327,9 +1467,7 @@ agent = create_agent(
         ),
     ],
 )
-```
-
-> [手风琴] 配置选项
+```> [手风琴] 配置选项
 >
 > **工作空间根目录** `str | Path | None`
 >
@@ -1349,18 +1487,18 @@ agent = create_agent(
 >
 > * `HostExecutionPolicy` - 完全主机访问（默认）；最适合代理已在容器或虚拟机内运行的受信任环境
 > * `DockerExecutionPolicy` - 为每个代理运行启动一个单独的 Docker 容器，提供更严格的隔离
-> * `CodexSandboxExecutionPolicy` - 重用 Codex CLI 沙箱以实现额外的系统调用/文件系统限制>
+> * `CodexSandboxExecutionPolicy` - 重用 Codex CLI 沙箱以实现额外的系统调用/文件系统限制
+>
 > **编辑规则** `tuple[RedactionRule, ...] | list[RedactionRule] | None`
 >
 > 可选的编辑规则，用于在将命令输出返回到模型之前对其进行清理。
 >
 >> [!警告]
 >>
->> 编辑规则在执行后应用，并且在使用 `HostExecutionPolicy` 时不会防止机密或敏感数据的泄露。
+>> 编辑规则在执行后应用，并且在使用 `HostExecutionPolicy` 时不会阻止机密或敏感数据的泄露。
 >
 > **工具描述** `str | None`
->
-> 已注册 shell 工具描述的可选覆盖
+>> 已注册 shell 工具描述的可选覆盖
 >
 > **工具名称** `str`（默认：shell）
 >
@@ -1368,7 +1506,7 @@ agent = create_agent(
 >
 > **shell_命令** `Sequence[str] | str | None`
 >
-> 用于启动持久会话的可选 shell 可执行文件（字符串）或参数序列。默认为`/bin/bash`。
+> 用于启动持久会话的可选 shell 可执行文件（字符串）或参数序列。默认为 `/bin/bash`。
 >
 > **环境** `Mapping[str, Any] | None`
 >
@@ -1437,11 +1575,11 @@ agent = create_agent(
 > )
 > ```
 
-### 文件系统中间件上下文工程是构建有效代理的主要挑战。当使用返回可变长度结果的工具（例如，`web_search`和RAG）时，这尤其困难，因为长工具结果可以快速填充您的上下文窗口。
+### 文件系统中间件
 
-[Deep Agents](/oss/python/deepagents/overview) 的 `FilesystemMiddleware` 提供了四种与短期和长期记忆交互的工具：
+上下文工程是构建有效代理的主要挑战。当使用返回可变长度结果的工具（例如，`web_search`和RAG）时，这尤其困难，因为长工具结果可以快速填满上下文窗口。
 
-* `ls`：列出文件系统中的文件
+[Deep Agents](/oss/python/deepagents/overview) 中的`FilesystemMiddleware` 提供了四种与短期和长期记忆交互的工具：* `ls`：列出文件系统中的文件
 * `read_file`：读取整个文件或文件中的特定行数
 * `write_file`：将新文件写入文件系统
 * `edit_file`：编辑文件系统中的现有文件
@@ -1502,7 +1640,9 @@ agent = create_agent(
 
 ### 子代理
 
-将任务交给子代理可以隔离上下文，保持主（主管）代理的上下文窗口干净，同时仍然深入执行任务。[Deep Agents](/oss/python/deepagents/overview) 的子代理中间件允许您通过 `task` 工具提供子代理。
+将任务交给子代理可以隔离上下文，保持主（主管）代理的上下文窗口干净，同时仍然深入执行任务。
+
+[Deep Agents](/oss/python/deepagents/overview) 的子代理中间件允许您通过 `task` 工具提供子代理。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents.backends import StateBackend
@@ -1747,11 +1887,9 @@ agent = create_agent(
         )
     ],
 )
-```
+```声明性子代理需要**名称**、**描述**、**模型**和**工具**。您还可以设置**系统提示**和附加**中间件**。当您想要为子代理提供额外的状态密钥以与主代理共享时，这尤其有用。
 
-声明性子代理需要**名称**、**描述**、**模型**和**工具**。您还可以设置**系统提示**和附加**中间件**。当您想要为子代理提供额外的状态密钥以与主代理共享时，这尤其有用。
-
-对于更复杂的用例，您还可以提供自己的预构建 LangGraph 图作为子代理。
+对于更复杂的用例，您还可以提供自己的预构建LangGraph图作为子代理。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import CompiledSubAgent
@@ -2055,9 +2193,9 @@ agent = create_agent(
 >
 > `RubricMiddleware` 需要 `deepagents>=0.6.5`。
 
-有些任务有明确的“完成”定义，代理无法在第一次尝试时可靠地完成任务。 `RubricMiddleware` 允许您将“完成的内容”声明为一个评分标准，并让代理进行自我评估和迭代，直到满足评分标准或达到最大迭代上限。
+有些任务有明确的“完成”定义，代理无法在第一次尝试时可靠地完成任务。 `RubricMiddleware` 允许您将“完成的内容”声明为评分标准，并让代理进行自我评估和迭代，直到满足评分标准或达到最大迭代上限。
 
-**API参考：** [⟦T339⟧](https://reference.langchain.com/python/deepagents/middleware/rubric/RubricMiddleware)
+**API参考：** [⟦T389⟧](https://reference.langchain.com/python/deepagents/middleware/rubric/RubricMiddleware)
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import RubricMiddleware, create_deep_agent
@@ -2169,18 +2307,18 @@ agent = create_deep_agent(
     ],
     checkpointer=InMemorySaver(),
 )
-```有关完整的配置选项、流事件和完整的代码生成示例，请参阅[Grading rubrics](/oss/python/deepagents/rubric)。
+```
 
-### 文件搜索
+有关完整的配置选项、流事件和完整的代码生成示例，请参阅[Grading rubrics](/oss/python/deepagents/rubric)。
 
-在文件系统上提供 Glob 和 Grep 搜索工具。文件搜索中间件可用于以下用途：
+### 文件搜索在文件系统上提供 Glob 和 Grep 搜索工具。文件搜索中间件可用于以下用途：
 
 * 代码探索与分析
 * 按名称模式查找文件
 * 使用正则表达式搜索代码内容
 * 需要文件发现的大型代码库
 
-**API参考：** [⟦T340⟧](https://reference.langchain.com/python/langchain/agents/middleware/file_search/FilesystemFileSearchMiddleware)
+**API参考：** [⟦T390⟧](https://reference.langchain.com/python/langchain/agents/middleware/file_search/FilesystemFileSearchMiddleware)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -2210,7 +2348,9 @@ agent = create_agent(
 >
 > **最大文件大小_mb** `int`（默认值：10）
 >
-> 搜索的最大文件大小（以 MB 为单位）。大于此大小的文件将被跳过。> [手风琴] 完整示例
+> 搜索的最大文件大小（以 MB 为单位）。大于此大小的文件将被跳过。
+
+> [手风琴] 完整示例
 >
 > 中间件为代理添加了两个搜索工具：
 >
@@ -2253,15 +2393,13 @@ agent = create_agent(
 > # 2. grep_search(pattern="async def", include="*.py") to find async functions
 > ```
 
-### 上下文编辑
-
-通过在达到令牌限制时清除旧工具调用输出来管理对话上下文，同时保留最近的结果。这有助于在与许多工具调用的长时间对话中保持上下文窗口的可管理性。上下文编辑对于以下用途很有用：
+### 上下文编辑通过在达到令牌限制时清除旧工具调用输出来管理对话上下文，同时保留最近的结果。这有助于在与许多工具调用的长时间对话中保持上下文窗口的可管理性。上下文编辑对于以下用途很有用：
 
 * 与许多超出令牌限制的工具调用进行长时间对话
 * 通过删除不再相关的旧工具输出来降低代币成本
 * 仅维护上下文中最新的 N 个工具结果
 
-**API参考：** [⟦T350⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ContextEditingMiddleware)、[⟦T351⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ClearToolUsesEdit)
+**API参考：** [⟦T400⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ContextEditingMiddleware)、[⟦T401⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ClearToolUsesEdit)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -2285,13 +2423,13 @@ agent = create_agent(
 >
 > **编辑** `list[ContextEdit]` （默认值：\[ClearToolUsesEdit()]）
 >
-> [⟦T353⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ContextEdit) 应用策略列表
+> [⟦T403⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ContextEdit) 应用策略列表
 >
 > **token_count_method** `string`（默认值：近似值）
 >
 > 令牌计数方法。选项：`'approximate'` 或 `'model'`
 >
-> **[⟦T357⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ClearToolUsesEdit) 选项：**
+> **[⟦T407⟧](https://reference.langchain.com/python/langchain/agents/middleware/context_editing/ClearToolUsesEdit) 选项：**
 >
 > **触发** `number`（默认：100000）
 >
@@ -2313,7 +2451,7 @@ agent = create_agent(
 >
 > 要从清除中排除的工具名称列表。这些工具的输出永远不会被清除。
 >
-> **占位符** `string`（默认值：\[清除]）
+> **占位符** `string` （默认值：\[清除]）
 >
 > 为清除的工具输出插入占位符文本。这替换了原始工具消息内容。> [手风琴] 完整示例
 >
@@ -2358,7 +2496,7 @@ agent = create_agent(
 * 当外部工具不可用或昂贵时开发代理。
 * 在实施实际工具之前对代理工作流程进行原型设计。
 
-**API参考：** [⟦T366⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_emulator/LLMToolEmulator)
+**API参考：** [⟦T416⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_emulator/LLMToolEmulator)
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -2379,7 +2517,7 @@ agent = create_agent(
 >
 > **型号** `string | BaseChatModel`
 >
-> 用于生成模拟工具响应的模型。可以是模型标识符字符串（例如，`'google_genai:gemini-4-hydrogen'`）或`BaseChatModel`实例。如果未指定，则默认为代理的型号。请参阅[⟦T373⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)了解更多信息。
+> 用于生成模拟工具响应的模型。可以是模型标识符字符串（例如，`'google_genai:gemini-4-hydrogen'`）或`BaseChatModel`实例。如果未指定，则默认为代理的型号。请参阅[⟦T423⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)了解更多信息。
 
 > [手风琴] 完整示例
 >

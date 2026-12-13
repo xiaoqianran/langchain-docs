@@ -873,57 +873,78 @@ await agent.invoke(
 
 ## 通过人机交互进行流式传输
 
-您可以在代理运行时使用 `stream_events()` 传输实时更新并处理中断。使用 `stream.messages` 传输 LLM 令牌，并使用 `stream.values` 检查代理状态快照是否有中断。
+您可以使用 `stream()` 而不是 `invoke()` 在代理运行和处理中断时获取实时更新。
+
+使用 `streamMode: ["updates", "messages"]` 传输代理进度和 LLM 令牌。每个块作为 `[mode, chunk]` 元组到达。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { AIMessage } from "langchain";
 import { Command } from "@langchain/langgraph";
 
 const config = { configurable: { thread_id: "some_id" } };
 
 // Stream agent progress and LLM tokens until interrupt
-const stream = await agent.streamEvents(
+for await (const [mode, chunk] of await agent.stream(
     { messages: [{ role: "user", content: "Delete old records from the database" }] },
-    { ...config, version: "v3" }  // [!code highlight]
-);
-for await (const message of stream.messages) {  // [!code highlight]
-    for await (const token of message.text) {  // [!code highlight]
-        process.stdout.write(token);
+    { ...config, streamMode: ["updates", "messages"] }  // [!code highlight]
+)) {
+    if (mode === "messages") {
+        // LLM token
+        const [token, metadata] = chunk;
+        if (AIMessage.isInstance(token) && token.text) {
+            process.stdout.write(token.text);
+        }
+    } else if (mode === "updates") {
+        // Check for interrupt
+        if ("__interrupt__" in chunk) {
+            console.log(`\n\nInterrupt: ${JSON.stringify(chunk.__interrupt__)}`);
+        }
     }
 }
 
-// Check whether the run paused for human input
-if (stream.interrupted) {  // [!code highlight]
-    console.log(`\n\nInterrupt: ${JSON.stringify(stream.interrupts)}`);  // [!code highlight]
-}
-
 // Resume with streaming after human decision
-const resumeStream = await agent.streamEvents(
+for await (const [mode, chunk] of await agent.stream(
     new Command({ resume: { decisions: [{ type: "approve" }] } }),
-    { ...config, version: "v3" }  // [!code highlight]
-);
-for await (const message of resumeStream.messages) {  // [!code highlight]
-    for await (const token of message.text) {
-        process.stdout.write(token);
+    { ...config, streamMode: ["updates", "messages"] }
+)) {
+    if (mode === "messages") {
+        const [token, metadata] = chunk;
+        if (AIMessage.isInstance(token) && token.text) {
+            process.stdout.write(token.text);
+        }
     }
 }
 ```
 
-在[per-call mode](#pause-once-per-tool-call)中，`stream.interrupts`为每个门控工具调用保留一个条目，其中中断值在`payload`中，而没有`response_schema`。使用由 `interruptId` 键入的对象继续：
+在[per-call mode](#pause-once-per-tool-call)中，每个门控工具调用都会在其自己的`__interrupt__`更新中到达。收集它们，然后使用由中断 ID 键入的对象继续：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+const streamInterrupts = [];
+for await (const [mode, chunk] of await agent.stream(
+  {
+    messages: [
+      { role: "user", content: "Archive old orders, then delete them." },
+    ],
+  },
+  { ...config, streamMode: ["updates", "messages"] },
+)) {
+  if (mode === "updates" && "__interrupt__" in chunk) {
+    streamInterrupts.push(...chunk.__interrupt__.filter(isToolApprovalInterrupt));
+  }
+}
+
 const streamDecisions = Object.fromEntries(
-  stream.interrupts.map((interrupt) => [
-    interrupt.interruptId,
-    { type: "approve" },
-  ]),
+  streamInterrupts.map((interrupt) => [interrupt.id, { type: "approve" }]),
 );
-stream = await agent.streamEvents(new Command({ resume: streamDecisions }), {
-  ...config,
-  version: "v3",
-});
-for await (const message of stream.messages) {
-  for await (const token of message.text) {
-    process.stdout.write(token);
+for await (const [mode, chunk] of await agent.stream(
+  new Command({ resume: streamDecisions }),
+  { ...config, streamMode: ["updates", "messages"] },
+)) {
+  if (mode === "messages") {
+    const [token] = chunk;
+    if (token.text) {
+      process.stdout.write(token.text);
+    }
   }
 }
 ```
@@ -936,9 +957,9 @@ for await (const message of stream.messages) {
 2. 中间件检查工具调用的响应。
 3. 如果任何调用需要人工输入，中间件将使用 `actionRequests` 和 `reviewConfigs` 构建 [HITLRequest](https://reference.langchain.com/javascript/langchain/index/HITLRequest) 并调用 [interrupt](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)。
 4. 代理等待人类的决定。
-5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，针对拒绝的调用合成[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)，直接将人工回复作为`respond`决策的[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)返回，然后恢复执行。
+5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，综合[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)的拒绝调用，直接返回人工回复作为[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)的`respond`决策，并恢复执行。
 
-在 [per-call mode](#pause-once-per-tool-call) 中，`afterModel` 钩子不执行任何操作。相反，中间件会在每个门控调用运行时暂停它，每次调用一个[interrupt](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)，并在调用决策到达后运行该工具。
+在 [per-call mode](#pause-once-per-tool-call) 中，`afterModel` 钩子不执行任何操作。相反，中间件会在每个门控调用运行时暂停它，每次调用一个 [interrupt](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)，并在调用决策到达后运行该工具。
 
 ## 自定义 HITL 逻辑
 

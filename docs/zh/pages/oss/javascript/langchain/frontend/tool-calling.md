@@ -17,26 +17,27 @@
 当LangGraph代理决定需要外部数据时，它会发出一个或多个
 **工具调用**作为 AI 消息的一部分。每个工具调用包括：
 
-* **名称**：被调用的工具（例如`"get_weather"`、`"calculator"`）
+* **名称**：正在调用的工具（例如`"get_weather"`、`"calculator"`）
 * **args**：传递给工具的结构化参数
 * **id**：将调用链接到其结果的唯一标识符
 
 代理运行时执行该工具，结果作为
-`ToolMessage`。 [⟦T14⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子将所有这些统一到一个单一的
+`ToolMessage`。 [⟦T11⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子将所有这些统一到一个单一的
 `toolCalls`数组，可以直接渲染。
 
 ## 设置`useStream`
 
-第一步是将 [⟦T17⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到您的代理后端。钩子返回
-反应状态，包括实时更新的`toolCalls`数组
+第一步是将 [⟦T14⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到您的代理后端。钩子返回
+反应状态包括一个实时更新的`toolCalls`数组
 代理流。
 
 > [!注意]
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
+import { AIMessage } from "langchain";
 
 const AGENT_URL = "http://localhost:2024";
 
@@ -48,76 +49,15 @@ export function Chat() {
 
   return (
     <div>
-      {stream.messages.map((msg) => (
-        <Message key={msg.id} message={msg} toolCalls={stream.toolCalls} />
-      ))}
+      {stream.messages.map((msg) =>
+        AIMessage.isInstance(msg) ? (
+          <Message key={msg.id} message={msg} toolCalls={stream.toolCalls} />
+        ) : (
+          <p key={msg.id}>{msg.text}</p>
+        ),
+      )}
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "tool_calling",
-});
-</script>
-
-<template>
-  <div>
-    <Message
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :message="msg"
-      :tool-calls="stream.toolCalls.value"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "tool_calling",
-  });
-</script>
-
-<div>
-  {#each stream.messages as msg (msg.id)}
-    <Message message={msg} toolCalls={stream.toolCalls} />
-  {/each}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    @for (msg of stream.messages(); track msg.id) {
-      <app-message [message]="msg" [toolCalls]="stream.toolCalls()" />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "tool_calling",
-  });
 }
 ```## AssembledToolCall 类型
 
@@ -136,7 +76,7 @@ interface AssembledToolCall<
   input: TInput;
   args: TInput;
   output: TOutput | null;
-  status: "running" | "finished" | "error";
+  status: "running" | "finished" | "error" | "incomplete";
   error: string | undefined;
 }
 ```
@@ -150,8 +90,13 @@ interface AssembledToolCall<
 | `input` |代理传递给工具的结构化参数 |
 | `args` | `input`的别名，匹配消息级工具调用 |
 | `output` |成功调用后的工具输出，或运行时或错误后的`null` |
-| `status` |生命周期状态：`"running"`、`"finished"` 或 `"error"` |
+| `status` |生命周期状态：`"running"`、`"finished"`、`"error"` 或 `"incomplete"` |
 | `error` |工具调用失败时的错误详细信息 |
+
+当调用没有结果并且没有运行正在流式传输时，调用是`"incomplete"`：
+运行停止、失败或等待中断。检查`stream.interrupt`来告诉
+等待运行结束的人批准的调用。恢复运行
+呼叫再次使其`"running"`。
 
 ## 每条消息的过滤工具调用
 
@@ -180,12 +125,11 @@ function Message({
     </div>
   );
 }
-```
-
-## 构建专用工具卡
+```## 构建专用工具卡
 
 不要转储原始 JSON，而是为每个工具构建专用的 UI 组件。使用
-`name` 选择正确的卡：
+`name` 选择正确的卡片。 `input` 和 `output` 的类型为 `unknown`，因此
+将它们转换为卡期望的类型：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function ToolCard({ toolCall }: { toolCall: AssembledToolCall }) {
@@ -197,9 +141,18 @@ function ToolCard({ toolCall }: { toolCall: AssembledToolCall }) {
     return <ErrorCard name={toolCall.name} error={toolCall.error} />;
   }
 
+  if (toolCall.status === "incomplete") {
+    return <IncompleteCard name={toolCall.name} />;
+  }
+
   switch (toolCall.name) {
     case "get_weather":
-      return <WeatherCard input={toolCall.input} output={toolCall.output} />;
+      return (
+        <WeatherCard
+          input={toolCall.input as WeatherInput}
+          output={toolCall.output as WeatherOutput}
+        />
+      );
     case "calculator":
       return (
         <CalculatorCard input={toolCall.input} output={toolCall.output} />
@@ -215,12 +168,15 @@ function ToolCard({ toolCall }: { toolCall: AssembledToolCall }) {
 ### 天气卡示例
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+type WeatherInput = { location: string };
+type WeatherOutput = { temperature: number; condition: string };
+
 function WeatherCard({
   input,
   output,
 }: {
-  input: { location: string };
-  output: { temperature: number; condition: string };
+  input: WeatherInput;
+  output: WeatherOutput;
 }) {
   return (
     <div className="rounded-lg border p-4">
@@ -235,7 +191,9 @@ function WeatherCard({
 }
 ```
 
-### 加载和错误状态始终处理待处理和错误状态，以便为用户提供清晰的反馈：
+### 加载和错误状态
+
+始终处理待处理和错误状态，以便为用户提供清晰的反馈：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function LoadingCard({ name }: { name: string }) {
@@ -287,7 +245,7 @@ type WeatherToolCall = ToolCallFromTool<typeof getWeather>;
 
 ## 渲染工具调用内联流文本
 
-工具调用通常与流文本交织在一起。 [⟦T45⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 挂钩
+工具调用通常与流文本交织在一起。 [⟦T49⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 挂钩
 保持 `toolCalls` 与流同步，因此待处理的卡片一旦出现
 代理在工具完成执行之前发出调用。
 
@@ -295,15 +253,15 @@ type WeatherToolCall = ToolCallFromTool<typeof getWeather>;
 
 1. AI 传入的文本
 2. 发出工具调用时的加载卡
-3. 工具完成后，卡片会更新以显示结果
-
-> [!注意]
+3. 工具完成后，卡片会更新以显示结果> [!注意]
 >
 > 工具调用就地更新。同样的`callId`从`"running"`过渡到
 > `"finished"`（或`"error"`），因此您的 UI 重新渲染相同的组件
 > 具有新状态。
 
-## 处理多个并发工具调用代理可以并行调用多个工具。 `toolCalls` 数组将包含
+## 处理多个并发工具调用
+
+代理可以并行调用多个工具。 `toolCalls` 数组将包含
 同时使用`status: "running"`进行多个条目。每一个解决
 独立地，所以你的 UI 应该优雅地处理部分完成：
 
@@ -329,9 +287,9 @@ function ToolCallList({ toolCalls }: { toolCalls: AssembledToolCall[] }) {
 
 构建工具调用 UI 时请遵循以下准则：
 
-* **始终处理所有三种状态**：`running`、`finished` 和 `error`。
-  用户永远不应该看到空白卡。
-* **安全地验证结果**。工具输出的类型为 `unknown`，直到您
+* **始终处理所有四种状态**：`running`、`finished`、`error` 和
+  `incomplete`。用户永远不应该看到空白卡。
+* **安全地验证结果**。工具输出被键入为`unknown`，直到您
   将它们缩小到特定的卡。
 * **提供通用后备**。并非每个工具都需要定制卡。渲染
   未知工具名称的可折叠 JSON 视图。

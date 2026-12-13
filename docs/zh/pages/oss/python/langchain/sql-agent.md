@@ -514,21 +514,12 @@ agent = create_agent(
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 question = "Which genre on average has the longest tracks?"
 
-stream = agent.stream_events(
+for step in agent.stream(
     {"messages": [{"role": "user", "content": question}]},
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output
+    stream_mode="values",
+    version="v2",
+):
+    step["data"]["messages"][-1].pretty_print()
 ```
 
 ```
@@ -837,7 +828,7 @@ agent = create_agent(
 
 > [!注意]
 >
-> 我们在代理中添加了 [checkpointer](/oss/python/langchain/short-term-memory)，以允许暂停和恢复执行。有关此内容以及可用中间件配置的详细信息，请参阅 [human-in-the-loop guide](/oss/python/langchain/human-in-the-loop)。
+> 我们在代理中添加了 [checkpointer](/oss/python/langchain/short-term-memory)，以允许暂停和恢复执行。有关此内容以及可用中间件配置的详细信息，请参阅[human-in-the-loop guide](/oss/python/langchain/human-in-the-loop)。
 
 在运行代理时，它现在将在执行 `sql_db_query` 工具之前暂停以进行审查：
 
@@ -845,22 +836,19 @@ agent = create_agent(
 question = "Which genre on average has the longest tracks?"
 config = {"configurable": {"thread_id": "1"}} # [!code highlight]
 
-stream = agent.stream_events( # [!code highlight]
+for step in agent.stream(
     {"messages": [{"role": "user", "content": question}]},
     config, # [!code highlight]
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-if stream.interrupted: # [!code highlight]
-    print("INTERRUPTED:") # [!code highlight]
-    interrupt = stream.interrupts[0] # [!code highlight]
-    for request in interrupt.value["action_requests"]: # [!code highlight]
-        print(request["description"]) # [!code highlight]
+    stream_mode="values",
+    version="v2",
+):
+    if step["interrupts"]: # [!code highlight]
+        print("INTERRUPTED:") # [!code highlight]
+        interrupt = step["interrupts"][0] # [!code highlight]
+        for request in interrupt.value["action_requests"]: # [!code highlight]
+            print(request["description"]) # [!code highlight]
+    else:
+        step["data"]["messages"][-1].pretty_print()
 ```
 
 ```
@@ -873,27 +861,24 @@ Tool: sql_db_query
 Args: {'query': 'SELECT g.Name AS Genre, AVG(t.Milliseconds) AS AvgTrackLength FROM Track t JOIN Genre g ON t.GenreId = g.GenreId GROUP BY g.Name ORDER BY AvgTrackLength DESC LIMIT 1;'}
 ```
 
-我们可以使用 [Command](/oss/python/langgraph/graph-api-send-command#combine-control-flow-and-state-updates-with-command) 恢复执行，在本例中接受查询：
+我们可以恢复执行，在本例中使用 [Command](/oss/python/langgraph/graph-api-send-command#combine-control-flow-and-state-updates-with-command) 接受查询：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.types import Command # [!code highlight]
 
-stream = agent.stream_events( # [!code highlight]
+for step in agent.stream(
     Command(resume={"decisions": [{"type": "approve"}]}), # [!code highlight]
     config,
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-if stream.interrupted:
-    print("INTERRUPTED:")
-    interrupt = stream.interrupts[0]
-    for request in interrupt.value["action_requests"]:
-        print(request["description"])
+    stream_mode="values",
+    version="v2",
+):
+    if step["interrupts"]:
+        print("INTERRUPTED:")
+        interrupt = step["interrupts"][0]
+        for request in interrupt.value["action_requests"]:
+            print(request["description"])
+    else:
+        step["data"]["messages"][-1].pretty_print()
 ```
 
 ```

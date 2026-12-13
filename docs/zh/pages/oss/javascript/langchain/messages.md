@@ -203,7 +203,7 @@ const response = await model.invoke(messages);
 >
 > **id** `string`
 >
-> 消息的唯一标识符（由 LangChain 自动生成或在提供商响应中返回）
+> 消息的唯一标识符（由LangChain自动生成或在提供商响应中返回）
 >
 > **使用元数据** `UsageMetadata | None`
 >
@@ -263,7 +263,7 @@ console.log(response.usage_metadata);
 >
 > 完成原因字段需要 `@langchain/core>=1.5.0` 以及映射完成原因的集成，例如 `@langchain/openai>=1.8.5`、`@langchain/anthropic>=1.6.6`、`@langchain/google-genai>=2.3.7` 或 `@langchain/aws>=1.5.3`。
 
-[⟦T59⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 记录了模型为何在`response_metadata` 停止：
+[⟦T59⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 记录模型为何在`response_metadata` 停止：
 
 |关键|价值|
 | - | - |
@@ -315,7 +315,7 @@ for (const chunk of chunks) {
 
 ### 工具消息
 
-对于支持[tool calling](/oss/javascript/langchain/models#tool-calling)的模型，AI消息可以包含工具调用。工具消息用于将单个工具执行的结果传递回模型。
+对于支持[tool calling](/oss/javascript/langchain/models#tool-calling)的型号，AI消息可以包含工具调用。工具消息用于将单个工具执行的结果传递回模型。
 
 [Tools](/oss/javascript/langchain/tools)可以直接生成[⟦T85⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)对象。下面，我们展示一个简单的例子。阅读[tools guide](/oss/javascript/langchain/tools)了解更多信息。
 
@@ -431,9 +431,9 @@ const humanMessage = new HumanMessage({
 
 ### 标准内容块
 
-LangChain 提供跨提供商工作的消息内容的标准表示形式。
+LangChain 为跨提供商的消息内容提供标准表示。
 
-消息对象实现一个 `contentBlocks` 属性，它将延迟地将 `content` 属性解析为标准的、类型安全的表示形式。例如，从[⟦T100⟧](/oss/javascript/integrations/chat/anthropic)或[⟦T101⟧](/oss/javascript/integrations/chat/openai)生成的消息将包含相应提供者格式的`thinking`或`reasoning`块，但可以延迟解析为一致的[⟦T104⟧](#content-block-reference)表示：> [标签] Anthropic
+消息对象实现了一个 `contentBlocks` 属性，它将惰性地将 `content` 属性解析为标准的、类型安全的表示形式。例如，从[⟦T100⟧](/oss/javascript/integrations/chat/anthropic)或[⟦T101⟧](/oss/javascript/integrations/chat/openai)生成的消息将包含相应提供者格式的`thinking`或`reasoning`块，但可以延迟解析为一致的[⟦T104⟧](#content-block-reference)表示：> [标签] Anthropic
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { AIMessage } from "@langchain/core/messages";
@@ -511,129 +511,143 @@ LangChain 提供跨提供商工作的消息内容的标准表示形式。
 [Chat models](/oss/javascript/langchain/models)可以接受多模态数据作为输入并生成
 它作为输出。下面我们展示了具有多模式数据的输入消息的简短示例。
 
-> [!注意]
->
-> 额外的键可以包含在内容块的顶层或嵌套在 `"extras": {"key": value}` 中。
->
-> [OpenAI](/oss/javascript/integrations/chat/openai),
-> 例如，需要 PDF 的文件名。参见[provider page](/oss/javascript/integrations/providers/overview)
-> 针对您选择的型号了解具体信息。
+对于 Base64 图像和 PDF 输入，设置 `mimeType` 以匹配文件格式。
+当您将内联 PDF 发送到 OpenAI 时，请在文件块上设置 `metadata.filename`。
+参见[PDFs with ChatOpenAI](/oss/javascript/integrations/chat/openai#pdf-input)。
 
-```typescript Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { readFileSync } from "node:fs";
+
+import { HumanMessage } from "langchain";
+
 // From URL
-const message = new HumanMessage({
-  content: [
+const urlMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this image." },
     {
       type: "image",
-      source_type: "url",
-      url: "https://example.com/path/to/image.jpg"
+      url: "https://example.com/path/to/image.jpg",
     },
   ],
 });
 
 // From base64 data
-const message = new HumanMessage({
-  content: [
+const base64Message = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this image." },
     {
       type: "image",
-      source_type: "base64",
-      mime_type: "image/jpeg",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
+      mimeType: "image/jpeg",
+      data: readFileSync("./image.jpg").toString("base64"),
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this image." },
-    { type: "image", source_type: "id", id: "file-abc123" },
+    { type: "image", fileId: "file-abc123" },
   ],
 });
 ```
 
-```typescript PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-// From URL
-const message = new HumanMessage({
-  content: [
-    { type: "text", text: "Describe the content of this document." },
-    { type: "file", source_type: "url", url: "https://example.com/path/to/document.pdf", mime_type: "application/pdf" },
-  ],
-});
+```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { readFileSync } from "node:fs";
 
-// From base64 data
-const message = new HumanMessage({
-  content: [
+import { HumanMessage } from "langchain";
+
+// From URL
+const urlMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this document." },
     {
       type: "file",
-      source_type: "base64",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
-      mime_type: "application/pdf",
+      url: "https://example.com/path/to/document.pdf",
+      mimeType: "application/pdf",
+    },
+  ],
+});
+
+// From base64 data
+const base64Message = new HumanMessage({
+  contentBlocks: [
+    { type: "text", text: "Describe the content of this document." },
+    {
+      type: "file",
+      data: readFileSync("./document.pdf").toString("base64"),
+      mimeType: "application/pdf",
+      metadata: { filename: "document.pdf" },
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this document." },
-    { type: "file", source_type: "id", id: "file-abc123" },
+    { type: "file", fileId: "file-abc123" },
   ],
 });
 ```
 
-```typescript Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { readFileSync } from "node:fs";
+
+import { HumanMessage } from "langchain";
+
 // From base64 data
 const message = new HumanMessage({
-  content: [
+  contentBlocks: [
     { type: "text", text: "Describe the content of this audio." },
     {
       type: "audio",
-      source_type: "base64",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
+      mimeType: "audio/wav",
+      data: readFileSync("./audio.wav").toString("base64"),
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this audio." },
-    { type: "audio", source_type: "id", id: "file-abc123" },
+    { type: "audio", fileId: "file-abc123" },
   ],
 });
 ```
 
 ```typescript Video input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { readFileSync } from "node:fs";
+
+import { HumanMessage } from "langchain";
+
 // From base64 data
 const message = new HumanMessage({
-  content: [
+  contentBlocks: [
     { type: "text", text: "Describe the content of this video." },
     {
       type: "video",
-      source_type: "base64",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
+      mimeType: "video/mp4",
+      data: readFileSync("./video.mp4").toString("base64"),
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this video." },
-    { type: "video", source_type: "id", id: "file-abc123" },
+    { type: "video", fileId: "file-abc123" },
   ],
 });
 ```
 
 > [!警告]
 >
-> 并非所有型号都支持所有文件类型。检查模型提供商的[reference](https://reference.langchain.com/python/integrations/)以了解支持的格式和大小限制。### 内容块引用
+> 并非所有型号都支持所有文件类型。检查模型提供商的[reference](https://reference.langchain.com/python/integrations/)以了解支持的格式和大小限制。
 
-内容块（在创建消息或访问`contentBlocks`字段时）表示为类型对象列表。列表中的每个项目必须遵守以下块类型之一：
+### 内容块引用内容块（在创建消息或访问`contentBlocks`字段时）表示为类型对象列表。列表中的每个项目必须遵守以下块类型之一：
 
 > [手风琴] 核心
 >
@@ -729,7 +743,7 @@ const message = new HumanMessage({
 >>
 >> **文件ID** `string`
 >>
->> 引用外部文件存储系统中的图像（例如OpenAI或Anthropic的文件API）。
+>> 引用外部文件存储系统中的图像（例如，OpenAI或Anthropic的文件API）。
 >>
 >> **mimeType** `string`
 >>
@@ -811,7 +825,7 @@ const message = new HumanMessage({
 >> **用途：** 文档文本（`.txt`、`.md`）
 >>
 >> **类型** `string` *必填*
->>>> 始终`"text-plain"`
+>>>> 永远`"text-plain"`
 >>
 >> **文字** `string` *必填*
 >>
@@ -927,7 +941,7 @@ const message = new HumanMessage({
 >
 >> [手风琴] ContentBlock.Tools.ServerToolCallChunk
 >>
->> **用途：**流式传输服务器端工具调用片段
+>> **用途：**流式传输服务端工具调用片段
 >>
 >> **类型** `string` *必填*
 >>
@@ -990,7 +1004,7 @@ const message = new HumanMessage({
 >
 > 其他特定于提供商的内容类型可以在每个模型提供商的[reference documentation](/oss/javascript/integrations/providers/overview) 中找到。
 
-在导入 [⟦T203⟧](https://reference.langchain.com/javascript/langchain-core/messages/ContentBlock) 类型时，上述每个内容块都可以作为类型单独寻址。
+在导入 [⟦T204⟧](https://reference.langchain.com/javascript/langchain-core/messages/ContentBlock) 类型时，上述每个内容块都可以作为类型单独寻址。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ContentBlock } from "langchain";
@@ -1015,7 +1029,7 @@ const imageBlock: ContentBlock.Multimodal.Image = {
 >
 > 内容块作为 LangChain v1 中消息的新属性引入，以标准化跨提供商的内容格式，同时保持与现有代码的向后兼容性。
 >
-> 内容块不是 [⟦T204⟧](https://reference.langchain.com/javascript/langchain-core/messages/BaseMessage) 属性的替代品，而是一个可用于以标准化格式访问消息内容的新属性。
+> 内容块不是 [⟦T205⟧](https://reference.langchain.com/javascript/langchain-core/messages/BaseMessage) 属性的替代品，而是一个可用于以标准化格式访问消息内容的新属性。
 
 ## 通知
 
@@ -1023,7 +1037,7 @@ const imageBlock: ContentBlock.Multimodal.Image = {
 
 > [!注意]
 >
-> 通知元数据需要`@langchain/core>=1.3.2`。标记`ToolMessage`需要`@langchain/core>=1.4.2`。
+> 通知元数据需要`@langchain/core>=1.3.2`。标记 `ToolMessage` 需要 `@langchain/core>=1.4.2`。
 
 `addNotificationMetadata` 返回 `HumanMessage` 或 `ToolMessage` 的副本，其中 `source` 命名添加它的功能，以及带有该功能字段的可选 `data`：
 
@@ -1055,7 +1069,7 @@ LangChain通知来源包括：
 
 |来源 |添加时间 |详情 |
 | - | - | - |
-| `hitl_interrupt_decision` |人机循环中间件为 `reject` 或 `respond` 决策创建工具消息。 `data` 有`decision`。 | [Interrupt decision types](/oss/javascript/langchain/human-in-the-loop#interrupt-decision-types) |
+| `hitl_interrupt_decision` |人机循环中间件为 `reject` 或 `respond` 决策创建工具消息。 `data` 有 `decision`。 | [Interrupt decision types](/oss/javascript/langchain/human-in-the-loop#interrupt-decision-types) |
 | `summarization` |摘要中间件汇总对话历史记录。 | [Summarization](/oss/javascript/langchain/middleware/built-in#summarization) |
 
 Deep Agents通知来源包括：
@@ -1087,7 +1101,7 @@ const restored = await load<HumanMessage>(JSON.stringify(serialized));
 
 ## 与聊天模型一起使用
 
-[Chat models](/oss/javascript/langchain/models) 接受一系列消息对象作为输入，并返回 [⟦T229⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 作为输出。交互通常是无状态的，因此简单的对话循环涉及调用具有不断增长的消息列表的模型。
+[Chat models](/oss/javascript/langchain/models) 接受一系列消息对象作为输入，并返回 [⟦T230⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 作为输出。交互通常是无状态的，因此简单的对话循环涉及调用具有不断增长的消息列表的模型。
 
 请参阅以下指南以了解更多信息：
 

@@ -584,7 +584,10 @@ print(result["messages"][-1].content)  # [!code highlight]
 >
 > 对于典型的 `interrupt_on` HITL 暂停，以平坦的 `{"decisions": [...]}` 有效负载恢复，其形状与 `.invoke()` 相同。当多个中断同时挂起时（例如，并行分支），请将每个中断 ID 映射到其恢复值。参见[Handling multiple interrupts](/oss/python/langgraph/interrupts#handling-multiple-interrupts)。
 
+将 `stream_mode=["messages", "updates"]` 与 `version="v2"` 结合使用，以统一的 StreamPart 格式传输 LLM 令牌并捕获 HITL 中断。
+
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.messages import AIMessage
 from langchain_core.utils.uuid import uuid7
 from langgraph.types import Command
 
@@ -594,20 +597,21 @@ stream_input = {"messages": [{"role": "user", "content": "Delete the file temp.t
 while True:
     pending_interrupt = None
 
-    for mode, data in agent.stream(  # [!code highlight]
+    for chunk in agent.stream(  # [!code highlight]
         stream_input,
         stream_mode=["messages", "updates"],  # [!code highlight]
+        version="v2",  # [!code highlight]
         config=config,
     ):
-        if mode == "messages":
-            token, metadata = data
-            # Display tokens in real time
-            if token.content:
-                print(token.content, end="", flush=True)
+        if chunk["type"] == "messages":
+            token, metadata = chunk["data"]
+            # Display AI tokens in real time (`messages` also carries tool messages)
+            if isinstance(token, AIMessage) and token.text:
+                print(token.text, end="", flush=True)
 
-        elif mode == "updates" and isinstance(data, dict):
-            if "__interrupt__" in data:  # [!code highlight]
-                pending_interrupt = data["__interrupt__"][0]  # [!code highlight]
+        elif chunk["type"] == "updates" and isinstance(chunk["data"], dict):
+            if "__interrupt__" in chunk["data"]:  # [!code highlight]
+                pending_interrupt = chunk["data"]["__interrupt__"][0]  # [!code highlight]
 
     # If no interrupt occurred, the agent finished
     if pending_interrupt is None:
@@ -745,7 +749,7 @@ agent = create_deep_agent(
 
 当子代理触发中断时，处理是相同的 - 检查结果中的 `__interrupt__` 并使用 `Command` 恢复。
 
-流式传输时，子代理中断也会作为父 `updates` 流中的 `__interrupt__` 条目出现。您不需要 `subgraphs=True` 来进行中断传递。如果您还想流式传输子代理令牌和进度事件，请启用`subgraphs=True`。完整图案请参见[Handle interrupts with streaming](#handle-interrupts-with-streaming)。### 工具调用中的中断
+流式传输时，子代理中断也会作为父 `updates` 流中的 `__interrupt__` 条目出现。您不需要 `subgraphs=True` 来进行中断传送。如果您还想流式传输子代理令牌和进度事件，请启用`subgraphs=True`。完整图案请参见[Handle interrupts with streaming](#handle-interrupts-with-streaming)。### 工具调用中的中断
 
 子代理工具可以直接调用`interrupt()`暂停执行并等待批准：
 
@@ -871,7 +875,7 @@ Execution completed!
 >
 > 文件系统权限中断需要`deepagents>=0.6.8`。
 
-除了`interrupt_on`之外，您还可以通过用`mode="interrupt"`标记[permission rule](/oss/python/deepagents/permissions)来暂停内置文件系统工具。当代理在与中断模式规则匹配的路径上调用 `write_file` 或 `edit_file` 时，`create_deep_agent` 会引发与配置工具相同的人机循环中断，并使用文件系统工具的名称作为操作名称。
+除了`interrupt_on`之外，您可以通过用`mode="interrupt"`标记[permission rule](/oss/python/deepagents/permissions)来暂停内置文件系统工具。当代理在与中断模式规则匹配的路径上调用 `write_file` 或 `edit_file` 时，`create_deep_agent` 会引发与已配置工具相同的人机循环中断，并使用文件系统工具的名称作为操作名称。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import FilesystemPermission, create_deep_agent

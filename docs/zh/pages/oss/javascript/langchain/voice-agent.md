@@ -109,7 +109,7 @@ flowchart LR
 
 * 协调三步管道：
   * [Speech-to-text (STT)](#1-speech-to-text)：将音频转发到 STT 提供者（例如 AssemblyAI），接收转录事件
-  * [Agent](#2-langchain-agent)：使用LangChain代理处理成绩单，流响应令牌
+  * [Agent](#2-langchain-agent)：使用LangChain代理处理记录，流响应令牌
   * [Text-to-speech (TTS)](#3-text-to-speech)：将代理响应发送到 TTS 提供者（例如 Cartesia），接收音频块
 
 * 返回合成音频给客户端播放
@@ -235,7 +235,7 @@ async function* sttStream(
 
 ### 关键概念
 
-**流式响应**：代理使用 [⟦T11⟧](/oss/javascript/langchain/streaming) 和 `stream.messages` 在生成响应令牌时发出响应令牌，而不是等待完整的响应。这使得 TTS 阶段能够立即开始合成。
+**流式响应**：代理在 [⟦T11⟧ mode](/oss/javascript/langchain/streaming#llm-tokens) 中流式传输以在生成响应令牌时发出响应令牌，而不是等待完整的响应。这使得 TTS 阶段能够立即开始合成。
 
 **对话内存**：[checkpointer](/oss/javascript/langchain/short-term-memory) 使用唯一的线程 ID 维护各个轮次的对话状态。这允许代理参考对话中之前的交换。
 
@@ -243,7 +243,7 @@ async function* sttStream(
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent } from "langchain";
-import { HumanMessage } from "@langchain/core/messages";
+import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { MemorySaver } from "@langchain/langgraph";
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
@@ -300,18 +300,18 @@ async function* agentStream(
 
     // Process final transcripts through the agent
     if (event.type === "stt_output") {
-      const stream = await agent.streamEvents(
+      const stream = await agent.stream(
         { messages: [new HumanMessage(event.transcript)] },
         {
           configurable: { thread_id: threadId },
-          version: "v3",
+          streamMode: "messages",
         }
       );
 
       // Yield agent response chunks as they arrive
-      for await (const message of stream.messages) {
-        for await (const token of message.text) {
-          yield { type: "agent_chunk", text: token, ts: Date.now() };
+      for await (const [message] of stream) {
+        if (AIMessage.isInstance(message) && message.text) {
+          yield { type: "agent_chunk", text: message.text, ts: Date.now() };
         }
       }
     }
@@ -436,7 +436,7 @@ async function* ttsStream(
 
 ### LangSmith
 
-您使用 LangChain 构建的许多应用程序将包含多个步骤以及多次调用 LLM 调用。随着这些应用程序变得越来越复杂，能够检查链或代理内部到底发生了什么变得至关重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-voice-agent)。
+您使用 LangChain 构建的许多应用程序将包含多个步骤，并多次调用 LLM 调用。随着这些应用程序变得越来越复杂，能够检查链或代理内部到底发生了什么变得至关重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-voice-agent)。
 
 在上面的链接注册后，请确保设置环境变量以开始记录跟踪：
 

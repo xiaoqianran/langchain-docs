@@ -159,7 +159,7 @@ API 密钥用于：
 >
 > **2。添加协调器指令**
 >
-> 将研究工作流程和子代理协调指导放入`instructions.md`。托管代理会在 Orchestrator 系统提示时加载此文件：
+> 将研究工作流程和子智能体协调指导放入`instructions.md`。托管代理会在 Orchestrator 系统提示时加载此文件：
 >
 > ```markdown instructions.md expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Research Workflow
@@ -832,17 +832,21 @@ API 密钥用于：
 > > from langchain.messages import HumanMessage
 > >
 > > if __name__ == "__main__":
-> >     stream = agent.stream_events(
+> >     for chunk in agent.stream(
 > >         {
 > >             "messages": [
 > >                 HumanMessage(content="Compare Python vs JavaScript for web development")
 > >             ]
 > >         },
-> >         version="v3",
-> >     )
-> >     for message in stream.messages:
-> >         for token in message.text:
-> >             print(token, end="", flush=True)
+> >         stream_mode="updates",
+> >         version="v2",
+> >     ):
+> >         for node, update in chunk["data"].items():
+> >             if not update or not (messages := update.get("messages")):
+> >                 continue
+> >             for msg in messages:
+> >                 if hasattr(msg, "content") and msg.content:
+> >                     print(msg.content)
 > > ```
 >
 > 从项目根运行代理：

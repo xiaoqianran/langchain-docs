@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-12T01:58:37.428Z",
+  "fetchedAt": "2026-12-13T00:42:45.345Z",
   "method": "llms-full-split",
   "sources": {
     "llmsTxt": "https://docs.langchain.com/llms.txt",
     "llmsFull": "https://docs.langchain.com/llms-full.txt"
   },
   "tocLinks": 17,
-  "ok": 1862,
+  "ok": 1878,
   "failed": 0,
   "tracks": {
     "api-reference": {
@@ -40,6 +40,10 @@
     "langsmith-api": {
       "name": "LangSmith API",
       "count": 637
+    },
+    "oss-deepagents": {
+      "name": "OSS · DeepAgents",
+      "count": 16
     },
     "oss-js": {
       "name": "OSS · JavaScript",
@@ -2199,7 +2203,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "cost-tracking",
-      "bytes": 46020
+      "bytes": 49651
     },
     {
       "rel": "langsmith/create-a-prompt.md",
@@ -2595,7 +2599,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "diagnostics-self-hosted",
-      "bytes": 8168
+      "bytes": 8167
     },
     {
       "rel": "langsmith/distributed-tracing.md",
@@ -3135,7 +3139,7 @@
       "track": "fleet",
       "trackName": "Fleet",
       "group": "comparison",
-      "bytes": 12461
+      "bytes": 12463
     },
     {
       "rel": "langsmith/fleet/computer-use.md",
@@ -3495,7 +3499,7 @@
       "track": "langsmith-js",
       "trackName": "LangSmith · JS",
       "group": "managed-agents-channels-slack",
-      "bytes": 17850
+      "bytes": 17942
     },
     {
       "rel": "langsmith/javascript/managed-agents-cli.md",
@@ -4683,7 +4687,7 @@
       "track": "langsmith-py",
       "trackName": "LangSmith · Python",
       "group": "managed-agents-channels-slack",
-      "bytes": 17006
+      "bytes": 17098
     },
     {
       "rel": "langsmith/python/managed-agents-cli.md",
@@ -6609,7 +6613,7 @@
       "track": "langsmith-api",
       "trackName": "LangSmith API",
       "group": "annotation_queues",
-      "bytes": 1247
+      "bytes": 1478
     },
     {
       "rel": "langsmith/smith-api/annotation_queues/remove-a-reviewer-from-an-annotation-queue.md",
@@ -13035,7 +13039,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "use-threads",
-      "bytes": 28126
+      "bytes": 28151
     },
     {
       "rel": "langsmith/use-tools.md",
@@ -13144,6 +13148,150 @@
       "trackName": "LangSmith",
       "group": "write-prompt-with-ai",
       "bytes": 2536
+    },
+    {
+      "rel": "oss/deepagents/code/approval-modes.md",
+      "title": "Approval modes",
+      "url": "https://docs.langchain.com/oss/deepagents/code/approval-modes",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 10357
+    },
+    {
+      "rel": "oss/deepagents/code/cli-reference.md",
+      "title": "Command reference",
+      "url": "https://docs.langchain.com/oss/deepagents/code/cli-reference",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 39242
+    },
+    {
+      "rel": "oss/deepagents/code/config-file.md",
+      "title": "Config file",
+      "url": "https://docs.langchain.com/oss/deepagents/code/config-file",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 48307
+    },
+    {
+      "rel": "oss/deepagents/code/configuration.md",
+      "title": "Configuration",
+      "url": "https://docs.langchain.com/oss/deepagents/code/configuration",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 50859
+    },
+    {
+      "rel": "oss/deepagents/code/credentials.md",
+      "title": "Provider credentials",
+      "url": "https://docs.langchain.com/oss/deepagents/code/credentials",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 10169
+    },
+    {
+      "rel": "oss/deepagents/code/extensions.md",
+      "title": "Python extensions",
+      "url": "https://docs.langchain.com/oss/deepagents/code/extensions",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 10021
+    },
+    {
+      "rel": "oss/deepagents/code/goals-and-rubrics.md",
+      "title": "Goals and rubrics",
+      "url": "https://docs.langchain.com/oss/deepagents/code/goals-and-rubrics",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 6164
+    },
+    {
+      "rel": "oss/deepagents/code/hooks.md",
+      "title": "Hooks",
+      "url": "https://docs.langchain.com/oss/deepagents/code/hooks",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 22877
+    },
+    {
+      "rel": "oss/deepagents/code/mcp-tools.md",
+      "title": "MCP tools",
+      "url": "https://docs.langchain.com/oss/deepagents/code/mcp-tools",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 28842
+    },
+    {
+      "rel": "oss/deepagents/code/memory-and-skills.md",
+      "title": "Memory and Skills",
+      "url": "https://docs.langchain.com/oss/deepagents/code/memory-and-skills",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 9395
+    },
+    {
+      "rel": "oss/deepagents/code/overview.md",
+      "title": "Deep Agents Code",
+      "url": "https://docs.langchain.com/oss/deepagents/code/overview",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 2785
+    },
+    {
+      "rel": "oss/deepagents/code/plugins.md",
+      "title": "Plugins and marketplaces",
+      "url": "https://docs.langchain.com/oss/deepagents/code/plugins",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 11852
+    },
+    {
+      "rel": "oss/deepagents/code/providers.md",
+      "title": "Model providers",
+      "url": "https://docs.langchain.com/oss/deepagents/code/providers",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 23398
+    },
+    {
+      "rel": "oss/deepagents/code/quickstart.md",
+      "title": "Quickstart",
+      "url": "https://docs.langchain.com/oss/deepagents/code/quickstart",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 21957
+    },
+    {
+      "rel": "oss/deepagents/code/remote-sandboxes.md",
+      "title": "Use remote sandboxes",
+      "url": "https://docs.langchain.com/oss/deepagents/code/remote-sandboxes",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 14913
+    },
+    {
+      "rel": "oss/deepagents/code/subagents.md",
+      "title": "Use subagents in Deep Agents Code",
+      "url": "https://docs.langchain.com/oss/deepagents/code/subagents",
+      "track": "oss-deepagents",
+      "trackName": "OSS · DeepAgents",
+      "group": "code",
+      "bytes": 4633
     },
     {
       "rel": "oss/javascript/common-errors.md",
@@ -13656,7 +13804,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "integrations",
-      "bytes": 52870
+      "bytes": 53163
     },
     {
       "rel": "oss/javascript/integrations/checkpointers/index.md",
@@ -13773,7 +13921,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "integrations",
-      "bytes": 35538
+      "bytes": 35746
     },
     {
       "rel": "oss/javascript/integrations/providers/anthropic.md",
@@ -14241,7 +14389,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "langchain",
-      "bytes": 38799
+      "bytes": 39025
     },
     {
       "rel": "oss/javascript/langchain/middleware/built-in.md",
@@ -15384,7 +15532,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "deepagents",
-      "bytes": 30063
+      "bytes": 32833
     },
     {
       "rel": "oss/python/deepagents/memory.md",
@@ -15591,7 +15739,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 147405
+      "bytes": 148049
     },
     {
       "rel": "oss/python/integrations/providers/anthropic.md",
@@ -15663,7 +15811,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 13716
+      "bytes": 13713
     },
     {
       "rel": "oss/python/integrations/providers/nvidia.md",
@@ -15744,7 +15892,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "integrations",
-      "bytes": 52652
+      "bytes": 52900
     },
     {
       "rel": "oss/python/langchain/agents.md",
@@ -16707,7 +16855,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "migrate",
-      "bytes": 20891
+      "bytes": 21055
     },
     {
       "rel": "oss/python/migrate/langchain-mcp-adapters.md",

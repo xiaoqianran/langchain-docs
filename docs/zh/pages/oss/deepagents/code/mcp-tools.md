@@ -10,7 +10,7 @@
 
 通过将 `.mcp.json` 配置文件添加到您的项目以在项目级别范围内添加 MCP 服务器，或在用户级别添加 MCP 服务器以应用于所有项目。
 
-将此提示粘贴到您的编码代理中以连接服务器，或具体按照以下步骤操作Deep Agents代码。其他编辑器请参见[Use docs programmatically](/use-these-docs)。
+将此提示粘贴到您的编码代理中以连接服务器，或按照以下针对Deep Agents代码的步骤进行操作。其他编辑器请参见[Use docs programmatically](/use-these-docs)。
 
 连接 LangChain 文档 MCP 服务器
 
@@ -23,7 +23,7 @@
 
 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用 [https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md) 中的匹配设置：* Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下是项目范围；仅当我要求全局访问时才使用`--scope user`）。
 * Codex CLI：`codex mcp add` 以及每个服务器 URL。
-* 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
+* 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户该页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 
 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。
@@ -63,7 +63,7 @@
 > touch .deepagents/.mcp.json
 > ```
 >
-> 此文件中的服务器 (`<project>/.deepagents/.mcp.json`) 可用于该项目，但不位于存储库根目录中。
+> 此文件 (`<project>/.deepagents/.mcp.json`) 中的服务器可供该项目使用，但不位于存储库根目录中。
 
 有关完整的优先级规则，请参阅[Discovery locations](#discovery-locations)。
 
@@ -84,7 +84,7 @@
 }
 ```
 
-要添加更多服务器，请向 `mcpServers` 添加更多条目。有关 OAuth、stdio、SSE 和 HTTP 服务器字段、环境变量和标头，请参阅 [Configuration format](#configuration-format)。
+要添加更多服务器，请向 `mcpServers` 添加更多条目。请参阅 [Configuration format](#configuration-format) 了解 OAuth、stdio、SSE 和 HTTP 服务器字段、环境变量和标头。
 
 **3.启动Deep Agents代码**
 
@@ -109,7 +109,7 @@ Deep Agents 代码自动在标准位置搜索 `.mcp.json` 文件。不需要任�
 按以下顺序检查配置（优先级从低到高）：|优先|地点 |范围 |
 | - | - | - |
 | 1（最低）| `~/.deepagents/.mcp.json` |用户级—适用于所有项目 |
-| 2 | `<project>/.deepagents/.mcp.json` |项目级—`.deepagents`子目录 |
+| 2 | `<project>/.deepagents/.mcp.json` |项目级—`.deepagents`子目录|
 | 3（最高）| `<project>/.mcp.json` |项目级—root（兼容 Claude 代码）|
 
 项目根目录是包含 `.git` 文件夹的最近父目录，回退到当前工作目录。
@@ -396,7 +396,7 @@ dcode mcp login linear
 * **Slack** (`slack.com`、`*.slack.com`)：相同的回贴流程，但预置了 Slack 的公共客户端。系统会提示您输入可选的团队 ID（例如，`T01234567`），以便应用程序安装到正确的工作区中。
 * **GitHub** (`api.githubcopilot.com`)：RFC 8628 设备授权。 Deep AgentsCode打印验证URL和用户代码；您在浏览器中输入代码，Deep Agents 代码会轮询是否完成。
 
-默认情况下，`dcode mcp login` 读取代码在运行时使用的相同自动发现配置 Deep Agents（受项目级信任门控的约束）。通过 `--mcp-config <path>` 使用特定文件：
+默认情况下，`dcode mcp login` 读取代码在运行时使用的相同自动发现配置Deep Agents（受项目级信任门控的约束）。通过 `--mcp-config <path>` 使用特定文件：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 dcode mcp login linear --mcp-config ./mcp-config.json
@@ -426,13 +426,16 @@ dcode mcp login linear --mcp-config ./mcp-config.json
 
 ## 服务器状态
 
-每个配置的服务器在启动后都会处于三种状态之一：|状态 |意义|
+每个配置的服务器都处于以下状态之一：|状态 |意义|
 | - | - |
 | `ok` |已连接；工具已加载并可供代理使用 |
 | `unauthenticated` |需要 OAuth 登录或刷新失败 — 运行 `dcode mcp login <server>` |
+| `awaiting_reconnect` | OAuth登录成功，但工具尚未加载-运行`/mcp reconnect`或重新启动 |
 | `error` |飞行前、发现或传输设置失败；附有错误消息|
+| `disabled` |用户通过`/mcp`>F2关闭；重新启用之前不会尝试连接 |
+| `untrusted` |项目范围的服务器已被跳过，因为它尚未获得该项目的批准（或者自上次批准以来其定义已更改） - 重新启动以进行审核，或使用 `--trust-project-mcp` 启动。 |
 
-单个失败的服务器不再中止启动。代理与任何正常运行的服务器一起运行，欢迎横幅会在工具计数旁边显示未经身份验证和错误服务器的计数。在交互式会话中打开`/mcp`，查看每个服务器的状态、传输、工具列表以及非`ok`条目的失败原因。查看器会在服务器连接时实时更新，并支持 `tab`/`shift+tab` 导航。
+单个失败的服务器不会中止启动。代理与任何正常运行的服务器一起运行，欢迎横幅在工具计数旁边显示未经身份验证、错误和等待重新连接的服务器的计数。在交互式会话中打开`/mcp`，查看每个服务器的状态、传输、工具列表以及非`ok`条目的失败原因。服务器连接时查看器实时更新并支持`tab`/`shift+tab` 导航。不受信任的项目服务器将从代理系统提示中排除。它们的名称、传输和配置详细信息不会到达模型。它们出现在 `/mcp`、`/reload` 和 `/tools` 输出中，以便用户可以看到服务器被跳过以及原因。
 
 ## 项目级信任
 
@@ -440,12 +443,14 @@ dcode mcp login linear --mcp-config ./mcp-config.json
 
 > [!注意]
 >
-> 保存的项目 MCP 批准和每服务器允许和拒绝策略需要 `deepagents-code>=0.1.40`。
+> 保存的项目 MCP 批准以及每台服务器的允许和拒绝策略需要 `deepagents-code>=0.1.40`。
 
-### 它是如何工作的* **交互模式：** Deep Agents 激活项目服务器之前代码会提示批准，显示每个 stdio 命令和远程 URL。选择`Allow once`激活当前会话的每个提示服务器。选择 `Allow for this project — until changed` 激活会话的每个提示服务器，并选择为将来的会话保存哪些批准。
-* **保存的批准：** Deep Agents 代码将选定的服务器批准写入用户级别`~/.deepagents/config.toml`。每个批准的范围仅限于已解析的项目根、服务器名称以及该服务器定义的 SHA-256 指纹。如果服务器命令、URL、标头或其他配置字段发生更改，Deep Agents 代码会再次提示。
-* **非交互模式（`-n`）：** 没有匹配保存或环境批准的项目服务器将被静默跳过，除非通过`--trust-project-mcp`。明确否认仍然适用。
+### 它是如何工作的* **交互模式：** Deep Agents 激活项目服务器之前代码会提示批准，显示每个 stdio 命令和远程 URL。当命令、参数或 URL 包含 `${VAR}` 引用时，提示还会显示已解析的值，以便您可以在批准之前验证有效的命令或端点。 `${VAR}` `headers` 和 `env` 中的引用未预览。名称中包含与秘密相关的关键字（例如`KEY`、`TOKEN`或`SECRET`）的变量将被屏蔽而不是显示，未设置的变量显示为`<unset VAR>`。选择`Allow once`激活当前会话的每个提示服务器。选择 `Allow for this project — until changed` 激活会话的每个提示服务器，并选择为将来的会话保存哪些批准。* **保存的批准：** Deep Agents 代码将选定的服务器批准写入用户级别`~/.deepagents/config.toml`。每个批准的范围仅限于已解析的项目根、服务器名称以及该服务器定义的 SHA-256 指纹。如果服务器命令、URL、标头或其他配置字段发生更改，Deep Agents 代码会再次提示。当 `command`、`args`、`env` 或 `url` 包含 `${VAR}` 引用时，指纹也会覆盖其解析值，因此重新定位同一模板的项目 `.env` 更改也会再次提示。仅对 `headers` 或 `oauth` 中的 `${VAR}` 引用的解析值进行更改（例如令牌轮换）则不会。
+
+* **非交互模式（`-n`）：** 没有匹配的已保存或环境批准的项目服务器将被静默跳过，除非通过`--trust-project-mcp`。明确否认仍然适用。
+
 * **信任涵盖 stdio 和远程条目：** 远程服务器可以在飞行前探测期间 SSRF 进入本地主机或云元数据端点，并通过标头渗漏 `${VAR}` 值，因此 Deep Agents 代码以与 stdio 服务器相同的方式对它们进行门控。
+
 * **用户级配置** (`~/.deepagents/.mcp.json`) 始终受信任，遵循与 `config.toml` 和 `hooks.json` 相同的信任模型。* **`dcode mcp login`** 还尊重项目信任：在登录发现期间会跳过不受信任的项目级配置，因此攻击者控制的远程条目无法将机密提取到 OAuth 握手中。
 
 ### 旗帜
@@ -473,7 +478,7 @@ enabled_project_server_approvals = [
 ]
 ```
 
-要撤销批准，请从 `enabled_project_server_approvals` 中删除其条目。要强制重新批准而不编辑`config.toml`，请更改项目的`.mcp.json`中的服务器定义；保存的指纹不再匹配。
+要撤销批准，请从`enabled_project_server_approvals` 中删除其条目。要强制重新批准而不编辑`config.toml`，请更改项目的`.mcp.json`中的服务器定义；保存的指纹不再匹配。
 
 旧平面 `[mcp].enabled_project_servers` 列表在 `config.toml` 中被忽略。使用 `enabled_project_server_approvals` 保存批准。
 
@@ -513,7 +518,7 @@ enabled_project_server_approvals = [
 
 > [手风琴] 服务器在 /mcp 中显示 `unauthenticated`
 >
-> 您尚未运行 `dcode mcp login <server>`，或者持久刷新令牌已过期或已在服务器端撤销。再次运行登录命令 - 您的会话继续运行，一旦刷新令牌，服务器将重新连接。> [手风琴] `Invalid MCP config at ...`
+> 您尚未运行 `dcode mcp login <server>`，或者持久刷新令牌已过期或在服务器端被撤销。再次运行登录命令 - 您的会话继续运行，一旦刷新令牌，服务器将重新连接。> [手风琴] `Invalid MCP config at ...`
 >
 > 飞行前验证被拒绝 `--mcp-config`（或自动发现的 `.mcp.json`）。常见原因：不支持的服务器名称（必须匹配 `[A-Za-z0-9_-]+`）、stdio 服务器上的 `auth: oauth`、在同一条目上设置的 `command` 和 `url`，或者不是字符串的标头值。修复突出显示的原因并重新启动 - Deep Agents 代码不再转储配置错误的多页面子进程跟踪。
 
@@ -529,6 +534,6 @@ enabled_project_server_approvals = [
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/code/mcp-tools.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

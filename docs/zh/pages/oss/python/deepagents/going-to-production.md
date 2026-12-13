@@ -28,7 +28,7 @@
 
 ![LangSmith Managed Agents packages your agent configuration, tools, and runtime settings for LangSmith](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/deepagents-deploy-config.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=5c3f2961994afe5fe67a2f5c9e9ba7ac)
 
-将深度代理投入生产的推荐路径是[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)，这是一个 CLI 优先的托管运行时，用于在 LangSmith 中创建、运行和操作深度代理。托管代理在 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance) 上公开 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。它运行相同的 Deep Agents 工具，但您将代理编写为文件项目并为托管运行时声明它，而不是自己编译它。参见[Relationship to Deep Agents](/langsmith/python/managed-agents-overview#relationship-to-deep-agents)。对于需要自定义应用代码、自定义路由、高级身份验证的团队，可以直接配置[LangSmith Agent Server](/langsmith/agent-server)。任一路径都提供您的代理所需的基础设施：[threads](/langsmith/use-threads)、[runs](/langsmith/runs)、存储和检查点，因此您不必自己设置这些。自定义代理服务器还为您提供开箱即用的[authentication](/langsmith/auth)、[webhooks](/langsmith/use-webhooks)、[cron jobs](/langsmith/cron-jobs)和[observability](/langsmith/observability)，并且可以通过[MCP](/langsmith/server-mcp)或[A2A](/langsmith/server-a2a)公开您的代理。
+将深度代理投入生产的推荐路径是[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)，这是一个 CLI 优先的托管运行时，用于在 LangSmith 中创建、运行和操作深度代理。托管代理在 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance) 上公开 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。它运行相同的 Deep Agents 工具，但您将代理编写为文件项目并为托管运行时声明它，而不是自己编译它。参见[Relationship to Deep Agents](/langsmith/python/managed-agents-overview#relationship-to-deep-agents)。对于需要自定义应用代码、自定义路由、高级身份验证的团队，可以直接配置[LangSmith Agent Server](/langsmith/agent-server)。任一路径都会提供您的代理所需的基础设施：[threads](/langsmith/use-threads)、[runs](/langsmith/runs)、存储和检查点，因此您不必自己设置这些。自定义代理服务器还为您提供开箱即用的[authentication](/langsmith/auth)、[webhooks](/langsmith/use-webhooks)、[cron jobs](/langsmith/cron-jobs)和[observability](/langsmith/observability)，并且可以通过[MCP](/langsmith/server-mcp)或[A2A](/langsmith/server-a2a)公开您的代理。
 
 > [!提示]
 >
@@ -50,7 +50,7 @@
 | - | - |
 | `dependencies` |要安装的软件包。 `["."]` 将当前目录作为包安装（从 `requirements.txt`、`pyproject.toml` 或 `package.json` 读取）。 |
 | `graphs` |将图形 ID 映射到其代码位置。每个条目都是 `"<id>": "./<file>:<variable>"`，其中 `<id>` 是用于通过 API 调用图形的名称，`<variable>` 是从 `<file>` 导出的已编译图形或构造函数。 |
-| `env` |包含环境变量（API 密钥、秘密）的 `.env` 文件的路径。这些在构建时设置并在运行时可用。 |
+| `env` |带有环境变量（API 密钥、秘密）的 `.env` 文件的路径。这些在构建时设置并在运行时可用。 |
 
 有关完整的配置选项集（自定义 Docker 步骤、存储索引、身份验证处理程序等），请参阅 [application structure](/oss/python/langgraph/application-structure)。
 
@@ -366,7 +366,7 @@ LangSmith 的 [role-based access control (RBAC)](/langsmith/rbac) 控制工作�
 
 * **创建异步工具。** LangChain 在单独的线程中运行同步工具以避免阻塞，但本机异步完全避免了线程开销。
 * **使用异步中间件方法。** 自定义 [middleware](/oss/python/langchain/middleware/custom) 应实现异步挂钩（例如，`abefore_agent` 而不是 `before_agent`）。
-* **对外部资源生命周期使用异步。** 创建[sandboxes](#sandboxes)或连接到[MCP servers](/oss/python/langchain/mcp)涉及网络调用，应等待。这就是为什么[graph factories](/langsmith/graph-rebuild)提供这些资源是异步的。
+* **对外部资源生命周期使用异步。** 创建 [sandboxes](#sandboxes) 或连接到 [MCP servers](/oss/python/langchain/mcp) 涉及网络调用，应等待。这就是为什么[graph factories](/langsmith/graph-rebuild)提供这些资源是异步的。
 
 ### 耐用性
 
@@ -374,7 +374,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 ![Durable execution: when a worker crashes mid-run, another worker picks the run up from the latest checkpoint](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/durable-execution.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=d3bfd69460769dba142c68c7a20ae43b)
 
-检查点还可以：* **无限期 [interrupts](/oss/python/langgraph/interrupts)。** 人机交互工作流程可以暂停几分钟或几天，然后准确地从中断的地方恢复。
+检查点还可以：* **无限期 [interrupts](/oss/python/langgraph/interrupts)。** 人机循环工作流程可以暂停几分钟或几天，然后准确地从中断的地方恢复。
 * **[Time travel](/oss/python/langgraph/use-time-travel).** 每个检查点步骤都是一个可以倒回的快照，以便在出现问题时从较早的状态重播。
 * **安全处理敏感操作。** 对于涉及付款或其他不可逆转操作的工作流程，检查点提供审计跟踪和恢复点来检查导致操作的确切状态。
 
@@ -384,13 +384,13 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 ## 内存
 
-没有记忆，每一次对话都从头开始。记忆可以让您的代理保留对话中的信息（用户偏好、学到的指令、过去的经验），以便随着时间的推移，它可以个性化其行为。有关内存类型的概述，请参阅[memory concepts guide](/oss/python/concepts/memory)。
+没有记忆，每一次谈话都从头开始。记忆可以让您的代理保留对话中的信息（用户偏好、学到的指令、过去的经验），以便随着时间的推移，它可以个性化其行为。有关内存类型的概述，请参阅[memory concepts guide](/oss/python/concepts/memory)。
 
 ![Short-term memory is scoped to a single thread via checkpoints; long-term memory persists across threads via the store](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/memory.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=3ec585271dcd8d62e0207d79d68c296b)
 
 ### 范围界定
 
-记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间 |使用案例|示例|
+记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间 |使用案例 |示例|
 | - | - | - | - |
 | **用户**（推荐默认）| `(user_id)` |每个用户的偏好和上下文| “我更喜欢简洁的回答” |
 | **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符” |
@@ -480,7 +480,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > )
 > ```> [选项卡] 组织
 >
-> `org_id` 的命名空间。内存在所有用户和所有助手之间共享。通常用于组织范围内的策略（合规性规则、品牌指南），这些策略对于代理来说应该是只读的。写访问应仅限于应用程序代码，以防止提示注入。
+> `org_id` 的命名空间。内存在所有用户和所有助手之间共享。通常用于组织范围内的策略（合规性规则、品牌指南），这些策略对于代理来说应该是只读的。写访问权限应仅限于应用程序代码，以防止提示注入。
 >
 > ```python agent.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -518,7 +518,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 * [CompositeBackend](https://reference.langchain.com/python/deepagents/backends/composite/CompositeBackend)：将两者混合。默认情况下，线程范围的暂存空间具有针对特定路径（如`/memories/`）的跨线程路由。
 
-* [⟦T73⟧](/oss/python/deepagents/backends#contexthubbackend)：LangSmith Hub 存储库中的持久文件（`owner/name` 或 `name`）。当您需要 LangSmith 原生持久性而不需要配置单独的 LangGraph 存储时，请使用此选项。
+* [⟦T73⟧](/oss/python/deepagents/backends#contexthubbackend)：LangSmith Hub 存储库（`owner/name` 或 `name`）中的持久文件。当您需要 LangSmith 原生持久性而不需要配置单独的 LangGraph 存储时，请使用此选项。
 
 有关后端的完整列表以及如何构建自定义后端，请参阅[backends](/oss/python/deepagents/backends)。
 
@@ -688,7 +688,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 > [手风琴] 示例：使用自定义中间件同步技能和记忆
 >
-> [Skill](/oss/python/deepagents/skills) Agent 需要执行的脚本必须在 Agent 运行之前上传到沙箱中。您可能还想同步 [memories](/oss/python/deepagents/memory)，以便代理可以在容器内读取和更新它们。使用 [custom middleware](/oss/python/langchain/middleware/custom) 与 `before_agent` 和 `after_agent` 钩子跨沙箱边界移动文件：
+> [Skill](/oss/python/deepagents/skills) Agent 需要执行的脚本必须在 Agent 运行之前上传到沙箱中。您可能还想同步[memories](/oss/python/deepagents/memory)，以便代理可以在容器内读取和更新它们。使用 [custom middleware](/oss/python/langchain/middleware/custom) 与 `before_agent` 和 `after_agent` 钩子跨沙箱边界移动文件：
 >
 > ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1293,13 +1293,13 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 }
 ```
 
-`${SECRET_KEY}` 引用将针对您的 LangSmith [workspace secrets](/langsmith/workspace-secrets) 进行解析。在创建引用秘密的模板之前添加秘密。
+`${SECRET_KEY}` 参考解析针对您的 LangSmith [workspace secrets](/langsmith/workspace-secrets)。在创建引用秘密的模板之前添加秘密。
 
 **工作区机密。** 对于不需要基于代理注入的 API 密钥（例如，代理服务器本身使用的密钥，而不是沙箱代码），将它们存储为 LangSmith 中的 [workspace secrets](/langsmith/workspace-secrets)。这些在运行时可用作工作区中所有代理的环境变量。
 
 > [!警告]
 >
-> 避免通过环境变量或文件上传将机密传递到沙箱中。代理可以读取沙箱内任何可访问的文件或环境变量，包括凭据。身份验证代理将秘密完全排除在沙箱之外。
+> 避免通过环境变量或文件上传将机密传递到沙箱中。代理可以读取沙箱内的任何可访问文件或环境变量，包括凭据。身份验证代理将秘密完全排除在沙箱之外。
 
 ## 护栏生产中的代理自主运行，这意味着它们可以无限循环、达到速率限制或处理包含敏感信息的用户数据。 Deep Agents 提供两层保护：
 
@@ -1337,9 +1337,9 @@ agent = create_deep_agent(
 
 ## 前端
 
-Deep Agents 使用 [⟦T103⟧](/oss/python/langchain/frontend/overview) 将您的 UI 连接到代理后端。 [⟦T104⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 是一个前端钩子（适用于 React、Vue、Svelte 和 Angular），可实时传输来自代理的消息、子代理进度和自定义状态。
+Deep Agents 使用 [⟦T103⟧](/oss/python/langchain/frontend/overview) 将您的 UI 连接到代理后端。 [⟦T104⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 是来自 `@langchain/react` 的 React hook，可实时传输来自代理的消息、子代理进度和自定义状态。
 
-在本地，`useStream`指向`http://localhost:2024`。在生产中，将其指向您的 [Agent Server](/langsmith/agent-server) 并配置重新连接，以便用户在连接断开时不会丢失进度。
+在本地，`useStream`指向`http://localhost:2024`。在生产中，将其指向您的[Agent Server](/langsmith/agent-server)。当连接断开时，服务器上的运行会继续进行，因此用户不会丢失进度。 `useStream` 重新连接最多 `maxReconnectAttempts` 次（默认为 5 次），并且再次加载线程的页面会加入其正在运行的运行。参见[Join & rejoin streams](/oss/python/langchain/frontend/join-rejoin)。
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
@@ -1352,22 +1352,17 @@ function App() {
 }
 ```
 
-对于产生许多子代理的深度代理工作流程，请在提交时设置较高的 `recursionLimit` 以避免切断长时间运行的执行：
+对于产生许多子代理的深度代理工作流程，请在提交时设置较高的 `recursion_limit` 以避免切断长时间运行的执行：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 stream.submit(
   { messages: [{ type: "human", content: text }] },
-  {
-    streamSubgraphs: true,
-    config: { recursionLimit: 10000 },
-  },
+  { config: { recursion_limit: 10000 } },
 );
 ```
 
 对于特定于深度代理的 UI 模式，例如子代理卡、待办事项列表和自定义状态渲染，请参阅 [frontend guide](/oss/python/deepagents/frontend/overview)。
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/going-to-production.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

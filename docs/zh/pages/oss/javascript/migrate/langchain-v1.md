@@ -17,8 +17,9 @@
 5. **运行时上下文**：通过`context`属性传递静态上下文，而不是仅通过`config.configurable`。
 6. **包命名空间**：遗留链、索引和社区重新导出移至`@langchain/classic`。安装 `@langchain/classic` 并更新这些导入。从 `@langchain/classic/output_parsers` 导入 `OutputFixingParser`，而不是 `langchain/output_parsers`。
 7. **标准内容块**：对于与提供商无关的内容，更喜欢 `message.contentBlocks`。现有`message.content`仍然有效。
+8. **自定义状态**：对于特定于代理的字段，将 `stateSchema` 保留在 `createAgent` 上，或者对于属于可重用中间件的字段，将其移至 `createMiddleware`。对于新定义，更喜欢`StateSchema`。在代码库中搜索 `createReactAgent`、`@langchain/langgraph/prebuilts`、`preModelHook`、`postModelHook`、`stateSchema` 以及应移至 `@langchain/classic` 的旧导入，并应用必要的更改。标记任何无法自动迁移的内容。
 
-在代码库中搜索 `createReactAgent`、`@langchain/langgraph/prebuilts`、`preModelHook`、`postModelHook`，以及应移至 `@langchain/classic` 的旧版导入，并应用必要的更改。标记任何无法自动迁移的内容。本迁移指南概述了 LangChain v1 中的主要变化。要了解有关 v1 新功能的更多信息，请参阅[introductory post](/oss/javascript/releases/langchain-v1)。
+本迁移指南概述了 LangChain v1 中的主要变化。要了解有关 v1 新功能的更多信息，请参阅[introductory post](/oss/javascript/releases/langchain-v1)。
 
 要升级，
 
@@ -48,15 +49,13 @@ bun add langchain@latest @langchain/core@latest
 | [Prompts](#prompts) |参数重命名为`systemPrompt`，动态提示使用中间件 |
 | [Pre-model hook](#pre-model-hook) |被中间件替换为`beforeModel`方法 |
 | [Post-model hook](#post-model-hook) |被中间件替换为`afterModel`方法 |
-| [Custom state](#custom-state) |中间件中定义，仅限 zod 对象 |
+| [Custom state](#custom-state) |在代理或可重用中间件上设置 `stateSchema` |
 | [Model](#model) |通过中间件动态选择，不支持预绑定模型 |
 | [Tools](#tools) |工具错误处理已通过 `wrapToolCall` 转移到中间件 |
 | [Structured output](#structured-output) |提示输出已删除，请使用`toolStrategy`/`providerStrategy` |
 | [Streaming node name](#streaming-node-name-rename) |节点名称由`"agent"`更改为`"model"` |
 | [Runtime context](#runtime-context) | `context` 属性代替 `config.configurable` |
-| [Namespace](#simplified-package) |精简以专注于代理构建块，遗留代码移至`@langchain/classic` |
-
-### 导入路径
+| [Namespace](#simplified-package) |精简以专注于代理构建块，遗留代码移至`@langchain/classic` |### 导入路径
 
 预构建的 React Agent 的导入路径已从 `@langchain/langgraph/prebuilts` 更改为 `langchain`。函数名称已从`createReactAgent`更改为`createAgent`：
 
@@ -67,7 +66,9 @@ import { createAgent } from "langchain"; // [!code ++]
 
 ### 提示
 
-#### 静态提示重命名`prompt`参数已重命名为`systemPrompt`：
+#### 静态提示重命名
+
+`prompt`参数已重命名为`systemPrompt`：
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent } from "langchain";
@@ -240,9 +241,7 @@ const agent = createReactAgent({
 
 后模型挂钩现在通过 `afterModel` 方法实现为中间件。这使您可以在模型响应后组合多个处理程序。
 
-常见用例包括：
-
-* 人机交互批准
+常见用例包括：* 人机交互批准
 * 输出护栏
 
 v1 包含一个内置的人机交互中间件：
@@ -277,7 +276,11 @@ const agent = createReactAgent({
 });
 ```
 
-### 自定义状态现在使用 `stateSchema` 属性在中间件中定义自定义状态。使用 Zod 声明通过代理运行携带的其他状态字段。
+### 自定义状态
+
+自定义状态将字段添加到代理在运行过程中所执行的状态。如果这些字段属于可重用中间件，则在`createMiddleware`上设置`stateSchema`，如下所示。对于特定于一个代理的字段，将`stateSchema`直接传递到`createAgent`。
+
+对于新定义，更喜欢 LangGraph 的 [⟦T107⟧](/oss/javascript/langgraph/graph-api#state)。它接受 Zod 字段并支持自定义减速器。普通 Zod 对象也可以工作。将现有 `Annotation.Root` 模式转换为 `StateSchema` 或 Zod。
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as z from "zod";
@@ -338,7 +341,6 @@ const greet = tool(
   },
 );
 
-// Custom state was provided via agent-level state schema or accessed ad hoc in hooks
 const agent = createReactAgent({
   model: "claude-sonnet-4-6",
   tools: [greet],
@@ -348,7 +350,7 @@ const agent = createReactAgent({
 
 ### 型号
 
-动态模型选择现在通过中间件进行。使用 `wrapModelCall` 根据状态或运行时上下文交换模型（和工具）。在 `createReactAgent` 中，这是通过传递给 `model` 参数的函数完成的。
+动态模型选择现在通过中间件进行。使用`wrapModelCall`根据状态或运行时上下文交换模型（和工具）。在 `createReactAgent` 中，这是通过传递给 `model` 参数的函数完成的。
 
 此功能已在 v1 中移植到中间件接口。
 
@@ -401,9 +403,7 @@ const agent = createAgent({ model: "gpt-5.4-mini", tools: [someTool] });
 
 ### 工具
 
-`createAgent` 的 `tools` 参数接受：
-
-* 使用`tool`创建的函数
+`createAgent` 的 `tools` 参数接受：* 使用`tool`创建的函数
 * LangChain工具实例
 * 代表内置提供者工具的对象
 
@@ -457,13 +457,15 @@ const agent = createReactAgent({
 
 ### 结构化输出
 
-#### 节点变化结构化输出过去是在与主代理不同的节点中生成的。现在情况已不再如此。结构化输出在主循环中生成（无需额外的 LLM 调用），从而降低成本和延迟。
+#### 节点变化
+
+结构化输出过去是在与主代理不同的节点中生成的。现在情况已不再如此。结构化输出在主循环中生成（无需额外的 LLM 调用），从而降低成本和延迟。
 
 #### 工具和提供商策略
 
 在v1中，有两种策略：
 
-* `toolStrategy` 使用人工工具调用生成结构化输出
+* `toolStrategy`使用人工工具调用来生成结构化输出
 * `providerStrategy` 使用提供商原生结构化输出生成
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -542,19 +544,19 @@ const result = await agent.invoke(
     }, // [!code highlight]
   }
 );
-```
-
-> [!注意]
+```> [!注意]
 >
 > 旧的 `config.configurable` 模式仍然适用于向后兼容，但建议新应用程序或迁移到 v1 的应用程序使用新的 `context` 参数。
 
 ***
 
-## 标准内容在 v1 中，消息获得与提供商无关的标准内容块。通过 `message.contentBlocks` 访问它们，以获得跨提供商的一致的类型化视图。对于字符串或提供者本机结构，现有的 `message.content` 字段保持不变。
+## 标准内容
+
+在 v1 中，消息获得与提供商无关的标准内容块。通过 `message.contentBlocks` 访问它们，以获得跨提供商的一致的类型化视图。对于字符串或提供者本机结构，现有的 `message.content` 字段保持不变。
 
 ### 发生了什么变化
 
-* 消息上的新 `contentBlocks` 属性用于规范化内容。
+* 规范化内容消息上的新 `contentBlocks` 属性。
 * `ContentBlock` 下的新 TypeScript 类型用于强类型。
 * 通过 `LC_OUTPUT_VERSION=v1` 或 `outputVersion: "v1"` 将标准块可选序列化为 `content`。
 
@@ -653,13 +655,13 @@ const model = await initChatModel("gpt-5-nano", {
 
 > [!注意]
 >
-> 了解更多：[Messages](/oss/javascript/langchain/messages#message-content) 和 [Standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks)。输入示例请参见[Multimodal](/oss/javascript/langchain/messages#multimodal)。
+> 了解更多：[Messages](/oss/javascript/langchain/messages#message-content) 和 [Standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks)。有关输入示例，请参阅[Multimodal](/oss/javascript/langchain/messages#multimodal)。
 
-***
+***## 简化包
 
-## 简化包
+`langchain` 包命名空间经过简化，专注于代理构建块。旧功能已移至`@langchain/classic`。新包仅公开最有用和最相关的功能。
 
-`langchain` 包命名空间经过简化，专注于代理构建块。旧功能已移至`@langchain/classic`。新包仅公开最有用和最相关的功能。### 出口
+### 出口
 
 v1 包包括：
 
@@ -668,7 +670,7 @@ v1 包包括：
 |代理| `createAgent`、`AgentState` |核心代理创建功能 |
 |留言 |消息类型、内容块、`trimMessages` |从`@langchain/core`转口|
 |工具| `tool`，工具类 |从`@langchain/core`转口|
-|聊天模特| `initChatModel`、`BaseChatModel` |统一模型初始化 |
+|聊天模特| `initChatModel`、`BaseChatModel` |统一模型初始化|
 
 ### `@langchain/classic`
 
@@ -700,7 +702,7 @@ import { ... } from "langchain";
 import { ... } from "langchain/chains";
 ```
 
-要继续使用 `OutputFixingParser`，请从 `@langchain/classic/output_parsers` 而不是 `langchain/output_parsers` 导入。有关示例和替代方案，请参阅[Handle parsing errors in chains](/oss/javascript/langchain/structured-output#handle-parsing-errors-in-chains)。
+要继续使用`OutputFixingParser`，请从`@langchain/classic/output_parsers`而不是`langchain/output_parsers`导入它。有关示例和替代方案，请参阅[Handle parsing errors in chains](/oss/javascript/langchain/structured-output#handle-parsing-errors-in-chains)。
 
 ***
 
@@ -710,17 +712,15 @@ import { ... } from "langchain/chains";
 
 所有 LangChain 包现在都需要 **Node.js 22 或更高版本**。 Node.js 18 于 2025 年 3 月达到 [end of life](https://nodejs.org/en/about/releases/)。
 
-### 新构建输出
+### 新构建输出所有 langchain 包的构建现在使用基于捆绑器的方法，而不是使用原始打字稿输出。如果您从 `dist/` 目录导入文件（不推荐），则需要更新导入以使用新的模块系统。
 
-所有 langchain 包的构建现在使用基于捆绑器的方法，而不是使用原始打字稿输出。如果您从 `dist/` 目录导入文件（不推荐），则需要更新导入以使用新的模块系统。
+### 旧代码移至`@langchain/classic`
 
-### 旧代码移至`@langchain/classic`标准接口和代理之外的旧功能已移至[⟦T144⟧](https://www.npmjs.com/package/@langchain/classic) 包。请参阅 [Simplified package](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `@langchain/classic` 的内容的详细信息。
+标准接口和代理焦点之外的遗留功能已移至 [⟦T156⟧](https://www.npmjs.com/package/@langchain/classic) 包。请参阅 [Simplified package](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `@langchain/classic` 的内容的详细信息。
 
 ### 删除已弃用的 API
 
-已被弃用并计划在 1.0 中删除的方法、函数和其他对象已被删除。
-
-> [accordion] 查看已删除的已弃用的 API
+已被弃用并计划在 1.0 中删除的方法、函数和其他对象已被删除。> [accordion] 查看已删除的已弃用的 API
 >
 > 以下已弃用的 API 已在 v1 中删除：
 >
@@ -755,7 +755,8 @@ import { ... } from "langchain/chains";
 >
 > #### 法学硕士
 >
-> * `BaseLLMParams.concurrency` - 在配置对象中使用`maxConcurrency`> * `BaseLLM.call` - 使用 `.invoke()` 代替
+> * `BaseLLMParams.concurrency` - 在配置对象中使用`maxConcurrency`
+> * `BaseLLM.call` - 使用 `.invoke()` 代替
 > * `BaseLLM.predict` - 使用 `.invoke()` 代替
 > * `BaseLLM.predictMessages` - 使用 `.invoke()` 代替
 > * `BaseLLM.serialize` - 直接使用JSON序列化
@@ -770,8 +771,7 @@ import { ... } from "langchain/chains";
 > * `getTracingCallbackHandler` - 使用 LangSmith 跟踪
 > * `getTracingV2CallbackHandler` - 使用 LangSmith 跟踪
 > * `LangChainTracerV1` - 使用 LangSmith 跟踪
->
-> #### 内存和存储
+>> #### 内存和存储
 >
 > * `BaseListChatMessageHistory.addAIChatMessage` - 将 `.addMessage()` 与 `AIMessage` 一起使用
 > * `BaseStoreInterface` - 使用特定的商店实现
@@ -784,4 +784,4 @@ import { ... } from "langchain/chains";
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/migrate/langchain-v1.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/migrate/langchain-v1.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

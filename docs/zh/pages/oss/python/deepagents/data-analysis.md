@@ -332,13 +332,16 @@ input_message = {
         "When finished, send your analysis and the plot to Slack using the tool."
     ),
 }
-stream = agent.stream_events(
+for step in agent.stream(
     {"messages": [input_message]},
     config,
-    version="v3",
-)
-for snapshot in stream.values:
-    snapshot["messages"][-1].pretty_print()
+    stream_mode="updates",
+    version="v2",
+):
+    for _, update in step["data"].items():
+        if update and (messages := update.get("messages")) and isinstance(messages, list):
+            for message in messages:
+                message.pretty_print()
 ```
 
 ```Result expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -712,7 +715,7 @@ The analysis reveals that Widget A is the top performer, while Widget C shows ro
 
 > [!注意]
 >
-> 完成后如何清理沙箱，请参见[provider guides](/oss/python/deepagents/sandboxes#available-providers)。
+> 完成后如何清理沙箱，请参阅[provider guides](/oss/python/deepagents/sandboxes#available-providers)。
 
 ## 后续步骤
 

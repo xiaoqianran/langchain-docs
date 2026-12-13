@@ -8,7 +8,7 @@
 
 > [!提示]
 >
-> 术语 **handoffs** 是由 [OpenAI](https://openai.github.io/openai-agents-python/handoffs/) 创造的，用于使用工具调用（例如 `transfer_to_sales_agent`）在代理或状态之间转移控制。
+> 术语 **handoffs** 是由[OpenAI](https://openai.github.io/openai-agents-python/handoffs/)创造的，用于使用工具调用（例如，`transfer_to_sales_agent`）在代理或状态之间转移控制。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 sequenceDiagram
@@ -293,13 +293,13 @@ def transfer_to_sales(
 >
 >
 > # 4. Create agent nodes that invoke the agents
-> def call_sales_agent(state: MultiAgentState) -> Command:
+> def call_sales_agent(state: MultiAgentState):
 >     """Node that calls the sales agent."""
 >     response = sales_agent.invoke(state)
 >     return response
 >
 >
-> def call_support_agent(state: MultiAgentState) -> Command:
+> def call_support_agent(state: MultiAgentState):
 >     """Node that calls the support agent."""
 >     response = support_agent.invoke(state)
 >     return response
@@ -368,7 +368,7 @@ def transfer_to_sales(
 
 #### 情境工程
 
-通过子图切换，您可以准确控制代理之间的消息流。这种精度对于维护有效的对话历史记录和避免可能使下游代理感到困惑的上下文膨胀至关重要。有关此主题的更多信息，请参阅[context engineering](/oss/python/langchain/context-engineering)。
+通过子图切换，您可以精确控制代理之间的消息流。这种精度对于维护有效的对话历史记录和避免可能使下游代理感到困惑的上下文膨胀至关重要。有关此主题的更多信息，请参阅[context engineering](/oss/python/langchain/context-engineering)。
 
 **切换期间处理上下文**
 
@@ -395,7 +395,7 @@ def transfer_to_sales(runtime: ToolRuntime) -> Command:
         goto="sales_agent",
         update={
             "active_agent": "sales_agent",
-            # Pass only these two messages, not the full subagent history
+            # Merge only the handoff pair into parent messages; skip intermediate subagent messages
             "messages": [last_ai_message, transfer_message],
         },
         graph=Command.PARENT,
@@ -404,11 +404,13 @@ def transfer_to_sales(runtime: ToolRuntime) -> Command:
 
 > [!注意]
 >
-> **为什么不传递所有子代理消息？** 虽然您可以在切换中包含完整的子代理对话，但这通常会产生问题。接收代理可能会因不相关的内部推理而感到困惑，并且令牌成本不必要地增加。通过仅传递切换对，您可以使父图的上下文集中于高级协调。如果接收代理需要其他上下文，请考虑在 ToolMessage 内容中总结子代理的工作，而不是传递原始消息历史记录。
+> **切换更新共享历史记录。** 父图的 [message reducer](/oss/python/langgraph/graph-api#working-with-messages-in-graph-state) 将 `AIMessage` 和 `ToolMessage` 合并到现有 `messages` 列表中。它不会取代列表。切换会跳过当前子代理运行中的中间消息，而不是已存储在父图中的消息。在销售和支持示例中，两个代理节点都将父状态传递给其代理，因此支持人员仍然可以看到较早的销售情况和用户的消息。
+>
+> 要在不更改共享记录的情况下为接收代理提供较少的上下文，请在调用代理或 [filter the model input with middleware](/oss/python/langchain/context-engineering#messages) 之前过滤 `messages`。为您保留的每个工具调用保留匹配的响应。如果接收代理需要移交的详细信息，请在 `ToolMessage` 中总结子代理的工作，而不是复制其完整历史记录。要更改共享记录本身，[delete messages from graph state](/oss/python/langchain/short-term-memory#delete-messages)。**将控制权返回给用户**
 
-**将控制权返回给用户**
+当将控制权返回给用户时（结束代理的回合），请确保最终消息是`AIMessage`。这将维护有效的对话历史记录并向用户界面发出信号，表明代理已完成其工作。
 
-当将控制权返回给用户时（结束代理的回合），请确保最终消息是`AIMessage`。这将维护有效的对话历史记录并向用户界面发出信号，表明代理已完成其工作。## 实施注意事项
+## 实施注意事项
 
 在设计多代理系统时，请考虑：
 

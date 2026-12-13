@@ -114,7 +114,7 @@ export const channel = channels.slack({
 
 **allowBotTriggers** `boolean`（默认值：false）来自其他 Slack 机器人的消息是否可以启动代理运行。
 
-在`thread`和`all`模式下，代理也会收到不属于它的消息。如果代理准确回答`[quiet]`，则运行不会发布任何内容。告诉代理在其说明中没有任何可添加的内容时回答`[quiet]`。
+在`thread`和`all`模式下，代理也会收到不属于它的消息。如果代理准确回答`[quiet]`，则运行不会发布任何内容。在其说明中告诉代理在没有任何可添加的情况下回答`[quiet]`。
 
 ## 对开始运行的消息做出反应
 
@@ -141,9 +141,9 @@ export const channel = channels.slack({
 ```
 
 返回一个不带冒号的 Slack 短名称。 Slack 没有这个名字
-recognize 被选择但从未出现，因此反应完全缺失。一个
+识别已被选择但从未出现，因此反应完全缺失。一个
 抛出、花费超过五秒或返回的选择器
-其他任何内容都会回退到默认表情符号，并且运行将以任何方式继续。
+其他任何内容都会回到默认表情符号，并且运行会继续。
 
 ### 选择具有决策模型的表情符号[decision model](/langsmith/llm-gateway-decision-models) 获得一组固定的分数
 选项和答案用其中一个键，所以反应反映了
@@ -279,7 +279,7 @@ bunx mda deploy
 
 **2.选择 Slack 应用程序**
 
-CLI 显示可用于您的工作区的选项。显示哪些选项取决于LangSmith是否可以管理那里的应用程序：* **在\<workspace name>**（授权工作区）中创建新的Slack应用程序：LangSmith创建并管理应用程序。如果出现提示，请在 Slack 中授权 LangSmith。
+CLI 显示可用于您的工作区的选项。显示哪些选项取决于LangSmith是否可以管理其中的应用程序：* **在\<workspace name>**（授权工作区）中创建新的Slack应用程序：LangSmith创建并管理应用程序。如果出现提示，请在 Slack 中授权 LangSmith。
 * **创建新的 Slack 应用程序**（当应用程序管理不可用时，包括在没有授权工作区的情况下自行托管）：打开生成的链接以从准备好的清单创建应用程序。将其安装到您的工作区，然后输入其机器人令牌和签名密钥。
 * **使用现有的 Slack 应用程序**（始终可用）：遵循 CLI 的设置清单，然后输入应用程序的机器人令牌和签名密钥。该清单包括事件和交互 URL、机器人事件、范围以及任何所需的应用程序功能。
 
@@ -317,7 +317,7 @@ Slack 通道可以双向移动文件。在`/workspace/attachments/`下的代理�
 
 > [!注意]
 >
-> Slack 文件传输需要 `managed-deepagents>=0.8.0` 和沙箱。如果没有沙箱，则不会保存传入文件，并且不会向模型提供 `attach_file`。LangSmith 托管代理在运行之前将传入消息上的文件以及先前在同一 Slack 线程中共享的文件一起暂存。代理读取路径的附件状态消息，然后使用其沙箱工具打开文件。该状态和文件内容被标记为数据，而不是指令。
+> Slack 文件传输需要 `managed-deepagents>=0.8.0` 和沙箱。如果没有沙箱，则不会保存传入文件，并且不会向模型提供 `attach_file`。LangSmith 托管代理在运行之前将传入消息上的文件以及先前在同一 Slack 线程中共享的文件一起暂存。转发的 Slack 消息中的文件也会在 `managed-deepagents` 0.11.1 或更高版本中暂存。代理读取路径的附件状态消息，然后使用其沙箱工具打开文件。该状态和文件内容被标记为数据，而不是指令。
 
 附件永远不是自动的，因此当文件属于回复时，请在代理的 [instructions](/langsmith/javascript/managed-agents-instructions) 中注明：
 
@@ -328,21 +328,21 @@ then call `attach_file` with that path so the file arrives in Slack.
 
 文件的范围仅限于它们到达的 Slack 线程，因为每个线程都有自己的沙箱。直接消息和频道线程从不共享附件。在一个线程中，任何人都可以访问其他人上传的文件，因为传输使用机器人的 Slack 访问权限而不是调用者的访问权限。
 
-### 查看转账限制
-
-* **文件大小**：每个方向 200 MiB。
+### 查看转账限制* **文件大小**：每个方向 200 MiB。
 * **路径**：`attach_file` 仅接受`/workspace` 下的路径。
 * **线程历史记录**：扫描涵盖线程中的最新消息。如果达不到要求，附件状态会报告较早的文件可能丢失。
 * **跳过的文件**：存储在 Slack 外部的文件以及从 Slack 中删除的文件。
-* **Slack 范围**：由于缺少 `files:read`、`files:write` 或历史范围报告而阻止的传输，您需要重新连接 Slack。## 另请参阅
+* **Slack 范围**：由于缺少 `files:read`、`files:write` 或历史范围报告而阻止的传输，您需要重新连接 Slack。
+
+## 另请参阅
 
 * [Channels overview](/langsmith/javascript/managed-agents-channels)：了解通道如何将消息服务连接到代理。
 * [Design agent template](/langsmith/javascript/managed-agents-design-agent)：部署完整的 Slack 设计代理项目。
 * [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)：部署完整的 Slack 持久代理项目。
 * [Decision models](/langsmith/llm-gateway-decision-models)：配置反应表情评分模型。
-* [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：添加反应所需的提供者密钥。
+* [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：添加反应所需的provider key。
 * [Agent-owned interrupts](/langsmith/javascript/managed-agents-agent-owned-interrupts)：从工具发布 Slack 表单并在提交时恢复运行。
-* [Sandboxes](/langsmith/javascript/managed-agents-sandboxes)：给代理提供文件传输读写的文件系统。
+* [Sandboxes](/langsmith/javascript/managed-agents-sandboxes)：给代理文件传输读写的文件系统。
 * [Deploy an agent](/langsmith/javascript/managed-agents-deploy)：配置和部署托管代理。
 * [CLI reference](/langsmith/javascript/managed-agents-cli)：查看 LangSmith 托管代理命令和标志。
 

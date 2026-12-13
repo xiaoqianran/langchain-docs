@@ -134,7 +134,7 @@ for part in graph.stream(
 ## 流模式
 
 将以下一种或多种流模式作为列表传递给 [⟦T64⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.stream) 或 [⟦T65⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.astream) 方法：|模式|类型 |描述 |
-| :-| :-| :- |
+| :- | :- | :- |
 | [values](#graph-state) | [⟦T66⟧](https://reference.langchain.com/python/langgraph/types/ValuesStreamPart) |每一步后的完整状态。 |
 | [updates](#graph-state) | [⟦T67⟧](https://reference.langchain.com/python/langgraph/types/UpdatesStreamPart) |每个步骤后状态都会更新。同一步骤中的多个更新分别进行流式传输。 |
 | [messages](#llm-tokens) | [⟦T68⟧](https://reference.langchain.com/python/langgraph/types/MessagesStreamPart) |来自 LLM 调用的 2 元组（LLM 令牌、元数据）。 |
@@ -351,7 +351,7 @@ graph = (
 )
 
 initial_state: State = {"topic": "AI", "answer": "", "notes": ""}
-stream = graph.stream_events(initial_state, version="v3")
+stream = graph.stream(initial_state, stream_mode="messages", version="v2")
 ```> [卡][View example trace](https://smith.langchain.com/public/54ffffd1-3442-4c30-b949-455fcea7d278/r)
 >
 > 为此示例打开公共 LangSmith 运行。
@@ -685,7 +685,7 @@ for chunk in graph.stream(
 
 ### 调试
 
-使用 `debug` 流模式在整个图表执行过程中流式传输尽可能多的信息。流式输出包括节点的名称以及完整状态。
+使用 `debug` 流模式在整个图的执行过程中流式传输尽可能多的信息。流式输出包括节点的名称以及完整状态。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 for chunk in graph.stream(
@@ -879,12 +879,12 @@ for chunk in graph.stream(
 >         print(chunk["data"]["content"], end="|", flush=True)
 > ```
 
-### Disable streaming for specific chat models
+### 禁用特定聊天模型的流式传输
 
 如果您的应用程序将支持流式传输的模型与不支持流式传输的模型混合在一起，您可能需要显式禁用流式传输
-models that do not support it.
+不支持的型号。
 
-Set `streaming=False` when initializing the model.
+初始化模型时设置`streaming=False`。
 
 > [选项卡] init_chat_model
 >
@@ -898,7 +898,7 @@ Set `streaming=False` when initializing the model.
 > )
 > ```
 
-> [tab] Chat model interface
+> [tab] 聊天模型界面
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain_openai import ChatOpenAI

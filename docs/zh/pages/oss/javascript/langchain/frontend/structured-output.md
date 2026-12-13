@@ -16,7 +16,7 @@
 * **精确的渲染控制**：用自己的UI处理渲染每个字段
 * **一致的格式**：无论底层模型如何，每个响应都遵循相同的结构
 
-代理通过调用“结构化输出”工具来实现此目的，该工具的参数包含响应数据。该工具本身不执行任何逻辑，纯粹是返回类型化数据的工具。
+代理通过调用“结构化输出”工具来完成此操作，该工具的参数包含响应数据。该工具本身不执行任何逻辑，纯粹是返回类型化数据的工具。
 
 ## 用例* **产品比较**：功能表、优缺点列表、评级
 * **数据分析**：包含指标、细分和亮点的摘要
@@ -47,7 +47,7 @@ interface MathSolution {
 
 ## 从消息中提取结构化输出
 
-结构化输出位于最后一个`AIMessage`的`tool_calls`数组中。通过查找 AI 消息并访问第一个工具调用的参数来提取它：
+结构化输出位于最后一个 `AIMessage` 的 `tool_calls` 数组中。通过查找 AI 消息并访问第一个工具调用的参数来提取它：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessage } from "langchain";
@@ -65,8 +65,8 @@ function extractStructuredOutput<T>(messages: any[]): T | null {
 >
 > 在代理完成流式传输之前，结构化输出工具调用可能不会填充`args`。在流式传输期间，`args`可能会部分填充或未定义。在渲染之前始终检查完整性。
 
-## 设置`useStream`将 [⟦T15⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到您的结构化输出代理，然后阅读
-`stream.messages` 并从最新的 [⟦T17⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 中提取键入的有效负载
+## 设置`useStream`将 [⟦T12⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 连接到您的结构化输出代理，然后阅读
+`stream.messages` 并从最新的 [⟦T14⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 中提取键入的有效负载
 工具调用。 `args` 完成后渲染您的自定义 UI，显示加载状态
 而`stream.isLoading`为真（工具参数可能会逐渐流入），并且
 使用`stream.submit()`发送下一个提示。
@@ -75,7 +75,7 @@ function extractStructuredOutput<T>(messages: any[]): T | null {
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { AIMessage } from "langchain";
 
@@ -98,101 +98,6 @@ function MathSolutionChat() {
       {solution && <SolutionCard solution={solution} />}
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { AIMessage } from "langchain";
-import { computed } from "vue";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "structured_output_latex",
-});
-
-const solution = computed(() =>
-  extractStructuredOutput<MathSolution>(stream.messages.value)
-);
-
-function handleSubmit(text: string) {
-  stream.submit({ messages: [{ type: "human", content: text }] });
-}
-</script>
-
-<template>
-  <div>
-    <PromptInput v-if="!solution && !stream.isLoading" @submit="handleSubmit" />
-    <LoadingIndicator v-if="stream.isLoading" />
-    <SolutionCard v-if="solution" :solution="solution" />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { AIMessage } from "langchain";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "structured_output_latex",
-  });
-
-  const solution = $derived(extractStructuredOutput<MathSolution>(stream.messages));
-
-  function handleSubmit(text: string) {
-    stream.submit({ messages: [{ type: "human", content: text }] });
-  }
-</script>
-
-<div>
-  {#if !solution && !stream.isLoading}
-    <PromptInput on:submit={(e) => handleSubmit(e.detail)} />
-  {/if}
-  {#if stream.isLoading}
-    <LoadingIndicator />
-  {/if}
-  {#if solution}
-    <SolutionCard {solution} />
-  {/if}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-@Component({
-  selector: "app-math-solution-chat",
-  template: `
-    @if (!solution() && !stream.isLoading()) {
-      <prompt-input (onSubmit)="handleSubmit($event)" />
-    }
-    @if (stream.isLoading()) {
-      <loading-indicator />
-    }
-    @if (solution()) {
-      <solution-card [solution]="solution()" />
-    }
-  `,
-})
-export class MathSolutionChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "structured_output_latex",
-  });
-
-  solution = computed(() =>
-    extractStructuredOutput<MathSolution>(this.stream.messages())
-  );
-
-  handleSubmit(text: string) {
-    this.stream.submit({
-      messages: [{ type: "human", content: text }],
-    });
-  }
 }
 ```
 
@@ -304,7 +209,7 @@ function ProgressiveSolutionCard({ messages }: { messages: any[] }) {
 * **使用通用提取函数**：使用类型和必填字段参数化您的提取逻辑，以便它可以跨不同模式工作
 * **渐进式渲染**：在字段到达时显示字段，而不是等待完整的对象，以便用户看到即时反馈
 * **提供后备表示**：如果字段支持丰富的渲染（LaTeX、Markdown、图表），还可以在架构中包含等效的纯文本作为后备
-* **尽可能保持架构平坦**：深度嵌套的架构更难逐步渲染，并且在部分流式传输期间更有可能中断
+* **尽可能保持架构平坦**：深度嵌套的架构更难逐步渲染，并且在部分流式传输期间更容易中断
 * **将 UI 与数据匹配**：选择最能代表每种字段类型的渲染策略（数组的表格、嵌套对象的卡片、状态字段的徽章）
 
 ***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。

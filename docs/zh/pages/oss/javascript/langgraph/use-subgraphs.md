@@ -25,7 +25,7 @@ npm install @langchain/langgraph
 
 ## 定义子图通信
 
-添加子图时，需要定义父图和子图如何通信：|图案|何时使用 |状态模式|
+添加子图时，需要定义父图和子图如何通信：|图案|何时使用 |状态模式 |
 | - | - | - |
 | [Call a subgraph inside a node](#call-a-subgraph-inside-a-node) |父图和子图具有**不同的状态模式**（没有共享密钥），或者您需要在它们之间转换状态 |您编写一个包装函数，将父状态映射到子图输入，并将子图输出映射回父状态 |
 | [Add a subgraph as a node](#add-a-subgraph-as-a-node) |父图和子图 **共享状态键** - 子图与父图读取和写入相同的通道 |您将编译后的子图直接传递给`add_node`——无需包装函数 |
@@ -112,14 +112,11 @@ const graph = builder.compile();
 >
 > const graph = builder.compile();
 >
-> const stream = await graph.streamEvents(
+> for await (const chunk of await graph.stream(
 >   { foo: "foo" },
->   { subgraphs: true, version: "v3" }
-> );
-> for await (const message of stream.messages) {
->   for await (const token of message.text) {
->     process.stdout.write(token);
->   }
+>   { subgraphs: true }
+> )) {
+>   console.log(chunk);
 > }
 > ```
 >
@@ -196,14 +193,11 @@ const graph = builder.compile();
 >
 > const parentGraph = parent.compile();
 >
-> const stream = await parentGraph.streamEvents(
+> for await (const chunk of await parentGraph.stream(
 >   { myKey: "Bob" },
->   { subgraphs: true, version: "v3" }
-> );
-> for await (const message of stream.messages) {
->   for await (const token of message.text) {
->     process.stdout.write(token);
->   }
+>   { subgraphs: true }
+> )) {
+>   console.log(chunk);
 > }
 > ```
 >
@@ -297,11 +291,8 @@ const graph = builder.compile();
 >
 > const graph = builder.compile();
 >
-> const stream = await graph.streamEvents({ foo: "foo" }, { version: "v3" });
-> for await (const message of stream.messages) {
->   for await (const token of message.text) {
->     process.stdout.write(token);
->   }
+> for await (const chunk of await graph.stream({ foo: "foo" })) {
+>   console.log(chunk);
 > }
 > ```
 >
@@ -313,7 +304,7 @@ const graph = builder.compile();
 > { node2: { foo: 'hi! foobar' } }
 > ```
 
-## Subgraph persistence
+## 子图持久化
 
 当您使用子图时，您需要决定调用之间其内部数据会发生什么。考虑一个委托给专业子代理的客户支持机器人：“计费专家”子代理是否应该记住客户之前的问题，还是在每次被呼叫时重新开始？
 
@@ -478,7 +469,7 @@ const agent = createAgent({
 
 > [tab] 多个子图调用
 >
-> 对同一子图的多次调用不会发生冲突，因为每次调用都有自己的检查点名称空间：
+> 对同一子图的多次调用不会发生冲突，因为每次调用都有自己的检查点命名空间：
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > const config = { configurable: { thread_id: "1" } };
@@ -676,7 +667,7 @@ const subgraph = builder.compile({ checkpointer: false });  // or true, or null
 | `checkpointer=` | `None` | `True` | `False` |
 |中断（HITL）| ✅ | ✅ | ❌ |
 |多圈记忆| ❌ | ✅ | ❌ |
-|多次调用（不同子图）| ✅ | ⚠️（调用同一节点中的多个每线程子图可能会导致命名空间冲突。有解决方法。） ✅ |
+|多次调用（不同子图）| ✅ | ⚠️（调用同一节点中的多个每线程子图可能会导致命名空间冲突。解决方法是可用的。） ✅ |
 |多次调用（同一子图）| ✅ | ❌ | ✅ |
 |国家检验| ⚠️（具有每次调用持久性的状态检查仅适用于当前调用（在中断时）。每个调用都是全新开始的，因此在调用完成后没有累积的状态可供检查。） ✅ | ❌ |* **中断（HITL）**：子图可以使用[interrupt()](/oss/javascript/langgraph/interrupts)暂停执行并等待用户输入，然后从中断处恢复。
 * **多轮内存**：子图在同一[thread](/oss/javascript/langgraph/checkpointers#threads)内的多次调用中保留其状态。每次调用都会从上一个调用的地方继续，而不是重新开始。
@@ -823,15 +814,14 @@ for await (const chunk of await graph.stream(
 >
 > const graph = builder.compile();
 >
-> const stream = await graph.streamEvents(
+> for await (const chunk of await graph.stream(
 >   { foo: "foo" },
 >   {
+>     streamMode: "updates",
 >     subgraphs: true,   // [!code highlight]
->     version: "v3",
 >   }
-> );
-> for await (const snapshot of stream.values) {
->   console.log(snapshot);
+> )) {
+>   console.log(chunk);
 > }
 > ```
 >

@@ -6,7 +6,7 @@
 
 安装Deep Agents代码，运行第一个任务，并使用交互或非交互模式
 
-Deep Agents编码（`dcode`）是在[Deep Agents SDK](/oss/python/deepagents/quickstart)基础上构建的终端编码代理。本指南涵盖安装、您的第一个任务、日常交互使用、管道自动化以及LangSmith跟踪。有关功能概述，请参阅[Deep Agents Code overview](/oss/deepagents/code/overview)。有关`config.toml`和提供商设置，请参阅[Configuration](/oss/deepagents/code/configuration)。
+Deep Agents编码（`dcode`）是在[Deep Agents SDK](/oss/python/deepagents/quickstart)基础上构建的终端编码代理。本指南涵盖安装、您的第一个任务、日常交互使用、管道自动化以及 LangSmith 跟踪。有关功能概述，请参阅[Deep Agents Code overview](/oss/deepagents/code/overview)。有关`config.toml`和提供商设置，请参阅[Configuration](/oss/deepagents/code/configuration)。
 
 ## 安装并运行你的第一个任务
 
@@ -40,7 +40,7 @@ Create a Python script that prints "Hello, World!"
 
 > [!注意]
 >
-> Deep Agents Windows 上不正式支持代码。 Windows用户可以尝试在[Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install)下运行。
+> Deep Agents Windows 上不正式支持代码。 Windows用户可以尝试在[Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install)下运行它。
 
 ## 交互模式
 
@@ -77,7 +77,7 @@ Create a Python script that prints "Hello, World!"
 > * `/theme`：打开交互式主题选择器以切换颜色主题。内置主题以及任何 [user-defined themes](/oss/deepagents/code/configuration#themes) 都可用。
 > * `/scrollbar`：显示或隐藏聊天滚动条。
 > * `/line-numbers`：在新差异中显示或隐藏文件相关行号。参见[Diff line numbers](/oss/deepagents/code/config-file#diff-line-numbers)。
-> * `/update`：检查并安装 Deep Agents 内联代码更新。检测您的安装方法（uv、Homebrew、pip）并运行适当的升级命令。
+> * `/update`：检查并安装Deep Agents 内联代码更新。检测您的安装方法（uv、Homebrew、pip）并运行适当的升级命令。
 > * `/auto-update`：打开或关闭自动更新。
 > * `/install`：安装可选集成。
 > * `/trace`：在LangSmith中打开当前线程。
@@ -206,7 +206,7 @@ git diff | dcode --skill code-review -n 'summarize changes'
 >
 > `N` 必须是正整数，并覆盖内部安全默认值，否则会限制失控循环。当超出预算时，以代码 124（匹配 GNU `timeout`）退出，因此 CI 可以区分预算命中和一般失败。需要 `-n` 或管道标准输入；否则退出并返回代码 2。
 >
-> 对于基于时间的限制而不是（或除此之外）回合数限制，请参阅 [Cap wall-clock time with ⟦T153⟧](#non-interactive-mode-and-piping)。> [手风琴] 挂钟时间上限
+> 对于基于时间的限制而不是（或除此之外）回合计数限制，请参阅[Cap wall-clock time with ⟦T153⟧](#non-interactive-mode-and-piping)。> [手风琴] 挂钟时间上限
 >
 > `--timeout SECONDS` 对非交互式运行实施硬挂钟限制。它通过基于时间的预算补充了`--max-turns`（轮次计数）——无论先达到哪个限制都会取消代理。
 >
@@ -250,15 +250,15 @@ git diff | dcode --skill code-review -n 'summarize changes'
 >
 > `-S all`（或`--shell-allow-list all`）允许代理执行任意 shell 命令，无需人工确认。
 
-## 使用 LangSmith 进行追踪> [!注意]
->
-> 此集成使用旧目标设置，例如 `project_name` 或 `LANGSMITH_PROJECT`。 [Create an agent](/langsmith/create-an-agent)，选择其环境，然后[retrieve that environment's ⟦T166⟧](/langsmith/create-an-agent#use-an-environment-project)。在目标设置和任何覆盖中使用该返回值。对于支持代理寻址的集成，请直接使用[agent identifier and environment](/langsmith/log-traces-to-agent)。
+## 使用 LangSmith 进行跟踪
 
-启用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-code-quickstart) 跟踪以查看LangSmith 代理环境中的代理操作、工具调用和决策。
+> [!注意]
+>
+> 此集成不支持[agent addressing](/langsmith/log-traces-to-agent)。它通过 `tracer_session_name` 追踪代理环境。启用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-code-quickstart) 跟踪以查看LangSmith 代理环境中的代理操作、工具调用和决策。
 
 运行 `/auth` 并添加您的 LangSmith API 密钥。跟踪在下次启动时启用，并在会话之间持续存在。有关凭证管理器的详细信息，请参阅[Provider credentials](/oss/deepagents/code/credentials#use-%2Fauth-recommended)。
 
-要在不使用 TUI 的情况下选择代理环境或配置跟踪，请将密钥添加到 `~/.deepagents/.env`，以便在每个会话中启用跟踪，而无需按 shell 导出：
+要选择代理环境或在不使用 TUI 的情况下配置跟踪，请将密钥添加到 `~/.deepagents/.env`，以便在每个会话中启用跟踪，而无需按 shell 导出：
 
 ```bash title="~/.deepagents/.env" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 LANGSMITH_TRACING=true
@@ -302,7 +302,7 @@ DEEPAGENTS_CODE_LANGSMITH_PROJECT="<coding-agent-tracer-session-name>"
 >
 > 如果测试在启用 LangSmith 跟踪的情况下运行代理，则其跟踪将转到为该代理配置的环境。 Deep Agents 代码自身的推理和工具使用痕迹进入编码代理的环境。
 >
-> 您还可以使用 [⟦T187⟧ prefix](/oss/deepagents/code/configuration#deepagents_code_-prefix)（例如，`DEEPAGENTS_CODE_LANGSMITH_API_KEY`）将 LangSmith 凭证范围限定为 Deep Agents 代码。> [accordion] 将跟踪复制到第二个代理环境
+> 您还可以使用 [⟦T185⟧ prefix](/oss/deepagents/code/configuration#deepagents_code_-prefix)（例如，`DEEPAGENTS_CODE_LANGSMITH_API_KEY`）将 LangSmith 凭证范围限定为 Deep Agents 代码。> [accordion] 将跟踪复制到第二个代理环境
 >
 > 要将跟踪镜像到第二个代理环境，请设置 `DEEPAGENTS_CODE_LANGSMITH_REPLICA_PROJECTS`。这对于将相同的跟踪发送到个人工作区和共享团队工作区中的代理环境非常有用。
 >
@@ -314,8 +314,8 @@ DEEPAGENTS_CODE_LANGSMITH_PROJECT="<coding-agent-tracer-session-name>"
 
 配置后，Deep Agents 代码会显示一个状态行，其中包含指向 LangSmith 中的跟踪目标的链接。在支持的终端中，单击链接直接打开。您还可以使用 `/trace` 打印 URL 并在浏览器中打开它。
 
-```sh theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-✓ LangSmith tracing: '<coding-agent-tracer-session-name>'
+```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+tracing:   '<coding-agent-tracer-session-name>'
 ```
 
 > [!提示]

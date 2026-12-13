@@ -452,7 +452,7 @@ sql_db_query: Input to this tool is a detailed and correct SQL query, output is 
 * 列出数据库表
 * 调用“获取模式”工具
 * 生成查询
-* 检查查询将这些步骤放在专用节点中，可以让我们 (1) 在需要时强制调用工具，以及 (2) 自定义与每个步骤相关的提示。
+* 检查查询将这些步骤放入专用节点中可以让我们 (1) 在需要时强制调用工具，以及 (2) 自定义与每个步骤相关的提示。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from typing import Literal
@@ -613,15 +613,12 @@ pathlib.Path("graph.png").write_bytes(agent.get_graph().draw_mermaid_png())
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 question = "Which genre on average has the longest tracks?"
 
-stream = agent.stream_events(
+for step in agent.stream(
     {"messages": [{"role": "user", "content": question}]},
-    version="v3",
-)
-for message in stream.messages:
-    for token in message.text:
-        print(token, end="", flush=True)
-
-final_state = stream.output
+    stream_mode="values",
+    version="v2",
+):
+    step["data"]["messages"][-1].pretty_print()
 ```
 
 ```
@@ -792,19 +789,19 @@ agent = builder.compile(checkpointer=checkpointer)  # [!code highlight]
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 question = "Which genre on average has the longest tracks?"
 
-stream = agent.stream_events(
+for step in agent.stream(
     {"messages": [{"role": "user", "content": question}]},
     config,
-    version="v3",
-)
-for message in stream.messages:
-    for token in message.text:
-        print(token, end="", flush=True)
-if stream.interrupted:
-    action = stream.interrupts[0]
-    print("INTERRUPTED:")
-    for request in action.value:
-        print(json.dumps(request, indent=2))
+    stream_mode="values",
+    version="v2",
+):
+    if step["interrupts"]:
+        action = step["interrupts"][0]
+        print("INTERRUPTED:")
+        for request in action.value:
+            print(json.dumps(request, indent=2))
+    else:
+        step["data"]["messages"][-1].pretty_print()
 ```
 
 ```
@@ -825,20 +822,20 @@ INTERRUPTED:
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.types import Command
 
-stream = agent.stream_events(
+for step in agent.stream(
     Command(resume={"type": "accept"}),
     # Command(resume={"type": "edit", "args": {"query": "..."}}),
     config,
-    version="v3",
-)
-for message in stream.messages:
-    for token in message.text:
-        print(token, end="", flush=True)
-if stream.interrupted:
-    action = stream.interrupts[0]
-    print("INTERRUPTED:")
-    for request in action.value:
-        print(json.dumps(request, indent=2))
+    stream_mode="values",
+    version="v2",
+):
+    if step["interrupts"]:
+        action = step["interrupts"][0]
+        print("INTERRUPTED:")
+        for request in action.value:
+            print(json.dumps(request, indent=2))
+    else:
+        step["data"]["messages"][-1].pretty_print()
 ```
 
 ```

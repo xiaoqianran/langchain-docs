@@ -374,17 +374,14 @@ calendar_agent = create_agent(
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 query = "Schedule a team meeting next Tuesday at 2pm for 1 hour"
 
-stream = calendar_agent.stream_events(
+for step in calendar_agent.stream(
     {"messages": [{"role": "user", "content": query}]},
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        print(f"Tool result: {item.output}")
+    stream_mode="updates",
+    version="v2",
+):
+    for update in step["data"].values():
+        for message in update.get("messages", []):
+            message.pretty_print()
 ```
 
 ```
@@ -443,17 +440,14 @@ email_agent = create_agent(
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 query = "Send the design team a reminder about reviewing the new mockups"
 
-stream = email_agent.stream_events(
+for step in email_agent.stream(
     {"messages": [{"role": "user", "content": query}]},
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        print(f"Tool result: {item.output}")
+    stream_mode="updates",
+    version="v2",
+):
+    for update in step["data"].values():
+        for message in update.get("messages", []):
+            message.pretty_print()
 ```
 
 ```
@@ -550,17 +544,14 @@ supervisor_agent = create_agent(
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 query = "Schedule a team standup for tomorrow at 9am"
 
-stream = supervisor_agent.stream_events(
+for step in supervisor_agent.stream(
     {"messages": [{"role": "user", "content": query}]},
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        print(f"Tool result: {item.output}")
+    stream_mode="updates",
+    version="v2",
+):
+    for update in step["data"].values():
+        for message in update.get("messages", []):
+            message.pretty_print()
 ```
 
 ```
@@ -593,17 +584,14 @@ query = (
     "and send them an email reminder about reviewing the new mockups."
 )
 
-stream = supervisor_agent.stream_events(
+for step in supervisor_agent.stream(
     {"messages": [{"role": "user", "content": query}]},
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        print(f"Tool result: {item.output}")
+    stream_mode="updates",
+    version="v2",
+):
+    for update in step["data"].values():
+        for message in update.get("messages", []):
+            message.pretty_print()
 ```
 
 ```
@@ -799,17 +787,14 @@ if __name__ == "__main__":
     print("User Request:", user_request)
     print("\n" + "="*80 + "\n")
 
-    stream = supervisor_agent.stream_events(
+    for step in supervisor_agent.stream(
         {"messages": [{"role": "user", "content": user_request}]},
-        version="v3",
-    )
-    for kind, item in stream.interleave("messages", "tool_calls"):
-        if kind == "messages":
-            for token in item.text:
-                print(token, end="", flush=True)
-        elif kind == "tool_calls":
-            print(f"\nTool call: {item.tool_name}({item.input})")
-            print(f"Tool result: {item.output}")
+        stream_mode="updates",
+        version="v2",
+    ):
+        for update in step["data"].values():
+            for message in update.get("messages", []):
+                message.pretty_print()
 ```
 
 ### 理解架构
@@ -823,7 +808,7 @@ if __name__ == "__main__":
 让我们为两个子代理添加人机交互审核：
 
 * 我们将`create_calendar_event`和`send_email`工具配置为中断，允许所有[response types](/oss/python/langchain/human-in-the-loop)（`approve`、`edit`、`reject`）
-* 我们添加一个[checkpointer](/oss/python/langchain/short-term-memory) **仅针对顶级代理**。这是暂停和恢复执行所必需的。
+* 我们添加一个[checkpointer](/oss/python/langchain/short-term-memory) **仅适用于顶级代理**。这是暂停和恢复执行所必需的。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -874,21 +859,20 @@ query = (
 config = {"configurable": {"thread_id": "6"}}
 
 interrupts = []
-stream = supervisor_agent.stream_events(
+for step in supervisor_agent.stream(
     {"messages": [{"role": "user", "content": query}]},
     config,
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-if stream.interrupted:
-    for interrupt_ in stream.interrupts:
-        interrupts.append(interrupt_)
-        print(f"\nINTERRUPTED: {interrupt_.id}")
+    stream_mode="updates",
+    version="v2",
+):
+    for update in step["data"].values():
+        if isinstance(update, dict):
+            for message in update.get("messages", []):
+                message.pretty_print()
+        else:
+            interrupt_ = update[0]
+            interrupts.append(interrupt_)
+            print(f"\nINTERRUPTED: {interrupt_.id}")
 ```
 
 ```
@@ -952,21 +936,20 @@ for interrupt_ in interrupts:
         resume[interrupt_.id] = {"decisions": [{"type": "approve"}]}
 
 interrupts = []
-stream = supervisor_agent.stream_events(
+for step in supervisor_agent.stream(
     Command(resume=resume), # [!code highlight]
     config,
-    version="v3",
-)
-for kind, item in stream.interleave("messages", "tool_calls"):
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-if stream.interrupted:
-    for interrupt_ in stream.interrupts:
-        interrupts.append(interrupt_)
-        print(f"\nINTERRUPTED: {interrupt_.id}")
+    stream_mode="updates",
+    version="v2",
+):
+    for update in step["data"].values():
+        if isinstance(update, dict):
+            for message in update.get("messages", []):
+                message.pretty_print()
+        else:
+            interrupt_ = update[0]
+            interrupts.append(interrupt_)
+            print(f"\nINTERRUPTED: {interrupt_.id}")
 ```
 
 ```

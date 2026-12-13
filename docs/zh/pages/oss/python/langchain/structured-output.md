@@ -56,6 +56,8 @@ def create_agent(
 
 结构化响应以代理最终状态的 `structured_response` 键返回。
 
+要从流运行中读取经过验证的响应，请参阅[Stream structured output](/oss/python/langchain/streaming#stream-structured-output)。
+
 ## 提供商策略
 
 一些模型提供者通过其 API 原生支持结构化输出（例如 OpenAI、xAI (Grok)、Gemini、Anthropic (Claude)）。这是可用时最可靠的方法。
@@ -458,7 +460,7 @@ Returning structured response: {'task': 'update the project timeline', 'assignee
 
 #### 多个结构化输出错误
 
-当模型错误调用多个结构化输出工具时，代理会在[⟦T71⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)中提供错误反馈并提示模型重试：
+当模型错误地调用多个结构化输出工具时，代理会在[⟦T71⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)中提供错误反馈并提示模型重试：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from pydantic import BaseModel, Field

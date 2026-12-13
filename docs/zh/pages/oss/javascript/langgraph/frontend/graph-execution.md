@@ -15,7 +15,7 @@ LangGraph 特工不是黑匣子。每个图都由**命名节点**组成
 
 这种模式对于生产代理特别有用，因为它可以将图形转变为图形
 结构到产品用户体验中。而不是把跑步当作一个单独的助手
-响应，您可以公开相同的检查点、节点名称、状态密钥和
+响应，您可以公开相同的检查点、节点名称、状态键和
 LangGraph内部使用的流元数据。
 
 ## 图形节点如何映射到 UI 卡
@@ -27,9 +27,9 @@ LangGraph 图定义了一系列节点，每个节点负责特定的任务
 2. **研究**：收集相关信息
 3. **分析**：从研究中得出结论
 4. **综合**：产生最终的、完善的响应每个节点将其输出写入图状态中的特定键。上
-前端，您不需要像 [⟦T12⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 发现的那样对该映射进行硬编码
+前端，您不需要像 [⟦T9⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 发现的那样硬编码该映射
 每个节点通过 `stream.subgraphs` 运行并公开
-[⟦T14⟧](https://reference.langchain.com/javascript/langchain-react/SubgraphDiscoverySnapshot) 对于每个观察到的步骤：
+[⟦T11⟧](https://reference.langchain.com/javascript/langchain-react/SubgraphDiscoverySnapshot) 对于每个观察到的步骤：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // Nodes are discovered automatically — no hardcoded list needed
@@ -52,8 +52,8 @@ graphNodes.forEach((node) => {
 
 ## 设置`useStream`
 
-像往常一样连接[⟦T18⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)。您将使用的关键属性是 `messages`
-（对于对话）和 `subgraphs` （对于在
+像往常一样连接[⟦T15⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream)。您将使用的关键属性是 `messages`
+（对于对话）和`subgraphs`（对于在
 当前运行）。将每个发现的子图快照传递给选择器以读取
 消息范围仅限于该节点。
 
@@ -61,7 +61,7 @@ graphNodes.forEach((node) => {
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 const AGENT_URL = "http://localhost:2024";
@@ -82,90 +82,9 @@ export function PipelineChat() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "graph_execution_cards",
-});
-</script>
-
-<template>
-  <div>
-    <PipelineProgress
-      :nodes="[...stream.subgraphs.value.values()]"
-      :is-loading="stream.isLoading.value"
-    />
-    <NodeCardList
-      :nodes="[...stream.subgraphs.value.values()]"
-      :stream="stream"
-      :is-loading="stream.isLoading.value"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "graph_execution_cards",
-  });
-</script>
-
-<div>
-  <PipelineProgress nodes={[...stream.subgraphs.values()]} isLoading={stream.isLoading} />
-  <NodeCardList
-    nodes={[...stream.subgraphs.values()]}
-    {stream}
-    isLoading={stream.isLoading}
-  />
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-pipeline-chat",
-  template: `
-    <div>
-      <app-pipeline-progress
-        [nodes]="graphNodes()"
-        [isLoading]="stream.isLoading()"
-      />
-      <app-node-card-list
-        [nodes]="graphNodes()"
-        [stream]="stream"
-        [isLoading]="stream.isLoading()"
-      />
-    </div>
-  `,
-})
-export class PipelineChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "graph_execution_cards",
-  });
-
-  graphNodes = computed(() => [...this.stream.subgraphs().values()]);
-}
-```
-
 ## 将流令牌路由到节点随着图流式传输，每个发现的子图快照都会标识它的节点
-属于.将该快照传递给选择器挂钩或可组合项以读取
-作用于该节点的消息：
+属于.将该快照传递给选择器挂钩以读取范围内的消息
+该节点：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessage } from "langchain";
@@ -191,9 +110,8 @@ function NodeCard({
 
 ## 判断节点状态
 
-每个发现的节点都带有其当前状态。直接使用`node.status`；
-发现快照报告 `"pending"`、`"running"`、`"complete"`，或
-`"error"`：
+每个发现的节点都带有其当前状态。直接使用`node.status`。
+发现快照报告 `"running"`、`"complete"` 或 `"error"`：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 type NodeStatus = SubgraphDiscoverySnapshot["status"];
@@ -222,7 +140,6 @@ function PipelineProgress({
         const isRunning =
           isLoading && node.status !== "complete" && firstIncompleteIdx === i;
         const colors = {
-          pending: "bg-gray-200 text-gray-500",
           running: "bg-blue-400 text-white animate-pulse",
           complete: "bg-green-500 text-white",
           error: "bg-red-500 text-white",
@@ -379,7 +296,8 @@ function NodeCardList({
 
 并非所有图都有一组固定的节点。某些管道添加或跳过节点
 基于输入。发现图仅包含观察到的节点
-当前线程：
+当前线程。当页面加载线程并在运行时填充时，它开始为空
+流：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const activeNodes = [...stream.subgraphs.values()];

@@ -7,7 +7,7 @@
 从对话历史记录中的任何检查点检查、导航和恢复
 
 [checkpoint](/oss/python/langgraph/persistence#checkpoints) 是一个保存的快照
-LangGraph 座席状态。时间旅行可以让你检查检查站并继续
+LangGraph 代理的状态。时间旅行可以让你检查检查站并继续
 从保存的状态执行以探索替代路径。
 
 > [!注意]
@@ -16,7 +16,7 @@ LangGraph 座席状态。时间旅行可以让你检查检查站并继续
 
 ## 检查点如何工作
 
-LangGraph 在超步边界保持代理状态。运行的节点
+LangGraph 在超步边界上保持代理状态。运行的节点
 同一超步中的并行共享检查点边界。每个持久状态
 是一个 [ThreadState](https://reference.langchain.com/javascript/langchain-langgraph-sdk/index/ThreadState) 对象，它捕获：
 
@@ -27,7 +27,7 @@ LangGraph 在超步边界保持代理状态。运行的节点
 * **任务**：计划接下来运行的图节点。
 * **next**：执行计划中即将到来的节点的名称。历史记录可以包含多个执行路径，而不是一个线性对话。
 `getHistory()` 首先返回最新的检查点，默认限制为 10。
-使用 `parent_checkpoint` 遵循祖先而不是处理相邻条目
+使用 `parent_checkpoint` 追随祖先而不是处理相邻条目
 作为父母和孩子。下面的例子显示了返回的历史页面。
 
 ## 设置`useStream`
@@ -40,7 +40,7 @@ LangGraph 在超步边界保持代理状态。运行的节点
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 import { useEffect, useState } from "react";
 
@@ -74,140 +74,6 @@ export function TimeTravelChat() {
       <TimelineSidebar history={history} onSelect={resumeFrom} />
     </div>
   );
-}
-```
-
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { ref, watch } from "vue";
-
-const AGENT_URL = "http://localhost:2024";
-const threadId = ref<string | null>(null);
-const history = ref<ThreadState[]>([]);
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "time_travel",
-  threadId,
-  onThreadId: (id) => (threadId.value = id),
-});
-
-watch(
-  [threadId, stream.isLoading],
-  async ([id, isLoading]) => {
-    if (isLoading) return;
-    history.value = id
-      ? ((await stream.client.threads.getHistory(id)) as ThreadState[])
-      : [];
-  },
-  { immediate: true },
-);
-
-function resumeFrom(cp: ThreadState) {
-  if (!cp.checkpoint.checkpoint_id) return;
-  stream.submit(undefined, {
-    forkFrom: cp.checkpoint.checkpoint_id,
-  });
-}
-</script>
-
-<template>
-  <div class="flex h-screen">
-    <ChatPanel :messages="stream.messages.value" />
-    <TimelineSidebar :history="history" @select="resumeFrom" />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-  let threadId = $state<string | null>(null);
-  let history = $state<ThreadState[]>([]);
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "time_travel",
-    threadId: () => threadId,
-    onThreadId: (id) => (threadId = id),
-  });
-
-  $effect(() => {
-    if (!threadId) {
-      history = [];
-      return;
-    }
-    if (stream.isLoading) return;
-    stream.client.threads.getHistory(threadId).then((states) => {
-      history = states as ThreadState[];
-    });
-  });
-
-  function resumeFrom(cp: ThreadState) {
-    if (!cp.checkpoint.checkpoint_id) return;
-    stream.submit(undefined, {
-      forkFrom: cp.checkpoint.checkpoint_id,
-    });
-  }
-</script>
-
-<div class="flex h-screen">
-  <ChatPanel messages={stream.messages} />
-  <TimelineSidebar {history} onSelect={resumeFrom} />
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component, effect, signal } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-time-travel-chat",
-  template: `
-    <div class="flex h-screen">
-      <app-chat-panel [messages]="stream.messages()" />
-      <app-timeline-sidebar
-        [history]="history()"
-        (select)="resumeFrom($event)"
-      />
-    </div>
-  `,
-})
-export class TimeTravelChatComponent {
-  threadId = signal<string | null>(null);
-  history = signal<ThreadState[]>([]);
-
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "time_travel",
-    threadId: this.threadId,
-    onThreadId: (id) => this.threadId.set(id),
-  });
-
-  constructor() {
-    effect(() => {
-      if (this.stream.isLoading()) return;
-      void this.refreshHistory(this.threadId());
-    });
-  }
-
-  async refreshHistory(id: string | null) {
-    this.history.set(id
-      ? ((await this.stream.client.threads.getHistory(id)) as ThreadState[])
-      : []);
-  }
-
-  resumeFrom(cp: ThreadState) {
-    if (!cp.checkpoint.checkpoint_id) return;
-    this.stream.submit(undefined, {
-      forkFrom: cp.checkpoint.checkpoint_id,
-    });
-  }
 }
 ```
 
@@ -307,15 +173,15 @@ function CheckpointInspector({ checkpoint }: { checkpoint: ThreadState }) {
 ```> [!提示]
 >
 > 对于生产 UI，请考虑使用适当的 JSON 查看器组件
-> 可折叠节点而不是原始 `JSON.stringify`。图书馆喜欢
+> 可折叠节点而不是原始的`JSON.stringify`。图书馆喜欢
 > `react-json-view`或`react-json-tree`给用户更好的探索
 > 经验。
 
 ## 从检查点恢复
 
 时间旅行的核心是能够从之前的任何状态恢复执行
-检查站**。当用户选择检查点时，使用 `undefined` 调用 `submit`
-输入并传递检查点 ID 作为`forkFrom`：
+检查站**。当用户选择检查点时，调用 `submit` 和 `undefined`
+输入并传递检查点ID为`forkFrom`：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const checkpointId = selectedCheckpoint.checkpoint.checkpoint_id;
@@ -437,7 +303,7 @@ function formatCheckpoints(history: ThreadState[]) {
 > [!注意]
 >
 > 与时间旅行相结合时，时间旅行尤其强大
-> [human-in-the-loop](/oss/python/langchain/frontend/human-in-the-loop) 模式。如果人类审阅者
+> [human-in-the-loop](/oss/python/langchain/frontend/human-in-the-loop) 图案。如果人类审阅者
 > 在中断时拒绝代理的操作，他们可以从检查点恢复
 > 在采取行动之前并提供纠正意见。
 
@@ -500,4 +366,4 @@ function TimelineEntry({
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/frontend/time-travel.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/frontend/time-travel.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

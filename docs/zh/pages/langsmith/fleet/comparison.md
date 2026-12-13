@@ -10,7 +10,7 @@
 
 | **平台** | **选择如果...** |
 | - | - |
-| [LangSmith Fleet](/langsmith/fleet/index) |您希望在整个组织中构建和共享专门构建的代理，保持模型无关性，并通过 LangSmith 保持完全可观察性。 **Fleet** 是具有自托管部署路径并能够通过 [Deep Agents](/oss/python/deepagents/overview) 将代理导出为代码的唯一选项。 |
+| [LangSmith Fleet](/langsmith/fleet/index) |您希望在整个组织中构建和共享专门构建的代理，保持模型无关性，并通过 LangSmith 保持完全可观察性。 **Fleet** 是具有自托管部署路径并能够通过 [Deep Agents](/oss/python/deepagents/overview) 将代理导出到代码的唯一选项。 |
 |克劳德·科沃克 |您希望从桌面将开放式任务委托给 Claude 进行个人知识工作，而设备上的数据存储可以满足您的隐私要求。 |
 |亚马逊快速|您已经在 AWS 上，并且想要一个能够直接访问您的 AWS 数据源和企业集成的 AI 助手。 || Google Workspace Studio |您的组织在 Google Workspace 上运行，并且您希望无代码代理能够在 Gmail、云端硬盘和表格中本地运行，而无需离开 Google 生态系统。 |
 |微软副驾驶 |您的组织在 Microsoft 365 上运行，并且您需要低代码代理（通过 Copilot Studio）本地发布到 Teams 和 Microsoft 365 Copilot，并通过 Power Platform 管理中心进行管理。 |
@@ -22,7 +22,7 @@
 * ❓ 未从公开文件中确认。| **方面** | **LangSmith 舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 | **主要用例** |团队构建专用代理以在整个组织中共享，无需创建代码并导出代码以进行自定义部署；使用通用聊天代理来完成任何任务的个人 |个人桌面知识工作|企业人工智能与 AWS 数据集成 | Google Workspace 的无代码代理 | Microsoft 365 的低代码代理 |
-| **模型支持** |与模型无关：任何具有OpenAI兼容或Anthropic兼容API的LLM |仅克劳德| ❓ |双子座3 |精选OpenAI + Anthropic 型号；通过 Azure AI Foundry 自带 |
+| **模型支持** |与模型无关：任何具有OpenAI兼容或Anthropic兼容API的LLM |仅克劳德| ❓ |双子座3 |精选OpenAI + Anthropic 型号；通过 Microsoft Foundry 自带 |
 | **界面** | Web 应用程序、Slack 应用程序、Teams 应用程序、API |桌面、移动、Slack、M365 连接器 | Web、桌面、浏览器扩展、Slack、Teams | Web 应用程序、Gmail 和聊天侧边栏 | Teams、M365 应用程序、网络、移动、Windows、Copilot Studio |
 | **部署** |云 (LangSmith) 或自托管 |默认本地； Anthropic云远程 |云 (AWS) |云（谷歌）|云（微软）|
 | **自托管** | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详细信息 | ❌ | ❌ | ❌ | ❌ || **代码导出** | ✅ [Export to Deep Agents](/langsmith/fleet/code) | ❌ | ❌ | ❌ | ❌ |
@@ -32,9 +32,9 @@
 
 ### 目标用户
 
-**舰队**涵盖组织范围和个人用例。团队可以构建专门构建的代理以在整个组织中共享（例如，为整个运营组织提供服务的供应商接收代理，或为每个客户经理在周一早上节省三十分钟的每周报告代理），并且任何用户都可以通过 Fleet 的通用默认聊天使用任何工具获得任何任务的帮助。其他平台专注于个人生产力、特定于生态系统的自动化或两者兼而有之，但没有一个平台将无代码代理构建与组织范围的共享和代码导出结合起来。**Fleet** 还允许您设置工具级审批要求，以便代理在执行敏感步骤之前与您进行核对，并使用 [centralized inbox](https://smith.langchain.com/agents/inbox) 来审核、编辑和批准操作。在此比较中，没有其他平台提供涵盖所有代理的单一集中审批收件箱。
+**舰队**涵盖组织范围和个人用例。团队可以构建专门构建的代理以在整个组织中共享（例如，为整个运营组织提供服务的供应商接收代理，或为每个客户经理在周一早上节省三十分钟的每周报告代理），并且任何用户都可以通过 Fleet 的通用默认聊天使用任何工具获得任何任务的帮助。其他平台专注于个人生产力、特定于生态系统的自动化或两者，但没有一个平台将无代码代理构建与组织范围的共享和代码导出结合起来。**Fleet** 还允许您设置工具级审批要求，以便代理在执行敏感步骤之前与您进行核对，并使用 [centralized inbox](https://smith.langchain.com/agents/inbox) 来审核、编辑和批准操作。在此比较中，没有其他平台提供涵盖所有代理的单一集中审批收件箱。
 
-|特色 | **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |通用聊天代理 | ✅ [Fleet chat](https://smith.langchain.com/agents?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-fleet-comparison) | ✅ | ✅ | ❌ | ✅ |
 |无代码代理构建器 | ✅ | ❌ | ✅ | ✅ | ✅ |
@@ -52,7 +52,7 @@
 
 **车队** 管理工作空间级别的支出。对于企业计费选项，[contact our sales team](https://www.langchain.com/contact-sales)。
 
-|特色 | **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |基于角色的访问控制| ✅ [RBAC with per-tool permissions](/langsmith/rbac) | ✅ | ✅ | ✅ | ✅ |
 |基于属性的访问控制| ✅ [Per MCP server and integration](/langsmith/fleet/access-and-oversight#attribute-based-access-control) | ❌ | ❌ | ❌ | — |
@@ -62,7 +62,7 @@
 | SCIM 配置 | ✅ | ✅ | ✅ | — | ✅ |
 |审计追踪| ✅ [Structured LangSmith traces](/langsmith/fleet/access-and-oversight#observability-and-audit-trail) | ✅ | ✅ | ✅ | ✅ |
 
-### 模型灵活性**Fleet** 通过 OpenAI 或 Anthropic 聊天规范支持任何 LLM，包括自托管提供商，不依赖于生态系统。 Microsoft Copilot 通过 Azure AI Foundry 提供精心策划的多供应商模型和自带路径，但完全的灵活性需要 Azure 基础设施。 Google Workspace Studio 和 Amazon Quick 更受各自供应商生态系统的限制。
+### 模型灵活性**Fleet** 通过 OpenAI 或 Anthropic 聊天规范支持任何 LLM，包括自托管提供商，不依赖于生态系统。 Microsoft Copilot 通过 Microsoft Foundry 提供精心策划的多供应商模型和自带路径，但完全的灵活性需要 Azure 基础设施。 Google Workspace Studio 和 Amazon Quick 更受各自供应商生态系统的限制。
 
 在此处比较的平台中，只有 Fleet 可与任何 OpenAI 或 Anthropic 兼容的 API 端点配合使用，无论云提供商如何。
 
@@ -70,7 +70,7 @@
 
 **舰队**代理可以使用专用记忆系统在对话中保留上下文，并且可以在从交互中学习时更新自己的指令、添加工具或删除工具。在此处比较的平台中，只有 Fleet 记录代理在运行时的自我修改。
 
-|特色 | **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |长期记忆 | ✅ [Persistent memory files across sessions](/langsmith/fleet/essentials#memory) | ✅ | ✅ | ❌ | — |
 |线程范围上下文 | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -79,7 +79,7 @@
 
 **Fleet** 最明显的优势是它与 LangSmith 的本地连接。每个代理运行都在LangSmith中进行跟踪，从而可以轻松调试性能并大规模运行评估。其他平台提供基本的日志记录和审计跟踪，但没有一个平台能与 Fleet 通过专用可观察性平台进行 LLM 感知跟踪、评估和调试的深度相媲美。
 
-|特色 | **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |原生追踪 | ✅ [LangSmith traces for every run](/langsmith/observability) | ✅ | ⚠️ | ⚠️ | ⚠️ |
 |评价| ✅ [LangSmith evaluations](/langsmith/evaluation-concepts) | ❌ | ❌ | ❌ | ⚠️ |
@@ -88,7 +88,7 @@
 
 **Fleet** 允许您通过 [Deep Agents](/oss/python/deepagents/overview)（Fleet 运行的开源代理运行时）将构建的任何代理导出为代码。导出的代理已获得 MIT 许可，可以独立于 Fleet 进行部署、在代码中进行修改，或通过 [API](/langsmith/fleet/code) 直接集成到您自己的应用程序中。此比较中的其他平台均不提供代码导出路径。**Fleet** 是本次比较中唯一具有自托管部署选项的平台。对于有合规性要求的团队，自托管和 BYOC（自带云）配置可让您完全在自己的基础设施内运行 Fleet。所有其他平台都是纯云托管服务。
 
-|特色 | **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |云托管| ✅ | ⚠️ | ✅ | ✅ | ✅ |
 |自托管 | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详情 | ❌ | ❌ | ❌ | ❌ |
@@ -98,7 +98,7 @@
 
 ### 集成和工具
 
-A ✅ 表示集成可用；支持的操作和深度因平台而异。请参阅 [Fleet tool integrations](/langsmith/fleet/tools) 了解 Fleet 内置集成的完整列表以及每个集成的功能。|特色 | **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+A ✅ 表示集成可用；支持的操作和深度因平台而异。请参阅 [Fleet tool integrations](/langsmith/fleet/tools) 了解 Fleet 内置集成的完整列表以及每个集成的功能。|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 | Google Workspace（Gmail、云端硬盘、表格、文档）| ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
 | Microsoft 365（Outlook、团队、SharePoint、Excel）| ✅ | ✅ | ✅ | ❌ | ✅ |

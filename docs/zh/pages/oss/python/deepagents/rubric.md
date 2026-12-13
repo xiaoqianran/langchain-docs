@@ -4,7 +4,7 @@
 
 # 评分标准
 
-法学硕士作为法官对代理人进行评分，不断迭代直至完成
+法学硕士作为法官对代理人进行评分，迭代一个标题直到完成
 
 > [!注意]
 >
@@ -156,16 +156,16 @@ agent = create_deep_agent(
 )
 ```
 
-|论证|必填|默认|描述 |
+|论证|必填 |默认|描述 |
 | - | - | - | - |
 | `model` |是的 | `None` | LLM 作为评委评分员子代理使用的聊天模型。接受 `"provider:model-id"` 字符串或 `BaseChatModel` 实例。通常是比深度代理的工作模型更小或更便宜的模型。 |
-| `system_prompt` |没有 |内置评分器提示 |自定义分级说明。退回到默认系统提示，向评分者传授判决格式以及可以使用的工具。 |
-| `tools` |没有 | `None` |评分者在做出结论之前可以调用工具来收集证据（运行测试、计数标记、读取文件）。如果没有，评分者只能根据成绩单进行推理。 || `max_iterations` |没有 | `3` |每个评分标准尝试的最大评分者迭代次数；必须是正整数。当达到上限但没有 `satisfied` 判决时，代理将以状态 `max_iterations_reached` 终止。 |
-| `on_evaluation` |没有 | `None` |每次评分迭代后，无论您使用 `invoke()`、`stream()` 还是 `stream_events()`，都会调用每个 `RubricEvaluation` 的可选回调。对于日志记录、自定义指标、评估数据集或 UI 更新很有用。 |
+| `system_prompt` |没有 |内置评分器提示|自定义分级说明。退回到默认系统提示，向评分者传授判决格式以及可以使用的工具。 |
+| `tools` |没有 | `None` |评分者在做出结论之前可以调用工具来收集证据（运行测试、计数标记、读取文件）。如果没有，评分者仅根据成绩单进行推理。 || `max_iterations` |没有 | `3` |每个评分标准尝试的最大评分者迭代次数；必须是正整数。当达到上限但没有 `satisfied` 判决时，代理将以状态 `max_iterations_reached` 终止。 |
+| `on_evaluation` |没有 | `None` |每次评分迭代后，无论您使用 `invoke()` 还是 `stream()`，都会调用每个 `RubricEvaluation` 的可选回调。对于日志记录、自定义指标、评估数据集或 UI 更新很有用。 |
 
 ## 在调用时传递标题
 
-在调用状态上传递 `rubric` 字符串以启动自评估循环。使用 `invoke()` 进行单个阻塞调用，或将 [⟦T63⟧](/oss/python/langchain/event-streaming) 与 [⟦T64⟧](/oss/python/langchain/event-streaming#custom-updates) 一起使用以在 `stream.custom` 上发生评分事件时接收这些事件：
+在调用状态上传递 `rubric` 字符串以启动自评估循环。使用 `invoke()` 进行单个阻塞调用，或使用 [⟦T62⟧ with ⟦T63⟧](/oss/python/langchain/streaming#custom-updates) 接收发生的评分事件：
 
 > [选项卡] 调用()
 >
@@ -184,14 +184,13 @@ agent = create_deep_agent(
 >     },
 >     config=config,
 > )
-> ```> [选项卡]stream_events()
+> ```> [选项卡] 流()
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.messages import HumanMessage
-> from langgraph.stream import CustomTransformer
 >
 > config = {"configurable": {"thread_id": "my-rubric-thread"}}
-> stream = agent.stream_events(
+> for chunk in agent.stream(
 >     {
 >         "messages": [HumanMessage("Write a haiku about spring.")],
 >         "rubric": (
@@ -201,11 +200,10 @@ agent = create_deep_agent(
 >         ),
 >     },
 >     config=config,
->     version="v3",
->     transformers=[CustomTransformer],
-> )
->
-> for event in stream.custom:
+>     stream_mode="custom",
+>     version="v2",
+> ):
+>     event = chunk["data"]
 >     event_type = event.get("type")
 >     if event_type == "rubric_evaluation_start":
 >         print(
@@ -216,7 +214,7 @@ agent = create_deep_agent(
 >         print(f"Verdict: {event['result']} — {event.get('explanation', '')}")
 > ```
 >
-> Rubric 评分在 `stream.custom` 上发出以下自定义事件：
+> Rubric 评分会发出以下自定义事件：
 >
 > |活动 |被解雇时 |有效负载字段 |
 > | - | - | - |
@@ -237,7 +235,7 @@ agent = create_deep_agent(
 
 ## 观察迭代进度
 
-`on_evaluation` 是一个回调，无论您调用 `invoke()` 还是 `stream_events()`，都会在每次评分迭代后根据评分者的结论触发。如果您没有阅读`stream.custom`（与`CustomTransformer`）或[tracing the run with LangSmith](/langsmith/trace-with-langgraph)的评分事件，这是检查评分过程中发生的情况的主要方式。
+`on_evaluation` 是一个回调，无论您调用 `invoke()` 还是 `stream()`，都会在每次评分迭代后根据评分者的结论触发。如果您不是从`custom`流模式或[tracing the run with LangSmith](/langsmith/trace-with-langgraph)读取评分细则事件，那么这是检查评分过程中发生的情况的主要方式。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import RubricMiddleware, create_deep_agent
@@ -488,21 +486,21 @@ agent.invoke(
 | - | - | - |
 | `grading_run_id` | `str` |一次评估尝试中的每个评估共享的标识符。当调用者提供不同的`rubric`，或者在最终判决后再次调用相同的`rubric`时，新的运行开始。 |
 | `iteration` | `int` |当前评分者在该运行中通过的从零开始的索引。 |
-| `result` | `str` |此关卡的评分者判定：`satisfied`、`needs_revision`、`failed` 或 `grader_error`。 |
+| `result` | `str` |本次通过的评分者判定：`satisfied`、`needs_revision`、`failed` 或 `grader_error`。 |
 | `explanation` | `str` |评分者的自由形式摘要。对于基础设施故障，这包括异常类型和消息。 |
 | `criteria` | `list` |按标准做出的判决。每个条目都是`{name, passed: true}` 或`{name, passed: false, gap}`，其中`gap` 是失败标准的可操作反馈。 |
 
 ### 分级师通行证事件|活动 |描述 |
 | - | - |
-| **成功评分** |每次传递触发一次，包括中间 `needs_revision` 判决和最终 `satisfied` 或 `failed` 判决。  当评分者返回`needs_revision`但已达到`max_iterations`时，回调仍会收到`result: "needs_revision"`（评分者的结论）。运行的终端状态是私有状态 `_rubric_status` 上的 `max_iterations_reached`，而不是在评估记录中。在 `invoke` 完成后检查 `_rubric_status`，或与 `_rubric_iterations` 一起读取 `_rubric_evaluations` 中的最后一个条目，以在上限耗尽时进行分支。 |
+| **成功评分** |每次传递触发一次，包括中间 `needs_revision` 判决和最终 `satisfied` 或 `failed` 判决。  当评分者返回`needs_revision`但已达到`max_iterations`时，回调仍会收到`result: "needs_revision"`（评分者的结论）。运行的终端状态是私有状态 `_rubric_status` 上的 `max_iterations_reached`，而不是在评估记录中。在 `invoke` 完成后检查 `_rubric_status`，或者与 `_rubric_iterations` 一起读取 `_rubric_evaluations` 中的最后一个条目，以在上限耗尽时进行分支。 |
 | **评分者例外** |触发 `result: "grader_error"`、从异常派生的解释以及空的 `criteria` 列表。 |
 | **您的回调中出现错误** |异常情况会被记录并抑制。评分循环继续进行。不要使用 `on_evaluation` 来强制控制流（例如，引发以停止代理）。 |
 
 ## 在调用中保留规则
 
-单个 `agent.invoke()` 或 `agent.stream_events()` 调用将运行标题循环直至完成，并以最终结论结束：`satisfied`、`failed` 或 `max_iterations_reached`。
+单个 `agent.invoke()` 或 `agent.stream()` 调用将运行标题循环直至完成，并以最终结论结束：`satisfied`、`failed` 或 `max_iterations_reached`。
 
-要携带标题以进行后续调用，请附加 [checkpointer](/oss/python/langgraph/checkpointers#checkpoints) 并在调用旁边传递相同的 `thread_id`。在这些情况下，相同的 `rubric` 会在未来的 `invoke()` 或 `stream_events()` 调用中持续存在，直到您传入一个新的调用。中断（`KeyboardInterrupt`、`asyncio.CancelledError`）从 `agent.invoke()` 和 `agent.stream_events()` 传播出去，未捕获。在检查点线程上，具有相同评分标准的下一个调用将恢复正在进行的评分运行。
+要携带标题以进行后续调用，请附加 [checkpointer](/oss/python/langgraph/checkpointers#checkpoints) 并在调用旁边传递相同的 `thread_id`。在这些情况下，相同的 `rubric` 会在未来的 `invoke()` 或 `stream()` 调用中持续存在，直到您传入一个新的调用。中断（`KeyboardInterrupt`、`asyncio.CancelledError`）从 `agent.invoke()` 和 `agent.stream()` 传播出去，未捕获。在检查点线程上，具有相同评分标准的下一个调用将恢复正在进行的评分运行。
 
 ## 示例：生成经过审查的 Python 代码
 

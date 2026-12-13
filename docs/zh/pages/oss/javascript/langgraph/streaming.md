@@ -10,7 +10,7 @@ LangGraph实现了流媒体系统来显示实时更新。流媒体对于增强�
 
 ### 基本用法
 
-LangGraph 图公开了 [⟦T27⟧](https://reference.langchain.com/javascript/langchain-langgraph/pregel/Pregel/stream) 方法以将流式输出作为迭代器生成。
+LangGraph 图公开了 [⟦T27⟧](https://reference.langchain.com/javascript/langchain-langgraph/pregel/Pregel/stream) 方法以将流输出作为迭代器生成。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 for await (const chunk of await graph.stream(inputs, {
@@ -144,7 +144,7 @@ for await (const [messageChunk, metadata] of await graph.stream(
 
 #### 按 LLM 调用过滤
 
-您可以将 `tags` 与 LLM 调用关联，以通过 LLM 调用过滤流式令牌。
+您可以将 `tags` 与 LLM 调用相关联，以通过 LLM 调用过滤流式令牌。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -308,9 +308,9 @@ const graph = new StateGraph(State)
   .addEdge("writeAnswer", "internal_notes")
   .compile();
 
-const stream = await graph.streamEvents(
+const stream = await graph.stream(
   { topic: "AI", answer: "", notes: "" },
-  { version: "v3" },
+  { streamMode: "messages" },
 );
 ```
 
@@ -553,12 +553,12 @@ for await (const [mode, chunk] of await graph.stream(
 
 |领域 |描述 |
 | - | - |
-| `name` |工具名称 |
+| `name` |工具名称|
 | `state` |当前生命周期状态：`"starting"`、`"running"`、`"completed"` 或 `"error"` |
 | `toolCallId` | LLM 的工具调用 ID |
 | `input` |该工具的输入参数 |
 | `data` | `on_tool_event` 最新产生的数据 |
-| `result` |最终结果，定于`on_tool_end` |
+| `result` |最终结果，定于`on_tool_end`|
 | `error` |错误，设置在`on_tool_error` |
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}

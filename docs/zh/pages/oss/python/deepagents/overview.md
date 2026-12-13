@@ -12,7 +12,7 @@ Deep Agents 是用于复杂、多步骤工作的 [agent harness](/oss/python/con
 
 > [!提示]
 >
-> [⟦T17⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+> [⟦T17⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择，并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 选择如何运行Deep Agents
 
@@ -25,7 +25,7 @@ Deep Agents 是用于复杂、多步骤工作的 [agent harness](/oss/python/con
 Deep Agents 包括以下功能：
 
 * **在环境中采取行动**：通过工具采取行动，读写文件，执行代码
-* **连接到您的数据**：在正确的时刻加载记忆、技能和领域知识
+* **连接到您的数据**：在适当的时刻加载记忆、技能和领域知识
 * **管理不断增长的环境**：总结历史并在长期运行中卸载大量结果
 * **并行化任务**：委托给在隔离上下文窗口中运行的通用或专用子代理
 * **留在循环中**：在关键决策点暂停以供人工批准
@@ -228,7 +228,7 @@ Deep Agents 是["agent harness"](/oss/python/concepts/products#agent-harnesses-l
 执行环境是代理执行操作的地方。它有四层：
 
 * **[Tools](#tools-and-mcp)**：代理可以调用的自定义函数、API 和数据库
-* **[Virtual filesystem](#virtual-filesystem-access)**：由可插拔后端支持的文件工具
+* **[Virtual filesystem](#virtual-filesystem-access)**：由可插入后端支持的文件工具
 * **[Filesystem permissions](#filesystem-permissions)**：代理可以读取或写入的路径的声明性访问控制
 * **[Code execution](#code-execution)**：沙盒 shell 执行和进程内 JavaScript 解释器
 
@@ -261,7 +261,7 @@ agent = create_deep_agent(
 | `edit_file` |在文件中执行精确的字符串替换（使用全局替换模式）|
 | `delete` |递归删除文件或目录及其内容 |
 | `glob` |查找匹配模式的文件（例如，`**/*.py`）|
-| `grep` |使用多种输出模式搜索文件内容（仅文件、带上下文的内容或计数）|
+| `grep` |使用多种输出模式搜索文件内容（仅文件、带有上下文的内容或计数）|
 | `execute` |在环境中运行 shell 命令（仅适用于[sandbox backends](/oss/python/deepagents/sandboxes)）|> [!注意]
 >
 > `delete` 工具需要 `deepagents>=0.7`。不支持删除的后端会自动从模型中隐藏该工具。
@@ -298,7 +298,7 @@ agent = create_deep_agent(
 >>
 >> `FilesystemMiddleware` 上的 `tools` 允许列表需要 `deepagents>=0.7`。
 >
-> 要仅公开上面列出的文件系统工具的子集，而不是将它们全部隐藏，请将 `tools` 允许列表传递给 [⟦T67⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 并通过 `middleware=` 提供实例。列表中未列出的任何内置文件系统工具都会从模型的工具列表中删除。
+> 要仅公开上面列出的文件系统工具的子集，而不是将它们全部隐藏，请将 `tools` 允许列表传递给 [⟦T67⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 并通过 `middleware=` 提供实例。列表中未列出的任何内置文件系统工具都将从模型的工具列表中删除。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -318,7 +318,7 @@ agent = create_deep_agent(
 > 以这种方式传递您自己的 [⟦T76⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例将替换主代理的默认实例，并且通用子代理继承相同的限制。请参阅[Override a default middleware instance](/oss/python/deepagents/customization#override-a-default-middleware-instance)了解更多信息。声明性子代理不会继承它：在该子代理自己的 `middleware` 字段中包含一个 `FilesystemMiddleware(tools=...)` 实例以独立限制它。虚拟文件系统由其他几个工具功能使用，例如技能、内存、代码执行和上下文管理。
 您还可以在为 Deep Agents 构建自定义工具和中间件时使用文件系统。
 
-欲了解更多信息，请参阅[backends](/oss/python/deepagents/backends)。要生成代理可以从文件系统读取的持久存储库 wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
+有关更多信息，请参阅[backends](/oss/python/deepagents/backends)。要生成代理可以从文件系统读取的持久存储库 wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
 
 ### 文件系统权限
 
@@ -347,15 +347,15 @@ Deep Agents支持两种方式执行代码：
 
 当代理需要轻量级可编程层用于循环、批处理、确定性数据转换或编程工具调用时，请使用解释器。解释器不提供 shell 访问、软件包安装或文件系统和网络访问。
 
-有关沙箱设置、提供程序和文件传输 API，请参阅 [Sandboxes](/oss/python/deepagents/sandboxes)。对于 QuickJS 运行时和编程工具调用，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
+有关沙箱设置、提供程序和文件传输 API，请参阅 [Sandboxes](/oss/python/deepagents/sandboxes)。关于QuickJS运行时和编程工具调用，请参见[Interpreters](/oss/python/deepagents/interpreters)。
 
-### 流媒体[Event streaming](/oss/python/deepagents/event-streaming) 将代理运行公开为消息、工具调用、值和输出的类型化投影。 Deep Agents 添加 `stream.subagents`，以便每个委派任务都有自己的句柄，具有独立的消息、工具调用和嵌套子代理流。
+### 流媒体[Streaming](/oss/python/deepagents/streaming) 代理在发生时运行：每个步骤后的状态更新、LLM 令牌和自定义事件。打开子图流后，每个事件还带有一个命名空间，告诉您是主代理还是委托子代理生成了该事件。
 
 ## 上下文管理
 
 上下文管理组件控制代理知道什么、它可以在令牌限制内运行多长时间以及它在会话中保留什么。它有四层：
 
-* **[Skills](#skills)**：从技能文件中逐步加载按需领域知识
+* **[Skills](#skills)**：从技能文件逐步加载按需领域知识
 * **[Memory](#memory)**：启动时从 `AGENTS.md` 文件加载的持久指令和首选项
 * **[Summarization and context offloading](#summarization-and-context-offloading)**：自动压缩对话历史记录和大型工具结果
 * **[Prompt caching](#prompt-caching)**：静态提示部分符合缓存条件，可加快推理速度并降低支持模型的成本
@@ -364,7 +364,7 @@ Deep Agents支持两种方式执行代码：
 
 技能包为您的深度代理提供专门的工作流程、领域知识和自定义说明。
 
-每个技能都遵循 [Agent Skills standard](https://agentskills.io/) 并位于带有 `SKILL.md` 文件的目录中。技能还可以包括脚本、模板、参考文档和其他支持资源。Deep Agents 以渐进式披露的方式加载技能：代理在启动时读取`SKILL.md` frontmatter，然后仅在任务需要时才读取完整的技能内容。这使得启动上下文保持紧凑，同时仍然可以按需提供丰富的功能。
+每个技能都遵循 [Agent Skills standard](https://agentskills.io/) 并位于带有 `SKILL.md` 文件的目录中。技能还可以包括脚本、模板、参考文档和其他支持资源。Deep Agents 以渐进式披露方式加载技能：代理在启动时读取`SKILL.md` frontmatter，然后仅在任务需要时才读取完整技能内容。这使得启动上下文保持紧凑，同时仍然可以按需提供丰富的功能。
 
 有关更多信息，请参阅[Skills](/oss/python/deepagents/skills)。
 
@@ -372,7 +372,7 @@ Deep Agents支持两种方式执行代码：
 
 记忆为您的深层代理提供跨对话的持久上下文，例如编码风格、偏好、约定和项目指南。
 
-内存使用您在创建代理时通过 `memory` 参数传递的[⟦T98⟧ files](https://agents.md/)。与技能不同的是，内存文件总是被加载，内容存储在配置的后端（`StateBackend`、`StoreBackend`或`FilesystemBackend`）。
+内存使用您在创建代理时通过 `memory` 参数传递的[⟦T97⟧ files](https://agents.md/)。与技能不同的是，内存文件总是被加载，内容存储在配置的后端（`StateBackend`、`StoreBackend`或`FilesystemBackend`）。
 
 代理还可以根据交互和反馈更新记忆，因此偏好和模式可以继续下去，而无需在每个线程中重述它们。
 
@@ -393,9 +393,11 @@ Deep Agents支持两种方式执行代码：
 
 ### 提示缓存
 
-对于 Anthropic 和 Amazon Bedrock 型号，`create_deep_agent` 自动将提示缓存应用于系统提示的静态部分 - 每回合重复的基本代理指令、内存和技能内容。这避免了在调用之间重新处理相同的令牌，从而减少了长时间运行的代理的延迟和成本。
+对于 Anthropic 和 Amazon Bedrock 模型，`create_deep_agent` 自动将提示缓存应用于系统提示的静态部分 - 每回合重复的基本代理指令、内存和技能内容。这避免了在调用之间重新处理相同的令牌，从而减少了长时间运行的代理的延迟和成本。
 
-使用 Anthropic 模型或基岩模型（Claude 或 Nova）时，默认启用提示缓存。无需配置。对于其他提供程序，请参阅 [Middleware integrations](/oss/python/integrations/middleware) 了解可用的特定于提供程序的缓存中间件。
+当模型是 `ChatAnthropic` 实例时，例如从 `anthropic:` 模型字符串创建的模型或基岩模型（Claude 或 Nova），默认情况下会启用提示缓存。无需配置。[LLM Gateway](/langsmith/llm-gateway) 的 `langsmith:anthropic/...` 模型字符串创建一个 `ChatOpenAI` 实例，因此此缓存不适用。要保留它，请将 `anthropic:` 型号字符串与网关的 [⟦T109⟧ environment variable](/langsmith/llm-gateway-direct-model-access#configure-langchain-and-deep-agents) 一起使用。其他选项请参见[Use prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching)。
+
+对于其他提供商，请参阅 [Middleware integrations](/oss/python/integrations/middleware) 了解可用的特定于提供商的缓存中间件。
 
 ## 代表团
 
@@ -416,7 +418,7 @@ Deep Agents支持两种方式执行代码：
 * 能力较差的模型受益于明确的问责工具
 * 从代理状态传输进度的 UI（参见 [Todo list](/oss/python/deepagents/frontend/todo-list)）
 
-将[⟦T106⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)传递给中间件参数，为代理提供一个`write_todos`工具，用于在执行期间维护结构化任务列表。
+将 [⟦T111⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) 传递给中间件参数，为代理提供一个 `write_todos` 工具，用于在执行期间维护结构化任务列表。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -486,23 +488,23 @@ agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
     middleware=[TodoListMiddleware()],
 )
-```
+```任务支持状态跟踪（`'pending'`、`'in_progress'`、`'completed'`）并保留在代理状态。这为代理提供了一个轻量级的规划层，用于组织长期运行和多步骤的工作。
 
-任务支持状态跟踪（`'pending'`、`'in_progress'`、`'completed'`）并保留在代理状态。这为代理提供了一个轻量级的规划层，用于组织长期运行和多步骤的工作。有关配置选项和行为详细信息，请参阅[To-do list](/oss/python/langchain/middleware/built-in#to-do-list)。
+有关配置选项和行为详细信息，请参阅[To-do list](/oss/python/langchain/middleware/built-in#to-do-list)。
 
 ### 子代理
 
 该工具包括一个内置的`task`工具，可让主代理为隔离、长时间运行、多步骤或并行任务创建临时子代理。
-有两种子代理类型可用：同步子代理（默认）阻止主管直到它们返回单个报告，并且[async subagents](/oss/python/deepagents/async-subagents)并行运行并通过启动、检查、更新和取消工具支持飞行中控制。
+有两种子代理类型可用：同步子代理（默认）阻止主管，直到它们返回单个报告，并且[async subagents](/oss/python/deepagents/async-subagents)并行运行并通过启动、检查、更新和取消工具支持飞行中控制。
 
-子代理执行提供：
-
-* **隔离或继承的上下文**：默认情况下，每次调用都会创建一个具有自己的上下文（`mode: "isolated"`）的新代理实例。使用 `mode: "fork"` 继承父级的完整对话历史记录。参见[Forked subagents](/oss/python/deepagents/subagents#forked-subagents)。
+子代理执行提供：* **隔离或继承的上下文**：默认情况下，每次调用都会创建一个具有自己的上下文的新代理实例（`mode: "isolated"`）。使用 `mode: "fork"` 继承父级的完整对话历史记录。参见[Forked subagents](/oss/python/deepagents/subagents#forked-subagents)。
 * **自主执行**：子代理独立运行直到完成。
 * **单次切换**：它将一份最终报告返回给主代理。
-* **可配置策略**：使用[default ⟦T114⟧ subagent](/oss/python/deepagents/subagents#default-subagent)（默认启用）或定义[custom subagents](/oss/python/deepagents/subagents#custom-subagents)。
-* **无状态消息传递**：子代理是无状态的，不能发回多条消息。
-* **上下文和令牌效率**：繁重的子任务工作保持隔离并被压缩为紧凑的结果。欲了解更多信息，请参阅[Subagents](/oss/python/deepagents/subagents)。要删除 `task` 工具，请参阅[Running without subagents](/oss/python/deepagents/subagents#running-without-subagents)。
+* **可配置策略**：使用[default ⟦T119⟧ subagent](/oss/python/deepagents/subagents#default-subagent)（默认启用）或定义[custom subagents](/oss/python/deepagents/subagents#custom-subagents)。
+* **无状态消息传送**：子代理是无状态的，不能发回多条消息。
+* **上下文和令牌效率**：繁重的子任务工作保持隔离并被压缩为紧凑的结果。
+
+欲了解更多信息，请参阅[Subagents](/oss/python/deepagents/subagents)。要删除 `task` 工具，请参阅[Running without subagents](/oss/python/deepagents/subagents#running-without-subagents)。
 
 ## 转向
 
@@ -510,9 +512,7 @@ agent = create_deep_agent(
 
 ### 人机交互
 
-Deep Agents 与 LangGraph 中断集成，以便您可以暂停敏感工具调用以供批准。使用 `create_deep_agent` 中的 `interrupt_on` 参数启用此行为。
-
-`interrupt_on` 接受工具名称到中断配置的映射。例如，`interrupt_on={"edit_file": True}` 在每次编辑之前暂停，让您在执行之前批准调用、添加指导或修改工具输入。
+Deep Agents 与 LangGraph 中断集成，以便您可以暂停敏感工具调用以供批准。使用 `create_deep_agent` 中的 `interrupt_on` 参数启用此行为。`interrupt_on` 接受工具名称到中断配置的映射。例如，`interrupt_on={"edit_file": True}` 在每次编辑之前暂停，让您在执行之前批准调用、添加指导或修改工具输入。
 
 这为您提供了一个运行时安全和控制层，用于破坏性操作、昂贵的 API 调用和交互式调试。
 
@@ -528,7 +528,7 @@ Deep Agents 与 LangGraph 中断集成，以便您可以暂停敏感工具调用
 >
 > 同深度代理利用，自托管
 
-> [卡] [Customization](/oss/python/deepagents/customization)
+> [卡][Customization](/oss/python/deepagents/customization)
 >
 > 了解 SDK 定制选项
 
@@ -546,4 +546,6 @@ Deep Agents 与 LangGraph 中断集成，以便您可以暂停敏感工具调用
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/overview.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/overview.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

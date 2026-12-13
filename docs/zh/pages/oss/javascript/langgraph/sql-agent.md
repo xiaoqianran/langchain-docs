@@ -246,7 +246,7 @@ export LANGSMITH_API_KEY="..."
 
 以下示例中显示的输出使用OpenAI。## 2.配置数据库
 
-您将为本教程创建一个 [SQLite database](https://www.sqlitetutorial.net/sqlite-sample-database/)。 SQLite 是一个轻量级数据库，易于设置和使用。我们将加载 `chinook` 数据库，这是代表数字媒体商店的示例数据库。
+You will be creating a [SQLite database](https://www.sqlitetutorial.net/sqlite-sample-database/) for this tutorial. SQLite 是一个轻量级数据库，易于设置和使用。我们将加载 `chinook` 数据库，这是代表数字媒体商店的示例数据库。
 
 为了方便起见，我们将数据库 (`Chinook.db`) 托管在公共 GCS 存储桶上。
 
@@ -623,18 +623,17 @@ await fs.writeFile("graph.png", imageBuffer);
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const question = "Which genre on average has the longest tracks?";
 
-const stream = await agent.streamEvents(
+const stream = await agent.stream(
   { messages: [{ role: "user", content: question }] },
-  { version: "v3" },
+  { streamMode: "values" },
 );
 
-for await (const message of stream.messages) {
-  for await (const token of message.text) {
-    process.stdout.write(token);
+for await (const step of stream) {
+  if (step.messages && step.messages.length > 0) {
+    const lastMessage = step.messages[step.messages.length - 1];
+    console.log(lastMessage.toFormattedString());
   }
 }
-
-const finalState = await stream.output;
 ```
 
 ```
@@ -803,21 +802,23 @@ const agentWithHuman = builderWithHuman.compile({ checkpointer }); // [!code hig
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const hitlQuestion = "Which genre on average has the longest tracks?";
 
-const hitlStream = await agentWithHuman.streamEvents(
+const hitlStream = await agentWithHuman.stream(
   { messages: [{ role: "user", content: hitlQuestion }] },
-  { ...config, version: "v3" },
+  { ...config, streamMode: "values" },
 );
 
-for await (const message of hitlStream.messages) {
-  for await (const token of message.text) {
-    process.stdout.write(token);
+for await (const step of hitlStream) {
+  if (step.messages && step.messages.length > 0) {
+    const lastMessage = step.messages[step.messages.length - 1];
+    console.log(lastMessage.toFormattedString());
   }
 }
 
 // Check for interrupts
-if (hitlStream.interrupted) {
+const state = await agentWithHuman.getState(config);
+if (state.next.length > 0) {
   console.log("\nINTERRUPTED:");
-  console.log(JSON.stringify(hitlStream.interrupts[0], null, 2));
+  console.log(JSON.stringify(state.tasks[0].interrupts[0], null, 2));
 }
 ```
 
@@ -837,15 +838,16 @@ INTERRUPTED:
 我们可以使用[Command](/oss/javascript/langgraph/graph-api-send-command#combine-control-flow-and-state-updates-with-command)接受或编辑工具调用：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const resumeStream = await agentWithHuman.streamEvents(
+const resumeStream = await agentWithHuman.stream(
   new Command({ resume: { type: "accept" } }),
   // new Command({ resume: { type: "edit", args: { query: "..." } } }),
-  { ...config, version: "v3" },
+  { ...config, streamMode: "values" },
 );
 
-for await (const message of resumeStream.messages) {
-  for await (const token of message.text) {
-    process.stdout.write(token);
+for await (const step of resumeStream) {
+  if (step.messages && step.messages.length > 0) {
+    const lastMessage = step.messages[step.messages.length - 1];
+    console.log(lastMessage.toFormattedString());
   }
 }
 ```

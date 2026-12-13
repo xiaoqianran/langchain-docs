@@ -37,7 +37,7 @@ LangGraph 检查点作为分叉点：每次编辑或重新生成都会提交一�
 >
 > 代码示例使用 `useStream<typeof myAgent>` 来实现类型安全的流状态。请参阅 [Python](/oss/python/langchain/frontend/overview#type-inference) 或 [JavaScript](/oss/javascript/langchain/frontend/overview#type-inference) 后端的类型推断。
 
-```tsx React theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
 
 const AGENT_URL = "http://localhost:2024";
@@ -58,77 +58,6 @@ export function Chat() {
 }
 ```
 
-```vue Vue theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "simple_agent",
-});
-</script>
-
-<template>
-  <div>
-    <MessageWithForkControls
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :stream="stream"
-      :message="msg"
-    />
-  </div>
-</template>
-```
-
-```svelte Svelte theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "simple_agent",
-  });
-</script>
-
-<div>
-  {#each stream.messages as msg (msg.id)}
-    <Message
-      message={msg}
-      {stream}
-    />
-  {/each}
-</div>
-```
-
-```ts Angular theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    @for (msg of stream.messages(); track msg.id) {
-      <app-message
-        [message]="msg"
-        [stream]="stream"
-      />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "simple_agent",
-  });
-}
-```
-
 ## 了解消息元数据
 
 `useMessageMetadata(stream, messageId)` 助手返回 [MessageMetadata](https://reference.langchain.com/javascript/langchain-react/MessageMetadata)
@@ -138,7 +67,7 @@ export class ChatComponent {
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { BaseMessage } from "langchain";
 import { useState } from "react";
-import { useMessageMetadata, useStream } from "@langchain/react";
+import { useMessageMetadata, useStream, type AnyStream } from "@langchain/react";
 
 function Chat() {
   const stream = useStream<typeof myAgent>({
@@ -159,7 +88,7 @@ function MessageWithForkControls({
   stream,
   message,
 }: {
-  stream: ReturnType<typeof useStream>;
+  stream: AnyStream;
   message: BaseMessage;
 }) {
   const metadata = useMessageMetadata(stream, message.id);
@@ -190,21 +119,29 @@ function MessageWithForkControls({
 }
 ```
 
-`parentCheckpointId` 是消息之前的检查点。使用它作为
-用于编辑和重新生成的分叉点。
+`parentCheckpointId` 是消息首次出现之前的检查点。
+使用它作为编辑和重新生成的分叉点。
+
+一旦组件读取`parentCheckpointId`，`useMessageMetadata`就会读取fork
+每当没有运行流时，都会从线程的历史记录中指出，因此：
+
+* 仍在流式传输的消息还没有 `parentCheckpointId`。
+* 向后退超过 500 步的消息将不会得到任何结果。
+* 首先读取它的点击处理程序开始读取，但没有得到任何结果
+  单击。
+
+渲染时读取`parentCheckpointId`，并禁用编辑或重新生成
+控制缺失，如上面的示例所示。
 
 ## 编辑消息
 
-要编辑用户消息并分叉对话：
-
-1. 从消息元数据中获取`parentCheckpointId`
+要编辑用户消息并分叉对话：1. 从消息元数据中获取`parentCheckpointId`
 2. 使用`forkFrom: checkpointId`提交编辑好的消息
 3. 代理从该点重新运行
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function handleEdit(
-  stream: ReturnType<typeof useStream>,
-  originalMsg: HumanMessage,
+  stream: AnyStream,
   metadata: MessageMetadata | undefined,
   newText: string
 ) {
@@ -234,7 +171,7 @@ function handleEdit(
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 function handleRegenerate(
-  stream: ReturnType<typeof useStream>,
+  stream: AnyStream,
   metadata: MessageMetadata | undefined
 ) {
   if (!metadata?.parentCheckpointId) return;
@@ -243,7 +180,9 @@ function handleRegenerate(
     forkFrom: metadata.parentCheckpointId,
   });
 }
-```SDK 将 `undefined` 输入转换为 `null` 以从检查点继续
+```
+
+SDK 将 `undefined` 输入转换为 `null` 以从检查点继续
 无需提供新的输入。一个空对象（`{}`）提供新的输入。
 每次重新生成都会在同一线程中创建一条新路径。
 
@@ -258,9 +197,58 @@ function handleRegenerate(
 > 随着温度的变化，重新生成相同的提示通常会产生有意义的结果
 > 不同的反应。
 
-## 分支在底层是如何工作的
+## 分支间切换[⟦T22⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 显示线程的最新分支。经过编辑或
+重新生成时，早期版本作为另一个分支保留在线程中。让
+用户切换回它，在每次运行后读取线程的历史记录并构建
+来自`@langchain/langgraph-sdk/ui`的`getBranchContext`的分支树：
 
-LangGraph 将超步边界处的状态保留为**检查点**。节点
+```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { useEffect, useMemo, useState } from "react";
+import type { Message, ThreadState } from "@langchain/langgraph-sdk";
+import { getBranchContext } from "@langchain/langgraph-sdk/ui";
+import type { AnyStream } from "@langchain/react";
+
+type HistoryState = ThreadState<{ messages?: Message[] }>;
+
+function useBranches(stream: AnyStream) {
+  const [history, setHistory] = useState<HistoryState[]>([]);
+  const [selectedBranch, setSelectedBranch] = useState("");
+
+  useEffect(() => {
+    if (stream.threadId === null || stream.isLoading) return;
+    stream.client.threads
+      .getHistory<{ messages?: Message[] }>(stream.threadId, { limit: 100 })
+      .then(setHistory);
+  }, [stream.threadId, stream.isLoading, stream.client]);
+
+  const branchContext = useMemo(
+    () => getBranchContext(selectedBranch, history),
+    [selectedBranch, history],
+  );
+
+  return { history, branchContext, setSelectedBranch };
+}
+```
+
+`getBranchContext` 返回以下内容：
+
+* **`threadHead`**：所选分支上的最新状态。历史是最新的
+  首先，所以线程的最新状态是`history[0]`。
+* **`branchByCheckpoint`**：每个检查点的`branch`，在分叉处，
+  `branchOptions` 的兄弟分支。将其中一张传递给`setSelectedBranch`
+  切换。
+
+当 `threadHead` 不是 `history[0]` 并且没有运行正在流式传输时，渲染
+`threadHead.values.messages`而不是`stream.messages`中的消息。历史
+将它们保存为普通对象，因此使用 `coerceMessageLikeToMessage` 转换它们
+从`@langchain/core/messages`开始。 `useMessageMetadata` 仅涵盖
+流显示的消息。对于旧分支上的消息，请阅读其分支
+同一模块中从 `getMessagesMetadataMap` 开始的点，如
+`firstSeenState.parent_checkpoint.checkpoint_id`。要继续旧的分支，
+提交时将 `forkFrom` 设置为其 `threadHead` 检查点 ID。没有提交
+`forkFrom` 从线程的最新检查点继续。
+
+## 分支在底层是如何工作的LangGraph 将超步边界处的状态保留为**检查点**。节点
 在一个超级步骤中并行运行的程序共享一个检查点边界。当您提交时
 使用`forkFrom`，后端从该点开始一个新的执行路径
 附加到当前对话。结果是一个树结构：
@@ -275,15 +263,15 @@ User: "Tell me about hooks" (branch A)
 
 User: "Tell me about JSX" (edited from branch A)
   └─ AI: "JSX is a syntax extension..."
-```每个路径都保留在检查点存储中。使用
+```
+
+每个路径都保留在检查点存储中。使用
 `stream.client.threads.getHistory(threadId)` 当你想建立一个单独的
 跨检查点的时间线视图。历史记录从最新开始，默认为 10
-条目。使用每个状态的`parent_checkpoint`来重建祖先；列表
+条目。使用各个州的`parent_checkpoint`重建血统；列表
 位置本身并不能识别分支。
 
-## 最佳实践
-
-* **读取消息附近的元数据**：在组件中调用`useMessageMetadata`
+## 最佳实践* **读取消息附近的元数据**：在组件中调用`useMessageMetadata`
   呈现消息控件。
 * **在悬停时显示叉子控件**：编辑和重新生成按钮应出现在
   将鼠标悬停以保持 UI 干净。

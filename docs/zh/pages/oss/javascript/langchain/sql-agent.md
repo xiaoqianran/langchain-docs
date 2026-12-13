@@ -375,7 +375,7 @@ const executeSql = tool(
 );
 ```
 
-使用`createAgent`以最少的代码构建[ReAct agent](https://arxiv.org/pdf/2210.03629)。代理将解释请求并生成 SQL 命令。这些工具将检查命令的安全性，然后尝试执行该命令。如果命令有错误，错误消息将返回给模型。然后，该模型可以检查原始请求和新的错误消息并生成新命令。这可以继续，直到 LLM 成功生成命令或达到结束计数。这种为模型提供反馈（本例中为错误消息）的模式非常强大。
+使用 `createAgent` 以最少的代码构建 [ReAct agent](https://arxiv.org/pdf/2210.03629)。代理将解释请求并生成 SQL 命令。这些工具将检查命令的安全性，然后尝试执行该命令。如果命令有错误，错误消息将返回给模型。然后，该模型可以检查原始请求和新的错误消息并生成新命令。这可以继续，直到 LLM 成功生成命令或达到结束计数。这种为模型提供反馈（本例中为错误消息）的模式非常强大。
 
 使用描述性系统提示初始化代理以自定义其行为：
 
@@ -477,27 +477,13 @@ let agent = createAgent({
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 let question = "Which genre, on average, has the longest tracks?";
 
-const stream = await agent.streamEvents(
+for await (const step of await agent.stream(
   { messages: [{ role: "user", content: question }] },
-  { version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-      console.log(`Tool result: ${await call.output}`);
-    }
-  })(),
-]);
-
-const finalState = await stream.output;
+  { streamMode: "values" },
+)) {
+  const message = step.messages.at(-1);
+  console.log(`${message.type}: ${message.text}`);
+}
 ```
 
 ```
@@ -1524,33 +1510,23 @@ agent = createAgent({
 question = "Which genre, on average, has the longest tracks?";
 const config = { configurable: { thread_id: "1" } }; // [!code highlight]
 
-const hitlStream = await agent.streamEvents(
+for await (const step of await agent.stream(
   { messages: [{ role: "user", content: question }] },
-  { ...config, version: "v3" }, // [!code highlight]
-);
-await Promise.all([
-  (async () => {
-    for await (const message of hitlStream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+  { ...config, streamMode: "values" }, // [!code highlight]
+)) {
+  if ("__interrupt__" in step) {
+    // [!code highlight]
+    console.log("INTERRUPTED:"); // [!code highlight]
+    for (const interrupt of step.__interrupt__) {
+      // [!code highlight]
+      for (const request of interrupt.value.actionRequests) {
+        // [!code highlight]
+        console.log(request.description); // [!code highlight]
       }
     }
-  })(),
-  (async () => {
-    for await (const call of hitlStream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-    }
-  })(),
-]);
-if (hitlStream.interrupted) {
-  // [!code highlight]
-  console.log("INTERRUPTED:"); // [!code highlight]
-  for (const interrupt of hitlStream.interrupts) {
-    // [!code highlight]
-    for (const request of interrupt.payload.actionRequests) {
-      // [!code highlight]
-      console.log(request.description); // [!code highlight]
-    }
+  } else if (step.messages) {
+    const message = step.messages.at(-1);
+    console.log(`${message.type}: ${message.text}`);
   }
 }
 ```
@@ -1570,29 +1546,20 @@ Args: {'query': 'SELECT g.Name AS Genre, AVG(t.Milliseconds) AS AvgTrackLength F
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command } from "@langchain/langgraph"; // [!code highlight]
 
-const resumeStream = await agent.streamEvents(
+for await (const step of await agent.stream(
   new Command({ resume: { decisions: [{ type: "approve" }] } }), // [!code highlight]
-  { ...config, version: "v3" },
-);
-await Promise.all([
-  (async () => {
-    for await (const message of resumeStream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
+  { ...config, streamMode: "values" },
+)) {
+  if (step.messages) {
+    const message = step.messages.at(-1);
+    console.log(`${message.type}: ${message.text}`);
+  }
+  if ("__interrupt__" in step) {
+    console.log("INTERRUPTED:");
+    for (const interrupt of step.__interrupt__) {
+      for (const request of interrupt.value.actionRequests) {
+        console.log(request.description);
       }
-    }
-  })(),
-  (async () => {
-    for await (const call of resumeStream.toolCalls) {
-      console.log(`\nTool call: ${call.name}(${JSON.stringify(call.input)})`);
-    }
-  })(),
-]);
-if (resumeStream.interrupted) {
-  console.log("INTERRUPTED:");
-  for (const interrupt of resumeStream.interrupts) {
-    for (const request of interrupt.payload.actionRequests) {
-      console.log(request.description);
     }
   }
 }
