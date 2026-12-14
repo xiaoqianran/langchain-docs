@@ -3713,8 +3713,8 @@
       "translatedAt": "2026-08-09T09:03:16.493Z"
     },
     "langsmith/self-hosted-changelog.md": {
-      "hash": "508a0cf8c2b1a518bc447f6c71fad1c15600fdf0",
-      "translatedAt": "2026-12-11T02:12:39.841Z"
+      "hash": "e65a252d0150e0465f991c5ca68e410103e95ad3",
+      "translatedAt": "2026-12-14T00:21:46.017Z"
     },
     "langsmith/smith-api/sandboxes/list-registries.md": {
       "hash": "8713473d6cd906873a7e55200be3f7eae7fe03f5",
@@ -6029,8 +6029,8 @@
       "translatedAt": "2026-11-08T15:44:41.036Z"
     },
     "oss/python/migrate/langgraph-supervisor.md": {
-      "hash": "ecdcc52af7586a4321ba41b6efecc89078847e70",
-      "translatedAt": "2026-11-18T17:45:16.185Z"
+      "hash": "c34a6b5146f313e0df676b0dd197da07d69d2157",
+      "translatedAt": "2026-12-14T00:17:40.577Z"
     },
     "oss/python/reference/deepagents-python.md": {
       "hash": "e4c0889fa78b7b58f84ec9bb7c536d7f14ad1bbb",
@@ -6045,8 +6045,8 @@
       "translatedAt": "2026-10-05T17:36:43.723Z"
     },
     "oss/python/migrate/langgraph-v1.md": {
-      "hash": "d50f4995def4c1a25cda1401ac276b215ef9e3a3",
-      "translatedAt": "2026-12-06T17:34:20.737Z"
+      "hash": "2c85aac7e626cbd639199ecce646e6efec10f2c6",
+      "translatedAt": "2026-12-14T00:17:43.002Z"
     },
     "oss/python/reference/langgraph-python.md": {
       "hash": "abe69429d717e884f950c2f1b085362b3751328d",
@@ -6085,8 +6085,8 @@
       "translatedAt": "2026-11-18T17:45:28.327Z"
     },
     "oss/python/releases/changelog.md": {
-      "hash": "6a9199f7d65c7564da6512affc356c0017fe69c2",
-      "translatedAt": "2026-11-18T17:45:33.028Z"
+      "hash": "4c99097339e25daaeae208601d3d115ebe5c37da",
+      "translatedAt": "2026-12-14T00:17:57.807Z"
     },
     "oss/python/migrate/langchain-v1.md": {
       "hash": "1373684dfb7c741c6a90be9e4be0b37e44666af8",
@@ -8520,11 +8520,11 @@
       "translatedAt": "2026-12-13T00:48:33.273Z"
     }
   },
-  "updatedAt": "2026-12-13T00:49:02.034Z",
+  "updatedAt": "2026-12-14T00:21:46.017Z",
   "stats": {
-    "translated": 113,
-    "skipped": 1762,
-    "failed": 4,
+    "translated": 4,
+    "skipped": 1875,
+    "failed": 0,
     "total": 1879
   }
 }
