@@ -4,12 +4,12 @@
 
 # 使用 GKE 工作负载身份验证 Vertex AI
 
-在 GKE 上运行的自托管 LangSmith 上为 Playground、Chat、Insights 和 Fleet 配置无密钥 Vertex AI 身份验证。
+在 GKE 上运行的自托管 LangSmith 上为 Playground、引擎聊天、Insights 和 Fleet 配置无密钥 Vertex AI 身份验证。
 
 GKE 工作负载身份联合允许这些自托管 LangSmith 服务调用 Vertex AI，而无需长期服务帐户密钥：
 
 * [Playground](/langsmith/prompt-engineering-concepts#playground)
-* [Chat](/langsmith/chat)（头盔中的`polly`）
+* [Engine chat](/langsmith/ask-engine)（头盔中的`polly`）
 * [Insights](/langsmith/insights)
 * [Fleet](/langsmith/fleet/index)
 
@@ -17,7 +17,7 @@ GKE 工作负载身份联合允许这些自托管 LangSmith 服务调用 Vertex 
 
 > [!注意]
 >
-> Chat 和 Insights 的无密钥身份验证需要 Helm 图表版本 0.17.0 或更高版本以及 LangSmith 应用程序版本 0.17.29 或更高版本。对于 Fleet，它需要 Helm 图表版本 0.18.0 或更高版本以及 LangSmith 应用程序版本 0.18.2026112100 或更高版本。
+> 引擎聊天和 Insights 的无密钥身份验证需要 Helm 图表版本 0.17.0 或更高版本以及 LangSmith 应用程序版本 0.17.29 或更高版本。对于 Fleet，它需要 Helm 图表版本 0.18.0 或更高版本以及 LangSmith 应用程序版本 0.18.2026112100 或更高版本。
 
 配置无密钥身份验证：
 
@@ -29,7 +29,7 @@ GKE 工作负载身份联合允许这些自托管 LangSmith 服务调用 Vertex 
    gcloud projects add-iam-policy-binding "<vertex-project-id>" \
      --member="serviceAccount:<gsa-name>@<gsa-project-id>.iam.gserviceaccount.com" \
      --role="roles/aiplatform.user"
-   ```3. **Allow each KSA to impersonate the GSA.** Grant each calling KSA `roles/iam.workloadIdentityUser` on the GSA.将七个 KSA 占位符替换为您的 Helm 版本呈现的名称：
+   ```3. **允许每个 KSA 模拟 GSA。** 在 GSA 上授予每个调用 KSA `roles/iam.workloadIdentityUser`。将七个 KSA 占位符替换为您的 Helm 版本呈现的名称：
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    for ksa in \
@@ -49,7 +49,7 @@ GKE 工作负载身份联合允许这些自托管 LangSmith 服务调用 Vertex 
 
    仅绑定这些特定的 KSA 主题。如果工作负载使用不同的命名空间，请针对每个 KSA 的命名空间单独运行该命令。
 
-4. **Annotate every KSA.** Add the GSA annotation through your Helm values. Chat、Insights 和 Fleet 各自在单独的 KSA 下运行一个 API 服务器和一个队列。为每个服务注释两个 KSA，并在上一步中绑定每个 KSA：
+4. **注释每个 KSA。** 通过您的 Helm 值添加 GSA 注释。引擎聊天、Insights 和 Fleet 各自在单独的 KSA 下运行一个 API 服务器和一个队列。为每个服务注释两个 KSA，并在上一步中绑定每个 KSA：
 
    ```yaml Helm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    # Playground
@@ -62,7 +62,7 @@ GKE 工作负载身份联合允许这些自托管 LangSmith 服务调用 Vertex 
        annotations:
          iam.gke.io/gcp-service-account: "<gsa-name>@<gsa-project-id>.iam.gserviceaccount.com"
 
-   # Chat
+   # Engine chat
    polly:
      apiServer:
        serviceAccount:
@@ -127,7 +127,7 @@ GKE 工作负载身份联合允许这些自托管 LangSmith 服务调用 Vertex 
            value: "true"
    ```
 
-   Set `FLEET_VERTEX_AI_ADC_ENABLED` on the Fleet API server, the Fleet queue, and the platform backend.有关舰队模型的限制，请参阅[Fleet model restrictions](#fleet-model-restrictions)。
+   在Fleet API服务器、Fleet队列和平台后端设置`FLEET_VERTEX_AI_ADC_ENABLED`。有关舰队模型的限制，请参阅[Fleet model restrictions](#fleet-model-restrictions)。
 
 5. **使用 ADC 而不是显式凭据。** 在每个 Vertex AI 或 Gemini 提供程序配置中，将 **服务帐户 JSON** 留空。保持 `GOOGLE_VERTEX_AI_WEB_CREDENTIALS` 和 `GOOGLE_APPLICATION_CREDENTIALS` 未设置。当两者都存在时，LangSmith 使用显式 JSON 凭据而不是 ADC。
 

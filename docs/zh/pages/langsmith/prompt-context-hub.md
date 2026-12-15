@@ -30,7 +30,7 @@
 >
 > 学习分步技术，例如优化分类器和高级提示工程。
 
-使用 Playground 中的 **[Chat](/langsmith/chat)** 来优化提示、生成工具并在 AI 支持的帮助下创建输出模式。
+在 Playground 中，要求 [Engine](/langsmith/ask-engine#prompt-engineering) 优化提示、生成工具并创建输出模式。
 
 ## 上下文中心
 
@@ -46,7 +46,7 @@
 >
 > 以编程方式在 Context Hub 中推送、拉取、列出和删除代理和技能存储库。
 
-> [卡片] [Configure commit webhooks](/langsmith/context-hub-webhooks)
+> [卡片][Configure commit webhooks](/langsmith/context-hub-webhooks)
 >
 > 将工作区中的每个代理和技能提交发送到外部 HTTPS 端点。
 

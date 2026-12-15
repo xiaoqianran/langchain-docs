@@ -698,7 +698,7 @@ result = agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/772193b7-44db-4560-844d-a6c4ce54b034/r)
+> [card] [View example trace](https://smith.langchain.com/public/16e3e496-8e7c-4c9d-a82f-b8e403576206/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -897,7 +897,7 @@ result = agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/319f5abe-c9ae-4ae8-8025-8ababe86d8a1/r)
+> [card] [View example trace](https://smith.langchain.com/public/c5b27b4b-cb13-49b8-b248-9b6e5eaeaab4/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -927,7 +927,7 @@ for chunk in agent.stream(
         print(f"Calling tools: {[tc['name'] for tc in latest_message.tool_calls]}")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/ccaf67d7-3b9c-4086-81a8-1e14c418d8b3/r)
+> [card] [View example trace](https://smith.langchain.com/public/71e18478-8e05-40d7-ad11-3c66170a8ca4/r)
 >
 > Open a public LangSmith run for this example.
 

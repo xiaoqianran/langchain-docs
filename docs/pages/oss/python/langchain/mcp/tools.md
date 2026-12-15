@@ -37,7 +37,7 @@ async def run_agent(server) -> dict:
         )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e43e63a9-4db3-4743-9efb-d389796deeef/r)
+> [card] [View example trace](https://smith.langchain.com/public/5df8adc8-98c3-4c68-977f-b82926c8f7f1/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -81,7 +81,7 @@ async def access_multimodal_tool_content(server) -> dict:
     return result
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/3280e915-e9f6-46f3-9ba9-7f8a9f19c0eb/r)
+> [card] [View example trace](https://smith.langchain.com/public/7108b27d-d1b6-41c3-bb4d-8df1c396357e/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -113,7 +113,7 @@ async def run_agent_structured(server) -> dict:
     return result
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/3eaf6c36-68d3-4c16-8d50-fdf28bd0aa8d/r)
+> [card] [View example trace](https://smith.langchain.com/public/aadbf8a2-37bc-4b0b-a874-efb06dd1f3fc/r)
 >
 > Open a public LangSmith run for this example.
 

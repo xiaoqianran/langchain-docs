@@ -99,7 +99,7 @@ These examples assume you have already created a sandbox/devbox using the provid
 >     client.delete_sandbox(ls_sandbox.name)
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/cfde5f3f-3896-4398-90f1-241c8fa89216/r)
+> > [card] [View example trace](https://smith.langchain.com/public/b56cf23a-226f-425c-8909-8ddc9a5776dd/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -143,7 +143,7 @@ These examples assume you have already created a sandbox/devbox using the provid
 >     sandbox.stop()
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/214ce86b-6ea5-443e-8024-4ab084cc9c2a/r)
+> > [card] [View example trace](https://smith.langchain.com/public/cc8448f9-cd26-4bbe-8d40-b77e0bf2fe12/r)
 > >
 > > Open a public LangSmith run for this example.
 

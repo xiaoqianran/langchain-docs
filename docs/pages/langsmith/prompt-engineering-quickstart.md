@@ -267,7 +267,7 @@ Select the tab for UI or SDK workflows:
 * Learn how to set up the Playground to [Test multi-turn conversations](/langsmith/multiple-messages) in this tutorial.
 * Learn how to test your prompt's performance over a dataset instead of individual examples, refer to [Run an evaluation from the Playground](/langsmith/run-evaluation-from-playground).
 
-Use the **[Chat](/langsmith/chat)** in the Playground to help optimize your prompts, generate tools, and create output schemas.
+In the Playground, ask [Engine](/langsmith/ask-engine#prompt-engineering) to optimize your prompts, generate tools, and create output schemas.
 
 ***
 

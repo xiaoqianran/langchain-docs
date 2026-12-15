@@ -169,6 +169,13 @@ pnpm add deepagents langchain @langchain/core
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
 
+> [tab] Vercel AI Gateway
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> export AI_GATEWAY_API_KEY="your-api-key"
+> export TAVILY_API_KEY="your-tavily-api-key"
+> ```
+
 > [tab] Other
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -401,6 +408,27 @@ Use this to run an internet search for a given query. You can specify the max nu
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [internetSearch],
+  systemPrompt: researchInstructions,
+});
+```
+
+An OpenAI-compatible gateway such as [Vercel AI Gateway](/oss/javascript/integrations/chat/vercel-ai-gateway) has no provider prefix of its own. Use the Tavily search tool from Step 3, keep the system prompt from the tabs above, and replace the `model` string with an initialized model that sets the gateway's base URL:
+
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+// Requires the @langchain/openai package
+const model = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model,
   tools: [internetSearch],
   systemPrompt: researchInstructions,
 });

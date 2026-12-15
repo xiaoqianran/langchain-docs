@@ -29,7 +29,7 @@ Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `
 
 > [!提示]
 >
-> 当您在 [LangSmith Agent Server](/langsmith/agent-server#persistence) 上部署时，会自动配置商店。使用 [LangSmith](/langsmith/observability) 跟踪来调试文件路径、权限拒绝和跨线程存储。按照[observability quickstart](/langsmith/observability-quickstart)​​进行设置。
+> 当您在 [LangSmith Agent Server](/langsmith/agent-server#persistence) 上部署时，会自动配置商店。使用 [LangSmith](/langsmith/observability) 跟踪来调试文件路径、权限拒绝和跨线程存储。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
 >
 > 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
@@ -136,7 +136,7 @@ const agent2 = createDeepAgent({
 >
 > 1. 开启[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)审核敏感操作。
 > 2. 从可访问的文件系统路径中排除机密（尤其是在 CI/CD 中）。
-> 3. 对于需要文件系统交互的生产环境使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
+> 3. 对于需要文件系统交互的生产环境，使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
 > 4. **始终** 将 `virtual_mode=True` 与 `root_dir` 一起使用以启用基于路径的访问限制（阻止 `..`、`~` 和根目录之外的绝对路径）。
 >
 > 请注意，即使设置了 `root_dir`，默认值 (`virtual_mode=False`) 也不提供安全性。
@@ -235,9 +235,13 @@ const agent = createDeepAgent({
 > });
 > ```
 >
-> 这样，代理在 `/workspace/` 下读取和写入到真实磁盘，而卸载工具结果和其他内部数据保持短暂状态。有关更多路由模式，请参阅[Route to different backends](#route-to-different-backends)。
+> 这样，代理在 `/workspace/` 下读取和写入到真实磁盘，而卸载工具结果和其他内部数据保持短暂状态。有关更多路由模式，请参阅[Route to different backends](#route-to-different-backends)。> [!注意]
+>
+> 对于已安装的卷（例如 Kubernetes `ReadWriteMany` PVC），将 `root_dir` 设置为安装路径并使用上面的 `CompositeBackend` 模式。使语言包安装远离共享网络文件系统。对于不受信任的 shell 执行，请使用 [sandbox backend](/oss/javascript/deepagents/sandboxes) 而不是主机 shell 访问。
 
-### LocalShellBackend（本地 shell）> [!警告]
+### LocalShellBackend（本地 shell）
+
+> [!警告]
 >
 > 此后端授予代理直接文件系统读/写访问权限**和**在您的主机上不受限制的 shell 执行。
 > 请极其谨慎地使用，并且仅在适当的环境中使用。
@@ -257,14 +261,14 @@ const agent = createDeepAgent({
 >
 > * 代理可以使用您的用户权限执行**任意 shell 命令**
 > * 代理可以读取任何可访问的文件，包括机密（API 密钥、凭证、`.env` 文件）
-> * 秘密可能会被泄露
-> * 文件修改和命令执行是**永久且不可逆的**
+> * 秘密可能会被泄露> * 文件修改和命令执行是**永久且不可逆的**
 > * 命令直接在您的主机系统上运行
 > * 命令可以消耗无限的CPU、内存、磁盘
 >
 > **建议的保障措施：**
 >
-> 1. 启用[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)在执行前审核并批准操作。这是**强烈推荐**。> 2. 仅在专用开发环境中运行。切勿在共享或生产系统上使用。
+> 1. 启用[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)以在执行前审核并批准操作。这是**强烈推荐**。
+> 2. 仅在专用开发环境中运行。切勿在共享或生产系统上使用。
 > 3. 对于需要 shell 执行的生产环境，使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
 >
 > **注意：** `virtual_mode=True` 在启用 shell 访问的情况下不提供安全性，因为命令可以访问系统上的任何路径。
@@ -409,9 +413,7 @@ const agent = createDeepAgent({
   }),
   store,
 });
-```
-
-```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+``````ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, StoreBackend } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
 
@@ -487,16 +489,18 @@ const agent = createDeepAgent({
 >
 > `namespace` 参数控制数据隔离。对于多用户部署，请始终设置 [namespace factory](/oss/javascript/deepagents/backends#namespace-factories) 来隔离每个用户或租户的数据。
 
-**它是如何工作的：*** [⟦T102⟧](https://reference.langchain.com/javascript/deepagents/backends/StoreBackend) 将文件存储在运行时提供的LangGraph [⟦T103⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 中，从而实现跨线程持久存储。
+**它是如何工作的：**
+
+* [⟦T105⟧](https://reference.langchain.com/javascript/deepagents/backends/StoreBackend) 将文件存储在运行时提供的LangGraph [⟦T106⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 中，从而实现跨线程持久存储。
 
 **最适合：**
 
-* 当您已经使用配置的 LangGraph 存储运行时（例如，Redis、Postgres 或[⟦T104⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 背后的云实现）。
+* 当您已经使用配置的 LangGraph 存储运行时（例如，Redis、Postgres 或[⟦T107⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 背后的云实现）。
 * 当您通过 [LangSmith Agent Server](/langsmith/agent-server#persistence) 部署代理时（会自动为您的代理配置商店）。
 
 #### 命名空间工厂
 
-命名空间工厂控制 `StoreBackend` 读取和写入数据的位置。它接收一个 `StoreBackendContext` 并返回用作商店命名空间的字符串数组。使用命名空间工厂来隔离用户、租户或助理之间的数据。
+命名空间工厂控制 `StoreBackend` 读取和写入数据的位置。它接收一个 `StoreBackendContext` 并返回用作存储命名空间的字符串数组。使用命名空间工厂来隔离用户、租户或助理之间的数据。
 
 构造 `StoreBackend` 时将命名空间工厂传递给 `namespace` 参数：
 
@@ -511,10 +515,8 @@ type StoreBackendNamespaceFactory = (context: {
 }) => string[];
 ```
 
-上下文规定：
-
-* `state`—当前图形状态（如果可用）
-* `config`—可运行的配置元数据和 `configurable` 值（如果可用）
+上下文规定：* `state`—当前图形状态（如果可用）
+* `config`—可运行的配置元数据和`configurable`值（如果可用）
 * `assistantId`—从配置元数据或注入的运行时解析的助手标识符
 
 **常见的命名空间模式：**
@@ -540,7 +542,9 @@ const staticBackend = new StoreBackend({
 });
 ```
 
-您可以组合多个组件来创建更具体的范围，例如，`(user_id, thread_id)`用于每个用户每个会话隔离，或者附加一个后缀（如`"filesystem"`）以在同一范围使用多个存储命名空间时消除歧义。命名空间组件必须仅包含字母数字字符、连字符、下划线、点、`@`、`+`、冒号和波形符。拒绝通配符（`*`、`?`）以防止全局注入。
+您可以组合多个组件来创建更具体的范围，例如，`(user_id, thread_id)`用于每个用户每个会话隔离，或者附加一个后缀（如`"filesystem"`）以在同一范围使用多个存储命名空间时消除歧义。
+
+命名空间组件必须仅包含字母数字字符、连字符、下划线、点、`@`、`+`、冒号和波形符。拒绝通配符（`*`、`?`）以防止全局注入。
 
 > [!警告]
 >
@@ -550,15 +554,15 @@ const staticBackend = new StoreBackend({
 >
 > 当未提供命名空间工厂时，旧版默认使用 LangGraph 配置元数据中的 `assistant_id`。这意味着同一[assistant](/langsmith/assistants)的所有用户共享相同的存储。对于多用户[going to production](/oss/javascript/deepagents/going-to-production)，始终提供命名空间工厂。
 
-### ContextHub后端
-
-> [!注意]
+### ContextHub后端> [!注意]
 >
 > **开始之前：** `ContextHubBackend` 需要在 LangSmith 中设置 Context Hub 存储库。如果您不熟悉代理存储库和技能存储库，请先阅读[Context Hub concepts](/langsmith/context-engineering-concepts)页面。
 
-`ContextHubBackend` 将代理的文件系统存储在 LangSmith Context Hub 存储库中。它可以使用独立存储库或链接到技能存储库的代理存储库。**存储库结构：** 在 Context Hub 中，*代理存储库* 保存代理的顶级指令和配置（例如，`AGENTS.md`、`tools.json`）。它可以链接到一个或多个“技能库”，每个库都打包为可重用功能（例如，带有电子邮件格式或代码审查说明的`SKILL.md`）。当您传递`ContextHubBackend("my-agent")`时，后端将代理存储库挂载到文件系统根目录；链接的技能存储库显示为`/skills/`下的子目录。
+`ContextHubBackend` 将代理的文件系统存储在 LangSmith Context Hub 存储库中。它可以使用独立存储库或链接到技能存储库的代理存储库。
 
-这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解其原理。
+**存储库结构：** 在 Context Hub 中，*代理存储库* 保存代理的顶级指令和配置（例如，`AGENTS.md`、`tools.json`）。它可以链接到一个或多个“技能库”，每个库都打包为可重用功能（例如，带有电子邮件格式或代码审查说明的`SKILL.md`）。当您通过`ContextHubBackend("my-agent")`时，后端将代理存储库挂载到文件系统根目录；链接的技能存储库显示为`/skills/`下的子目录。
+
+这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解其基本原理。
 
 使用 `owner/name` 或 `name` 格式的存储库标识符构建它。
 
@@ -566,13 +570,13 @@ const staticBackend = new StoreBackend({
 >
 > 使用`ContextHubBackend`之前先设置`LANGSMITH_API_KEY`。
 
-**它是如何工作的：**
-
-* 首次使用时延迟拉动 Hub 存储库树，然后从内存缓存中读取数据。
+**它是如何工作的：*** 首次使用时延迟拉动 Hub 存储库树，然后从内存缓存中读取数据。
 * 在 Hub 提交时保留写入和编辑，并在成功提交后更新缓存。
 * 使用乐观的父提交写入 (`parent_commit`)：每次推送都以最新的已知提交哈希为目标。
 
-**行为和限制：*** 如果repo不存在，第一次pull会被视为空；第一次成功写入可以创建存储库。
+**行为和限制：**
+
+* 如果repo不存在，第一次pull会被视为空；第一次成功写入可以创建存储库。
 * 如果另一个写入者首先推进存储库，则过时的父提交写入可能会失败。重新拉动并重试冲突。
 * `upload_files()` 接受 UTF-8 文本。每个路径的非 UTF-8 文件都会被 `invalid_path` 拒绝。
 
@@ -739,16 +743,16 @@ const agent = createDeepAgent({
 
 **它是如何工作的：**
 
-* [⟦T136⟧](https://reference.langchain.com/javascript/deepagents/backends/CompositeBackend) 根据路径前缀将文件操作路由到不同的后端。
+* [⟦T139⟧](https://reference.langchain.com/javascript/deepagents/backends/CompositeBackend) 根据路径前缀将文件操作路由到不同的后端。
 * 保留列表和搜索结果中的原始路径前缀。
 
-**最适合：**
-
-* 当您想要为代理提供线程范围和跨线程存储时，`CompositeBackend` 允许您同时提供 `StateBackend` 和 `StoreBackend`
+**最适合：*** 当您想要为代理提供线程范围和跨线程存储时，`CompositeBackend` 允许您同时提供 `StateBackend` 和 `StoreBackend`
 * 当您有多个信息源想要作为单个文件系统的一部分提供给代理时。
   * 例如您在一个商店的`/memories/`下存储了长期记忆，并且您还有一个自定义后端，可以在/docs/访问文档。
 
-## 指定后端* 将后端实例传递给`createDeepAgent({ backend: ... })`。文件系统中间件将其用于所有工具。
+## 指定后端
+
+* 将后端实例传递给`createDeepAgent({ backend: ... })`。文件系统中间件将其用于所有工具。
 * 后端必须实现`AnyBackendProtocol`（`BackendProtocolV1`或`BackendProtocolV2`），例如`new StateBackend()`、`new FilesystemBackend({ rootDir: "." })`、`new StoreBackend()`。
 * 如果省略，则默认为`new StateBackend()`。
 
@@ -773,13 +777,13 @@ const agent = createDeepAgent({
 });
 ```
 
-行为：
-
-* `/workspace/plan.md` → `StateBackend`（线程范围）
+行为：* `/workspace/plan.md` → `StateBackend`（线程范围）
 * `/memories/agent.md`→`FilesystemBackend`下`/deepagents/myagent`
 * `ls`、`glob`、`grep`聚合结果并显示原始路径前缀。
 
-笔记：* 较长的前缀获胜（例如，路由 `"/memories/projects/"` 可以覆盖 `"/memories/"`）。
+注意事项：
+
+* 较长的前缀获胜（例如，路由 `"/memories/projects/"` 可以覆盖 `"/memories/"`）。
 * 对于 StoreBackend 路由，请确保商店是通过 `create_deep_agent(model=..., store=...)` 提供的或由平台配置的。
 * Deep Agents 将内部数据（卸载工具结果、对话历史记录）写入默认后端。使用 `StateBackend` 作为默认值可以保持这些工件短暂并避免将它们写入磁盘或持久存储。有关完整示例，请参阅[FilesystemBackend tip](#filesystembackend-local-disk)。
 
@@ -789,9 +793,9 @@ const agent = createDeepAgent({
 
 在`createFilesystemMiddleware`中设置`offloadBinaryContent: true`，并将`middleware`数组中的中间件传递给`createDeepAgent`。代理和中间件使用相同的后端。仅卸载 `read_file` 结果和内联人工消息媒体。
 
-有效负载存储在`/blobs/<sha256>`下。
+有效负载存储在`/blobs/<sha256>`下。消息历史记录保留内容寻址引用。在每次模型调用之前，中间件都会从其缓存或后端恢复原始媒体。重新读取未更改的内容会重用相同的 blob；更改的内容会创建一个新的 blob。
 
-消息历史记录保留内容寻址引用。在每次模型调用之前，中间件都会从其缓存或后端恢复原始媒体。重新读取未更改的内容会重用相同的 blob；更改的内容会创建一个新的 blob。使用在图状态之外存储 blob 的后端，例如沙箱或 `FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
+使用在图状态之外存储 blob 的后端，例如沙箱或`FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
 
 > [!注意]
 >
@@ -799,11 +803,11 @@ const agent = createDeepAgent({
 
 ## 自定义后端
 
-实现自定义后端以将Deep Agents连接到存储系统，例如数据库、对象存储和远程文件系统。有关示例，请参阅[community-built backends](/oss/javascript/integrations/backends)。
+实现自定义后端以将 Deep Agents 连接到存储系统，例如数据库、对象存储和远程文件系统。有关示例，请参阅[community-built backends](/oss/javascript/integrations/backends)。
 
 ### 实现后端协议
 
-实现[⟦T175⟧](https://reference.langchain.com/javascript/deepagents/backends/BackendProtocol)（`BackendProtocolV2`）并提供以下方法：|方法|签名|它有什么作用 |
+实现[⟦T178⟧](https://reference.langchain.com/javascript/deepagents/backends/BackendProtocol)（`BackendProtocolV2`）并提供以下方法：|方法|签名|它有什么作用 |
 | - | - | - |
 | `ls` | `(path: string) => Promise<LsResult>` |列出给定路径中的文件和目录。 |
 | `read` | `(filePath: string, offset?, limit?) => Promise<ReadResult>` |返回文件内容，可以选择分页。二进制文件返回带有 `mimeType` 的 `Uint8Array` 内容。 |
@@ -813,7 +817,7 @@ const agent = createDeepAgent({
 | `glob` | `(pattern: string, path?: string) => Promise<GlobResult>` |返回与全局模式匹配的路径。 |
 | `grep` | `(pattern: string, path?, glob?) => Promise<GrepResult>` |在文件内容中搜索文字字符串。 |
 
-要同时支持 `execute` 工具（运行 shell 命令），请实现 [⟦T195⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
+要还支持 `execute` 工具（运行 shell 命令），请实现 [⟦T198⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
 
 所有方法都必须返回带有可选 `error` 字段的结构化 Result 对象，不要抛出丢失文件或无效模式。
 
@@ -878,7 +882,7 @@ const agent = createDeepAgent({
 
 ## 添加策略挂钩
 
-对于超出基于路径的允许/拒绝规则（速率限制、审核日志记录、内容检查）的自定义验证逻辑，通过子类化或包装后端来强制执行企业规则。
+对于超出基于路径的允许/拒绝规则（速率限制、审核日志记录、内容检查）的自定义验证逻辑，通过子类化或包装后端来强制实施企业规则。
 
 阻止在选定前缀（子类）下写入/编辑：
 
@@ -956,7 +960,7 @@ class PolicyWrapper implements BackendProtocolV2 {
 
 > [!注意]
 >
-> 多模式文件支持（PDF、音频、视频）需要 `deepagents>=1.9.0`。
+> 多模式文件支持（PDF、音频、视频）需要`deepagents>=1.9.0`。
 
 V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文件扩展名的MIME类型确定）时，它返回一个带有`Uint8Array`内容的`ReadResult`和相应的`mimeType`。文本文件返回`string`内容。
 
@@ -966,7 +970,7 @@ V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文
 |音频| `.mp3`、`.wav`、`.aiff`、`.aac`、`.ogg`、`.flac` | `audio/mpeg`、`audio/wav`、`audio/aiff`、`audio/aac`、`audio/ogg`、`audio/flac` |
 |视频 | `.mp4`、`.webm`、`.mpeg`/`.mpg`、`.mov`、`.avi`、`.flv`、`.wmv`、`.3gpp` | `video/mp4`、`video/webm`、`video/mpeg`、`video/quicktime`、`video/x-msvideo`、`video/x-flv`、`video/x-ms-wmv`、`video/3gpp` |
 |文件 | `.pdf`、`.ppt`、`.pptx` | `application/pdf`、`application/vnd.ms-powerpoint`、`application/vnd.openxmlformats-officedocument.presentationml.presentation` |
-|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等|
+|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等 |
 
 ### 读取二进制文件
 
@@ -1005,7 +1009,7 @@ type FileData =
     };
 ```
 
-从状态或存储读取时，后端可能会遇到任一格式。框架透明地处理这两者。新写入默认为 v2 格式。在旧读者需要旧格式的滚动部署期间，将 `fileFormat: "v1"` 传递给后端构造函数（例如 `new StoreBackend({ fileFormat: "v1" })`）。
+从状态或存储读取时，后端可能会遇到任一格式。框架透明地处理这两者。新写入默认为 v2 格式。在旧读者需要旧格式的滚动部署期间，将 `fileFormat: "v1"` 传递给后端构造函数（例如，`new StoreBackend({ fileFormat: "v1" })`）。
 
 ## 从后端工厂迁移> [!警告]
 >
@@ -1078,10 +1082,10 @@ const agent = createDeepAgent({
 ### 必需的方法
 
 * **`ls(path: string) → LsResult`**
-  * 列出指定目录中的文件和目录（非递归）。目录的路径中有一个尾随的 `/` 和 `is_dir=true`。如果可用，请包括 `is_dir`、`size`、`modified_at`。
+  * 列出指定目录中的文件和目录（非递归）。目录的路径中有一个尾随的 `/` 和 `is_dir=true`。如果有，请包括 `is_dir`、`size`、`modified_at`。
 
 * **`read(filePath: string, offset?: number, limit?: number) → ReadResult`**
-  * 读取文件内容。对于文本文件，内容按行偏移量/限制（默认偏移量 0，限制 500）分页。对于二进制文件，将返回完整的原始 `Uint8Array` 内容以及 `mimeType` 字段集。如果文件丢失，请返回`{ error: "File '/x' not found" }`。
+  * 读取文件内容。对于文本文件，内容按行偏移量/限制（默认偏移量 0，限制 500）分页。对于二进制文件，将返回完整的原始 `Uint8Array` 内容以及 `mimeType` 字段集。如果文件丢失，则返回`{ error: "File '/x' not found" }`。
 
 * **`readRaw(filePath: string) → ReadRawResult`**
   * 将文件内容读取为原始`FileData`。返回包含时间戳的完整文件数据。
@@ -1137,7 +1141,7 @@ const agent = createDeepAgent({
 > | `readRaw(filePath)` | `readRaw(filePath)` | `FileData` → `ReadRawResult` |
 > | `grepRaw(pattern, path, glob)` | `grep(pattern, path, glob)` | `GrepMatch[] \| string` → `GrepResult` |
 > | `globInfo(pattern, path)` | `glob(pattern, path)` | `FileInfo[]` → `GlobResult` |
-> | `write(...)` | `write(...)` |不变（`WriteResult`）|
+> | `write(...)` | `write(...)` |不变 (`WriteResult`) |
 > | `edit(...)` | `edit(...)` |不变 (`EditResult`) |
 >
 > ### 类型重命名

@@ -6,7 +6,7 @@
 
 将 LangSmith 容器映像镜像到私有注册表，并配置您的自托管 Helm 安装以从中提取。
 
-默认情况下，LangSmith将从我们的公共 Docker 注册表中提取镜像。但是，如果您在无法访问 Internet 的环境中运行 LangSmith，或者您想使用私有 Docker 注册表，则可以将映像镜像到您自己的注册表，然后配置 LangSmith 安装以使用这些映像。
+默认情况下，LangSmith将从我们的公共 Docker 注册表中提取镜像。但是，如果您在无法访问 Internet 的环境中运行 LangSmith，或者您想使用私有 Docker 注册表，则可以将映像镜像到您自己的注册表，然后配置您的 LangSmith 安装以使用这些映像。
 
 > [!提示]
 >
@@ -99,7 +99,7 @@ images:
     repository: "(your-registry)/langchain/agent-builder-deep-agent"
     pullPolicy: IfNotPresent
     tag: "0.17.29"
-  pollyAgentImage: # Polly, on by default
+  pollyAgentImage: # Engine chat (formerly Polly), on by default
     repository: "(your-registry)/langchain/langsmith-polly"
     pullPolicy: IfNotPresent
     tag: "0.17.29"
@@ -117,7 +117,7 @@ images:
     tag: "2.2.354"
 ```
 
-图 0.17 默认情况下打开 Polly (`polly.enabled`) 和 Insights (`insights.enabled`)，因此默认安装还会拉动 `langsmith-polly` 和 `langsmith-insights-engine`。镜像两者，除非您关闭这些功能。仅当您启用这些功能时才镜像 Fleet 和 SmithDB 映像。 Presidio 分析器图像来自`mcr.microsoft.com/presidio-analyzer`。
+图 0.17 默认情况下打开 [Engine chat](/langsmith/ask-engine)（`polly.enabled`，以前称为 Polly）和 Insights (`insights.enabled`)，因此默认安装还会拉动 `langsmith-polly` 和 `langsmith-insights-engine`。镜像两者，除非您关闭这些功能。仅当您启用这些功能时才镜像 Fleet 和 SmithDB 映像。 Presidio 分析器图像来自`mcr.microsoft.com/presidio-analyzer`。
 
 ## 沙箱的附加图像
 
@@ -293,7 +293,7 @@ operator:
                 storage: "${storage_gi}Gi"
 ```将 `(your-registry)` 替换为您的注册表 URL。模板变量（`${service_name}`、`${namespace}`、`${max_connections}`、`${storage_gi}`）在运行时由运算符替换，并且必须保持原样。
 
-配置完成后，您将需要更新您的 LangSmith 安装。您可以在这里关注我们的升级指南：[Upgrading LangSmith](/langsmith/self-host-upgrades)。如果升级成功，您的 LangSmith 实例现在应该使用 Docker 注册表中的镜像。
+配置完成后，您将需要更新您的 LangSmith 安装。您可以在这里遵循我们的升级指南：[Upgrading LangSmith](/langsmith/self-host-upgrades)。如果升级成功，您的 LangSmith 实例现在应该使用 Docker 注册表中的镜像。
 
 ## 用于代理服务器构建的附加映像
 

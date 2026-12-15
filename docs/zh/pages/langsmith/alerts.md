@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Alerts in LangSmith | https://docs.langchain.com/langsmith/alerts -->
 
-# LangSmith 中的警报
+# LangSmith 中的提醒
 
 当 LangSmith 中的运行计数、错误、成本、延迟或反馈分数超过您设置的阈值时收到通知。
 
@@ -19,18 +19,18 @@ LLM 应用程序中的有效可观察性需要主动检测故障、性能下降�
 
 警报的范围为 1 个 [environment](/langsmith/agent-environments#select-an-environment) 或 1 个 [agent](/langsmith/agent-registry#agent)，因此您监控的每个环境都需要有自己的警报。因此，对生产行为发出警报不需要排除测试流量的过滤器，因为环境已经排除了它。从 LLM Gateway 或 **Evaluators** 页面创建的警报是例外。网关警报监视通过网关路由的所有流量，评估器警报监视工作区评估器（而不是代理环境）的运行。有关网关警报的更多信息，请参阅[Alert on gateway traffic](/langsmith/llm-gateway-monitoring#alert-on-gateway-traffic)。
 
-请按照以下步骤配置警报。
+按照以下步骤在 UI 中配置警报，或者在可用的情况下，要求 [Engine](/langsmith/ask-engine#set-up-alerts-follow-ups-and-scheduled-reports) 在 LangSmith 或 Slack 中创建和管理警报。
 
 ## 第 1 步：打开警报生成器
 
-您可以从 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) 中的以下任意位置创建警报。每个警报都会打开相同的警报生成器。* **追踪**：在[agent switcher](/langsmith/navigate-agents)中选择您的代理。转到 **跟踪**，然后选择您要发出警报的环境。单击 **+ 新建** > **新警报**。要查看环境的现有警报，请单击右上角的 **警报** 图标，这将在新选项卡的 **监控** 页面上打开它们。
+您可以从 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) 中的以下任意位置创建警报。每个警报都会打开相同的警报生成器。* **追踪**：在[agent switcher](/langsmith/navigate-agents)中选择您的代理。转到 **跟踪**，然后选择您要发出警报的环境。 Click **+ New** > **New Alert**. To view the environment's existing alerts, click the **Alerts**  icon in the top right, which opens them on the **Monitoring** page in a new tab.
 * **监控**：转到**监控**，选择**警报**选项卡，然后单击**+警报**。该选项卡列出了代理的所有警报，您可以按环境进行过滤。
 * **LLM 网关**：在 LLM 网关中，选择 **警报** 选项卡并单击 **+ 警报**。这些警报始终针对网关流量，因此构建器不需要代理或环境。
 * **评估者**：转到左侧边栏中的**评估者**，单击**警报**，然后单击**+ 警报**。这些警报针对工作区的[evaluators](/langsmith/evaluators)的运行，例如捕获评估者错误或LLM作为法官的成本上升。在评估程序运行之前，**警报** 视图为空。
 
-## 步骤 2：选择指标类型
+## Step 2: Select metric type
 
-LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 |使用案例|
+LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 |使用案例 |
 | - | - | - |
 | **运行计数** |跟踪一个时间窗口内[runs](/langsmith/observability-concepts#runs)的总数。 |监控管道是否按预期产量运行，并在产量意外下降时发出警报。 |
 | **成本** |跟踪一个时间窗口内运行的总成本。 |监控 LLM 支出，以便在成本超过预期阈值时发出警报。需要配置[cost tracking](/langsmith/cost-tracking)。 |
@@ -162,7 +162,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 > * 活跃的 Dynatrace 环境（SaaS 或托管）。
 > * 具有 `events.ingest` 范围的 Dynatrace API 访问令牌。
 >
-> 如果您使用的是 LangSmith 的自定义 [deployment](/langsmith/self-hosted)，请确保没有防火墙设置阻止来自 LangSmith 服务的出口流量。
+> 如果您使用 LangSmith 的自定义 [deployment](/langsmith/self-hosted) 进行工作，请确保没有防火墙设置阻止来自 LangSmith 服务的出口流量。
 >
 > ### 1. 在 Dynatrace 中创建 API 令牌
 >
@@ -208,12 +208,12 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 > * [Dynatrace Events API v2 Documentation](https://docs.dynatrace.com/docs/dynatrace-api/environment-api/events-v2/post-event)
 > * [Dynatrace Access Tokens](https://docs.dynatrace.com/docs/manage/access-control/access-tokens)> [选项卡] Webhook
 >
-> Webhooks 通过在触发警报条件时发送 HTTP POST 请求来实现与自定义服务和第三方平台的集成。使用 Webhooks 将警报数据转发到票务系统、聊天应用程序或自定义监控解决方案。
+> Webhooks 通过在触发警报条件时发送 HTTP POST 请求来实现与自定义服务和第三方平台的集成。使用 Webhook 将警报数据转发到票务系统、聊天应用程序或自定义监控解决方案。
 >
 > **先决条件**
 >
 > * 可以接收 HTTP POST 请求的端点。
-> * 适用于您的接收服务的身份验证凭据（如果需要）。
+> * 适合您的接收服务的身份验证凭据（如果需要）。
 >
 > ### 1. 准备您的接收端点
 >
@@ -228,7 +228,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 >
 > ### 2.配置webhook参数
 >
-> 在 **警报** 选项卡下[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) 的 **监控** 部分中，单击 **+ 警报** 以创建新警报。
+> 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts)的**警报**选项卡下的**监控**部分中，单击**+警报**以创建新警报。
 >
 > 在 **通知设置** 部分中，使用以下参数完成 Webhook 配置：
 >
@@ -283,7 +283,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 >
 > * 验证 Webhook URL 是否正确且可访问。
 >
-> * 确保任何身份验证标头的格式正确。
+> * 确保所有身份验证标头的格式正确。
 >
 > * 检查您的接收端点是否接受 POST 请求。
 >> * 检查端点日志中是否有已接收但被拒绝的请求。
@@ -292,7 +292,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 >
 >> [!警告]
 >>
->> **发送测试通知不会验证下游响应。** UI 报告 **您的配置工作正常并且测试通知已发送。**即使接收端点返回错误（例如，400 或 422 拒绝）。始终在接收方验证收据，检查端点的日志或目标平台的消息历史记录，而不是仅仅依赖LangSmith成功消息。
+>> **发送测试通知不会验证下游响应。** UI 报告 **您的配置工作正常并且测试通知已发送。**即使接收端点返回错误（例如，400 或 422 拒绝）。始终在接收方验证接收，检查端点的日志或目标平台的消息历史记录，而不是仅仅依赖LangSmith成功消息。
 >
 > ### 安全考虑
 >
@@ -477,7 +477,7 @@ LangSmith 针对以下指标提供基于阈值的警报：|公制类型 |描述 
 > > ```
 >>
 >> **请求正文模板**
->>>> LangSmith 自动将自动填充的警报字段（`alert_rule_name`、`project_name`、`triggered_metric_value`、`triggered_threshold`、`timestamp`、`alert_rule_url` 等）合并到请求正文中作为顶级 JSON 键。 Power Automate 直接从传入的有效负载中读取这些字段，因此空正文就足够了：
+>>>> LangSmith 自动将自动填充的警报字段（`alert_rule_name`、`project_name`、`triggered_metric_value`、`triggered_threshold`、`timestamp`、`alert_rule_url` 等）作为顶级 JSON 键合并到请求正文中。 Power Automate 直接从传入的有效负载中读取这些字段，因此空正文就足够了：
 >>
 >> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > {}

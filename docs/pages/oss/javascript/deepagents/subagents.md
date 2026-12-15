@@ -899,7 +899,7 @@ const result = await agent.invoke({
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e5ecc4c3-12e9-473c-bad5-8f890eb6860f/r)
+> [card] [View example trace](https://smith.langchain.com/public/ebb5d398-4bfa-44a4-a03e-988c4d3aed29/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1451,6 +1451,10 @@ async function streamSubagentProgress() {
 }
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/1842e2ab-c5c0-4e0b-a62d-08235fb0b443/r)
+>
+> Open a public LangSmith run for this example.
+
 ### Checkpoint namespace on task result
 
 When a subagent finishes with checkpointing active, the `task` tool's `ToolMessage` carries `artifact.checkpoint_ns`, the namespace the subagent saved under. Clients can load that subagent's history from the namespace instead of scanning the thread.
@@ -1833,7 +1837,7 @@ const result = await agent.invoke({
 // '{"summary": "...", "confidence": 0.87, "sources": ["https://..."]}'
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/7f95dbaa-d80e-4cde-a783-7870da3c7394/r)
+> [card] [View example trace](https://smith.langchain.com/public/02d3606c-85e3-4e53-9eaf-2756ea9879d2/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2914,7 +2918,7 @@ const verifyClaim = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/1a118b19-3798-442d-945e-73c1b5742adf/r)
+> [card] [View example trace](https://smith.langchain.com/public/829b94a4-df27-40f1-b6d7-a8ee657e1933/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2943,7 +2947,7 @@ const sharedLookup = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e7687843-c543-44d7-bd7e-54760d817127/r)
+> [card] [View example trace](https://smith.langchain.com/public/b16c2a94-a294-4cdd-8d39-01704ff3710c/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2978,7 +2982,7 @@ const flexibleSearch = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/60fdc973-07d1-450e-a95d-9a862d2e5f5e/r)
+> [card] [View example trace](https://smith.langchain.com/public/37e23ee6-1648-44f8-b50b-5d59f184a95d/r)
 >
 > Open a public LangSmith run for this example.
 

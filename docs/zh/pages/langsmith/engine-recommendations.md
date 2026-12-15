@@ -4,25 +4,25 @@
 
 # 查看LangSmith引擎建议并采取行动
 
-查看 LangSmith 引擎提出的建议，使用其建议的修复打开拉取请求，并将其跟踪转换为数据集示例。
+Review the recommendations LangSmith Engine makes, open pull requests with its proposed fixes, and turn their traces into dataset examples.
 
 > [!注意]
 >
-> 本页面介绍了 LangSmith 云和自托管 LangSmith 以及 Helm 图表版本 0.18.0 或更高版本。早期的图表版本在推荐详细信息面板中使用以前的标签，例如 **观看** 而不是 **保存以供稍后使用**。
+> This page describes LangSmith Cloud and self-hosted LangSmith with Helm chart version 0.18.0 or later.早期的图表版本在推荐详细信息面板中使用以前的标签，例如 **观看** 而不是 **保存以供稍后使用**。
 
-**Engine** 页面列出了 [LangSmith Engine](/langsmith/engine) 对 [agent environment](/langsmith/agent-environments) 提出的建议，每个建议都有诊断、支持它的跟踪以及建议的修复。建议可以修复错误或优化您的代理。在LangSmith云上，引擎按[goal](/langsmith/engine-goals)对推荐进行分组。完成建议以发布修复并将其痕迹转化为评估数据集。如果引擎尚未在您的代理环境上运行，请参阅[Set up Engine](/langsmith/engine-setup)。单击任何推荐即可打开其详细信息面板。在顶部，诊断描述了引擎发现的内容及其影响。标题显示建议的严重性（您可以更改）及其类别。标题下方的工具栏包含用于打开拉取请求的按钮（**连接存储库**，如果未连接）、**保存以供稍后使用**、**关闭**和**复制为提示**，这也可以将修复发送给编码代理。对于已关闭的建议，**重新开放**取代**关闭**。当[Linear is connected](/langsmith/engine-setup#connect-to-linear)时，标题还显示**Create in Linear**。
+The **Engine** page lists the recommendations [LangSmith Engine](/langsmith/engine) makes for an [agent environment](/langsmith/agent-environments), each with a diagnosis, the traces that support it, and a proposed fix.建议可以修复错误或优化您的代理。在LangSmith云上，引擎按[goal](/langsmith/engine-goals)对推荐进行分组。完成建议以发布修复并将其痕迹转化为评估数据集。如果引擎尚未在您的代理环境上运行，请参阅[Set up Engine](/langsmith/engine-setup)。单击任何推荐以打开其详细信息面板。在顶部，诊断描述了引擎发现的内容及其影响。标题显示建议的严重性（您可以更改）及其类别。标题下方的工具栏包含用于打开拉取请求的按钮（**连接存储库**，如果未连接）、**保存以供稍后使用**、**关闭**和**复制为提示**，这也可以将修复发送给编码代理。对于已关闭的建议，**重新开放**取代**关闭**。当[Linear is connected](/langsmith/engine-setup#connect-to-linear)时，标题还显示**Create in Linear**。
 
 引擎会根据您对每条建议所做的操作进行学习：将其关闭为**完成**、**不重要**或**错误标记**、更改其严重性或打开拉取请求以及您给出的任何原因。有关这些操作如何影响 Engine 的后续分析，请参阅[How Engine learns from your actions on recommendations](/langsmith/engine#how-engine-learns-from-your-actions-on-recommendations)。
 
 ## 审查证据
 
-**证据**部分包含支持诊断的跟踪，包括每个跟踪的片段。从本节中，您可以：* **查看跟踪**：单击 **打开跟踪** 以打开证据跟踪。当引擎识别出建议后面的子运行时，跟踪会在该运行处打开。跟踪视图中的卡片显示建议的标题和引擎关于跟踪的注释。单击卡上的“**返回问题**”以返回到推荐。
+**证据**部分包含支持诊断的跟踪，包括每个跟踪的片段。从本节中，您可以：* **View a trace**: Click **Open trace** to open an evidence trace. When Engine identifies the child run behind the recommendation, the trace opens at that run.跟踪视图中的卡片显示建议的标题和引擎关于跟踪的注释。 Click **Back to issue** on the card to return to the recommendation.
 * **创建离线示例**：单击 [**Engine proposed N examples**](#add-offline-examples) 从生产跟踪输入生成自定义地面实况 [dataset examples](/langsmith/manage-datasets) 以进行离线评估。
-* **查看所有证据**：点击**查看跟踪中的全部**，可在代理环境的**跟踪**页面上查看证据。
+* **View all evidence**: Click **View all in tracing** to view the evidence on the agent environment's **Tracing** page.
 
 有关更多信息，请参阅[Manage a trace](/langsmith/manage-trace)。
 
-当跟踪反馈出现或确认建议时，建议会在诊断下方的**引擎引用的反馈**下列出该反馈。每个条目都会显示一个反馈键，例如由在线评估者编写的反馈键或用户的否定评级，以及有多少证据痕迹引用它。单击某个键可打开带有该反馈的最新跟踪。在 **证据** 部分中，引用反馈的每个跟踪还会在 **打开跟踪** 旁边显示引用的反馈值。有关引擎如何使用反馈，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。引擎在提交后会持续跟踪推荐。与建议模式匹配的任何新跟踪都会自动添加到 **证据**，因此建议会显示该模式仍然出现的频率，而无需您重新运行任何内容。
+当跟踪反馈出现或确认建议时，建议会在诊断下方的**引擎引用的反馈**下列出该反馈。每个条目都会显示一个反馈键，例如由在线评估者编写的反馈键或用户的否定评级，以及有多少证据痕迹引用它。单击某个键可打开带有该反馈的最新跟踪。 In the **Evidence** section, each trace that cites feedback also shows the cited feedback values next to **Open trace**.有关引擎如何使用反馈，请参阅[How Engine selects traces](/langsmith/engine#how-engine-selects-traces)。提交后，引擎会持续跟踪推荐。与建议模式匹配的任何新跟踪都会自动添加到 **证据**，因此建议会显示该模式仍然出现的频率，而无需您重新运行任何内容。
 
 **建议的修复**部分描述了引擎建议的更改。如果连接了存储库，该部分还会列出更改涉及的文件，以及每个文件中添加和删除的行。
 
@@ -36,11 +36,11 @@
 * **不重要**：该发现是真实的，但不值得采取行动。
 * **错误标记**：该发现并不真实。
 
-**不重要**和**错误标记**将状态更改为**已驳回**。关闭建议后，您可以选择添加注释来解释结果，引擎[learns from](/langsmith/engine#how-engine-learns-from-your-actions-on-recommendations)。您可以随时重新打开已关闭的推荐。单击“**重新打开**”以清除任何正在进行的修复。当引擎检测到在以后的跟踪中重复出现相同的模式时，它还会自动重新打开建议。
+**不重要**和**错误标记**将状态更改为**已驳回**。关闭建议后，您可以选择添加注释来解释结果，引擎[learns from](/langsmith/engine#how-engine-learns-from-your-actions-on-recommendations)。You can reopen a closed recommendation at any time.单击“**重新打开**”以清除任何正在进行的修复。 Engine also reopens a recommendation automatically when it detects the same pattern recurring in a later trace.
 
 ## 打开拉取请求
 
-要打开包含建议的代码更改的拉取请求，请首先[connect a repository](/langsmith/engine-repositories)，然后单击 **Open PR**。如果修复跨越多个存储库，该按钮会显示 **Open N PRs**。在 GitLab 上，引擎打开合并请求，但按钮保留其 PR 名称。一旦存在拉取请求，按钮就会更改为 **查看 PR**。单击 **查看 PR** 以查看建议的拉取请求（按存储库分组），然后单击一个以在 GitHub 或 GitLab 中打开它。其他人打开的拉取请求（例如编码代理的拉取请求）会首先列出，引擎自己的拉取请求将移至 **Engine PR** 下。要让引擎编写新的修复程序，请单击“**重新生成**”。引擎反映了整个推荐中 PR 的状态（开放、合并或关闭）。要自行修复，请单击 **复制为提示** 将修复提示复制到剪贴板。要直接在编码代理中打开提示，请单击按钮旁边的箭头，然后选择 **Fix in Robin**、**Fix in Claude Code**、**Fix in Claude**、**Fix in Codex** 或 **Fix in Cursor**。然后，该按钮会显示您的最后一个选择，例如 **Fix in Claude Code**，因此您可以一键重复该选择。对于使用任何框架或 SDK 构建的代理，引擎可以建议对任何连接的存储库进行代码更改。
+要打开包含建议的代码更改的拉取请求，请首先[connect a repository](/langsmith/engine-repositories)，然后单击 **Open PR**。如果修复跨越多个存储库，该按钮会显示 **Open N PRs**。 On GitLab, Engine opens a merge request, but the buttons keep their PR names.一旦存在拉取请求，按钮就会更改为 **查看 PR**。单击 **查看 PR** 以查看建议的拉取请求（按存储库分组），然后单击一个以在 GitHub 或 GitLab 中打开它。 A pull request someone else opened, such as a coding agent's, is listed first, and Engine's own pull request moves under **Engine PR**.要让引擎编写新的修复程序，请单击“**重新生成**”。 Engine reflects the PR's status (open, merged, or closed) throughout the recommendation.要自行修复，请单击 **复制为提示** 将修复提示复制到剪贴板。要直接在编码代理中打开提示，请单击按钮旁边的箭头，然后选择 **Fix in Robin**、**Fix in Claude Code**、**Fix in Claude**、**Fix in Codex** 或 **Fix in Cursor**。然后，该按钮会显示您的最后一个选择，例如 **Fix in Claude Code**，因此您可以一键重复该选择。对于使用任何框架或 SDK 构建的代理，引擎可以建议对任何连接的存储库进行代码更改。
 
 ## 创建一个线性问题
 
@@ -59,7 +59,7 @@
 
 已保存的推荐会在其详细信息面板中显示**已保存以供稍后**横幅。当新跟踪链接到建议时，横幅会显示到达的数量，并且列表中的建议条目会显示警告图标，以便您可以根据建议采取行动或将其保存。要列出已保存的推荐，请按“**活动**”下的“**已保存以供稍后使用**”进行筛选。
 
-要在新跟踪链接到已保存的建议时收到 Slack 消息，请单击横幅中的 **针对此问题的新跟踪向 Slack 发出警报**，然后选择一个渠道。如果未连接 Slack 工作区，请先连接 Slack。该渠道适用于代理环境中每个已保存的建议。其他目的地请参见[Engine notifications](/langsmith/engine-notifications)。
+要在新跟踪链接到已保存的建议时收到 Slack 消息，请单击横幅中的 **针对此问题的新跟踪向 Slack 发出警报**，然后选择一个渠道。如果未连接 Slack 工作区，请先连接 Slack。该渠道适用于代理环境中每个已保存的推荐。其他目的地请参见[Engine notifications](/langsmith/engine-notifications)。
 
 关闭已保存的推荐，或将其标记为错误标记，会将其从**保存以供稍后**中删除。
 
@@ -91,9 +91,9 @@
 
 要[configure Engine](/langsmith/engine-setup#configure-engine)，请单击面板顶部的 **配置引擎** 图标。
 
-打开 [LangSmith Chat](/langsmith/chat#engine) 就您的建议提出问题，例如，哪些建议最需要关注，或者有多少新建议处于开放状态。如果设置完成后没有出现建议，则引擎在分析的跟踪中没有发现重复出现的模式。尝试在收集更多痕迹后回来查看。
+[Ask Engine about your recommendations](/langsmith/ask-engine#engine)。例如，询问哪些最需要关注，或者有多少新的开放。
 
-### 使用 CLI
+如果设置完成后没有出现建议，则引擎在分析的跟踪中没有发现重复出现的模式。尝试在收集更多痕迹后回来查看。### 使用 CLI
 
 [LangSmith CLI](/langsmith/cli) 称为推荐问题。使用 `langsmith project issues list` 列出代理环境的建议。使用 `--status`（`open`、`fixing`、`watching`、`completed` 或 `ignored`）和 `--priority`（`urgent`、`high`、`medium`，或`low`），以及带有`--limit`和`--offset`的页面。
 

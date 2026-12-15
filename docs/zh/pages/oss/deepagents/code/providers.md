@@ -24,7 +24,7 @@ Deep Agents 代码自动与[following model providers](#provider-reference)集�
    dcode --install groq
    ```
 
-   运行不带参数的`/install`来列出有效的额外内容。要在初始 CLI 安装期间预安装附加功能，请设置 `DEEPAGENTS_CODE_EXTRAS`：
+   不带参数运行 `/install` 来列出有效的额外内容。要在初始 CLI 安装期间预安装附加功能，请设置 `DEEPAGENTS_CODE_EXTRAS`：
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    curl -LsSf https://langch.in/dcode | DEEPAGENTS_CODE_EXTRAS="baseten,groq" bash
@@ -38,9 +38,9 @@ Deep Agents 代码自动与[following model providers](#provider-reference)集�
    /auth
    ```
 
-   `/auth` 显示可用提供者的列表并存储凭据以供跨会话重用。对于非交互式运行、CI/CD 或 TUI 不可用的任何地方，请使用 [⟦T44⟧](/oss/deepagents/code/credentials#manage-credentials-from-the-shell-dcode-auth) 从 shell 存储相同的密钥，或者改为设置提供程序的环境变量。请参阅[Provider credentials](/oss/deepagents/code/credentials)了解完整的密钥解析顺序，[⟦T45⟧ prefix](/oss/deepagents/code/configuration#deepagents_code_-prefix)了解Deep Agents代码的密钥范围，以及[Provider reference](#provider-reference)了解每个提供商的环境变量。
+   `/auth` 显示可用提供者的列表并存储凭据以供跨会话重用。对于非交互式运行、CI/CD 或 TUI 不可用的任何地方，请使用 [⟦T44⟧](/oss/deepagents/code/credentials#manage-credentials-from-the-shell-dcode-auth) 从 shell 存储相同的密钥，或者改为设置提供程序的环境变量。请参阅[Provider credentials](/oss/deepagents/code/credentials)了解完整的密钥解析顺序，[⟦T45⟧ prefix](/oss/deepagents/code/configuration#deepagents_code_-prefix)了解将密钥范围确定为Deep Agents代码，以及[Provider reference](#provider-reference)了解每个提供程序的环境变量。
 
-   要配置模型参数，请参阅[Model parameters](#model-parameters)。
+   配置模型参数请参见[Model parameters](#model-parameters)。
 
 ## 提供者参考
 
@@ -51,7 +51,7 @@ Deep Agents 代码自动与[following model providers](#provider-reference)集�
 |天蓝色OpenAI| [⟦T49⟧](/oss/python/integrations/chat/azure_chat_openai) | `AZURE_OPENAI_API_KEY` | ✅ |
 | Anthropic | [⟦T51⟧](/oss/python/integrations/chat/anthropic) | `ANTHROPIC_API_KEY` | ✅ |
 |谷歌双子座 API | [⟦T53⟧](/oss/python/integrations/chat/google_generative_ai) | `GOOGLE_API_KEY` | ✅ |
-| Gemini企业代理平台| [⟦T55⟧](/oss/python/integrations/chat/google_generative_ai#credentials) | `GOOGLE_CLOUD_PROJECT` | ✅ |
+| Gemini企业代理平台 | [⟦T55⟧](/oss/python/integrations/chat/google_generative_ai#credentials) | `GOOGLE_CLOUD_PROJECT` | ✅ |
 | Gemini企业代理平台（Anthropic）| [⟦T57⟧](/oss/python/integrations/chat/google_anthropic_vertex) | `GOOGLE_CLOUD_PROJECT`、`GOOGLE_CLOUD_LOCATION` | ✅ |
 |巴斯坦| [⟦T60⟧](https://github.com/basetenlabs/langchain-baseten) | `BASETEN_API_KEY` | ✅ |
 | AWS 基岩 | [⟦T62⟧](/oss/python/integrations/chat/bedrock) | `AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` | ✅ |
@@ -85,7 +85,7 @@ Deep Agents 代码自动与[following model providers](#provider-reference)集�
 > /model --default nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b
 > ```
 >
-> NVIDIA 提供商默认使用公共构建端点。检查[NVIDIA Build](https://build.nvidia.com/)以了解型号可用性。对于已配置的专用端点，设置 `NVIDIA_BASE_URL` 或通过 `dcode auth set nvidia --base-url URL` 将其 URL 与凭证配对。> [手风琴] 在Gemini企业代理平台上配置Anthropic型号
+> NVIDIA 提供商默认使用公共构建端点。检查 [NVIDIA Build](https://build.nvidia.com/) 型号可用性。对于已配置的专用端点，设置 `NVIDIA_BASE_URL` 或通过 `dcode auth set nvidia --base-url URL` 将其 URL 与凭证配对。> [手风琴] 在Gemini企业代理平台上配置Anthropic型号
 >
 > `google_anthropic_vertex` 提供商通过 Gemini Enterprise Agent Platform 上的 Anthropic 消息 API 运行 Claude。它使用 Google Cloud 应用程序默认凭据 (ADC)，而不是 Anthropic API 密钥。
 >
@@ -164,14 +164,15 @@ Deep Agents 代码将您的浏览器打开至 ChatGPT 登录页面。如果无�
 
 ### 模型路由器和代理
 
-[OpenRouter](https://openrouter.ai/) 和 [LiteLLM](https://docs.litellm.ai/) 等模型路由器提供通过单个端点对多个提供者的模型的访问。
+[OpenRouter](https://openrouter.ai/)、[LiteLLM](https://docs.litellm.ai/) 和 [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) 等模型路由器提供通过单个端点对来自多个提供者的模型的访问。
 
-使用这些服务的专用集成包：
+对每项服务使用这些包和设置：
 
 |路由器|套餐 |配置 |
 | - | - | - |
 |开放路由器 | [⟦T131⟧](/oss/python/integrations/chat/openrouter) | `openrouter:<model>`（内置，参见[Provider reference](#provider-reference)）|
 |莱特法学硕士 | [⟦T133⟧](/oss/python/integrations/chat/litellm) | `litellm:<model>`（内置，参见[Provider reference](#provider-reference)）|
+| Vercel 人工智能网关 | [⟦T135⟧](/oss/python/integrations/chat/vercel-ai-gateway) | `config.toml` 中`[models.providers.openai]` 下的`base_url` 和`api_key_env`（参见[Compatible APIs](/oss/deepagents/code/config-file#compatible-apis)）|
 
 **OpenRouter** 是一个内置提供程序 - 安装额外的并直接使用它：
 
@@ -195,7 +196,7 @@ dcode --install litellm
 
 ## 切换型号
 
-要在 Deep Agents 代码中切换型号，可以：
+要在 Deep Agents 代码中切换模型，可以：
 
 1. **通过 `/model` 命令使用交互式模型切换器**。> [!注意]
    >
@@ -213,7 +214,7 @@ dcode --install litellm
 >
 > 1. **`--model` 标志** 提供时总是获胜。
 > 2. `~/.deepagents/config.toml`中的**`[models].default`**——用户有意的长期偏好。
-> 3. **`~/.deepagents/config.toml`中的`[models].recent`**——最后一个模型通过`/model`切换到。自动写入；永远不会覆盖`[models].default`。
+> 3. **`~/.deepagents/config.toml`中的`[models].recent`**——最后一个型号通过`/model`切换到。自动写入；永远不会覆盖`[models].default`。
 > 4. **环境自动检测**：回退到第一个可用的启动凭据，按顺序检查：`OPENAI_API_KEY`、`ANTHROPIC_API_KEY`、`GOOGLE_API_KEY`、`GOOGLE_CLOUD_PROJECT`（Gemini Enterprise Agent Platform）。
 >
 > 此启动回退有意仅检查这四个凭据。其他受支持的提供程序（例如 Groq）仍然可以通过 `--model`、`/model` 和保存的默认值 (`[models].default` / `[models].recent`) 获得。### 哪些型号出现在切换器中
@@ -227,10 +228,10 @@ dcode --install litellm
 > 在以下情况下会出现模型：
 >
 > 1. 提供程序包已安装。
-> 2. 该模型可从提供商包、本地提供商或您的`config.toml` 获取。
+> 2. 该模型可从提供商包、本地提供商或您的`config.toml` 获得。
 > 3. 模型配置文件不会将文本输入或输出标记为不支持。
 >
-> 如果缺少型号，请直接使用`/model <provider>:<model>`或将其添加到[⟦T160⟧](/oss/deepagents/code/config-file#adding-models-to-the-interactive-switcher)。
+> 如果缺少型号，请直接使用`/model <provider>:<model>`或将其添加到[⟦T165⟧](/oss/deepagents/code/config-file#adding-models-to-the-interactive-switcher)。
 >
 >> [!提示]
 >>
@@ -379,7 +380,7 @@ dcode --default-model
    dcode --model anthropic:claude-opus-4-8 --model-params '{"thinking": {"type": "enabled", "budget_tokens": 10000}, "max_tokens": 16000}'
    ```
 
-2. **通过 `/model --model-params` 进行中会话。** 相同的 JSON 语法 — 交换参数（以及可选的模型）而无需重新启动：
+2. **通过 `/model --model-params` 进行会话中。** 相同的 JSON 语法 — 交换参数（以及可选的模型）而无需重新启动：
 
    ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    /model --model-params '{"temperature": 0.7}' anthropic:claude-opus-4-8
@@ -406,15 +407,15 @@ dcode --default-model
 
 CLI 标志覆盖配置文件 `params` 并且仅适用于会话（会话中的更改不会保留）。 `config.toml` 中的每个模型子表覆盖提供者级别的键（浅合并 - 有关完整语义，请参阅[Model constructor params](/oss/deepagents/code/config-file#model-constructor-params)）。 `--model-params` 不能与`--default` 组合使用。
 
-对于重试计数，首选 `--max-retries` 或顶级 [⟦T187⟧ config](/oss/deepagents/code/config-file#retries)。
+对于重试计数，首选 `--max-retries` 或顶级 [⟦T192⟧ config](/oss/deepagents/code/config-file#retries)。
 
 > [!提示]
 >
-> 底层聊天模型构造函数接受的任何 kwarg 都是有效的。请参阅提供商的参考文档以获取完整列表，例如[⟦T188⟧](https://reference.langchain.com/python/langchain-anthropic/langchain_anthropic/chat_models/ChatAnthropic)、[⟦T189⟧](https://reference.langchain.com/python/langchain-openai/langchain_openai/chat_models/base/ChatOpenAI)、[⟦T190⟧](https://reference.langchain.com/python/langchain-ollama/langchain_ollama/chat_models/ChatOllama)。未知的 kwargs 会转发到上游 API 请求，因此新发布的参数无需 CLI 更新即可工作。
+> 底层聊天模型构造函数接受的任何 kwarg 都是有效的。请参阅提供商的参考文档以获取完整列表，例如[⟦T193⟧](https://reference.langchain.com/python/langchain-anthropic/langchain_anthropic/chat_models/ChatAnthropic)、[⟦T194⟧](https://reference.langchain.com/python/langchain-openai/langchain_openai/chat_models/base/ChatOpenAI)、[⟦T195⟧](https://reference.langchain.com/python/langchain-ollama/langchain_ollama/chat_models/ChatOllama)。未知的 kwargs 会转发到上游 API 请求，因此新发布的参数无需 CLI 更新即可工作。
 
 > [!注意]
 >
-> 不要将凭据 (`api_key`) 放入 `params` — 使用 [⟦T193⟧](/oss/deepagents/code/config-file#provider-configuration) 来指向环境变量。
+> 不要将凭据 (`api_key`) 放入 `params` — 使用 [⟦T198⟧](/oss/deepagents/code/config-file#provider-configuration) 来指向环境变量。
 
 要覆盖模型运行时*配置文件*上的字段（`max_input_tokens`、`tool_calling`、功能标志）（与构造函数参数不同），请参阅[Profile overrides](/oss/deepagents/code/config-file#profile-overrides-advanced)。
 

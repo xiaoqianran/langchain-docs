@@ -490,6 +490,10 @@ for await (const step of await agent.stream(
 }
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/7c057906-2b50-428d-88c4-2dea33b369ec/r)
+>
+> Open a public LangSmith run for this example.
+
 ```
 human: Which genre, on average, has the longest tracks?
 ai:
@@ -498,10 +502,6 @@ ai: Sci Fi & Fantasy — average track length ≈ 48.5 minutes (about 2,911,783 
 ```
 
 The agent correctly wrote a query, checked the query, and ran it to inform its final response.
-
-> [!NOTE]
->
-> You can inspect all aspects of the above run, including steps taken, tools invoked, what prompts were seen by the LLM, and more in the [LangSmith trace](https://smith.langchain.com/public/653d218b-af67-4854-95ca-6abecb9b2520/r).
 
 **6. (Optional) Use Studio**
 
@@ -1342,7 +1342,7 @@ The agent correctly wrote a query, checked the query, and ran it to inform its f
 > });
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/73887dab-95ec-498a-bf01-c0009e8d0b00/r)
+> > [card] [View example trace](https://smith.langchain.com/public/260400bc-ce03-496c-8f4a-6510958ad0a1/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -1506,6 +1506,10 @@ agent = createAgent({
 });
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/5f0d1868-1416-45c5-88c2-b57b882ca482/r)
+>
+> Open a public LangSmith run for this example.
+
 > [!NOTE]
 >
 > We've added a [checkpointer](/oss/javascript/langchain/short-term-memory) to our agent to allow execution to be paused and resumed. See the [human-in-the-loop guide](/oss/javascript/langchain/human-in-the-loop) for details on this as well as available middleware configurations.
@@ -1536,6 +1540,10 @@ for await (const step of await agent.stream(
   }
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/5b8c312e-24b9-49fd-84f0-037972306d0d/r)
+>
+> Open a public LangSmith run for this example.
 
 ```
 ...
@@ -1570,6 +1578,10 @@ for await (const step of await agent.stream(
   }
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/c4edee29-df06-4192-9556-4d852f0142cc/r)
+>
+> Open a public LangSmith run for this example.
 
 ```
 ================================== Ai Message ==================================

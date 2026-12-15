@@ -334,6 +334,10 @@ For a durable repository wiki that agents can read with these filesystem tools (
 >
 > This way, agent reads and writes under `/workspace/` go to real disk, while offloaded tool results and other internal data stay in ephemeral state. See [Route to different backends](#route-to-different-backends) for more routing patterns.
 
+> [!NOTE]
+>
+> For a mounted volume (for example a Kubernetes `ReadWriteMany` PVC), set `root_dir` to the mount path and use the `CompositeBackend` pattern above. Keep language package installs off shared network filesystems. For untrusted shell execution, use a [sandbox backend](/oss/python/deepagents/sandboxes) instead of host shell access.
+
 ### LocalShellBackend (local shell)
 
 > [!WARNING]

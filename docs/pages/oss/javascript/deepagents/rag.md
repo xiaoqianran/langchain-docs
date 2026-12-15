@@ -196,7 +196,7 @@ const result = await baselineAgent.invoke({
 console.log(result.messages.at(-1)?.text);
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2fb63cc4-3877-4f27-b767-c82791535775/r)
+> [card] [View example trace](https://smith.langchain.com/public/6be2196b-0d72-4043-ad4b-f32e1b8b0557/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2404,7 +2404,7 @@ if (import.meta.main) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/6f34a4d3-9aa1-49e3-a6c5-fb220073ab4f/r)
+> [card] [View example trace](https://smith.langchain.com/public/f655470d-0c26-4d0f-b358-29755b67ff9b/r)
 >
 > Open a public LangSmith run for this example.
 

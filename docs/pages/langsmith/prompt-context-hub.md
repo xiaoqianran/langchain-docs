@@ -30,7 +30,7 @@ Prompts, retrieval context, skills, and task instructions change more often than
 >
 > Learn step-by-step techniques, like optimizing classifiers and advanced prompt engineering.
 
-Use the **[Chat](/langsmith/chat)** in the Playground to optimize prompts, generate tools, and create output schemas with AI-powered assistance.
+In the Playground, ask [Engine](/langsmith/ask-engine#prompt-engineering) to optimize prompts, generate tools, and create output schemas.
 
 ## Context Hub
 

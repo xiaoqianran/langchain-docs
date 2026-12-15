@@ -162,7 +162,7 @@ kubectl get httproute -n langsmith
 
 完成后，`make deploy` 会打印 LangSmith URL。
 
-要在一个命令中链接基础设施和应用程序，请首先在同一个 shell 中运行 `make quickstart` 和 `source infra/scripts/setup-env.sh`，然后：
+要在一个命令中链接基础设施和应用程序，首先在同一个 shell 中运行 `make quickstart` 和 `source infra/scripts/setup-env.sh`，然后：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 make quickdeploy          # interactive, prompts before terraform apply
@@ -257,7 +257,7 @@ langsmith_domain       = "langsmith.example.com"
 source infra/scripts/setup-env.sh
 ```
 
-该脚本读取 `terraform.tfvars`，派生 SSM 路径 `/langsmith/{name_prefix}-{environment}/`，然后对于每个机密，要么重复使用导出的值，要么读取现有的 SSM 参数，自动生成一个，或者提示您。您以交互方式提供三个值：许可证密钥、管理员密码和管理员电子邮件。必须获取该脚本（而不是执行），因为 `make` 无法将环境变量导出回父 shell。
+该脚本读取 `terraform.tfvars`，派生 SSM 路径 `/langsmith/{name_prefix}-{environment}/`，然后对于每个机密，要么重复使用导出的值，要么读取现有的 SSM 参数，自动生成一个，或者提示您。您以交互方式提供三个值：许可证密钥、管理员密码和管理员电子邮件。必须获取脚本（而不是执行），因为 `make` 无法将环境变量导出回父 shell。
 
 该脚本管理以下 SSM 参数：| SSM 密钥 |如何设置 |笔记|
 | - | - | - |
@@ -273,7 +273,7 @@ source infra/scripts/setup-env.sh
 | `deployments-encryption-key` |自动生成 Fernet 密钥 |代理服务器托管附加组件 |
 | `agent-builder-encryption-key` |自动生成 Fernet 密钥 |由舰队使用；该名称早于重命名 |
 | `insights-encryption-key` |自动生成 Fernet 密钥 |见解附加组件 |
-| `polly-encryption-key` |自动生成 Fernet 密钥 | LangSmith 聊天（以前称为 Polly）附加组件 |
+| `polly-encryption-key` |自动生成 Fernet 密钥 | [Engine chat](/langsmith/ask-engine)（以前的 LangSmith 聊天和 Polly）附加组件 |
 
 如果您稍后打开 `enable_sandboxes`，请在 `make apply` 之前再次获取 `setup-env.sh`，以便创建沙箱机密。
 
@@ -361,13 +361,13 @@ kubectl get httproute -n langsmith
 
 对于 v17 中的每个图表更改，请参阅 Terraform 存储库中的 [Upgrade from v16 to v17](/langsmith/self-host-upgrades#upgrade-from-v16-to-v17) 和 [⟦T224⟧](https://github.com/langchain-ai/terraform/blob/main/MIGRATION-0.16-to-0.17.md) 指南。
 
-## 启用附加组件每个附加组件都由 `infra/terraform.tfvars` 中的标志控制。设置标志，运行`make apply`，重新运行`make init-values`以复制匹配值文件，然后重新运行`make deploy`。 Terraform 提供的附加组件需要`make apply`：具有外部存储的舰队（默认）、LangSmith 具有外部存储、沙箱和 SmithDB 的聊天或见解。沙箱和 SmithDB 创建 AWS 资源。外部存储在现有 RDS 实例和匹配的 Kubernetes 密钥上创建数据库。对于其余部分，`make apply` 不做任何更改。
+## 启用附加组件每个附加组件都由 `infra/terraform.tfvars` 中的标志控制。设置标志，运行`make apply`，重新运行`make init-values`以复制匹配值文件，然后重新运行`make deploy`。 Terraform 提供的附加组件需要 `make apply`：带有外部存储的 Fleet（默认）、带有外部存储的引擎聊天或 Insights、沙箱和 SmithDB。沙箱和 SmithDB 创建 AWS 资源。外部存储在现有 RDS 实例和匹配的 Kubernetes 密钥上创建数据库。对于其余部分，`make apply` 不做任何更改。
 
 ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 enable_deployments     = true            # Agent Server hosting (listener, operator, host-backend)
 enable_fleet           = true            # Fleet (formerly Agent Builder)
 fleet_storage          = "external"      # default; "in-cluster" uses chart StatefulSets
-enable_polly           = true            # LangSmith Chat (formerly Polly)
+enable_polly           = true            # Engine chat (formerly LangSmith Chat and Polly)
 polly_storage          = "in-cluster"    # default; "external" uses RDS and ElastiCache
 enable_insights        = true            # AI-powered trace analysis
 insights_storage       = "in-cluster"    # default; "external" uses RDS and ElastiCache
@@ -396,13 +396,13 @@ Agent部署详情请参见[Agent Server hosting](/langsmith/enable-self-hosted-a
 
 队列重复使用 `agent-builder-encryption-key` SSM 参数，因此从 Agent Builder 迁移的部署保留相同的密钥和数据。
 
-### LangSmith 聊天和见解
+### 引擎聊天和见解
 
-`enable_polly` 打开 LangSmith Chat（以前称为 Polly），`enable_insights` 打开 Insights。两者都不需要`enable_deployments`。两者都默认为集群内存储。设置`polly_storage = "external"`或`insights_storage = "external"`以在共享RDS和ElastiCache实例上使用专用数据库；这需要`postgres_source = "external"`和`redis_source = "external"`。每个附加组件都需要您的许可证中的权利。
+`enable_polly` 打开引擎聊天（以前称为 LangSmith Chat 和 Polly），`enable_insights` 打开 Insights。两者都不需要`enable_deployments`。两者都默认为集群内存储。设置`polly_storage = "external"`或`insights_storage = "external"`以在共享RDS和ElastiCache实例上使用专用数据库；这需要`postgres_source = "external"`和`redis_source = "external"`。每个附加组件都需要您的许可证中的权利。
 
-### 沙盒
+### 沙箱
 
-`enable_sandboxes = true` 在带有 KVM 的裸机 x86_64 实例上添加了一个沙箱主机节点组（默认为`m5d.metal`）以及一个用于 JuiceFS 元数据的专用 ElastiCache 实例。沙箱需要 LangSmith Helm Chart v16 或更高版本。`sandbox-host` 安装 JuiceFS 本身，`juicefs-format` 作业格式化卷。 `make init-values`写入`sandboxes.juicefs.existingSecretName`指向`juicefs-csi-config`Secret，将`sandboxes.juicefs.hostMount.cacheDirs`设置为沙箱主机节点上的本地NVMe缓存路径（如果有的话），并将IRSA角色注释放在`sandboxes.sandboxHost.serviceAccount`上。
+`enable_sandboxes = true` 在带有 KVM 的裸机 x86_64 实例上添加了一个沙箱主机节点组（默认为`m5d.metal`）以及一个用于 JuiceFS 元数据的专用 ElastiCache 实例。沙盒需要 LangSmith Helm Chart v16 或更高版本。`sandbox-host` 安装 JuiceFS 本身，`juicefs-format` 作业格式化卷。 `make init-values`写入`sandboxes.juicefs.existingSecretName`指向`juicefs-csi-config`Secret，将`sandboxes.juicefs.hostMount.cacheDirs`设置为沙箱主机节点上的本地NVMe缓存路径（如果有的话），并将IRSA角色注释放在`sandboxes.sandboxHost.serviceAccount`上。
 
 > [!注意]
 >
@@ -455,7 +455,7 @@ make tf ARGS="output bastion_ssm_command"
 aws ssm start-session --target <instance-id> --region us-west-2
 ```> [!注意]
 >
-> 堡垒运行在没有公共 IP 的私有子网中，并通过 NAT 网关到达 SSM。设置 `bastion_enable_ssh = true` 将其移动到具有公共 IP 的公共子网。设置 `bastion_existing_security_group_id` 附加您自己的安全组。该堡垒预装了 `kubectl`、`helm`、`terraform`、`git` 和 `jq`，并且已为 EKS 集群配置了 kubeconfig。在您的工作站上安装 AWS CLI 的 [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html)。
+> 堡垒运行在没有公共 IP 的私有子网中，并通过 NAT 网关到达 SSM。设置 `bastion_enable_ssh = true` 将其移动到具有公共 IP 的公共子网。设置 `bastion_existing_security_group_id` 以附加您自己的安全组。该堡垒预装了 `kubectl`、`helm`、`terraform`、`git` 和 `jq`，并且已为 EKS 集群配置了 kubeconfig。在您的工作站上安装 AWS CLI 的 [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html)。
 
 ## 入口、DNS 和 TLS
 
@@ -472,7 +472,7 @@ Terraform 拒绝打开其中多个选项的配置。在 ALB 入口模式下，AW
 
 > [!警告]
 >
-> 在 Envoy Gateway 成为默认网关之前创建的部署，未设置网关标志，在下一个 `make apply` 上切换到 Envoy Gateway。要保留 ALB Ingress，请在应用前设置`enable_envoy_gateway = false`。
+> 在 Envoy Gateway 成为默认网关之前创建的部署，未设置网关标志，请在下一个 `make apply` 上切换到 Envoy Gateway。要保留 ALB Ingress，请在应用前设置`enable_envoy_gateway = false`。
 
 `tls_certificate_source`选择证书：
 

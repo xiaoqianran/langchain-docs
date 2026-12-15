@@ -6,7 +6,7 @@ Replace event streaming, streamEvents with version v3, and the SDK's client.thre
 
 Move code from event streaming to stream() with stream modes.
 
-Move this codebase from event streaming (`streamEvents()` with `version: "v3"`, and a chat model's `streamEvents()` without a version) to `stream()` with stream modes.
+Move this codebase from event streaming (`streamEvents()` with `version: "v3"`) to `stream()` with stream modes.
 
 Fetch and read the full guide at [https://docs.langchain.com/oss/javascript/migrate/event-streaming.md](https://docs.langchain.com/oss/javascript/migrate/event-streaming.md) as the source of truth.
 
@@ -14,17 +14,16 @@ Key changes:
 
 1. `stream.values` and `stream.output`: `await agent.stream(inputs, { streamMode: "values" })`. Each chunk is the full state, and the last chunk is the final state.
 2. `stream.messages` and `message.text`: `streamMode: "messages"`, which yields `[token, metadata]` pairs. Keep only tokens where `AIMessageChunk.isInstance(token)`, because this mode also yields each tool's `ToolMessage`. Read `token.text`. For `message.reasoning`, read the `reasoning` blocks in `token.contentBlocks`. For `message.toolCalls`, read `token.tool_call_chunks`. For `message.usage`, read `token.usage_metadata`.
-3. A chat model's `streamEvents(messages)` or `streamV2(messages)`, `.text`, and `.output`: `await model.stream(messages)`. Read `chunk.text`, and merge the chunks with `concat()` for the full message.
-4. `stream.output`, `stream.interrupted`, and `stream.interrupts`: `await graph.invoke(inputs, config)` returns the state. `isInterrupted(result)` tells whether the run paused, and `result[INTERRUPT]` lists the pending interrupts as `{ id, value }` (was `{ interruptId, payload }`). Resume with `new Command({ resume: ... })` on the same thread.
-5. `stream.toolCalls` and consumers run with `Promise.all`: `streamMode: ["messages", "tools"]`, one loop over `[mode, chunk]` pairs (requires `@langchain/langgraph>=1.2.0` for the `tools` stream mode). `tools` chunks are `on_tool_start` (`name`, `input`), `on_tool_event` (`data`), `on_tool_end` (`output`), and `on_tool_error` (`error`) events, each with a `toolCallId`.
-6. `stream.subagents` and `stream.subgraphs`: add `subgraphs: true`, which yields `[namespace, mode, chunk]`. A subagent's chunks have a `tools:` segment in `namespace`. Its `messages` metadata holds the subagent name in `lc_agent_name` and, for Deep Agents, the ID of the `task` tool call in `lc_subagent_tool_call_id`. `subagent.taskInput` is the `input` of the `task` call's `on_tool_start` event.
-7. Stream transformers (`transformers`, `streamTransformers`, `StreamChannel`) and `stream.extensions`: write the data with `config.writer?.(...)` in the tool or node that produces it, or `runtime.writer?.(...)` in a middleware hook, and read it with `streamMode: "custom"`.
-8. Iterating the run object for protocol events: pass a list of stream modes.
-9. The SDK's `client.threads.stream(...)`: `client.runs.stream(threadId, assistantId, { input, streamMode })`. Use `"messages-tuple"` for messages and skip its `tool` messages, `"values"` for state and for interrupts (an `__interrupt__` key), `streamSubgraphs: true` for subgraphs, and `command: { resume: ... }` to answer an interrupt. A deployment's `tools` events use the same `on_tool_*` names as `stream()`. Rejoin a run with `client.runs.joinStream(threadId, runId)`. Follow every run on a thread with `client.threads.joinStream(threadId)`.
+3. `stream.output`, `stream.interrupted`, and `stream.interrupts`: `await graph.invoke(inputs, config)` returns the state. `isInterrupted(result)` tells whether the run paused, and `result[INTERRUPT]` lists the pending interrupts as `{ id, value }` (was `{ interruptId, payload }`). Resume with `new Command({ resume: ... })` on the same thread.
+4. `stream.toolCalls` and consumers run with `Promise.all`: `streamMode: ["messages", "tools"]`, one loop over `[mode, chunk]` pairs (requires `@langchain/langgraph>=1.2.0` for the `tools` stream mode). `tools` chunks are `on_tool_start` (`name`, `input`), `on_tool_event` (`data`), `on_tool_end` (`output`), and `on_tool_error` (`error`) events, each with a `toolCallId`.
+5. `stream.subagents` and `stream.subgraphs`: add `subgraphs: true`, which yields `[namespace, mode, chunk]`. A subagent's chunks have a `tools:` segment in `namespace`. Its `messages` metadata holds the subagent name in `lc_agent_name` and, for Deep Agents, the ID of the `task` tool call in `lc_subagent_tool_call_id`. `subagent.taskInput` is the `input` of the `task` call's `on_tool_start` event.
+6. Stream transformers (`transformers`, `streamTransformers`, `StreamChannel`) and `stream.extensions`: write the data with `config.writer?.(...)` in the tool or node that produces it, or `runtime.writer?.(...)` in a middleware hook, and read it with `streamMode: "custom"`.
+7. Iterating the run object for protocol events: pass a list of stream modes.
+8. The SDK's `client.threads.stream(...)`: `client.runs.stream(threadId, assistantId, { input, streamMode })`. Use `"messages-tuple"` for messages and skip its `tool` messages, `"values"` for state and for interrupts (an `__interrupt__` key), `streamSubgraphs: true` for subgraphs, and `command: { resume: ... }` to answer an interrupt. A deployment's `tools` events use the same `on_tool_*` names as `stream()`. Rejoin a run with `client.runs.joinStream(threadId, runId)`. Follow every run on a thread with `client.threads.joinStream(threadId)`.
 
-Search the codebase for `streamEvents(`, `streamV2(`, `version: "v3"`, `.subagents`, `.subgraphs`, `.toolCalls`, `.extensions`, `StreamTransformer`, `StreamChannel`, `streamTransformers`, `transformers:`, and `threads.stream(`, and apply the changes. Flag anything that cannot be migrated automatically. For components that stream with `useStream` from `@langchain/react` 1.x, follow [https://docs.langchain.com/oss/javascript/migrate/react-v2.md](https://docs.langchain.com/oss/javascript/migrate/react-v2.md) instead.
+Search the codebase for `streamEvents(`, `streamV2(`, `version: "v3"`, `.subagents`, `.subgraphs`, `.toolCalls`, `.extensions`, `StreamTransformer`, `StreamChannel`, `streamTransformers`, `transformers:`, and `threads.stream(`, and apply the changes. Leave `streamEvents()` calls made directly on a chat model as they are, because they are not deprecated. Rename a chat model's deprecated `streamV2(messages)` to `streamEvents(messages)`. Flag anything that cannot be migrated automatically. For components that stream with `useStream` from `@langchain/react` 1.x, follow [https://docs.langchain.com/oss/javascript/migrate/react-v2.md](https://docs.langchain.com/oss/javascript/migrate/react-v2.md) instead.
 
-Event streaming, `streamEvents()` with `version: "v3"`, is deprecated, and a future release will remove it. This includes the run objects it returns, with projections such as `stream.values`, `stream.messages`, `stream.toolCalls`, `stream.subagents`, and `stream.output`, a chat model's `streamEvents()` without a version, and stream transformers. `stream()` with stream modes stays, and so does a chat model's `stream()`. This guide maps each event streaming API to its replacement in LangGraph graphs, LangChain agents, and Deep Agents. For how stream modes work, see [Streaming](/oss/javascript/langgraph/streaming). For the deprecated API's full reference while migrating, see the event streaming pages under [See also](#see-also).
+Event streaming on graphs and agents, `streamEvents()` with `version: "v3"`, is deprecated, and a future release will remove it. This includes the run objects it returns, with projections such as `stream.values`, `stream.messages`, `stream.toolCalls`, `stream.subagents`, and `stream.output`, and stream transformers. Calling `streamEvents()` without a version directly on a chat model is not deprecated. `stream()` with stream modes stays. This guide maps each event streaming API to its replacement in LangGraph graphs, LangChain agents, and Deep Agents. For how stream modes work, see [Streaming](/oss/javascript/langgraph/streaming). For the deprecated API's full reference while migrating, see the event streaming pages under [See also](#see-also).
 
 ## Read chunks from `stream()`
 
@@ -37,7 +36,6 @@ The examples on this page assume an `agent` built with [`createAgent`](https://r
 | `stream.values` | `streamMode: "values"` |
 | `stream.output` | The last `values` chunk, or the result of `invoke()` |
 | `stream.messages`, `message.text` | `streamMode: "messages"`, `token.text` |
-| A chat model's `streamEvents()` | `model.stream()` |
 | `stream.interrupted`, `stream.interrupts` | `isInterrupted(result)` and `result[INTERRUPT]` |
 | `stream.toolCalls` | `streamMode: ["messages", "tools"]` |
 | `stream.subagents`, `stream.subgraphs` | `subgraphs: true` and `namespace` |
@@ -107,32 +105,6 @@ The other parts of a message stream map to fields on each token:
 
 `metadata.langgraph_node` names the node that made the model call. For more, see [LLM tokens](/oss/javascript/langgraph/streaming#llm-tokens).
 
-## Stream from a chat model
-
-Before:
-
-```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const stream = model.streamEvents(messages);
-for await (const delta of stream.text) {
-  process.stdout.write(delta);
-}
-const message = await stream.output;
-```
-
-After:
-
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import type { AIMessageChunk } from "langchain";
-
-let full: AIMessageChunk | undefined;
-for await (const chunk of await model.stream(messages)) {
-  process.stdout.write(chunk.text);
-  full = full === undefined ? chunk : full.concat(chunk);
-}
-```
-
-`concat()` merges the chunks into one `AIMessageChunk` with the full text, tool calls, and usage, in place of `stream.output`. Read reasoning from the `reasoning` blocks in `chunk.contentBlocks`. For more, see [Stream](/oss/javascript/langchain/models#stream).
-
 ## Handle interrupts and output
 
 Before:
@@ -178,6 +150,10 @@ if (isInterrupted(result)) {
 
 const finalState = result;
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/b2099873-ee8f-4631-8e36-6914b7807822/r)
+>
+> Open a public LangSmith run for this example.
 
 `invoke()` returns the state, in place of `stream.output`. When the run pauses, `isInterrupted(result)` is `true`, and `result[INTERRUPT]` lists the pending interrupts. Each one has `id` and `value`, where `stream.interrupts` had `interruptId` and `payload`. To stream while the run works, use `streamMode: "values"`: when the graph pauses, it yields a chunk that passes `isInterrupted()`. Resume with `new Command({ resume: ... })` on the same thread, as before. For more, see [Interrupts](/oss/javascript/langgraph/interrupts).
 
@@ -235,6 +211,10 @@ for await (const [mode, chunk] of await agent.stream(inputs, {
 }
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/3f7fb378-be2e-4c90-8382-b4db85a03d62/r)
+>
+> Open a public LangSmith run for this example.
+
 > [!NOTE]
 >
 > The `tools` stream mode requires `@langchain/langgraph>=1.2.0`.
@@ -287,6 +267,10 @@ for await (const [namespace, mode, chunk] of await agent.stream(
   }
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/9a71653c-77ad-420a-bf28-a07742148017/r)
+>
+> Open a public LangSmith run for this example.
 
 With `subgraphs: true`, chunks from a subagent or subgraph carry its namespace. A subagent runs inside a tool call, so its namespace has a segment that starts with `tools:`. The ID after the colon identifies the task that ran the tool, not the tool call. A subgraph's segment starts with the name of the node that runs it. Check for a `tools:` segment anywhere in the namespace, because some versions add a segment for the node that made the model call.
 
@@ -342,6 +326,10 @@ for await (const chunk of await agent.stream(inputs, { streamMode: "custom" })) 
   console.log(chunk);
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/99328676-9438-4011-bf76-cb7b12434c4e/r)
+>
+> Open a public LangSmith run for this example.
 
 A stream transformer turned protocol events into a projection on `stream.extensions`. With `stream()`, write the data where it is produced: call `config.writer?.(...)` in a tool or node, or `runtime.writer?.(...)` in a middleware hook, and read it with `streamMode: "custom"`. A transformer that only reshaped events from other stream modes becomes code in your loop over those modes. Transformers passed in `streamTransformers` to `createAgent` or `createMiddleware` run only on event streaming. For more, see [Custom data](/oss/javascript/langgraph/streaming#custom-data).
 

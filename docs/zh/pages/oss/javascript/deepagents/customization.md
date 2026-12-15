@@ -99,7 +99,7 @@ const agent = await createDeepAgent({
 | `tools` |代理可以调用​​的领域工具 |
 | `memory` |启动时加载的 AGENTS.md 文件 |
 | `skills` |按需知识的技能目录 |
-| `backend` |文件系统后端（默认为 StateBackend）|
+| `backend` |文件系统后端（默认为 StateBackend） |
 | `permissions` |文件系统的路径级访问控制|
 | `subagents` |用于委派任务的自定义子代理 |
 | `middleware` |附加到 [Deep Agents stack](#deep-agents-stack) | 的额外中间件
@@ -2714,7 +2714,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/aa8d270b-82e6-4da6-8823-d963015b2ddd/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/857b4962-20ca-49e7-b3e5-5aa4125cec88/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。> [选项卡] 商店后端
 >
@@ -2758,7 +2758,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/37e1c3ec-4fb6-481d-a758-253b6d44fc8f/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/b6031a3c-e794-483b-a87d-547fc0093879/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -2803,7 +2803,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/3d6cdf6b-cbce-4862-84f9-6c89a8b18960/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/8de146e6-9119-4b68-a396-6ee20d3786ce/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -3162,7 +3162,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/273c0097-b2b9-44cb-bad1-ef6fa4af9eba/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/cb53f429-51fb-4e20-9f8d-56bec0fc8eeb/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -3560,7 +3560,7 @@ const agent = createDeepAgent({
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/fa115f5e-df72-4c6a-a0e3-0ad9d2df2b22/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/854f2766-af40-4e68-b12c-618b31a24de1/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -3789,7 +3789,7 @@ console.log(result.structuredResponse);
 // }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/16bcfecc-e513-4bcc-b810-4e326042e7e3/r)
+> [卡][View example trace](https://smith.langchain.com/public/e0d7d9b7-2941-4c85-8e2a-b6fef88d2f44/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

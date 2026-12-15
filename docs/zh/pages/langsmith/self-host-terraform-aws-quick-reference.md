@@ -4,7 +4,7 @@
 
 # AWS Terraform 快速参考
 
-在 AWS EKS 上为 LangSmith 创建目标、Terraform 命令、kubectl、AWS CLI 和 Helm 操作。
+在 AWS EKS 上为 LangSmith 制作目标、Terraform 命令、kubectl、AWS CLI 和 Helm 操作。
 
 针对使用 [AWS Terraform modules](https://github.com/langchain-ai/terraform/tree/main/modules/aws) 预置的 AWS LangSmith 部署进行日常操作的命令备忘单。所有 `make` 目标都从 `modules/aws/` 运行。运行 `make help` 以获得内联摘要。
 
@@ -99,14 +99,14 @@ make preflight-ssm
 
 ## 附加组件
 
-附加组件由 `infra/terraform.tfvars` 中的 `enable_*` 标志控制。设置标志，运行`make apply`，重新运行`make init-values`以复制匹配的值文件，然后运行`make deploy`。 Fleet、Insights 和 LangSmith 与外部存储、沙箱和 SmithDB 聊天都会创建 Terraform 资源。
+附加组件由 `infra/terraform.tfvars` 中的 `enable_*` 标志控制。设置标志，运行`make apply`，重新运行`make init-values`以复制匹配的值文件，然后运行`make deploy`。 Fleet、Insights 和 [Engine chat](/langsmith/ask-engine) 以及外部存储、沙箱和 SmithDB 都会创建 Terraform 资源。
 
 ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # infra/terraform.tfvars
 enable_deployments     = true   # Agent Server hosting (listener, operator, host-backend)
 enable_fleet           = true   # Fleet (formerly Agent Builder); needs external Postgres and Redis when fleet_storage = "external" (default)
 enable_insights        = true   # AI-powered trace analysis
-enable_polly           = true   # LangSmith Chat (formerly Polly)
+enable_polly           = true   # Engine chat (formerly LangSmith Chat and Polly)
 enable_usage_telemetry = false  # Extended usage telemetry
 ```
 
@@ -152,15 +152,15 @@ sizing_profile = "default"           # chart defaults (no sizing file)
 
 `make init`、`make plan`、`make apply` 和 `make destroy` 将 `ARGS` 传递到 Terraform。例如：`make plan ARGS="-target=module.eks"`、`make plan ARGS="-out=tfplan"`，然后`make apply ARGS="tfplan"`、`make apply ARGS="-auto-approve"` 或 `make init ARGS="-upgrade"`。|命令 |描述 |
 | - | - |
-| `make init` | `terraform init`。下载提供程序和模块。可以安全地重新运行。 |
-| `make plan` | `terraform plan`。预览更改。每次申请前都要审查。 |
-| `make apply` | `terraform apply`。配置 VPC、EKS、RDS、ElastiCache、S3、ALB、IRSA。 |
-| `make destroy` | `terraform destroy`。拆除所有基础设施。运行`make uninstall`，先关闭删除保护。打印 `make purge-secrets` 作为下一步。 |
+| `make init` | `terraform init`.下载提供程序和模块。可以安全地重新运行。 |
+| `make plan` | `terraform plan`. Preview changes.每次申请前都要审查。 |
+| `make apply` | `terraform apply`.配置 VPC、EKS、RDS、ElastiCache、S3、ALB、IRSA。 |
+| `make destroy` | `terraform destroy`.拆除所有基础设施。运行`make uninstall`，先关闭删除保护。打印 `make purge-secrets` 作为下一步。 |
 | `make tf ARGS="<subcommand>"` |在 `infra/` 中运行任何 Terraform 子命令，例如 `make tf ARGS="output -raw cluster_name"` 或 `make tf ARGS="state list"`。 |
 | `make purge-secrets` |在 `make destroy` 之后删除此部署的 SSM 参数。当 Terraform 状态仍然有资源时拒绝，并要求您输入前缀进行确认。 |
 | `make teardown-byo-sg BYO_SECURITY_GROUP_IDS="sg-..."` |从模块创建的 VPC 中删除在 Terraform 外部创建的安全组，以便 `make destroy` 可以删除 VPC。 |
 
-### 头盔部署|命令 |描述 |
+### Helm deploy|命令 |描述 |
 | - | - |
 | `make init-values` |从 Terraform 输出生成 `helm/values/langsmith-values-overrides.yaml`。根据 `enable_*` 标志复制附加值文件。 |
 | `make deploy` |通过 Helm 部署或升级 LangSmith。更新 kubeconfig、运行预检、ESO 同步、分层值构建和核心准备情况检查。清除卡住的 `pending-upgrade` 或 `pending-install` 版本，并刷新过时的 ALB 主机名。 |
@@ -180,8 +180,8 @@ sizing_profile = "default"           # chart defaults (no sizing file)
 | `make status` |检查所有层的部署状态，打印下一步要运行的内容。启用 SmithDB 时报告 SmithDB 摄取和查询门。 |
 | `make status-quick` |与 `status` 相同，但跳过 SSM、kubeconfig、Helm 发布和 Kubernetes 查询（更快）。 |
 | `make kubeconfig` |打印要运行的`source infra/scripts/set-kubeconfig.sh`命令。将其导出 `KUBECONFIG` 到专用的 `~/.kube/langsmith-<cluster>` 文件，而不是编辑 `~/.kube/config`。 |
-| `make tls` | BYO ACM 证书 + Route 53 A 别名。当设置`langsmith_domain`并且需要DNS布线时使用。 |
-| `make clean` |删除本地 Terraform 状态、备份、日志、生成的 Helm 值和 `terraform.tfvars`。追随`make destroy`和`make purge-secrets`。当 Terraform 状态仍跟踪资源或保留 SSM 参数时拒绝。如果状态消失但本地状态备份仍然存在，则要求您在删除它们之前输入`DELETE BACKUPS`。 |
+| `make tls` | BYO ACM 证书 + Route 53 A 别名。当设置了`langsmith_domain`并且需要DNS布线时使用。 |
+| `make clean` |删除本地 Terraform 状态、备份、日志、生成的 Helm 值和 `terraform.tfvars`。追随`make destroy`和`make purge-secrets`。当 Terraform 状态仍跟踪资源或保留 SSM 参数时拒绝。如果状态已消失但本地状态备份仍然存在，则要求您在删除它们之前输入`DELETE BACKUPS`。 |
 
 ### 测试|命令 |描述 |
 | - | - |

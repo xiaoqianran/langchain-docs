@@ -6,7 +6,7 @@
 
 为自托管 LangSmith 沙箱配置 Kubernetes 节点、存储和 Helm 值。
 
-[Sandboxes](/langsmith/sandboxes) 为运行代码和公开服务提供隔离环境。当您需要沙箱工作负载或需要它们的功能时安装它们，例如 [Engine](/langsmith/engine-self-hosted)。
+[Sandboxes](/langsmith/sandboxes) 为运行代码和公开服务提供隔离环境。当您需要沙箱工作负载或需要它们的功能时安装它们，例如[Engine](/langsmith/engine-self-hosted)。
 
 > [!注意]
 >
@@ -38,7 +38,7 @@
 * 由 Redis 支持的 JuiceFS 元数据存储以及由 S3、GCS 或 Azure Blob 存储支持的对象存储。
 * 可选通配符入口用于从沙箱内部公开的服务。
 
-默认情况下，`langsmith` 版本与 LangSmith 一起部署沙箱运行时。对于 `sandboxes.external.enabled: true`，运行时是外部的：第二个 Helm 版本 `langsmith-sandbox` 将其部署，通常在专用集群中，通配符入口保留在 LangSmith 集群中。
+默认情况下，`langsmith`版本与LangSmith一起部署沙箱运行时。对于 `sandboxes.external.enabled: true`，运行时是外部的：第二个 Helm 版本 `langsmith-sandbox` 将其部署，通常在专用集群中，通配符入口保留在 LangSmith 集群中。
 
 ## 先决条件
 
@@ -103,7 +103,7 @@ taint:
 
 > [tab] 使用 Kubernetes 机密（推荐）
 >
-> 如果您使用 `config.existingSecretName`，请将沙箱密钥添加到相同的 LangSmith 应用程序 Secret。不要直接在 Helm 中设置秘密值。
+> 如果您使用 `config.existingSecretName`，请将沙盒密钥添加到相同的 LangSmith 应用程序 Secret。不要直接在 Helm 中设置秘密值。
 >
 > ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > stringData:
@@ -165,7 +165,7 @@ oc adm taint node <node-name> sandbox.langsmith.com/host=true:NoSchedule
 
 应用于节点的标签和污点不会转移到替换机器上。要保留它们，请将它们设置在创建沙箱节点的 MachineSet 中的 `spec.template.spec.metadata.labels` 和 `spec.template.spec.taints` 下。**2.将特权 SCC 授予沙箱运行时**
 
-仅将内置 `privileged` SCC 授予沙盒运行时服务帐户。该图表将此服务帐户命名为 `<release-fullname>-sandbox-host`，对于名为 `langsmith` 的版本，它是 `langsmith-sandbox-host`：
+仅将内置 `privileged` SCC 授予沙箱运行时服务帐户。该图表将此服务帐户命名为 `<release-fullname>-sandbox-host`，对于名为 `langsmith` 的版本，它是 `langsmith-sandbox-host`：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 oc adm policy add-scc-to-user privileged -z langsmith-sandbox-host -n <namespace>
@@ -432,7 +432,7 @@ sandboxes:
 
 服务 URL 还需要 Ed25519 私有 JWKS，其第一个密钥上具有非空 `kid`。设置`config.signingJwks`，或将`langsmith_signing_jwks`添加到您的[existing LangSmith app Secret](/langsmith/self-host-using-an-existing-secret)。这与 `sandboxes.callbackSigningJwk` 是分开的。有关密钥生成说明，请参阅[Configure a signing JWKS](/langsmith/kubernetes#configure-a-signing-jwks)。
 
-服务 URL 是 [build and edit custom apps with chat](/langsmith/custom-apps#configure-self-hosted-chat) 所必需的，尽管它们对于其他沙箱工作流程是可选的。
+服务 URL 是 [build and edit custom apps with Engine](/langsmith/custom-apps#configure-self-hosted-chat) 所必需的，尽管它们对于其他沙箱工作流程是可选的。
 
 ## 可选：通过转发代理路由出口
 
@@ -453,7 +453,7 @@ sandboxes:
 >
 > Arm64 沙箱主机和主机池需要 LangSmith Helm 图表版本 0.19.0-rc.21（应用程序版本 0.19.7rc1）或更高版本。
 
-沙箱主机在 `amd64` 或 `arm64` 节点上运行。每个沙箱都运行在一种架构的主机上：必须为该架构构建其映像或快照，并且内存快照仅在捕获它的架构上恢复。要在 Arm64 上运行每个主机，请将主机节点选择器指向 Arm64 节点并设置默认架构：
+沙盒主机在 `amd64` 或 `arm64` 节点上运行。每个沙箱都运行在一种架构的主机上：必须为该架构构建其映像或快照，并且内存快照仅在捕获它的架构上恢复。要在 Arm64 上运行每个主机，请将主机节点选择器指向 Arm64 节点并设置默认架构：
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 sandboxes:
@@ -487,7 +487,7 @@ sandboxes:
 ```* 为每个池节点提供没有其他池的节点选择器匹配的节点，包括默认值。没有 `deployment.nodeSelector` 的池选择 `sandbox.langsmith.com/host-pool: <pool>`，因此将 `amd64-next` 节点标记为 `sandbox.langsmith.com/host-pool=amd64-next`，而不是默认主机选择的 `sandbox.langsmith.com/host=true`。
 * `sandboxes.guestArchitecture` 命名默认主机的架构。没有架构创建的沙箱从其默认快照开始，并且没有命名任何架构的快照构建在其主机上运行。现有快照中的沙箱仍然仅在该快照架构的主机上运行。启用池后，图表需要进行设置。
 * 池继承默认主机的 `deployment` 和 `autoscaling` 设置并覆盖其设置：按键映射合并键，以及列表和标量替换。它的 `deployment.nodeSelector` 替换了默认值。当池的节点将 JuiceFS 缓存保留在其他路径上时，设置池的 `cacheDirs`。
-* 像默认节点 (`sandbox.langsmith.com/host=true:NoSchedule`) 一样污染池的节点，或设置池的 `deployment.tolerations`。* 当具有节省内存的沙箱启动时，LangSmith 更喜欢具有节省该内存的 CPU 型号的就绪主机。匹配的主机不保证恢复。如果内存无法恢复，沙箱将从其磁盘启动而不具有内存状态，或者如果需要该内存，则请求将失败。每一代 CPU 都有一个池，让每一代的主机都可以自行扩展。
+* 像默认节点 (`sandbox.langsmith.com/host=true:NoSchedule`) 一样污染池的节点，或设置池的 `deployment.tolerations`。* 当具有节省内存的沙箱启动时，LangSmith 更喜欢具有节省该内存的 CPU 型号的就绪主机。匹配的主机不保证恢复。如果无法恢复内存，则沙箱将从其磁盘启动而不具有内存状态，或者如果需要该内存，则请求将失败。每一代 CPU 都有一个池，让每一代的主机都可以自行扩展。
 * 启用自动缩放后，每个池都会在自己的 `minReplicas` 和 `maxReplicas` 之间缩放。默认主机必须至少保留一个副本。
 * `sandboxes.sandboxHost.pdb` 默认禁用。当您设置 `pdb.enabled: true` 时，一份预算涵盖每个池，因此节点默认在所有池中一次逐出一台主机。预算不限制 Deployment 的滚动更新或 Deployment 的删除。
 * 如果您镜像，请复制`sandbox-host`镜像的每个平台。例如，`crane copy`复制每个平台，除非您通过`--platform`。参见[Additional images for Sandboxes](/langsmith/self-host-mirroring-images#additional-images-for-sandboxes)。
@@ -524,7 +524,7 @@ kubectl rollout status deployment/sandbox-host -n <namespace>
 kubectl get pods,pvc -n <namespace>
 ```
 
-然后运行沙箱冒烟测试：1. 从公共镜像（例如Python镜像）创建沙箱。
+然后运行沙箱冒烟测试：1. 从公共镜像（例如 Python 镜像）创建沙箱。
 2. 在沙箱内启动Python HTTP 服务器。
 3. 在启用内存的情况下对沙箱进行快照。
 4. 从快照创建一个新的沙箱。
@@ -532,7 +532,7 @@ kubectl get pods,pvc -n <namespace>
 
 ## 升级注意事项
 
-沙盒运行时映像更改通过 `sandbox-host` Kubernetes 部署以及每个已启用的主机池的一个部署来推出。该图表默认使用无激增滚动更新策略，因此每个 Deployment 一次更换一个主机。每个单独的池可以有一个主机同时重新启动。在正常的 Helm 升级过程中，终止主机将停止接受新的沙箱。从 LangSmith 应用程序版本 0.18.10 开始，它首先尝试将每个正在运行的沙箱实时迁移到另一个准备就绪的主机。它会暂停无法移动的沙箱，尝试将每个虚拟机的内存保存到 JuiceFS，然后在 pod 退出之前停止这些虚拟机。在早期版本中，主机以这种方式暂停每个正在运行的沙箱。此关闭受 `sandbox-host` Pod 终止宽限期限制，默认为 300 秒。当宽限期结束时，Kubernetes 会停止主机，即使内存保存尚未完成。
+沙盒运行时映像更改通过 `sandbox-host` Kubernetes 部署以及每个已启用的主机池的一个部署来推出。该图表默认使用无激增滚动更新策略，因此每个 Deployment 一次替换其主机。每个单独的池都可以有一个主机同时重新启动。在正常的 Helm 升级过程中，终止主机将停止接受新的沙箱。从 LangSmith 应用程序版本 0.18.10 开始，它首先尝试将每个正在运行的沙箱实时迁移到另一个准备就绪的主机。它会暂停无法移动的沙箱，尝试将每个虚拟机的内存保存到 JuiceFS，然后在 pod 退出之前停止这些虚拟机。在早期版本中，主机以这种方式暂停每个正在运行的沙箱。此关闭受 `sandbox-host` Pod 终止宽限期限制，默认为 300 秒。当宽限期结束时，Kubernetes 会停止主机，即使内存保存尚未完成。
 
 挂起的沙箱不会主动重新启动。当用户或 API 操作启动沙箱或请求路径唤醒沙箱时，它们会再次启动。然后，LangSmith 将沙箱放置在可用主机上，并在关闭捕获完成并且兼容主机准备就绪时从保存的内存映像中恢复。否则，沙箱将从保存的根文件系统启动，或者如果需要保存的内存，则启动失败。
 

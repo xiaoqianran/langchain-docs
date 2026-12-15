@@ -693,7 +693,7 @@ Below, we show some common ways you can use tool calling.
 > > });
 > > ```
 > >
-> > > [card] [View example trace](https://smith.langchain.com/public/e36dae90-a465-4e65-9401-f3a9991b7d8e/r)
+> > > [card] [View example trace](https://smith.langchain.com/public/15dcda0e-185a-423a-a0ee-ccd4fc52620d/r)
 > > >
 > > > Open a public LangSmith run for this example.
 

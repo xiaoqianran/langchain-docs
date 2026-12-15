@@ -34,7 +34,7 @@ kubectl describe pod -n NAMESPACE POD_NAME | grep -A5 Events
 kubectl get node NODE_NAME -o jsonpath='{.status.allocatable.ephemeral-storage}{"\n"}'
 ```
 
-要么配置更大的节点，要么选择更小的层。节点还需要高于 Pod 请求的空间，以用于图像、日志和 Kubernetes 预留。如果您在 0.17 上迁移到网络附加缓存并且 Pod 仍然请求节点存储，则来自旧值文件的 `ephemeral-storage` 覆盖仍然存在；删除它。
+要么配置更大的节点，要么选择更小的层。节点还需要高于 pod 请求的空间，以用于图像、日志和 Kubernetes 预留。如果您在 0.17 上迁移到网络附加缓存并且 Pod 仍然请求节点存储，则来自旧值文件的 `ephemeral-storage` 覆盖仍然存在；删除它。
 
 **对象存储访问被拒绝。** 工作负载身份绑定与 SmithDB 实际运行的 ServiceAccount 不匹配。信任策略必须命名发布命名空​​间和ServiceAccount名称，默认为`HELM_RELEASE-smithdb`。确认 pod 使用的是什么：
 
@@ -82,6 +82,8 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >
 > 禁用迁移会删除图表管理的 TaskDB，并且默认情况下会删除其保存迁移进度的 PVC。要暂停而不丢失进度，请保持迁移启用并使用 `smithdb.migration.job.suspend: true`。参见[Pause and resume migration](/langsmith/self-host-smithdb-migrate#pause-and-resume-migration)。
 
+此过程需要运行 ClickHouse。在[decommission ClickHouse](/langsmith/self-host-smithdb-decommission-clickhouse)之后，请按照其回滚步骤进行操作。
+
 如果您稍后重新启用 SmithDB 摄取，则需要运行另一次迁移以使其恢复与 ClickHouse 同步。
 
 ### 步骤 1. 将流量路由回 ClickHouse
@@ -118,9 +120,9 @@ smithdb:
       enabled: false
 ```
 
-再次应用图表。将流量切换与工作负载移除分开，可以避免请求与 SmithDB 关闭竞争。
+再次应用图表。将流量切换与工作负载移除分开，可以避免请求与 SmithDB 关闭竞争。### 步骤 3.（可选）删除 SmithDB 数据
 
-### 步骤 3.（可选）删除 SmithDB 数据> [!警告]
+> [!警告]
 >
 > 这种清理具有破坏性。仅在禁用 SmithDB 服务并且您不再需要数据来重新启用、诊断或恢复后才能继续。
 

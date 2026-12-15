@@ -20,7 +20,7 @@ Azure 上的LangSmith 分阶段部署。每个阶段都会在前一个阶段的�
 |应用 | LangSmith底座|前端、后端、平台后端、队列、摄取队列、ace 后端、clickhouse、游乐场 |
 |代理服务器托管附加组件 |代理服务器托管 |主机后端、侦听器、操作员 + 每个部署的 pod |
 |舰队附加组件 |舰队|舰队工具服务器、舰队触发服务器、集群内舰队 Redis |
-|见解 + Polly 附加组件 |见解+波莉|见解分析（ClickHouse 支持）、Polly 评估代理（静态 `standalone-polly` Pod）|
+|见解 + 引擎聊天插件 |见解+引擎聊天|见解分析（ClickHouse 支持）、[Engine chat](/langsmith/ask-engine) 代理（静态 `standalone-polly` Pod）|
 | LLM 网关插件 | LLM 网关（测试版）|代理网关，加上具有 PII 编辑功能的 presidio-analyzer |
 
 Terraform 使用 `make apply` 提供基础设施层。应用程序和附加层通过 Helm 使用 `make init-values` 和 `make deploy` 进行部署。
@@ -112,7 +112,7 @@ Terraform 还会在 `enable_smithdb = true` 时创建 `subnet-postgres`，在 `c
 >
 > 集群内 ClickHouse 仅用于 dev/POC（单个 pod，无复制，无备份）。对于生产使用[LangChain Managed ClickHouse](/langsmith/langsmith-managed-clickhouse)或自我管理的外部集群。> [!注意]
 >
-> [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs) 是 LangSmith 专门构建的可观测性后端，从版本 0.17 开始可用于在 Azure 上自托管 LangSmith（请参阅[SmithDB version requirements](/langsmith/self-host-smithdb#cloud-support)）。这些 Terraform 模块默认配置 ClickHouse，因此前面部分中的指南适用于大多数部署。设置 `enable_smithdb = true` 以添加 SmithDB 基础设施：专用 PostgreSQL 18 元存储、存储帐户和 Blob 容器、工作负载身份和高级 SSD v2 缓存卷。在 Azure 上，SmithDB 需要 LangSmith Helm 图表 0.17 系列上的稳定版本，`v0.17.*` 模块标签部署该版本。在`v0.16.*`线上，SmithDB需要模块标签v0.16.56或更高版本以及`langsmith_helm_chart_version = "~0.17.0"`。
+> [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs) 是 LangSmith 专门构建的可观测性后端，从版本 0.17 开始可用于在 Azure 上自托管 LangSmith（请参阅 [SmithDB version requirements](/langsmith/self-host-smithdb#cloud-support)）。这些 Terraform 模块默认配置 ClickHouse，因此前面部分中的指南适用于大多数部署。设置 `enable_smithdb = true` 以添加 SmithDB 基础设施：专用 PostgreSQL 18 元存储、存储帐户和 Blob 容器、工作负载身份和高级 SSD v2 缓存卷。在 Azure 上，SmithDB 需要 LangSmith Helm 图表 0.17 系列上的稳定版本，`v0.17.*` 模块标签部署该版本。在`v0.16.*`线上，SmithDB需要模块标签v0.16.56或更高版本以及`langsmith_helm_chart_version = "~0.17.0"`。
 
 ### 一次性工作
 
@@ -140,9 +140,9 @@ Fleet 取代了旧版 Agent Builder 附加组件。设置`enable_fleet = true`�
 
 Fleet 将其数据存储在 Azure PostgreSQL 服务器上的专用 `langsmith_fleet` 数据库中。 Terraform 创建数据库和 `langsmith-fleet-postgres` Kubernetes 密钥。
 
-## Insights 和 Polly 附加组件
+## 见解和引擎聊天插件
 
-**见解**：作为静态 `standalone-insights` api 服务器和队列 Pod 运行。从 `langsmith-config-secret` 读取 `insights_encryption_key`。切勿轮换此密钥：它会永久破坏现有的 Insights 数据。**Polly**：作为静态 `standalone-polly` api 服务器和队列 Pod 运行，并且需要 `enable_deployments = true`。从 `langsmith-config-secret` 读取 `polly_encryption_key`。与 Insights 相同的轮换警告。
+**见解**：作为静态 `standalone-insights` api 服务器和队列 Pod 运行。从 `langsmith-config-secret` 读取 `insights_encryption_key`。切勿轮换此密钥：它会永久破坏现有的 Insights 数据。**引擎聊天**（以前的 LangSmith Chat 和 Polly）：作为静态 `standalone-polly` api 服务器和队列 Pod 运行，并且需要 `enable_deployments = true`。从 `langsmith-config-secret` 读取 `polly_encryption_key`。与 Insights 相同的轮换警告。
 
 ## Azure 托管服务
 
@@ -233,7 +233,7 @@ panic: blob-storage health-check failed: get container properties failed:
 DefaultAzureCredential: failed to acquire a token.
 WorkloadIdentityCredential authentication failed.
   AADSTS700213: No matching federated identity record found for presented assertion subject
-```## 秘密流程
+```## Secret flow
 
 ```mermaid actions={false} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 %%{init: {'flowchart': {'nodeSpacing': 25, 'rankSpacing': 30}}}%%
@@ -283,7 +283,7 @@ graph TB
 |控制器|变量| DNS 标签支持 |笔记|
 | - | - | - | - |
 | `nginx` | `ingress_controller = "nginx"` |是的 | NGINX 通过 Helm，标准 Kubernetes Ingress。 |
-| `istio-addon` | `ingress_controller = "istio-addon"` |是的 | AKS 管理的 Istio 服务网格。使用 `istio_addon_revision` 固定修订版。 |
+| `istio-addon` | `ingress_controller = "istio-addon"` |是的 | AKS 管理的 Istio 服务网格。使用 `istio_addon_revision` 固定修订版本。 |
 | `istio` | `ingress_controller = "istio"` |是的 |通过 Helm 自我管理 Istio。完全控制修订和配置。 |
 | `agic` | `ingress_controller = "agic"` |是的 | Azure 应用程序网关 v2 + AKS 管理的 `ingress_application_gateway` 附加组件。网关运行`Standard_v2`； `create_waf = true` 将其移至 `WAF_v2` 并附加 WAF 策略。仅 HTTP、带有自定义域的 `dns01` 或带有您自己的证书的 `existing`。 |
 | `envoy-gateway` *（默认）* | `ingress_controller = "envoy-gateway"` |是的 |本机网关 API。使用`envoyproxy/gateway-helm`。 |
@@ -295,7 +295,7 @@ graph TB
 
 有四种尺寸可供选择。
 
-|简介 |使用案例|通过 | 设置
+|简介 |使用案例 |通过 | 设置
 | - | - | - |
 | `minimum` |停车成本、CI 冒烟测试、单用户演示 | `sizing_profile = "minimum"` 在 `terraform.tfvars` |
 | `dev` |开发人员使用、集成测试、POC | `sizing_profile = "dev"` |
@@ -313,9 +313,9 @@ graph TB
 
 ## 可选模块
 
-每个模块都是计数控制的（`0` 禁用，`1` 启用）。启用任意组合；核心部署无需它们即可工作。
+每个模块都是计数控制的（`0`禁用，`1`启用）。启用任意组合；核心部署无需它们即可工作。
 
-|模块|变量|使用案例|
+|模块|变量|使用案例 |
 | - | - | - |
 | `waf` | `create_waf = true` | Azure WAF 策略（OWASP 3.2 + 机器人防护），默认处于 `Detection` 模式 (`waf_mode`)。通过 `ingress_controller = "agic"`，Terraform 将其附加到应用程序网关。对于任何其他控制器，该策略将保持独立状态，直到您拥有的应用程序网关引用它。 Azure 前门无法使用此策略类型。 |
 | `diagnostics` | `create_diagnostics = true` | `ingress_controller = "agic"` 时的 Log Analytics 工作区 + AKS、Key Vault、PostgreSQL 和应用程序网关的诊断设置。推荐用于生产可观察性。 |
@@ -326,4 +326,4 @@ graph TB
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-host-terraform-azure-architecture.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-host-terraform-azure-architecture.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

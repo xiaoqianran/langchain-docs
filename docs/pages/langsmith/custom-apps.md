@@ -2,7 +2,7 @@
 
 # Custom Apps
 
-Build custom UIs that run inside LangSmith and call the LangSmith API, either by chatting with LangSmith Chat or locally with the LangSmith CLI.
+Build custom UIs that run inside LangSmith and call the LangSmith API, either by asking Engine in the browser or locally with the LangSmith CLI.
 
 > [!NOTE]
 >
@@ -14,40 +14,40 @@ Deployed apps appear under **Custom Apps** in the sidebar for everyone in the wo
 
 An app runs in a sandbox with no network access of its own. The host forwards its LangSmith API requests with the viewer's credentials, so each person sees only the data their [permissions](/langsmith/organization-workspace-operations) allow. The host forwards nothing else, and it blocks the endpoints for API keys, members, users, identities, roles, permissions, SCIM, and service accounts.
 
-## Configure self-hosted chat
+## Configure chat with Engine on self-hosted LangSmith
 
 > [!WARNING]
 >
-> On self-hosted deployments, building and editing apps with chat requires [sandbox service URLs](/langsmith/enable-self-hosted-sandboxes#optional-enable-service-urls). Enabling Sandboxes alone is not sufficient.
+> On self-hosted deployments, building and editing apps with Engine requires [sandbox service URLs](/langsmith/enable-self-hosted-sandboxes#optional-enable-service-urls). Enabling Sandboxes alone is not sufficient.
 
 > [!NOTE]
 >
-> Building and editing apps with chat is enabled starting with Helm chart version 0.17.3 for v0.17 and 0.18.0-rc.13 for the v0.18 preview.
+> To build and edit apps with Engine, use Helm chart version 0.17.3 or later for v0.17, or 0.18.0-rc.13 or later for the v0.18 preview.
 
 ## Build an app
 
-Build an app by [chatting with LangSmith Chat](#build-with-chat) in the browser, or [locally with the CLI](#build-locally-with-the-cli) and your own coding agent. Both paths produce the same app and store the same source, so either one can [edit](#edit-an-app) what the other built.
+Build an app by [asking Engine](#build-with-chat) in the browser, or [locally with the CLI](#build-locally-with-the-cli) and your own coding agent. Both paths produce the same app and store the same source, so either one can [edit](#edit-an-app) what the other built.
 
-### Build with chat
+### Build with Engine
 
 Building in the browser has two requirements:
 
 * **Sandboxes**: Each session runs in a [sandbox](/langsmith/sandboxes). On self-hosted deployments, complete the [self-hosted chat setup](#configure-self-hosted-chat) first.
 * **Permissions**: The `custom-apps:create`, `custom-apps:update`, `custom-apps:delete`, and `custom-apps:download` permissions, plus the [sandbox permissions](#permissions).
 
-Without both, the **App** action opens the CLI instructions instead. Chat also needs a [model API key set for the workspace](/langsmith/chat#get-started) before it can send a message.
+Without both, the **App** action opens the CLI instructions instead. Engine also needs an available model before it can send a message. Use LangChain-provided inference when enabled for your organization, or a [configured model provider](/langsmith/ask-engine#get-started).
 
-To build an app with chat:
+To build an app by asking Engine:
 
 **1. Start a new app**
 
-Go to **Custom Apps** and select **App** to open chat. In a workspace with no apps yet, the page opens chat directly.
+Go to **Custom Apps** and select **App** to start a chat with Engine. If your workspace has no apps yet, the chat opens automatically.
 
 **2. Describe what you want to build**
 
-Type what the app should do into the composer, and select the model to build with from the model menu in the composer. The composer accepts a prompt while the sandbox behind it is still starting. When Chat starts writing files, LangSmith saves a draft and opens the **Preview** and **Code** tabs beside the chat.
+Type what the app should do into the composer, and select the model to build with from the model menu in the composer. The composer accepts a prompt while the sandbox behind it is still starting. When Engine starts writing files, LangSmith saves a draft and opens the **Preview** and **Code** tabs beside the conversation.
 
-**3. Review what Chat built**
+**3. Review what Engine built**
 
 The **Preview** tab renders a live build of your changes. The **Code** tab holds the file tree, the source, and the changes from the session. A badge in the header counts the changed files.
 
@@ -55,7 +55,7 @@ The **Preview** tab renders a live build of your changes. The **Code** tab holds
 
 Select **Deploy**. The first deploy asks for a name, builds the app, and publishes it to the workspace.
 
-If you leave the page before the first deploy, LangSmith discards the app. Once Chat has started editing, LangSmith asks before discarding it.
+If you leave the page before the first deploy, LangSmith discards the app. Once Engine has started editing, LangSmith asks before discarding it.
 
 ### Build locally with the CLI
 
@@ -115,13 +115,13 @@ Pass one of these to `langsmith apps init --template`:
 
 ## Edit an app
 
-Edit an app in the browser with chat, or pull its source and edit it locally.
+Edit an app in the browser by asking Engine, or pull its source and edit it locally.
 
-### Edit with chat
+### Edit with Engine
 
-Open an app from **Custom Apps** and select **Edit**. The published app is replaced by the editing workspace: chat on the left, and the same **Preview** and **Code** tabs on the right.
+Open an app from **Custom Apps** and select **Edit**. The editing workspace shows your conversation with Engine on the left and the same **Preview** and **Code** tabs on the right.
 
-Ask for the change in chat, or edit a file directly in **Code** and save it with `Cmd+S` (`Ctrl+S` on Windows and Linux). Either way, the preview rebuilds, and the badge in the header updates its count of changed files.
+Ask Engine for the change, or edit a file directly in **Code** and save it with `Cmd+S` (`Ctrl+S` on Windows and Linux). Either way, the preview rebuilds, and the badge in the header updates its count of changed files.
 
 Two actions end the session:
 

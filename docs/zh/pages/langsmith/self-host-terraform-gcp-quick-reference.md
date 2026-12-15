@@ -18,7 +18,7 @@
 |舰队附加组件（独立）| Standalone-fleet-\* API 服务器、工具服务器、触发服务器、队列 | `make apply && make init-values && make deploy` |
 |代理服务器托管附加组件 |主机后端、侦听器、操作员 | `make init-values && make deploy` |
 | Agent Builder 附加组件（已弃用）|工具服务器、触发服务器| `make init-values && make deploy` |
-|见解 + Polly 附加组件 |洞察分析，Polly 评估代理 | `make init-values && make deploy` |
+|见解 + 引擎聊天插件 |洞察分析，[Engine chat](/langsmith/ask-engine) 代理 | `make init-values && make deploy` |
 | SmithDB 附加组件 | Metastore、对象存储桶、节点池、SmithDB 服务 | `make apply && make init-values && make deploy` ||沙盒附加组件 |沙盒主机节点池、JuiceFS 元数据 Redis | `make apply && make init-values && make deploy` |
 
 每个阶段都建立在前一个阶段的基础上。在启用下一个 Pod 之前，请验证 Pod 是否正常。
@@ -83,7 +83,7 @@ make deploy-all                                      # apply the change: apply, 
 
 `make smithdb-configure` 和 `make smithdb-phase` 仅编辑 `terraform.tfvars`，`make deploy-all` 应用更改。大小更改可以替换 SmithDB 节点池。离开`backfill`阶段会删除回填Job及其任务数据库； `make smithdb-phase PHASE=cutover` 拒绝，直到每个回填行都被提升，但早期阶段没有这样的检查。
 
-有关 SmithDB 的推出阶段，请参阅部署指南中的[SmithDB](/langsmith/self-host-terraform-gcp-deploy#smithdb)。
+有关 SmithDB 部署阶段，请参阅部署指南中的[SmithDB](/langsmith/self-host-terraform-gcp-deploy#smithdb)。
 
 ## 附加组件
 
@@ -95,7 +95,7 @@ enable_deployments   = true
 enable_fleet         = true   # Fleet (formerly Agent Builder), standalone; no enable_deployments required
 enable_agent_builder = false  # deprecated, superseded by enable_fleet; mutually exclusive with it
 enable_insights      = true
-enable_polly         = true   # requires enable_deployments = true + Polly license
+enable_polly         = true   # Engine chat (formerly LangSmith Chat and Polly); requires enable_deployments = true + entitlement
 enable_usage_telemetry = true # extended usage telemetry
 ```
 

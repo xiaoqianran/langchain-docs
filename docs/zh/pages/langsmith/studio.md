@@ -55,7 +55,7 @@ Studio 支持两种模式：
 
 聊天模式是一个更简单的 UI，用于迭代和测试特定于聊天的代理。它对于业务用户和想要测试整体代理行为的用户非常有用。仅状态包含或扩展[⟦T1⟧](/oss/python/langgraph/graph-api-state#messagesstate)的图支持聊天模式。
 
-## 构建一个无代码代理Studio 还构建无代码代理。描述您想要的代理，[LangSmith Chat](/langsmith/chat) 起草其名称、描述和说明，然后建议其连接、渠道和时间表。查看并保存配置，然后与代理聊天并在同一视图中观察其跟踪。有关更多信息，请参阅[Build an agent with LangSmith Studio](/langsmith/build-an-agent)。
+## 构建一个无代码代理Studio 还构建无代码代理。描述您想要的代理，[Engine](/langsmith/ask-engine) 起草其名称、描述和说明，然后建议其连接、渠道和时间表。查看并保存配置，然后与代理聊天并在同一视图中观察其跟踪。有关更多信息，请参阅[Build an agent with LangSmith Studio](/langsmith/build-an-agent)。
 
 ## 从 Studio 部署
 

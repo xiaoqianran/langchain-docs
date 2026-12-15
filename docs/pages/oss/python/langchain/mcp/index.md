@@ -42,7 +42,7 @@ async def main():
         return await agent.ainvoke({"messages": [{"role": "user", "content": "..."}]})
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/40c9d96b-1205-4e22-bc2d-9df190039f5a/r)
+> [card] [View example trace](https://smith.langchain.com/public/e569af83-e54d-4eab-af08-38bcc512b630/r)
 >
 > Open a public LangSmith run for this example.
 

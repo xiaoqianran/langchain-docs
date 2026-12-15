@@ -780,7 +780,7 @@ For more information about the memory store, see the [Persistence](/oss/javascri
 >  */
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/15373551-5f38-42af-a11e-d2a942b98aee/r)
+> > [card] [View example trace](https://smith.langchain.com/public/f7d99b9c-d2c7-4ba2-a2bb-144526c384ab/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -1101,7 +1101,7 @@ For more information about the memory store, see the [Persistence](/oss/javascri
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/cd6f5d14-3c7e-4359-892b-facf5876e035/r)
+> > [card] [View example trace](https://smith.langchain.com/public/3bd1337c-e209-494b-9192-d62740f51831/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -1508,7 +1508,7 @@ For more information about the memory store, see the [Persistence](/oss/javascri
 > console.log(result?.value); // Output: { name: "John Smith" }
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/57ea7f1e-16be-4d24-a31e-613041f6b86e/r)
+> > [card] [View example trace](https://smith.langchain.com/public/49084d1b-0ab8-4395-887b-0aeee42e4536/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -1822,7 +1822,7 @@ For more information about the memory store, see the [Persistence](/oss/javascri
 > console.log(result?.value);
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/580130cd-1cd8-486f-a904-aae65fdc579f/r)
+> > [card] [View example trace](https://smith.langchain.com/public/d45efe80-abde-477b-968b-7e5681bd4dc3/r)
 > >
 > > Open a public LangSmith run for this example.
 

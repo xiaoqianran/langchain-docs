@@ -1390,7 +1390,7 @@ for namespace, mode, data in agent.stream(
     print(data)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/a034e641-1d54-4a33-90e2-77551893e9b6/r)
+> [card] [View example trace](https://smith.langchain.com/public/3c46edbe-0157-4c2e-9e21-25a0fb3cd1dd/r)
 >
 > Open a public LangSmith run for this example.
 

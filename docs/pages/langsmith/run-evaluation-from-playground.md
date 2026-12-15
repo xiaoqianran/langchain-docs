@@ -10,7 +10,7 @@ To run evaluations from Studio instead, see [run experiments over a dataset in S
 
 ![Playground experiment](https://mintcdn.com/langchain-5e9cc07a/H9jA2WRyA-MV4-H0/langsmith/images/playground-experiment.gif?s=05ec3d2b1aa6590c443a033924fc6141)
 
-The **[Chat](/langsmith/chat)** is available in the Playground to help you optimize prompts before running evaluations.
+In the Playground, ask [Engine](/langsmith/ask-engine#prompt-engineering) to optimize prompts before running evaluations.
 
 ## Create an experiment in the Playground
 

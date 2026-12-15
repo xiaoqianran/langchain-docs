@@ -16,7 +16,7 @@
 
 > [!提示]
 >
-> 背景工程新手？请参阅[conceptual overview](/oss/javascript/concepts/context)了解不同类型的上下文以及何时使用它们。
+> 背景工程新手？请参阅 [conceptual overview](/oss/javascript/concepts/context) 了解不同类型的上下文以及何时使用它们。
 
 ## 上下文类型|上下文类型 |你控制什么 |范围 |
 | - | - | - |
@@ -201,7 +201,7 @@ const agent = await createDeepAgent({
 
 ### 技能
 
-技能提供**按需**能力。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
+技能提供**按需**功能。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -309,7 +309,7 @@ order status. Always filter by the provided status.`,
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/87c7fe2e-32d1-4fbd-8c81-a040d923ff8d/r)
+> [卡][View example trace](https://smith.langchain.com/public/233fff34-935d-4713-a1cc-73c5f27835e3/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!提示]
 >
@@ -707,7 +707,7 @@ const agent = createDeepAgent({
 **它是如何工作的：*** 主代理有一个`task`工具来委派工作
 * 子代理以自己的新上下文运行
 * 子代理自主执行直至完成
-* 子代理返回一份最终报告给主代理
+* 子代理向主代理返回一份最终报告
 * 主要代理的上下文保持干净
 
 **最佳实践：**
@@ -727,7 +727,7 @@ const agent = createDeepAgent({
    };
    ```
 
-   > [卡][View example trace](https://smith.langchain.com/public/36e07bad-8a27-4129-a085-ae93b6bf2a06/r)
+   > [卡][View example trace](https://smith.langchain.com/public/b41d8101-cd05-46ff-9fa5-1c7a6e1095d7/r)
    >
    > 为此示例打开公共 LangSmith 运行。
 
@@ -889,7 +889,7 @@ const agent = await createDeepAgent({
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/a68730ca-9cf4-4a75-889d-ecc8f125f508/r)
+> [卡][View example trace](https://smith.langchain.com/public/379c1130-1b93-43f2-9098-c839479f374d/r)
 >
 > 为此示例打开公共 LangSmith 运行。您不需要使用文件预先填充 `/memories/`。
 您提供后端配置、存储和系统提示指令，告诉代理“保存什么”和“在哪里”。

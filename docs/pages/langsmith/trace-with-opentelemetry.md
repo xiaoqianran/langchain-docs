@@ -88,13 +88,12 @@ If you're using LangChain or LangGraph, use the built-in integration to trace yo
 3. Create a LangChain agent with tracing. For example:
 
    ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-   import os
-   from langchain_openai import ChatOpenAI
    from langchain_core.prompts import ChatPromptTemplate
+   from langchain_openai import ChatOpenAI
 
    # Create a chain
    prompt = ChatPromptTemplate.from_template("Tell me a joke about {topic}")
-   model = ChatOpenAI()
+   model = ChatOpenAI(model="gpt-6.1-sol")
    chain = prompt | model
 
    # Run the chain
@@ -102,7 +101,7 @@ If you're using LangChain or LangGraph, use the built-in integration to trace yo
    print(result.content)
    ```
 
-4. View the traces in your LangSmith dashboard ([example](https://smith.langchain.com/public/a762af6c-b67d-4f22-90a0-728df16baeba/r)) once your agent runs.
+4. View the traces in your LangSmith dashboard once your agent runs.
 
 ## Trace a non-LangChain agent
 
@@ -534,8 +533,6 @@ if __name__ == "__main__":
 >
 > You do not need to set OTEL environment variables or exporters. `configure()` wires them for LangSmith automatically; instrumentors (like `GoogleADKInstrumentor`) create the spans.
 
-Here is an [example](https://smith.langchain.com/public/d6d47eeb-511e-4fda-ad17-2caa7bd7150b/r) of what the resulting trace looks like in LangSmith.
-
 ### Link OpenTelemetry spans to a LangSmith SDK trace
 
 Native OTLP `parentSpanId` can't reference an existing LangSmith run: an OTLP span ID is 8 bytes, while LangSmith run IDs are full UUIDs. To attach an OpenTelemetry span to a run created elsewhere (for example, a LangChain-SDK run), set the `langsmith.*` attributes with the parent's full UUIDs. They override the IDs derived from the native OTLP span, so the span nests under the existing run in the same trace.
@@ -702,8 +699,6 @@ async def main():
 if __name__ == "__main__":
     asyncio.run(main())
 ```
-
-Here is an [example](https://smith.langchain.com/public/9574f70a-b893-49fe-8c62-691bd114bf14/r) of what the resulting trace looks like in LangSmith.
 
 ## Advanced configuration
 

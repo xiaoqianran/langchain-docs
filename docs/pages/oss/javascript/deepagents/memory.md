@@ -691,7 +691,7 @@ Merge new facts, remove outdated information, and keep it concise.`,
 export { agent };
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/db22d957-78af-4309-a298-8b658f8f18a6/r)
+> [card] [View example trace](https://smith.langchain.com/public/9f68510c-6e11-4226-81a3-5119739f8113/r)
 >
 > Open a public LangSmith run for this example.
 

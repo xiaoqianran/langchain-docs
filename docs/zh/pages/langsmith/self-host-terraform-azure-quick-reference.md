@@ -21,7 +21,7 @@
 |代理服务器托管附加组件 |主机后端、侦听器、操作员。首先将 `default_node_pool_min_count` 提升到 5 | `make apply && make init-values && make deploy` |
 |舰队附加组件 |舰队工具服务器和触发器服务器，以及专用的 `langsmith_fleet` Postgres 数据库。需要 `enable_deployments` 和 `postgres_source = "external"` | `make apply && make init-values && make deploy` |
 |代理生成器附加组件 | Fleet 取代的传统路径：工具服务器和触发服务器 | `make init-values && make deploy` |
-|见解 + Polly 附加组件 |洞察分析，Polly 评估代理 | `make init-values && make deploy` ||史密斯数据库 | PostgreSQL 18 元存储、Blob 容器、工作负载身份。需要图表 0.17，`v0.17.*` 模块标签上的默认值 | `make apply && make init-values && make deploy` |
+|见解 + 引擎聊天插件 |洞察分析，[Engine chat](/langsmith/ask-engine) 代理 | `make init-values && make deploy` ||史密斯数据库 | PostgreSQL 18 元存储、Blob 容器、工作负载身份。需要图表 0.17，`v0.17.*` 模块标签上的默认值 | `make apply && make init-values && make deploy` |
 | LLM 网关插件 | Gateway pod，以及具有 PII 编辑功能的 Presidio 分析器。测试版 | `make init-values && make deploy` |
 |与 OIDC 的 SSO | OIDC 登录，禁用基本身份验证。首先将三个 `langsmith-oauth-*` 机密存储在 Key Vault 中 | `make k8s-secrets && make init-values && make deploy` |
 
@@ -101,7 +101,7 @@ enable_deployments   = true           # Agent Server hosting add-on (listener + 
 enable_fleet         = true           # Fleet add-on (requires enable_deployments and postgres_source = "external")
 enable_agent_builder = false          # legacy Agent Builder (requires enable_deployments); cannot be combined with enable_fleet
 enable_insights      = true           # Insights analytics add-on
-enable_polly         = true           # Polly AI eval add-on (needs enable_deployments)
+enable_polly         = true           # Engine chat (formerly LangSmith Chat and Polly; needs enable_deployments)
 enable_llm_gateway   = false          # LLM Gateway, in beta (chart 0.17)
 enable_gateway_pii_redaction = false  # Presidio PII redaction (requires enable_llm_gateway)
 enable_sso_oidc      = false          # OIDC SSO; enable only after logging in as the org admin with basic auth
@@ -222,9 +222,9 @@ make tf ARGS="state list"
 * `config.deployment.url` 必须包含 `https://`。如果没有它，操作员产生的代理就会陷入`DEPLOYING`。
 * 代理服务器托管附加组件需要`config.deployment.enabled: true`。仅设置不带 `enabled: true` 的 URL 会静默跳过 `listener` 和 `operator`。
 * 首次启用后加密密钥不得更改。旋转`insights_encryption_key`或`polly_encryption_key`会永久破坏现有的加密数据。
-* 首次启用 Polly 后滚动前端。 Polly 注册后出现`langsmith-polly-config` ConfigMap；较早启动的前端 Pod 不接收它。
+* 首次启用引擎聊天（`polly`）后重新启动前端。 `langsmith-polly-config` ConfigMap 在`polly` 注册后出现；较早启动的前端 Pod 不接收它。
 * `letsencrypt` (HTTP-01) 仅适用于 `nginx`、`istio`（自我管理）和 `envoy-gateway`。对于 `istio-addon` 或 `agic`，请将 `dns01` 与自定义域一起使用，将 `existing` 与您自己的证书一起使用，或将 `none` 用于仅 HTTP。
-* 在第一次应用之前设置`aks_private_cluster_enabled`、`aks_private_dns_zone_id`和`aks_control_plane_identity`。 Plan 拒绝对现有集群上的任何一个进行更改。* `v0.17.*`模块标签仅部署图表0.17行，`v0.16.*`标签仅部署0.16。在 `v0.16.*` 标签上，`enable_smithdb = true` 需要 0.17 行，因此使用它设置 `langsmith_helm_chart_version = "~0.17.0"`。运行图表 0.17 的部署无法返回到 0.16。
+* 在第一次应用之前设置`aks_private_cluster_enabled`、`aks_private_dns_zone_id`和`aks_control_plane_identity`。 Plan 拒绝对现有集群上的任何一个进行更改。* `v0.17.*`模块标签仅部署图表0.17行，`v0.16.*`标签仅部署0.16行。在 `v0.16.*` 标签上，`enable_smithdb = true` 需要 0.17 行，因此用它设置 `langsmith_helm_chart_version = "~0.17.0"`。运行图表 0.17 的部署无法返回到 0.16。
 * 仅在您以组织管理员身份使用基本身份验证登录后才启用 `enable_sso_oidc`。该标志禁用基本身份验证。
 * Key Vault 销毁后进入 90 天软删除。使用`keyvault_purge_protection = false`，运行`az keyvault purge`立即收回名称。
 

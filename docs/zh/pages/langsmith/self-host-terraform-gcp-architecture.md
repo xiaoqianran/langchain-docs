@@ -6,14 +6,14 @@
 
 GKE 上自托管的 LangSmith 的平台层、服务、工作负载身份、网络和模块依赖项。
 
-了解 [GCP Terraform modules](https://github.com/langchain-ai/terraform/tree/main/modules/gcp) 的配置以及各个部分如何组合在一起，以便您可以在运行 `make apply` 之前调整、保护和自定义 LangSmith 部署。
+了解 [GCP Terraform modules](https://github.com/langchain-ai/terraform/tree/main/modules/gcp) 的配置以及各部分如何组合在一起，以便您可以在运行 `make apply` 之前调整、保护和自定义您的 LangSmith 部署。
 
 在规划部署或对现有部署进行故障排除时，请使用此页面作为参考。它涵盖：
 
 * 平台层和部署层（轻型与生产）。
 * 模块描述和依赖关系。
 * 网络、工作负载身份和流量。
-* 附加组件：代理服务器托管、Fleet、Insights、Polly、SmithDB 和 Sandboxes。
+* 附加组件：代理服务器托管、Fleet、Insights、[Engine chat](/langsmith/ask-engine)、SmithDB 和沙箱。
 * GCP 托管服务和 Secret Manager 集成。
 
 如果您准备好安装，请从[deployment walkthrough](/langsmith/self-host-terraform-gcp-deploy)开始。
@@ -28,13 +28,13 @@ GCP 上的LangSmith 最多可分为五个阶段进行部署。每个阶段都会
 | 2 | LangSmith底座|前端、后端、平台后端、队列、ace 后端、clickhouse、游乐场 |
 | 3 |代理服务器托管 |主机后端、侦听器、操作员 + 每个部署的 pod |
 | 4 |舰队|独立舰队 API 服务器、独立舰队队列、舰队工具服务器、舰队触发服务器 |
-| 5 |见解+波莉|见解分析（ClickHouse 支持）、Polly 评估代理 |
+| 5 |见解+引擎聊天|见解分析（ClickHouse 支持）、引擎聊天代理 (`standalone-polly`) |
 
 SmithDB (`enable_smithdb`) 和沙箱 (`enable_sandboxes`) 是这些阶段之外的可选附加组件。每个都将自己的节点池和托管服务添加到同一集群和命名空间。
 
 > [!注意]
 >
-> 舰队是以前称为 Agent Builder 的功能的当前形式。使用`enable_fleet`启用它。与已弃用的 `enable_agent_builder` 路径不同，它不需要代理服务器托管层。这两个标志是互斥的并且共享相同的加密密钥。请参阅部署指南中的[Enable add-ons](/langsmith/self-host-terraform-gcp-deploy#enable-add-ons)。
+> Fleet 是以前称为 Agent Builder 的功能的当前形式。使用`enable_fleet`启用它。与已弃用的 `enable_agent_builder` 路径不同，它不需要代理服务器托管层。这两个标志是互斥的并且共享相同的加密密钥。请参阅部署指南中的[Enable add-ons](/langsmith/self-host-terraform-gcp-deploy#enable-add-ons)。
 
 ## 模块说明|模块|路径|目的|
 | - | - | - |
@@ -74,7 +74,7 @@ GKE Cluster
 GCS Bucket (trace payloads, always external)
 ```
 
-设置在`terraform.tfvars`：
+设置于`terraform.tfvars`：
 
 ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 postgres_source   = "in-cluster"
@@ -134,7 +134,7 @@ GCS Bucket (Workload Identity, no static keys)
 | - | - | - |
 | `langsmith-host-backend` | LangGraph 控制平面 API。管理部署生命周期，提供部署元数据。 |是（GCS）|
 | `langsmith-listener` |监视主机后端的状态更改，创建和更新 `LangGraphPlatform` CRD。 |是（GCS）|
-| `langsmith-operator` | Kubernetes 运营商。协调 `LangGraphPlatform` CRD，创建和删除部署和服务。 |用于部署和服务的 RBAC |在 UI 中创建的每个 LangGraph 部署都会在 `langsmith` 命名空间中生成一个 Kubernetes 部署，其中 pod 作为 `langsmith-ksa` ServiceAccount 运行。该 ServiceAccount 必须携带 `iam.gke.io/gcp-service-account` 注释，`deploy.sh` 幂等地应用。
+| `langsmith-operator` | Kubernetes 运营商。协调 `LangGraphPlatform` CRD，创建和删除部署和服务。 |用于部署和服务的 RBAC |在 UI 中创建的每个 LangGraph 部署都会在 `langsmith` 命名空间中生成一个 Kubernetes 部署，其中 pod 作为 `langsmith-ksa` ServiceAccount 运行。该 ServiceAccount 必须携带 `iam.gke.io/gcp-service-account` 注释，`deploy.sh` 以幂等方式应用。
 
 ## GCP 托管服务
 
@@ -147,7 +147,7 @@ GCS Bucket (Workload Identity, no static keys)
 * 保存组织、用户、项目、API 密钥、设置。
 * Terraform 将连接 URL 直接写入 `langsmith-postgres-credentials` Kubernetes Secret。
 
-### 内存存储Redis
+### 内存存储 Redis
 
 * 默认 5 GB、STANDARD_HA 层、私有 IP、端口 6379。
 * 跟踪摄取队列、发布/订阅、短期缓存。
@@ -169,7 +169,7 @@ GCS Bucket (Workload Identity, no static keys)
 ## 集群基础设施|服务 |命名空间 |安装者 |需要 |
 | - | - | - | - |
 |特使网关 | `envoy-gateway-system` | `ingress`模块（`install_ingress = true`，默认）|所有入口 |
-|科达| `keda` | `k8s-bootstrap` 模块时 `enable_langsmith_deployment = true` |代理服务器托管附加组件及更高版本 |
+|科达| `keda` | `k8s-bootstrap`模块时`enable_langsmith_deployment = true` |代理服务器托管附加组件及更高版本 |
 |证书经理 | `cert-manager` |当 `tls_certificate_source = "letsencrypt"` 或 `install_cert_manager = true` 时，`k8s-bootstrap` 模块 |让我们加密 TLS |
 
 > [!注意]
@@ -189,14 +189,14 @@ GKE pod
 ```|组件|注释|权限|
 | - | - | - |
 | `langsmith-backend` | `iam.gke.io/gcp-service-account: <gsa>` | LangSmith 铲斗上的 GCS `storage.objectAdmin` |
-| `langsmith-platform-backend` |相同 | GCS `storage.objectAdmin` |
+| `langsmith-platform-backend` |相同| GCS `storage.objectAdmin` |
 | `langsmith-queue` |相同 | GCS `storage.objectAdmin` |
-| `langsmith-ingest-queue` |相同 | GCS `storage.objectAdmin` |
-| `langsmith-host-backend` |相同 | GCS `storage.objectAdmin` |
+| `langsmith-ingest-queue` |相同| GCS `storage.objectAdmin` |
+| `langsmith-host-backend` |相同| GCS `storage.objectAdmin` |
 | `langsmith-listener` |相同 | GCS `storage.objectAdmin` |
-| `langsmith-ksa`（操作员舱）|相同 | GCS `storage.objectAdmin` |
+| `langsmith-ksa`（操作员吊舱）|相同| GCS `storage.objectAdmin` |
 | `langsmith-sandbox-host`（juicefs 格式作业）|相同 | GCS `storage.objectAdmin` |
-| `juicefs-csi-node-sa` |相同 | GCS `storage.objectAdmin`。图表所使用的0.16 JuiceFS CSI驱动程序； Terraform 保留绑定，以便旧的挂载点可以读取存储桶，直到升级删除驱动程序。 |
+| `juicefs-csi-node-sa` |相同| GCS `storage.objectAdmin`。图表所使用的0.16 JuiceFS CSI驱动程序； Terraform 保留绑定，以便旧的挂载点可以读取存储桶，直到升级删除驱动程序。 |
 
 sandbox-host 在主机网络上运行，GKE 不提供 Workload Identity。它作为沙箱节点服务帐户读取和写入 JuiceFS 数据，Terraform 授予该帐户仅限于存储桶的 JuiceFS 前缀的`storage.objectAdmin`。
 
@@ -236,12 +236,12 @@ Internal traffic (private IPs, never leaving VPC):
 
 ## 组件到存储的映射
 
-|组件| PostgreSQL | Redis |点击屋 |地面站 |
+|组件| PostgreSQL | Redis |点击屋|地面站 |
 | - | - | - | - | - |
-| `backend` |组织配置，运行元数据 |摄取队列 | — |跟踪对象|
+| `backend` |组织配置，运行元数据 |摄取队列 | — |跟踪对象 |
 | `platform-backend` | — | — | — | Blob 路由 |
 | `queue` | — |流行音乐职位| — |写入跟踪 blob |
-| `clickhouse` | — | — |跟踪搜索索引| — |
+| `clickhouse` | — | — |跟踪搜索索引 | — |
 | `host-backend` |部署生命周期状态 | — | — | — |
 
 ## 秘密管理器集成
@@ -267,7 +267,7 @@ google_project_service (APIs enabled)
               ├── module.smithdb_nodes   (count = enable_smithdb, not Autopilot, not minimal)
               └── time_sleep.wait_for_cluster
                     └── module.k8s_bootstrap   (also waits on module.cloudsql and module.iam)
-                          ├── Fleet, Polly, Insights, and SmithDB secrets (when enabled)
+                          ├── Fleet, Engine chat (polly), Insights, and SmithDB secrets (when enabled)
                           └── module.ingress   (count = install_ingress)
 
 module.storage

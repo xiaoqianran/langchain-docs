@@ -48,7 +48,7 @@ In LangSmith, a trajectory is a projection over the traces in a thread. It conta
 | Contains | Every run, with full inputs and outputs | Every run in every linked trace | Every message in every linked trace, deduplicated |
 | Reach for it when | You are debugging why one operation failed or ran slow | You are inspecting how the agent behaved across turns, with timing and nesting intact | You are reading what was exchanged in the session, without the execution detail |
 
-Use **[Chat](/langsmith/chat)** to analyze traces, runs, and threads. Chat helps you understand agent performance, debug issues, and gain insights from conversation threads without manually digging through data.
+Ask [Engine](/langsmith/ask-engine) to analyze traces, runs, and threads. Engine helps you understand agent performance, debug issues, and gain insights from conversation threads without manually digging through data.
 
 ### Trace containers
 

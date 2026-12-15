@@ -23,7 +23,7 @@ These models perform well on the [Deep Agents eval suite](https://github.com/lan
 | [Anthropic](/oss/javascript/integrations/providers/anthropic) | `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6` |
 | Open-weight | `GLM-5.2`, `Kimi-K2.7 Code`, `MiniMax-M3` |
 
-Open-weight models are available through providers like [OpenRouter](/oss/javascript/integrations/chat/openrouter) and [Ollama](/oss/javascript/integrations/chat/ollama).
+Open-weight models are available through providers like [OpenRouter](/oss/javascript/integrations/chat/openrouter), [Ollama](/oss/javascript/integrations/chat/ollama), and [Vercel AI Gateway](/oss/javascript/integrations/chat/vercel-ai-gateway).
 
 ### Model evaluations
 
@@ -203,7 +203,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/9289ce6f-f364-43e0-b70d-4fb2a90bda4b/r)
+> [card] [View example trace](https://smith.langchain.com/public/6378987e-d28a-4897-b2e6-0650504cfe79/r)
 >
 > Open a public LangSmith run for this example.
 

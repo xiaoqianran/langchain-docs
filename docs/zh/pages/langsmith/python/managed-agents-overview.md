@@ -14,7 +14,7 @@ LangSmith 托管代理是在 LangSmith 上构建和部署生产代理的最简�
 
 选择您的构建方式：
 
-* **[Studio](/langsmith/build-an-agent)**（默认）：在 UI 中描述代理。 [LangSmith Chat](/langsmith/chat) 起草其配置。您可以在没有本地项目的情况下查看每个步骤、保存并进行测试。
+* **[Studio](/langsmith/build-an-agent)**（默认）：在 UI 中描述代理。 [Engine](/langsmith/ask-engine) 起草其配置。您可以在没有本地项目的情况下查看每个步骤、保存并进行测试。
 * **[Code](/langsmith/python/managed-agents-quickstart)**：将代理定义为文件项目并使用[⟦T6⟧ CLI](/langsmith/python/managed-agents-cli)进行部署。当您需要自定义工具、中间件或其他仅在代码中可用的功能时，请使用此功能。
 
 任一路径都会产生常规的[agent](/langsmith/agent-registry#agent)。它的跟踪、仪表板和评估器的行为相同。 LangSmith 提供以下所有内容：* **Deep Agents 工具**：代理循环，用于规划、调用工具、管理文件系统以及委托给子代理。参见[Deep Agents](/oss/python/deepagents/overview)。
@@ -153,7 +153,7 @@ LangSmith 托管代理是在 LangSmith 上构建和部署生产代理的最简�
 | [Schedules](/langsmith/python/managed-agents-schedules) | `schedules/` |定期运行代理的托管 cron 计划。 |
 | [Evals](/langsmith/python/managed-agents-evals) | `evals/` |港口测试代理的任务。 |
 
-完整布局请参见[Project structure](/langsmith/python/managed-agents-project-structure)。指令、技能和可选的持久存储器存储在[Context Hub](/langsmith/python/managed-agents-context-hub)中。
+完整布局请参见[Project structure](/langsmith/python/managed-agents-project-structure)。指令、技能和可选的耐用存储器存储在[Context Hub](/langsmith/python/managed-agents-context-hub)中。
 
 ## 与Deep Agents的关系
 
@@ -170,7 +170,7 @@ LangSmith 托管代理运行开源 [Deep Agents](/oss/python/deepagents/overview
 
 > [卡][Get started with Studio](/langsmith/build-an-agent)
 >
-> 在 Studio 中描述代理并让 LangSmith Chat 起草其配置。
+> 在 Studio 中描述代理并让 Engine 起草其配置。
 
 > [卡][Get started locally](/langsmith/python/managed-agents-quickstart)
 >
@@ -182,13 +182,13 @@ LangSmith 托管代理运行开源 [Deep Agents](/oss/python/deepagents/overview
 
 > [卡][Design agent template](/langsmith/python/managed-agents-design-agent)
 >
-> 将 LangChain 的开源设计代理部署到 Slack。> [卡][Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)
+> 将LangChain的开源设计代理部署到Slack。> [卡][Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)
 >
 > 部署开源持久代理：内存支持的目标、Slack 监视、夜间梦想和后台子代理。
 
 > [卡][Evals](/langsmith/python/managed-agents-evals)
 >
-> 使用编码代理和 langchain 评估工程技能开发 Harbor 评估。
+> 使用编码代理和 langchain-eval-engineering 技能开发 Harbor 评估。
 
 > [卡][Agent Server](/langsmith/agent-server)
 >

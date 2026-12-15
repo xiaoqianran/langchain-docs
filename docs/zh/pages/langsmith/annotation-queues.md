@@ -26,9 +26,9 @@ LangSmith支持两种队列样式：
 |能力|运行项目 |主题项目 |
 | - | - | - |
 |评分标准反馈 |是的 |是的 |
-|审稿人笔记 |是的 |没有 |
+|审稿人笔记|是的 |没有 |
 |断言|仅限引擎建议的运行 |没有 |
-|添加到数据集 |是的 |是的 |
+|添加到数据集|是的 |是的 |
 |默认数据集 |是的 |没有 |
 |自动化规则 |是的 |是的 |
 
@@ -75,12 +75,12 @@ LangSmith支持两种队列样式：
 
 > [!注意]
 >
-> 默认视图和 **经典跟踪视图** 设置在 LangSmith 云和自托管 LangSmith v0.18 或更高版本上可用。早期的自托管版本对每个队列都使用经典布局。
+> 默认视图和 **经典跟踪视图** 设置可在 LangSmith 云和自托管 LangSmith v0.18 或更高版本上使用。早期的自托管版本对每个队列都使用经典布局。
 
 每个队列使用两种布局之一：* **默认视图**：在跑步的[trajectory](/langsmith/view-traces#trajectory-view)中打开跑步项目，滚动到正在评分的回合。审阅者按照跟踪中出现的方式阅读对话，而不是原始输入和输出。该视图是只读的。参考输出和附件移至运行的 [**Details**](/langsmith/view-traces#details-view) 面板。有关完整审核流程，请参阅[Review a single-run queue](#review-a-single-run-queue)。
 * **经典跟踪视图**：默认关闭。启用后，运行项目将以经典布局打开，审阅者可以在其中编辑运行的输入、输出和消息。启用它还会显示这些设置：
 
-  * 一个选择器，可隐藏运行输入和输出中选定的 JSON 路径。从示例运行构建的复选框中选择字段，或输入路径。保存队列后将出现选择器。
+  * 一个选择器，可隐藏运行输入和输出中选定的 JSON 路径。从样本运行构建的复选框中选择字段，或输入路径。保存队列后将出现选择器。
   * **显示反馈**：显示正在运行的反馈。
   * **显示元数据**：显示运行的元数据。
 
@@ -131,20 +131,20 @@ LangSmith支持两种队列样式：
 2. 选择源队列。预览会列出每个项目的键、类型、要求和条件。
 3. 单击“**复制 *N* 个项目**”，其中 *N* 是要复制的项目数。
 
-每个复制的项目都保留其说明、类别描述、要求、条件、正则表达式验证器和反馈标签。复制链接现有标签而不是创建新标签。源队列不会改变。大多数标题都完整复制。如果源评分标准包含 LangSmith 无法复制的项目（例如在较旧的评分标准或通过 API 创建的评分标准中），预览会使这些项目变暗，并在 **条件** 列中显示原因：
+每个复制的项目都保留其说明、类别描述、要求、条件、正则表达式验证器和反馈标签。复制链接现有标签而不是创建新标签。源队列不会改变。大多数标题都完整复制。如果源评分标准包含 LangSmith 无法复制的项目，例如在较旧的评分标准或通过 API 创建的评分标准中，预览会使这些项目变暗，并在 **条件** 列中显示原因：
 
-* **Duplicate key**: Another item in the source rubric has the same key, ignoring case and spacing.
-* **No feedback tag**: The item has no feedback tag.
+* **重复键**：源标题中的另一个项目具有相同的键，忽略大小写和间距。
+* **无反馈标签**：该项目没有反馈标签。
 * **断言项**：该项是一个断言。
-* **Reserved for notes**: The item uses the `note` key, which is reserved for reviewer notes.
+* **保留用于注释**：该项目使用 `note` 键，该键保留用于审阅者注释。
 
-If a copied item has a condition on an item that was not copied, LangSmith drops that condition and lists it in the preview. An item left with no conditions becomes optional.
+如果复制的项目对未复制的项目有条件，LangSmith 会删除该条件并将其列在预览中。没有任何条件的项目将成为可选项目。
 
 ### 向标题项目添加条件
 
-Conditions show or require a rubric item based on answers to earlier items, so reviewers see follow-up questions only when they apply. For example, show a `failure_reason` item only when a reviewer marks `correctness` as failing.条件可用于单次运行队列。
+条件显示或要求基于先前项目的答案的标题项目，因此审阅者仅在申请时才能看到后续问题。例如，仅当审阅者将 `correctness` 标记为失败时才显示 `failure_reason` 项目。条件可用于单次运行队列。
 
-A condition can reference only items above it in the rubric.第一个标题不能有条件。
+条件只能引用标题中位于其上方的项目。第一个标题不能有条件。
 
 添加条件：
 
@@ -208,7 +208,7 @@ A condition can reference only items above it in the rubric.第一个标题不�
 >
 > 您可以在单个操作中最多将 **100** 个运行或线程添加到注释队列。要排队更多，请以 100 或更少的批次重复添加流程。手动将运行或线程添加到队列中不会更改跟踪保留。每个跟踪都会保留为其项目配置的保留，除非另一个操作将其扩展。
 
-自动化规则的工作方式有所不同：**扩展数据保留**切换是[on by default](/langsmith/rules#configure-retention-for-rule-actions)，用于**添加到注释队列**操作。运行规则升级包含每个匹配运行的整个跟踪，线程规则升级匹配线程中的每个跟踪。如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，规则仍将项目添加到队列中而不升级跟踪。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+自动化规则的工作方式有所不同：**扩展数据保留**切换是[on by default](/langsmith/rules#configure-retention-for-rule-actions)，用于**添加到注释队列**操作。运行规则升级包含每个匹配运行的整个跟踪，线程规则升级匹配线程中的每个跟踪。如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，规则仍将项目添加到队列中，而不升级跟踪。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 ### 查看单次运行队列
 
@@ -227,11 +227,11 @@ A condition can reference only items above it in the rubric.第一个标题不�
 
    当您填写标题项目时：* 对于 [multi-select](/langsmith/set-up-feedback-criteria#allow-multiple-selections) 商品，请选择每个适用的类别。清除选择会删除该反馈。
    * 对于超过 10 个类别的项目，请在搜索框中键入以查找类别。
-   * 当您回答前面的项目时，带有 [conditions](#add-conditions-to-rubric-items) 的项目会出现或成为必填项。如果对先前答案的更改隐藏了某个项目，LangSmith 会删除您对该项目的答案。
+   * 当您回答之前的项目时，带有 [conditions](#add-conditions-to-rubric-items) 的项目会出现或成为必填项目。如果对先前答案的更改隐藏了某个项目，LangSmith 会删除您对该项目的答案。
    * 已回答的项目显示复选标记。必填项目显示红色星号。
    * 要完成该项目，请单击 **下一步（标记为已完成）**。在**需要审核**中的最后一项上，按钮显示**完成**。如果您在填写显示的每个必填项目之前单击它，LangSmith 会列出仍然缺少的项目。
 
-   要从所有工作区成员的队列中删除当前项目，请单击 **从队列中删除**（左侧面板中项目上的图标，或 <kbd>⌘ ⌫</kbd>），然后确认。当其他审阅者已完全保留项目时，您无法删除该项目。
+   要从所有工作区成员的队列中删除当前项目，请单击 **从队列中删除**（左侧面板中项目上的图标，或 <kbd>⌘ ⌫</kbd>），然后确认。当其他审阅者完全保留某个项目时，您无法删除该项目。
 
    > [!注意]
    >
@@ -243,7 +243,7 @@ A condition can reference only items above it in the rubric.第一个标题不�
 
 ### 自定义审阅窗格
 
-自定义视图将中间窗格中的默认跟踪视图替换为您向 LangSmith 聊天描述的显示，例如没有工具调用的聊天记录。一个视图可以服务多个队列。有关更多信息，请参阅[Build custom views for annotation queues](/langsmith/annotation-queue-custom-views)。
+自定义视图将中间窗格中的默认跟踪视图替换为您向 [Engine](/langsmith/ask-engine) 描述的显示，例如没有工具调用的聊天记录。一个视图可以服务多个队列。欲了解更多信息，请参阅[Build custom views for annotation queues](/langsmith/annotation-queue-custom-views)。
 
 ## 成对注释队列
 
@@ -251,7 +251,7 @@ A condition can reference only items above it in the rubric.第一个标题不�
 
 ### 创建一个成对队列
 
-1. 转到**数据集和实验**，打开数据集，然后选择**要比较的**两个实验**。2. 单击**注释**。在弹出窗口中，选择 **添加到成对注释队列**。 （在恰好选择了两个实验之前，该按钮将被禁用。）
+1. 转至 **数据集和实验**，打开数据集，然后选择您想要比较的**两个实验**。2. 单击**注释**。在弹出窗口中，选择 **添加到成对注释队列**。 （在恰好选择了两个实验之前，该按钮将被禁用。）
 
    ![Popover showing the "Add to Pairwise Annotation Queue" card highlighted after two experiments are selected.](https://mintcdn.com/langchain-5e9cc07a/jimZt8pd1vc7LfPM/langsmith/images/pairwise-annotation-queue-popup.png?fit=max\&auto=format\&n=jimZt8pd1vc7LfPM\&q=85\&s=ef08b7166abce2d890ba4b9be8cae927)
 
@@ -264,7 +264,7 @@ A condition can reference only items above it in the rubric.第一个标题不�
 
 5. 提交表单以创建队列。 LangSmith 立即将两个实验的运行配对并填充队列。
 
-默认情况下，创建或填充成对注释队列不会更改跟踪保留。运行会保留添加到队列之前的[retention tier](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+默认情况下，创建或填充成对注释队列不会更改跟踪保留。运行会保留添加到队列之前的 [retention tier](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 PAQ 的主要区别：* **实验**：您必须预先提供两个实验会话。 LangSmith 自动按时间顺序配对它们的运行，并在创建过程中填充队列。
 * **Rubric**：成对的Rubric 项目仅需要反馈键和（可选）描述。注释者决定运行 A、运行 B 或两者对于每个标题项是否更好。

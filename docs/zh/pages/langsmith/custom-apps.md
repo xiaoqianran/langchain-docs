@@ -4,7 +4,7 @@
 
 # 自定义应用程序
 
-通过与 LangSmith Chat 聊天或在本地使用 LangSmith CLI 构建在 LangSmith 内运行并调用 LangSmith API 的自定义 UI。
+通过在浏览器中询问引擎或在本地使用 LangSmith CLI 来构建在 LangSmith 内运行并调用 LangSmith API 的自定义 UI。
 
 > [!注意]
 >
@@ -16,36 +16,36 @@
 
 应用程序在沙箱中运行，没有自己的网络访问权限。主机将其 LangSmith API 请求与查看者的凭据一起转发，因此每个人只能看到其 [permissions](/langsmith/organization-workspace-operations) 允许的数据。主机不转发任何其他内容，并且它会阻止 API 密钥、成员、用户、身份、角色、权限、SCIM 和服务帐户的端点。
 
-## 配置自托管聊天
+## 在自托管 LangSmith 上配置与 Engine 的聊天
 
 > [!警告]
 >
-> 在自托管部署中，使用聊天功能构建和编辑应用程序需要 [sandbox service URLs](/langsmith/enable-self-hosted-sandboxes#optional-enable-service-urls)。仅启用沙箱是不够的。> [!注意]
+> 在自托管部署中，使用 Engine 构建和编辑应用程序需要 [sandbox service URLs](/langsmith/enable-self-hosted-sandboxes#optional-enable-service-urls)。仅启用沙箱是不够的。> [!注意]
 >
-> 从 Helm Chart 版本 0.17.3（适用于 v0.17）和 0.18.0-rc.13（适用于 v0.18 预览）开始，可以使用聊天功能构建和编辑应用程序。
+> 要使用 Engine 构建和编辑应用程序，请对 v0.17 使用 Helm Chart 0.17.3 或更高版本，对 v0.18 预览版使用 0.18.0-rc.13 或更高版本。
 
 ## 构建一个应用程序
 
-通过浏览器中的[chatting with LangSmith Chat](#build-with-chat)或[locally with the CLI](#build-locally-with-the-cli)和您自己的编码代理构建应用程序。两条路径都会生成相同的应用程序并存储相同的源代码，因此任何一个都可以[edit](#edit-an-app)另一个构建的内容。
+通过浏览器中的[asking Engine](#build-with-chat)或[locally with the CLI](#build-locally-with-the-cli)和您自己的编码代理构建应用程序。两条路径都会生成相同的应用程序并存储相同的源代码，因此任何一个都可以[edit](#edit-an-app)另一个构建的内容。
 
-### 通过聊天进行构建
+### 使用引擎构建
 
 在浏览器中构建有两个要求：
 
 * **沙箱**：每个会话都在 [sandbox](/langsmith/sandboxes) 中运行。在自托管部署中，首先完成[self-hosted chat setup](#configure-self-hosted-chat)。
 * **权限**：`custom-apps:create`、`custom-apps:update`、`custom-apps:delete` 和 `custom-apps:download` 权限，加上 [sandbox permissions](#permissions)。
 
-如果没有两者，**App** 操作将打开 CLI 指令。 Chat 还需要[model API key set for the workspace](/langsmith/chat#get-started) 才能发送消息。
+如果没有两者，**App** 操作将打开 CLI 指令。引擎还需要一个可用的模型才能发送消息。当为您的组织启用时，使用LangChain提供的推理，或[configured model provider](/langsmith/ask-engine#get-started)。
 
-要构建带有聊天功能的应用程序：
+要通过询问引擎来构建应用程序：
 
 **1.启动一个新应用程序**
 
-转到 **自定义应用程序** 并选择 **应用程序** 以打开聊天。在还没有应用程序的工作区中，页面直接打开聊天。
+转到 **自定义应用程序** 并选择 **应用程序** 开始与引擎聊天。如果您的工作区还没有应用程序，聊天会自动打开。
 
-**2.描述您想要构建的内容**在 Composer 中输入应用程序应执行的操作，然后从 Composer 的模型菜单中选择要构建的模型。作曲家在其背后的沙箱仍在启动时接受提示。当聊天开始写入文件时，LangSmith 保存草稿并打开聊天旁边的 **预览** 和 **代码** 选项卡。
+**2.描述您想要构建的内容**在 Composer 中输入应用程序应执行的操作，然后从 Composer 的模型菜单中选择要构建的模型。作曲家在其背后的沙箱仍在启动时接受提示。当引擎开始写入文件时，LangSmith保存草稿并打开对话旁边的**预览**和**代码**选项卡。
 
-**3.查看 Chat 构建的内容**
+**3.查看引擎构建的内容**
 
 **预览**选项卡呈现您的更改的实时构建。 **代码** 选项卡包含文件树、源代码以及会话中的更改。标头中的徽章对已更改的文件进行计数。
 
@@ -53,7 +53,7 @@
 
 选择**部署**。第一次部署要求输入名称、构建应用程序并将其发布到工作区。
 
-如果您在首次部署之前离开页面，LangSmith 会丢弃该应用程序。一旦 Chat 开始编辑，LangSmith 会在丢弃之前询问。
+如果您在首次部署之前离开该页面，LangSmith 会丢弃该应用程序。一旦引擎开始编辑，LangSmith 在丢弃它之前会询问。
 
 ### 使用 CLI 本地构建
 
@@ -102,20 +102,20 @@ langsmith apps push
 
 将其中之一传递给`langsmith apps init --template`：|模板|它的脚手架是什么？
 | - | - |
-| `annotation-queue` |队列审核 UI：运行和线程项目、特定于类型的查看器和反馈规则。 |
+| `annotation-queue` |队列审查 UI：运行和线程项目、特定于类型的查看器和反馈规则。 |
 | `annotation-queue-grid` |与可编辑电子表格相同的审核工作流程。 |
 | `experiment-comparison` |评估实验与基线的并排比较。 |
 | `coding-agent-dashboard` |编码代理运行的图表：随时间变化的使用情况、成本、错误和活动。 |
 
 ## 编辑应用程序
 
-通过聊天在浏览器中编辑应用程序，或提取其源代码并在本地进行编辑。
+通过询问引擎在浏览器中编辑应用程序，或提取其源代码并在本地进行编辑。
 
-### 通过聊天编辑
+### 使用引擎编辑
 
-从 **自定义应用程序** 打开应用程序并选择 **编辑**。已发布的应用程序被编辑工作区取代：左侧聊天，右侧相同的**预览**和**代码**选项卡。
+从 **自定义应用程序** 打开应用程序并选择 **编辑**。编辑工作区在左侧显示您与引擎的对话，在右侧显示相同的**预览**和**代码**选项卡。
 
-在聊天中请求更改，或直接在 **Code** 中编辑文件并使用 `Cmd+S`（在 Windows 和 Linux 上为`Ctrl+S`）保存。无论哪种方式，预览都会重建，并且标题中的徽章会更新其已更改文件的计数。
+请求引擎进行更改，或直接在**代码**中编辑文件并使用`Cmd+S`（在Windows和Linux上为`Ctrl+S`）保存。无论哪种方式，预览都会重建，并且标题中的徽章会更新其已更改文件的计数。
 
 两个操作结束会话：
 

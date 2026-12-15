@@ -95,7 +95,10 @@ Use the fetch_url tool to read the selected documentation URLs, then answer the 
 
 **4. Pass the skills path when creating your agent**
 
-Pass the path to your top-level skills directory in the `skills` argument when creating your agent:
+Pass skill source paths in the `skills` argument when creating your agent. Each path can be either:
+
+* A directory of skills (for example `/skills/`), where each subdirectory contains a `SKILL.md`
+* A single skill directory (for example `/skills/langgraph-docs/`), where that directory itself contains a `SKILL.md`
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, FilesystemBackend } from "deepagents";
@@ -110,8 +113,6 @@ const agent = await createDeepAgent({
 ```
 
 This example uses `FilesystemBackend` to load skills from disk. For other storage options, including loading skills from remote sources, see [Backends and remote skill loading](#backends-and-remote-skill-loading).
-
-Each source path can point at a directory that contains skill directories, or directly at a skill directory with `SKILL.md`.
 
 **skills** `list[str]`
 
@@ -142,7 +143,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2144b534-cb85-4109-aa1e-52358bdfb095/r)
+> [card] [View example trace](https://smith.langchain.com/public/670e39b8-bd6a-4b01-ab02-a0c2f4a19b00/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -475,7 +476,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/3e72a7c9-d3be-4537-a210-3b4d5ec80ffb/r)
+> [card] [View example trace](https://smith.langchain.com/public/c1dd7857-3675-4aa9-8476-84e80d7567ec/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -576,7 +577,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/aa8d270b-82e6-4da6-8823-d963015b2ddd/r)
+> > [card] [View example trace](https://smith.langchain.com/public/857b4962-20ca-49e7-b3e5-5aa4125cec88/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -622,7 +623,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/37e1c3ec-4fb6-481d-a758-253b6d44fc8f/r)
+> > [card] [View example trace](https://smith.langchain.com/public/b6031a3c-e794-483b-a87d-547fc0093879/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -667,7 +668,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/3d6cdf6b-cbce-4862-84f9-6c89a8b18960/r)
+> > [card] [View example trace](https://smith.langchain.com/public/8de146e6-9119-4b68-a396-6ee20d3786ce/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -2227,7 +2228,7 @@ main().catch((err) => {
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/64017c55-a795-4794-967f-81f121028962/r)
+> [card] [View example trace](https://smith.langchain.com/public/134f906e-6c5a-49bf-8790-9814b3abb065/r)
 >
 > Open a public LangSmith run for this example.
 

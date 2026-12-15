@@ -1,14 +1,16 @@
-<!-- langchain-docs: Configure Insights and Chat on self-hosted LangSmith | https://docs.langchain.com/langsmith/self-host-insights-chat -->
+<!-- langchain-docs: Configure Insights and Engine chat on self-hosted LangSmith | https://docs.langchain.com/langsmith/self-host-insights-chat -->
 
-# Configure Insights and Chat on self-hosted LangSmith
+# Configure Insights and Engine chat on self-hosted LangSmith
 
-Configure encryption keys and model access for Insights and Chat on self-hosted LangSmith, disable either feature, or upgrade a legacy configuration.
+Configure encryption keys and model access for Insights and Engine chat on self-hosted LangSmith, disable either feature, or upgrade a legacy configuration.
 
-[Insights](/langsmith/insights) analyzes traces, and [Chat](/langsmith/chat) (formerly Polly) helps you work with LangSmith data. Both are part of the base installation and are enabled by default in Helm chart version 0.15.1 or later. They do not require any [additional features](/langsmith/self-host-additional-features), such as Sandboxes, Fleet, or Agent Server hosting.
+[Insights](/langsmith/insights) analyzes traces. To [ask Engine questions about your LangSmith data](/langsmith/ask-engine), select **Chat**. Earlier versions called this feature LangSmith Chat or Polly.
+
+Helm chart version 0.15.1 or later enables Insights and Engine chat by default as part of the base installation. They do not require any [additional features](/langsmith/self-host-additional-features), such as Sandboxes, Fleet, or Agent Server hosting.
 
 > [!NOTE]
 >
-> For charts before 0.15.1, Insights and Chat are not enabled by default. Use the configuration supported by your pinned chart, or upgrade before following this guide.
+> For charts before 0.15.1, Insights and Engine chat are not enabled by default. Use the configuration supported by your pinned chart, or upgrade before following this guide.
 
 Each feature requires its own Fernet encryption key and model access. If you followed the [Kubernetes installation guide](/langsmith/kubernetes), you already set the keys in `langsmith_config.yaml`. Continue with [Configure model access](#configure-model-access).
 
@@ -38,9 +40,9 @@ helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --v
 
 ## Configure model access
 
-Insights and Chat call models through your [provider credentials and model configurations](/langsmith/model-configurations). For keyless Vertex AI on GKE, see [Configure GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity).
+Insights and Engine chat call models through your own [provider credentials and model configurations](/langsmith/model-configurations) rather than LangSmith Cloud LSUs. For keyless Vertex AI on GKE, see [Configure GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity).
 
-## Disable Insights or Chat
+## Disable Insights or Engine chat
 
 Disable either feature when your installation does not need it. Set the corresponding top-level flag to `false` in your [`langsmith_config.yaml`](/langsmith/kubernetes#configure-your-helm-charts). You do not need an encryption key for a disabled feature.
 

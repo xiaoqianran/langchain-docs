@@ -19,14 +19,14 @@
 
 要在数据集上测试提示或模型配置并对结果进行评分，[run an evaluation from the Playground](/langsmith/run-evaluation-from-playground)。
 
-使用 Playground 中的 [Chat](/langsmith/chat) 优化提示、生成工具并在 AI 辅助下创建输出模式。
+在 Playground 中，要求 [Engine](/langsmith/ask-engine#prompt-engineering) 优化提示、生成工具并创建输出模式。
 
 ## 另请参阅
 
 * [Prompt engineering concepts: Playground](/langsmith/prompt-engineering-concepts#playground)
 * [Manage datasets in the application: From the Playground](/langsmith/manage-datasets-in-application#from-the-playground)
 * [Run an evaluation from the Playground: Create an experiment in the Playground](/langsmith/run-evaluation-from-playground#create-an-experiment-in-the-playground)
-* [Chat: Playground](/langsmith/chat#playground)
+* [Work on prompts with Engine](/langsmith/ask-engine#work-on-prompts)
 * [Studio: Playground](/langsmith/observability-studio#playground)
 
 ***

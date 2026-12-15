@@ -229,7 +229,7 @@ az keyvault secret list --vault-name <vault> --query "length(@)"
 **原因：** `ingress_controller` 默认值从 `nginx` 更改为 `envoy-gateway`。从未设置变量的部署仍然运行 ingress-nginx，并且应用新的默认值将删除 ingress-nginx 及其负载均衡器，从而更改公共 IP。保护脚本会停止运行，直到您选择为止。
 
 **修复：** 将 `ingress_controller` 设置为 `terraform.tfvars`：* 保留NGINX：`ingress_controller = "nginx"`。
-* 要移动到 Envoy Gateway：`ingress_controller = "envoy-gateway"`，然后连续运行 `make apply`、`make init-values` 和 `make deploy`。在部署完成之前，无法从应用程序访问LangSmith。更新指向旧 IP 的任何 DNS A 记录。
+* 要移动到 Envoy Gateway：`ingress_controller = "envoy-gateway"`，然后连续运行 `make apply`、`make init-values` 和 `make deploy`。在部署完成之前，无法从应用程序访问LangSmith。更新指向旧 IP 的所有 DNS A 记录。
 
 ## 申请阶段
 
@@ -398,11 +398,11 @@ EOF
 make deploy
 ```对于外部 ClickHouse，设置 `clickhouse_source = "external"` 并重新运行 `make init-values`，这会提示输入连接详细信息并创建 `langsmith-clickhouse` 密钥。当手工制作的秘密缺少钥匙时，也会出现相同的症状。该图表需要全部七个：`clickhouse_host`、`clickhouse_port`、`clickhouse_native_port`、`clickhouse_user`、`clickhouse_password`、`clickhouse_db` 和 `clickhouse_tls`。
 
-### 波莉表演`Unable to connect to LangGraph server`
+### 引擎聊天节目`Unable to connect to LangGraph server`
 
-**症状：** Polly 聊天小部件显示连接错误。浏览器控制台：`POST http://localhost:8123/threads net::ERR_FAILED` 和 CORS 错误。
+**症状：** [chat panel for Engine](/langsmith/ask-engine)（以前的 LangSmith Chat 和 Polly）显示连接错误。浏览器控制台：`POST http://localhost:8123/threads net::ERR_FAILED` 和 CORS 错误。
 
-**原因A，前端在`langsmith-polly-config`创建之前启动。** 一旦Polly注册，携带`VITE_POLLY_DEPLOYMENT_URL`的ConfigMap就会被写入。 ConfigMap 中的环境变量在 pod 启动时加载，而不是动态加载。
+**原因A，前端在`langsmith-polly-config`创建之前启动。** 一旦注册了引擎聊天（`polly`），就会写入携带`VITE_POLLY_DEPLOYMENT_URL`的ConfigMap。 ConfigMap 中的环境变量在 pod 启动时加载，而不是动态加载。
 
 **修复**
 
@@ -412,7 +412,7 @@ kubectl exec -n langsmith deploy/langsmith-frontend -- env | grep POLLY
 # expect: VITE_POLLY_DEPLOYMENT_URL=https://<hostname>/lgp/smith-polly-<hash>
 ```
 
-**原因 B，`LANGCHAIN_ENDPOINT` 设置于 `polly.agent.extraEnv`。** `LANGCHAIN_ENDPOINT` 被保留。设置它会使注册 Polly 失败并显示`400 Bad Request: 'LANGCHAIN_ENDPOINT' is reserved`。波莉从未被创造出来。
+**原因 B，`LANGCHAIN_ENDPOINT` 设置于 `polly.agent.extraEnv`。** `LANGCHAIN_ENDPOINT` 被保留。设置它会导致注册引擎聊天 (`polly`) 失败并显示`400 Bad Request: 'LANGCHAIN_ENDPOINT' is reserved`。永远不会创建 `polly` 部署。
 
 **修复：**完全删除`polly.agent.extraEnv`块。操作员自动注入`LANGCHAIN_ENDPOINT`。
 
@@ -427,9 +427,9 @@ config:
   deployment:
     enabled: true          # required; url alone is not enough
     url: "https://<your-hostname>"
-```
+```### 重复顶级`config:`键会默默地删除值
 
-### 重复的顶级`config:`键会默默地删除值**原因：** YAML 不允许重复的顶级键。第二个`config:`块默默地掉落其中一个。
+**原因：** YAML 不允许重复的顶级键。第二个`config:`块默默地掉落其中一个。
 
 **修复：** 始终在现有 `config:` 键内添加新的配置块。使用`helm get values langsmith -n langsmith`进行验证。
 
@@ -438,7 +438,7 @@ config:
 首次使用后更改 `deployments_encryption_key`、`agent_builder_encryption_key`、`insights_encryption_key` 或 `polly_encryption_key` 会永久损坏其保护的数据。没有恢复。
 
 * 请勿旋转这些钥匙。
-* 不要在`values-overrides.yaml`中内联设置`config.agentBuilder.encryptionKey`、`fleet.encryptionKey`、`insights.encryptionKey`或`polly.encryptionKey`。该图表从 `langsmith-config-secret` 到 `existingSecretName` 读取它们。设置内联会覆盖秘密引用。
+* 不要在`values-overrides.yaml`中内联设置`config.agentBuilder.encryptionKey`、`fleet.encryptionKey`、`insights.encryptionKey`或`polly.encryptionKey`。该图表从 `langsmith-config-secret` 通过 `existingSecretName` 读取它们。设置内联会覆盖秘密引用。
 
 CrashLoopBackOff 中的 ### `fleet-tool-server` 或 `polly`
 
@@ -448,9 +448,7 @@ CrashLoopBackOff 中的 ### `fleet-tool-server` 或 `polly`
 
 通过在调试 Pod 中运行服务器并使用 `envFrom` 指向 `langsmith-config` 和 `PYTHONUNBUFFERED=1` 来进行**诊断**。 **修复：** 将丢失的密钥添加到 Key Vault，重新运行 `make k8s-secrets`，重新启动部署。
 
-## 工作负载身份
-
-### Pod 恐慌：`AADSTS700213: No matching federated identity record found`
+## 工作负载身份### Pod 恐慌：`AADSTS700213: No matching federated identity record found`
 
 **症状**
 
@@ -460,7 +458,9 @@ DefaultAzureCredential: failed to acquire a token.
 WorkloadIdentityCredential authentication failed.
   AADSTS700213: No matching federated identity record found for presented assertion subject
   'system:serviceaccount:langsmith:langsmith-<service>'
-```**原因：** Pod 的 Kubernetes ServiceAccount 在 Azure 托管标识上没有联合凭据。每个访问 Blob 存储的 pod 都需要一个。
+```
+
+**原因：** Pod 的 Kubernetes ServiceAccount 在 Azure 托管标识上没有联合凭据。每个访问 Blob 存储的 pod 都需要一个。
 
 **修复：** 将缺少的ServiceAccount添加到`infra/modules/k8s-cluster/main.tf`中的`service_accounts_for_workload_identity`。该模块将图表全名传递为`var.langsmith_release_name`：当包含`langsmith`时为发布名称，否则为`<release>-langsmith`。 `v0.17.*`模块标签列表：
 
@@ -492,7 +492,7 @@ kubectl rollout restart deployment/langsmith-<service> -n langsmith
 
 ### `make clean` 在 `make destroy` 孤儿基础设施之前
 
-**症状：** `make clean` 失败后，`make destroy` 出现 `No state file was found!`。 Azure 资源仍在运行，但 Terraform 已丢失跟踪。
+**症状：** `make clean` 之后`make destroy` 因`No state file was found!` 失败。 Azure 资源仍在运行，但 Terraform 已丢失跟踪。
 
 **原因：** `make clean` 删除了 `terraform.tfvars`、`secrets.auto.tfvars` 以及本地 `terraform.tfstate` 及其备份。当状态仍然跟踪资源时它会发出警告，但一旦您确认就会继续。 `make clean-force` 为您提供确认。
 
@@ -504,7 +504,7 @@ kubectl rollout restart deployment/langsmith-<service> -n langsmith
 3. make clean       ← local secrets and generated files (LAST)
 ```
 
-`make uninstall` 在删除命名空间之前会询问，默认答案是“否”。回答 `y` 将删除命名空间及其中剩余的所有内容。
+`make uninstall` 在删除命名空间之前询问，默认答案是“否”。回答`y` 删除命名空间及其中剩余的所有内容。
 
 **tfstate消失后恢复**
 
@@ -528,7 +528,7 @@ kubectl delete namespace langsmith --timeout=60s
 make destroy
 ```
 
-### 升级到图表0.16后孤立的`langsmith-agent-bootstrap`工作
+### 升级到图表 0.16 后孤立的`langsmith-agent-bootstrap` 工作
 
 **症状：** 从图表 0.15 升级后，已完成的 `langsmith-agent-bootstrap` 作业仍保留在命名空间中，而 `helm uninstall` 将其留在后面。
 
@@ -540,9 +540,9 @@ make destroy
 kubectl delete job langsmith-agent-bootstrap -n langsmith --ignore-not-found
 ```
 
-### `listener` pod OOMKilled**原因：** `make deploy` 在附加叠加层之后加载大小调整文件，因此其侦听器限制胜过 `langsmith-values-agent-deploys.yaml` 叠加层。 `dev` 和 `production` 配置文件将侦听器限制在 `2Gi`，而 `minimum` 将其限制在 `1536Mi`。持续部署负载可能会超过该限制。
+### `listener` pod OOMKilled**原因：** `make deploy` 在附加叠加层之后加载大小调整文件，因此其侦听器限制胜过 `langsmith-values-agent-deploys.yaml` 叠加层。 `dev` 和 `production` 配置文件将侦听器上限设置为 `2Gi`，而 `minimum` 将其上限设置为 `1536Mi`。持续部署负载可能会超过该限制。
 
-**修复：** 在`terraform.tfvars`中设置`sizing_profile = "production-large"`，这会为侦听器提供`4Gi`，然后运行`make init-values`和`make deploy`。要保留您的个人资料，请在 `helm/values/langsmith-values-sizing-<profile>.yaml` 中加注 `listener.deployment.resources.limits.memory` 并运行 `make deploy`。 `make init-values`​​ 再次复制尺寸文件，因此每次运行后重复编辑。
+**修复：** 在`terraform.tfvars`中设置`sizing_profile = "production-large"`，这会为侦听器提供`4Gi`，然后运行`make init-values`和`make deploy`。要保留您的个人资料，请在 `helm/values/langsmith-values-sizing-<profile>.yaml` 中加注 `listener.deployment.resources.limits.memory`​​ 并运行 `make deploy`。 `make init-values` 再次复制大小文件，因此每次运行后重复编辑。
 
 > [!注意]
 >
@@ -550,7 +550,7 @@ kubectl delete job langsmith-agent-bootstrap -n langsmith --ignore-not-found
 
 ### 过时的 HPA 将 `listener` 或 `host-backend` 扩展到最大副本数
 
-**原因：** 之前的 Helm 版本创建了 HPA。 Helm 不会清理失败的钩子。使用 `enabled: false` 重新部署时，过时的 HPA 仍然存在并覆盖 `replicas`。
+**原因：** 之前的 Helm 版本创建了 HPA。 Helm 不会清理失败的钩子。使用 `enabled: false` 重新部署时，过时的 HPA 保留并覆盖 `replicas`。
 
 **修复**
 
@@ -565,7 +565,7 @@ make deploy
 
 ### AGIC pod CrashLoopBackOff：AGW GET 上的 403
 
-**症状：** `ingress-appgw-deployment` 是 CrashLoopBackOff。日志：`ErrorApplicationGatewayForbidden: does not have authorization to perform action Microsoft.Network/applicationGateways/read`。
+**症状：** `ingress-appgw-deployment` 为 CrashLoopBackOff。日志：`ErrorApplicationGatewayForbidden: does not have authorization to perform action Microsoft.Network/applicationGateways/read`。
 
 **原因：** AGIC 加载项的托管标识（`MC_` 资源组中的`ingressapplicationgateway-<cluster>`）需要大约 5 分钟的时间在 Microsoft Entra ID 中注册，然后其角色分配才会生效。**修复：** `k8s-cluster` 模块在集群创建 (`time_sleep.agic_identity_propagation`) 后等待 300 秒，并自动创建三个所需的角色分配。如果`make apply`之后AGIC仍然是403：
 
@@ -604,7 +604,7 @@ kubectl get certificate langsmith-tls -n langsmith   # verify cert is ready
 kubectl annotate ingress langsmith-ingress -n langsmith touch="$(date +%s)" --overwrite
 ```
 
-### AGIC拒绝`ingressClassName: azure/application-gateway`
+### 汉德拒绝`ingressClassName: azure/application-gateway`
 
 **原因：** 旧注释 `kubernetes.io/ingress.class: azure/application-gateway`（带斜线）不是有效的 `ingressClassName`。 AKS 将 `IngressClass` 创建为 `azure-application-gateway`（连字符）。
 

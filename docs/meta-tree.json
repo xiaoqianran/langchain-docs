@@ -597,6 +597,12 @@
           "rel": "langsmith/application-structure.md"
         }
       ],
+      "ask-engine": [
+        {
+          "title": "Ask Engine",
+          "rel": "langsmith/ask-engine.md"
+        }
+      ],
       "assertions": [
         {
           "title": "Use assertions",
@@ -865,12 +871,6 @@
         {
           "title": "LangSmith Cloud changelog",
           "rel": "langsmith/changelog.md"
-        }
-      ],
-      "chat": [
-        {
-          "title": "LangSmith Chat",
-          "rel": "langsmith/chat.md"
         }
       ],
       "cicd-pipeline-example": [
@@ -2615,7 +2615,7 @@
       ],
       "self-host-insights-chat": [
         {
-          "title": "Configure Insights and Chat on self-hosted LangSmith",
+          "title": "Configure Insights and Engine chat on self-hosted LangSmith",
           "rel": "langsmith/self-host-insights-chat.md"
         }
       ],
@@ -2731,6 +2731,30 @@
         {
           "title": "How SmithDB handles data",
           "rel": "langsmith/self-host-smithdb-data-paths.md"
+        }
+      ],
+      "self-host-smithdb-decommission-clickhouse": [
+        {
+          "title": "Decommission ClickHouse",
+          "rel": "langsmith/self-host-smithdb-decommission-clickhouse.md"
+        }
+      ],
+      "self-host-smithdb-decommission-clickhouse-external": [
+        {
+          "title": "Decommission self-managed external ClickHouse",
+          "rel": "langsmith/self-host-smithdb-decommission-clickhouse-external.md"
+        }
+      ],
+      "self-host-smithdb-decommission-clickhouse-in-cluster": [
+        {
+          "title": "Decommission in-cluster ClickHouse",
+          "rel": "langsmith/self-host-smithdb-decommission-clickhouse-in-cluster.md"
+        }
+      ],
+      "self-host-smithdb-decommission-clickhouse-langsmith-managed": [
+        {
+          "title": "Decommission LangSmith-managed ClickHouse",
+          "rel": "langsmith/self-host-smithdb-decommission-clickhouse-langsmith-managed.md"
         }
       ],
       "self-host-smithdb-features": [

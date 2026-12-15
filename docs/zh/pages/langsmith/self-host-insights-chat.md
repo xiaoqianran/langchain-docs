@@ -1,16 +1,18 @@
 <!-- langchain-docs: machine-translated zh-CN from English source -->
 
-<!-- langchain-docs: Configure Insights and Chat on self-hosted LangSmith | https://docs.langchain.com/langsmith/self-host-insights-chat -->
+<!-- langchain-docs: Configure Insights and Engine chat on self-hosted LangSmith | https://docs.langchain.com/langsmith/self-host-insights-chat -->
 
-# 在自托管 LangSmith 上配置 Insights 和 Chat
+# 在自托管 LangSmith 上配置 Insights 和 Engine 聊天
 
-在自托管 LangSmith 上配置 Insights 和 Chat 的加密密钥和模型访问权限、禁用任一功能或升级旧配置。
+在自托管 LangSmith 上配置 Insights 和 Engine 聊天的加密密钥和模型访问权限、禁用任一功能或升级旧配置。
 
-[Insights](/langsmith/insights) 分析痕迹，[Chat](/langsmith/chat)（以前称为 Polly）帮助您处理 LangSmith 数据。两者都是基本安装的一部分，并且在 Helm Chart 0.15.1 或更高版本中默认启用。它们不需要任何 [additional features](/langsmith/self-host-additional-features)，例如沙箱、队列或代理服务器托管。
+[Insights](/langsmith/insights) 分析痕迹。对于[ask Engine questions about your LangSmith data](/langsmith/ask-engine)，选择**聊天**。早期版本将此功能称为 LangSmith Chat 或 Polly。
+
+Helm Chart 版本 0.15.1 或更高版本默认启用 Insights 和 Engine 聊天作为基本安装的一部分。它们不需要任何 [additional features](/langsmith/self-host-additional-features)，例如沙箱、队列或代理服务器托管。
 
 > [!注意]
 >
-> 对于 0.15.1 之前的图表，默认情况下不启用 Insights 和 Chat。使用固定图表支持的配置，或在遵循本指南之前进行升级。
+> 对于 0.15.1 之前的图表，默认情况下不启用 Insights 和引擎聊天。使用固定图表支持的配置，或在遵循本指南之前进行升级。
 
 每个功能都需要自己的 Fernet 加密密钥和模型访问权限。如果您遵循[Kubernetes installation guide](/langsmith/kubernetes)，则您已经在`langsmith_config.yaml`中设置了密钥。继续[Configure model access](#configure-model-access)。
 
@@ -38,9 +40,9 @@ helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --v
 
 ## 配置模型访问
 
-通过您的 [provider credentials and model configurations](/langsmith/model-configurations) 进行见解和聊天呼叫模型。有关 GKE 上的无密钥 Vertex AI，请参阅 [Configure GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity)。
+通过您自己的 [provider credentials and model configurations](/langsmith/model-configurations) 而不是 LangSmith Cloud LSU 进行洞察和引擎聊天调用模型。有关 GKE 上的无密钥 Vertex AI，请参阅 [Configure GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity)。
 
-## 禁用见解或聊天
+## 禁用见解或引擎聊天
 
 当您的安装不需要时，禁用任一功能。在 [⟦T11⟧](/langsmith/kubernetes#configure-your-helm-charts) 中将相应的顶级标志设置为 `false`。对于禁用的功能，您不需要加密密钥。
 
@@ -52,11 +54,11 @@ polly:
   enabled: false
 ```
 
-应用您的 Helm 配置：
-
-```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+应用您的 Helm 配置：```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --version <version> -n <namespace> --wait --debug
-```当 `engine.enabled` 为 `true` 时，禁用 Insights 不会禁用引擎或删除其共享部署。
+```
+
+当 `engine.enabled` 为 `true` 时，禁用 Insights 不会禁用引擎或删除其共享部署。
 
 ## 升级现有配置
 

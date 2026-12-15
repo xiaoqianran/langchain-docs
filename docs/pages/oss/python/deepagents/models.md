@@ -23,7 +23,7 @@ These models perform well on the [Deep Agents eval suite](https://github.com/lan
 | [Anthropic](/oss/python/integrations/providers/anthropic) | `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6` |
 | Open-weight | `GLM-5.2`, `Kimi-K2.7 Code`, `MiniMax-M3` |
 
-Open-weight models are available through providers like [Baseten](/oss/python/integrations/providers/baseten), [Fireworks](/oss/python/integrations/chat/fireworks), [OpenRouter](/oss/python/integrations/providers/openrouter), and [Ollama](/oss/python/integrations/providers/ollama).
+Open-weight models are available through providers like [Baseten](/oss/python/integrations/providers/baseten), [Fireworks](/oss/python/integrations/chat/fireworks), [OpenRouter](/oss/python/integrations/providers/openrouter), [Ollama](/oss/python/integrations/providers/ollama), and [Vercel AI Gateway](/oss/python/integrations/providers/vercel-ai-gateway).
 
 ### Model evaluations
 
@@ -237,7 +237,7 @@ result = agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/347d9f96-2010-47dd-b08f-44a39818eb21/r)
+> [card] [View example trace](https://smith.langchain.com/public/0fb135cc-2bf4-4065-833b-a99a2cfa3bb2/r)
 >
 > Open a public LangSmith run for this example.
 

@@ -6,7 +6,7 @@
 
 选择要安装的可选自托管 LangSmith 功能，例如沙箱、引擎、队列和代理服务器托管，以及安装顺序。
 
-[Self-hosted LangSmith](/langsmith/self-hosted) 支持基本安装之外的可选功能。首先完成[Kubernetes installation](/langsmith/kubernetes)。它已经包括可观察性和评估，以及[Insights and Chat](/langsmith/self-host-insights-chat)。然后仅遵循您的用例所需的指南。
+[Self-hosted LangSmith](/langsmith/self-hosted) 支持基本安装之外的可选功能。首先完成[Kubernetes installation](/langsmith/kubernetes)。它已经包括可观察性和评估，以及[Insights and Engine chat](/langsmith/self-host-insights-chat)。然后仅遵循您的用例所需的指南。
 
 ## 选择附加功能
 

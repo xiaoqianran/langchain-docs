@@ -8,9 +8,9 @@
 
 > [!注意]
 >
-> 自托管 LangSmith 是企业计划的附加组件，专为 LangChain 最大、最注重安全的客户而设计。请参阅[pricing](https://www.langchain.com/pricing)了解详细信息，或参阅[contact the LangChain sales team](https://www.langchain.com/contact-sales)申请试用许可证密钥。
+> 自托管 LangSmith 是企业计划的附加组件，专为 LangChain 最大、最具安全意识的客户而设计。请参阅[pricing](https://www.langchain.com/pricing)了解详细信息，或参阅[contact the LangChain sales team](https://www.langchain.com/contact-sales)申请试用许可证密钥。
 
-LangChain 在 [github.com/langchain-ai/terraform](https://github.com/langchain-ai/terraform) 发布了适用于 [LangSmith self-hosted](/langsmith/self-hosted) 的生产就绪 Terraform 模块。这些模块提供云基础（网络、集群、数据库、缓存、对象存储、机密、DNS）并使用合理的默认值安装 LangSmith Helm 图表。
+LangChain 在 [github.com/langchain-ai/terraform](https://github.com/langchain-ai/terraform) 发布了适用于 [LangSmith self-hosted](/langsmith/self-hosted) 的生产就绪 Terraform 模块。这些模块配置云基础（网络、集群、数据库、缓存、对象存储、机密、DNS）并使用合理的默认值安装 LangSmith Helm 图表。
 
 当您从一开始就希望基础架构即代码时，请使用此路径。如果您已经使用自己的工具管理云基础设施并且只需要安装应用程序，请改为遵循 [Helm installation guide](/langsmith/kubernetes)。
 
@@ -45,7 +45,7 @@ LangChain 在 [github.com/langchain-ai/terraform](https://github.com/langchain-a
 
 您还需要：* LangSmith 许可证密钥。 [Contact the LangChain sales team](https://www.langchain.com/contact-sales) 索取一份。
 * 目标云帐户中创建 VPC 或 VNet 网络、托管 Kubernetes 集群、托管数据库、对象存储、机密和 IAM 角色的权限。
-* LangSmith UI 端点的注册域（或子域）。 GCP需要一个，设置为`langsmith_domain`。它在 AWS 上是可选的，它可以在负载均衡器主机名上提供 LangSmith，而在 Azure 上，它可以在具有除 `none` 之外的任何入口控制器的 `dns_label` 主机名上提供服务。使用 AGIC，`dns_label` 主机名仅提供 HTTP 服务。
+* LangSmith UI 端点的注册域（或子域）。 GCP需要一个，设置为`langsmith_domain`。它在 AWS 上是可选的，它可以在负载均衡器主机名上提供 LangSmith，而在 Azure 上，它可以通过除 `none` 之外的任何入口控制器在 `dns_label` 主机名上提供服务。使用 AGIC，`dns_label` 主机名仅提供 HTTP 服务。
 
 ## 部署层
 
@@ -72,7 +72,7 @@ LangChain 在 [github.com/langchain-ai/terraform](https://github.com/langchain-a
 每个模块都公开可选的 LangSmith 附加组件的标志。在 `terraform.tfvars` 中切换每个。每个模块的部署脚本都会读取标志并生成匹配的 Helm 值。* **[Agent Server hosting](/langsmith/enable-self-hosted-agent-server)** (`enable_deployments`)：代理服务器加上运行和管理已部署代理的主机后端、侦听器和操作员。
 * **[Fleet](/langsmith/fleet)** (`enable_fleet`)：代理构建产品，以前称为 Agent Builder，作为独立服务部署。
 * **Insights** (`enable_insights`)：ClickHouse 支持的分析。
-* **Polly** (`enable_polly`)：AI 评估和监控。
+* **[Engine chat](/langsmith/ask-engine)**（`enable_polly`，以前的LangSmith Chat 和 Polly）：对话痕迹调查、评估和及时帮助。
 * **[LLM Gateway](/langsmith/llm-gateway)** (`enable_llm_gateway`)：一个 LangSmith API 密钥，适用于您的组织配置的跨提供商的模型（处于测试阶段）。 `enable_gateway_pii_redaction` 添加 PII 编辑。
 * **[SSO with OIDC](/langsmith/self-host-sso)** (`enable_sso_oidc`)：通过标准 OIDC 提供商而不是基本身份验证登录。仅在您以组织管理员身份使用基本身份验证登录后才启用它，因为该标志会禁用基本身份验证。
 

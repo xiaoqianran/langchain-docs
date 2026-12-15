@@ -566,6 +566,10 @@ const fileIdMessage = new HumanMessage({
 });
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/4571f2ab-e2a2-41f7-8a0a-697773a115e1/r)
+>
+> Open a public LangSmith run for this example.
+
 ```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
@@ -605,6 +609,10 @@ const fileIdMessage = new HumanMessage({
 });
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/8fffef05-95bc-44fe-be28-adad3025d12d/r)
+>
+> Open a public LangSmith run for this example.
+
 ```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
@@ -630,6 +638,10 @@ const fileIdMessage = new HumanMessage({
   ],
 });
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/cd0dc765-2710-4dd5-a627-45407af6e3ed/r)
+>
+> Open a public LangSmith run for this example.
 
 ```typescript Video input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";

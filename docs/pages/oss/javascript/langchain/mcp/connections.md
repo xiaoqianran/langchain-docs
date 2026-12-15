@@ -46,7 +46,7 @@ async function runAgent(serverUrl: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/6c8130ab-2a14-41cc-9d11-6033cdda680b/r)
+> [card] [View example trace](https://smith.langchain.com/public/a899135f-5d8c-45b3-bd05-23b18f616b6c/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -81,7 +81,7 @@ async function listServerTools(calendarUrl: string, filesServerPath: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/c0aa78da-c2d3-41a5-81bd-3f3d4c8a742c/r)
+> [card] [View example trace](https://smith.langchain.com/public/406c233c-ff76-4ee4-a3a7-e4411ca91df2/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -115,7 +115,7 @@ export async function makeGraph() {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d710e9df-a9d0-4cdd-a0eb-a8893808116b/r)
+> [card] [View example trace](https://smith.langchain.com/public/2460269c-3e4e-4f9f-9b7f-e4bc96b8a5a1/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -171,7 +171,7 @@ async function listToolsAcrossEras(modernUrl: string, legacyUrl: string) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e34facb0-42dc-45c3-beda-abd0c43fd097/r)
+> [card] [View example trace](https://smith.langchain.com/public/265cea8b-c1a1-4073-b0dc-e3200113be41/r)
 >
 > Open a public LangSmith run for this example.
 

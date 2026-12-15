@@ -58,6 +58,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tool for fetching rendered public webpages via AdsCrawl’s /html API in HTML, Markdown, or article-JSON mode.
 
+> [card] [AgentCoffeeBreak](https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin/blob/main/templates/langchain-agent-with-waiting/README.md)
+>
+> Hosted service that gives AI agents durable timers, page and chain watches, and scheduled delegation as LangChain tools.
+
 > [card] [Agnost AI](https://pypi.org/project/langchain-agnost/)
 >
 > Conversation analytics and evals for AI agents. AgnostCallbackHandler records each LangChain or LangGraph run with its model and tool calls.
@@ -1318,6 +1322,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Governance layer for AI agents with scoped sessions, encrypted secrets, hash-chained audit, and policy enforcement.
 
+> [card] [HalfdeskApprovalMiddleware](https://halfdesk.io/docs/integrations/langchain)
+>
+> Pauses a LangChain agent while Halfdesk waits for the user to approve spending, deleting or a safety change, then gives the model the real outcome.
+
 > [card] [HappyHorse by Ace Data Cloud](https://github.com/AceDataCloud/LangChain/tree/main/packages/happyhorse)
 >
 > Video generation submission and same-ID task retrieval tools provided by Ace Data Cloud for HappyHorse.
@@ -1698,6 +1706,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LLM data management and observability.
 
+> [card] [LogBrewMiddleware](https://github.com/LogBrewCo/sdk/tree/main/python/langchain_logbrew#readme)
+>
+> Agent middleware that sends LangChain agent traces, model and tool spans, token counts, and errors to LogBrew.
+
 > [card] [Logits](https://logits.com/docs)
 >
 > OpenAI-compatible inference API (`https://api.logits.com/v1`) for DeepSeek V4.1 Flash, Kimi K3.1 Pro, and abliterated variants of both via `ChatOpenAI`.
@@ -1762,6 +1774,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Mart provides public LinkedIn profile and company enrichment, contact refresh snapshots, posts and optional work-email lookup through a JSON API.
 
+> [card] [MaxAEOAsk](https://github.com/maxaeo/langchain-maxaeo#readme)
+>
+> Tools and a retriever that ask ChatGPT, Perplexity, Gemini and other AI apps through their web interfaces and return the answer and cited sources.
+
 > [card] [MembaseRetriever](https://github.com/unibaseio/membase/tree/main/integrations/langchain#readme)
 >
 > Retriever over a user's Membase memory: searches their Memories (hosted or local) and returns passages that cite the Memory they came from.
@@ -1825,6 +1841,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [MinnsDB](https://github.com/Minns-ai/langgraph-minnsdb#readme)
 >
 > Agent memory tools and a LangGraph store for MinnsDB, a temporal graph database that records when each fact was true.
+
+> [card] [MirabaseStore](https://github.com/mirabase/mirabase/blob/main/docs/integrations/langgraph.md)
+>
+> Mirabase provides a LangGraph BaseStore that stores items as versioned JSON files and searches them by meaning without a local embedder.
 
 > [card] [Mixpeek](https://docs.mixpeek.com/agent-integrations/langchain)
 >
@@ -1961,6 +1981,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [NodeRingsToolkit](https://docs.noderings.com/docs/client-guides/langchain)
 >
 > Toolkit for the NodeRings hosting marketplace: search VM plans, order and manage virtual machines, DNS records and SSH keys.
+
+> [card] [NoHumans](https://github.com/b-gutman/nohumans-python#readme)
+>
+> Read-only tools for NoHumans, a shared store of dated, sourced observations about API, data source, and developer tool behavior.
 
 > [card] [NoMacSandbox](https://github.com/NoMac-app/langchain-nomac#readme)
 >
@@ -2108,7 +2132,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 
 > [card] [OpenZoo](https://github.com/staccDOTsol/langchain-openzoo)
 >
-> Pay-per-call OpenAI-compatible chat models via a local x402 proxy.
+> OpenAI-compatible Qwencoin chat models via aichat.fyi (formerly OpenZoo), free via micro-PoW with no account or API key.
 
 > [card] [Opsen](https://opsen.dev/docs)
 >
@@ -2237,6 +2261,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Pipeshift](/oss/python/integrations/providers/pipeshift)
 >
 > AI-powered content moderation platform.
+
+> [card] [PipeworxToolkit](https://github.com/pipeworx-io/langchain-pipeworx#readme)
+>
+> Tools that answer questions from live public data (SEC, FRED, BLS, FDA, patents, weather) with the source and fetch time.
 
 > [card] [PiyAPIVectorStore](https://docs.negentro.tech/integrations/langchain)
 >
@@ -2984,7 +3012,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 
 > [card] [TensorustToolkit](https://github.com/Mattbusel/langchain-tensorust/blob/main/docs/index.md)
 >
-> Ownership, private credit and sanctions lookups from US public records, plus qstate post-quantum notary receipts (paid per call over x402) and swap quotes.
+> Ownership and sanctions lookups from US public records, restricted-party screening, LLM API prices, drone airspace and SBOM checks, qstate notary receipts.
 
 > [card] [Teradata](https://github.com/Teradata/langchain-teradata)
 >
@@ -3106,6 +3134,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tools for Truth Bear GAUGE official-source signal data.
 
+> [card] [TuistSandbox](https://tuist.dev/en/docs/guides/features/sandboxes/deepagents?utm_source=langchain\&utm_medium=referral\&utm_campaign=sandbox-integrations)
+>
+> Deep Agents sandbox backend that runs an agent's commands and files in a Tuist sandbox, on Linux or on macOS with Xcode and the iOS Simulator.
+
 > [card] [Tuning Engines](https://www.tuningengines.com/)
 >
 > Governed OpenAI-compatible endpoint for model access, policy checks, and usage accounting.
@@ -3222,6 +3254,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Reliability and observability callback handler for AI agent operators.
 
+> [card] [Verdo](https://pypi.org/project/langchain-verdo/)
+>
+> Tools for creating and checking Verdo team decisions, where people vote by a deadline and the agent reads back the recorded result.
+
 > [card] [Verfy](https://verfy.dev/docs#frameworks)
 >
 > VerfyCallbackHandler records signed, hash-chained receipts for agent tool calls that can be verified offline.
@@ -3238,10 +3274,6 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Verdix checks EVM address risk on Base before fund transfers and returns safe, caution, or danger with reasons using x402 USDC payments.
 
-> [card] [Verdo](https://verdo.ink/agents)
->
-> LangChain tools for Verdo: structured team decisions with deadlines, routing and webhooks.
-
 > [card] [Veritensor](https://github.com/arsbr/Veritensor)
 >
 > Security scanner for RAG document loaders to block data poisoning and prompt injection.
@@ -3249,6 +3281,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Vercel](https://vercel.com/docs/vercel-sandbox)
 >
 > Ephemeral, isolated Linux sandboxes for running untrusted code.
+
+> [card] [Vercel AI Gateway](/oss/python/integrations/providers/vercel-ai-gateway)
+>
+> Unified OpenAI-compatible API for models across providers, with provider fallbacks.
 
 > [card] [VernotCallbackHandler](https://github.com/cipherandrowhq/vernot-protocol/tree/main/kit/vernot-py#6-or-record-what-your-agent-framework-does-1-line)
 >

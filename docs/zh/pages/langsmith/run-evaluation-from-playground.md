@@ -12,7 +12,7 @@ LangSmith 允许您直接在 UI 中运行评估。 [**Playground**](/langsmith/p
 
 ![Playground experiment](https://mintcdn.com/langchain-5e9cc07a/H9jA2WRyA-MV4-H0/langsmith/images/playground-experiment.gif?s=05ec3d2b1aa6590c443a033924fc6141)
 
-Playground 中提供 **[Chat](/langsmith/chat)**，可帮助您在运行评估之前优化提示。
+在 Playground 中，要求 [Engine](/langsmith/ask-engine#prompt-engineering) 在运行评估之前优化提示。
 
 ## 在 Playground 中创建一个实验
 

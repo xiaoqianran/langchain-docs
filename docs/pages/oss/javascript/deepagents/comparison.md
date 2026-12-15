@@ -69,7 +69,7 @@ If you already built with the SDK and want the managed runtime, see [Move from D
 
 > [!TIP]
 >
-> For a no-code managed agent platform that works across any model provider, use [LangSmith Fleet](/langsmith/fleet/index). [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) is limited to the Anthropic ecosystem.
+> For a no-code managed agent platform where you choose a model tier by the work instead of by provider, use [LangSmith Fleet](/langsmith/fleet/index). [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) is limited to the Anthropic ecosystem.
 
 ### LLM
 

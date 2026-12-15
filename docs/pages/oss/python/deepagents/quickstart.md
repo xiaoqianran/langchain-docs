@@ -167,6 +167,13 @@ uv sync
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
 
+> [tab] Vercel AI Gateway
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> export AI_GATEWAY_API_KEY="your-api-key"
+> export TAVILY_API_KEY="your-tavily-api-key"
+> ```
+
 > [tab] Other
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -360,6 +367,27 @@ Use this to run an internet search for a given query. You can specify the max nu
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[internet_search],
+    system_prompt=research_instructions,
+)
+```
+
+An OpenAI-compatible gateway such as [Vercel AI Gateway](/oss/python/integrations/chat/vercel-ai-gateway) has no provider prefix of its own. Use the Tavily search tool from Step 3, keep the system prompt from the tabs above, and replace the `model` string with an initialized model that sets the gateway's base URL:
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain.chat_models import init_chat_model
+
+# Requires the langchain-openai package
+model = init_chat_model(
+    "openai:anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=model,
     tools=[internet_search],
     system_prompt=research_instructions,
 )

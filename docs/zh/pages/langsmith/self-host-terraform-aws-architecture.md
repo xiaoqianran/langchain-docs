@@ -25,10 +25,10 @@ AWS 上的LangSmith 分两个阶段部署，并带有一个可选附加组件。
 ![LangSmith on AWS service layout](https://mintcdn.com/langchain-5e9cc07a/D6uoP5M0BV8YGC-1/images/self-hosted-terraform/aws-architecture.png?fit=max\&auto=format\&n=D6uoP5M0BV8YGC-1\&q=85\&s=b5c82e77df6510b1c3d0d8589ffc4ae7)|舞台|层 |添加了什么 |
 | - | - | - |
 |基础设施| AWS 基础设施 | VPC + 私有/公有子网 + 单个 NAT 网关、EKS 集群 + 托管节点组 + 集群自动缩放程序、RDS PostgreSQL、ElastiCache Redis、S3 存储桶 + VPC 网关端点、ALB + ALB 控制器 + EBS CSI 驱动程序 + 指标服务器、k8s-bootstrap（默认情况下为 KEDA、ESO、Envoy 网关）。可选：网络防火墙、WAF、CloudTrail、ALB 访问日志、SmithDB、沙箱。 |
-|应用 | LangSmith申请|后端、前端、playground、队列、ace-backend、clickhouse。存储：RDS PostgreSQL（元数据）+ S3（通过 VPC 端点跟踪 blob）。入口：Terraform ALB 转发到 Envoy Gateway（默认）、Istio 或 NGINX。通过`enable_envoy_gateway = false`，ALB 控制器为 Ingress 提供自己的 ALB。 |
+|应用 | LangSmith应用|后端、前端、playground、队列、ace-backend、clickhouse。存储：RDS PostgreSQL（元数据）+ S3（通过 VPC 端点跟踪 blob）。入口：Terraform ALB 转发到 Envoy Gateway（默认）、Istio 或 NGINX。通过`enable_envoy_gateway = false`，ALB 控制器为 Ingress 提供自己的 ALB。 |
 |附加组件 (`enable_deployments = true`) |代理服务器托管 |主机后端、侦听器、操作员。每个部署的图：api-server、queue、redis、postgres（操作员管理）。需要 KEDA（通过 k8s-bootstrap 与基础设施一起安装）。 |
 
-## 组件到存储的映射|组件|存储后端 |访问方式|
+## 组件到存储的映射|组件|存储后端 |访问方式 |
 | - | - | - |
 | `backend` | RDS PostgreSQL |私有子网、安全组|
 | `backend` | S3桶| IRSA + VPC 网关端点 |
@@ -77,7 +77,7 @@ Helm 图表在安装和升级时运行三个作业：
 
 当 `postgres_source = "external"` 和 `redis_source = "external"`（建议的生产设置）时，Terraform 提供以下 AWS 托管服务。
 
-当 Fleet、LangSmith Chat 或 Insights 使用外部存储时，它们共享 RDS 实例和 Redis 集群。集群内作业创建每个功能的逻辑数据库，每个功能都有自己的 Redis DB 索引：1 表示 Fleet，2 表示 LangSmith Chat，3 表示 Insights。 DB 0 属于主安装。
+当 Fleet、[Engine chat](/langsmith/ask-engine) 或 Insights 使用外部存储时，它们共享 RDS 实例和 Redis 集群。集群内作业创建每个功能的逻辑数据库，每个功能都有自己的 Redis DB 索引：1 表示 Fleet，2 表示 Engine chat，3 表示 Insights。 DB 0 属于主安装。
 
 ### RDS PostgreSQL* 默认大小：`db.t3.large`，私有子网，端口 5432。
 * 默认值：PostgreSQL 16、存储加密、10GB 自动缩放至 100GB、7 天备份、删除保护打开、启用 IAM 数据库身份验证。
@@ -103,7 +103,7 @@ Helm 图表在安装和升级时运行三个作业：
 
 ### SSM 参数存储
 
-* 所有LangSmith秘密的集中秘密存储。
+* 所有 LangSmith 秘密的集中秘密存储。
 * 流程：`source infra/scripts/setup-env.sh`将秘密写入SSM。 ESO `ClusterSecretStore` 读取它们并投射 Helm 图表通过 `config.existingSecretName` 挂载的 `langsmith-config` Kubernetes Secret。
 * 前缀：`/langsmith/{name_prefix}-{environment}/`。
 
@@ -125,7 +125,7 @@ IRSA 取代了静态凭证。 IAM 信任 EKS 集群的 OIDC 发行者； `langsm
 
 |角色 |定义于 |使用者 |权限|
 | - | - | - | - |
-| `langsmith_irsa_role` (`{cluster_name}-irsa-role`) | `modules/eks` | LangSmith命名空间中的任何服务帐户：`backend`、`platform-backend`、`queue`、`ingest-queue`、`playground`、主机后端、侦听器、操作员和队列、LangSmith聊天和 Insights 工作线程 | LangSmith 铲斗上的`s3:GetObject`、`s3:PutObject`、`s3:DeleteObject`、`s3:ListBucket`，以及`enable_bedrock_access = true` 时的`bedrock:InvokeModel*`、`bedrock:ListFoundationModels` 和`bedrock:GetFoundationModel` |
+| `langsmith_irsa_role` (`{cluster_name}-irsa-role`) | `modules/eks` | LangSmith命名空间中的任何服务帐户：`backend`、`platform-backend`、`queue`、`ingest-queue`、`playground`、主机后端、侦听器、操作员以及队列、引擎聊天和见解工作人员 | LangSmith 铲斗上的`s3:GetObject`、`s3:PutObject`、`s3:DeleteObject`、`s3:ListBucket`，以及`enable_bedrock_access = true` 时的`bedrock:InvokeModel*`、`bedrock:ListFoundationModels` 和`bedrock:GetFoundationModel` |
 | `aws_iam_role.eso` | `aws/infra/main.tf` | ESO控制器|部署区域中`/langsmith/{base_name}/*`上的`ssm:GetParameter`、`ssm:GetParameters`、`ssm:GetParametersByPath` |
 | `aws_iam_role.cert_manager` | `modules/cert-manager` | `cert-manager` |该区域内有 53 号公路`ChangeResourceRecordSets` 和 `ListResourceRecordSets`，以及 `GetChange` 和 `ListHostedZonesByName`。仅当`create_cert_manager_irsa = true`时存在。 |
 | `aws_iam_role.smithdb` | `modules/smithdb` | SmithDB Pod |对 SmithDB 存储桶进行读取、写入和多部分访问，以及设置该密钥后的 KMS。仅当`enable_smithdb = true`时存在。 |
@@ -254,7 +254,7 @@ ALB 目标组转发到端口 10080 上的 Envoy 代理 Pod。不需要值覆盖�
 
 |模式|行为 |兼容网关 |
 | - | - | - |
-| `none` |仅 HTTP，无证书 |任何|
+| `none` |仅 HTTP，无证书 |任何 |
 | `acm` | HTTPS:443，带有 HTTP 到 HTTPS 重定向。 ACM 证书，自动配置或 BYO。 |任何（TLS 在 ALB 处终止）|
 | `letsencrypt` |通过 cert-manager 和 Let's Encrypt 实现 HTTPS，使用通过 ALB 解决的 HTTP-01 质询 |仅 ALB 入口 |
 
@@ -307,7 +307,7 @@ vpc ─► firewall (optional, create_firewall = true)
 
 ### 选择加入安全模块
 
-|模块|变量|默认|目的|
+|模块|变量|默认 |目的|
 | - | - | - | - |
 |网络防火墙| `create_firewall` | `false` |基于 FQDN 的出口过滤。仅允许`firewall_allowed_fqdns`（TLS SNI + HTTP 主机）中的域。需要`create_vpc = true`。成本 ≈ `$0.40/hr/endpoint + $0.065/GB processed`。 |
 | ALB 访问日志 | `alb_access_logs_enabled` | `false` |流量分析与合规 |
@@ -316,7 +316,7 @@ vpc ─► firewall (optional, create_firewall = true)
 
 ## 默认资源大小
 
-|资源 |默认| vCPU |内存|
+|资源 |默认 | vCPU |内存|
 | - | - | - | - |
 | EKS节点| `m5.4xlarge` | 16 | 16 64GB|
 | RDS PostgreSQL | `db.t3.large` | 2 | 8GB|
@@ -334,7 +334,7 @@ vpc ─► firewall (optional, create_firewall = true)
 | 3 | `name_prefix`长度|最多 15 个字符。诸如 `dz-nginx-tst`（12 个字符）之类的名称是有效的。 |
 | 4 | Istio 端口 | Istio 1.23 或更高版本的 ingressgateway 通过 `NET_BIND_SERVICE` 侦听端口 80，而不是端口 8080。ALB TGB 运行状况检查和安全组规则必须以端口 80 为目标。
 | 5 | NGINX TGB 端口 | NGINX ingress-nginx 控制器 Pod 侦听端口 80。TargetGroupBinding 目标类型为 `ip`。 |
-| 6 | Envoy 网关端口 | Envoy 代理 Pod 侦听端口 10080（网关的端口 80 加上 Envoy 的非 root 端口 10000）。 ALB目标组和节点安全组规则使用10080； TargetGroupBinding 引用端口 80 上的 Envoy `ClusterIP` 服务，目标类型为 `ip`。 || 7 |销毁订单|在 `make destroy` 之前运行 `make uninstall`。有关完整序列，包括删除保护应用和清空跟踪存储桶，请参阅[Teardown](/langsmith/self-host-terraform-aws-quick-reference#teardown)。不要预删除命名空间：Helm 无法干净地卸载到终止命名空间，因此 `helm_release` 资源超时。 |
+| 6 | Envoy 网关端口 | Envoy 代理 Pod 侦听端口 10080（网关的端口 80 加上 Envoy 的非 root 端口 10000 偏移量）。 ALB目标组和节点安全组规则使用10080； TargetGroupBinding 引用端口 80 上的 Envoy `ClusterIP` 服务，目标类型为 `ip`。 || 7 |销毁订单 |在 `make destroy` 之前运行 `make uninstall`。有关完整序列，包括删除保护应用和清空跟踪存储桶，请参阅[Teardown](/langsmith/self-host-terraform-aws-quick-reference#teardown)。不要预删除命名空间：Helm 无法干净地卸载到终止命名空间，因此 `helm_release` 资源超时。 |
 | 8 |卡住终止名称空间 | KEDA 的陈旧`external.metrics.k8s.io/v1beta1` API 组导致`NamespaceDeletionDiscoveryFailure`。修复：清除命名空间的`spec.finalizers`，并使用`kubectl replace --raw "/api/v1/namespaces/<ns>/finalize" -f -`将结果提交到finalize子资源，然后重新运行`make destroy`。 |
 
 ## 验证命令

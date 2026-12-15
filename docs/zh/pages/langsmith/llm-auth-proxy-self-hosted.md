@@ -33,15 +33,15 @@ LLM 身份验证代理是一个基于 [Envoy](https://www.envoyproxy.io/) 的组
 
 ## 先决条件
 
-* LangSmith 企业计划（SaaS 或版本 0.13.33+ 上的自托管）
+* LangSmith 企业计划（SaaS 或自托管版本 0.13.33 或更高版本）
 * 带有 Helm 3 的 Kubernetes 集群
 * Envoy v1.37 或更高版本（Helm 图表默认为`envoyproxy/envoy:v1.37-latest`）
 * 您的上游 LLM 提供商或网关的 URL（代理将请求转发到的目的地）
 
 > [!注意]
 >
-> 身份验证代理目前支持 [Playground](/langsmith/prompt-engineering-concepts)、[Evals](/langsmith/evaluation)、[Fleet](/langsmith/fleet)、[Chat](/langsmith/chat) 和 [Insights](/langsmith/insights) 功能。
-> Playground 和 Evals 在 v0.13.33+ 中可用。聊天和见解在 v0.13.39+ 中可用。
+> 身份验证代理目前支持 [Playground](/langsmith/prompt-engineering-concepts)、[Evals](/langsmith/evaluation)、[Fleet](/langsmith/fleet)、[Engine chat](/langsmith/ask-engine) 和 [Insights](/langsmith/insights) 功能。
+> Playground 和 Evals 在 v0.13.33 或更高版本中可用。引擎聊天和见解在 v0.13.39 或更高版本中可用。
 
 ## 1. 配置 JWT 签名（仅限自托管 LangSmith）
 
@@ -167,7 +167,7 @@ authProxy:
 
 您的 `ext_authz` 服务可以通过两种方式运行：
 
-* **Sidecar：** 在与代理相同的 pod 中运行服务。在`authProxy.deployment.sidecars`下添加容器，并在`values.yaml`中的`authProxy.deployment.volumes`下添加任何所需的卷。使用 `localhost` URL，例如 `http://localhost:10002`。
+* **Sidecar：** 在与代理相同的 pod 中运行服务。在 `authProxy.deployment.sidecars` 下添加容器，并在 `values.yaml` 中的 `authProxy.deployment.volumes` 下添加任何所需卷。使用 `localhost` URL，例如 `http://localhost:10002`。
 * **单独部署：**独立部署服务并指向`extAuthz.serviceUrl`。使用集群内 DNS 名称，例如 `http://my-auth-service.my-namespace.svc.cluster.local:8080`，或者如果服务有自己的入口，则使用外部 HTTPS URL。
 
 ### 示例部署
@@ -332,7 +332,7 @@ authProxy:
 
 通过 `processingMode` 控制将哪些相发送到变压器。仅启用您需要的阶段，因为禁用未使用的阶段会减少延迟。
 
-|领域 |选项|描述 |
+|领域|选项|描述 |
 | - | - | - |
 | `requestHeaderMode` | `SEND`、`SKIP`、`DEFAULT` |是否转发请求头。 |
 | `responseHeaderMode` | `SEND`、`SKIP`、`DEFAULT` |是否转发响应头。 |
@@ -342,7 +342,7 @@ authProxy:
 | `responseTrailerMode` | `SEND`、`SKIP` |是否转发响应预告片。 |
 
 * 使用`BUFFERED`进行请求正文重写：在发送之前缓冲完整的正文，最简单的 JSON 重写。
-* 使用`STREAMED`进行流式LLM响应正文重写：在块到达时发送块，延迟较低，但实现起来更复杂。
+* 使用 `STREAMED` 进行流式 LLM 响应正文重写：在块到达时发送块，延迟较低，但实现起来更复杂。
 * 使用`NONE`完全跳过一个阶段。> [!警告]
 >
 > 当改变主体时，您的 `ext_proc` 服务还必须更新 `content-length` 标头，以通过 `HeaderMutation` 匹配新的主体大小。 Envoy 拒绝 `content-length` 与突变体不匹配的响应。
@@ -740,7 +740,7 @@ JWT 将传递到 `x-langsmith-llm-auth` 请求标头中的 `ext_authz` 或转换
 > [手风琴] LangSmith 身份验证代理连接可以使用 HTTP 而不是 HTTPS 吗？
 >
 > 是的，但仅限于自托管，我们通常建议将身份验证代理放置在专用入口后面，以便通信使用 HTTPS。要允许 HTTP，请将 `LLM_AUTH_PROXY_ACCEPT_HTTP` 添加到 `commonEnv` 并在 [LangSmith ⟦T174⟧](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/values.yaml) 中添加 `playground.deployment.extraEnv`。
-> 要启用到 [Chat and Insights](/langsmith/self-host-insights-chat) 身份验证代理的 HTTP 流量，请在相应的 `extraEnv` 部分中设置此环境变量：`config.polly.agent.extraEnv`（用于 Chat，以前称为 Polly）和 `config.insights.agent.extraEnv`。> [手风琴] 身份验证代理是否可以在没有公共入口的情况下工作？
+> 要启用到 [Engine chat and Insights](/langsmith/self-host-insights-chat) 身份验证代理的 HTTP 流量，请在相应的 `extraEnv` 部分中设置此环境变量：`config.polly.agent.extraEnv`（用于引擎聊天，以前称为 Polly）和 `config.insights.agent.extraEnv`。> [手风琴] 身份验证代理是否可以在没有公共入口的情况下工作？
 >
 > 是的。当身份验证代理只能通过内部 Kubernetes 网络（无公共入口）访问时，请将 `SSRF_ALLOW_K8S_INTERNAL` 添加到进行 LLM 调用的所有服务，并将 `SSRF_ALLOW_K8S_INTERNAL` 和 `SSRF_ALLOW_PRIVATE_IPS_PLAYGROUND` 添加到 `playground` 服务。配置详情请参见[Deploy without a public ingress](#deploy-without-a-public-ingress)。
 

@@ -10,7 +10,7 @@
 
 | **平台** | **选择如果...** |
 | - | - |
-| [LangSmith Fleet](/langsmith/fleet/index) |您希望在整个组织中构建和共享专门构建的代理，保持模型无关性，并通过 LangSmith 保持完全可观察性。 **Fleet** 是具有自托管部署路径并能够通过 [Deep Agents](/oss/python/deepagents/overview) 将代理导出到代码的唯一选项。 |
+| [LangSmith Fleet](/langsmith/fleet/index) |您希望在整个组织中构建和共享专门构建的代理，按工作而不是按提供商选择模型层，并通过 LangSmith 保持完全可观察性。 **Fleet** 是具有自托管部署路径并能够通过 [Deep Agents](/oss/python/deepagents/overview) 将代理导出到代码的唯一选项。 |
 |克劳德·科沃克 |您希望从桌面将开放式任务委托给 Claude 进行个人知识工作，而设备上的数据存储可以满足您的隐私要求。 |
 |亚马逊快速|您已经在 AWS 上，并且想要一个能够直接访问您的 AWS 数据源和企业集成的 AI 助手。 || Google Workspace Studio |您的组织在 Google Workspace 上运行，并且您希望无代码代理能够在 Gmail、云端硬盘和表格中本地运行，而无需离开 Google 生态系统。 |
 |微软副驾驶 |您的组织在 Microsoft 365 上运行，并且您需要低代码代理（通过 Copilot Studio）本地发布到 Teams 和 Microsoft 365 Copilot，并通过 Power Platform 管理中心进行管理。 |
@@ -22,9 +22,9 @@
 * ❓ 未从公开文件中确认。| **方面** | **LangSmith 舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 | **主要用例** |团队构建专用代理以在整个组织中共享，无需创建代码并导出代码以进行自定义部署；使用通用聊天代理来完成任何任务的个人 |个人桌面知识工作|企业人工智能与 AWS 数据集成 | Google Workspace 的无代码代理 | Microsoft 365 的低代码代理 |
-| **模型支持** |与模型无关：任何具有OpenAI兼容或Anthropic兼容API的LLM |仅克劳德| ❓ |双子座3 |精选OpenAI + Anthropic 型号；通过 Microsoft Foundry 自带 |
+| **模型支持** |三个[managed tiers](/langsmith/fleet/essentials#models)（Fast、Pro 和 Max）；企业部署的定制模型|仅克劳德| ❓ |双子座3 |精选OpenAI + Anthropic 型号；通过 Microsoft Foundry 自带 |
 | **界面** | Web 应用程序、Slack 应用程序、Teams 应用程序、API |桌面、移动、Slack、M365 连接器 | Web、桌面、浏览器扩展、Slack、Teams | Web 应用程序、Gmail 和聊天侧边栏 | Teams、M365 应用程序、网络、移动、Windows、Copilot Studio |
-| **部署** |云 (LangSmith) 或自托管 |默认本地； Anthropic云远程 |云 (AWS) |云（谷歌）|云（微软）|
+| **部署** |云 (LangSmith) 或自托管 |默认本地； Anthropic云端远程 |云 (AWS) |云（谷歌）|云（微软）|
 | **自托管** | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详细信息 | ❌ | ❌ | ❌ | ❌ || **代码导出** | ✅ [Export to Deep Agents](/langsmith/fleet/code) | ❌ | ❌ | ❌ | ❌ |
 | **可观察性** | LangSmith 大规模追踪和评估 | OpenTelemetry 到 SIEM | CloudTrail + 运行日志 |活动选项卡+审核日志|应用程序洞察 + 权限 |
 | **平台许可证** |专有|专有|专有|专有|专有|
@@ -42,15 +42,15 @@
 |微软团队集成 | ✅ [Teams app](/langsmith/fleet/teams-app) | ✅ | ✅ | ❌ | ✅ |
 |预定运行 | ✅ [Schedules](/langsmith/fleet/schedules) | ✅ | ✅ | ✅ | ✅ |
 |分代理 | ✅ [Sub-agents](/langsmith/fleet/essentials#sub-agents) | ✅ | ✅ | ❌ | ✅ |
-|技能系统| ✅ [Skills](/langsmith/fleet/skills) | ✅ | ❌ | ❌ | — |
+|技能系统| ✅ [Skills](/langsmith/fleet/skills) | ✅ | ❌ | ❌ | ✅（预览）|
 |人机交互 | ✅ [Central approvals inbox](/langsmith/fleet/essentials#human-in-the-loop) | ✅ | ✅ | ⚠️ | ⚠️ |
 | MCP 客户端 | ✅ [Remote MCP servers](/langsmith/fleet/remote-mcp-servers) | ✅ | ✅ | ❌ | ✅ |
-|通过 MCP 和 A2A 呼叫代理 | ✅ [Call over MCP and A2A](/langsmith/fleet/mcp-a2a-endpoints) | ❓ | ❓ | ❓ | ❓ |
+|通过 MCP 和 A2A 呼叫代理 | ✅ [Call over MCP and A2A](/langsmith/fleet/mcp-a2a-endpoints) | ❓ | ❓ | ❓ | ✅（预览）|
 |网络搜索| ✅（通过 Exa、Tavily）| ✅ | ✅ | ✅ | ✅ |
 
 ### 企业控制和访问**Fleet** 提供 RBAC、基于属性的访问控制和每个代理共享权限（克隆、运行和编辑）。在此处比较的平台中，只有 Fleet 记录了基于每个 MCP 服务器属性的访问控制。所有平台都提供某种形式的 RBAC，但粒度各不相同。
 
-**车队** 管理工作空间级别的支出。对于企业计费选项，[contact our sales team](https://www.langchain.com/contact-sales)。
+**队列**允许工作区管理员为工作区中的每个代理和每个用户设置每周支出限制，并覆盖单个代理或用户的该限制。对于企业计费选项，[contact our sales team](https://www.langchain.com/contact-sales)。
 
 |特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
@@ -58,47 +58,47 @@
 |基于属性的访问控制| ✅ [Per MCP server and integration](/langsmith/fleet/access-and-oversight#attribute-based-access-control) | ❌ | ❌ | ❌ | — |
 |每个代理共享和权限 | ✅ [Clone, Run, and Edit access per agent](/langsmith/fleet/access-and-oversight#permissions-and-sharing) | ⚠️ | ✅ | ⚠️ | ✅ |
 |凭证模型（固定或每个用户）| ✅ [Configurable per agent](/langsmith/fleet/access-and-oversight#agent-identity-and-credentials) | ✅ | ✅ | ✅ | ✅ |
-|支出限额 | ⚠️ 在工作区级别进行管理 | ✅ | ⚠️ | ⚠️ | ✅ |
+|支出限额 | ✅ [Weekly limits per agent and per user](/langsmith/fleet/workspace-admin#set-spend-limits) | ✅ | ⚠️ | ⚠️ | ✅ |
 | SCIM 配置 | ✅ | ✅ | ✅ | — | ✅ |
 |审计追踪| ✅ [Structured LangSmith traces](/langsmith/fleet/access-and-oversight#observability-and-audit-trail) | ✅ | ✅ | ✅ | ✅ |
 
-### 模型灵活性**Fleet** 通过 OpenAI 或 Anthropic 聊天规范支持任何 LLM，包括自托管提供商，不依赖于生态系统。 Microsoft Copilot 通过 Microsoft Foundry 提供精心策划的多供应商模型和自带路径，但完全的灵活性需要 Azure 基础设施。 Google Workspace Studio 和 Amazon Quick 更受各自供应商生态系统的限制。
+### 模型灵活性**Fleet** 在三个托管模型层上运行代理：Fast、Pro 和 Max。 LangChain 选择并维护每个层背后的模型，因此您可以根据代理所做的工作而不是提供商来选择层。企业部署还可以使用[custom models](/langsmith/fleet/essentials#custom-models)：通过OpenAI或Anthropic聊天规范的任何LLM，包括自托管提供商，没有生态系统依赖性。 Microsoft Copilot 通过 Microsoft Foundry 提供精心策划的多供应商模型和自带路径，但完全的灵活性需要 Azure 基础设施。 Google Workspace Studio 和 Amazon Quick 更受各自供应商生态系统的限制。
 
-在此处比较的平台中，只有 Fleet 可与任何 OpenAI 或 Anthropic 兼容的 API 端点配合使用，无论云提供商如何。
+在此处比较的平台中，只有 Fleet 可以通过企业部署上的自定义模型与任何 OpenAI 或 Anthropic 兼容的 API 端点配合使用，无论云提供商如何。
 
 ### 记忆、自我更新和学习
 
-**舰队**代理可以使用专用记忆系统在对话中保留上下文，并且可以在从交互中学习时更新自己的指令、添加工具或删除工具。在此处比较的平台中，只有 Fleet 记录代理在运行时的自我修改。
-
-|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+**舰队**代理可以使用专用记忆系统在对话中保留上下文，并且可以在从交互中学习时更新自己的指令、添加工具或删除工具。在此处比较的平台中，只有 Fleet 记录代理在运行时的自我修改。|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
-|长期记忆 | ✅ [Persistent memory files across sessions](/langsmith/fleet/essentials#memory) | ✅ | ✅ | ❌ | — |
+|长期记忆 | ✅ [Persistent memory files across sessions](/langsmith/fleet/essentials#memory) | ✅ | ✅ | ❌ | ✅ |
 |线程范围上下文 | ✅ | ✅ | ✅ | ✅ | ✅ |
 |自动更新代理 | ✅ [Agents can add tools, remove tools, and update their own instructions](/langsmith/fleet/essentials#self-updates) | ❌ | ❌ | ❌ | ❌ |
-|内存写入的批准门 | ✅ [Configurable per agent](/langsmith/fleet/manage-agent-settings) | ❌ | ❌ | ❌ | — |### 可观察性和治理
+|内存写入的批准门 | ✅ [Configurable per agent](/langsmith/fleet/manage-agent-settings) | ❌ | ❌ | ❌ | — |
 
-**Fleet** 最明显的优势是它与 LangSmith 的本地连接。每个代理运行都在LangSmith中进行跟踪，从而可以轻松调试性能并大规模运行评估。其他平台提供基本的日志记录和审计跟踪，但没有一个平台能与 Fleet 通过专用可观察性平台进行 LLM 感知跟踪、评估和调试的深度相媲美。
+### 可观察性和治理
+
+**Fleet** 最明显的优势是它与 LangSmith 的原生连接。每个代理运行都在LangSmith中进行跟踪，从而可以轻松调试性能并大规模运行评估。其他平台提供基本的日志记录和审计跟踪，但没有一个平台能与 Fleet 通过专用可观察性平台进行 LLM 感知跟踪、评估和调试的深度相媲美。
 
 |特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |原生追踪 | ✅ [LangSmith traces for every run](/langsmith/observability) | ✅ | ⚠️ | ⚠️ | ⚠️ |
 |评价| ✅ [LangSmith evaluations](/langsmith/evaluation-concepts) | ❌ | ❌ | ❌ | ⚠️ |
 
-### 代码导出和托管
+### 代码导出和托管**Fleet** 允许您通过 [Deep Agents](/oss/python/deepagents/overview)（Fleet 运行的开源代理运行时）将构建的任何代理导出为代码。导出的代理已获得 MIT 许可，可以独立于 Fleet 进行部署、在代码中进行修改，或通过 [API](/langsmith/fleet/code) 直接集成到您自己的应用程序中。此比较中的其他平台均不提供代码导出路径。
 
-**Fleet** 允许您通过 [Deep Agents](/oss/python/deepagents/overview)（Fleet 运行的开源代理运行时）将构建的任何代理导出为代码。导出的代理已获得 MIT 许可，可以独立于 Fleet 进行部署、在代码中进行修改，或通过 [API](/langsmith/fleet/code) 直接集成到您自己的应用程序中。此比较中的其他平台均不提供代码导出路径。**Fleet** 是本次比较中唯一具有自托管部署选项的平台。对于有合规性要求的团队，自托管和 BYOC（自带云）配置可让您完全在自己的基础设施内运行 Fleet。所有其他平台都是纯云托管服务。
+**Fleet** 是本次比较中唯一具有自托管部署选项的平台。对于有合规性要求的团队，自托管和 BYOC（自带云）配置可让您完全在自己的基础设施内运行 Fleet。所有其他平台都是纯云托管服务。
 
 |特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |云托管| ✅ | ⚠️ | ✅ | ✅ | ✅ |
-|自托管 | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详情 | ❌ | ❌ | ❌ | ❌ |
+|自托管 | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详细信息 | ❌ | ❌ | ❌ | ❌ |
 |定制型号| ⚠️ [Enterprise only](/langsmith/fleet/essentials#custom-models) | ❌ | ❌ | ⚠️ | ⚠️ |
 |从您的应用程序呼叫代理 | ✅ [API access](/langsmith/fleet/code) | ✅ | ⚠️ | ❌ | ✅ |
 |导出到代码 | ✅ [Export to Deep Agents](/langsmith/fleet/code) | ❌ | ❌ | ❌ | ❌ |
 
-### 集成和工具
+### 集成和工具A ✅ 表示集成可用；支持的操作和深度因平台而异。请参阅 [Fleet tool integrations](/langsmith/fleet/tools) 了解 Fleet 内置集成的完整列表以及每个集成的功能。
 
-A ✅ 表示集成可用；支持的操作和深度因平台而异。请参阅 [Fleet tool integrations](/langsmith/fleet/tools) 了解 Fleet 内置集成的完整列表以及每个集成的功能。|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 | Google Workspace（Gmail、云端硬盘、表格、文档）| ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
 | Microsoft 365（Outlook、团队、SharePoint、Excel）| ✅ | ✅ | ✅ | ❌ | ✅ |
@@ -113,7 +113,7 @@ A ✅ 表示集成可用；支持的操作和深度因平台而异。请参阅 [
 
 > [!注意]
 >
-> 最后更新时间为 2026 年 5 月 5 日。这些产品发展迅速。如果有任何更改，请[file an issue](https://github.com/langchain-ai/docs/issues)帮助我们保持此页面最新。
+> 最后更新时间为 2026 年 12 月 1 日。这些产品发展迅速。如果有任何更改，请[file an issue](https://github.com/langchain-ai/docs/issues)帮助我们保持此页面最新。
 
 ***
 

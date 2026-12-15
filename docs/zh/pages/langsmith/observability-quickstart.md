@@ -542,7 +542,7 @@ npx tsx index.ts
 * [Log traces to an agent](/langsmith/log-traces-to-agent)：通过代码或环境变量配置代理和环境。
 * [Agent Registry](/langsmith/agent-registry)：工作空间如何组织代理及其环境。
 
-记录跟踪后，使用 **[Chat](/langsmith/chat)** 对其进行分析，并获得人工智能支持的代理性能洞察。
+记录跟踪后，请 [Engine](/langsmith/ask-engine) 对其进行分析，并获得人工智能支持的代理性能洞察。
 
 ***
 

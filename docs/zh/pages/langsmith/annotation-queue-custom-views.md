@@ -1,78 +1,72 @@
-<!-- langchain-docs: translation failed; English fallback -->
+<!-- langchain-docs: machine-translated zh-CN from English source -->
 
 <!-- langchain-docs: Build custom views for annotation queues | https://docs.langchain.com/langsmith/annotation-queue-custom-views -->
 
-# Build custom views for annotation queues
+# 为注释队列构建自定义视图
 
-Build a custom view with LangSmith Chat to control how runs and threads appear to reviewers in an annotation queue.
+使用 Engine 构建自定义视图，以控制运行和线程在注释队列中向审阅者显示的方式。
 
-A *custom view* replaces the default trace view in the middle pane of an [annotation queue](/langsmith/annotation-queues) with a display you describe to [LangSmith Chat](/langsmith/chat). Use one to show reviewers only what they need to score, such as a chat transcript without tool calls or a question-and-answer card.
+*自定义视图* 将 [annotation queue](/langsmith/annotation-queues) 中间窗格中的默认跟踪视图替换为您向 [Engine](/langsmith/ask-engine) 描述的显示。使用一个仅向审阅者显示他们需要评分的内容，例如没有工具调用的聊天记录或问答卡。
 
-A custom view is display only. It cannot call the LangSmith API or the network, and it does not change the item list, the rubric, or the feedback reviewers submit. Custom views are workspace resources, so one view can serve several queues.
+自定义视图仅用于显示。它无法调用 LangSmith API 或网络，并且不会更改项目列表、标题或审阅者提交的反馈。自定义视图是工作区资源，因此一个视图可以为多个队列提供服务。
 
-Custom views succeed [custom output rendering](/langsmith/custom-output-rendering), which will be deprecated. A queue can use one or the other, not both.
+Custom views succeed [custom output rendering](/langsmith/custom-output-rendering), which will be deprecated.队列可以使用其中之一，但不能同时使用两者。
 
-> [!NOTE]
+> [!注意]
 >
-> Custom views are on by default on LangSmith Cloud. On self-hosted LangSmith, custom views require v0.18 or later, with [Chat enabled](/langsmith/self-host-insights-chat).
+> LangSmith Cloud 上默认启用自定义视图。在自托管 LangSmith 上，自定义视图需要 v0.18 或更高版本以及 [Engine chat enabled](/langsmith/self-host-insights-chat)。
 
-## Requirements
+## 要求
 
-* Creating, editing, renaming, or removing a queue's custom view requires the `annotation-queues:update` permission on that queue.
-* Deleting a view from the workspace also requires the `annotation-queues:delete` permission.
-* Custom views are available on [single-run annotation queues](/langsmith/annotation-queues#single-run-annotation-queues) only, not on pairwise queues.
+* 创建、编辑、重命名或删除队列的自定义视图需要该队列的 `annotation-queues:update` 权限。
+* 从工作区删除视图也需要 `annotation-queues:delete` 权限。
+* 自定义视图仅适用于 [single-run annotation queues](/langsmith/annotation-queues#single-run-annotation-queues)，不适用于成对队列。
 
-## Create a custom view
+## Create a custom view要为队列创建自定义视图：
 
-To create a custom view for a queue:
-
-1. Open the annotation queue.
-2. In the item header, turn on the **Custom view** toggle. If the queue has no view yet, the pane shows **No custom view configured for this annotation queue**.
-3. Click **New custom view**. Chat opens and asks **What should reviewers see?**
+1. 打开注释队列。
+2. 在项目标题中，打开 **自定义视图** 开关。如果队列还没有视图，该窗格将显示**没有为此注释队列配置自定义视图**。
+3. 单击**新建自定义视图**。聊天面板打开，引擎询问 **审阅者应该看到什么？**
 4. Describe the view, or pick a suggestion such as **Show it as a chat conversation**, **Summarize as a Q\&A card**, or **Hide tool calls and system messages**.
-5. Check the live preview, which renders the current queue item. Keep describing changes in Chat until the view looks right.
-6. Click **Save**, enter a name in the **Name your custom view** dialog, and click **Save view**.
+5. 检查实时预览，该预览呈现当前队列项目。继续描述引擎的更改，直到视图看起来正确为止。
+6. 单击“**保存**”，在“**为自定义视图命名**”对话框中输入名称，然后单击“**保存视图**”。
 
-Nothing is saved until you click **Save**. To discard the draft, click **Cancel**.
+在单击“**保存**”之前，不会保存任何内容。要放弃草稿，请单击“**取消**”。
 
-One view renders every item in the queue. When a queue holds both runs and threads, ask Chat to handle both item types.
+一个视图呈现队列中的每一项。当队列同时容纳运行和线程时，请要求引擎处理这两种项目类型。
 
-## Reuse a view across queues
+## 跨队列重用视图
 
-To attach a view that already exists in the workspace, do one of the following:
+要附加工作区中已存在的视图，请执行以下操作之一：* 在空的自定义视图窗格中，单击“**使用现有视图**”并选择视图。
+* 在队列设置中的 **自定义视图** 下，从 **选择自定义视图** 选择器中选择视图。
 
-* In the empty custom view pane, click **Use an existing view** and select the view.
-* In the queue's settings, under **Custom View**, choose the view from the **Select a custom view** picker.
+当队列的 [custom output rendering](/langsmith/custom-output-rendering#for-annotation-queues) 打开时，设置选择器被禁用。关闭自定义输出渲染以使用自定义视图。
 
-The settings picker is disabled while [custom output rendering](/langsmith/custom-output-rendering#for-annotation-queues) is on for the queue. Turn off custom output rendering to use a custom view.
+## 编辑或管理视图
 
-## Edit or manage a view
+打开 **自定义视图** 后，单击项目标题中的 **编辑** 以打开视图菜单：
 
-With the **Custom view** toggle on, click **Edit** in the item header to open the view menu:
+* **编辑当前视图**：使用引擎重新打开保存的视图并描述更改。
+* **重命名视图**：更改名称。新名称显示在使用该视图的每个队列上。
+* **新的自定义视图**：为此队列构建不同的视图。
+* **删除自定义视图**：从该队列中分离视图。该视图保留在其他队列的工作区中。
+* **删除视图**：从工作区中删除视图。这会将其从使用它的每个队列中删除，并且无法撤消。
 
-* **Edit current view**: Reopen Chat with the saved view and describe the changes.
-* **Rename view**: Change the name. The new name shows on every queue that uses the view.
-* **New custom view**: Build a different view for this queue.
-* **Remove custom view**: Detach the view from this queue. The view stays in the workspace for other queues.
-* **Delete view**: Delete the view from the workspace. This removes it from every queue that uses it and cannot be undone.
+当您将编辑保存到其他队列也使用的视图时，LangSmith 会询问如何应用它们：
 
-When you save edits to a view that other queues also use, LangSmith asks how to apply them:
+* **更新所有队列**：更改共享视图出现的所有位置。
+* **另存为新视图**：保存仅此队列使用的副本。
 
-* **Update for all queues**: Change the shared view everywhere it appears.
-* **Save as new view**: Save a copy that only this queue uses.
+## 在默认视图和自定义视图之间切换项目标题中的 **自定义视图** 切换器可在默认跟踪视图和队列的自定义视图之间切换。当队列具有自定义视图时，审阅者将从其开始。 LangSmith 记住每个队列中每个审阅者的选择。
 
-## Switch between default and custom views
-
-The **Custom view** toggle in the item header switches between the default trace view and the queue's custom view. When a queue has a custom view, reviewers start on it. LangSmith remembers each reviewer's choice per queue.
-
-## See also
+## 另请参阅
 
 * [Use annotation queues](/langsmith/annotation-queues)
-* [LangSmith Chat](/langsmith/chat)
+* [Chat with Engine](/langsmith/ask-engine)
 * [Custom apps](/langsmith/custom-apps)
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/annotation-queue-custom-views.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/annotation-queue-custom-views.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

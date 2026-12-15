@@ -233,7 +233,7 @@ for chunk in agent.stream(  # [!code highlight]
             print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d03fd07d-595e-403a-9ac0-9aed4b9d5e6d/r)
+> [card] [View example trace](https://smith.langchain.com/public/e8df27e5-4ab1-4755-aa81-0aa98c6cc185/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -531,7 +531,7 @@ for chunk in agent.stream(
         print(text[0]["text"], end="")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/bd79ab0d-e2eb-4775-838a-7404d3c8a453/r)
+> [card] [View example trace](https://smith.langchain.com/public/9cfa7a90-17ef-4d08-a147-074b48230295/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -859,6 +859,10 @@ for chunk in agent.stream(
 
 print(structured_response)
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/8dd3fd60-0068-4fff-ab35-ebbb2ec7c7ed/r)
+>
+> Open a public LangSmith run for this example.
 
 With the [provider strategy](/oss/python/langchain/structured-output#provider-strategy), read the same field from the final state. This strategy does not use a tool call to return the structured response.
 

@@ -35,15 +35,15 @@ Both the `ext_authz` service and the transformer are customer-deployed component
 
 ## Prerequisites
 
-* LangSmith Enterprise plan (SaaS or self-hosted on version 0.13.33+)
+* LangSmith Enterprise plan (SaaS or self-hosted on version 0.13.33 or later)
 * Kubernetes cluster with Helm 3
 * Envoy v1.37 or later (the Helm chart defaults to `envoyproxy/envoy:v1.37-latest`)
 * The URL of your upstream LLM provider or gateway (the destination the proxy will forward requests to)
 
 > [!NOTE]
 >
-> The auth proxy currently supports the [Playground](/langsmith/prompt-engineering-concepts), [Evals](/langsmith/evaluation), [Fleet](/langsmith/fleet), [Chat](/langsmith/chat), and [Insights](/langsmith/insights) features.
-> Playground and Evals are available in v0.13.33+. Chat and Insights are available in v0.13.39+.
+> The auth proxy currently supports the [Playground](/langsmith/prompt-engineering-concepts), [Evals](/langsmith/evaluation), [Fleet](/langsmith/fleet), [Engine chat](/langsmith/ask-engine), and [Insights](/langsmith/insights) features.
+> Playground and Evals are available in v0.13.33 or later. Engine chat and Insights are available in v0.13.39 or later.
 
 ## 1. Configure JWT signing (self-hosted LangSmith only)
 
@@ -762,7 +762,7 @@ The JWT is passed to your `ext_authz` or transformer service in the `x-langsmith
 > [accordion] Can the LangSmith to auth proxy connection use HTTP instead of HTTPS?
 >
 > Yes, but only in self-hosted, and we generally recommend placing the auth proxy behind a dedicated ingress so communication uses HTTPS. To allow HTTP, add `LLM_AUTH_PROXY_ACCEPT_HTTP` to `commonEnv` and `playground.deployment.extraEnv` in your [LangSmith `values.yaml`](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/values.yaml).
-> To enable HTTP traffic to the auth proxy for [Chat and Insights](/langsmith/self-host-insights-chat), set this environment variable in the respective `extraEnv` sections: `config.polly.agent.extraEnv` (for Chat, which was formerly called Polly) and `config.insights.agent.extraEnv`.
+> To enable HTTP traffic to the auth proxy for [Engine chat and Insights](/langsmith/self-host-insights-chat), set this environment variable in the respective `extraEnv` sections: `config.polly.agent.extraEnv` (for Engine chat, formerly Polly) and `config.insights.agent.extraEnv`.
 
 > [accordion] Does the auth proxy work without a public ingress?
 >

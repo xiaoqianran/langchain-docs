@@ -2,9 +2,9 @@
 
 <!-- langchain-docs: LangSmith Engine | https://docs.langchain.com/langsmith/engine -->
 
-# LangSmith 发动机
+# LangSmith发动机
 
-LangSmith 引擎是代理工程的代理，将生产跟踪转化为整个开发生命周期的建议、修复和数据集。
+LangSmith Engine 是代理工程的代理，将生产跟踪转化为整个开发生命周期的建议、修复和数据集。
 
 LangSmith引擎是代理工程的LangSmith代理。根据您的生产跟踪，它会提出解决问题或优化代理的建议，每个建议都会提供诊断和建议的修复方案，因此您可以交付更可靠的代理，而无需手动搜索跟踪。设置 [goals](/langsmith/engine-goals) 使 Engine 专注于您关心的结果，例如成本或答案质量，并跟踪 Engine 的更改是否改善了每个结果。首先，将 [set up Engine](/langsmith/engine-setup) 替换为 [agent environment](/langsmith/agent-environments)。
 
@@ -27,7 +27,7 @@ LangSmith引擎是代理工程的LangSmith代理。根据您的生产跟踪，�
 Engine 和 [Insights](/langsmith/insights) 都分析您的痕迹，但它们回答不同的问题：
 
 * **Insights** 是一种分析工具。 Insights 将跟踪分为自动生成或由您定义的类别。它报告每个类别的指标，以便您可以了解使用模式如何随时间变化。
-* **引擎** 建议对您的代理进行特定更改。它提出的每项建议都附带诊断、支持诊断的跟踪以及建议的修复方案。
+* **引擎** 建议对您的代理进行特定更改。它提出的每项建议都附带诊断、支持诊断的痕迹以及建议的修复方案。
 
 使用见解来了解人们如何使用您的代理。使用 Engine 了解如何改进您的代理。
 
@@ -73,7 +73,7 @@ flowchart LR
 * **更改建议的严重性**：引擎记录该类别对您的客服人员的重要性。
 * **打开拉取请求**：引擎记录该类别是真实的并且值得建议修复。
 
-例如，假设您的代理处理付款，并且引擎将包含完整信用卡号的跟踪标记为未经编辑的个人身份信息 (PII)。您的代理按照设计处理卡号，因此您将建议标记为**错误标记**，原因是“此代理将卡号作为结帐的一部分进行处理”。引擎记录支付流程中预期的卡号。如果您不断拒绝同一类别中的建议，引擎会一次将该类别的严重性降低一级。它不会跌破低点，因此该模式保持可见，而不会排除紧急建议。引擎不会从自动化带来的更改（例如拉取请求合并）或通过[LangSmith Chat](/langsmith/chat#engine)采取的操作中学习。要查看或更正引擎所了解的内容，请编辑代理概述的 **用户首选项** 部分。
+例如，假设您的代理处理付款，并且引擎将包含完整信用卡号的跟踪标记为未经编辑的个人身份信息 (PII)。您的代理按照设计处理卡号，因此您将建议标记为**错误标记**，原因是“此代理将卡号作为结帐的一部分进行处理”。引擎记录支付流程中预期的卡号。如果您不断拒绝同一类别中的建议，引擎会一次将该类别的严重性降低一级。它不会跌破低点，因此该模式保持可见，而不会排除紧急建议。引擎不会从自动化带来的更改（例如拉取请求合并）或您[ask Engine to take](/langsmith/ask-engine#engine)的操作中学习。要查看或更正引擎所了解的内容，请编辑代理概述的 **用户首选项** 部分。
 
 ## 为什么要连接存储库
 
@@ -82,7 +82,7 @@ flowchart LR
 在 GitHub 上，Engine 的访问来自 GitHub App，并且仅限于两个操作：
 
 * **阅读**您在安装应用程序时选择的存储库。
-* **从它创建的修复分支中打开拉取请求**。
+* **从它创建的修复分支打开拉取请求**。
 
 在 GitLab 上，引擎充当工作区管理员连接其访问令牌的帐户，通常是专用服务帐户。引擎在帐户角色的权限内读取帐户所属的项目，推送修复分支并打开合并请求。引擎永远不会合并拉取或合并请求。它提出的每项更改都会经过您的审查和分支保护规则。您可以随时通过卸载 GitHub 应用程序或断开 GitLab 来撤销访问权限。有关令牌生命周期、沙箱和保留的信息，请参阅引擎安全性的 [GitHub](/langsmith/engine-security#github-integration) 和 [GitLab](/langsmith/engine-security#gitlab-integration) 部分。要连接存储库，请参阅[Connect Engine to your repository](/langsmith/engine-repositories)。
 
@@ -140,11 +140,12 @@ flowchart LR
 >
 > 让引擎读取您的源代码并打开带有建议修复的拉取请求。
 
-## 另请参阅* [Engine notifications](/langsmith/engine-notifications)：向 Slack、Jira 或您的事件管理和分页工具发送建议。
+## 另请参阅* [Chat with Engine](/langsmith/ask-engine)：在 LangSmith 或 Slack 中调查跟踪并创建数据集，并在 Slack 中安排检查。
+* [Engine notifications](/langsmith/engine-notifications)：向 Slack、Jira 或您的事件管理和分页工具发送建议。
 * [Validate fixes automatically](/langsmith/engine-fix-validation)：在引擎修复之前和之后重放推荐的跟踪，以确认修复有效（测试版，仅限LangSmith云）。
 * [Probe your agent with Red Teaming](/langsmith/engine-red-teaming)：在故障到达生产环境之前使用合成请求探测已部署的代理（测试版，仅限LangSmith 云）。
 * [Engine security](/langsmith/engine-security)：引擎如何处理您的数据，及其 GitHub 和模型子处理器控件。
-* [Engine on self-hosted and BYOC](/langsmith/engine-self-hosted)：在自托管 LangSmith 实例或 BYOC 数据平面上安装并运行 Engine。
+* [Engine on self-hosted and BYOC](/langsmith/engine-self-hosted)：在自托管LangSmith实例或BYOC数据平面上安装并运行引擎。
 
 ***
 

@@ -11,7 +11,7 @@
 * [**Playground**](/langsmith/prompt-engineering-concepts)
 * [**Evaluators**](/langsmith/evaluation)
 * [**Fleet**](/langsmith/fleet/index)
-* [**Chat**](/langsmith/chat)
+* [**Engine**](/langsmith/ask-engine)
 * [**Insights**](/langsmith/insights)
 * [**LLM Gateway**](/langsmith/llm-gateway-model-configurations)
 
@@ -26,8 +26,8 @@
 |游乐场|完整的模型控制——查看和调整所有参数。无内置模型；依赖于工作区配置。 |
 |评估者|完整的模型控制——查看和调整所有参数。无内置模型；依赖于工作区配置。 |
 |舰队|默认情况下从精选列表中进行选择。您还可以添加自定义工作区配置。 |
-|聊天 |默认情况下从精选列表中进行选择。您还可以添加自定义工作区配置。 |
-|见解（思考）|用于深度分析的模型。默认情况下，从包含提供商建议的精选列表中进行选择。您还可以添加自定义工作区配置。 |
+|发动机|默认情况下从精选列表中进行选择。您还可以添加自定义工作区配置。 |
+|见解（思考）|用于深度分析的模型。默认情况下，从包含提供商推荐的精选列表中进行选择。您还可以添加自定义工作区配置。 |
 |见解（总结）|用于轻量级汇总的模型。默认情况下，从包含提供商推荐的精选列表中进行选择。您还可以添加自定义工作区配置。 |
 
 所有功能都支持自定义工作区配置，因此您可以使用任何提供程序或模型，甚至对于默认显示精选列表的功能也是如此。> [!注意]
@@ -38,7 +38,7 @@
 
 设置功能默认模型需要`workspaces:settings:manage`或`workspaces:manage`。更改工作空间模型或提供商限制需要 `workspaces:security-policy:manage` 或 `workspaces:manage`。更改模型配置可用的功能也适用于 `workspaces:manage-model-configs`。在 UI 中，禁用当前默认值还需要清除它的权限。
 
-要配置 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-model-configurations) 中的功能访问：
+要在 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-model-configurations) 中配置功能访问：
 
 1. 导航到 **设置** > **模型配置**。
 2. 在 **功能访问** 表中，找到您要配置的功能。
@@ -97,7 +97,7 @@
 * **工作空间优先于名称冲突。** 当工作空间配置和组织范围的配置共享相同名称时，工作空间版本优先。
 * **机密存储位置。** 在 LangChain 云（非 BYOC）上，组织范围配置的机密存储在 LangChain 云控制平面上。在 BYOC 部署中，您可以使用数据平面切换器配置模型机密的写入位置。
 
-## 配置**配置**表是工作区的命名模型配置的共享库。您在LangSmith（包括来自[Playground](/langsmith/managing-model-configurations)）中创建的配置将显示在此处，您可以在所有功能中重复使用它们。
+## 配置**配置**表是工作区的命名模型配置的共享库。您在LangSmith（包括来自[Playground](/langsmith/managing-model-configurations)）中创建的配置显示在此处，您可以在所有功能中重复使用它们。
 
 ### 创建配置
 
@@ -112,7 +112,7 @@
    * **提供商配置**：提供商 API、基本 URL
    * **选项**：停止序列、种子、JSON 模式、额外标头、每秒请求数、额外参数
 
-   可用参数因提供商而异——有关详细信息，请参阅提供商的文档。
+   可用参数因提供商而异 - 有关详细信息，请参阅提供商的文档。
 6. 单击“**保存**”。
 
 ### 编辑配置
@@ -162,7 +162,7 @@ OAuth 字段遵循保护存储秘密的编辑行为：* **秘密往返**：服�
 ```mermaid actions={false} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 sequenceDiagram
     autonumber
-    participant Caller as LangSmith service<br/>(Playground, Evals, Insights, Chat, Fleet)
+    participant Caller as LangSmith service<br/>(Playground, Evals, Insights, Engine, Fleet)
     participant Broker as Token broker
     participant Cache as Redis cache
     participant IdP as Customer IdP
@@ -192,8 +192,8 @@ sequenceDiagram
 
 无论何时使用模型配置，都会遵循启用 OAuth 的配置：* [**Playground**](/langsmith/prompt-engineering-concepts)：聊天运行和实验运行。
 * [**Evaluators**](/langsmith/evaluation)：LLM 作为法官配置、重用、预览测试和评估器详细信息 当每个提示解析为支持 OAuth 的配置时，测试全部跳过工作区秘密提示。
-* [**Insights**](/langsmith/insights)：思考和总结配置独立解析。
-* [**Chat**](/langsmith/chat)
+* [**Insights**](/langsmith/insights)：思考和总结配置独立解决。
+* [**Engine**](/langsmith/ask-engine)
 * [**Fleet**](/langsmith/fleet/index)
 
 在配置上启用 OAuth 时，LangSmith 不会提示输入该配置的工作区密钥，因为代理在请求时提供凭据。

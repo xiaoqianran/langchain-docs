@@ -6,7 +6,7 @@ Run SmithDB alongside ClickHouse on a self-hosted LangSmith Kubernetes installat
 
 > [!NOTE]
 >
-> SmithDB is an opt-in datastore for self-hosted LangSmith. ClickHouse is required on LangSmith 0.16 and remains the default on 0.17. Do not disable ClickHouse on any version below 0.17. The minimum LangSmith version depends on your cloud. See [Cloud support](#cloud-support).
+> SmithDB is an opt-in datastore for self-hosted LangSmith. ClickHouse is required on LangSmith 0.16 and remains the default on 0.17. To remove ClickHouse from an existing installation, follow [Decommission ClickHouse](/langsmith/self-host-smithdb-decommission-clickhouse). The minimum LangSmith version depends on your cloud. See [Cloud support](#cloud-support).
 
 SmithDB is a columnar datastore built for agent trace data: deeply nested spans, multi-modal content, and spans that stay open for hours. It keeps durable data in object storage with a per-pod disk cache, and serves LangSmith trace ingestion and queries alongside the existing ClickHouse datastore.
 
@@ -35,6 +35,10 @@ Some LangSmith features, such as the Trajectory view, trajectory evaluators, and
 > [card] [Migrate historical data](/langsmith/self-host-smithdb-migrate)
 >
 > Backfill ClickHouse history into SmithDB before query cutover.
+
+> [card] [Decommission ClickHouse](/langsmith/self-host-smithdb-decommission-clickhouse)
+>
+> Stop ClickHouse reads, back up its data, and remove it after SmithDB handles all traffic.
 
 > [card] [Recommended alerts](/langsmith/self-host-smithdb-alerts)
 >

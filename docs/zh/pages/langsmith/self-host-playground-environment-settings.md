@@ -76,7 +76,7 @@ playground:
           defaultMode: 0444
 ```
 
-### 使用工作负载身份在 GKE 上运行的自托管 LangSmith 上，Playground 可以使用工作负载联合身份验证和 ADC，而不是服务帐户 JSON 密钥。请参阅 [Authenticate Vertex AI with GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity) 配置 Playground 以及 Chat、Insights 和 Fleet。
+### 使用工作负载身份在 GKE 上运行的自托管 LangSmith 上，Playground 可以使用工作负载联合身份验证和 ADC，而不是服务帐户 JSON 密钥。请参阅 [Authenticate Vertex AI with GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity) 来配置 Playground 以及 [Engine chat](/langsmith/ask-engine)、Insights 和 Fleet。
 
 ## AWS IRSA (EKS)
 

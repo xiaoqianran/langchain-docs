@@ -555,7 +555,7 @@ For more information about the memory store, see the [Persistence](/oss/python/l
 > )
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/5946cae1-60bb-419a-abb2-702803b9193a/r)
+> > [card] [View example trace](https://smith.langchain.com/public/bb07b806-5c4d-4aa8-9840-5e612dc68267/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -601,7 +601,7 @@ For more information about the memory store, see the [Persistence](/oss/python/l
 >     )
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/23b38cfc-f6f7-478b-a7a6-9cf35c6cd775/r)
+> > [card] [View example trace](https://smith.langchain.com/public/2b77e9a4-0acc-4d83-a665-5427149bf969/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -987,7 +987,7 @@ For more information about the memory store, see the [Persistence](/oss/python/l
 > item = store.get(("users",), "user_123")
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/97b910b3-993e-40e1-b2b2-fd440b5c2421/r)
+> > [card] [View example trace](https://smith.langchain.com/public/7e4f7f4f-3653-4032-adc8-e9ccafdb8fb5/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -1037,7 +1037,7 @@ For more information about the memory store, see the [Persistence](/oss/python/l
 >     )
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/91fa8f98-cc76-4f78-977e-31e6524bc822/r)
+> > [card] [View example trace](https://smith.langchain.com/public/cb2f5bd9-15f2-4feb-ab80-e7fd4bce80bb/r)
 > >
 > > Open a public LangSmith run for this example.
 

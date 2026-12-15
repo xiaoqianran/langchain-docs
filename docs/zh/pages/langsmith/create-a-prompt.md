@@ -22,7 +22,7 @@ Playground 的左侧面板是提示的可编辑视图。
 
 ### 模板格式
 
-默认的[template format](/langsmith/prompt-template-format)是f-string，但是您可以通过单击提示框下方的下拉框将提示模板格式更改为musache。
+默认的[template format](/langsmith/prompt-template-format)是f-string，但是您可以通过单击提示框下方的下拉框将提示模板格式更改为小胡子。
 
 ### 添加模板变量
 
@@ -40,13 +40,13 @@ Playground 的左侧面板是提示的可编辑视图。
 
 有关一般提示模板格式和两种语法示例的更多详细信息，请参阅 [Prompt template format](/langsmith/prompt-template-format) 指南​​。
 
-### 结构化输出将输出模式添加到提示中将以结构化格式获得输出。了解更多关于[structured output](/langsmith/prompt-engineering-concepts#structured-output)的信息。
+### 结构化输出将输出模式添加到提示中将会获得结构化格式的输出。了解更多关于[structured output](/langsmith/prompt-engineering-concepts#structured-output)的信息。
 
 ### 工具
 
 您还可以通过单击提示编辑器底部的**+工具**按钮来添加工具。有关如何使用工具的更多信息，请参阅[Use tools](/langsmith/use-tools)。
 
-使用 Playground 中的 **[Chat](/langsmith/chat)** 生成工具、创建输出模式并在 AI 帮助下优化提示。
+在 Playground 中，要求 [Engine](/langsmith/ask-engine#prompt-engineering) 生成工具、创建输出模式并优化提示。
 
 ## 运行提示
 
@@ -60,13 +60,13 @@ Playground 的左侧面板是提示的可编辑视图。
 
 要保存提示，请单击 **保存** 按钮并为提示命名。
 
-您在 Playground 设置中选择的模型和配置将随提示一起保存。当您重新打开提示时，模型和配置将自动从保存的版本加载。
+您在游乐场设置中选择的模型和配置将随提示一起保存。当您重新打开提示时，模型和配置将自动从保存的版本加载。
 
 > [!提示]
 >
-> 第一次创建公共提示时，系统会要求您设置 LangChain 集线器句柄。您的所有公共提示都将链接到此句柄。在共享工作区中，将为整个工作区设置此句柄。## 查看提示
+> 第一次创建公共提示时，系统会要求您设置 LangChain 集线器句柄。您的所有公共提示都将链接到此句柄。在共享工作区中，将为整个工作区设置此句柄。
 
-创建提示后，您可以在左侧边栏中的 **提示** 下查看提示表。
+## 查看提示创建提示后，您可以在左侧边栏中的 **提示** 下查看提示表。
 
 **所有提示** 过滤器排除链接到 LLM 作为法官评估者的提示，包括在线和离线评估者。要查看这些提示，请从筛选器下拉列表中选择 **在评估器中使用**。
 

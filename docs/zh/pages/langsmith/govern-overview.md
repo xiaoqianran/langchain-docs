@@ -20,9 +20,9 @@
 >
 > 管理用户、角色 (RBAC)、基于属性的访问 (ABAC) 和身份验证。
 
-> [卡][Tools](/langsmith/chat)
+> [卡][Tools](/langsmith/langsmith-cli)
 >
-> 管理工具和 LangSmith CLI。
+> 管理工具、技能和 LangSmith CLI。
 
 > [卡][Auditing & compliance](/langsmith/audit-logs)
 >

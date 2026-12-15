@@ -64,7 +64,7 @@ Deep Agents 以两种模式运行，您的工具、中间件和子代理在它�
 
 如果您已使用 SDK 进行构建并需要托管运行时，请参阅 [Move from Deep Agents](/langsmith/javascript/managed-agents-migrate)。> [!提示]
 >
-> 对于跨任何模型提供程序工作的无代码托管代理平台，请使用 [LangSmith Fleet](/langsmith/fleet/index)。 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)仅限于Anthropic生态系统。
+> 对于无代码托管代理平台，您可以按工作而不是按提供商选择模型层，请使用 [LangSmith Fleet](/langsmith/fleet/index)。 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)仅限于Anthropic生态系统。
 
 ### 法学硕士
 

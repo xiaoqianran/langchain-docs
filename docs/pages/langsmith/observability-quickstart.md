@@ -550,7 +550,7 @@ The outer span captures your `assistant` function's inputs and outputs. The nest
 * [Log traces to an agent](/langsmith/log-traces-to-agent): configure the agent and environment in code or with environment variables.
 * [Agent Registry](/langsmith/agent-registry): how workspaces organize agents and their environments.
 
-After logging traces, use **[Chat](/langsmith/chat)** to analyze them and get AI-powered insights into your agent's performance.
+After logging traces, ask [Engine](/langsmith/ask-engine) to analyze them and get AI-powered insights into your agent's performance.
 
 ***
 

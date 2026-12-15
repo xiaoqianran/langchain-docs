@@ -543,7 +543,7 @@ In the LangSmith Playground, open the Gemini Enterprise Agent Platform provider 
 
 #### GKE workload identity for self-hosted LangSmith
 
-Self-hosted LangSmith on GKE can use Workload Identity Federation and Application Default Credentials (ADC) instead of a JSON key. This keyless alternative supports Playground, Chat (`polly` in Helm), Insights, and Fleet. See [Authenticate Vertex AI with GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity) to configure each workload identity.
+Self-hosted LangSmith on GKE can use Workload Identity Federation and Application Default Credentials (ADC) instead of a JSON key. This keyless alternative supports Playground, [Engine chat](/langsmith/ask-engine) (`polly` in Helm), Insights, and Fleet. See [Authenticate Vertex AI with GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity) to configure each workload identity.
 
 ### Available models
 

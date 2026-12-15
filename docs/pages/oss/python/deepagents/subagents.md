@@ -1125,7 +1125,7 @@ if __name__ == "__main__":
         print(token.text, end="", flush=True)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/71a8e770-09d6-4960-94da-9408e07be2c7/r)
+> [card] [View example trace](https://smith.langchain.com/public/4ffaf674-2baf-4723-9052-f7b9132860f9/r)
 >
 > Open a public LangSmith run for this example.
 

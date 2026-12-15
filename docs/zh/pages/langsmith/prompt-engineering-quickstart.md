@@ -4,9 +4,9 @@
 
 # 提示工程快速入门
 
-提示指导大型语言模型 (LLM) 的行为。 [*Prompt engineering*](/langsmith/prompt-engineering-concepts) 是精心设计、测试和完善您向 LLM 提供的说明的过程，以便产生可靠且有用的答复。
+提示指导大型语言模型 (LLM) 的行为。 [*Prompt engineering*](/langsmith/prompt-engineering-concepts) 是精心设计、测试和完善您向法学硕士提供的说明的过程，以便产生可靠且有用的答复。
 
-LangSmith 提供了用于创建、版本化、测试和协作提示的工具。您还会遇到常见概念，例如 [*prompt templates*](/langsmith/prompt-engineering-concepts#prompts-vs-prompt-templates)（它允许您重用结构化提示）和 [*variables*](/langsmith/prompt-engineering-concepts#f-string-vs-mustache)（它允许您动态地将值（例如用户的问题）插入到提示中）。
+LangSmith 提供用于创建、版本化、测试和协作提示的工具。您还会遇到常见概念，例如 [*prompt templates*](/langsmith/prompt-engineering-concepts#prompts-vs-prompt-templates)（它允许您重用结构化提示）和 [*variables*](/langsmith/prompt-engineering-concepts#f-string-vs-mustache)（它允许您动态地将值（例如用户的问题）插入到提示中）。
 
 在本快速入门中，您将使用 UI 或 SDK 创建、测试和改进提示。本快速入门将使用 OpenAI 作为示例 LLM 提供商，但相同的工作流程适用于其他提供商。
 
@@ -262,7 +262,7 @@ LangSmith 提供了用于创建、版本化、测试和协作提示的工具。�
 * 在本教程中了解如何将 Playground 设置为 [Test multi-turn conversations](/langsmith/multiple-messages)。
 * 了解如何在数据集而不是单个示例上测试提示的性能，请参阅[Run an evaluation from the Playground](/langsmith/run-evaluation-from-playground)。
 
-使用 Playground 中的 **[Chat](/langsmith/chat)** 来帮助优化提示、生成工具和创建输出模式。
+在 Playground 中，要求 [Engine](/langsmith/ask-engine#prompt-engineering) 优化您的提示、生成工具并创建输出模式。
 
 ***
 

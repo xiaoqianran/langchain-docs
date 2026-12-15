@@ -38,6 +38,7 @@ You can also implement your own custom store by extending the [`BaseStore`](http
 | Integration | Downloads |
 | :- | :- |
 | [`LoomStore`](https://github.com/ClickHouse/loom/blob/v1.4.1/docs/features/integrations/frameworks.md#langgraphjs) | [  ![Downloads per month](https://img.shields.io/npm/dm/@clickhouse/loom?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@clickhouse/loom) |
+| [`MirabaseStore`](https://github.com/mirabase/mirabase/blob/main/docs/integrations/langgraph.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@mirabase/langgraph?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@mirabase/langgraph) |
 | [`AlBuddyMemoryStore`](https://github.com/flytomoon/al-buddy-memory/blob/main/docs/integrations/langchain.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/al-buddy-memory?style=flat-square\&label=%20&)](https://www.npmjs.com/package/al-buddy-memory) |
 | [`InMemoryStore`](/oss/javascript/integrations/stores/in_memory) | N/A |
 | [`LocalFileStore`](/oss/javascript/integrations/stores/file_system) | N/A |

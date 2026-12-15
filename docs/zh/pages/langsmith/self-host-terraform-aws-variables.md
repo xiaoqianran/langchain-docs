@@ -177,11 +177,11 @@ Terraform 拒绝将 `enable_envoy_gateway`、`enable_istio_gateway` 和 `enable_
 | `enable_fleet` | `false` |没有|启用队列及其所需的主机后端。不需要`enable_deployments`。对于 `fleet_storage = "external"`（默认），要求 `postgres_source` 和 `redis_source` 为 `external`。取代`enable_agent_builder`。 || `fleet_storage` | `external` |没有| Fleet 保存 PostgreSQL 和 Redis 数据的位置：`external`（要求 `postgres_source` 和 `redis_source` 为 `external`）或 `in-cluster`。 |
 | `enable_insights` | `false` |没有|启用 Insights（人工智能驱动的跟踪分析）。需要 Insights 权利。存储遵循`insights_storage`。 |
 | `insights_storage` | `in-cluster` |没有| Insights 保存其 PostgreSQL 和 Redis 数据的位置：`in-cluster`（图表 StatefulSets）或 `external`（共享 RDS 和 ElastiCache 上的专用数据库；要求 `postgres_source` 和 `redis_source` 为 `external`）。 |
-| `enable_polly` | `false` |没有|启用 LangSmith 聊天（以前称为 Polly）。不需要`enable_deployments`。需要 LangSmith 聊天权限。存储遵循`polly_storage`。 |
-| `polly_storage` | `in-cluster` |没有| LangSmith Chat 保存其 PostgreSQL 和 Redis 数据的位置：`in-cluster` 或 `external`（与 `insights_storage` 规则相同）。 |
+| `enable_polly` | `false` |没有|启用 [Engine chat](/langsmith/ask-engine)（以前称为 LangSmith 聊天和 Polly）。不需要`enable_deployments`。需要包含与引擎聊天的许可证。存储遵循`polly_storage`。 |
+| `polly_storage` | `in-cluster` |没有|引擎聊天保存其 PostgreSQL 和 Redis 数据的位置：`in-cluster` 或 `external`（与 `insights_storage` 规则相同）。 |
 | `enable_standalone_polly` | `false` |没有| `enable_polly = true` 和 `polly_storage = "external"` 的旧简写：共享 RDS 和 ElastiCache 上的专用数据库。要求 `postgres_source` 和 `redis_source` 为 `external`。 |
-| `enable_standalone_insights` | `false` |没有| `enable_insights = true` 和 `insights_storage = "external"` 的旧简写：共享 RDS 和 ElastiCache 上的专用数据库。 ClickHouse 仍然是必需的。要求 `postgres_source` 和 `redis_source` 为 `external`。 |
-| `enable_usage_telemetry` | `false` |没有|启用扩展使用遥测报告。 || `enable_sso_oidc` | `false` |没有|通过任何 OIDC 提供商启用 SSO 并关闭基本身份验证。首先将`oauth-client-id`、`oauth-client-secret`、`oauth-issuer-url`与`infra/scripts/manage-ssm.sh set`一起存储在SSM中；没有它们，`make init-values`就会失败。仅在首次安装后、确认组织管理员访问权限后才将其打开。 |
+| `enable_standalone_insights` | `false` |没有| `enable_insights = true` 和 `insights_storage = "external"` 的旧简写：共享 RDS 和 ElastiCache 上的专用数据库。 ClickHouse 仍然是必需的。要求 `postgres_source` 和 `redis_source` 为 `external`。 || `enable_usage_telemetry` | `false` |没有|启用扩展使用遥测报告。 |
+| `enable_sso_oidc` | `false` |没有|通过任何 OIDC 提供商启用 SSO 并关闭基本身份验证。首先将`oauth-client-id`、`oauth-client-secret`、`oauth-issuer-url`与`infra/scripts/manage-ssm.sh set`一起存储在SSM中；没有它们，`make init-values`就会失败。仅在首次安装后、确认组织管理员访问权限后才将其打开。 |
 
 > [!警告]
 >
@@ -191,7 +191,7 @@ Terraform 拒绝将 `enable_envoy_gateway`、`enable_istio_gateway` 和 `enable_
 
 |变量|默认 |必填|描述 |
 | - | - | - | - |
-| `enable_sandboxes` | `false` |没有|提供 LangSmith 沙箱先决条件：专用 JuiceFS 元数据 ElastiCache、`sandbox-host` 节点组和 JuiceFS 配置密钥。沙盒主机需要可用的 KVM (`/dev/kvm`)：裸机或嵌套虚拟化 x86_64 类型。需要 LangSmith Helm Chart v16 或更高版本。 |
+| `enable_sandboxes` | `false` |没有|提供 LangSmith 沙盒先决条件：专用 JuiceFS 元数据 ElastiCache、`sandbox-host` 节点组和 JuiceFS 配置密钥。沙盒主机需要可用的 KVM (`/dev/kvm`)：裸机或嵌套虚拟化 x86_64 类型。需要 LangSmith Helm Chart v16 或更高版本。 |
 | `sandbox_host_node_count` | `1` |没有|沙箱主机节点的固定数量。至少`1`。 |
 | `sandbox_host_instance_types` | `["m5d.metal"]` |没有|沙箱主机节点组的实例类型。必须公开 KVM。在没有实例存储的类型上，设置 `sandbox_host_local_nvme_bootstrap_enabled = false`。 |
 | `sandbox_host_local_nvme_bootstrap_enabled` | `true` |没有|格式化本地 NVMe 实例存储设备：第一个作为交换，其余作为 JuiceFS 缓存。 || `sandbox_host_local_nvme_expected_device_count` | `4` |没有|每个主机必须拥有的实例存储 NVMe 设备的数量。必须与实例类型匹配。 |
@@ -199,7 +199,7 @@ Terraform 拒绝将 `enable_envoy_gateway`、`enable_istio_gateway` 和 `enable_
 | `sandbox_juicefs_name` | `sandbox-juicefs` |没有|沙盒快照和文件系统状态的 JuiceFS 卷名称。 |
 | `sandbox_juicefs_redis_instance_type` | `cache.m6g.large` |没有| JuiceFS 元数据 Redis 的 ElastiCache 节点类型。 |
 | `sandbox_juicefs_redis_snapshot_retention_limit` | `7` |没有| JuiceFS 元数据 Redis 的自动快照天数，`0` 到 `35`。 |
-| `sandbox_juicefs_csi_config_secret_name` | `juicefs-csi-config` |没有| Terraform 在 LangSmith 命名空间中创建的 JuiceFS 配置密钥的名称，其键为 `name`、`metaurl`、`storage` 和 `bucket`。作为 `sandboxes.juicefs.existingSecretName` 传递到图表（图表 v16：`sandboxes.juicefs.csi.existingSecretName`）。 |
+| `sandbox_juicefs_csi_config_secret_name` | `juicefs-csi-config` |没有| Terraform 在 LangSmith 命名空间中创建的 JuiceFS 配置密钥的名称，其中包含键 `name`、`metaurl`、`storage` 和 `bucket`。作为 `sandboxes.juicefs.existingSecretName` 传递到图表（图表 v16：`sandboxes.juicefs.csi.existingSecretName`）。 |
 | `sandbox_juicefs_csi_config_secret_revision` | `1` |没有|增量重写只写 JuiceFS 配置密钥。重写不会重新启动`sandbox-host`，因此请在应用后重新启动它，例如使用默认发布名称和命名空间的`kubectl rollout restart deployment/langsmith-sandbox-host -n langsmith`。 |
 | `sandbox_service_url_base_url` | `""` |没有|在沙箱内运行的 HTTP 服务的基本 URL。主机需要通配符 DNS 和 TLS。 |
 
@@ -215,7 +215,7 @@ Terraform 拒绝将 `enable_envoy_gateway`、`enable_istio_gateway` 和 `enable_
 | `langsmith_deployments_encryption_key` |用于代理服务器托管的 Fernet 密钥。自动生成。绝对不能改变。 |
 | `langsmith_agent_builder_encryption_key` | Fleet 的 Fernet 密钥（为了兼容性而保留名称）。自动生成。绝对不能改变。 |
 | `langsmith_insights_encryption_key` | Fernet 洞察的关键。自动生成。绝对不能改变。 |
-| `langsmith_polly_encryption_key` | LangSmith 聊天的 Fernet 密钥（以前称为 Polly）。自动生成。绝对不能改变。 |
+| `langsmith_polly_encryption_key` |用于引擎聊天的 Fernet 密钥（以前称为 LangSmith Chat 和 Polly）。自动生成。绝对不能改变。 |
 | `sandbox_juicefs_redis_auth_token` | JuiceFS 元数据 Redis 身份验证令牌。当`enable_sandboxes = true`时自动生成。由 Terraform 阅读。 || `sandbox_callback_signing_jwk` | Ed25519 用于沙箱回调的私有 JWK。当`enable_sandboxes = true`时自动生成。 |
 
 ***

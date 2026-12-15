@@ -93,7 +93,7 @@ const model = new ChatOpenAI({ model: "gpt-6.1-sol" });
 要查找提供程序的可用模型名称，请参阅提供程序自己的文档。以下是一些受欢迎的提供商：
 
 |供应商|哪里可以找到型号名称 |
-| :- | :- |
+| :-| :- |
 | [OpenAI](/oss/javascript/integrations/providers/openai) | [OpenAI models page](https://platform.openai.com/docs/models) |
 | [Anthropic](/oss/javascript/integrations/providers/anthropic) | [Anthropic models page](https://docs.anthropic.com/en/docs/about-claude/models) |
 | [Google](/oss/javascript/integrations/providers/google) | [Google AI models page](https://ai.google.dev/gemini-api/docs/models) |
@@ -116,9 +116,10 @@ const model = await initChatModel("google:gemini-mythos");
 
 **路由器**（也称为代理或网关）使您可以通过单个 API 和凭证访问来自多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退和负载平衡等功能。
 
-|供应商|整合 |描述 |
+|供应商|整合|描述 |
 | :- | :- | :- |
 | [OpenRouter](https://openrouter.ai/) | [⟦T16⟧](/oss/javascript/integrations/chat/openrouter) |统一访问来自OpenAI、Anthropic、Google、Meta 等的模型 |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) | [⟦T17⟧](/oss/javascript/integrations/chat/vercel-ai-gateway) |统一访问来自OpenAI、Anthropic、Google 等的模型，并提供提供商回退和支出跟踪 |
 
 当您想要执行以下操作时，路由器很有用：* **使用单个 API 密钥和计费帐户访问许多提供商**
 * **动态切换模型**，无需管理多个提供商凭据
@@ -133,7 +134,7 @@ const response = await model.invoke("Hello!");
 
 ## OpenAI 兼容端点
 
-许多提供商提供与 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) 兼容的端点。您可以使用 [⟦T17⟧](/oss/javascript/integrations/chat/openai) 和自定义 `base_url` 连接到这些：
+许多提供商提供与 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) 兼容的端点。您可以使用 [⟦T18⟧](/oss/javascript/integrations/chat/openai) 和自定义 `base_url` 连接到这些：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -159,7 +160,7 @@ const model = new ChatOpenAI({
 >
 > 浏览所有聊天模型集成及其功能。
 
-> [卡片][All providers](/oss/javascript/integrations/providers/overview)
+> [卡][All providers](/oss/javascript/integrations/providers/overview)
 >
 > 查看提供商包和集成的完整列表。
 

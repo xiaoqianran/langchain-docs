@@ -67,7 +67,7 @@ async function main() {
 await main();
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/9ae45279-1954-4758-97aa-e7c6055fceee/r)
+> [card] [View example trace](https://smith.langchain.com/public/f2a6b07a-439a-4af9-9e3f-468ec0e1f6fb/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -103,7 +103,7 @@ await main();
 > }
 > ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/520bde61-62d9-4db2-be5e-bf7ef7b9a682/r)
+> > [card] [View example trace](https://smith.langchain.com/public/9277bdf2-3949-4663-9a2e-fa28ea840224/r)
 > >
 > > Open a public LangSmith run for this example.
 >
@@ -158,7 +158,7 @@ try {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/b6c76ac1-e6f6-4a44-9d07-68703e88f01b/r)
+> [card] [View example trace](https://smith.langchain.com/public/939c2032-f5a0-423c-bf07-2bc49263b7de/r)
 >
 > Open a public LangSmith run for this example.
 

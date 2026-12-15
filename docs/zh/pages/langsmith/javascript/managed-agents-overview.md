@@ -14,7 +14,7 @@ LangSmith 托管代理是在 LangSmith 上构建和部署生产代理的最简�
 
 选择您的构建方式：
 
-* **[Studio](/langsmith/build-an-agent)**（默认）：在 UI 中描述代理。 [LangSmith Chat](/langsmith/chat) 起草其配置。您可以在没有本地项目的情况下查看每个步骤、保存并进行测试。
+* **[Studio](/langsmith/build-an-agent)**（默认）：在 UI 中描述代理。 [Engine](/langsmith/ask-engine) 起草其配置。您可以在没有本地项目的情况下查看每个步骤、保存并进行测试。
 * **[Code](/langsmith/javascript/managed-agents-quickstart)**：将代理定义为文件项目并使用[⟦T0⟧ CLI](/langsmith/javascript/managed-agents-cli)进行部署。当您需要自定义工具、中间件或其他仅在代码中可用的功能时，请使用此功能。
 
 任一路径都会产生常规的[agent](/langsmith/agent-registry#agent)。它的跟踪、仪表板和评估器的行为相同。 LangSmith 提供以下所有内容：* **Deep Agents 工具**：代理循环，用于规划、调用工具、管理文件系统以及委托给子代理。参见[Deep Agents](/oss/javascript/deepagents/overview)。
@@ -75,7 +75,7 @@ LangSmith 托管代理运行开源 [Deep Agents](/oss/javascript/deepagents/over
 
 > [卡][Get started with Studio](/langsmith/build-an-agent)
 >
-> 在 Studio 中描述代理并让 LangSmith Chat 起草其配置。
+> 在 Studio 中描述代理并让 Engine 起草其配置。
 
 > [卡][Get started locally](/langsmith/javascript/managed-agents-quickstart)
 >
@@ -93,7 +93,7 @@ LangSmith 托管代理运行开源 [Deep Agents](/oss/javascript/deepagents/over
 
 > [卡][Evals](/langsmith/javascript/managed-agents-evals)
 >
-> 使用编码代理和 langchain 评估工程技能开发 Harbor 评估。
+> 使用编码代理和 langchain-eval-engineering 技能开发 Harbor 评估。
 
 > [卡][Agent Server](/langsmith/agent-server)
 >

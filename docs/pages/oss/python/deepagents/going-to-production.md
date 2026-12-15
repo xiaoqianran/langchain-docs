@@ -28,7 +28,7 @@ This page covers:
 
 ![LangSmith Managed Agents packages your agent configuration, tools, and runtime settings for LangSmith](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/deepagents-deploy-config.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=5c3f2961994afe5fe67a2f5c9e9ba7ac)
 
-The recommended path for taking a Deep Agent to production is [LangSmith Managed Agents](/langsmith/python/managed-agents-overview), a CLI-first hosted runtime for creating, running, and operating deep agents in LangSmith. Managed Agents is in public [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud), [Bring Your Own Cloud (BYOC)](/langsmith/byoc), and [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted. It runs the same Deep Agents harness, but you author the agent as a project of files and declare it for the managed runtime rather than compiling it yourself. See [Relationship to Deep Agents](/langsmith/python/managed-agents-overview#relationship-to-deep-agents).
+The recommended path for taking a Deep Agent to production is [LangSmith Managed Agents](/langsmith/python/managed-agents-overview), where you build agents in Studio or in code while LangSmith runs the harness and runtime. Managed Agents is in public [beta](/langsmith/release-stages) on [LangSmith Cloud](/langsmith/cloud), [Bring Your Own Cloud (BYOC)](/langsmith/byoc), and [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted. It runs the same Deep Agents harness, but you author the agent as a project of files and declare it for the managed runtime rather than compiling it yourself. See [Relationship to Deep Agents](/langsmith/python/managed-agents-overview#relationship-to-deep-agents).
 
 For teams that need custom application code, custom routes, advanced authentication, you can configure [LangSmith Agent Server](/langsmith/agent-server) directly. Either path provisions the infrastructure your agent needs: [threads](/langsmith/use-threads), [runs](/langsmith/runs), a store, and a checkpointer, so you don't have to set these up yourself. A custom Agent Server also gives you [authentication](/langsmith/auth), [webhooks](/langsmith/use-webhooks), [cron jobs](/langsmith/cron-jobs), and [observability](/langsmith/observability) out of the box, and can expose your agent via [MCP](/langsmith/server-mcp) or [A2A](/langsmith/server-a2a).
 
@@ -300,7 +300,7 @@ agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/14ee2052-2782-4862-8c13-c9a36470ed1b/r)
+> [card] [View example trace](https://smith.langchain.com/public/f195c465-cef4-4af7-a382-38b036bf4f07/r)
 >
 > Open a public LangSmith run for this example.
 

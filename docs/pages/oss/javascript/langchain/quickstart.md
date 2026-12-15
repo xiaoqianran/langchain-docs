@@ -228,6 +228,16 @@ Set the API keys in your shell or in a `.env` file, for example:
 > HUGGINGFACEHUB_API_TOKEN=hf_...
 > ```
 
+> [tab] Vercel AI Gateway
+>
+> ```bash Shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> export AI_GATEWAY_API_KEY="your-api-key"
+> ```
+>
+> ```bash .env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> AI_GATEWAY_API_KEY=your-api-key
+> ```
+
 > [tab] Other
 >
 > See the full list of supported [chat model integrations](/oss/javascript/integrations/chat).
@@ -487,6 +497,42 @@ console.log(
 );
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { createAgent, tool } from "langchain";
+import { ChatOpenAI } from "@langchain/openai";
+import * as z from "zod";
+
+const getWeather = tool(
+  (input) => `It's always sunny in ${input.city}!`,
+  {
+    name: "get_weather",
+    description: "Get the weather for a given city",
+    schema: z.object({
+      city: z.string().describe("The city to get the weather for"),
+    }),
+  }
+);
+
+const model = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-4-6",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createAgent({
+  model,
+  tools: [getWeather],
+});
+
+console.log(
+  await agent.invoke({
+    messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
+  })
+);
+```
+
 When you run the code and prompt the agent to tell you about the weather in San Francisco, the agent uses that input and its available context.
 The agent understands that you are asking about the weather for the city San Francisco and therefore calls the weather tool with the provided city name.
 
@@ -705,6 +751,21 @@ import { initChatModel } from "langchain";
 const model = await initChatModel("bedrock:gpt-6.1-sol", {
   temperature: 0.5,
   timeout: 300,
+  maxTokens: 25000,
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+const model = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-4-6",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+  temperature: 0.5,
+  timeout: 300_000,
   maxTokens: 25000,
 });
 ```

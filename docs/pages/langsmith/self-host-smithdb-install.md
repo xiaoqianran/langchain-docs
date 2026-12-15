@@ -208,7 +208,7 @@ Then validate traces, projects, filters, and time ranges in the LangSmith UI and
 
 > [!WARNING]
 >
-> Do not disable or remove ClickHouse on LangSmith 0.16. On 0.17, retiring ClickHouse from an existing installation is a separate procedure; contact LangChain through the [Support Portal](https://support.langchain.com/) before considering it.
+> Do not disable ClickHouse in this step. To remove ClickHouse from an existing installation, follow [Decommission ClickHouse](/langsmith/self-host-smithdb-decommission-clickhouse) on LangSmith 0.18.
 
 ## Install without ClickHouse
 

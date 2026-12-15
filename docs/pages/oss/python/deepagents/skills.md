@@ -91,7 +91,10 @@ Use the fetch_url tool to read the selected documentation URLs, then answer the 
 
 **4. Pass the skills path when creating your agent**
 
-Pass the path to your top-level skills directory in the `skills` argument when creating your agent:
+Pass skill source paths in the `skills` argument when creating your agent. Each path can be either:
+
+* A directory of skills (for example `/skills/`), where each subdirectory contains a `SKILL.md`
+* A single skill directory (for example `/skills/langgraph-docs/`), where that directory itself contains a `SKILL.md`
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -108,7 +111,9 @@ agent = create_deep_agent(
 
 This example uses `FilesystemBackend` to load skills from disk. For other storage options, including loading skills from remote sources, see [Backends and remote skill loading](#backends-and-remote-skill-loading).
 
-Point each source path at a directory that contains skill directories. A path that points directly at a skill directory with `SKILL.md` is not loaded.
+> [!NOTE]
+>
+> Passing a single skill directory requires `deepagents>=0.7.45`. Earlier versions only scan for skill subdirectories under the path you pass.
 
 **skills** `list[str]`
 
@@ -2072,7 +2077,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/885aa8e4-edb6-48f6-b2d5-0d4bc66b0ea7/r)
+> [card] [View example trace](https://smith.langchain.com/public/0fc2c038-95d2-4ebe-9602-cc83c50f0128/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2114,7 +2119,7 @@ Use [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm
 
 1. **Check the skill path.** Paths must use forward slashes and be relative to the backend root. With `FilesystemBackend`, the path is relative to `root_dir`. With `StateBackend`, pass skill files in `invoke(files={...})` using `create_file_data()`.
 
-2. **Check the path level.** Each entry in `skills` is a source directory that contains skill directories. Passing the skill directories themselves discovers nothing and raises no error, because the source directory exists and only its subdirectories are searched for `SKILL.md`.
+2. **Check the path level.** Each entry in `skills` can be a directory of skills (subdirectories with `SKILL.md`) or a single skill directory (that directory contains `SKILL.md`). If the path matches neither layout, the entry discovers nothing and raises no error.
 
 3. **Validate `SKILL.md` [frontmatter](#frontmatter-fields).** The [`name`](#frontmatter-fields) must match the parent directory name and follow the [Agent Skills specification](https://agentskills.io/specification). Use the [`skills-ref` validation tool](https://github.com/agentskills/agentskills/tree/main/skills-ref) to check formatting.
 

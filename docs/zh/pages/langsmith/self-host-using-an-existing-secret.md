@@ -4,7 +4,7 @@
 
 # 使用现有的密钥进行安装 (Kubernetes)
 
-默认情况下，LangSmith将提供多个 Kubernetes 密钥来存储敏感信息，例如许可证密钥、盐和其他配置参数。但是，您可能希望使用已在 Kubernetes 集群中创建的现有密钥（或通过某种密钥运算符配置）。如果您想以集中方式管理敏感信息或者您有特定的安全要求，这可能会很有用。
+默认情况下，LangSmith将提供多个 Kubernetes 密钥来存储敏感信息，例如许可证密钥、盐和其他配置参数。但是，您可能希望使用已在 Kubernetes 集群中创建的现有密钥（或通过某种密钥运算符配置）。如果您想要以集中方式管理敏感信息或者您有特定的安全要求，这可能会很有用。
 
 默认情况下，我们将提供与LangSmith的不同组件相对应的以下秘密：
 
@@ -13,22 +13,22 @@
 * `langsmith-postgres`：此机密包含 Postgres 连接字符串和密码。首先，请使用 [Postgres secrets template](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/templates/postgres/secrets.yaml)。
 * `langsmith-clickhouse`：此秘密包含 ClickHouse 连接字符串和密码。首先，请使用 [ClickHouse secrets template](https://github.com/langchain-ai/helm/blob/main/charts/langsmith/templates/clickhouse/secrets.yaml)。
 
-＃＃ 要求* An existing Kubernetes cluster
+＃＃ 要求* 现有的 Kubernetes 集群
 * 一种在集群中创建 Kubernetes 机密的方法。这可以使用 `kubectl`、Helm 图表或像 [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets) 这样的秘密运算符来完成
 
 ## 参数
 
-您将需要创建自己的 Kubernetes 密钥，这些密钥遵循 LangSmith Helm Chart 提供的密钥结构。
+您需要创建自己的 Kubernetes 密钥，这些密钥遵循 LangSmith Helm Chart 提供的密钥结构。
 
 > [!警告]
 >
 > 密钥必须与 LangSmith Helm Chart 提供的密钥具有相同的结构（请参阅上面的链接以查看具体密钥）。如果您错过任何必需的密钥，您的 LangSmith 实例可能无法正常工作。
 
-An example secret may look like this:
+一个秘密示例可能如下所示：
 
 > [!警告]
 >
-> Set `api_key_salt` once and do not change it. This value is used to hash all API keys at rest.轮换它将使您组织中的每个现有 API 密钥永久失效，从而要求所有用户重新生成其密钥。
+> 设置`api_key_salt`一次，请勿更改。该值用于对所有静态 API 密钥进行哈希处理。轮换它将使您组织中的每个现有 API 密钥永久失效，从而要求所有用户重新生成其密钥。
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 apiVersion: v1
@@ -55,7 +55,7 @@ stringData:
   azure_storage_connection_string: foo
   agent_builder_encryption_key: foo
   insights_encryption_key: foo
-  # Chat (formerly Polly)
+  # Engine chat (formerly LangSmith Chat and Polly)
   polly_encryption_key: foo
   # Required only when enabling Engine.
   engine_encryption_key: foo

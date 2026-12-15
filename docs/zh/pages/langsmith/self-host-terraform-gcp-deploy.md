@@ -6,7 +6,7 @@
 
 使用 LangChain Terraform 模块在 GCP GKE 上配置自托管 LangSmith 的端到端演练。
 
-与公共 [Terraform modules](https://github.com/langchain-ai/terraform/tree/main/modules/gcp) 一起将 LangSmith 部署到 GCP。通过将部署管理为代码，您可以跨项目版本控制、检查和重现 LangSmith 环境，而无需通过 Google Cloud 控制台进行点击。
+与公共 [Terraform modules](https://github.com/langchain-ai/terraform/tree/main/modules/gcp) 一起将 LangSmith 部署到 GCP。通过将部署管理为代码，您可以跨项目版本控制、检查和重现 LangSmith 环境，而无需点击 Google Cloud 控制台。
 
 安装分两个阶段运行：
 
@@ -169,13 +169,13 @@ kubectl get gateway -n envoy-gateway-system \
 
 ## 提供基础设施
 
-Terraform 提供以下 GCP 资源：|资源|目的|
+Terraform 提供以下 GCP 资源：|资源 |目的|
 | - | - |
 | VPC+子网+云NAT |集群和托管服务的专用网络|
 |私人服务连接| Cloud SQL 和 Memorystore 私有 IP 的 VPC 对等互连 |
 | GKE 集群（标准或 Autopilot）| Kubernetes 计算、启用 Workload Identity |
 |云 SQL PostgreSQL | LangSmith 运营数据、HA备用、私有IP |
-| Redis | 内存存储队列和缓存、STANDARD_HA 层、私有 IP |
+|内存存储Redis |队列和缓存、STANDARD_HA 层、私有 IP |
 | GCS铲斗|跟踪有效负载 blob 存储、生命周期规则 |
 | Workload Identity 服务帐户 |无需静态密钥的每个 Pod GCP 访问 |
 |证书管理器、KEDA、Envoy Gateway |与基础设施一起安装的 Bootstrap 工作负载 |
@@ -191,14 +191,14 @@ cd terraform/modules/gcp
 
 > [!注意]
 >
-> `main` 分支和 `v0.17.x` 发布标签部署 Helm Chart 0.17，本指南对它们进行了介绍。 `v0.16.x`标签部署图表0.16。要留在图表 0.16，请列出标签并查看最新的 `v0.16.x` 标签：
+> `main` 分支和 `v0.17.x` 发布标签部署 Helm Chart 0.17，本指南对它们进行了介绍。 `v0.16.x`标签部署图表0.16。要停留在图表 0.16 上，请列出标签并查看最新的 `v0.16.x` 标签：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > git tag -l 'v0.16.*' --sort=-v:refname | head -1
 > git checkout <tag>
 > ```
 >
-> 以“图表 0.16”开头的注释描述了 0.16 线的不同之处。要将现有部署移至图表 0.17，请参阅 [Upgrade from chart 0.16](#upgrade-from-chart-0-16)。
+> 以“图表 0.16”开头的注释描述了 0.16 线的不同之处。要将现有部署移至图表 0.17，请参阅[Upgrade from chart 0.16](#upgrade-from-chart-0-16)。
 
 使用交互式向导生成 `terraform.tfvars`：
 
@@ -235,7 +235,7 @@ letsencrypt_email      = "ops@example.com"
 enable_langsmith_deployment = true
 ```
 
-不要将许可证密钥和密码放在`terraform.tfvars` 之外。 `setup-env.sh` 将它们存储在 Secret Manager 中并将其导出为 `TF_VAR_*` 变量。请参阅每个输入变量的[GCP variables reference](/langsmith/self-host-terraform-gcp-variables)。
+不要将许可证密钥和密码放在`terraform.tfvars` 之外。 `setup-env.sh` 将它们存储在 Secret Manager 中并将其导出为 `TF_VAR_*` 变量。请参阅 [GCP variables reference](/langsmith/self-host-terraform-gcp-variables) 了解每个输入变量。
 
 > [!提示]
 >
@@ -302,7 +302,7 @@ cert-manager、KEDA 和 LangSmith 命名空间机密都应该就位。
 
 使用两个受支持的部署路径之一：
 
-|路径|命令|何时使用 |
+|路径|命令 |何时使用 |
 | - | - | - |
 | [Script-driven Helm deploy *(recommended)*](#script-driven-helm-deploy-recommended) | `make init-values && make deploy` |交互式输出、kubeconfig 刷新、预检检查。最适合首次部署和第二天重新部署。 |
 | [Manual Helm install](#manual-helm-install) | `helm upgrade --install langsmith langchain/langsmith ...` |直接使用`helm`，无需包装脚本。最适合拥有现有 Helm 工具的团队。 |
@@ -425,7 +425,7 @@ langsmith-queue-xxx                1/1  Running    0
 每个附加组件都由 `infra/terraform.tfvars` 中的标志控制。设置标志，然后重新运行`make init-values && make deploy`。首先运行`make apply`来创建云资源的附加组件：
 
 * SmithDB 和沙箱。
-* 当 Postgres 或 Redis 位于外部时，Fleet、独立 Polly 和独立 Insights。
+* 队列、独立 [Engine chat](/langsmith/ask-engine) (`polly`) 和独立 Insights（当 Postgres 或 Redis 位于外部时）。
 
 > [!注意]
 >
@@ -473,7 +473,7 @@ kubectl get pods -n keda
 >
 > Fleet 是以前称为 Agent Builder 的功能的当前形式，作为独立服务部署。
 
-您可以通过`enable_fleet`启用舰队。与已弃用的 `enable_agent_builder` 路径不同，它不需要代理服务器托管。借助外部 Postgres 和 Redis，Terraform 在 Cloud SQL 上配置专用的 `langsmith_fleet` 数据库，并创建指向现有 Cloud SQL 和 Memorystore 实例的 `langsmith-fleet-postgres` 和 `langsmith-fleet-redis` 密钥。队列重用`langsmith_agent_builder_encryption_key`，因此从`enable_agent_builder` 迁移会保留相同的密钥和数据。
+您可以使用`enable_fleet`启用舰队。与已弃用的 `enable_agent_builder` 路径不同，它不需要代理服务器托管。借助外部 Postgres 和 Redis，Terraform 在 Cloud SQL 上配置专用的 `langsmith_fleet` 数据库，并创建指向现有 Cloud SQL 和 Memorystore 实例的 `langsmith-fleet-postgres` 和 `langsmith-fleet-redis` 密钥。队列重用`langsmith_agent_builder_encryption_key`，因此从`enable_agent_builder` 迁移会保留相同的密钥和数据。
 
 > [!注意]
 >
@@ -524,9 +524,9 @@ make deploy
 kubectl get pods -n langsmith | grep -E "tool-server|trigger-server"
 ```
 
-### 见解和波莉
+### 见解和引擎聊天
 
-Insights 支持 ClickHouse 支持的跟踪分析。 Polly 是人工智能评估和监控代理。
+Insights 支持 ClickHouse 支持的跟踪分析。在聊天中（以前称为LangSmith Chat 和 Polly），您可以要求引擎调查痕迹、评估结果并改进提示。
 
 ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # infra/terraform.tfvars
@@ -541,7 +541,7 @@ make deploy
 
 使用 `clickhouse_source = "in-cluster"`，`init-values.sh` 直接写入 Insights 值文件。对于外部 ClickHouse，它会提示输入连接详细信息并创建 `langsmith-clickhouse` Kubernetes Secret。
 
-要针对 Cloud SQL 和 Memorystore 实例而不是集群内数据库运行 Insights 或 Polly，还需设置 `enable_standalone_insights = true` 或 `enable_standalone_polly = true`。两者都不需要代理服务器托管。对于外部 Postgres 和 Redis，首先运行 `make apply`，以便 Terraform 创建专用数据库和机密。
+要针对 Cloud SQL 和 Memorystore 实例而不是集群内数据库运行 Insights 或引擎聊天，还需设置 `enable_standalone_insights = true` 或 `enable_standalone_polly = true`。两者都不需要代理服务器托管。对于外部 Postgres 和 Redis，首先运行 `make apply`，以便 Terraform 创建专用数据库和机密。
 
 验证：
 
@@ -552,7 +552,7 @@ kubectl get pods -n langsmith -w
 
 > [!警告]
 >
-> 首次启用后，`langsmith_insights_encryption_key` 和 `langsmith_polly_encryption_key` 不得更改。旋转将永久破坏现有的加密数据。
+> `langsmith_insights_encryption_key` 和 `langsmith_polly_encryption_key` 首次启用后不得更改。旋转将永久破坏现有的加密数据。
 
 ### 史密斯数据库SmithDB 是列式存储和查询引擎，在 LangSmith 版本中与 ClickHouse 一起运行。 `enable_smithdb` 提供专用的 Cloud SQL 元存储 (PostgreSQL 18)、GCS 对象存储存储桶、Workload Identity 服务帐户以及缓存和计算节点池。 SmithDB 需要 GKE 标准； Terraform 在 Autopilot 上拒绝它。
 
@@ -574,7 +574,7 @@ make init-values  # copy langsmith-values-smithdb.yaml and generate its sizing a
 make deploy
 ```
 
-生成的 `langsmith-values-smithdb-sizing.yaml` 设置 SmithDB 资源、缓存卷和节点放置。不要将它们设置在`langsmith-values-smithdb.yaml`中。要稍后更改大小或缓存，请运行`make smithdb-configure SIZING=<size> [CACHE=<local-ssd|network-disk>]`，然后运行`make deploy-all`。
+生成的 `langsmith-values-smithdb-sizing.yaml` 设置 SmithDB 资源、缓存卷和节点放置。不要在`langsmith-values-smithdb.yaml`中设置它们。要稍后更改大小或缓存，请运行`make smithdb-configure SIZING=<size> [CACHE=<local-ssd|network-disk>]`，然后运行`make deploy-all`。
 
 LangSmith 然后分阶段转移到 SmithDB。 ClickHouse 始终保持启用状态。 `make smithdb-phase` 在`terraform.tfvars` 设置阶段标志。每个阶段后运行`make deploy-all`，只有在前一个阶段健康后才进入下一个阶段：1. `make smithdb-phase PHASE=dual-write` 设置`smithdb_ingestion_enabled = true`，它将新写入路由到 SmithDB 以及 ClickHouse。 `make quickstart`在此阶段开始新安装。
 2. `make smithdb-phase PHASE=backfill`还设置了`smithdb_migration_enabled = true`，从ClickHouse回填历史数据。要选择回填开始的位置，请添加 `START_TIME=<RFC 3339 timestamp>`。
@@ -584,7 +584,7 @@ LangSmith 然后分阶段转移到 SmithDB。 ClickHouse 始终保持启用状�
 
 当回填运行时，每个图表版本更改都需要在下一次部署之前删除回填作业。 `make deploy` 停止并打印 `kubectl delete job` 命令。回填进度会保留，因此新作业将继续而不是重新开始。> [!注意]
 >
-> 在图表 0.16 上，SmithDB 始终使用本地 SSD 和计算节点池，并且`smithdb_sizing`、`smithdb_cache_storage` 和`make smithdb-*` 目标不存在。手动设置`terraform.tfvars`中的三个阶段标志，并在每次更改后运行`make deploy-all`。回填阶段需要其 `make apply` 步骤：Terraform 授予 SmithDB 服务帐户对跟踪存储桶的读取权限，并仅在 `smithdb_migration_enabled = true` 时提高命名空间配额。回填阶段需要 Helm Chart 0.16.6 或更高版本。
+> 在图表 0.16 上，SmithDB 始终使用本地 SSD 和计算节点池，且`smithdb_sizing`、`smithdb_cache_storage` 和`make smithdb-*` 目标不存在。手动设置`terraform.tfvars`中的三个阶段标志，并在每次更改后运行`make deploy-all`。回填阶段需要其 `make apply` 步骤：Terraform 授予 SmithDB 服务帐户对跟踪存储桶的读取权限，并仅在 `smithdb_migration_enabled = true` 时提高命名空间配额。回填阶段需要 Helm Chart 0.16.6 或更高版本。
 
 验证：
 
@@ -592,9 +592,9 @@ LangSmith 然后分阶段转移到 SmithDB。 ClickHouse 始终保持启用状�
 kubectl get pods -n langsmith | grep smithdb
 ```
 
-### 沙盒
+### 沙箱
 
-`enable_sandboxes` 为LangSmith 沙箱提供基础设施：支持 KVM 的沙箱主机节点池、用于 JuiceFS 元数据的专用 Memorystore 实例以及 JuiceFS 配置 Secret。沙箱主机 Pod 自行挂载 JuiceFS，并且 `juicefs-format` 作业在第一次部署时准备卷。沙箱需要 GKE 标准和`enable_gcp_iam_module = true`，并且该模块需要外部 Redis (`redis_source = "external"`)。
+`enable_sandboxes` 为LangSmith 沙箱提供基础设施：支持 KVM 的沙箱主机节点池、用于 JuiceFS 元数据的专用 Memorystore 实例以及 JuiceFS 配置 Secret。沙箱主机 Pod 自行挂载 JuiceFS，并且 `juicefs-format` 作业在首次部署时准备卷。沙箱需要 GKE 标准和`enable_gcp_iam_module = true`，并且该模块需要外部 Redis (`redis_source = "external"`)。
 
 ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # infra/terraform.tfvars
@@ -622,7 +622,7 @@ make deploy
 
 **Agent Builder 添加：** `langsmith-fleet-tool-server`、`langsmith-fleet-trigger-server`。
 
-**Insights 和 Polly 添加：** `langsmith-standalone-insights-api-server`、`langsmith-standalone-polly-api-server` 及其队列工作负载。使用 `enable_insights` 或 `enable_polly` 而不是独立标志，每个标志还运行集群内 `-postgres` 和 `-redis` StatefulSet。
+**见解和引擎聊天添加：** `langsmith-standalone-insights-api-server`、`langsmith-standalone-polly-api-server` 及其队列工作负载。使用 `enable_insights` 或 `enable_polly` 而不是独立标志，每个标志还运行集群内 `-postgres` 和 `-redis` StatefulSet。
 
 **SmithDB 添加：** `langsmith-smithdb-cluster-manager`、`langsmith-smithdb-ingestion`、`langsmith-smithdb-query`、`langsmith-smithdb-compaction`、`langsmith-smithdb-compaction-worker`。
 
@@ -637,7 +637,7 @@ make deploy
 1. 查看`main`或最新的`v0.17.x`标签。2. 在运行`make apply`之前，编辑`infra/terraform.tfvars`：
    * 如果设置了`sandbox_host_image_tag`，请将其删除。 0.17 模块忽略它。
    * 清除`langsmith_helm_chart_version`中的`0.16.x`值，或设置`0.17.x`补丁，并运行`unset CHART_VERSION`（如果您的shell设置了它）。 `deploy.sh` 从 Terraform 输出读取引脚，因此 `terraform.tfvars` 中的更改仅在 `make apply` 之后生效。
-   * 使用 SmithDB，选择大小。现在，未设置的`smithdb_sizing`紧随`sizing_profile`：`production`给出`medium`，`production-large`给出`large`，`minimum`给出`minimal`，它没有SmithDB节点池。对于 `medium` 和 `large`，Terraform 替换了缓存池，对于 `large` 还替换了计算池。 `large` 运行 12 个 SmithDB Pod，请求约 350 个 vCPU。要保持图表 0.16 池，请运行 `make smithdb-configure SIZING=small CACHE=local-ssd`。
+   * 使用 SmithDB，选择大小。现在，未设置的`smithdb_sizing`紧随`sizing_profile`：`production`给出`medium`，`production-large`给出`large`，`minimum`给出`minimal`，它没有SmithDB节点池。对于 `medium` 和 `large`，Terraform 替换了缓存池，对于 `large` 还替换了计算池。 `large` 运行 12 个 SmithDB Pod，请求大约 350 个 vCPU。要保持图表 0.16 池，请运行 `make smithdb-configure SIZING=small CACHE=local-ssd`。
    * 使用 SmithDB 和创建的元存储，未设置的 `smithdb_metastore_tier` 现在会跟随大小，并且调整大小会使 Cloud SQL 离线不到 60 秒。要保留当前等级，请设置`smithdb_metastore_tier = "db-custom-2-8192"`。
    * 使用 SmithDB，删除 `smithdb_metastore_use_ssl = true`。 Cloud SQL 身份验证代理现在是已创建元存储的默认设置，并且在设置两者时计划会失败。要在没有代理的情况下保持连接（模式 2，仅用于测试和登台），请设置 `smithdb_metastore_use_auth_proxy = false`。* 使用沙箱，`sizing_profile`设置为`production`或`production-large`，没有`sandbox_host_machine_type`，设置`sandbox_host_machine_type = "n2-standard-8"`。该 pin 会保留当前沙箱主机节点及其安装的卷，直到步骤 7 中的耗尽为止。
 
@@ -660,7 +660,7 @@ make deploy
 
 0.17 模块还停止授予 LangSmith 服务帐户项目范围的 Secret Manager 访问权限。如果您添加的工作负载将 Secret Manager 读取为该服务帐户，请设置 `grant_project_secret_accessor = true` 或授予对特定机密的访问权限。
 
-有关更改的完整列表，请参阅 Terraform 存储库中的 [⟦T304⟧](https://github.com/langchain-ai/terraform/blob/main/MIGRATION-0.16-to-0.17.md) 和 [SmithDB upgrade steps](https://github.com/langchain-ai/terraform/blob/main/modules/gcp/SMITHDB.md#upgrade-from-chart-016)。
+有关更改的完整列表，请参阅 Terraform 存储库中的 [⟦T305⟧](https://github.com/langchain-ai/terraform/blob/release/0.17/MIGRATION-0.16-to-0.17.md) 和 [SmithDB upgrade steps](https://github.com/langchain-ai/terraform/blob/main/modules/gcp/SMITHDB.md#upgrade-from-chart-016)。
 
 ## 关键注意事项* `config.deployment.url` 必须包含 `https://`。如果没有它，操作员产生的代理就会陷入`DEPLOYING`。
 * 代理服务器托管需要`config.deployment.enabled: true`。仅设置不带 `enabled: true` 的 URL 会导致图表静默跳过 `listener` 和 `operator`。

@@ -139,7 +139,7 @@ kubectl get pods -n NAMESPACE | grep smithdb
 kubectl get job -n NAMESPACE HELM_RELEASE-smithdb-metastore-migration
 ```
 
-SmithDB 组件在启动时验证元存储和对象存储连接，因此正在运行的 pod 已经确认了两者。卡在 `Pending` 或 `CrashLoopBackOff` 的 Pod 则没有。参见[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting#supporting-infrastructure)。
+SmithDB 组件在启动时验证元存储和对象存储连接，因此正在运行的 pod 已经确认了两者。卡在 `Pending` 或 `CrashLoopBackOff` 的 Pod 则不会。参见[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting#supporting-infrastructure)。
 
 在这些检查通过之前，请勿启用 LangSmith 集成标志。### 步骤 4. 启用双重摄取
 
@@ -200,7 +200,7 @@ curl -s https://LANGSMITH_HOST/api/v1/info | jq '.instance_flags | {sdb_ingestio
 
 > [!警告]
 >
-> 不要在 LangSmith 0.16 上禁用或删除 ClickHouse。在 0.17 上，从现有安装中停用 ClickHouse 是一个单独的过程；考虑之前请通过[Support Portal](https://support.langchain.com/)联系LangChain。
+> 此步骤不要禁用 ClickHouse。要从现有安装中删除 ClickHouse，请按照 LangSmith 0.18 上的 [Decommission ClickHouse](/langsmith/self-host-smithdb-decommission-clickhouse) 操作。
 
 ## 不使用 ClickHouse 安装
 
@@ -224,7 +224,7 @@ smithdb:
 
 ## 故障排除
 
-如果安装过程中或安装后出现故障，请参阅[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting)或通过[Support Portal](https://support.langchain.com/)联系LangChain。
+如果安装期间或安装后出现故障，请参阅[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting)或通过[Support Portal](https://support.langchain.com/)联系LangChain。
 
 ***
 

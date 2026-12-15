@@ -508,11 +508,11 @@ chatPipeline(ChatRequest(messages, getChatHistory = true))
 
 ## 查看主题
 
-您可以通过单击任意 [project details](https://smith.langchain.com/tracing) 页面中的 **线程** 选项卡来查看 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-threads) 中的线程。该表显示每个线程的第一个输入、最后一个输出、启动时间、轮数、延迟 (P50/P99)、令牌使用情况、成本和反馈分数。
+您可以通过单击任意 [project details](https://smith.langchain.com/tracing) 页面中的 **线程** 选项卡来查看 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-threads) 中的线程。该表显示每个线程的第一个输入、最后一个输出、启动时间、回合数、延迟 (P50/P99)、令牌使用情况、成本和反馈分数。
 
 右侧面板显示项目的汇总统计信息，包括线程和跟踪计数、令牌使用总数和中位数、错误率和 P50/P99 延迟。
 
-使用线程视图中的**[Chat](/langsmith/chat)**来分析对话线程，了解用户情绪，识别痛点并跟踪问题是否得到解决。然后您可以单击进入特定线程。您可以通过三种不同的方式查看线程：
+在线程视图中，让[Engine](/langsmith/ask-engine)分析用户情绪，识别痛点，或检查代理是否解决了用户的请求。然后您可以单击进入特定线程。您可以通过三种不同的方式查看线程：
 
 * **轨迹**视图：对话层。将每一轮扫描为聊天式线程，显示用户和助理消息、工具调用和子代理活动。
 * **回合**视图：每回合摘要。将每个回合视为显示其输入和输出的卡片，并具有展开/折叠和可自定义的输入/输出字段。
