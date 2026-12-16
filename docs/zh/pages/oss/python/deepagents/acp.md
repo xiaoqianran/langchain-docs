@@ -211,6 +211,41 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+import asyncio
+
+from acp import run_agent
+from deepagents import create_deep_agent
+from langgraph.checkpoint.memory import MemorySaver
+
+from deepagents_acp.server import AgentServerACP
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+async def main() -> None:
+    agent = create_deep_agent(
+        model=gateway_model,
+        # You can customize your deep agent here: set a custom prompt,
+        # add your own tools, attach middleware, or compose subagents.
+        system_prompt="You are a helpful coding assistant",
+        checkpointer=MemorySaver(),
+    )
+
+    server = AgentServerACP(agent)
+    await run_agent(server)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
 > [卡][Example coding agent](https://github.com/langchain-ai/deepagents/blob/main/libs/acp/examples/demo_agent.py)
 >
 > `deepagents-acp` 软件包包含一个带有文件系统和 shell 的示例编码代理，您可以开箱即用。

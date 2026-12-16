@@ -3,4 +3,4 @@
 # Revoke an OAuth2 token
 
 /langsmith/langsmith-platform-openapi.json post /oauth/revoke
-Revokes an access token or refresh token per RFC 7009. Always returns 200 regardless of whether the token was found.
+Revokes an access token or refresh token per RFC 7009. Unknown or already revoked tokens return 200. Retry if the revocation service is unavailable.

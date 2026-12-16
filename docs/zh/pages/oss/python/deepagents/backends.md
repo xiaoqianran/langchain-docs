@@ -8,7 +8,7 @@
 
 Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`delete`、`glob` 和 `grep` 等工具向代理公开文件系统表面。这些工具通过可插入后端运行。 `read_file` 工具原生支持所有后端的图像文件（`.png`、`.jpg`、`.jpeg`、`.gif`、`.webp`），并将它们作为多模式内容块返回。
 
-沙箱和 [⟦T66⟧](https://reference.langchain.com/python/deepagents/backends/local_shell/LocalShellBackend) 还提供了 `execute` 工具。
+沙箱和 [⟦T72⟧](https://reference.langchain.com/python/deepagents/backends/local_shell/LocalShellBackend) 还提供了 `execute` 工具。
 本页说明如何：
 
 * [Choose a backend](#specify-a-backend)
@@ -36,7 +36,7 @@ Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`delete`、`
 以下是一些预构建的文件系统后端，您可以将它们快速与深度代理一起使用：|内置后端|描述 |
 | - | - |
 | [Default](#statebackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen")` 线程范围。代理的默认文件系统后端存储在`langgraph`状态。文件在线程内持续存在（通过检查点），并且不会跨线程共享。 |
-| [Local filesystem persistence](#filesystembackend-local-disk) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=FilesystemBackend(root_dir="/Users/nh/Desktop/"))` 这使深度代理可以访问本地计算机的文件系统。您可以指定代理有权访问的根目录。请注意，任何提供的 `root_dir` 必须是绝对路径。通常，包装在 [CompositeBackend](#compositebackend-router) 中，以将内部代理数据（卸载的工具结果、对话历史记录）与项目文件分开。 |
+| [Local filesystem persistence](#filesystembackend-local-disk) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=FilesystemBackend(root_dir="/Users/nh/Desktop/"))` 这使深度代理可以访问本地计算机的文件系统。您可以指定代理有权访问的根目录。请注意，任何提供的 `root_dir` 必须是绝对路径。通常，包装在[CompositeBackend](#compositebackend-router)中，以将内部代理数据（卸载的工具结果、对话历史记录）与项目文件分开。 |
 | [Durable store (LangGraph store)](#storebackend-langgraph-store) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=StoreBackend(namespace=lambda rt: (rt.server_info.user.identity,)), store=InMemoryStore())` 这使代理可以访问“跨线程持久化”的长期存储。这对于存储适用于代理多次执行的长期记忆或指令非常有用。 |
 | [Context Hub](#contexthubbackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=ContextHubBackend("my-agent"))` 将文件持久存储在 LangSmith Hub 存储库中，无需配置单独的 LangGraph 存储。 |
 | [Sandbox](/oss/python/deepagents/sandboxes) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=sandbox)` 在隔离环境中执行代码。沙箱提供文件系统工具以及用于运行 shell 命令的`execute`工具。从 LangSmith、AgentCore、Daytona 或其他 [sandbox integrations](/oss/python/integrations/sandboxes) 中进行选择。 || [Local shell](#localshellbackend-local-shell) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=LocalShellBackend(root_dir=".", env={"PATH": "/usr/bin:/bin"}))` 文件系统和 shell 直接在主机上执行。无隔离——仅在受控开发环境中使用。请参阅下面的[security considerations](#localshellbackend-local-shell)。 |
@@ -177,14 +177,37 @@ agent2 = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import StateBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+# By default we provide a StateBackend
+agent = create_deep_agent(model=gateway_model)
+
+# Under the hood, it looks like
+agent2 = create_deep_agent(
+    model=gateway_model,
+    backend=StateBackend(),
+)
+```
+
 **它是如何工作的：**
 
-* 通过[⟦T78⟧](https://reference.langchain.com/python/deepagents/backends/state/StateBackend)将文件存储在当前线程的LangGraph代理状态中。
+* 通过[⟦T84⟧](https://reference.langchain.com/python/deepagents/backends/state/StateBackend)将文件存储在当前线程的LangGraph代理状态中。
 * 通过检查点在同一线程上的多个代理之间持续存在。文件不在线程之间共享。
 
 > [!警告]
 >
-> 从 LangGraph 节点或工具调用 `StateBackend.upload_files()`。如果您在图形运行之外调用它，它会立即提高 `RuntimeError`。
+> 从 LangGraph 节点或工具调用 `StateBackend.upload_files()`。如果您在图形运行之外调用它，它会立即引发 `RuntimeError`。
 
 **最适合：**
 
@@ -194,7 +217,7 @@ agent2 = create_deep_agent(
 
 ### FilesystemBackend（本地磁盘）
 
-[⟦T81⟧](https://reference.langchain.com/python/deepagents/backends/filesystem/FilesystemBackend) 在可配置的根目录下读取和写入真实文件。
+[⟦T87⟧](https://reference.langchain.com/python/deepagents/backends/filesystem/FilesystemBackend) 在可配置的根目录下读取和写入真实文件。
 
 > [!警告]
 >
@@ -294,6 +317,25 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import FilesystemBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=FilesystemBackend(root_dir=".", virtual_mode=True),
+)
+```
+
 **它是如何工作的：**
 
 * 在可配置的`root_dir`下读取/写入真实文件。
@@ -327,6 +369,10 @@ agent = create_deep_agent(
 > ```
 >
 > 这样，代理在 `/workspace/` 下读取和写入到真实磁盘，而卸载工具结果和其他内部数据保持短暂状态。有关更多路由模式，请参阅[Route to different backends](#route-to-different-backends)。
+
+> [!注意]
+>
+> 对于已安装的卷（例如 Kubernetes `ReadWriteMany` PVC），将 `root_dir` 设置为安装路径并使用上面的 `CompositeBackend` 模式。使语言包安装远离共享网络文件系统。对于不受信任的 shell 执行，请使用 [sandbox backend](/oss/python/deepagents/sandboxes) 而不是主机 shell 访问。
 
 ### LocalShellBackend（本地 shell）> [!警告]
 >
@@ -430,11 +476,30 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import LocalShellBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=LocalShellBackend(root_dir=".", virtual_mode=True, env={"PATH": "/usr/bin:/bin"}),
+)
+```
+
 **它是如何工作的：**
 
 * 使用 `execute` 工具扩展 `FilesystemBackend`，用于在主机上运行 shell 命令。
 * 命令使用 `subprocess.run(shell=True)` 直接在您的计算机上运行，​​无需沙箱。
-* 支持`timeout`（默认120秒）、`max_output_bytes`（默认100,000）、`env`和`inherit_env`环境变量。
+* 支持环境变量`timeout`（默认120秒）、`max_output_bytes`（默认100,000）、`env`和`inherit_env`。
 * Shell 命令使用`root_dir` 作为工作目录，但可以访问系统上的任何路径。
 
 **最适合：**
@@ -542,26 +607,49 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import StoreBackend
+from langgraph.store.memory import InMemoryStore
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=StoreBackend(
+        namespace=lambda rt: (rt.server_info.user.identity,),
+    ),
+    store=InMemoryStore(),  # Good for local dev; omit for LangSmith Agent Server
+)
+```
+
 > [!注意]
 >
-> 部署到[LangSmith Agent Server](/langsmith/agent-server#persistence)时，省略`store`参数。平台自动为您的代理商提供商店。
-
-> [!提示]
+> 部署到[LangSmith Agent Server](/langsmith/agent-server#persistence)时，省略`store`参数。平台自动为您的代理商提供商店。> [!提示]
 >
-> `namespace` 参数控制数据隔离。对于多用户部署，请始终设置 [namespace factory](/oss/python/deepagents/backends#namespace-factories) 来隔离每个用户或租户的数据。**它是如何工作的：**
+> `namespace` 参数控制数据隔离。对于多用户部署，请始终设置 [namespace factory](/oss/python/deepagents/backends#namespace-factories) 来隔离每个用户或租户的数据。
 
-* [⟦T118⟧](https://reference.langchain.com/python/deepagents/backends/store/StoreBackend) 将文件存储在运行时提供的LangGraph [⟦T119⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 中，从而实现跨线程持久存储。
+**它是如何工作的：**
+
+* [⟦T127⟧](https://reference.langchain.com/python/deepagents/backends/store/StoreBackend) 将文件存储在运行时提供的LangGraph [⟦T128⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 中，从而实现跨线程持久存储。
 
 **最适合：**
 
-* 当您已经使用配置的 LangGraph 存储运行时（例如，Redis、Postgres 或[⟦T120⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 背后的云实现）。
+* 当您已经使用配置的 LangGraph 存储运行时（例如，Redis、Postgres 或[⟦T129⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 背后的云实现）。
 * 当您通过 [LangSmith Agent Server](/langsmith/agent-server#persistence) 部署代理时（会自动为您的代理配置商店）。
 
 #### 命名空间工厂
 
-命名空间工厂控制 `StoreBackend` 读取和写入数据的位置。它接收一个 LangGraph [⟦T122⟧](https://reference.langchain.com/python/langgraph/runtime/Runtime) 并返回用作存储命名空间的字符串元组。使用命名空间工厂来隔离用户、租户或助理之间的数据。
+命名空间工厂控制 `StoreBackend` 读取和写入数据的位置。它接收一个 LangGraph​​ [⟦T131⟧](https://reference.langchain.com/python/langgraph/runtime/Runtime) 并返回用作存储命名空间的字符串元组。使用命名空间工厂来隔离用户、租户或助理之间的数据。
 
-构造 `StoreBackend` 时将命名空间工厂传递给 `namespace` 参数：
+构造 `StoreBackend` 时，将命名空间工厂传递给 `namespace` 参数：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from collections.abc import Callable
@@ -575,13 +663,13 @@ NamespaceFactory = Callable[[Runtime], tuple[str, ...]]
 
 * `rt.context` - 通过 LangGraph 的 [context schema](/oss/python/langgraph/graph-api#runtime-context) 传递的用户提供的上下文（例如，`user_id`）
 * `rt.server_info`—在代理服务器上运行时特定于服务器的元数据（助理 ID、图形 ID、经过身份验证的用户）
-* `rt.execution_info`—执行身份信息（线程ID、运行ID、检查点ID）
-
-> [!注意]
+* `rt.execution_info`—执行身份信息（线程ID、运行ID、检查点ID）> [!注意]
 >
-> `Runtime` 参数在 `deepagents>=0.5.2` 中可用。早期的 0.5.x 版本通过了`BackendContext`，请参阅下面的[migrating from ⟦T133⟧](#migrating-from-backendcontext)。 `rt.server_info` 和 `rt.execution_info` 需要 `deepagents>=0.5.0`。
+> `Runtime` 参数在 `deepagents>=0.5.2` 中可用。早期的 0.5.x 版本通过了`BackendContext`，请参阅下面的[migrating from ⟦T142⟧](#migrating-from-backendcontext)。 `rt.server_info` 和 `rt.execution_info` 需要 `deepagents>=0.5.0`。
 
-**常见的命名空间模式：**```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+**常见的命名空间模式：**
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents.backends import StoreBackend
 
 # Per-user: each user gets their own isolated storage
@@ -620,11 +708,11 @@ backend = StoreBackend(
 
 > [!注意]
 >
-> **开始之前：** `ContextHubBackend` 需要在 LangSmith 中设置 Context Hub 存储库。如果您不熟悉代理存储库和技能存储库，请先阅读[Context Hub concepts](/langsmith/context-engineering-concepts)页面。
+> **开始之前：** `ContextHubBackend` 需要在 LangSmith 中设置 Context Hub 存储库。如果您不熟悉代理存储库和技能存储库，请先阅读[Context Hub concepts](/langsmith/context-engineering-concepts)页面。`ContextHubBackend` 将代理的文件系统存储在 LangSmith Context Hub 存储库中。它可以使用独立存储库或链接到技能存储库的代理存储库。
 
-`ContextHubBackend` 将代理的文件系统存储在 LangSmith Context Hub 存储库中。它可以使用独立存储库或链接到技能存储库的代理存储库。**存储库结构：** 在 Context Hub 中，*代理存储库* 保存代理的顶级指令和配置（例如，`AGENTS.md`、`tools.json`）。它可以链接到一个或多个“技能库”，每个库都打包为可重用功能（例如，带有电子邮件格式或代码审查说明的`SKILL.md`）。当您通过`ContextHubBackend("my-agent")`时，后端将代理存储库挂载到文件系统根目录；链接的技能存储库显示为`/skills/`下的子目录。
+**存储库结构：** 在 Context Hub 中，*代理存储库* 保存代理的顶级指令和配置（例如，`AGENTS.md`、`tools.json`）。它可以链接到一个或多个“技能库”，每个库都打包为可重用功能（例如，带有电子邮件格式或代码审查说明的`SKILL.md`）。当您通过`ContextHubBackend("my-agent")`时，后端将代理存储库挂载到文件系统根目录；链接的技能存储库显示为`/skills/`下的子目录。
 
-这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解其原理。
+这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解其基本原理。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -696,17 +784,36 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import ContextHubBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=ContextHubBackend("my-agent"),
+)
+```
+
 使用 `owner/name` 或 `name` 格式的存储库标识符构建它。
 
 > [!注意]
 >
 > 使用`ContextHubBackend`之前先设置`LANGSMITH_API_KEY`。
 
-**它是如何工作的：**
-
-* 首次使用时延迟拉动 Hub 存储库树，然后从内存缓存中读取数据。
+**它是如何工作的：*** 首次使用时延迟拉动 Hub 存储库树，然后从内存缓存中读取数据。
 * 在 Hub 提交时保留写入和编辑，并在成功提交后更新缓存。
-* 使用乐观的父提交写入（`parent_commit`）：每次推送都针对最新的已知提交哈希。**行为和限制：**
+* 使用乐观的父提交写入（`parent_commit`）：每次推送都针对最新的已知提交哈希。
+
+**行为和限制：**
 
 * 如果repo不存在，第一次pull会被视为空；第一次成功写入可以创建存储库。
 * 如果另一个写入者首先推进存储库，则过时的父提交写入可能会失败。重新拉动并重试冲突。
@@ -714,7 +821,7 @@ agent = create_deep_agent(
 
 **最适合：**
 
-* LangSmith-原生持久文件系统持久性，无需单独连接LangGraph`BaseStore`。
+* LangSmith-本机持久文件系统持久性，无需单独连接LangGraph`BaseStore`。
 * 受益于文件系统更改的集线器提交历史记录的工作流程。
 
 ### CompositeBackend（路由器）
@@ -838,18 +945,44 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
+from langgraph.store.memory import InMemoryStore
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=CompositeBackend(
+        default=StateBackend(),
+        routes={
+            "/memories/": StoreBackend(namespace=lambda _rt: ("memories",)),
+        },
+    ),
+    store=InMemoryStore(),  # Store passed to create_deep_agent, not backend
+)
+```
+
 **它是如何工作的：**
 
-* [⟦T160⟧](https://reference.langchain.com/python/deepagents/backends/composite/CompositeBackend) 根据路径前缀将文件操作路由到不同的后端。
+* [⟦T169⟧](https://reference.langchain.com/python/deepagents/backends/composite/CompositeBackend) 根据路径前缀将文件操作路由到不同的后端。
 * 保留列表和搜索结果中的原始路径前缀。
 
-**最适合：**
-
-* 当您想为代理提供线程范围和跨线程存储时，`CompositeBackend`允许您同时提供`StateBackend`和`StoreBackend`
+**最适合：*** 当您想要为代理提供线程范围和跨线程存储时，`CompositeBackend` 允许您同时提供 `StateBackend` 和 `StoreBackend`
 * 当您有多个信息源想要作为单个文件系统的一部分提供给代理时。
   * 例如您在一个商店的`/memories/`下存储了长期记忆，并且您还有一个自定义后端，可以在/docs/访问文档。
 
-## 指定后端* 将后端实例传递给`create_deep_agent(model=..., backend=...)`。文件系统中间件将其用于所有工具。
+## 指定后端
+
+* 将后端实例传递给`create_deep_agent(model=..., backend=...)`。文件系统中间件将其用于所有工具。
 * 后端必须实现`BackendProtocol`（例如`StateBackend()`、`FilesystemBackend(root_dir=".")`、`StoreBackend(namespace=...)`、`ContextHubBackend("my-agent")`）。
 * 如果省略，则默认为`StateBackend()`。
 
@@ -878,24 +1011,24 @@ agent = create_deep_agent(
 * `/memories/agent.md`→`FilesystemBackend`下`/deepagents/myagent`
 * `ls`、`glob`、`grep`聚合结果并显示原始路径前缀。
 
-注意事项：
-
-* 较长的前缀获胜（例如，路由 `"/memories/projects/"` 可以覆盖 `"/memories/"`）。
+笔记：* 较长的前缀获胜（例如，路由 `"/memories/projects/"` 可以覆盖 `"/memories/"`）。
 * 对于 StoreBackend 路由，请确保商店是通过 `create_deep_agent(model=..., store=...)` 提供的或由平台配置的。
 * Deep Agents 将内部数据（卸载工具结果、对话历史记录）写入默认后端。使用 `StateBackend` 作为默认值可以保持这些工件短暂并避免将它们写入磁盘或持久存储。有关完整示例，请参阅[FilesystemBackend tip](#filesystembackend-local-disk)。
 
-## 卸载二进制内容二进制内容卸载将内联媒体存储在后端，而不是将 Base64 有效负载保留在消息历史记录中。这可以减少读取二进制文件或接收用户消息中的内联媒体的代理的检查点大小。默认情况下，卸载是选择加入并禁用的。
+## 卸载二进制内容
+
+二进制内容卸载将内联媒体存储在后端，而不是将 Base64 有效负载保留在消息历史记录中。这可以减少读取二进制文件或接收用户消息中的内联媒体的代理的检查点大小。默认情况下，卸载是选择加入并禁用的。
 
 卸货涵盖：
 
 * 人工消息和工具结果中的内联 `base64` 有效负载
 * `data:` 人工消息和工具结果中的 URL（图像 URL、屏幕截图和其他嵌入媒体）
 
-在`FilesystemMiddleware`上设置`offload_binary_content=True`，并将其在`middleware`列表中传递给`create_deep_agent`。代理和中间件使用相同的后端。所有工具结果（不仅是`read_file`）都会扫描内联媒体。
+在`FilesystemMiddleware`上设置`offload_binary_content=True`，并将其在`middleware`列表中传递给`create_deep_agent`。代理和中间件使用相同的后端。所有工具结果（不仅是`read_file`）都会扫描内联媒体。默认情况下，有效负载存储在`/blobs/<sha256>`下。如果您在中间件上设置 `artifacts_root`，则 blob 将存储在该根目录下。
 
-默认情况下，有效负载存储在`/blobs/<sha256>`下。如果您在中间件上设置 `artifacts_root`，则 blob 将存储在该根目录下。
+消息历史记录保留内容寻址引用。在每次模型调用之前，中间件都会从其缓存或后端恢复原始媒体。重新读取未更改的内容会重用相同的 blob；更改的内容会创建一个新的 blob。
 
-消息历史记录保留内容寻址引用。在每次模型调用之前，中间件都会从其缓存或后端恢复原始媒体。重新读取未更改的内容会重用相同的 blob；更改的内容会创建一个新的 blob。使用在图状态之外存储 blob 的后端，例如沙箱或`FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
+使用在图状态之外存储 blob 的后端，例如沙箱或`FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
 
 > [!注意]
 >
@@ -907,7 +1040,7 @@ agent = create_deep_agent(
 
 ### 实现后端协议
 
-子类[⟦T198⟧](https://reference.langchain.com/python/deepagents/backends/protocol/BackendProtocol)并实现以下方法：|方法|签名|它有什么作用 |
+子类[⟦T207⟧](https://reference.langchain.com/python/deepagents/backends/protocol/BackendProtocol)并实现以下方法：|方法|签名|它有什么作用 |
 | - | - | - |
 | `ls` | `(path: str) -> LsResult` |列出给定路径中的文件和目录。 |
 | `read` | `(file_path: str, offset: int, limit: int) -> ReadResult` |返回文件内容，可以选择分页。 |
@@ -917,7 +1050,7 @@ agent = create_deep_agent(
 | `grep` | \`(pattern: str, path: str | None, glob: str | None) -> GrepResult\` |在文件内容中搜索文字字符串。 |
 | `delete` | `(file_path: str) -> DeleteResult` |选修的。删除一个文件，或者递归地删除一个目录。如果后端不支持删除，则该工具会在请求时自动从模型中隐藏。 |
 
-要还支持 `execute` 工具（运行 shell 命令），请改为实现 [⟦T214⟧](https://reference.langchain.com/python/deepagents/backends/protocol/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocol`。
+要同时支持 `execute` 工具（运行 shell 命令），请实现 [⟦T223⟧](https://reference.langchain.com/python/deepagents/backends/protocol/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocol`。
 
 对于失败情况，始终返回带有 `error` 字段的结构化结果类型。不要提出异常。
 
@@ -1073,8 +1206,8 @@ class PolicyWrapper(BackendProtocol):
 
 |已弃用 |更换|
 | - | - |
-|在 `create_deep_agent` 中将可调用对象传递给 `backend=` |直接传递后端实例 |
-| `runtime` `StateBackend(runtime)` 的构造函数参数 | `StateBackend()`（无需参数）|
+|将可调用对象传递给 `create_deep_agent` 中的 `backend=` |直接传递后端实例 |
+| `StateBackend(runtime)` 上的`runtime` 构造函数参数 | `StateBackend()`（无需参数）|
 | `StoreBackend(runtime)` 上的`runtime` 构造函数参数 | `StoreBackend(namespace=...)` 或 `StoreBackend(namespace=..., store=...)` |
 | `WriteResult` 和 `EditResult` 上的`files_update` 字段 |状态写入现在由后端在内部处理 |
 | `Command` 封装在中间件编写/编辑工具中 |工具返回纯字符串；无需`Command(update=...)` |
@@ -1110,7 +1243,7 @@ agent = create_deep_agent(
 
 ### 从 `BackendContext` 迁移
 
-在`deepagents>=0.5.2`中，命名空间工厂直接接收LangGraph[⟦T250⟧](https://reference.langchain.com/python/langgraph/runtime/Runtime)而不是`BackendContext`包装器。旧的 `BackendContext` 形式仍然可以通过向后兼容的 `.runtime` 和 `.state` 访问器工作，但这些访问器会发出弃用警告，并将在 `deepagents>=0.7` 中删除。
+在`deepagents>=0.5.2`中，命名空间工厂直接接收LangGraph[⟦T259⟧](https://reference.langchain.com/python/langgraph/runtime/Runtime)而不是`BackendContext`包装器。旧的 `BackendContext` 形式仍然可以通过向后兼容的 `.runtime` 和 `.state` 访问器工作，但这些访问器会发出弃用警告，并将在 `deepagents>=0.7` 中删除。
 
 **改变了什么：*** 工厂参数现在是`Runtime`，而不是`BackendContext`。
 * 删除 `.runtime` 访问器 - 例如，`ctx.runtime.context.user_id` 变为 `rt.server_info.user.identity`。
@@ -1130,12 +1263,12 @@ StoreBackend(
 
 ## 协议参考
 
-后端必须实现[⟦T262⟧](https://reference.langchain.com/python/deepagents/backends/protocol/BackendProtocol)。
+后端必须实现[⟦T271⟧](https://reference.langchain.com/python/deepagents/backends/protocol/BackendProtocol)。
 
 所需方法：
 
 * `ls(path: str) -> LsResult`
-  * 返回至少包含 `path` 的条目。包括 `is_dir`、`size`、`modified_at`（如果有）。按 `path` 排序以获得确定性输出。
+  * 返回至少包含 `path` 的条目。如果可用，请包括 `is_dir`、`size`、`modified_at`。按 `path` 排序以获得确定性输出。
 * `read(file_path: str, offset: int = 0, limit: int = 2000) -> ReadResult`
   * 成功时返回文件数据。如果文件丢失，请返回`ReadResult(error="Error: File '/x' not found")`。
 * `grep(pattern: str, path: Optional[str] = None, glob: Optional[str] = None) -> GrepResult`
@@ -1148,7 +1281,7 @@ StoreBackend(
   * 强制`old_string`的唯一性，除非`replace_all=True`。如果没有找到，则返回错误。成功时包含`occurrences`。
 
 配套类型：* `LsResult(error, entries)`—`entries` 成功时为`list[FileInfo]`，失败时为`None`。
-* `ReadResult(error, file_data)`—`file_data` 是关于成功的 `FileData` 指令，`None` 关于失败的指令。
+* `ReadResult(error, file_data)`—`file_data` `FileData` 表示成功，`None` 表示失败。
 * `GrepResult(error, matches)`—`matches` 成功时为`list[GrepMatch]`，失败时为`None`。
 * `GlobResult(error, matches)`—`matches` 成功时为`list[FileInfo]`，失败时为`None`。
 * `WriteResult(error, path, files_update)`

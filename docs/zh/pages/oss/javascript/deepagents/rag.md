@@ -277,6 +277,7 @@ npm install deepagents langchain @langchain/core @langchain/openai @langchain/an
 export OPENAI_API_KEY="your_openai_api_key"
 export ANTHROPIC_API_KEY="your_anthropic_api_key"   # If using Claude
 export GOOGLE_API_KEY="your_google_api_key"         # If using Gemini
+export AI_GATEWAY_API_KEY="your_ai_gateway_api_key" # If using Vercel AI Gateway
 ```
 
 或者在`.env`中：
@@ -285,9 +286,10 @@ export GOOGLE_API_KEY="your_google_api_key"         # If using Gemini
 OPENAI_API_KEY=your_openai_api_key
 ANTHROPIC_API_KEY=your_anthropic_api_key
 GOOGLE_API_KEY=your_google_api_key
+AI_GATEWAY_API_KEY=your_ai_gateway_api_key
 ```
 
-使用与代码中的模型提供程序匹配的环境变量（`ANTHROPIC_API_KEY` for Claude、`GOOGLE_API_KEY` for Gemini、`OPENAI_API_KEY` for OpenAI）。
+使用与代码中的模型提供程序匹配的环境变量（`ANTHROPIC_API_KEY` for Claude、`GOOGLE_API_KEY` for Gemini、`OPENAI_API_KEY` for OpenAI、`AI_GATEWAY_API_KEY` for Vercel AI Gateway）。
 
 **5.设置LangSmith**
 
@@ -307,14 +309,14 @@ export LANGSMITH_API_KEY="..."
 
 索引通常分四个步骤进行：
 
-1. **[Load](#load-documents)**：将数据源加载到[⟦T104⟧](https://reference.langchain.com/javascript/langchain-core/documents/Document)对象中。
+1. **[Load](#load-documents)**：将数据源加载到[⟦T105⟧](https://reference.langchain.com/javascript/langchain-core/documents/Document)对象中。
 2. **[Split](#split-documents)**：使用[text splitters](/oss/javascript/integrations/splitters)将大的`Document`分解成更小的块。这对于索引数据并将其传递给模型都很有用，因为大块更难搜索，并且要么不适合模型的有限上下文窗口，要么使用比必要的更多的标记。
 3. **[Embed](#select-an-embeddings-model)**：[Embeddings](/oss/javascript/integrations/embeddings)模型将每个块转换为捕获其含义的数字向量，从而实现对内容的相似性搜索。
 4. **[Store](#store-chunks-and-embeddings-in-vectorstore)**：使用[VectorStore](/oss/javascript/integrations/vectorstores)来索引块及其嵌入以进行检索。
 
 ![index_diagram](https://mintcdn.com/langchain-5e9cc07a/I6RpA28iE233vhYX/images/rag_indexing.png?fit=max\&auto=format\&n=I6RpA28iE233vhYX\&q=85\&s=21403ce0d0c772da84dcc5b75cff4451)在索引步骤中，获取文档页面，将它们分成块，嵌入块，并将它们存储在`VectorStore`中。代理在运行时搜索该索引；它不会重新获取每个问题的完整站点。
 
-LangChain 在 `https://docs.langchain.com/{path}.md` 发布降价。本教程对开源文档路径的精选列表进行索引。您可以扩展`DOC_PATHS`或解析[llms.txt](https://docs.langchain.com/llms.txt)中的URL以覆盖更多页面。
+LangChain 在 `https://docs.langchain.com/{path}.md` 发布降价。本教程对开源文档路径的精选列表进行索引。您可以扩展 `DOC_PATHS` 或解析 [llms.txt](https://docs.langchain.com/llms.txt) 中的 URL 以覆盖更多页面。
 
 创建`agent.ts`：
 
@@ -413,7 +415,7 @@ This might be private data, recent data, or data that is not part of the trainin
 ### 分割文档
 
 加载的文档很长，总共超过 100k 个标记，这使得它太大而无法适应许多模型的上下文窗口。
-即使对于那些可以在其上下文窗口中容纳完整语料库的模型，模型也可能很难在很长的输入中找到信息。对大量内容使用上下文窗口也不是令牌有效的。为了便于使用，将 [⟦T113⟧](https://reference.langchain.com/javascript/langchain-core/documents/Document) 对象分割成块。这些块将在接下来的步骤中用于嵌入和向量存储。
+即使对于那些可以在其上下文窗口中容纳完整语料库的模型，模型也可能很难在很长的输入中找到信息。对大量内容使用上下文窗口也不是令牌有效的。为了便于使用，将 [⟦T114⟧](https://reference.langchain.com/javascript/langchain-core/documents/Document) 对象分成块。这些块将在接下来的步骤中用于嵌入和向量存储。
 
 使用 `RecursiveCharacterTextSplitter` 使用常见分隔符（例如换行符）递归拆分文档，直到每个块的大小合适。
 对于通用文本用例，推荐使用 `RecursiveCharacterTextSplitter` `TextSplitter`。
@@ -431,7 +433,7 @@ console.log(`Split documentation into ${allSplits.length} chunks.`);
 Split documentation into 722 chunks.
 ```
 
-如果您想了解有关文本拆分器的更多信息，请参阅[text splitter integrations](/oss/javascript/integrations/splitters/)。有关选择块大小和拆分策略的指南，请参阅[Chunk documents for retrieval](/oss/javascript/langchain/chunking)。
+如果您想了解有关文本分割器的更多信息，请参阅[text splitter integrations](/oss/javascript/integrations/splitters/)。有关选择块大小和分割策略的指南，请参阅[Chunk documents for retrieval](/oss/javascript/langchain/chunking)。
 
 ### 选择嵌入模型
 
@@ -597,7 +599,7 @@ Split documentation into 722 chunks.
 
 ### 在 VectorStore 中存储块和嵌入
 
-[⟦T117⟧](/oss/javascript/integrations/vectorstores) 保留文档块及其嵌入，使得相似性搜索能够在用户提出问题时检索相关部分。
+[⟦T118⟧](/oss/javascript/integrations/vectorstores) 保留文档块及其嵌入，使相似性搜索能够在用户提出问题时检索相关部分。
 您可以从许多不同的[vector store integrations](/oss/javascript/integrations/vectorstores/)中进行选择，它们都使用相同的[Interface](https://reference.langchain.com/javascript/langchain-core/vectorstores/VectorStore)。
 使用您在上一步中选择的嵌入模型来配置您的 `VectorStore`：
 
@@ -1108,7 +1110,7 @@ const agent = createDeepAgent({
 });
 ```
 
-主代理人保留`search_documentation`工具。 `chunk-analyst`子代理使用内置文件系统工具来读取块文件，但不直接搜索向量存储。
+主力特工保留着`search_documentation`工具。 `chunk-analyst`子代理使用内置文件系统工具来读取块文件，但不直接搜索向量存储。
 
 ## 运行代理
 
@@ -2655,13 +2657,13 @@ if (import.meta.main) {
 
 ## 后续步骤
 
-您使用 [⟦T138⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 实现了一种 RAG 模式。将其与其他 Deep Agents 功能相结合，或尝试与 [RAG patterns](#rag-patterns) 不同的模式：
+您使用 [⟦T139⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 实现了一种 RAG 模式。将其与其他 Deep Agents 功能相结合，或尝试与 [RAG patterns](#rag-patterns) 不同的模式：
 
 * 将 [Skills](/oss/javascript/deepagents/skills) 添加到包检索工作流程和特定领域的搜索指南
 * [Evaluate a RAG application](/langsmith/evaluate-rag-tutorial) 与 LangSmith 数据集和评估器
 * [Chunk documents for retrieval](/oss/javascript/langchain/chunking) 提高检索质量
 * 阅读 [Context engineering](/oss/javascript/deepagents/context-engineering) 了解卸载和子代理隔离策略
-* 使用 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 进行部署以运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 安全带时获得最大灵活性，您可以自行托管代理或使用自定义 [Agent Server](/langsmith/agent-server)
+* 使用 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 进行部署以运行生产代理，而无需管理基础设施。或者，为了在使用相同的Deep Agents安全带时获得最大的灵活性，您可以自己托管代理或使用自定义的[Agent Server](/langsmith/agent-server)
 
 ***
 

@@ -6,13 +6,13 @@
 
 定义工具，让LangChain代理获取实时数据、执行代码、查询外部数据库并采取行动。
 
-工具扩展了[agents](/oss/javascript/langchain/agents)的功能——让它们获取实时数据、执行代码、查询外部数据库以及在现实世界中采取行动。
+工具扩展了[agents](/oss/javascript/langchain/agents)的功能——让它们获取实时数据、执行代码、查询外部数据库以及在世界中采取行动。
 
-在底层，工具是可调用的函数，具有明确定义的输入和输出，并传递给[chat model](/oss/javascript/langchain/models)。该模型根据对话上下文决定何时调用工具以及提供哪些输入参数。
+在底层，工具是可调用的函数，具有明确定义的输入和输出，并传递到[chat model](/oss/javascript/langchain/models)。该模型根据对话上下文决定何时调用工具以及提供哪些输入参数。
 
 > [!提示]
 >
-> 有关模型如何处理工具调用的详细信息，请参阅[Tool calling](/oss/javascript/langchain/models#tool-calling)。使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-tools) 跟踪工具调用和调试错误。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
+> 有关模型如何处理工具调用的详细信息，请参阅[Tool calling](/oss/javascript/langchain/models#tool-calling)。使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-tools) 跟踪工具调用并调试错误。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
 >
 > 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
 
@@ -141,17 +141,17 @@ result = await agent.invoke(
 console.log(result.messages.at(-1)?.content);
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/dd7e574f-9891-414b-a8b2-3231a49e5c36/r)
+> [卡] [View example trace](https://smith.langchain.com/public/17a54504-1282-4073-82cd-882ed389a95f/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 ### 长期记忆（存储）
 
-[⟦T36⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 提供跨对话持续存在的持久存储。与状态（短期记忆）不同，保存到存储的数据在未来的会话中仍然可用。
+[⟦T37⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 提供跨对话持续存在的持久存储。与状态（短期记忆）不同，保存到存储中的数据在未来的会话中仍然可用。
 
 通过`config.store`进入商店。存储使用名称空间/键模式来组织数据：> [!提示]
 >
-> 对于生产部署，请使用持久存储实现，例如 [⟦T38⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-postgres/store/PostgresStore)、`MongoDBStore` 或 `RedisStore`，而不是 `InMemoryStore`。有关设置详细信息，请参阅[memory documentation](/oss/javascript/langgraph/add-memory)。
+> 对于生产部署，请使用持久存储实现，例如 [⟦T39⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-postgres/store/PostgresStore)、`MongoDBStore` 或 `RedisStore`，而不是 `InMemoryStore`。有关设置详细信息，请参阅[memory documentation](/oss/javascript/langgraph/add-memory)。
 
 ```ts expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as z from "zod";
@@ -320,9 +320,9 @@ const getAssistantScopedData = tool(
 
 ## 工具执行
 
-在LangChain中，代理使用工具（例如通过[⟦T51⟧](https://reference.langchain.com/javascript/langchain/index/createAgent)），并通过[middleware](/oss/javascript/langchain/middleware)配置工具错误处理。
+在LangChain中，工具由代理使用（例如通过[⟦T52⟧](https://reference.langchain.com/javascript/langchain/index/createAgent)），工具错误处理通过[middleware](/oss/javascript/langchain/middleware)配置。
 
-对于LangGraph工作流程，工具执行由[⟦T52⟧](https://reference.langchain.com/javascript/langchain-langgraph/prebuilt/ToolNode)处理。请参阅[ToolNode](/oss/javascript/langgraph/workflows-agents#toolnode)了解图形 API 的使用，包括工具如何访问当前图形状态和运行范围的上下文。
+对于LangGraph工作流程，工具执行由[⟦T53⟧](https://reference.langchain.com/javascript/langchain-langgraph/prebuilt/ToolNode)处理。请参阅[ToolNode](/oss/javascript/langgraph/workflows-agents#toolnode)了解图形 API 的使用，包括工具如何访问当前图形状态和运行范围的上下文。
 
 ### 工具返回值
 
@@ -345,7 +345,7 @@ const getWeather = tool(({ city }) => `It is currently sunny in ${city}.`, {
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/8fea3d05-a187-47e3-b14f-94cb50cf7110/r)
+> [卡][View example trace](https://smith.langchain.com/public/89edb295-0267-428e-98c9-b2d2a0bd976c/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -379,7 +379,7 @@ const getWeatherData = tool(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/cae61e88-68ed-4fde-bd8b-a739006a76d0/r)
+> [卡][View example trace](https://smith.langchain.com/public/3c23dfb3-d48f-4568-b854-d561fcb133ce/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -412,7 +412,7 @@ const captureScreenshot = tool(
 
 行为：
 
-* 返回值转换为带有多模式`content`的`ToolMessage`。
+* 返回值转换为具有多模式`content`的`ToolMessage`。
 * 工具运行后使用`message.content_blocks`读取标准化块列表。
 * 该模型必须支持您返回的模式。在返回图像、音频或视频之前检查您的[model's capabilities](/oss/javascript/integrations/chat)。
 
@@ -420,8 +420,8 @@ const captureScreenshot = tool(
 
 #### 返回命令
 
-当工具需要更新图形状态（例如，设置用户首选项或应用程序状态）时，返回[⟦T61⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)。
-当 `Command` 定位当前图形时，请在更新中包含一个 `ToolMessage`，其工具调用 ID 与当前工具调用匹配。
+当工具需要更新图形状态（例如，设置用户首选项或应用程序状态）时，返回[⟦T62⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command)。
+当`Command`以当前图为目标时，请在更新中包含工具调用ID与当前工具调用匹配的`ToolMessage`。
 消息历史记录中的每个工具调用都必须有对应的`ToolMessage`。
 
 使用 `runtime.toolCallId` 作为 `tool_call_id` 参数。
@@ -453,7 +453,7 @@ const setLanguage = tool(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/236bd038-a34a-4ea4-b20d-87eb37ce4d31/r)
+> [卡][View example trace](https://smith.langchain.com/public/d5d540b3-39a6-414f-b7f3-b0a6dc67e1ec/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -498,13 +498,13 @@ const result = await agent.invoke({
 // "Order 12345 is shipped and will arrive in 2 days."
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/cfd0757b-3577-4f19-8fef-3d0732a58de6/r)
+> [卡][View example trace](https://smith.langchain.com/public/cb7112a8-a9eb-4dba-bc84-ea871c4f3ecd/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 行为：
 
-* 该工具正常执行，其输出封装在 `ToolMessage` 中。
+* 该工具正常执行，其输出包含在 `ToolMessage` 中。
 * 代理停止循环并返回工具的输出作为最终响应，绕过任何其他模型调用。
 * **多个并行工具调用：** 当模型一步调用多个工具时，所有工具都会首先执行。所有工具完成后，仅当该批次中的**每个**工具都有 `return_direct=True` 时，代理才会路由到 `END`。最终响应包括该步骤中调用的每个工具的 `ToolMessage` 输出。
 
@@ -692,9 +692,42 @@ const agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, createMiddleware, ToolMessage } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const handleToolErrors = createMiddleware({
+  name: "HandleToolErrors",
+  wrapToolCall: async (request, handler) => {
+    try {
+      return await handler(request);
+    } catch (error) {
+      return new ToolMessage({
+        content: `Tool error: Please check your input and try again. (${error})`,
+        tool_call_id: request.toolCall.id!,
+      });
+    }
+  },
+});
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [],
+  middleware: [handleToolErrors],
+});
+```
+
 ### 状态注入
 
-工具通过[⟦T78⟧](https://reference.langchain.com/javascript/langchain/index/Runtime)访问图状态。有关状态、上下文、存储和流 API，请参阅 [Access context](#access-context)。
+工具通过[⟦T79⟧](https://reference.langchain.com/javascript/langchain/index/Runtime)访问图状态。有关状态、上下文、存储和流 API，请参阅 [Access context](#access-context)。
 
 有关从工具访问状态、上下文和长期记忆的更多详细信息，请参阅[Access context](#access-context)。
 
@@ -960,7 +993,7 @@ LangChain 提供了大量预构建工具和工具包，用于执行 Web 搜索�
 
 ## 来自 MCP 服务器的工具[Model Context Protocol (MCP)](https://modelcontextprotocol.io) 是一种开放协议，它标准化了应用程序如何向语言模型公开工具。您无需手动编写工具，而是连接到 MCP 服务器并将其广告的工具改编为LangChain 工具，准备好像任何其他工具一样传递给代理。
 
-LangChain代理通过[⟦T97⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-mcp-adapters)库调用MCP服务器上定义的工具，该库发现服务器的工具并将其改编为LangChain工具。
+LangChain代理通过[⟦T98⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain-mcp-adapters)库调用MCP服务器上定义的工具，该库发现服务器的工具并将其改编为LangChain工具。
 
 有关设置、传输和身份验证，请参阅[Model Context Protocol (MCP)](/oss/javascript/langchain/mcp)。
 

@@ -95,7 +95,7 @@ export LANGSMITH_API_KEY="..."
 > });
 > ```
 
-> [标签] Anthropic
+> [选项卡] Anthropic
 >
 > 👉 阅读[Anthropic chat model integration docs](/oss/javascript/integrations/chat/anthropic/)
 >
@@ -470,6 +470,25 @@ let agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+let agent = createAgent({
+  model: gatewayModel,
+  tools: [executeSql],
+  systemPrompt: await getSystemPrompt(),
+});
+```
+
 **5.运行代理**
 
 对示例查询运行代理并观察其行为：
@@ -486,6 +505,10 @@ for await (const step of await agent.stream(
 }
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/7c057906-2b50-428d-88c4-2dea33b369ec/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ```
 human: Which genre, on average, has the longest tracks?
 ai:
@@ -495,13 +518,11 @@ ai: Sci Fi & Fantasy — average track length ≈ 48.5 minutes (about 2,911,783 
 
 代理正确地编写了一个查询，检查了该查询，然后运行它以告知其最终响应。
 
-> [!注意]
->
-> 您可以检查上述运行的各个方面，包括采取的步骤、调用的工具、LLM 看到的提示以及[LangSmith trace](https://smith.langchain.com/public/653d218b-af67-4854-95ca-6abecb9b2520/r) 中的更多信息。
-
 **6。 （可选）使用 Studio**
 
-[Studio](/langsmith/studio) 提供“客户端”循环以及内存，因此您可以将其作为聊天界面运行并查询数据库。您可以提出诸如“告诉我数据库的方案”或“显示前 5 位客户的发票”之类的问题。您将看到生成的 SQL 命令和结果输出。下面详细介绍了如何开始。> [accordion] 在 Studio 中运行您的代理
+[Studio](/langsmith/studio) 提供“客户端”循环以及内存，因此您可以将其作为聊天界面运行并查询数据库。您可以提出诸如“告诉我数据库的方案”或“显示前 5 位客户的发票”之类的问题。您将看到生成的 SQL 命令和结果输出。下面详细介绍了如何开始。
+
+> [accordion] 在 Studio 中运行您的代理
 >
 > 除了前面提到的包之外，您还需要：
 >
@@ -1336,11 +1357,134 @@ ai: Sci Fi & Fantasy — average track length ≈ 48.5 minutes (about 2,911,783 
 > });
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/73887dab-95ec-498a-bf01-c0009e8d0b00/r)
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import fs from "node:fs/promises";
+> import path from "node:path";
+> import sqlite3 from "sqlite3";
+> import { SystemMessage, createAgent, tool } from "langchain";
+> import * as z from "zod";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const url =
+>   "https://storage.googleapis.com/benchmarks-artifacts/chinook/Chinook.db";
+> const localPath = path.resolve("Chinook.db");
+>
+> async function resolveDbPath() {
+>   try {
+>     await fs.access(localPath);
+>     return localPath;
+>   } catch {
+>     // Chinook.db not present locally; download it.
+>   }
+>   const resp = await fetch(url);
+>   if (!resp.ok)
+>     throw new Error(`Failed to download DB. Status code: ${resp.status}`);
+>   const buf = Buffer.from(await resp.arrayBuffer());
+>   await fs.writeFile(localPath, buf);
+>   return localPath;
+> }
+>
+> // Below are minimal tools for demonstration purposes.
+> async function runQuery(query: string): Promise<Record<string, unknown>[]> {
+>   const dbPath = await resolveDbPath();
+>   const db = new sqlite3.Database(dbPath);
+>   return new Promise((resolve, reject) => {
+>     db.all(query, [], (err, rows) => {
+>       db.close();
+>       if (err) reject(err);
+>       else resolve(rows as Record<string, unknown>[]);
+>     });
+>   });
+> }
+>
+> async function getSchema() {
+>   const tables = await runQuery(
+>     "SELECT sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';",
+>   );
+>   return tables.map((row) => String(row.sql)).join("\n\n");
+> }
+>
+> const DENY_RE =
+>   /\b(INSERT|UPDATE|DELETE|ALTER|DROP|CREATE|REPLACE|TRUNCATE)\b/i;
+> const HAS_LIMIT_TAIL_RE = /\blimit\b\s+\d+(\s*,\s*\d+)?\s*;?\s*$/i;
+>
+> function sanitizeSqlQuery(q: string) {
+>   let query = String(q ?? "").trim();
+>
+>   const semis = [...query].filter((c) => c === ";").length;
+>   if (semis > 1 || (query.endsWith(";") && query.slice(0, -1).includes(";"))) {
+>     throw new Error("multiple statements are not allowed.");
+>   }
+>   query = query.replace(/;+\s*$/g, "").trim();
+>
+>   if (!query.toLowerCase().startsWith("select")) {
+>     throw new Error("Only SELECT statements are allowed");
+>   }
+>   if (DENY_RE.test(query)) {
+>     throw new Error("DML/DDL detected. Only read-only queries are permitted.");
+>   }
+>
+>   if (!HAS_LIMIT_TAIL_RE.test(query)) {
+>     query += " LIMIT 5";
+>   }
+>   return query;
+> }
+>
+> const executeSql = tool(
+>   async ({ query }) => {
+>     const q = sanitizeSqlQuery(query);
+>     try {
+>       const result = await runQuery(q);
+>       return JSON.stringify(result, null, 2);
+>     } catch (e) {
+>       const message = e instanceof Error ? e.message : String(e);
+>       throw new Error(message);
+>     }
+>   },
+>   {
+>     name: "execute_sql",
+>     description: "Execute a READ-ONLY SQLite SELECT query and return results.",
+>     schema: z.object({
+>       query: z.string().describe("SQLite SELECT query to execute (read-only)."),
+>     }),
+>   },
+> );
+>
+> const getSystemPrompt = async () =>
+>   new SystemMessage(`You are a careful SQLite analyst.
+>
+> Authoritative schema (do not invent columns/tables):
+> ${await getSchema()}
+>
+> Rules:
+> - Think step-by-step.
+> - When you need data, call the tool \`execute_sql\` with ONE SELECT query.
+> - Read-only; no INSERT/UPDATE/DELETE/ALTER/DROP/CREATE/REPLACE/TRUNCATE.
+> - Limit to 5 rows unless user explicitly asks otherwise.
+> - If the tool returns 'Error:', revise the SQL and try again.
+> - Limit the number of attempts to 5.
+> - If you are not successful after 5 attempts, return a note to the user.
+> - Prefer explicit column lists; avoid SELECT *.
+> `);
+>
+> export const agent = createAgent({
+>   model: gatewayModel,
+>   tools: [executeSql],
+>   systemPrompt: await getSystemPrompt(),
+> });
+> ```
+>
+>>【卡】[View example trace](https://smith.langchain.com/public/260400bc-ce03-496c-8f4a-6510958ad0a1/r)
 >>
->> 为此示例打开公共 LangSmith 运行。
-
-**7.实施人机交互审核**
+>> 为此示例打开公共 LangSmith 运行。**7.实施人机交互审核**
 
 在执行代理的 SQL 查询之前检查是否存在任何意外操作或效率低下，这可能是谨慎的做法。
 
@@ -1500,6 +1644,32 @@ agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { humanInTheLoopMiddleware } from "langchain"; // [!code highlight]
+import { MemorySaver } from "@langchain/langgraph"; // [!code highlight]
+
+agent = createAgent({
+  model: gatewayModel,
+  tools: [executeSql],
+  systemPrompt: await getSystemPrompt(),
+  middleware: [
+    // [!code highlight]
+    humanInTheLoopMiddleware({
+      // [!code highlight]
+      interruptOn: {
+        execute_sql: true, // [!code highlight]
+      },
+      descriptionPrefix: "Tool execution pending approval", // [!code highlight]
+    }),
+  ], // [!code highlight]
+  checkpointer: new MemorySaver(), // [!code highlight]
+});
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/5f0d1868-1416-45c5-88c2-b57b882ca482/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 > [!注意]
 >
 > 我们在代理中添加了 [checkpointer](/oss/javascript/langchain/short-term-memory)，以允许暂停和恢复执行。有关此内容以及可用中间件配置的详细信息，请参阅[human-in-the-loop guide](/oss/javascript/langchain/human-in-the-loop)。
@@ -1530,6 +1700,10 @@ for await (const step of await agent.stream(
   }
 }
 ```
+
+> [卡片][View example trace](https://smith.langchain.com/public/5b8c312e-24b9-49fd-84f0-037972306d0d/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
 ```
 ...
@@ -1565,6 +1739,10 @@ for await (const step of await agent.stream(
 }
 ```
 
+> [卡片][View example trace](https://smith.langchain.com/public/c4edee29-df06-4192-9556-4d852f0142cc/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ```
 ================================== Ai Message ==================================
 Tool Calls:
@@ -1583,7 +1761,9 @@ The genre with the longest average track length is "Sci Fi & Fantasy" with an av
 
 详情请参阅[human-in-the-loop guide](/oss/javascript/langchain/human-in-the-loop)。
 
-## 后续步骤如需更深入的自定义，请查看 [this tutorial](/oss/javascript/langgraph/sql-agent) 以直接使用 LangGraph 原语实现 SQL 代理。
+## 后续步骤
+
+如需更深入的自定义，请查看 [this tutorial](/oss/javascript/langgraph/sql-agent) 以直接使用 LangGraph 原语实现 SQL 代理。
 
 ***
 

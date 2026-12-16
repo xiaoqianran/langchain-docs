@@ -16,7 +16,7 @@
 
 | | **Deep Agents** | **克劳德代理SDK** |
 | - | - | - |
-| **代理运行的位置** |在沙箱内部或沙箱外部远程执行命令 |沙箱内部 |
+| **代理运行的地方** |在沙箱内部或沙箱外部远程执行命令 |沙盒内部 |
 | **执行后端** |可插入[SDK](/oss/python/deepagents/backends)：本地、虚拟文件系统、远程沙箱或自定义。 [LangSmith Managed Agents](/langsmith/python/managed-agents-sandboxes) 使用项目中声明的一个托管沙箱。 |它运行的沙箱的本地文件系统 |
 | **模型提供商** |任何（Anthropic、OpenAI、Google、100 多个其他）|克劳德（Anthropic、基岩、顶点、天蓝色）|
 | **按提供商/模型调整** | [Harness profiles](/oss/python/deepagents/profiles)（测试版）：系统提示、工具、中间件和子代理调整的声明性捆绑包，按提供商或特定模型注册 |在每个模型调用站点的代码中进行配置 || **部署** |默认值：[Managed Agents](/langsmith/python/managed-agents-overview) (`mda deploy`)。或者通过 [⟦T1⟧](/langsmith/cli#build) 自托管 [standalone image](/langsmith/deploy-standalone-server)。 | [Self-host](https://code.claude.com/docs/en/agent-sdk/hosting)。您构建服务器、身份验证和流层。 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) 是一个单独的产品 |
@@ -64,7 +64,7 @@ Deep Agents 以两种模式运行，您的工具、中间件和子代理在它�
 
 如果您已使用 SDK 进行构建并需要托管运行时，请参阅 [Move from Deep Agents](/langsmith/python/managed-agents-migrate)。> [!提示]
 >
-> 对于跨任何模型提供程序工作的无代码托管代理平台，请使用 [LangSmith Fleet](/langsmith/fleet/index)。 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)仅限于Anthropic生态系统。
+> 对于无代码托管代理平台，您可以按工作而不是按提供商选择模型层，请使用 [LangSmith Fleet](/langsmith/fleet/index)。 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)仅限于Anthropic生态系统。
 
 ### 法学硕士
 

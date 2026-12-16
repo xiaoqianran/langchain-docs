@@ -38,7 +38,7 @@ Example scenarios to handle:
 
 首先确定流程中的不同步骤。每个步骤都成为一个**节点**（执行一项特定操作的函数）。然后勾画出这些步骤是如何连接的。在编写代码之前执行此操作。
 
-![Graph API control flow: START through classify and draft, then human review or send, to END](https://mintcdn.com/langchain-5e9cc07a/fVUPpLd2squx_ubj/images/langgraph-graph-thinking-flow.svg?fit=max\&auto=format\&n=fVUPpLd2squx_ubj\&q=85\&s=76cebca75b2c16990b7f0dc883b4a050)实线箭头是固定边：您在构建图形时声明它们，因为下一个节点在运行之前是已知的。虚线箭头是运行时在具有 [⟦T6⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) 的节点内选择的路由。
+![Graph API control flow: START through classify and draft, then human review or send, to END](https://mintcdn.com/langchain-5e9cc07a/Qoc0xOqHDxzJ1Y7I/images/langgraph-graph-thinking-flow.svg?fit=max\&auto=format\&n=Qoc0xOqHDxzJ1Y7I\&q=85\&s=29a754636767259958e3e791bd472b3e)实线箭头是固定边：您在构建图形时声明它们，因为下一个节点在运行之前是已知的。虚线箭头是运行时在具有 [⟦T6⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/Command) 的节点内选择的路由。
 
 现在组件已经确定，接下来澄清每个节点需要做什么：
 
@@ -47,7 +47,7 @@ Example scenarios to handle:
 * `Doc Search`：查询您的知识库以获取相关信息
 * `Bug Track`：在跟踪系统中创建或更新问题
 * `Draft Reply`：生成适当的响应，然后路由至人工审核或发送
-* `Human Review`：升级至人工代理以供批准或处理
+* `Human Review`：升级至人工代理以获得批准或处理
 * `Send Reply`：发送邮件回复
 
 > [!提示]
@@ -206,7 +206,7 @@ workflow.addNode("searchDocumentation", searchDocumentation, {
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/02b01bdb-2912-418b-b4cc-486ee11e4fba/r)
+> [卡][View example trace](https://smith.langchain.com/public/e34cd36b-4d7a-4adc-85b8-f029878de3de/r)
 >
 > 为此示例打开公共 LangSmith 运行。### 实现电子邮件代理节点
 
@@ -334,7 +334,7 @@ const sendReply: GraphNode<typeof EmailAgentState> = async (state) => {
 };
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/68242259-2176-4c91-9df2-e267ce9c1675/r)
+> [卡][View example trace](https://smith.langchain.com/public/dbfbd921-fca7-4b44-a03a-79dc1d15220b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -406,7 +406,7 @@ await app.invoke(
 );
 ```
 
-该图在`interrupt()`处暂停，将状态保存到检查指针，然后等待。当您使用 `Command(resume=...)` 恢复时，`human_review` 节点从头开始重新运行，`interrupt()` 返回您的恢复值，并且图表继续。 `thread_id` 将该对话的状态保持在一起。
+该图在 `interrupt()` 暂停，将状态保存到检查指针，然后等待。当您使用 `Command(resume=...)` 恢复时，`human_review` 节点从头开始重新运行，`interrupt()` 返回您的恢复值，并且图表继续。 `thread_id` 将该对话的状态保持在一起。
 
 ## 摘要和后续步骤
 
@@ -424,9 +424,9 @@ await app.invoke(
 
 > [卡][Nodes are functions](#step-4-build-your-nodes)
 >
-> 它们获取状态、工作并返回更新。当他们路由时，他们会返回更新和下一个目的地与`Command`。> [卡][Errors are part of the flow](#handle-errors-appropriately)
+> 它们获取状态、工作并返回更新。当他们路由时，他们会返回更新和下一个目的地以及`Command`。> [卡][Errors are part of the flow](#handle-errors-appropriately)
 >
-> 瞬时故障获取节点重试策略，用户可修复的问题会因 `interrupt()` 暂停，并且意外错误会导致运行失败。
+> 瞬时故障会获取节点重试策略，用户可修复的问题会因 `interrupt()` 暂停，意外错误会导致运行失败。
 
 > [卡][Human input is first-class](/oss/javascript/langgraph/interrupts)
 >
@@ -483,7 +483,7 @@ await app.invoke(
 
 > [卡][Fault tolerance](/oss/javascript/langgraph/fault-tolerance)
 >
-> 重试、超时、错误处理程序和图表默认值
+> 重试、超时、错误处理程序和图形默认值
 
 > [卡][Subgraphs](/oss/javascript/langgraph/use-subgraphs)
 >

@@ -5,4 +5,4 @@
 # 撤销 OAuth2 令牌
 
 /langsmith/langsmith-platform-openapi.json 发布 /oauth/revoke
-根据 RFC 7009 撤销访问令牌或刷新令牌。无论是否找到令牌，始终返回 200。
+根据 RFC 7009 撤销访问令牌或刷新令牌。未知或已撤销的令牌返回 200。如果撤销服务不可用，请重试。

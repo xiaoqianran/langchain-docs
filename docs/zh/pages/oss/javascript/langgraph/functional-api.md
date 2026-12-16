@@ -17,10 +17,10 @@
 
 ## 何时使用函数式 API
 
-|构建 |使用 |
+|构建|使用 |
 | - | - |
 |新的LangGraph代理和工作流程| [Graph API](/oss/javascript/langgraph/graph-api) |
-|您想要在 LangSmith 代理服务器上使用的另一个框架（Claude Agent SDK、Strands、CrewAI、AutoGen 等）中的现有代理 |通过 [Deploy other frameworks](/langsmith/deploy-other-frameworks) 的功能 API |与 Graph API 相比，Functional API 使用普通语言控制流（`if` / `else`、循环和调用），将值范围保持在入口点和任务范围内，而不是共享 [state](/oss/javascript/langgraph/graph-api#state) 模式，将任务结果保存在入口点检查点上而不是在每个 [super-step](/oss/javascript/langgraph/graph-api#super-steps) 之后，并且没有静态图形可视化。
+|您想要在 LangSmith 代理服务器上使用的另一个框架（Claude Agent SDK、Strands、CrewAI、AutoGen 等）中的现有代理 |通过 [Deploy other frameworks](/langsmith/deploy-other-frameworks) 的功能 API |与 Graph API 相比，Functional API 使用普通语言控制流（`if` / `else`、循环和调用），将值范围保持在入口点和任务范围内，而不是共享的 [state](/oss/javascript/langgraph/graph-api#state) 模式，将任务结果保存在入口点检查点上而不是在每个 [super-step](/oss/javascript/langgraph/graph-api#super-steps) 之后，并且没有静态图形可视化。
 
 ## 入口点
 
@@ -52,7 +52,7 @@ const config = { configurable: { thread_id: "1" } };
 await myWorkflow.invoke("Alice", config); // "Hello, Alice"
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/9954a0a0-7d5f-4368-a0a3-45cc3bfe9bc0/r)
+> [卡][View example trace](https://smith.langchain.com/public/11ea7990-a76f-4ee2-8ad7-4101fff35c1f/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -114,7 +114,7 @@ await myWorkflow.invoke("Alice", config); // "Hello, Alice"
 > );
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/87c8edd6-3eed-49c9-b13a-c5abdd64c568/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/8b64e971-f379-4c60-8f53-959b98e69f8a/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -163,7 +163,7 @@ const myWorkflow = entrypoint(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/3c3dc248-b2e4-4178-aa3a-69ff28f64f29/r)
+> [卡][View example trace](https://smith.langchain.com/public/553502ba-73dd-434b-8259-2dbfeb66ccf4/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -204,7 +204,7 @@ const myWorkflow = entrypoint(
 * **封装非确定性操作**：将尝试之间变化的值（随机数、挂钟时间）保留在**任务**内。
 * **使用幂等操作**：部分失败和重试请参见[Idempotency](#idempotency)。
 
-### 幂等性幂等性意味着多次运行相同的操作与运行一次具有相同的效果。将 API 调用和其他写入放入 **任务** 中，并将这些任务设计为在再次运行时是安全的。
+### 幂等性幂等性意味着多次运行相同的操作与运行一次具有相同的效果。将 API 调用和其他写入放入 **任务** 中，并设计这些任务，确保它们再次运行时是安全的。
 
 恢复时，LangGraph 恢复已完成的**任务**结果。已启动但未完成的**任务**可能会再次运行，因此请在写入之前使用幂等键或检查现有结果。
 
@@ -239,7 +239,7 @@ const workflow = entrypoint(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/ed0a906e-13be-4009-8cc6-d4ef4a7e1ab2/r)
+> [卡][View example trace](https://smith.langchain.com/public/153bd925-631e-4035-b382-875a9ea01c71/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

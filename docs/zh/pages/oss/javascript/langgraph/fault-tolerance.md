@@ -66,14 +66,14 @@ const graph = new StateGraph(State)
 * 中止和取消错误：`error.name === "AbortError"`或`error.message`以`"Cancel"`或`"AbortError"`开头
 * `GraphValueError`，与 `error.name` 匹配
 * 中止连接：`error.code === "ECONNABORTED"`
-* 状态为 400、401、402、403、404、405、406、407 或 409 的 HTTP 客户端错误，从 `error.response?.status` 或 `error.status` 读取，适用于 `fetch`、Axios 和类似客户端
+* 状态为 400、401、402、403、404、405、406、407 或 409 的 HTTP 客户端错误，从 `error.response?.status` 或 `error.status` 读取，适用于`fetch`、Axios 和类似客户端
 * OpenAI 式配额错误：`error.error?.code === "insufficient_quota"`
 
 其他 HTTP 状态（包括 408 和 5xx 响应）是可重试的，除非您覆盖 `retryOn`。 [⟦T50⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/NodeTimeoutError) 不在该阻止列表中，因此在配置重试策略时可以重试。
 
 有些故障会绕过`retryOn`。图形控制流错误，例如 `GraphInterrupt` 和 `Command` 路由，无需重试即可冒泡。中止的运行信号也会停止重试循环，即使 `retryOn` 将返回 `true`。
 
-＃＃＃ 参数|参数|类型 |默认 |描述 |
+＃＃＃ 参数|参数|类型 |默认|描述 |
 | - | - | - | - |
 | `maxAttempts` | `number` | `3` |最大尝试次数，包括第一次。 |
 | `initialInterval` | `number` | `500` |第一次重试之前的毫秒数。 |
@@ -132,7 +132,7 @@ const graph = new StateGraph(State)
   .compile();
 ```
 
-`executionInfo`公开以下字段：|属性|类型 |描述 |
+`executionInfo`公开以下字段：|属性 |类型 |描述 |
 | - | - | - |
 | `nodeAttempt` | `number` |当前尝试次数（1-索引）。第一次尝试时为`1`，第一次重试时为`2`，等等 |
 | `nodeFirstAttemptTime` | `number \| undefined` |第一次尝试开始时的 Unix 时间戳（毫秒）。重试后保持不变。 |
@@ -316,7 +316,7 @@ const graph = new StateGraph(State)
 
 当超时触发时，LangGraph会引发[⟦T119⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/NodeTimeoutError)，并带有有关达到哪个限制的结构化上下文：
 
-|属性|类型 |描述 |
+|属性 |类型 |描述 |
 | - | - | - |
 | `node` | `string` |执行超时的节点名称。 |
 | `elapsed` | `number` |在超时触发之前已经过去了几毫秒。 |
@@ -424,7 +424,7 @@ const myHandler = (state: typeof State.State, error: NodeError) => {
 
 [⟦T146⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/NodeError) 是一个具有两个字段的类：
 
-|属性|类型 |描述 |
+|属性 |类型 |描述 |
 | - | - | - |
 | `node` | `string` |执行失败的节点名称。 |
 | `error` | `Error` |失败节点抛出的异常。 |
@@ -577,7 +577,7 @@ const sendReply: GraphNode<typeof EmailAgentState> = async (state) => {
 };
 ```
 
-> [卡] [View example trace](https://smith.langchain.com/public/2e16cd35-4e8d-4f33-a316-41a257c81e40/r)
+> [卡] [View example trace](https://smith.langchain.com/public/34400fc1-96f3-4fc3-bf02-3460fe3189df/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

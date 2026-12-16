@@ -356,7 +356,7 @@ const lookupUserInfo = tool(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/e2d8acca-ba0c-4c2f-8ee0-5965be9e110b/r)
+> [卡][View example trace](https://smith.langchain.com/public/c9406bee-d626-4917-aafd-85c89c07e490/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

@@ -5,4 +5,4 @@
 # 获取仓库
 
 /langsmith/langsmith-platform-openapi.json 获取 /api/v1/repos/{owner}/{repo}
-获取回购协议。
+按所有者和句柄获取存储库，其中包含其喜欢、下载和最新提交哈希值。

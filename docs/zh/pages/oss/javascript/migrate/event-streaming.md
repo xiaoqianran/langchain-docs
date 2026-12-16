@@ -1,55 +1,48 @@
-<!-- langchain-docs: translation failed; English fallback -->
+<!-- langchain-docs: machine-translated zh-CN from English source -->
 
 <!-- langchain-docs: Move from event streaming to stream() | https://docs.langchain.com/oss/javascript/migrate/event-streaming -->
 
-# Move from event streaming to stream()
+# 从事件流转移到stream()
 
-Replace event streaming, streamEvents with version v3, and the SDK's client.threads.stream with stream() and stream modes.
+将事件流、streamEvents 替换为 v3 版本，并将 SDK 的 client.threads.stream 替换为 stream() 和流模式。
 
-Move code from event streaming to stream() with stream modes.
+使用流模式将代码从事件流移动到stream()。
 
-Move this codebase from event streaming (`streamEvents()` with `version: "v3"`, and a chat model's `streamEvents()` without a version) to `stream()` with stream modes.
+将此代码库从事件流（`streamEvents()` 和 `version: "v3"`）移动到具有流模式的 `stream()`。
 
-Fetch and read the full guide at [https://docs.langchain.com/oss/javascript/migrate/event-streaming.md](https://docs.langchain.com/oss/javascript/migrate/event-streaming.md) as the source of truth.
+在[https://docs.langchain.com/oss/javascript/migrate/event-streaming.md](https://docs.langchain.com/oss/javascript/migrate/event-streaming.md)获取并阅读完整指南作为事实来源。
 
-Key changes:
+主要变化：
 
-1. `stream.values` and `stream.output`: `await agent.stream(inputs, { streamMode: "values" })`. Each chunk is the full state, and the last chunk is the final state.
-2. `stream.messages` and `message.text`: `streamMode: "messages"`, which yields `[token, metadata]` pairs. Keep only tokens where `AIMessageChunk.isInstance(token)`, because this mode also yields each tool's `ToolMessage`. Read `token.text`. For `message.reasoning`, read the `reasoning` blocks in `token.contentBlocks`. For `message.toolCalls`, read `token.tool_call_chunks`. For `message.usage`, read `token.usage_metadata`.
-3. A chat model's `streamEvents(messages)` or `streamV2(messages)`, `.text`, and `.output`: `await model.stream(messages)`. Read `chunk.text`, and merge the chunks with `concat()` for the full message.
-4. `stream.output`, `stream.interrupted`, and `stream.interrupts`: `await graph.invoke(inputs, config)` returns the state. `isInterrupted(result)` tells whether the run paused, and `result[INTERRUPT]` lists the pending interrupts as `{ id, value }` (was `{ interruptId, payload }`). Resume with `new Command({ resume: ... })` on the same thread.
-5. `stream.toolCalls` and consumers run with `Promise.all`: `streamMode: ["messages", "tools"]`, one loop over `[mode, chunk]` pairs (requires `@langchain/langgraph>=1.2.0` for the `tools` stream mode). `tools` chunks are `on_tool_start` (`name`, `input`), `on_tool_event` (`data`), `on_tool_end` (`output`), and `on_tool_error` (`error`) events, each with a `toolCallId`.
-6. `stream.subagents` and `stream.subgraphs`: add `subgraphs: true`, which yields `[namespace, mode, chunk]`. A subagent's chunks have a `tools:` segment in `namespace`. Its `messages` metadata holds the subagent name in `lc_agent_name` and, for Deep Agents, the ID of the `task` tool call in `lc_subagent_tool_call_id`. `subagent.taskInput` is the `input` of the `task` call's `on_tool_start` event.
-7. Stream transformers (`transformers`, `streamTransformers`, `StreamChannel`) and `stream.extensions`: write the data with `config.writer?.(...)` in the tool or node that produces it, or `runtime.writer?.(...)` in a middleware hook, and read it with `streamMode: "custom"`.
-8. Iterating the run object for protocol events: pass a list of stream modes.
-9. The SDK's `client.threads.stream(...)`: `client.runs.stream(threadId, assistantId, { input, streamMode })`. Use `"messages-tuple"` for messages and skip its `tool` messages, `"values"` for state and for interrupts (an `__interrupt__` key), `streamSubgraphs: true` for subgraphs, and `command: { resume: ... }` to answer an interrupt. A deployment's `tools` events use the same `on_tool_*` names as `stream()`. Rejoin a run with `client.runs.joinStream(threadId, runId)`. Follow every run on a thread with `client.threads.joinStream(threadId)`.
+1. `stream.values`和`stream.output`：`await agent.stream(inputs, { streamMode: "values" })`。每个块都是完整状态，最后一个块是最终状态。
+2. `stream.messages` 和 `message.text`：`streamMode: "messages"`，产生 `[token, metadata]` 对。仅保留 `AIMessageChunk.isInstance(token)` 的标记，因为此模式还会生成每个工具的 `ToolMessage`。阅读`token.text`。对于`message.reasoning`，请阅读`token.contentBlocks`中的`reasoning`块。对于`message.toolCalls`，请阅读`token.tool_call_chunks`。对于 `message.usage`，请阅读 `token.usage_metadata`。
+3. `stream.output`、`stream.interrupted`、`stream.interrupts`：`await graph.invoke(inputs, config)` 返回状态。 `isInterrupted(result)` 告知运行是否暂停，`result[INTERRUPT]` 将挂起的中断列为 `{ id, value }`（原为 `{ interruptId, payload }`）。在同一线程上使用 `new Command({ resume: ... })` 恢复。
+4. `stream.toolCalls` 和消费者使用 `Promise.all`: `streamMode: ["messages", "tools"]` 运行，在 `[mode, chunk]` 对上循环一次（`tools` 流模式需要 `@langchain/langgraph>=1.2.0`）。 `tools` 块是 `on_tool_start` (`name`、`input`)、`on_tool_event` (`data`)、`on_tool_end` (`output`) 和 `on_tool_error` (`error`) 事件，每个事件都有一个`toolCallId`。5. `stream.subagents`和`stream.subgraphs`：添加`subgraphs: true`，得到`[namespace, mode, chunk]`。子代理的块在 `namespace` 中有一个 `tools:` 段。其 `messages` 元数据在 `lc_agent_name` 中保存子代理名称，对于 Deep Agents，在 `lc_subagent_tool_call_id` 中保存`task` 工具调用的 ID。 `subagent.taskInput` 是 `task` 调用的 `on_tool_start` 事件的 `input`。
+6. 流转换器（`transformers`、`streamTransformers`、`StreamChannel`）和`stream.extensions`：在生成数据的工具或节点中使用`config.writer?.(...)`写入数据，或者在中间件挂钩中使用`runtime.writer?.(...)`写入数据，并使用`streamMode: "custom"`读取数据。
+7. 迭代协议事件的运行对象：传递流模式列表。
+8. SDK的`client.threads.stream(...)`：`client.runs.stream(threadId, assistantId, { input, streamMode })`。使用 `"messages-tuple"` 表示消息并跳过其 `tool` 消息，使用 `"values"` 表示状态和中断（`__interrupt__` 键），`streamSubgraphs: true` 表示子图，以及 `command: { resume: ... }` 应答中断。部署的 `tools` 事件使用与 `stream()` 相同的 `on_tool_*` 名称。使用 `client.runs.joinStream(threadId, runId)` 重新加入跑步。使用 `client.threads.joinStream(threadId)` 跟踪线程上的每次运行。在代码库中搜索 `streamEvents(`、`streamV2(`、`version: "v3"`、`.subagents`、`.subgraphs`、`.toolCalls`、`.extensions`、`StreamTransformer`、`StreamChannel`、 `streamTransformers`、`transformers:` 和 `threads.stream(`，然后应用更改。直接在聊天模型上进行的 `streamEvents()` 调用保持原样，因为它们并未被弃用。将已弃用的聊天模型 `streamV2(messages)` 重命名为 `streamEvents(messages)`。标记任何无法自动迁移的内容。对于从 `@langchain/react` 1.x 开始使用 `useStream` 进行流式传输的组件，请改为遵循 [https://docs.langchain.com/oss/javascript/migrate/react-v2.md](https://docs.langchain.com/oss/javascript/migrate/react-v2.md)。
 
-Search the codebase for `streamEvents(`, `streamV2(`, `version: "v3"`, `.subagents`, `.subgraphs`, `.toolCalls`, `.extensions`, `StreamTransformer`, `StreamChannel`, `streamTransformers`, `transformers:`, and `threads.stream(`, and apply the changes. Flag anything that cannot be migrated automatically. For components that stream with `useStream` from `@langchain/react` 1.x, follow [https://docs.langchain.com/oss/javascript/migrate/react-v2.md](https://docs.langchain.com/oss/javascript/migrate/react-v2.md) instead.
+图和代理上的事件流，`streamEvents()` 和 `version: "v3"`，已弃用，未来版本将删除它。这包括它返回的运行对象，以及诸如 `stream.values`、`stream.messages`、`stream.toolCalls`、`stream.subagents` 和 `stream.output` 等投影以及流转换器。不建议直接在聊天模型上调用没有版本的`streamEvents()`。 `stream()` 保持流模式。本指南将每个事件流 API 映射到 LangGraph 图表、LangChain 代理和 Deep Agents 中的替代项。有关流模式的工作原理，请参阅[Streaming](/oss/javascript/langgraph/streaming)。有关迁移时已弃用的 API 的完整参考，请参阅 [See also](#see-also) 下的事件流页面。
 
-Event streaming, `streamEvents()` with `version: "v3"`, is deprecated, and a future release will remove it. This includes the run objects it returns, with projections such as `stream.values`, `stream.messages`, `stream.toolCalls`, `stream.subagents`, and `stream.output`, a chat model's `streamEvents()` without a version, and stream transformers. `stream()` with stream modes stays, and so does a chat model's `stream()`. This guide maps each event streaming API to its replacement in LangGraph graphs, LangChain agents, and Deep Agents. For how stream modes work, see [Streaming](/oss/javascript/langgraph/streaming). For the deprecated API's full reference while migrating, see the event streaming pages under [See also](#see-also).
+## 从`stream()`读取块`stream()` 每个事件产生一个块。对于一种流模式，每个块都是该模式的数据。对于多种流模式，每个块是一个 `[mode, chunk]` 对，对于 `subgraphs: true`，每个块是一个 `[namespace, mode, chunk]` 三元组。事件流为每种数据提供了自己的投影。使用 `stream()`，请求您需要的流模式，并在一个循环中在 `mode` 上分支。
 
-## Read chunks from `stream()`
+本页上的示例假设使用 [⟦T128⟧](https://reference.langchain.com/javascript/langchain/index/createAgent) 或 [⟦T129⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 构建`agent`、聊天`model`、带有检查点的已编译`graph`，以及`inputs`（例如`{ messages: [{ role: "user", content: "..." }] }`）。
 
-`stream()` yields one chunk per event. With one stream mode, each chunk is that mode's data. With several stream modes, each chunk is a `[mode, chunk]` pair, and with `subgraphs: true`, a `[namespace, mode, chunk]` triple. Event streaming gave each kind of data its own projection. With `stream()`, request the stream modes you need and branch on `mode` in one loop.
-
-The examples on this page assume an `agent` built with [`createAgent`](https://reference.langchain.com/javascript/langchain/index/createAgent) or [`createDeepAgent`](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent), a chat `model`, a compiled `graph` with a checkpointer, and `inputs` such as `{ messages: [{ role: "user", content: "..." }] }`.
-
-| Event streaming | `stream()` |
+|事件流 | `stream()` |
 | - | - |
 | `stream.values` | `streamMode: "values"` |
-| `stream.output` | The last `values` chunk, or the result of `invoke()` |
-| `stream.messages`, `message.text` | `streamMode: "messages"`, `token.text` |
-| A chat model's `streamEvents()` | `model.stream()` |
-| `stream.interrupted`, `stream.interrupts` | `isInterrupted(result)` and `result[INTERRUPT]` |
+| `stream.output` |最后一个`values`块，或者`invoke()`的结果|
+| `stream.messages`、`message.text` | `streamMode: "messages"`、`token.text` |
+| `stream.interrupted`、`stream.interrupts` | `isInterrupted(result)` 和 `result[INTERRUPT]` |
 | `stream.toolCalls` | `streamMode: ["messages", "tools"]` |
-| `stream.subagents`, `stream.subgraphs` | `subgraphs: true` and `namespace` |
-| `transformers`, `stream.extensions` | `config.writer` and `streamMode: "custom"` |
-| Iterating the run object | A list of stream modes |
-| The SDK's `client.threads.stream` | `client.runs.stream` |
+| `stream.subagents`、`stream.subgraphs` | `subgraphs: true` 和 `namespace` |
+| `transformers`、`stream.extensions` | `config.writer` 和 `streamMode: "custom"` |
+|迭代运行对象 |流模式列表 |
+| SDK 的`client.threads.stream` | `client.runs.stream` |
 
-## Stream state
+## 流状态
 
-Before:
+之前：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const stream = await agent.streamEvents(inputs, { version: "v3" });
@@ -59,7 +52,7 @@ for await (const snapshot of stream.values) {
 const finalState = await stream.output;
 ```
 
-After:
+之后：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 let finalState;
@@ -69,11 +62,11 @@ for await (const state of await agent.stream(inputs, { streamMode: "values" })) 
 }
 ```
 
-Each `values` chunk holds the full state after a step, so the last chunk is the final state. When you only need the final state, `await agent.invoke(inputs)` returns it.
+每个`values`块在一个步骤后保存完整状态，因此最后一个块是最终状态。当你只需要最终状态时，`await agent.invoke(inputs)`返回它。
 
-## Stream messages
+## 流消息
 
-Before:
+之前：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const stream = await agent.streamEvents(inputs, { version: "v3" });
@@ -84,7 +77,7 @@ for await (const message of stream.messages) {
 }
 ```
 
-After:
+之后：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessageChunk } from "langchain";
@@ -96,48 +89,20 @@ for await (const [token, metadata] of await agent.stream(inputs, {
     process.stdout.write(token.text);
   }
 }
-```
+````messages` 流模式为每个模型调用的每个块生成一个 `[token, metadata]` 对。它还生成每个工具返回的 `ToolMessage`，其中 `stream.messages` 被遗漏，因此该示例仅保留 `AIMessageChunk` 标记。来自一个模型调用的块共享一个`id`。
 
-The `messages` stream mode yields a `[token, metadata]` pair for each chunk of every model call. It also yields the `ToolMessage` that each tool returns, which `stream.messages` left out, so the example keeps only `AIMessageChunk` tokens. Chunks from one model call share an `id`.
+消息流的其他部分映射到每个令牌上的字段：
 
-The other parts of a message stream map to fields on each token:
+* **`message.reasoning`**：`token.contentBlocks`中的`reasoning`块。参见[Standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks)。
+* **`message.toolCalls`**：`token.tool_call_chunks`。
+* **`message.usage`**：`token.usage_metadata`。
+* **`message.output`**：一次调用的块与`concat()`合并，或者`values`或`updates`流模式下的完成消息。
 
-* **`message.reasoning`**: The `reasoning` blocks in `token.contentBlocks`. See [Standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks).
-* **`message.toolCalls`**: `token.tool_call_chunks`.
-* **`message.usage`**: `token.usage_metadata`.
-* **`message.output`**: One call's chunks merged with `concat()`, or the finished message in the `values` or `updates` stream mode.
+`metadata.langgraph_node` 命名进行模型调用的节点。有关更多信息，请参阅[LLM tokens](/oss/javascript/langgraph/streaming#llm-tokens)。
 
-`metadata.langgraph_node` names the node that made the model call. For more, see [LLM tokens](/oss/javascript/langgraph/streaming#llm-tokens).
+## 处理中断和输出
 
-## Stream from a chat model
-
-Before:
-
-```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const stream = model.streamEvents(messages);
-for await (const delta of stream.text) {
-  process.stdout.write(delta);
-}
-const message = await stream.output;
-```
-
-After:
-
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import type { AIMessageChunk } from "langchain";
-
-let full: AIMessageChunk | undefined;
-for await (const chunk of await model.stream(messages)) {
-  process.stdout.write(chunk.text);
-  full = full === undefined ? chunk : full.concat(chunk);
-}
-```
-
-`concat()` merges the chunks into one `AIMessageChunk` with the full text, tool calls, and usage, in place of `stream.output`. Read reasoning from the `reasoning` blocks in `chunk.contentBlocks`. For more, see [Stream](/oss/javascript/langchain/models#stream).
-
-## Handle interrupts and output
-
-Before:
+之前：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command } from "@langchain/langgraph";
@@ -160,7 +125,7 @@ if (stream.interrupted) {
 const finalState = await stream.output;
 ```
 
-After:
+之后：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command, INTERRUPT, isInterrupted } from "@langchain/langgraph";
@@ -181,11 +146,15 @@ if (isInterrupted(result)) {
 const finalState = result;
 ```
 
-`invoke()` returns the state, in place of `stream.output`. When the run pauses, `isInterrupted(result)` is `true`, and `result[INTERRUPT]` lists the pending interrupts. Each one has `id` and `value`, where `stream.interrupts` had `interruptId` and `payload`. To stream while the run works, use `streamMode: "values"`: when the graph pauses, it yields a chunk that passes `isInterrupted()`. Resume with `new Command({ resume: ... })` on the same thread, as before. For more, see [Interrupts](/oss/javascript/langgraph/interrupts).
+> [卡][View example trace](https://smith.langchain.com/public/b2099873-ee8f-4631-8e36-6914b7807822/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
-## Stream tool calls
+`invoke()` 返回状态，代替`stream.output`。当运行暂停时，`isInterrupted(result)`为`true`，`result[INTERRUPT]`列出待处理的中断。每个都有`id`和`value`，其中`stream.interrupts`有`interruptId`和`payload`。要在运行时进行流式传输，请使用`streamMode: "values"`：当图形暂停时，它会生成一个通过`isInterrupted()`的块。像以前一样，在同一线程上使用 `new Command({ resume: ... })` 继续。更多信息请参见[Interrupts](/oss/javascript/langgraph/interrupts)。
 
-Before:
+## 流工具调用
+
+之前：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const stream = await agent.streamEvents(inputs, { version: "v3" });
@@ -205,7 +174,7 @@ await Promise.all([
 ]);
 ```
 
-After:
+之后：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessageChunk } from "langchain";
@@ -235,25 +204,27 @@ for await (const [mode, chunk] of await agent.stream(inputs, {
     }
   }
 }
-```
-
-> [!NOTE]
+```> [卡片][View example trace](https://smith.langchain.com/public/3f7fb378-be2e-4c90-8382-b4db85a03d62/r)
 >
-> The `tools` stream mode requires `@langchain/langgraph>=1.2.0`.
+> 为此示例打开公共 LangSmith 运行。
 
-Request several stream modes in one call, in place of consumers run with `Promise.all`, and branch on `mode`. Each `tools` chunk carries one event for a tool call:
+> [!注意]
+>
+> `tools` 流模式需要`@langchain/langgraph>=1.2.0`。
 
-| `stream.toolCalls` | `tools` event |
+在一次调用中请求多种流模式，代替使用`Promise.all`运行的消费者，并在`mode`上分支。每个`tools`块携带一个工具调用事件：
+
+| `stream.toolCalls` | `tools`活动 |
 | - | - |
-| `call.name`, `call.input` | `name` and `input` on `on_tool_start`, where `input` is a JSON string |
-| `call.output` | `output` on `on_tool_end`, the `ToolMessage` in an agent |
-| `call.error` | `error` on `on_tool_error` |
+| `call.name`、`call.input` | `on_tool_start` 上的`name` 和`input`，其中`input` 是一个 JSON 字符串 |
+| `call.output` | `output` 于`on_tool_end`，代理中的`ToolMessage` |
+| `call.error` | `error` 于 `on_tool_error` |
 
-Every event also carries `toolCallId`. A tool sends partial output by yielding from an async generator function: each `yield` becomes an `on_tool_event` chunk with the value in `data`. For more, see [Tool progress](/oss/javascript/langgraph/streaming#tool-progress).
+每个活动还带有`toolCallId`。工具通过从异步生成器函数产生部分输出：每个`yield`成为一个`on_tool_event`块，其值在`data`中。有关更多信息，请参阅[Tool progress](/oss/javascript/langgraph/streaming#tool-progress)。
 
-## Stream subagents and subgraphs
+## 流子代理和子图
 
-Before:
+之前：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const stream = await agent.streamEvents(
@@ -268,7 +239,7 @@ for await (const subagent of stream.subagents) {
 }
 ```
 
-After, with a Deep Agents subagent:
+之后，使用 Deep Agents 子代理：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessageChunk } from "langchain";
@@ -290,24 +261,26 @@ for await (const [namespace, mode, chunk] of await agent.stream(
 }
 ```
 
-With `subgraphs: true`, chunks from a subagent or subgraph carry its namespace. A subagent runs inside a tool call, so its namespace has a segment that starts with `tools:`. The ID after the colon identifies the task that ran the tool, not the tool call. A subgraph's segment starts with the name of the node that runs it. Check for a `tools:` segment anywhere in the namespace, because some versions add a segment for the node that made the model call.
-
-| `stream.subagents` | `stream()` with `subgraphs: true` |
-| - | - |
-| `subagent.name` | `metadata.lc_agent_name` on the subagent's `messages` chunks |
-| `subagent.taskInput` | `input` on the `task` call's `on_tool_start` event, with `subagent_type` and `description` |
-| `subagent.cause` | `metadata.lc_subagent_tool_call_id` for Deep Agents subagents |
-| `subagent.messages` | `messages` chunks with a `tools:` segment in `namespace` |
-
-> [!NOTE]
+> [卡][View example trace](https://smith.langchain.com/public/9a71653c-77ad-420a-bf28-a07742148017/r)
 >
-> The `lc_subagent_tool_call_id` metadata key requires `deepagents>=1.16.4`.
+> 为此示例打开公共 LangSmith 运行。使用`subgraphs: true`，来自子代理或子图的块携带其名称空间。子代理在工具调用内运行，因此其命名空间有一个以 `tools:` 开头的段。冒号后面的 ID 标识运行该工具的任务，而不是工具调用。子图的段以运行它的节点的名称开始。检查命名空间中任意位置是否有 `tools:` 段，因为某些版本为进行模型调用的节点添加了段。
 
-For a `createAgent` subagent that a tool calls, `lc_agent_name` holds the `name` you passed to `createAgent`. For more, see [Subgraph outputs](/oss/javascript/langgraph/streaming#subgraph-outputs) and [Deep Agents streaming](/oss/javascript/deepagents/streaming).
+| `stream.subagents` | `stream()` 与 `subgraphs: true` |
+| - | - |
+| `subagent.name` |子代理的 `messages` 块上的 `metadata.lc_agent_name` |
+| `subagent.taskInput` | `input` `task` 通话的 `on_tool_start` 事件，以及 `subagent_type` 和 `description` |
+| `subagent.cause` | `metadata.lc_subagent_tool_call_id` 适用于 Deep Agents 子代理 |
+| `subagent.messages` | `messages` 块与 `namespace` 中的 `tools:` 段 |
 
-## Replace stream transformers
+> [!注意]
+>
+> `lc_subagent_tool_call_id` 元数据密钥需要 `deepagents>=1.16.4`。
 
-Before:
+对于工具调用的 `createAgent` 子代理，`lc_agent_name` 保存您传递给 `createAgent` 的 `name`。有关更多信息，请参阅[Subgraph outputs](/oss/javascript/langgraph/streaming#subgraph-outputs)和[Deep Agents streaming](/oss/javascript/deepagents/streaming)。
+
+## 替换流转换器
+
+之前：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const stream = await agent.streamEvents(inputs, {
@@ -319,7 +292,7 @@ for await (const activity of stream.extensions.toolActivity) {
 }
 ```
 
-After:
+之后：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
@@ -345,13 +318,15 @@ for await (const chunk of await agent.stream(inputs, { streamMode: "custom" })) 
 }
 ```
 
-A stream transformer turned protocol events into a projection on `stream.extensions`. With `stream()`, write the data where it is produced: call `config.writer?.(...)` in a tool or node, or `runtime.writer?.(...)` in a middleware hook, and read it with `streamMode: "custom"`. A transformer that only reshaped events from other stream modes becomes code in your loop over those modes. Transformers passed in `streamTransformers` to `createAgent` or `createMiddleware` run only on event streaming. For more, see [Custom data](/oss/javascript/langgraph/streaming#custom-data).
+> [卡][View example trace](https://smith.langchain.com/public/99328676-9438-4011-bf76-cb7b12434c4e/r)
+>
+> 为此示例打开公共 LangSmith 运行。流转换器将协议事件转换为 `stream.extensions` 上的投影。使用`stream()`，在生成数据的地方写入数据：在工具或节点中调用`config.writer?.(...)`，或在中间件挂钩中调用`runtime.writer?.(...)`，并使用`streamMode: "custom"`读取它。仅重塑其他流模式事件的转换器将成为这些模式循环中的代码。传入 `streamTransformers` 到 `createAgent` 或 `createMiddleware` 的 Transformer 仅在事件流上运行。更多信息请参见[Custom data](/oss/javascript/langgraph/streaming#custom-data)。
 
-## Stream from a deployment
+## 来自部署的流
 
-The LangGraph SDK's `client.threads.stream` is event streaming for deployments, and it is deprecated too. Move to `client.runs.stream`, which takes stream modes like `stream()`. Apps that stream with `useStream` from `@langchain/react` 1.x move to `@langchain/react` 2.0 instead: see the [React 2.0 migration guide](/oss/javascript/migrate/react-v2).
+LangGraph SDK 的 `client.threads.stream` 是用于部署的事件流，它也已被弃用。转到`client.runs.stream`，它采用像`stream()`这样的流模式。使用 `useStream` 进行流式传输的应用程序从 `@langchain/react` 1.x 移至 `@langchain/react` 2.0：请参阅 [React 2.0 migration guide](/oss/javascript/migrate/react-v2)。
 
-Before:
+之前：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const thread = client.threads.stream({ assistantId: "agent" });
@@ -365,7 +340,7 @@ const finalState = await thread.output;
 await thread.close();
 ```
 
-After:
+之后：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const thread = await client.threads.create();
@@ -386,40 +361,38 @@ for await (const chunk of client.runs.stream(thread.thread_id, "agent", {
 }
 ```
 
-`messages-tuple` also carries tool results as `tool` messages, which `thread.messages` left out, so the loop skips them.
-
-| `client.threads.stream` | `client.runs.stream` |
+`messages-tuple` 还以 `tool` 消息的形式携带工具结果，而 `thread.messages` 则忽略了这些结果，因此循环会跳过它们。| `client.threads.stream` | `client.runs.stream` |
 | - | - |
 | `thread.run.start({ input })` | `client.runs.stream(threadId, assistantId, { input })` |
-| `thread.messages` | `streamMode: "messages-tuple"`, events named `messages` |
-| `thread.values`, `thread.output` | `streamMode: "values"`, the last `values` event |
-| `thread.toolCalls` | `streamMode: "tools"`, events named `tools` whose data is an `on_tool_*` event, as in `stream()` |
-| `thread.subgraphs` | `streamSubgraphs: true`, which names a subgraph's events `<mode>\|<namespace>` |
-| `thread.interrupted`, `thread.interrupts` | An `__interrupt__` key in a `values` event |
+| `thread.messages` | `streamMode: "messages-tuple"`，事件名为`messages` |
+| `thread.values`、`thread.output` | `streamMode: "values"`，最后一次`values`活动 |
+| `thread.toolCalls` | `streamMode: "tools"`，名为 `tools` 的事件，其数据是 `on_tool_*` 事件，如 `stream()` |
+| `thread.subgraphs` | `streamSubgraphs: true`，命名子图的事件`<mode>\|<namespace>` |
+| `thread.interrupted`、`thread.interrupts` | `values` 事件中的 `__interrupt__` 键 |
 | `thread.input.respond(...)` | `client.runs.stream(threadId, assistantId, { command: { resume: ... } })` |
-| Rejoining a run's stream | `client.runs.joinStream(threadId, runId)` |
-| Following every run on a thread | `client.threads.joinStream(threadId)` |
+|重新加入跑步直播 | `client.runs.joinStream(threadId, runId)` |
+|跟踪线程上的每次运行 | `client.threads.joinStream(threadId)` |
 
-> [!NOTE]
+> [!注意]
 >
-> On a deployment, `streamMode: "tools"` requires Agent Server 0.19.0 or later (`langgraph-api>=0.19.0`), and `@langchain/langgraph>=1.6.0` in a JavaScript graph or `langgraph>=1.2.19` in a Python graph.
+> 在部署中，`streamMode: "tools"` 需要 Agent Server 0.19.0 或更高版本 (`langgraph-api>=0.19.0`)，以及 JavaScript 图中的 `@langchain/langgraph>=1.6.0` 或 Python 图中的 `langgraph>=1.2.19`。
 
-For more, see [Streaming API](/langsmith/streaming).
+更多信息请参见[Streaming API](/langsmith/streaming)。
 
-## See also
+## 另请参阅
 
 * [Streaming](/oss/javascript/langgraph/streaming)
 * [Agent streaming](/oss/javascript/langchain/streaming)
 * [Deep Agents streaming](/oss/javascript/deepagents/streaming)
 * [Interrupts](/oss/javascript/langgraph/interrupts)
 * [Streaming API](/langsmith/streaming)
-* [LangGraph event streaming](/oss/javascript/langgraph/event-streaming) (deprecated)
-* [LangChain event streaming](/oss/javascript/langchain/event-streaming) (deprecated)
-* [Deep Agents event streaming](/oss/javascript/deepagents/event-streaming) (deprecated)
-* [Event streaming API](/langsmith/event-streaming) (deprecated)
+* [LangGraph event streaming](/oss/javascript/langgraph/event-streaming)（已弃用）
+* [LangChain event streaming](/oss/javascript/langchain/event-streaming)（已弃用）
+* [Deep Agents event streaming](/oss/javascript/deepagents/event-streaming)（已弃用）
+* [Event streaming API](/langsmith/event-streaming)（已弃用）
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/migrate/event-streaming.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/migrate/event-streaming.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -246,7 +246,7 @@ export LANGSMITH_API_KEY="..."
 
 以下示例中显示的输出使用OpenAI。## 2.配置数据库
 
-You will be creating a [SQLite database](https://www.sqlitetutorial.net/sqlite-sample-database/) for this tutorial. SQLite 是一个轻量级数据库，易于设置和使用。我们将加载 `chinook` 数据库，这是代表数字媒体商店的示例数据库。
+您将为本教程创建一个 [SQLite database](https://www.sqlitetutorial.net/sqlite-sample-database/)。 SQLite 是一个轻量级数据库，易于设置和使用。我们将加载 `chinook` 数据库，这是代表数字媒体商店的示例数据库。
 
 为了方便起见，我们将数据库 (`Chinook.db`) 托管在公共 GCS 存储桶上。
 
@@ -440,7 +440,7 @@ sql_db_query: Input to this tool is a detailed and correct SQL query, output is 
 * 生成查询
 * 检查查询
 
-将这些步骤放入专用节点中可以让我们 (1) 在需要时强制调用工具，以及 (2) 自定义与每个步骤相关的提示。
+将这些步骤放在专用节点中，可以让我们 (1) 在需要时强制调用工具，以及 (2) 自定义与每个步骤相关的提示。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -636,6 +636,10 @@ for await (const step of stream) {
 }
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/df73af4d-6e26-476e-bfa7-34b27678c173/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ```
 ================================ Human Message =================================
 
@@ -711,10 +715,6 @@ Name: sql_db_query
 
 The genre with the longest tracks on average is "Sci Fi & Fantasy," with an average track length of approximately 2,911,783 milliseconds. Other genres with relatively long tracks include "Science Fiction," "Drama," "TV Shows," and "Comedy."
 ```
-
-> [!提示]
->
-> 上述运行请参见[LangSmith trace](https://smith.langchain.com/public/a6a96896-686a-4040-b9b5-28d701453d6f/r)。
 
 ## 6. 实施人机交互审核
 
@@ -822,6 +822,10 @@ if (state.next.length > 0) {
 }
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/361e7626-db52-4081-ae31-e78f6eec44ad/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ```
 ...
 
@@ -851,6 +855,10 @@ for await (const step of resumeStream) {
   }
 }
 ```
+
+> [卡][View example trace](https://smith.langchain.com/public/5a598cbf-72c1-4187-b4b5-ba2f0b6ed85e/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
 ```
 ================================== Ai Message ==================================

@@ -4,7 +4,7 @@
 
 # 提供者和模型
 
-了解 LangChain 如何使用提供程序为来自任何提供程序的任何模型提供单一 API
+了解 LangChain 如何使用提供者为您提供适用于任何提供者的任何模型的单一 API
 
 LangChain 为您提供了一个统一的 API，可以使用任何提供商的模型。安装提供程序包，选择模型名称，然后开始构建 - 无论您使用 OpenAI、Anthropic、Google 还是任何其他受支持的提供程序，都可以使用相同的代码。
 
@@ -117,10 +117,11 @@ model = init_chat_model("google_genai:gemini-mythos")
 
 ## 路由器和代理
 
-**路由器**（也称为代理或网关）使您可以通过单个 API 和凭证访问来自多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退和负载平衡等功能。|供应商|整合 |描述 |
+**路由器**（也称为代理或网关）使您可以通过单个 API 和凭证访问来自多个提供商的模型。它们可以简化计费，让您在不改变集成的情况下在模型之间切换，并提供自动回退和负载平衡等功能。|供应商|整合|描述 |
 | :- | :- | :- |
-| [OpenRouter](https://openrouter.ai/) | [⟦T16⟧](/oss/python/integrations/chat/openrouter) |统一访问OpenAI、Anthropic、Google、Meta 等模型 |
-| [LiteLLM](https://www.litellm.ai/) | [⟦T17⟧](/oss/python/integrations/chat/litellm) |为 100 多家提供商提供统一界面，提供路由、回退和支出跟踪功能 |
+| [OpenRouter](https://openrouter.ai/) | [⟦T16⟧](/oss/python/integrations/chat/openrouter) |统一访问来自OpenAI、Anthropic、Google、Meta 等的模型 |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) | [⟦T17⟧](/oss/python/integrations/chat/vercel-ai-gateway) |统一访问来自OpenAI、Anthropic、Google 等的模型，并提供提供商回退和支出跟踪 |
+| [LiteLLM](https://www.litellm.ai/) | [⟦T18⟧](/oss/python/integrations/chat/litellm) |为 100 多家提供商提供统一界面，提供路由、回退和支出跟踪功能 |
 
 当您想要执行以下操作时，路由器很有用：
 
@@ -137,7 +138,7 @@ response = model.invoke("Hello!")
 
 ## OpenAI 兼容端点
 
-许多提供商提供与 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) 兼容的端点。您可以使用 [⟦T18⟧](/oss/python/integrations/chat/openai) 和自定义 `base_url` 连接到这些：
+许多提供商提供与 OpenAI 的 [Chat Completions API](https://platform.openai.com/docs/api-reference/chat) 兼容的端点。您可以使用 [⟦T19⟧](/oss/python/integrations/chat/openai) 和自定义 `base_url` 连接到这些：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_openai import ChatOpenAI
@@ -157,20 +158,20 @@ model = ChatOpenAI(
 
 > [卡][Models guide](/oss/python/langchain/models)
 >
-> 了解如何使用模型：调用、流、批处理、工具调用等。
-
-> [卡][Chat model integrations](/oss/python/integrations/chat)
+> 了解如何使用模型：调用、流、批处理、工具调用等。> [卡][Chat model integrations](/oss/python/integrations/chat)
 >
 > 浏览所有聊天模型集成及其功能。
 
 > [卡][All providers](/oss/python/integrations/providers/overview)
 >
-> 查看提供商包和集成的完整列表。> [卡][Agents](/oss/python/langchain/agents)
+> 查看提供商包和集成的完整列表。
+
+> [卡][Agents](/oss/python/langchain/agents)
 >
 > 构建使用模型作为推理引擎的代理。
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/concepts/providers-and-models.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

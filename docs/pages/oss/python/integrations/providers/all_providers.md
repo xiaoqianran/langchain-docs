@@ -270,6 +270,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Payment infrastructure for AI agent services via x402 protocol.
 
+> [card] [AmpUp Memory tools](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langchain-retriever-and-tools)
+>
+> search_memory and remember_memory tools for AmpUp Memory, a shared team memory that agents read and write.
+
 > [card] [Anchor Browser](https://docs.anchorbrowser.io/)
 >
 > Browser automation and web scraping tools.
@@ -653,6 +657,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ChatStraitly](https://github.com/Straitly-ai/langchain-straitly#readme)
 >
 > Straitly is an AI gateway: one OpenAI-compatible API key for 150+ models including Claude, GPT, Gemini, Grok and DeepSeek.
+
+> [card] [ChatVerda](https://github.com/verda-cloud/langchain-verda/blob/main/README.md)
+>
+> Chat models hosted on Verda Inference, including Kimi K3.1 Pro, DeepSeek V4.1 Flash, and GLM 5.4, via an OpenAI-compatible API.
 
 > [card] [ChopperCompressor](https://github.com/wiiiktor/chopper_demo/tree/main/integrations/chopper-rag)
 >
@@ -1326,6 +1334,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Pauses a LangChain agent while Halfdesk waits for the user to approve spending, deleting or a safety change, then gives the model the real outcome.
 
+> [card] [HalfdeskToolkit](https://halfdesk.io/docs/integrations/langchain)
+>
+> Tools to read and write records, run workflows and actions, and edit AI Suites in the Halfdesk desktop app on the same computer, through its MCP server.
+
 > [card] [HappyHorse by Ace Data Cloud](https://github.com/AceDataCloud/LangChain/tree/main/packages/happyhorse)
 >
 > Video generation submission and same-ID task retrieval tools provided by Ace Data Cloud for HappyHorse.
@@ -1629,6 +1641,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [LangGraphAdapter (As-Agreed)](https://github.com/as-agreed/as-agreed/blob/main/docs/LANGGRAPH.md)
 >
 > Checks each step of a LangGraph run against what was agreed, and stops the step that takes effect if a must term changed.
+
+> [card] [LangGraphMemory](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langgraph)
+>
+> create_agent middleware that adds AmpUp Memory to each conversation: recalled facts and advice before answers.
 
 > [card] [LatAm Synth](https://github.com/jmendozapuche/langchain-latam-synth)
 >
@@ -2049,6 +2065,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [OdileDirectToolkit](https://github.com/tolga-boop/langchain-odile#readme)
 >
 > Odile Direct lets AI agents find participating businesses by phone number, send messages, and book times.
+
+> [card] [OdileGateToolkit](https://github.com/tolga-boop/langchain-odile-gate#readme)
+>
+> Odile Gate lets LangChain agents make scoped API requests, request approval for writes, and test customer isolation with fictional tickets.
 
 > [card] [Ollama](/oss/python/integrations/providers/ollama)
 >

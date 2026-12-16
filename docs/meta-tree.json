@@ -2175,6 +2175,18 @@
           "rel": "langsmith/online-evaluations-multi-turn.md"
         }
       ],
+      "online-evaluations-trajectory-model": [
+        {
+          "title": "Set up trajectory model online evaluators",
+          "rel": "langsmith/online-evaluations-trajectory-model.md"
+        }
+      ],
+      "online-evaluations-trajectory-model-security": [
+        {
+          "title": "raven-1 security",
+          "rel": "langsmith/online-evaluations-trajectory-model-security.md"
+        }
+      ],
       "openapi-security": [
         {
           "title": "Document API authentication in OpenAPI",
@@ -3705,6 +3717,18 @@
         {
           "title": "How to evaluate your agent with trajectory evaluations",
           "rel": "langsmith/trajectory-evals.md"
+        }
+      ],
+      "trajectory-model-llm-gateway": [
+        {
+          "title": "Use raven-1 on LLM Gateway",
+          "rel": "langsmith/trajectory-model-llm-gateway.md"
+        }
+      ],
+      "trajectory-model-openrouter": [
+        {
+          "title": "Use raven-1 on OpenRouter",
+          "rel": "langsmith/trajectory-model-openrouter.md"
         }
       ],
       "trajectory-view-integrations": [
@@ -5391,6 +5415,10 @@
           "rel": "langsmith/smith-api/datasets/get-dataset-versions.md"
         },
         {
+          "title": "List dataset versions",
+          "rel": "langsmith/smith-api/datasets/list-dataset-versions.md"
+        },
+        {
           "title": "List datasets",
           "rel": "langsmith/smith-api/datasets/list-datasets.md"
         },
@@ -6903,12 +6931,24 @@
           "rel": "langsmith/smith-api/service-accounts/create-service-account.md"
         },
         {
+          "title": "Create service account API key",
+          "rel": "langsmith/smith-api/service-accounts/create-service-account-api-key.md"
+        },
+        {
           "title": "Delete service account",
           "rel": "langsmith/smith-api/service-accounts/delete-service-account.md"
         },
         {
+          "title": "Get service account",
+          "rel": "langsmith/smith-api/service-accounts/get-service-account.md"
+        },
+        {
           "title": "Get service accounts",
           "rel": "langsmith/smith-api/service-accounts/get-service-accounts.md"
+        },
+        {
+          "title": "Update service account",
+          "rel": "langsmith/smith-api/service-accounts/update-service-account.md"
         }
       ],
       "sessions": [
@@ -7467,6 +7507,10 @@
         {
           "title": "List workspaces",
           "rel": "langsmith/smith-api/workspaces/list-workspaces.md"
+        },
+        {
+          "title": "List workspaces",
+          "rel": "langsmith/smith-api/workspaces/list-workspaces-1.md"
         },
         {
           "title": "Patch current workspace member",

@@ -8,7 +8,7 @@
 
 创建沙箱时，沙箱挂载会将外部数据源附加到沙箱文件系统。当沙箱代码需要直接文件访问对象存储桶、公共 Git 存储库或[Context Hub](/langsmith/use-the-context-hub) 存储库而不将数据复制到沙箱映像中时，请使用挂载。
 
-挂载通过 Python 中的 `mount_config` 或 TypeScript 中的 `mountConfig` 进行配置。 SDK 将安装规范发送到 LangSmith 并为提供者凭证编写所需的 [auth proxy](/langsmith/sandbox-auth-proxy) 规则。
+挂载通过 Python 中的 `mount_config` 或 TypeScript 中的 `mountConfig` 进行配置。 SDK 将挂载规范发送到 LangSmith 并为提供者凭证编写所需的 [auth proxy](/langsmith/sandbox-auth-proxy) 规则。
 
 > [!注意]
 >
@@ -119,13 +119,13 @@ try {
 }
 ```
 
-### 使用 IAM 角色进行身份验证IAM 角色身份验证让 [AWS auth proxy](/langsmith/sandbox-auth-proxy#authenticate-with-an-iam-role) 承担您的 AWS 账户中的角色。 S3 挂载使用与沙箱中其他受支持的 AWS 请求相同的身份验证。 LangSmith 获取并更新临时 AWS 凭证，因此您无需在工作区密钥中存储或轮换访问密钥。
+### 使用 IAM 角色进行身份验证IAM 角色身份验证让 [AWS auth proxy](/langsmith/sandbox-auth-proxy#authenticate-with-an-iam-role) 承担您的 AWS 账户中的角色。 S3 挂载使用与沙箱中其他受支持的 AWS 请求相同的身份验证。 LangSmith 获取并更新临时 AWS 凭证，因此您无需在工作区机密中存储或轮换访问密钥。
 
 > [!注意]
 >
 > 此选项需要您的 LangSmith 部署才能启用 AWS 代理角色身份验证。为 ECR 注册表启用 IAM 角色不会为身份验证代理启用它们。如果 AWS 身份验证选项中缺少 **AWS IAM 角色**，请使用静态访问密钥或联系您的 LangSmith 管理员。基于角色的 SDK 示例需要在 Python 中使用 `aws_auth(role_arn=...)` 和 `mount_config(proxy_config=...)` 或在 TypeScript 中使用 `awsAuth({ roleArn })` 和 `mountConfig({ proxyConfig })` 的版本。本页顶部列出的安装版本不支持这些较新的选项。
 
-您需要拥有配置客户 IAM 角色的信任和访问策略的权限。一条 AWS 身份验证规则适用于沙箱的 AWS 请求，包括所有 S3 挂载。选择静态访问密钥或 IAM 角色；请勿同时配置两者。角色身份验证在创建时配置。创建新的沙箱以添加、删除、禁用或更改其角色。LangSmith 委托人还需要获得担任客户角色的权限。对于自托管部署，您的管理员会配置该权限和任何所需的角色标签。跨账户 S3 存储桶可能还需要允许客户角色的存储桶策略。
+您需要拥有配置客户 IAM 角色的信任和访问策略的权限。一条 AWS 身份验证规则适用于沙箱的 AWS 请求，包括所有 S3 挂载。选择静态访问密钥或 IAM 角色；请勿同时配置两者。角色身份验证在创建时配置。创建新的沙箱以添加、删除、禁用或更改其角色。LangSmith 主体还需要获得许可才能承担客户角色。对于自托管部署，您的管理员会配置该权限和任何所需的角色标签。跨账户 S3 存储桶可能还需要允许客户角色的存储桶策略。
 
 配置角色并创建沙箱：
 
@@ -160,11 +160,11 @@ try {
 }
 ```
 
-不要用 `*` 替换主体或删除外部 ID 条件。在 LangSmith 中输入客户角色 ARN 不会创建该角色或更新其 AWS 策略。
+不要用 `*` 替换主体或删除外部 ID 条件。在 LangSmith 中输入客户角色 ARN 不会创建角色或更新其 AWS 策略。
 
 #### 限制 S3 访问
 
-可选的 S3 权限示例根据装载设置授予访问权限：* **所有 S3 挂载**：存储桶位置访问、前缀范围列表和对象读取。
+可选的 S3 权限示例根据装载设置授予访问权限：* **所有 S3 安装**：存储桶位置访问、前缀范围列表和对象读取。
 * **可写挂载**：附加对象写入、删除和分段上传权限。
 * **空前缀**：整个存储桶的对象访问。使用前缀来限制对子树的访问。
 
@@ -250,7 +250,7 @@ const sandbox = await client.createSandbox({
 });
 ```
 
-共享规则保留其有效的 IAM 权限。本示例中的只读挂载不会阻止角色允许的直接 S3 API 写入。 S3 安装支持共享代理身份验证，GCS 安装不支持； GCS 仍然需要显式安装身份验证。
+共享规则保留其有效的 IAM 权限。本示例中的只读挂载不会阻止角色允许的直接 S3 API 写入。
 
 #### 将角色限制为 S3 挂载范围
 
@@ -345,16 +345,16 @@ s3Mount({
       "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
   },
 });
-```* **密钥格式**：`kms_key` 必须是挂载区域和 AWS 分区中的 KMS 密钥 ARN。 LangSmith 拒绝密钥别名和裸密钥 ID。
-* **安装类型**：仅 S3 安装接受`encryption`。 LangSmith 在 GCS、Git 和 Context Hub 安装上拒绝它。
-* **静态密钥和共享角色**：在密钥上授予 IAM 身份 `kms:GenerateDataKey` 用于上传，并授予 `kms:Decrypt` 用于读取和分段上传。密钥策略还必须允许该身份。
-* **挂载范围的角色**：会话策略允许 S3（且仅 S3）使用配置的密钥：`kms:Decrypt` 对于每个挂载，以及 `kms:GenerateDataKey` 仅当可写挂载使用该密钥时。沙箱中所有角色支持的挂载必须命名相同的密钥。客户角色和密钥策略仍必须授予这两种权限。
+```* **Key format**: `kms_key` must be a KMS key ARN in the mount's region and AWS partition. LangSmith 拒绝密钥别名和裸密钥 ID。
+* **Mount types**: Only S3 mounts accept `encryption`. LangSmith rejects it on GCS, Git, and Context Hub mounts.
+* **Static keys and shared roles**: Grant the IAM identity `kms:GenerateDataKey` on the key for uploads and `kms:Decrypt` for reads and multipart uploads.密钥策略还必须允许该身份。
+* **挂载范围的角色**：会话策略允许 S3（且仅 S3）使用配置的密钥：`kms:Decrypt` 对于每个挂载，以及 `kms:GenerateDataKey` 仅当可写挂载使用该密钥时。 All role-backed mounts in a sandbox must name the same key. The customer role and the key policy must still grant both permissions.
 
-当装载的 AWS 身份可以使用存储桶的默认密钥时，默认加密为 SSE-KMS 的存储桶无需 `encryption` 即可工作。然后上传使用该默认密钥。挂载范围的角色身份验证拒绝对没有`encryption`的挂载进行 KMS 访问，因此这些挂载无法读取或写入使用 KMS 密钥加密的对象。
+A bucket whose default encryption is SSE-KMS works without `encryption` when the mount's AWS identity can use the bucket's default key.然后上传使用该默认密钥。挂载范围的角色身份验证拒绝对没有`encryption`的挂载进行 KMS 访问，因此这些挂载无法读取或写入使用 KMS 密钥加密的对象。
 
-##挂载GCS存储桶GCS 安装需要 GCP 身份验证。 OAuth 范围由后端提供，源自挂载本身：只读挂载获取`devstorage.read_only`，可写挂载获取`devstorage.read_write`。
+##挂载GCS存储桶GCS 安装需要安装特定的 GCP 凭据或启用的 [GCP workload identity proxy rule](/langsmith/sandbox-auth-proxy#authenticate-gcs-mounts-with-workload-identity)。当您提供特定于挂载的凭据时，LangSmith 从挂载中派生 OAuth 范围：只读挂载获取 `devstorage.read_only`，可写挂载获取 `devstorage.read_write`。
 
-由于单个 `mount_config` 解析为一个作用域，因此其所有 GCS 挂载必须一致：在一个配置中混合只读和可写 GCS 挂载将被拒绝。始终使用可写挂载，或创建单独的沙箱。
+使用特定于挂载的凭据，单个 `mount_config` 解析为一个范围。 LangSmith 拒绝在该配置中混合使用只读和可写的 GCS 安装。始终使用可写挂载，或创建单独的沙箱。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.sandbox import (
@@ -432,6 +432,14 @@ try {
 }
 ```
 
+### 使用区域端点
+
+默认情况下，GCS 装载会向 `storage.googleapis.com` 发送云存储请求。将 `location` 设置为存储桶的区域，以保留该区域端点 `https://storage.<location>.rep.googleapis.com` 上的请求。这可以减少远离沙箱的存储桶的延迟。* **仅限单区域存储桶**：区域终端节点仅为其区域内的存储桶提供服务。对于多区域（`US`、`EU`、`ASIA`）和双区域存储桶，请保留 `location` 未设置。如果区域不匹配，挂载会成功，但显示为空。
+* **格式**：使用一个 2 到 63 个字符的 DNS 标签，例如 `southamerica-east1`。使用小写字母、数字和连字符。以字母开头，以字母或数字结尾。创建沙箱时，LangSmith 会拒绝无效值。
+* **代理主机覆盖范围**：如果挂载通过限制主机的 GCP 工作负载身份代理规则进行身份验证，则该规则的 `match_hosts` 列表必须同时覆盖 `storage.googleapis.com` 和区域主机，例如 `storage.europe-west1.rep.googleapis.com`。如果规则未覆盖任一主机，LangSmith 会拒绝沙箱创建或代理配置更新。
+
+在[Create a sandbox API](/langsmith/smith-api/sandboxes/create-a-sandbox)中设置`mount_config.mounts[].gcs.location`。
+
 ## 挂载公共 Git 存储库
 
 公共 Git 挂载不需要 AWS 或 GCP 身份验证。使用 HTTPS 远程 URL 并可选择固定分支或标签。
@@ -490,9 +498,9 @@ try {
 
 当远程需要代理管理的身份验证时，私有 Git 存储库可以使用低级 `proxy_config` / `proxyConfig` 规则。目前还没有高级私有 Git 身份验证帮助程序。
 
-## 安装 Context Hub 存储库
+## 安装 Context Hub 存储库Context Hub 装载将代理或技能存储库的最新提交镜像到沙箱文件系统中。使用它为沙箱代码提供与生产代理相同的指令、技能和工具，而无需将它们打包到沙箱映像中或在启动时复制它们。
 
-Context Hub 装载将代理或技能存储库的最新提交镜像到沙箱文件系统中。使用它为沙箱代码提供与生产代理相同的指令、技能和工具，而无需将它们打包到沙箱映像中或在启动时复制它们。将存储库标识为 `owner/repo`。使用 `-` 作为当前工作区中存储库的所有者，例如 `-/my-agent`。调用者的 API 密钥必须具有存储库的读取权限。 LangSmith 拒绝为另一个工作区私有的存储库创建沙箱，并且不区分丢失的存储库和无法访问的存储库。 Context Hub 安装不需要 AWS 或 GCP 身份验证。
+将存储库标识为 `owner/repo`。使用 `-` 作为当前工作区中存储库的所有者，例如 `-/my-agent`。调用者的 API 密钥必须具有存储库的读取权限。 LangSmith 拒绝为另一个工作区私有的存储库创建沙箱，并且不区分丢失的存储库和无法访问的存储库。 Context Hub 安装不需要 AWS 或 GCP 身份验证。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.sandbox import SandboxClient, context_hub_mount, mount_config
@@ -546,9 +554,9 @@ try {
 
 挂载包含存储库最新提交的扁平化文件树。从另一个代理或技能存储库链接的文件出现在父存储库引用它的路径中，因此安装的代理也携带其组成的技能。有关编写存储库的更多信息，请参阅[Manage contexts with the SDK](/langsmith/manage-contexts-sdk)。
 
-### 阅读存储库的变化
+### 阅读存储库的变化Context Hub 安装是只读的，并且同步是单向的。在沙箱内的挂载路径下写入的文件永远不会被推回存储库，并且下次刷新会覆盖它们。将沙箱输出写入挂载外部的路径，并在其属于存储库时使用 Context Hub SDK 推送它。
 
-Context Hub 安装是只读的，并且同步是单向的。在沙箱内的挂载路径下写入的文件永远不会被推回存储库，并且下次刷新会覆盖它们。将沙箱输出写入挂载外部的路径，并在其属于存储库时使用 Context Hub SDK 推送它。LangSmith 在沙盒的生命周期内保持安装同步。新提交会在大约 30 秒内到达正在运行的沙箱。将这种节奏视为尽力而为，而不是新鲜度保证。刷新会立即替换整个树，因此读者会看到之前的提交或新的提交，而不会看到混合。
+LangSmith 在沙盒的生命周期内保持安装同步。新提交会在大约 30 秒内到达正在运行的沙箱。将这种节奏视为尽力而为，而不是新鲜度保证。刷新会立即替换整个树，因此读者会看到之前的提交或新的提交，而不会看到混合。
 
 挂载始终跟踪最新的提交。要读取固定版本，请使用 Context Hub SDK 拉取所需的提交或环境标签，而不是安装存储库。
 
@@ -574,11 +582,11 @@ contextHubMount({
 
 对必须从头到尾读取一次提交的运行使用单次拉取，例如将其结果与代理的特定版本进行比较的评估。
 
-### 处理启动和失败
+### 处理启动和失败一旦沙箱准备好，挂载目录就存在，但在其下读取会阻塞，直到第一个提交树到达。在启动时立即读取挂载的代码会等待初始同步，而不是看到一个空目录。
 
-一旦沙箱准备好，挂载目录就存在，但在其下读取会阻塞，直到第一个提交树到达。在启动时立即读取挂载的代码会等待初始同步，而不是看到一个空目录。
+LangSmith 重试失败的刷新并继续提供其发布的最后一次提交，因此瞬态错误不会清空正在工作的挂载。沙箱代码有两个条件：
 
-LangSmith 重试失败的刷新并继续提供其发布的最后一次提交，因此瞬态错误不会清空正在工作的挂载。沙箱代码有两个条件：* **拒绝的请求**：读取失败并显示`EIO`。在沙箱启动后撤销调用者对存储库的访问权限会拒绝以后的拉取，因为 LangSmith 会在每次拉取时重新检查访问权限。
+* **拒绝的请求**：读取失败并显示`EIO`。在沙箱启动后撤销调用者对存储库的访问权限会拒绝以后的拉取，因为 LangSmith 会在每次拉取时重新检查访问权限。
 * **超出同步限制的存储库**：挂载不服务于树。一次同步提交最多可容纳 2,500 个文件和 25 MiB 的文件内容（计算存储库链接的所有内容）。
 
 ## 组合坐骑
@@ -669,12 +677,12 @@ const mountCfg = mountConfig({
 });
 ```
 
-## 缓存桶挂载
-
-S3 和 GCS 安装支持可选的缓存设置。缓存设置调整本地
+## 缓存桶挂载S3 和 GCS 安装支持可选的缓存设置。缓存设置调整本地
 Bucket挂载使用的VFS缓存；水桶仍然是真相的来源。使用
 缓存设置来控制本地磁盘使用和写回时间，而不是作为
-单独的持久层。缓存设置不适用于 Git 挂载。|领域|描述 |
+单独的持久层。缓存设置不适用于 Git 挂载。
+
+|领域 |描述 |
 | - | - |
 | `max_size_bytes` |本地安装缓存的可选最大大小（以字节为单位）。设置正值以添加显式上限；省略它以保留运行时默认值。 |
 | `writeback_seconds` |在将缓存的写入写回存储桶之前，可选延迟（以秒为单位）。默认为`0`。值越低，写入操作越快对存储桶可见；较高的值可以减少重写相同文件的工作负载的写入流量。 |

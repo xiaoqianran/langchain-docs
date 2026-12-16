@@ -6,7 +6,7 @@
 
 以决策模型为评判者，对LangSmith中的生产轨迹进行评估，并记录每个输入的答案作为反馈。
 
-[Online evaluations](/langsmith/evaluation-concepts#online-evaluations) 提供您的生产轨迹的实时反馈。在线评估者可以使用决策模型代替法学硕士作为判断者。要使用法学硕士作为评判，请参阅[Set up LLM-as-a-judge online evaluators](/langsmith/online-evaluations-llm-as-judge)。
+[Online evaluations](/langsmith/evaluation-concepts#online-evaluations) 提供您的生产轨迹的实时反馈。在线评估者可以使用LLM、决策模型或轨迹模型作为判断者。本页涵盖决策模型。其他参见[Set up LLM-as-a-judge online evaluators](/langsmith/online-evaluations-llm-as-judge)和[Set up trajectory model online evaluators](/langsmith/online-evaluations-trajectory-model)。
 
 > [!注意]
 >
@@ -57,7 +57,7 @@ LangSmith 对决策模型问题强制执行以下限制：
 决策模型评估器需要 LangSmith Plus 或 Enterprise [plan](/langsmith/pricing-plans)。它们在 [BYOC](/langsmith/byoc) 部署中不可用。
 
 要添加决策模型在线评估器：1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-online-evaluations-decision-models)中，选择您的代理，转到**跟踪**，然后选择环境。
-2. 单击“**在线评估器**”选项卡。
+2. 单击**在线评估器**选项卡。
 3. 单击**+ 评估器** 打开**配置评估器** 面板。
 4. 在 **从头开始创建** 下，选择 **决策模型评估器**，然后命名您的评估器。
 5. 选择决策模型，将运行或线程变量映射到 **状态**，然后添加问题。对于每个设置，请参阅[How to define a decision model evaluator](/langsmith/decision-model-evaluator)。

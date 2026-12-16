@@ -44,7 +44,7 @@ const agent = createAgent({
 
 结构化响应以代理最终状态的 `structuredResponse` 键返回。> [!提示]
 >
-> 如果使用 `langchain>=1.1`，则从模型的 [profile data](/oss/javascript/langchain/models#model-profiles) 动态读取对本机结构化输出功能的支持。如果数据不可用，请使用其他条件或手动指定：
+> 对本机结构化输出功能的支持是从模型的 [profile data](/oss/javascript/langchain/models#model-profiles) 动态读取的。如果数据不可用，请使用其他条件或手动指定：
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > const customProfile: ModelProfile = {
@@ -383,7 +383,7 @@ console.log(result);
 
 #### 多个结构化输出错误
 
-当模型错误调用多个结构化输出工具时，代理会在[⟦T42⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)中提供错误反馈并提示模型重试：
+当模型错误调用多个结构化输出工具时，代理会在[⟦T41⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)中提供错误反馈并提示模型重试：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as z from "zod";
@@ -478,14 +478,14 @@ console.log(result);
 
 #### 错误处理策略
 
-您可以使用 `handleErrors` 参数自定义如何处理错误：
+您可以使用 `handleError` 参数自定义如何处理错误：
 
 **自定义错误消息：**
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const responseFormat = toolStrategy(ProductRating, {
     handleError: "Please provide a valid rating between 1-5 and include a comment."
-)
+})
 
 // Error message becomes:
 // { role: "tool", content: "Please provide a valid rating between 1-5 and include a comment." }
@@ -503,7 +503,7 @@ const responseFormat = toolStrategy(ProductRating, {
         }
         return error.message;
     }
-)
+})
 
 // Only validation errors get retried with default message:
 // { role: "tool", content: "Error: Failed to parse structured output for tool 'ProductRating': ...\n Please fix your mistakes." }
@@ -522,7 +522,7 @@ const responseFormat = toolStrategy(ProductRating, {
         }
         return error.message;
     }
-)
+})
 ```
 
 **无错误处理：**
@@ -530,10 +530,10 @@ const responseFormat = toolStrategy(ProductRating, {
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const responseFormat = toolStrategy(ProductRating, {
     handleError: false  // All errors raised
-)
+})
 ```#### 模型拒绝
 
-当模型拒绝时，它不会返回结构化输出。对于 `providerStrategy`，代理会抛出 `StructuredOutputParsingError`。对于`toolStrategy`，代理结束时没有`structuredResponse`。要为任一策略抛出 [⟦T48⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)，请添加 [⟦T49⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)：
+当模型拒绝时，它不会返回结构化输出。对于 `providerStrategy`，代理会抛出 `StructuredOutputParsingError`。对于`toolStrategy`，代理结束时没有`structuredResponse`。要为任一策略抛出 [⟦T47⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)，请添加 [⟦T48⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, modelRefusalMiddleware } from "langchain";
@@ -545,14 +545,14 @@ const agent = createAgent({
 });
 ```
 
-`modelRefusalMiddleware` 需要 `langchain>=1.6.4`。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
+`modelRefusalMiddleware` 需要`langchain>=1.6.4`。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
 
 ## 处理链中的解析错误
 
 上述策略（包括`handleError`重试）适用于使用`createAgent`创建的代理。由`.pipe()`（例如`prompt.pipe(model).pipe(parser)`）组成的链没有内置的输出解析失败重试机制。要处理链中格式错误的模型输出，请使用以下方法之一：
 
-* **模型级结构化输出**：使用[⟦T56⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput)将模式绑定到模型。当提供程序支持本机结构化输出时，它会强制执行模式并避免大多数解析失败。参见[Models - Structured output](/oss/javascript/langchain/models#structured-output)。当模型支持时使用此方法。
-* **使用模型修复格式错误的输出**：将输出解析器包装在来自 [⟦T58⟧](https://www.npmjs.com/package/@langchain/classic) 的 `OutputFixingParser` 中。解析失败时，包装器会将格式错误的输出、解析器的格式指令和错误消息发送到模型，并解析正确的响应。
+* **模型级结构化输出**：使用[⟦T55⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput)将模式绑定到模型。当提供程序支持本机结构化输出时，它会强制执行模式并避免大多数解析失败。参见[Models - Structured output](/oss/javascript/langchain/models#structured-output)。当模型支持时使用此方法。
+* **使用模型修复格式错误的输出**：将输出解析器包装在来自 [⟦T57⟧](https://www.npmjs.com/package/@langchain/classic) 的 `OutputFixingParser` 中。解析失败时，包装器会将格式错误的输出、解析器的格式指令和错误消息发送到模型，并解析正确的响应。
 
 > [!注意]
 >

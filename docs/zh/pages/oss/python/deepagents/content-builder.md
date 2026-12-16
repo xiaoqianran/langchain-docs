@@ -638,7 +638,7 @@ Python 3.11 或更高版本。
 > Write a blog post about how AI agents are transforming software development
 > ```
 >
-> 你应该看到代理加载技能，委托给`researcher`，编写markdown，调用图像工具。欲了解更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/python/managed-agents-local-development)。
+> 你应该看到代理加载技能，委托给`researcher`，编写markdown，调用图像工具。有关更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/python/managed-agents-local-development)。
 >
 > **2。部署（可选）**
 >
@@ -737,7 +737,7 @@ Python 3.11 或更高版本。
 >
 > **2。添加子代理.yaml**
 >
-> 创建`subagents.yaml`。它描述了一个带有 Tavilly 支持的 `web_search` 工具的 `researcher` 子代理：
+> 创建`subagents.yaml`。它描述了一个带有 Tavily 支持的 `web_search` 工具的 `researcher` 子代理：
 >
 > ```yaml subagents.yaml expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Subagent definitions
@@ -1110,7 +1110,7 @@ Python 3.11 或更高版本。
 > 在项目根目录中创建`content_writer.py`。以下部分按顺序属于一个文件。
 >> **1。添加工具**
 >
-> 研究人员子代理使用 Tavily 搜索。博客和社交工作流程使用 Gemini 图像生成。稍后创建代理时，`load_subagents` 读取`subagents.yaml` 并将工具名称解析为这些函数。
+> 研究人员子代理使用 Tavily 搜索。博客和社交工作流程使用 Gemini 图像生成。稍后创建代理时，`load_subagents`读取`subagents.yaml`并将工具名称解析为这些函数。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
@@ -1244,7 +1244,7 @@ Python 3.11 或更高版本。
 >
 > **2。创建代理**
 >
-> 使用 [create_deep_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 创建深度代理时，传递内存路径、技能目录、图像工具、来自 YAML 的子代理以及以示例目录为根的 [FilesystemBackend](/oss/python/deepagents/backends)，以便正确解析`./AGENTS.md` 和 `./skills/` 等路径。
+> 使用 [create_deep_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 创建深度代理时，传递内存路径、技能目录、图像工具、来自 YAML 的子代理以及以示例目录为根的 [FilesystemBackend](/oss/python/deepagents/backends)，以便正确解析 `./AGENTS.md` 和 `./skills/` 等路径。
 >
 > ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1365,6 +1365,32 @@ Python 3.11 或更高版本。
 >     )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import FilesystemBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+>
+> def create_content_writer():
+>     """Create a content writer agent configured by filesystem files."""
+>     return create_deep_agent(
+>         model=gateway_model,
+>         memory=["./AGENTS.md"],
+>         skills=["./skills/"],
+>         tools=[generate_cover, generate_social_image],
+>         subagents=load_subagents(EXAMPLE_DIR / "subagents.yaml"),
+>         backend=FilesystemBackend(root_dir=EXAMPLE_DIR),
+>     )
+> ```
+>
 > **3。添加入口点**
 >
 > 使用用户消息调用代理以验证代理是否正常工作：
@@ -1432,7 +1458,7 @@ Python 3.11 或更高版本。
 
 * 在`instructions.md`（LangSmith托管代理）或`AGENTS.md`（SDK）中编辑品牌规则
 * 在`skills/<name>/SKILL.md`下添加新内容类型的技能
-* SDK路径上，在`subagents.yaml`中添加子代理，在`load_subagents`中注册工具；在托管代理上，编辑 `agent.py` 或 `agent.ts` 中的内联 `researcher`
+* SDK路径上，在`subagents.yaml`添加子代理，在`load_subagents`注册工具；在托管代理上，编辑 `agent.py` 或 `agent.ts` 中的内联 `researcher`
 *阅读[Subagents](/oss/python/deepagents/subagents)、[Skills](/oss/python/deepagents/skills)和[Customization](/oss/python/deepagents/customization)
 * [Managed Agents](/langsmith/python/managed-agents-overview) 和 [Move from Deep Agents](/langsmith/python/managed-agents-migrate)
 
