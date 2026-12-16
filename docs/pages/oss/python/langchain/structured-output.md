@@ -42,7 +42,7 @@ When a schema type is provided directly, LangChain automatically chooses:
 
 > [!NOTE]
 >
-> Support for native structured output features is read dynamically from the model's [profile data](/oss/python/langchain/models#model-profiles) if using `langchain>=1.1`. If data are not available, use another condition or specify manually:
+> Support for native structured output features is read dynamically from the model's [profile data](/oss/python/langchain/models#model-profiles). If data are not available, use another condition or specify manually:
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > custom_profile = {

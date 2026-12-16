@@ -11,11 +11,11 @@
 要为自定义存储后端实现您自己的检查点，请参阅[Build a custom checkpointer](/oss/javascript/langgraph/checkpointers#build-a-custom-checkpointer)。
 
 |整合|下载 |
-| :-| :-|
+| :- | :- |
 | [⟦T0⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/MemorySaver) | [  ⟦T6⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint) |
 | [⟦T1⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-postgres/index/PostgresSaver) | [  ⟦T7⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint-postgres) |
-| [⟦T2⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-mongodb/MongoDBSaver) | [  ⟦T8⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint-mongodb) |
-| [⟦T3⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-sqlite/SqliteSaver) | [  ⟦T9⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint-sqlite) |
+| [⟦T2⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-sqlite/SqliteSaver) | [  ⟦T8⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint-sqlite) |
+| [⟦T3⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-mongodb/MongoDBSaver) | [  ⟦T9⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint-mongodb) |
 | [⟦T4⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint-redis) | [  ⟦T10⟧](https://www.npmjs.com/package/@langchain/langgraph-checkpoint-redis) |
 | [⟦T5⟧](https://www.betterdb.com/ai) | [  ⟦T11⟧](https://www.npmjs.com/package/@betterdb/agent-cache) |
 

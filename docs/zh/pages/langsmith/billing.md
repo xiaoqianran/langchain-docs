@@ -4,7 +4,7 @@
 
 # 管理您帐户中的账单
 
-本页介绍如何管理 LangSmith 组织的账单：
+本页介绍如何管理您的 LangSmith 组织的账单：
 
 * [Set up billing for your account](#set-up-billing-for-your-account)：完成 Developer 和 Plus 计划的计费设置流程，包括旧帐户的特殊说明。
 * [Track contract usage (Enterprise)](#track-contract-usage-enterprise)：查看预付费合约消费。
@@ -71,10 +71,10 @@
 
 > [!注意]
 >
-> 在某些司法管辖区，LangSmith 需要征收销售税。如果您是企业，提供您的税号可能会使您有资格获得销售税豁免。
+> 在某些司法管辖区，需要LangSmith 征收销售税。如果您是企业，提供您的税号可能会使您有资格获得销售税豁免。
 
 要更新您组织的业务信息，请执行以下步骤：1. 导航到 **计划和账单** 选项卡。
-2. 在发票电子邮件部分下方，您将找到一个标记为 **Business** 的复选框。
+2. 在发票电子邮件部分下方，您将看到一个标有 **Business** 的复选框。
 3. 如果您的组织属于企业，请选中 **企业** 复选框。
 4. 将出现一个业务信息部分，允许您输入或更新以下详细信息：
    * 公司名称
@@ -104,7 +104,7 @@ LangSmith 根据[workspace](/langsmith/administration-overview#workspaces) 测�
 
 > [!注意]
 >
-> 对于**仅具有多个工作空间**的组织：为简单起见，LangSmith 将免费跟踪纳入**仅第一个工作空间**的成本计算中。实际上，任何工作空间都可以“消耗”免费跟踪。因此，虽然多工作空间组织的工作区级别支出限制是近似值，但组织级别支出限制是绝对的。
+> 对于**仅具有多个工作空间**的组织：为简单起见，LangSmith 将免费跟踪纳入**仅第一个工作空间**的成本计算中。实际上，任何工作空间都可以“消耗”免费跟踪。因此，尽管多工作空间组织的工作区级别支出限制是近似值，但组织级别支出限制是绝对的。
 
 ### 配置跟踪层分布
 
@@ -116,7 +116,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 > [!注意]
 >
-> 延长的数据保留限制一旦达到，可能会导致跟踪以外的功能停止工作。如果您打算使用此功能，请阅读有关其[functionality and side effects](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)的更多信息。
+> 一旦达到延长的数据保留限制，可能会导致跟踪以外的功能停止工作。如果您打算使用此功能，请阅读有关其[functionality and side effects](/langsmith/usage-and-billing#side-effects-of-extended-data-retention-traces-limit)的更多信息。
 
 ### 管理痕迹的其他方法
 
@@ -153,7 +153,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 >
 > 当启用保留扩展的自动化规则与 [run](/langsmith/observability-concepts#runs) 匹配时，它将整个 [trace](/langsmith/observability-concepts#traces) 升级到 [extended data retention](/langsmith/usage-and-billing#retention-periods)。这些升级需要工作空间来允许延长保留时间。
 
-例如，这是保留所有跟踪的 10% 以延长数据保留的预期配置：
+例如，这是保留所有跟踪的 10% 以延长数据保留时间的预期配置：
 
 ![P2sampletraces](https://mintcdn.com/langchain-5e9cc07a/Xbr8HuVd9jPi6qTU/langsmith/images/P2SampleTraces.png?fit=max\&auto=format\&n=Xbr8HuVd9jPi6qTU\&q=85\&s=09bbdf5ef7cf3a5a99d6bf0a704e2143)如果出于数据收集目的，您希望保留跟踪子集的时间超过延长保留期，则可以创建另一个运行规则，将一些运行发送到您选择的数据集。数据集允许您存储跟踪输入和输出（例如，作为键值数据集），并且即使在删除跟踪后也将无限期地保留。
 
@@ -165,7 +165,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 除了跟踪之外，LangSmith还通过LangSmith代理服务器对部署的代理进行收费。部署根据其消耗的资源进行计费：
 
-* **计算**：每个正在运行的副本请求的 vCPU 和内存，以 LangChain 标准单位 (LSU) 为单位进行测量。 [Autoscaling](/langsmith/cloud-platform-features#scaling) 添加了可计费副本。 [Serverless](/langsmith/cloud-platform-features#serverless) 计算费用在规模缩小时停止，而不是在流量停止时停止。 [Dedicated](/langsmith/cloud-platform-features#dedicated) 连续运行。
+* **计算**：每个正在运行的副本请求的 vCPU 和内存，以 LangChain 标准单位 (LSU) 衡量。 [Autoscaling](/langsmith/cloud-platform-features#scaling) 添加了可计费副本。 [Serverless](/langsmith/cloud-platform-features#serverless) 计算费用在规模缩小时停止，而不是在流量停止时停止。 [Dedicated](/langsmith/cloud-platform-features#dedicated) 连续运行。
 * **数据库**：专用数据库费用基于配置的 vCPU 和内存，包括空闲时。运行时自动缩放不会改变数据库费用。数据库磁盘存储和共享无服务器数据库不计费。
 
 托管 Redis 不按任何部署类型或规模计费。下图显示了每种部署类型的哪些部分需要计费。蓝色部分已计费。绿色部分不计费：
@@ -248,7 +248,7 @@ GCP 中LangSmith 云上的专用数据库容量为：
 |中等| 2 个 vCPU / 8 GiB | 0.554 路易斯安那州立大学 |
 |大| 4 个 vCPU/16 GiB | 1.108 路易斯安那州立大学 |
 
-Database capacity differs by cloud provider. Compute and database sizes can be [set independently](/langsmith/cloud-platform-features#sizes).追踪和其他产品使用是单独收费的。
+数据库容量因云提供商而异。计算和数据库大小可以是[set independently](/langsmith/cloud-platform-features#sizes)。追踪和其他产品使用是单独收费的。
 
 [Free Serverless deployments](https://www.langchain.com/pricing) 仅提供小尺寸。在任何**缩减后**设置下，免费部署都不会为任何容器计费。专用部署从来都不是免费的。
 
@@ -262,11 +262,11 @@ Database capacity differs by cloud provider. Compute and database sizes can be [
 
 ### 降低部署成本
 
-部署费用基于每个部署请求的计算和数据库资源。要降低部署费用，请运行更少的部署，使用更小的规模，并缩小空闲部署的规模：* **使用无服务器且缩减时间较短**：无服务器部署在缩减时会停止计算费用。将**之后缩小**设置为`1 hour`，而不是默认的`1 week`。默认情况下，每周至少接收一次请求的部署永远不会缩小规模。无服务器部署具有冷启动并运行一个副本。无服务器尚不适用于 AWS 或 Azure 上的部署，也不适用于自托管和混合部署。
+部署费用基于每个部署请求的计算和数据库资源。要降低部署费用，请运行更少的部署，使用更小的规模，并缩小空闲部署的规模：* **使用无服务器且缩减时间较短**：无服务器部署在缩减时会停止计算费用。将**之后缩小**设置为`1 hour`，而不是默认的`1 week`。默认情况下，每周至少接收一次请求的部署永远不会缩小规模。无服务器部署具有冷启动并运行一个副本。无服务器代理服务器部署可在所有 LangSmith 云区域（包括 AWS 和 Azure）以及 BYOC 数据平面 [on request](/langsmith/byoc-serverless-dedicated) 上使用。自托管和混合部署不支持无服务器。
 * **在一个部署上运行多个代理**：费用适用于每个部署，而不是每个代理。 [Define multiple graphs](/langsmith/application-structure#define-multiple-graphs-in-one-deployment) 合二为一 `langgraph.json`，以便您的代理共享一组副本和一个数据库。这在 Dedicated 上节省了最多的时间，其中每个部署至少有 2 个 API 服务器副本、1 个队列工作线程和自己的数据库。
-* **使用有效的最小大小**：每个运行时副本和每个数据库均按其大小收费。在专用部署中，您可以单独设置计算大小和数据库大小。参见[Sizes](/langsmith/cloud-platform-features#sizes)。
-* **删除未使用的部署**：空闲的专用部署按其最小副本及其数据库收费。空闲的无服务器部署会被计费，直到其缩小规模为止。* **Limit preview deployments**: Each [preview deployment](/langsmith/preview-builds) is a separate deployment and is charged like one. Lower **Idle TTL** and **Max concurrent previews** to limit how many preview deployments run, and for how long.
-* **Remove unneeded wake-ups**: A request to a scaled-down Serverless deployment starts it again, including automated health checks. Enabled [cron jobs](/langsmith/cron-jobs) and scheduled runs start the deployment up to 10 minutes before they are due. Remove cron jobs and health checks that you do not need.
+* **使用有效的最小大小**：每个运行时副本和每个数据库均按其大小收费。在专用部署中，您可以单独设置计算大小和数据库大小。参见[Sizes](/langsmith/cloud-platform-features#sizes)。* **删除未使用的部署**：空闲的专用部署按其最小副本及其数据库收费。空闲的无服务器部署会被计费，直到其缩小规模为止。
+* **限制预览部署**：每个 [preview deployment](/langsmith/preview-builds) 都是一个单独的部署，并且按一次计费。降低**空闲 TTL** 和 **最大并发预览** 以限制运行预览部署的数量和时间。
+* **删除不需要的唤醒**：对缩小规模的无服务器部署的请求会再次启动它，包括自动运行状况检查。启用 [cron jobs](/langsmith/cron-jobs) 并安排运行，最多可在到期前 10 分钟启动部署。删除不需要的 cron 作业和运行状况检查。
 
 下图将三种专用部署与运行三个图表的一种专用部署进行了比较：
 
@@ -303,12 +303,12 @@ flowchart TB
 下表显示了两项更改的效果。每月费用使用 720 小时：
 
 * **更短的缩减时间**：无服务器小型部署每个工作日、每月 22 天接收 2 小时的请求。
-* **多个图表**：三个代理在 GCP 上的专用小型部署上运行。
-
-|改变 |之前 |之后 |
+* **多个图表**：三个代理在 GCP 上的专用小型部署上运行。|改变|之前 |之后 |
 | - | - | - |
-|更短的缩减时间| `1 week` (default): 720 hours of uptime, \~51.84 LSU used | `1 hour`：\~66 小时的正常运行时间，\~4.75 LSU 使用量。节省约 47.09 LSU。 |
-|多个图表| 3 次部署：\~1,152 LSU | 1 个部署，包含 3 个图表：\~384 LSU。节省约 768 LSU。 |自动缩放会增加两种专用设置的运行时间成本。
+|更短的缩减时间| `1 week`（默认）：720 小时正常运行时间，\~51.84 LSU 使用 | `1 hour`：\~66 小时的正常运行时间，\~4.75 LSU 使用量。节省约 47.09 LSU。 |
+|多个图表 | 3 次部署：\~1,152 LSU | 1 个部署，包含 3 个图表：\~384 LSU。节省约 768 LSU。 |
+
+自动缩放会增加两种专用设置的运行时间成本。
 
 LangSmith 不支持创建部署后更改部署类型。要迁移到无服务器，请创建一个新的无服务器部署，并使用 [Agent Server API](/langsmith/server-api-ref) 从之前的部署复制数据。您还可以联系 [support](https://support.langchain.com) 寻求迁移帮助。
 
@@ -318,26 +318,23 @@ LangSmith 不支持创建部署后更改部署类型。要迁移到无服务器�
 
 要更改您的计划，您需要[⟦T8⟧ permission](/langsmith/organization-workspace-operations#billing-and-payments)。如需更改 Enterprise 计划，请联系您的销售代表或[LangChain Support](https://support.langchain.com)。
 
-要取消您的计划：
-
-1. 转至 **设置** > **计费** > **计划和定价**。
+要取消您的计划：1. 转至 **设置** > **计费** > **计划和定价**。
 2. 选择**取消订阅**，然后选择**继续取消**。在付费开发者计划中，选择“**删除付款方式**”，然后选择“**继续删除**”。
-3. 完成调查并确认。确认信息会显示您的付费计划何时结束。在付费开发者计划中，**删除付款方式**会在计费周期结束时安排降级到免费计划。在此之前您的付款方式仍然有效。
+3. 完成调查并确认。确认信息会显示您的付费计划何时结束。
+
+在付费开发者计划中，**删除付款方式**会在计费周期结束时安排降级到免费计划。在此之前您的付款方式仍然有效。
 
 ### 在您的计划结束之前停止使用
 
-在您失去对其设置的访问权限之前，请检查每个工作区中的计费资源。如果您可以管理计费但无法更改资源，请请求组织或工作区管理员提供帮助。在删除资源之前备份您需要的任何数据。
-
-* **跟踪和评估**：关闭应用程序中的跟踪。 [Deactivate or delete personal access tokens and delete service keys](/langsmith/create-account-api-key#manage-pats-and-service-keys) 发送痕迹，而 [delete tracing keys](/langsmith/create-account-api-key#list-and-delete-tracing-keys) 您不再需要。还可以查看 [automation rules](/langsmith/rules#view-automation-rules) 和在线评估程序：即使您停止发送新跟踪，它们也可以延长现有跟踪的保留时间。
+在您失去对其设置的访问权限之前，请检查每个工作区中的计费资源。如果您可以管理计费但无法更改资源，请请求组织或工作区管理员提供帮助。在删除资源之前备份您需要的任何数据。* **跟踪和评估**：关闭应用程序中的跟踪。 [Deactivate or delete personal access tokens and delete service keys](/langsmith/create-account-api-key#manage-pats-and-service-keys) 发送痕迹，而 [delete tracing keys](/langsmith/create-account-api-key#list-and-delete-tracing-keys) 您不再需要。还要查看 [automation rules](/langsmith/rules#view-automation-rules) 和在线评估程序：即使您停止发送新跟踪，它们也可以延长现有跟踪的保留时间。
 * **部署**：您不再需要[Delete deployments](/langsmith/manage-agent-server#delete-a-deployment)。即使在空闲时，专用部署也会产生计算和数据库费用。对于托管代理部署，请参阅[Delete deployments with the CLI](/langsmith/python/managed-agents-cli#delete-deployments)。
-* **沙箱**：[Stop sandboxes](/langsmith/sandbox-snapshots#stopped-sandboxes) 停止计算使用。新请求可以重新启动已停止的沙箱。删除未使用的持久沙箱和[snapshots](/langsmith/sandbox-snapshots#list-fetch-and-delete-snapshots)以停止存储使用。* **代理和模型使用**：暂停未使用的[Fleet channels](/langsmith/fleet/channels#pause-and-resume-channels)，删除不需要的[schedules](/langsmith/fleet/schedules)，并停止调用代理的客户端。 [Turn off Engine](/langsmith/engine-setup#pause-engine-or-delete-its-recommendations) 如果您不再需要自动扫描。停止使用[Gateway Credits](/langsmith/llm-gateway-credits#pricing)的客户端，并停止与引擎的计费对话，包括计划检查（如果已配置）。
+* **沙箱**：[Stop sandboxes](/langsmith/sandbox-snapshots#stopped-sandboxes) 停止计算使用。新请求可以重新启动已停止的沙箱。删除未使用的持久沙箱和[snapshots](/langsmith/sandbox-snapshots#list-fetch-and-delete-snapshots)以停止存储使用。
+* **代理和模型使用**：暂停未使用的[Fleet channels](/langsmith/fleet/channels#pause-and-resume-channels)，删除不需要的[schedules](/langsmith/fleet/schedules)，并停止调用代理的客户端。 [Turn off Engine](/langsmith/engine-setup#pause-engine-or-delete-its-recommendations) 如果您不再需要自动扫描。停止使用[Gateway Credits](/langsmith/llm-gateway-credits#pricing)的客户端，并停止与引擎的计费对话，包括计划检查（如果已配置）。
 
 验证相关产品中的工作负载是否已停止或已删除。使用[Invoices](/langsmith/view-usage#invoices)监控记录的支出。最近的使用情况可能不会立即显示，因此未更改的发票并不能确认使用已停止。
 
 如果您无法访问控件以停止使用，请联系[LangChain Support](https://support.langchain.com)。
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/billing.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -60,7 +60,7 @@ export LANGSMITH_API_KEY="..."
 
 LangChain 实现了文本单元和相关元数据的 [⟦T72⟧](https://reference.langchain.com/javascript/langchain-core/documents/Document) 抽象。它具有三个属性：
 
-* `pageContent`：表示内容的字符串。
+* `pageContent`：代表内容的字符串。
 * `metadata`：包含任意元数据的字典。
 * `id`：（可选）文档的字符串标识符。
 
@@ -246,7 +246,7 @@ LangChain 支持[many providers](/oss/javascript/integrations/embeddings/) 的�
 const vector1 = await embeddings.embedQuery(documents[0].pageContent);
 const vector2 = await embeddings.embedQuery(documents[1].pageContent);
 
-assert vector1.length === vector2.length;
+console.assert(vector1.length === vector2.length);
 console.log(`Generated vectors of length ${vector1.length}\n`);
 console.log(vector1.slice(0, 10));
 ```
@@ -572,11 +572,11 @@ await retriever.batch([
         pageContent: 'Table of Contents...',
     }],
 ]
-```您可以在更复杂的应用程序中使用检索器，例如 [retrieval-augmented generation (RAG)](/oss/javascript/deepagents/retrieval)，它将问题与检索到的上下文结合到 LLM 提示中。 To learn more about building such an application, check out the [RAG tutorial](/oss/javascript/deepagents/rag) tutorial.
+```您可以在更复杂的应用程序中使用检索器，例如 [retrieval-augmented generation (RAG)](/oss/javascript/deepagents/retrieval)，它将问题与检索到的上下文结合到 LLM 提示中。要了解有关构建此类应用程序的更多信息，请查看 [RAG tutorial](/oss/javascript/deepagents/rag) 教程。
 
 ## 后续步骤
 
-You've now seen how to build a semantic search engine over a PDF document.
+您现在已经了解了如何在 PDF 文档上构建语义搜索引擎。
 
 欲了解更多信息，请参阅：
 
@@ -593,6 +593,6 @@ You've now seen how to build a semantic search engine over a PDF document.
 
 ***
 
-[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/knowledge-base.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

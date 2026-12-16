@@ -16,14 +16,14 @@
 
 ## 它是如何工作的
 
-当您选择加入 [⟦T17⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) 时，深度代理可以公开 **`todos` 状态** 通道。该中间件添加了 `write_todos` 工具，并在代理执行其计划时保留任务进度。当代理执行时，它会更新每个
+当您选择加入 [⟦T18⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) 时，深度代理可以公开 **`todos` 状态** 通道。该中间件添加了 `write_todos` 工具，并在代理执行其计划时保留任务进度。当代理执行时，它会更新每个
 待办事项的状态从`"pending"`到`"in_progress"`到`"completed"`。的
-[⟦T22⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子通过 `stream.values.todos` 公开此状态，并且您的 UI
+[⟦T23⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子通过 `stream.values.todos` 公开此状态，并且您的 UI
 反应性地渲染它。
 
 > [!注意]
 >
-> 任务计划是可选择的。如果没有 [⟦T24⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)，则不存在 `stream.values.todos`。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
+> 任务计划是可选择的。如果没有 [⟦T25⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)，则不存在 `stream.values.todos`。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
 
 流程如下所示：1. 用户提交请求
 2. Agent 创建计划并在其状态中填充 `todos`
@@ -34,7 +34,7 @@
 
 ## 设置`useStream`
 
-在代理上启用[⟦T32⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。
+在代理上启用[⟦T33⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -106,7 +106,26 @@ const agent = await createDeepAgent({
 });
 ```
 
-然后将 [⟦T33⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 指向该代理并
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { todoListMiddleware } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  middleware: [todoListMiddleware()],
+});
+```
+
+然后将 [⟦T34⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 指向该代理并
 从`stream.values`读取`todos`。
 
 > [!注意]
@@ -236,7 +255,7 @@ function TodoItem({ todo }: { todo: Todo }) {
 }
 ```
 
-`in_progress` 图标使用 `animate-pulse` 来引起人们对当前的关注
+`in_progress` 图标使用 `animate-pulse` 来提醒人们注意当前
 主动任务。
 
 ## 计算进度
@@ -352,7 +371,7 @@ function TodoList({ todos, isLoading }: { todos: Todo[]; isLoading: boolean }) {
 * **动画状态转换**。平滑的过渡让座席感觉更轻松
   反应灵敏。在背景颜色、文本装饰等上使用 CSS 过渡
   不透明度。
-* **仅突出显示一项 `in_progress` 项目**。代理通常只处理一项任务
+* **仅突出显示一项 `in_progress` 项目**。代理通常只执行一项任务
   一次。如果多个项目显示为 `in_progress`，则 UI 会变得嘈杂。
   考虑只脉冲第一个。
 * **折叠或变暗已完成的项目**。随着列表的增长，已完成的项目

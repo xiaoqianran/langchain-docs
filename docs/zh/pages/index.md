@@ -2,18 +2,18 @@
 
 # LangChain文档镜像
 
-Unofficial mirror of [Docs by LangChain](https://docs.langchain.com).
+[Docs by LangChain](https://docs.langchain.com) 的非官方镜像。
 
-- Source: `llms-full.txt` + `llms.txt`
-- 页数：1882
+- 来源：`llms-full.txt` + `llms.txt`
+- 页数：1888
 - 目录链接：17
 
 ## 部分
 
-- **LangSmith API** (`langsmith-api`)：637 页
-- **LangSmith** (`langsmith`): 580 页
-- **OSS · JavaScript** (`oss-js`)：203 页
-- **OSS·Python** (`oss-python`)：193 页
+- **LangSmith API** (`langsmith-api`)：639 页
+- **LangSmith** (`langsmith`): 581 页
+- **OSS·JavaScript** (`oss-js`)：205 页
+- **OSS·Python** (`oss-python`)：194 页
 - **API 参考** (`api-reference`)：68 页
 - **代理服务器 API** (`agent-server-api`)：65 页
 - **LangSmith·JS** (`langsmith-js`): 41 页

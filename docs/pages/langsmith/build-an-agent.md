@@ -4,44 +4,53 @@
 
 Describe an agent in Studio, let Engine draft its configuration, then review, save, and test it without writing code.
 
-Studio is the easiest way to build with [LangSmith Managed Agents](/langsmith/python/managed-agents-overview). You describe what the agent should do, [Engine](/langsmith/ask-engine) drafts its configuration, and you review each step before you save. Then you test the agent and see its traces without leaving Studio.
+Studio is the easiest way to build with [LangSmith Managed Agents](/langsmith/python/managed-agents-overview). You describe what the agent should do, [Engine](/langsmith/ask-engine) builds it.
 
-Use Studio when you want a working agent without writing code. The result is a regular [agent](/langsmith/agent-registry#agent) and you can later edit the code if you need to. To define the agent as files on your machine instead, see [Get started locally](/langsmith/python/managed-agents-quickstart).
+The resulting [agent](/langsmith/agent-registry#agent) can be edited in the UI or in code later on. To start with code, see [Get started locally](/langsmith/python/managed-agents-quickstart).
 
 Creating an agent requires the `fleet-agents:create` [permission](/langsmith/fleet/access-and-oversight), which covers all no-code agents, including those built in Studio. Without it, Studio shows "Ask a workspace admin for permission to create agents."
 
-## Start a new agent
+To build an agent in Studio:
 
-Open the **Build an agent** screen from either place:
+**1. Start a new agent**
 
-* **Studio**: In the left navigation, with **All agents** selected, click **Studio**, then click **Build a new agent**.
-* **New agent menu**: In the [new agent menu](/langsmith/create-an-agent#start-from-the-new-agent-menu), under **Build**, click **Without code**.
+In LangSmith, with **All agents** selected, click [**Studio**](https://smith.langchain.com/studio/connect) in the left navigation, then click **Build a new agent**.
+
+You can also open the **Build an agent** screen from the [new agent menu](/langsmith/create-an-agent#start-from-the-new-agent-menu): under **Build**, click **Without code**.
 
 ![The Build an agent screen in Studio, with a prompt box that reads Build me an agent that, a model menu, a send icon, six template cards, and a Build in code button.](https://mintcdn.com/langchain-5e9cc07a/tGosUF7lrl5yN4aT/langsmith/images/studio-build-an-agent-light.png?fit=max\&auto=format\&n=tGosUF7lrl5yN4aT\&q=85\&s=bd96253e330d772b8676187a7f81615c)
 
-## Describe the agent
+**2. Describe the agent**
 
-To describe the agent:
+In the box that reads "Build me an agent that…", describe what the agent should do. To start from an example, click a template card.
 
-1. In the box that reads "Build me an agent that…", describe what the agent should do, up to 8,000 characters. To start from an example, click a template card instead: **Schedule manager**, **Slides designer**, **Support triage**, **Project manager**, **Deep researcher**, or **Data analyst**. Each card lists the apps its agent uses. The card fills in the prompt, and you can edit it before you send it.
-2. (Optional) From the model menu in the bottom-left corner of the box, choose the model Engine uses to draft the agent. **Auto** uses the LangSmith-hosted model when it is available. Otherwise, the menu starts on your workspace's default model for Engine. This choice applies to drafting with Engine only. You set the agent's own model in the [Basics step](#configure-the-agent).
-3. Click the **Build with AI**  icon.
+(Optional) Select the model Engine uses to draft the agent. This choice applies to drafting with Engine only. You configure the agent's own model later.
+
+The prompt accepts up to 8,000 characters. Template cards are **Schedule manager**, **Slides designer**, **Support triage**, **Project manager**, **Deep researcher**, and **Data analyst**. Each card lists the apps its agent uses, fills in the prompt, and you can edit it before you send it. From the model menu in the bottom-left corner of the box, **Auto** uses the LangSmith-hosted model when it is available. Otherwise, the menu starts on your workspace's default model for Engine. You set the agent's own model in the Basics step of the configuration.
 
 To build the agent in code instead, click **Build in code** below the template cards. It opens the **Build with code** pane, which offers [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) hosted by LangSmith, or the open source frameworks to host yourself. For more information, see [Create an agent](/langsmith/create-an-agent#start-from-the-new-agent-menu).
 
-## Generate the draft
+**3. Generate the draft**
 
-Engine drafts the agent's name, description, and instructions first. Once all three are filled in, LangSmith creates the agent and opens its configuration at the **Instructions** step.
+Click the **Build with AI**  icon.
+
+LangSmith now creates the agent and opens its configuration.
 
 > [!NOTE]
 >
-> The agent exists from this point, before you click **Save**. It appears in the agent list and the agent switcher for everyone in the workspace. If you leave the page without clicking **Cancel**, the agent stays in the workspace. To remove it, see [Save or cancel](#save-or-cancel).
+> The agent exists from this point, even if you have not clicked **Finish**. To remove it, click **Cancel**, then **Delete agent**.
+
+Engine drafts the agent's name, description, and instructions first. Once all three are filled in, LangSmith creates the agent and opens its configuration at the **Instructions** step. The agent appears in the agent list and the agent switcher for everyone in the workspace. If you leave the page without clicking **Cancel**, the agent stays in the workspace.
 
 If Engine stops before the name, description, and instructions are filled in, click **Retry** to send your original prompt again. **Retry** appears only before the agent is created, so retrying does not create a second agent.
 
 Engine then suggests the remaining steps one at a time: connections, channels, and schedules. You can also edit any step directly.
 
-## Configure the agent
+To leave without keeping the agent, click **Cancel**. Because the agent already exists, the **Cancel agent creation?** dialog asks you to confirm **Delete agent** or **Keep building**. If you cancel before Engine finishes the first draft, the dialog offers **Discard and leave** instead of **Delete agent**, and nothing is created.
+
+**4. Configure the agent**
+
+You can edit the agent from the configuration screen.
 
 The **Configure agent** view lists the configuration as steps:
 
@@ -60,65 +69,59 @@ In **Connections**, the **Connection Type** heading shows whose accounts the age
 
 Studio creates new agents as **Per-user**. The heading shows the type but does not change it. For more information, see [Agent identity](/langsmith/fleet/agent-identity).
 
-Account setup takes effect right away, while tool selections stay in the draft until you save. For each tool, choose one option:
+Account setup takes effect right away, while tool selections stay in the draft until you finish. For each tool, choose one option:
 
 * **Auto**: The agent runs the tool without asking.
 * **Ask**: The agent asks for approval before it runs the tool.
 * **Remove**: The tool is removed from the agent.
 
-## Save or cancel
+When ready, click **Finish** in the **Configure agent** header. Finishing closes the chat panel and returns you to Studio, where you can test the agent.
 
-To save, click **Save** in the **Configure agent** header, or **Save agent** on the card above the composer. The card appears only when there is something to save. Saving closes the chat panel and returns you to Studio, where you can test the agent.
+You can also click **Finish** on the **Ready to finish editing?** card above the composer. The card appears only when there is something to save.
 
-To leave without keeping the agent, click **Cancel**. Because the agent already exists, the **Cancel agent creation?** dialog asks you to confirm:
+**5. Test the agent**
 
-* **Delete agent**: Permanently deletes the agent and discards its configuration.
-* **Keep building**: Returns you to the configuration.
-
-If you cancel before Engine finishes the first draft, the dialog offers **Discard and leave** instead of **Delete agent**, and nothing is created.
-
-## Test the agent
-
-After you save, Studio opens a chat with the agent. Send it a message to try it out. The traces panel beside the chat fills with the run's traces as the agent responds.
+After you finish, Studio opens a chat with the agent. Send it a message to try it out. The traces panel beside the chat fills with the run's traces as the agent responds.
 
 In Studio, you test a no-code agent through chat, so **Interact**, which needs an agent with a graph view, is unavailable for it.
+
+Studio creates the agent with only a **Production** [environment](/langsmith/agent-environments), and its runs land there. It gains other environments only when something reports into them.
+
+To later find the agent's traces, select the agent and open **Tracing**.
 
 ## Change the configuration later
 
 Editing an agent requires the `fleet-agents:update` [permission](/langsmith/fleet/access-and-oversight) and edit access on the agent. Without them, the configuration opens with a **Read-only configuration** banner.
 
-To open an existing agent in Studio, use either path:
+To open an existing agent in Studio: in the left navigation, with **All agents** selected, click **Studio**, click **Select existing agent**, and pick the agent from the list.
 
-* In the left navigation, with **All agents** selected, click **Studio**, click **Select existing agent**, and pick the agent from the list.
-* Select the agent in the agent switcher, then click **Studio** in the left navigation.
+You can also select the agent in the agent switcher, then click **Studio** in the left navigation.
 
-To edit an agent's configuration, use either control:
+To edit the configuration, open the agent in Studio chat and click  **Edit**.
 
-* In the Studio chat, click  **Edit**.
-* On the agent's Overview, click the **Agent settings**  icon, then click **Edit configuration**.
+You can also open the agent's Overview, click the **Agent settings**  icon, then click **Edit configuration**.
 
-Both open the configuration at the **Basics** step. Make your changes and click **Save**. **Cancel** discards them and returns you to Studio.
+Make your changes and click **Finish**. **Cancel** discards them and returns you to Studio.
 
 If you ask Engine to change the agent from elsewhere in LangSmith, it offers to open the configuration in Studio and keeps the conversation.
 
-## Find traces and environments
-
-Studio creates the agent with only a **Production** [environment](/langsmith/agent-environments), and its runs land there. It gains other environments only when something reports into them.
-
-To find the agent's traces, select the agent and open **Tracing**. To see its environments, read the summary on the [agent Overview](/langsmith/navigate-agents#read-the-agent-overview).
-
-LangSmith runs the agent on a Studio runtime, so you cannot create an Agent Server for it. The [agent environment deploy flags](/langsmith/deploy-to-agent-environment) do not apply, and the **Agent Server** link in its Overview header is disabled.
-
 ## See also
 
-* [LangSmith Managed Agents overview](/langsmith/python/managed-agents-overview)
-* [Get started locally](/langsmith/python/managed-agents-quickstart)
-* [Test from Studio](/langsmith/studio)
-* [Create an agent](/langsmith/create-an-agent)
-* [Navigate agents](/langsmith/navigate-agents)
-* [Agent Registry](/langsmith/agent-registry)
-* [Agent environments](/langsmith/agent-environments)
-* [Fleet](/langsmith/fleet)
+> [card] [Test from Studio](/langsmith/studio)
+>
+> Visualize, interact with, and debug agents in Studio.
+
+> [card] [Navigate agents](/langsmith/navigate-agents)
+>
+> Move between agents and read the agent Overview.
+
+> [card] [Agent Registry](/langsmith/agent-registry)
+>
+> Register and govern agents across your organization.
+
+> [card] [Agent environments](/langsmith/agent-environments)
+>
+> How environments divide an agent's traces.
 
 ***
 

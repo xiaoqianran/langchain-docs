@@ -223,10 +223,6 @@ await fineTunedLlm.invoke("Hi there!");
 
 如果您需要 logprobs 或令牌使用情况等其他信息，这些信息将直接在消息的 `response_metadata` 字段内的 `invoke` 响应中返回。
 
-> [!注意]
->
-> **需要 `@langchain/core>=0.1.48`。**
-
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
 
@@ -309,7 +305,7 @@ console.dir(responseMessageWithLogprobs.response_metadata.logprobs, { depth: nul
 
 ## 自定义工具[Custom tools](https://platform.openai.com/docs/guides/function-calling#custom-tools) 支持任意字符串输入的工具。当您预计字符串参数很长或很复杂时，它们会特别有用。
 
-如果您使用支持自定义工具的模型，则可以使用 [⟦T82⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI) 类和 `customTool` 函数来创建自定义工具。
+如果您使用支持自定义工具的模型，则可以使用 [⟦T81⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI) 类和 `customTool` 函数来创建自定义工具。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI, customTool } from "@langchain/openai";
@@ -341,9 +337,9 @@ console.log(result);
 ```
 
 <details>
-  <summary>Context-free grammars</summary>
+  <summary>上下文无关语法</summary>
 
-  OpenAI 支持 [context-free grammar](https://platform.openai.com/docs/guides/function-calling#context-free-grammars) 规范，用于 `lark` 或 `regex` 格式的自定义工具输入。 See [OpenAI docs](https://platform.openai.com/docs/guides/function-calling#context-free-grammars) for details. `format`参数可以传入`customTool`，如下所示：
+  OpenAI 支持 [context-free grammar](https://platform.openai.com/docs/guides/function-calling#context-free-grammars) 规范，用于 `lark` 或 `regex` 格式的自定义工具输入。详情请参阅[OpenAI docs](https://platform.openai.com/docs/guides/function-calling#context-free-grammars)。 `format`参数可以传入`customTool`，如下所示：
 
   ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   import { ChatOpenAI, customTool } from "@langchain/openai";
@@ -390,17 +386,13 @@ console.log(result);
 
 ## `strict: true`
 
-自 2024 年 8 月 6 日起，OpenAI 在调用工具时支持 `strict` 参数，以强制模型尊重工具参数架构。 [See more](https://platform.openai.com/docs/guides/function-calling)。
-
-> [!注意]
->
-> 需要`@langchain/openai >= 0.2.6`
+自 2024 年 8 月 6 日起，OpenAI 在调用工具时支持 `strict` 参数，这将强制模型尊重工具参数架构。 [See more](https://platform.openai.com/docs/guides/function-calling)。
 
 > [!警告]
 >
 > 如果`strict: true`，工具定义也将被验证，并且 JSON 模式的子集被接受。至关重要的是，模式不能有可选参数（具有默认值的参数）。请阅读 [the full docs](https://platform.openai.com/docs/guides/structured-outputs) 了解支持哪些类型的模式。
 
-Here's an example with tool calling.将额外的 `strict: true` 参数传递给 `.bindTools` 会将参数传递给所有工具定义：
+这是一个工具调用的示例。将额外的 `strict: true` 参数传递给 `.bindTools` 会将参数传递给所有工具定义：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -438,9 +430,9 @@ console.dir(strictTrueResult.tool_calls, { depth: null });
     id: 'call_hVFyYNRwc6CoTgr9AQFQVjm9'
   }
 ]
-```如果您只想将此参数应用于选定数量的工具，您还可以直接传递 OpenAI 格式化的工具模式：
+```
 
-```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+如果您只想将此参数应用于选定数量的工具，您还可以直接传递 OpenAI 格式化的工具模式：```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { zodToJsonSchema } from "zod-to-json-schema";
 
 const toolSchema = {
@@ -484,7 +476,7 @@ weatherToolResult.tool_calls;
 
 ## 结构化输出
 
-我们还可以将`strict: true`传递给[⟦T95⟧](/oss/javascript/langchain/structured-output)。这是一个例子：
+我们还可以将`strict: true`传递给[⟦T93⟧](/oss/javascript/langchain/structured-output)。这是一个例子：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -512,19 +504,13 @@ await structuredLlm.invoke([{
 
 ## 响应 API
 
-> [!警告]
->
-> **兼容性**
->
-> 以下几点适用于`@langchain/openai>=0.4.5-rc.0`。
-
-OpenAI 支持面向构建 [agentic](/oss/javascript/langchain/agents) 应用程序的 [Responses](https://platform.openai.com/docs/guides/responses-vs-chat-completions) API。它包括一套[built-in tools](https://platform.openai.com/docs/guides/tools?api-mode=responses)，包括网络和文件搜索。它还支持[conversation state](https://platform.openai.com/docs/guides/conversation-state?api-mode=responses)的管理，允许您继续会话线程而无需显式传递以前的消息。
+OpenAI 支持面向构建 [agentic](/oss/javascript/langchain/agents) 应用程序的 [Responses](https://platform.openai.com/docs/guides/responses-vs-chat-completions) API。它包括一套[built-in tools](https://platform.openai.com/docs/guides/tools?api-mode=responses)，包括网络和文件搜索。它还支持[conversation state](https://platform.openai.com/docs/guides/conversation-state?api-mode=responses)的管理，允许您继续对话线程而无需显式传递以前的消息。
 
 如果使用这些功能之一，`ChatOpenAI` 将路由到响应 API。您还可以在实例化 `ChatOpenAI` 时指定 `useResponsesApi: true`。
 
 ### 内置工具
 
-为[⟦T100⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)配备内置工具将使其响应基于外部信息，例如通过文件或网络中的上下文。从模型生成的[AIMessage](/oss/javascript/langchain/messages#ai-message)将包含有关内置工具调用的信息。
+为[⟦T97⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)配备内置工具将使其响应基于外部信息，例如通过文件或网络中的上下文。从模型生成的[AIMessage](/oss/javascript/langchain/messages#ai-message)将包含有关内置工具调用的信息。
 
 #### 网络搜索
 
@@ -547,11 +533,11 @@ const llm = new ChatOpenAI({ model: "gpt-5.4-mini" }).bindTools([
 
 await llm.invoke("What was a positive news story from today?");
 
-```请注意，响应包括结构化的[content blocks](/oss/javascript/langchain/messages/#message-content)，其中包括响应文本和引用其来源的OpenAI[annotations](https://platform.openai.com/docs/guides/tools-web-search?api-mode=responses#output-and-citations)。输出消息还将包含来自任何工具调用的信息。
+```
 
-#### 文件搜索
+请注意，响应包括结构化的[content blocks](/oss/javascript/langchain/messages/#message-content)，其中包括响应文本和引用其来源的OpenAI[annotations](https://platform.openai.com/docs/guides/tools-web-search?api-mode=responses#output-and-citations)。输出消息还将包含来自任何工具调用的信息。
 
-要触发文件搜索，请将 [file search tool](https://platform.openai.com/docs/guides/tools-file-search) 传递给模型，就像使用其他工具一样。您将需要填充 OpenAI 管理的矢量存储并在工具定义中包含矢量存储 ID。更多详情请参阅[OpenAI documentation](https://platform.openai.com/docs/guides/tools-file-search)。
+#### 文件搜索要触发文件搜索，请将 [file search tool](https://platform.openai.com/docs/guides/tools-file-search) 传递给模型，就像使用其他工具一样。您将需要填充 OpenAI 管理的向量存储并将向量存储 ID 包含在工具定义中。更多详情请参阅[OpenAI documentation](https://platform.openai.com/docs/guides/tools-file-search)。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -570,9 +556,9 @@ await llm.invoke("Is deep research by OpenAI?");
 
 ChatOpenAI支持`computer-use-preview`模型，这是内置计算机使用工具的专用模型。要启用，请像传递另一个工具一样传递 [computer use tool](https://platform.openai.com/docs/guides/tools-computer-use)。
 
-目前供计算机使用的工具输出存在于`AIMessage.additional_kwargs.tool_outputs`中。要回复计算机使用工具调用，需要设置`additional_kwargs.type: "computer_call_output"`，同时创建对应的`ToolMessage`。
+目前供计算机使用的工具输出存在于`AIMessage.additional_kwargs.tool_outputs`中。要回复计算机使用工具调用，需要设置`additional_kwargs.type: "computer_call_output"`，同时创建相应的`ToolMessage`。
 
-更多详情请参见[OpenAI documentation](https://platform.openai.com/docs/guides/tools-computer-use)。
+更多详情请参阅[OpenAI documentation](https://platform.openai.com/docs/guides/tools-computer-use)。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessage, ToolMessage } from "@langchain/core/messages";
@@ -649,7 +635,9 @@ const llmWithTools = llm.bindToools([
 const response = await llmWithTools.invoke(
   "Write and run code to answer the question: what is 3^3?"
 );
-```请注意，上面的命令创建了一个新的[container](https://platform.openai.com/docs/guides/tools-code-interpreter#containers)。我们可以通过指定现有容器 ID 在调用之间重用容器。
+```
+
+请注意，上面的命令创建了一个新的[container](https://platform.openai.com/docs/guides/tools-code-interpreter#containers)。我们可以通过指定现有容器 ID 在调用之间重用容器。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const tool_outputs: Record<string, any>[] = response.additional_kwargs.tool_outputs
@@ -666,7 +654,7 @@ const llmWithTools = llm.bindTools([
 
 #### 远程 MCP
 
-ChatOpenAI 支持内置 [remote MCP tool](https://platform.openai.com/docs/guides/tools-remote-mcp)，允许模型生成的对 MCP 服务器的调用在 OpenAI 服务器上发生。
+ChatOpenAI 支持内置的 [remote MCP tool](https://platform.openai.com/docs/guides/tools-remote-mcp)，允许模型生成的对 MCP 服务器的调用在 OpenAI 服务器上发生。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -688,9 +676,7 @@ const llmWithMcp = llm.bindTools([
 const response = await llmWithMcp.invoke(
     "What transport protocols does the 2025-03-26 version of the MCP spec (modelcontextprotocol/modelcontextprotocol) support?"
 );
-```
-
-> [!注意]
+```> [!注意]
 >
 > **MCP 批准**
 >
@@ -767,9 +753,7 @@ const response = await llmWithImageGeneration.invoke(
 
 ### 推理模型
 
-> [!警告]
->
-> **兼容性**：以下几点适用于`@langchain/openai>=0.4.0`。当使用像`o1`这样的推理模型时，`withStructuredOutput`的默认方法是OpenAI用于结构化输出的内置方法（相当于将`method: "jsonSchema"`作为选项传递给`withStructuredOutput`）。 JSON 模式的工作方式大多与其他模型相同，但有一个重要的警告：定义模式时，不考虑`z.optional()`，您应该使用`z.nullable()`。
+当使用像`o1`这样的推理模型时，`withStructuredOutput`的默认方法是OpenAI用于结构化输出的内置方法（相当于将`method: "jsonSchema"`作为选项传递给`withStructuredOutput`）。 JSON 模式的工作方式大多与其他模型相同，但有一个重要的警告：定义模式时，不考虑`z.optional()`，您应该使用`z.nullable()`。
 
 这是一个例子：
 
@@ -825,13 +809,11 @@ await reasoningModelNullableSchema.invoke([{
 { color: null }
 ```
 
-### 在对话中改变推理努力
-
-> [!注意]
+### 在对话中改变推理努力> [!注意]
 >
 > `configuration_update` 需要 `@langchain/openai>=1.5.12`。
 
-使用 [⟦T117⟧](https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses#change-reasoning-mid-conversation) 内容块来更改轮次之间的推理工作，而无需修改请求级别 `reasoning.effort` 参数 - 保持提示前缀可缓存。将块直接嵌入到`HumanMessage`中：
+使用 [⟦T113⟧](https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses#change-reasoning-mid-conversation) 内容块来更改轮次之间的推理工作，而无需修改请求级别 `reasoning.effort` 参数 - 保持提示前缀可缓存。将块直接嵌入到`HumanMessage`中：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage } from "@langchain/core/messages";
@@ -864,7 +846,7 @@ const response = await llm.invoke([
 >
 > `additional_tools` 需要 `@langchain/openai>=1.6.2`。
 
-使用 [⟦T122⟧](https://developers.openai.com/api/docs/guides/tools-tool-search#add-tools-at-a-specific-point-in-the-input) 内容块使工具从对话中的某个点开始可用。当您的应用程序加载 OpenAI 的 [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search) 流程之外的工具时，这非常有用。将块放入[⟦T123⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage)：
+使用 [⟦T118⟧](https://developers.openai.com/api/docs/guides/tools-tool-search#add-tools-at-a-specific-point-in-the-input) 内容块使工具从对话中的某个点开始可用。当您的应用程序加载 OpenAI 的 [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search) 流程之外的工具时，这非常有用。将块放入 [⟦T119⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) 中：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
@@ -891,11 +873,13 @@ const response = await llm.invoke([
     ],
   }),
 ]);
-```该块需要 Responses API，因此设置 `useResponsesApi: true`。在聊天完成时，或在 `SystemMessage` 以外的消息上，`ChatOpenAI` 会引发错误。您还可以将块编写为 `non_standard` 块、`content` 或 `contentBlocks` 中。
+```
+
+该块需要 Responses API，因此设置 `useResponsesApi: true`。在聊天完成时，或在 `SystemMessage` 以外的消息上，`ChatOpenAI` 会引发错误。您还可以将块编写为 `non_standard` 块、`content` 或 `contentBlocks` 中。
 
 ## 提示缓存
 
-如果您的输入超过一定大小（撰写本文时为 1024 个令牌），较新的 OpenAI 模型将自动[cache parts of your prompt](https://openai.com/index/api-prompt-caching/)，以降低需要长上下文的用例的成本。
+如果您的输入超过一定大小（撰写本文时为 1024 个令牌），较新的 OpenAI 模型将自动 [cache parts of your prompt](https://openai.com/index/api-prompt-caching/) ，以降低需要长上下文的用例的成本。
 
 **注意：** 为给定查询缓存的令牌数量尚未在 `AIMessage.usage_metadata` 中标准化，而是包含在 `AIMessage.response_metadata` 字段中。
 
@@ -1227,9 +1211,7 @@ USAGE: {
 }
 ```
 
-## 预测输出
-
-一些OpenAI型号（例如`gpt-4o`和`gpt-4o-mini`系列）支持[Predicted Outputs](https://platform.openai.com/docs/guides/latency-optimization#use-predicted-outputs)，这允许您提前传递LLM预期输出的已知部分以减少延迟。这对于编辑文本或代码等情况非常有用，在这种情况下，只有一小部分模型的输出会发生变化。
+## 预测输出一些OpenAI型号（例如`gpt-4o`和`gpt-4o-mini`系列）支持[Predicted Outputs](https://platform.openai.com/docs/guides/latency-optimization#use-predicted-outputs)，这允许您提前传递LLM预期输出的已知部分以减少延迟。这对于编辑文本或代码等情况非常有用，在这种情况下，只有一小部分模型的输出会发生变化。
 
 这是一个例子：
 
@@ -1331,7 +1313,9 @@ AIMessage {
 
 请注意，当前预测作为额外令牌进行计费，并且会增加您的使用量和成本，以换取延迟的减少。
 
-## 音频输出部分OpenAI型号（例如`gpt-4o-audio-preview`）支持生成音频输出。此示例展示了如何使用该功能：
+## 音频输出
+
+部分OpenAI型号（例如`gpt-4o-audio-preview`）支持生成音频输出。此示例展示了如何使用该功能：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
@@ -1436,9 +1420,7 @@ That's a great joke! It's always fun to imagine why cats do the funny things the
 
 ***
 
-## API 参考
-
-有关所有 `ChatOpenAI` 功能和配置的详细文档，请前往 [API reference](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)。
+## API 参考有关所有 `ChatOpenAI` 功能和配置的详细文档，请前往 [API reference](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)。
 
 ***
 

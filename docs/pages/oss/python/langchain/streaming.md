@@ -233,6 +233,42 @@ for chunk in agent.stream(  # [!code highlight]
             print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[get_weather],
+    checkpointer=InMemorySaver()
+)
+config = {"configurable": {"thread_id": str(uuid7())}}
+for chunk in agent.stream(  # [!code highlight]
+    {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
+    config=config,
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/e8df27e5-4ab1-4755-aa81-0aa98c6cc185/r)
 >
 > Open a public LangSmith run for this example.
@@ -832,6 +868,59 @@ class ContactInfo(BaseModel):
 
 agent = create_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model=gateway_model,
     tools=[],
     response_format=ToolStrategy(ContactInfo),
 )

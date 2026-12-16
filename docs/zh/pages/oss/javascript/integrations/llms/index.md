@@ -16,16 +16,16 @@
 
 ## 所有法学硕士
 
-|整合 |下载 |
-| :-| :-|
+|整合|下载 |
+| :- | :- |
 | [⟦T0⟧](/oss/javascript/integrations/llms/azure) | [  ⟦T12⟧](https://www.npmjs.com/package/@langchain/openai) |
 | [⟦T1⟧](/oss/javascript/integrations/llms/openai) | [  ⟦T13⟧](https://www.npmjs.com/package/@langchain/openai) |
 | [⟦T2⟧](/oss/javascript/integrations/llms/google_vertex_ai) | [  ⟦T14⟧](https://www.npmjs.com/package/@langchain/google-vertexai) |
 | [⟦T3⟧](/oss/javascript/integrations/llms/ollama) | [  ⟦T15⟧](https://www.npmjs.com/package/@langchain/ollama) |
 | [⟦T4⟧](/oss/javascript/integrations/llms/mistral) | [  ⟦T16⟧](https://www.npmjs.com/package/@langchain/mistralai) |
 | [⟦T5⟧](/oss/javascript/integrations/llms/cohere) | [  ⟦T17⟧](https://www.npmjs.com/package/@langchain/cohere) |
-| [⟦T6⟧](/oss/javascript/integrations/llms/fireworks) | [  ⟦T18⟧](https://www.npmjs.com/package/@langchain/fireworks) |
-| [⟦T7⟧](/oss/javascript/integrations/llms/cloudflare_workersai) | [  ⟦T19⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
+| [⟦T6⟧](/oss/javascript/integrations/llms/cloudflare_workersai) | [  ⟦T18⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
+| [⟦T7⟧](/oss/javascript/integrations/llms/fireworks) | [  ⟦T19⟧](https://www.npmjs.com/package/@langchain/fireworks) |
 | [⟦T8⟧](/oss/javascript/integrations/llms/together) | [  ⟦T20⟧](https://www.npmjs.com/package/@langchain/together-ai) |
 | [⟦T9⟧](/oss/javascript/integrations/llms/ibm) | [  ⟦T21⟧](https://www.npmjs.com/package/@langchain/ibm) |
 | [⟦T10⟧](/oss/javascript/integrations/llms/yandex) | [  ⟦T22⟧](https://www.npmjs.com/package/@langchain/yandex) |

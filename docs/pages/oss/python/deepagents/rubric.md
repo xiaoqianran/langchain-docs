@@ -156,6 +156,31 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import RubricMiddleware, create_deep_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[
+        RubricMiddleware(
+            model="anthropic:claude-haiku-4-5",
+            max_iterations=3,
+        ),
+    ],
+    checkpointer=InMemorySaver(),
+)
+```
+
 | Argument | Required | Default | Description |
 | - | - | - | - |
 | `model` | Yes | `None` | Chat model used by the LLM-as-a-judge grader sub-agent. Accepts a `"provider:model-id"` string or a `BaseChatModel` instance. Often a smaller or cheaper model than the deep agent's working model. |
@@ -468,6 +493,50 @@ agent = create_deep_agent(
     middleware=[
         RubricMiddleware(
             model="ollama:north-mini-code-1.0",
+            on_evaluation=log_evaluation,
+        ),
+    ],
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": "rubric-eval-session"}}
+agent.invoke(
+    {
+        "messages": [HumanMessage("Write a one-sentence summary of photosynthesis.")],
+        "rubric": (
+            "- The answer is one sentence\n"
+            "- The answer mentions light and chlorophyll"
+        ),
+    },
+    config=config,
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import RubricMiddleware, create_deep_agent
+from deepagents.middleware.rubric import RubricEvaluation
+from langchain.messages import HumanMessage
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def log_evaluation(ev: RubricEvaluation) -> None:
+    print(f"iteration {ev['iteration']}: {ev['result']} — {ev['explanation']}")
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[
+        RubricMiddleware(
+            model=gateway_model,
             on_evaluation=log_evaluation,
         ),
     ],
@@ -831,6 +900,59 @@ rubric_middleware = RubricMiddleware(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import RubricMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def run_test_suite(code: str) -> dict:
+    """Run the find_duplicates test suite against Python source code."""
+    namespace: dict = {"__builtins__": __builtins__}
+    try:
+        exec(code, namespace)
+    except Exception as exc:
+        return {"ok": False, "failures": [f"Failed to execute code: {exc}"]}
+
+    find_duplicates = namespace.get("find_duplicates")
+    if find_duplicates is None:
+        return {"ok": False, "failures": ["Function find_duplicates is not defined"]}
+
+    tests = [
+        ("test_basic", [1, 2, 2, 3, 1], [2, 1]),
+        ("test_empty", [], []),
+        ("test_no_duplicates", [1, 2, 3], []),
+        ("test_unhashable", [[1], [1], 2], [[1]]),
+    ]
+    failures: list[str] = []
+    for name, args, expected in tests:
+        try:
+            actual = find_duplicates(args)
+            if actual != expected:
+                failures.append(f"{name}: expected {expected}, got {actual}")
+        except Exception as exc:
+            failures.append(f"{name}: {exc}")
+
+    return {"ok": not failures, "failures": failures}
+
+
+rubric_middleware = RubricMiddleware(
+    model=gateway_model,
+    system_prompt="You are a code reviewer grading generated code against a rubric.",
+    tools=[run_test_suite],
+    max_iterations=5,
+)
+```
+
 **2. Pass it to a deep agent**
 
 The agent's `system_prompt` tells it how to do the work, while the rubric tells the grader how to judge the work.
@@ -931,6 +1053,30 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    system_prompt=(
+        "You are a careful Python engineer. Write correct, readable code. "
+        "Follow the user's instructions exactly."
+    ),
+    middleware=[rubric_middleware],
+    checkpointer=InMemorySaver(),
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     system_prompt=(
         "You are a careful Python engineer. Write correct, readable code. "
         "Follow the user's instructions exactly."

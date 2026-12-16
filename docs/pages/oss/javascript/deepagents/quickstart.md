@@ -175,6 +175,8 @@ pnpm add deepagents langchain @langchain/core
 > export AI_GATEWAY_API_KEY="your-api-key"
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
+>
+> With the gateway, install `@langchain/openai` and use the Tavily search tool in Step 3 instead of a provider's built-in search.
 
 > [tab] Other
 >
@@ -413,13 +415,11 @@ const agent = createDeepAgent({
 });
 ```
 
-An OpenAI-compatible gateway such as [Vercel AI Gateway](/oss/javascript/integrations/chat/vercel-ai-gateway) has no provider prefix of its own. Use the Tavily search tool from Step 3, keep the system prompt from the tabs above, and replace the `model` string with an initialized model that sets the gateway's base URL:
-
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
 
-// Requires the @langchain/openai package
-const model = new ChatOpenAI({
+const gatewayModel = new ChatOpenAI({
   model: "anthropic/claude-sonnet-5",
   apiKey: process.env.AI_GATEWAY_API_KEY,
   configuration: {
@@ -427,8 +427,18 @@ const model = new ChatOpenAI({
   },
 });
 
+// System prompt to steer the agent to be an expert researcher
+const researchInstructions = `You are an expert researcher. Your job is to conduct thorough research and then write a polished report.
+
+You have access to an internet search tool as your primary means of gathering information.
+
+## \`internet_search\`
+
+Use this to run an internet search for a given query. You can specify the max number of results to return, the topic, and whether raw content should be included.
+`;
+
 const agent = createDeepAgent({
-  model,
+  model: gatewayModel,
   tools: [internetSearch],
   systemPrompt: researchInstructions,
 });

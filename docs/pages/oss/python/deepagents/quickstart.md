@@ -173,6 +173,8 @@ uv sync
 > export AI_GATEWAY_API_KEY="your-api-key"
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
+>
+> With the gateway, install `langchain-openai` and use the Tavily search tool in Step 3 instead of a provider's built-in search.
 
 > [tab] Other
 >
@@ -372,22 +374,29 @@ agent = create_deep_agent(
 )
 ```
 
-An OpenAI-compatible gateway such as [Vercel AI Gateway](/oss/python/integrations/chat/vercel-ai-gateway) has no provider prefix of its own. Use the Tavily search tool from Step 3, keep the system prompt from the tabs above, and replace the `model` string with an initialized model that sets the gateway's base URL:
-
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import os
 
-from langchain.chat_models import init_chat_model
+from langchain_openai import ChatOpenAI
 
-# Requires the langchain-openai package
-model = init_chat_model(
-    "openai:anthropic/claude-sonnet-5",
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
     base_url="https://ai-gateway.vercel.sh/v1",
     api_key=os.environ["AI_GATEWAY_API_KEY"],
 )
 
+# System prompt to steer the agent to be an expert researcher
+research_instructions = """You are an expert researcher. Your job is to conduct thorough research and then write a polished report.
+
+You have access to an internet search tool as your primary means of gathering information.
+
+## `internet_search`
+
+Use this to run an internet search for a given query. You can specify the max number of results to return, the topic, and whether raw content should be included.
+"""
+
 agent = create_deep_agent(
-    model=model,
+    model=gateway_model,
     tools=[internet_search],
     system_prompt=research_instructions,
 )

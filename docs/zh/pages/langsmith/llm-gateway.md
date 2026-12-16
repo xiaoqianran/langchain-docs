@@ -16,7 +16,7 @@ LLM Gateway 是您运行的代理和应用程序以及您的工作区已配置�
 
 网关接受 OpenAI 聊天完成、Anthropic 消息和 OpenAI 响应请求。请求格式和提供者是独立的：聊天完成请求可以调用Anthropic模型，当提供者使用不同的本机格式时，网关会转换请求和响应。保留应用程序已使用的格式，并通过更改模型 ID 来切换提供程序。有关端点、模型 ID 语法和转换行为，请参阅 [API formats](/langsmith/llm-gateway-api-formats)。
 
-LangChain聊天模型和Deep Agents通过`LANGSMITH_GATEWAY`环境变量到达网关。该变量在每个提供者的本机格式中使用 [direct model access](/langsmith/llm-gateway-direct-model-access)，因此不适用翻译。 `langsmith:` 模型字符串（例如 `langsmith:anthropic/claude-opus-5-5`）会以响应格式调用标准端点。翻译适用于该路径，并且 [Anthropic prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching) 需要显式缓存字段。
+LangChain聊天模型和Deep Agents通过`LANGSMITH_GATEWAY`环境变量到达网关。该变量在每个提供者的本机格式中使用 [direct model access](/langsmith/llm-gateway-direct-model-access)，因此不适用翻译。 `langsmith:` 模型字符串（例如 `langsmith:anthropic/claude-opus-5-5`）会以响应格式调用标准端点。对于 Anthropic 型号，请参阅该路径上的 [when prompt caching applies](/langsmith/llm-gateway-api-formats#use-prompt-caching)。
 
 对于 OpenAI、Azure Foundry 和 Gemini Enterprise Agent Platform (Vertex AI) 嵌入，请使用特定于提供商的 [embeddings endpoints](/langsmith/llm-gateway-direct-model-access#create-embeddings)。这些路由保留每个提供者的本机嵌入格式。
 

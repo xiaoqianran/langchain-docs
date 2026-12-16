@@ -625,6 +625,98 @@ for await (const chunk of await agent.stream(
  */
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, tool } from "langchain";
+import { uuid7 } from "langsmith";
+import { MemorySaver } from "@langchain/langgraph";
+import z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const getWeather = tool(
+  async ({ city }) => {
+    return `The weather in ${city} is always sunny!`;
+  },
+  {
+    name: "get_weather",
+    description: "Get weather for a given city.",
+    schema: z.object({
+      city: z.string(),
+    }),
+  },
+);
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [getWeather],
+  checkpointer: new MemorySaver(),
+});
+
+const config = { configurable: { thread_id: uuid7() } };
+
+for await (const chunk of await agent.stream(
+  { messages: [{ role: "user", content: "what is the weather in sf" }] },
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/f8054cad-cb22-47e9-9111-3cf673daf19c/r)
 >
 > Open a public LangSmith run for this example.
@@ -1115,6 +1207,59 @@ const ContactInfo = z.object({
 
 const agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: gatewayModel,
   tools: [],
   responseFormat: toolStrategy(ContactInfo),
 });

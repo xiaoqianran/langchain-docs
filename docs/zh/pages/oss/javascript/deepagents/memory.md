@@ -10,7 +10,7 @@
 
 > [!提示]
 >
-> 要生成编码代理通过[⟦T19⟧](https://agents.md/)发现的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
+> 要生成编码代理通过[⟦T20⟧](https://agents.md/)发现的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
 
 > [!注意]
 >
@@ -22,11 +22,11 @@
 2. **Agent读取内存。** Agent可以在启动时将内存文件加载到系统提示符中，或者在会话过程中按需读取它们。例如，[skills](/oss/javascript/deepagents/skills)使用按需加载：代理在启动时仅读取技能描述，然后仅在与任务匹配时读取完整的技能文件。这可以保持上下文精简，直到需要某种功能为止。
 3. **Agent更新内存（可选）。** 当Agent学习到新信息时，它可以使用其内置的`edit_file`工具来更新内存文件。更新可以在对话期间（默认）进行，也可以通过 [background consolidation](#background-consolidation) 在对话之间的后台进行。更改将保留并在下一次对话中可用。并非所有内存都是可写的：开发人员定义的 [skills](/oss/javascript/deepagents/skills) 和 [organization policies](#organization-level-memory) 通常是只读的。详情请参阅[read-only vs writable memory](#read-only-vs-writable-memory)。
 
-两种最常见的模式是[agent-scoped memory](#agent-scoped-memory)（所有用户共享）和[user-scoped memory](#user-scoped-memory)（每个用户隔离）。对于编码代理通过[⟦T23⟧](https://agents.md/)发现的生成的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
+两种最常见的模式是[agent-scoped memory](#agent-scoped-memory)（所有用户共享）和[user-scoped memory](#user-scoped-memory)（每个用户隔离）。对于编码代理通过[⟦T24⟧](https://agents.md/)发现的生成的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
 
 ## 作用域内存
 
-代理内存可以划分范围，以便使用代理的每个人都可以访问相同的内存文件，或者每个用户都可以单独使用内存文件。
+代理内存可以划分范围，以便使用代理的每个人都可以访问相同的内存文件，或者每个用户都可以使用单独的内存文件。
 
 ### 代理范围内存
 
@@ -337,7 +337,7 @@ await client.store.putItem(
 | **热路径**（对话期间）|记忆立即可用，对用户透明 |增加延迟，代理必须执行多任务 |
 | **背景**（对话之间）|无面向用户的延迟，可以跨多个对话进行综合 |记忆在下次对话之前不可用，需要第二个特工 |
 
-对于大多数应用程序，热路径就足够了。当您需要减少多个对话的延迟或提高内存质量时，请添加后台整合。推荐的模式是在主代理旁边部署一个**整合代理** - 一个深度代理，读取最近的对话历史记录，提取关键事实，并将它们合并到内存存储中 - 并在[cron schedule](#cron)上触发它。选择反映用户实际与代理交互频率的节奏：每日流量稳定的聊天产品可能每隔几个小时就会整合一次，而每周使用几次的工具只需要每晚或每周运行一次。比用户交谈更频繁的整合只会在无操作运行时烧毁代币。
+对于大多数应用程序，热路径就足够了。当您需要减少多个对话的延迟或提高内存质量时，请添加后台整合。推荐的模式是在主代理旁边部署一个**整合代理**——一个深度代理，读取最近的对话历史记录，提取关键事实，并将它们合并到内存存储中——并在[cron schedule](#cron)上触发它。选择反映用户实际与代理交互频率的节奏：每日流量稳定的聊天产品可能每隔几个小时就会整合一次，而每周使用几次的工具只需要每晚或每周运行一次。比用户交谈更频繁的整合只会在无操作运行时烧毁代币。
 
 #### 集运代理
 
@@ -679,7 +679,64 @@ Merge new facts, remove outdated information, and keep it concise.`,
 export { agent };
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/db22d957-78af-4309-a298-8b658f8f18a6/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { Client } from "@langchain/langgraph-sdk";
+import { tool } from "@langchain/core/tools";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const sdkClient = new Client({ apiUrl: "<DEPLOYMENT_URL>" });
+
+const searchRecentConversations = tool(
+  async ({ query }, runtime) => {
+    const userId = runtime.serverInfo.user.identity; // [!code highlight]
+
+    const since = new Date(Date.now() - 6 * 60 * 60 * 1000);
+    const threads = await sdkClient.threads.search({
+      metadata: { user_id: userId },
+      sortBy: "updated_at",
+      sortOrder: "desc",
+      limit: 20,
+    });
+    const conversations = [];
+    for (const thread of threads) {
+      if (new Date(thread.updated_at) < since) {
+        break;
+      }
+      const state = await sdkClient.threads.getState(thread.thread_id);
+      conversations.push(state.values.messages);
+    }
+    return JSON.stringify(conversations);
+  },
+  {
+    name: "search_recent_conversations",
+    description: "Search this user's conversations updated in the last 6 hours.",
+    schema: z.object({
+      query: z.string().describe("Search query for recent conversations"),
+    }),
+  }
+);
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: `Review recent conversations and update the user's memory file.
+Merge new facts, remove outdated information, and keep it concise.`,
+  tools: [searchRecentConversations],
+});
+
+export { agent };
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/9f68510c-6e11-4226-81a3-5119739f8113/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -744,12 +801,12 @@ const cronJob = await client.crons.create(
 
 默认情况下，代理可以读取和写入内存文件。对于组织策略或合规性规则等共享状态，您可能希望将内存设为**只读**，以便代理可以引用它但不能修改它。这可以防止通过共享内存进行提示注入，并确保只有您的应用程序代码控制文件中的内容。|许可 |使用案例|它是如何运作的 |
 | - | - | - |
-| **读写**（默认）|用户喜好，座席自我提升，学习了[skills](/oss/javascript/deepagents/skills) |代理通过`edit_file`工具更新文件 |
+| **读写**（默认）|用户喜好，座席自我提升，学习了[skills](/oss/javascript/deepagents/skills) |代理通过`edit_file`工具更新文件|
 | **只读** |组织政策、合规规则、共享知识库、开发人员定义[skills](/oss/javascript/deepagents/skills) |通过应用程序代码或[Store API](/langsmith/custom-store)填充。使用 [permissions](/oss/javascript/deepagents/permissions) 拒绝写入特定路径，或使用 [policy hooks](/oss/javascript/deepagents/backends#add-policy-hooks) 自定义验证逻辑。 |
 
 **安全注意事项：** 如果一个用户可以写入另一用户读取的内存，则恶意用户可以将指令注入共享状态。为了缓解这种情况：
 
-* **默认为用户范围** `(user_id)` 除非您有特定的共享原因
+* **默认为用户范围** `(user_id)` 除非您有特定的原因要分享
 * 将**只读内存**用于共享策略（通过应用程序代码填充，而不是代理）
 * 在代理写入共享内存之前添加**人机交互**验证。使用 [interrupt](/oss/javascript/langgraph/interrupts) 要求人工批准才能写入敏感路径。
 
@@ -780,8 +837,8 @@ new StoreBackend({
 
 ## 另请参阅
 
-* [OpenWiki](/oss/openwiki/overview)：生成并维护编码代理通过`AGENTS.md`找到的存储库wiki
-* [Backends](/oss/javascript/deepagents/backends): 选择内存文件的存储位置
+* [OpenWiki](/oss/openwiki/overview)：生成和维护编码代理通过`AGENTS.md`找到的存储库wiki
+* [Backends](/oss/javascript/deepagents/backends)：选择内存文件的存储位置
 * [Context engineering](/oss/javascript/deepagents/context-engineering)：短期记忆、卸载和总结
 * [Skills](/oss/javascript/deepagents/skills)：按需程序内存
 

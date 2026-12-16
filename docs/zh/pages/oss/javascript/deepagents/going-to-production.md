@@ -28,7 +28,7 @@
 
 ![LangSmith Managed Agents packages your agent configuration, tools, and runtime settings for LangSmith](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/deepagents-deploy-config.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=5c3f2961994afe5fe67a2f5c9e9ba7ac)
 
-将深度代理投入生产的推荐路径是[LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)，这是一个 CLI 优先的托管运行时，用于在 LangSmith 中创建、运行和操作深度代理。托管代理在 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上公开 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。它运行相同的 Deep Agents 工具，但您将代理编写为文件项目并为托管运行时声明它，而不是自己编译它。参见[Relationship to Deep Agents](/langsmith/javascript/managed-agents-overview#relationship-to-deep-agents)。对于需要自定义应用代码、自定义路由、高级身份验证的团队，可以直接配置[LangSmith Agent Server](/langsmith/agent-server)。任一路径都提供您的代理所需的基础设施：[threads](/langsmith/use-threads)、[runs](/langsmith/runs)、存储和检查点，因此您不必自己设置这些。自定义代理服务器还为您提供开箱即用的[authentication](/langsmith/auth)、[webhooks](/langsmith/use-webhooks)、[cron jobs](/langsmith/cron-jobs)和[observability](/langsmith/observability)，并且可以通过[MCP](/langsmith/server-mcp)或[A2A](/langsmith/server-a2a)公开您的代理。
+将深度代理投入生产的建议路径是[LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)，您可以在 Studio 或代码中构建代理，同时LangSmith 运行工具和运行时。托管代理在 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上公开 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。它运行相同的 Deep Agents 工具，但您将代理编写为文件项目并为托管运行时声明它，而不是自己编译它。参见[Relationship to Deep Agents](/langsmith/javascript/managed-agents-overview#relationship-to-deep-agents)。对于需要自定义应用代码、自定义路由、高级身份验证的团队，可以直接配置[LangSmith Agent Server](/langsmith/agent-server)。任一路径都提供代理所需的基础设施：[threads](/langsmith/use-threads)、[runs](/langsmith/runs)、存储和检查点，因此您不必自己设置这些。自定义代理服务器还为您提供开箱即用的[authentication](/langsmith/auth)、[webhooks](/langsmith/use-webhooks)、[cron jobs](/langsmith/cron-jobs)和[observability](/langsmith/observability)，并且可以通过[MCP](/langsmith/server-mcp)或[A2A](/langsmith/server-a2a)公开您的代理。
 
 对于全栈示例，请将 LangSmith 代理服务器与 [Vite + React UI](/langsmith/deploy-vite-langsmith) 配对。
 
@@ -48,11 +48,11 @@
 }
 ```
 
-`langgraph.json` 是告诉 LangGraph CLI 和代理服务器如何构建和运行应用程序的配置文件。它位于项目的根部，是本地开发（使用 `langgraph dev`）和生产部署所必需的。关键字段是：|领域 |描述 |
+`langgraph.json` 是告诉 LangGraph CLI 和代理服务器如何构建和运行应用程序的配置文件。它位于项目的根部，是本地开发（使用`langgraph dev`）和生产部署所必需的。关键字段是：|领域 |描述 |
 | - | - |
-| `dependencies` |要安装的软件包。 `["."]` 将当前目录作为包安装（从 `requirements.txt`、`pyproject.toml` 或 `package.json` 读取）。 |
+| `dependencies` |要安装的软件包。 `["."]` 将当前目录安装为包（从 `requirements.txt`、`pyproject.toml` 或 `package.json` 读取）。 |
 | `graphs` |将图形 ID 映射到其代码位置。每个条目都是 `"<id>": "./<file>:<variable>"`，其中 `<id>` 是用于通过 API 调用图形的名称，`<variable>` 是从 `<file>` 导出的已编译图形或构造函数。 |
-| `env` |包含环境变量（API 密钥、秘密）的 `.env` 文件的路径。这些在构建时设置并在运行时可用。 |
+| `env` |带有环境变量（API 密钥、秘密）的 `.env` 文件的路径。这些在构建时设置并在运行时可用。 |
 
 有关完整的配置选项集（自定义 Docker 步骤、存储索引、身份验证处理程序等），请参阅 [application structure](/oss/javascript/langgraph/application-structure)。
 
@@ -247,7 +247,42 @@ await agent.invoke(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/59216afa-ab83-4699-8ddd-b2a46fea4be5/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { uuid7 } from "langsmith";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const contextSchema = z.object({ userId: z.string() });
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  contextSchema,
+});
+
+// Start a conversation
+const config = { configurable: { thread_id: uuid7() } };
+await agent.invoke(
+  { messages: [{ role: "user", content: "Plan a 3-day trip to Tokyo" }] },
+  { ...config, context: { userId: "user-123" } },
+);
+
+// Follow-up on the same conversation: reuse the same thread_id
+await agent.invoke(
+  { messages: [{ role: "user", content: "Make it 5 days instead" }] },
+  { ...config, context: { userId: "user-123" } },
+);
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/3967465e-3556-4321-8e61-a9e3b785bbf5/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -330,7 +365,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 ![Durable execution: when a worker crashes mid-run, another worker picks the run up from the latest checkpoint](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/durable-execution.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=d3bfd69460769dba142c68c7a20ae43b)
 
-检查点还可以：* **无限期 [interrupts](/oss/javascript/langgraph/interrupts)。** 人机交互工作流程可以暂停几分钟或几天，然后准确地从中断的地方恢复。
+检查点还可以：* **无限期 [interrupts](/oss/javascript/langgraph/interrupts)。** 人机循环工作流程可以暂停几分钟或几天，然后准确地从中断的地方恢复。
 * **[Time travel](/oss/javascript/langgraph/use-time-travel).** 每个检查点步骤都是一个可以倒回的快照，以便在出现问题时从较早的状态重播。
 * **安全处理敏感操作。** 对于涉及付款或其他不可逆转操作的工作流程，检查点提供审计跟踪和恢复点来检查导致操作的确切状态。
 
@@ -346,10 +381,10 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 ### 范围界定
 
-记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间 |使用案例|示例|
+记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间|使用案例|示例|
 | - | - | - | - |
 | **用户**（推荐默认）| `(user_id)` |每个用户的偏好和上下文| “我更喜欢简洁的回答”|
-| **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符” |
+| **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符”|
 | **全球** | `(org_id)` |所有用户和助理的只读策略 | “永远不要透露内部定价”|
 
 > [!警告]
@@ -445,7 +480,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > });
 > ```
 
-您还可以使用 [Store API](/langsmith/custom-store) 从应用程序代码中读取和写入商店。示例请参见[Advanced usage](/oss/javascript/deepagents/memory#advanced-usage)。
+您还可以使用 [Store API](/langsmith/custom-store) 从应用程序代码中读取和写入商店。有关示例，请参阅[Advanced usage](/oss/javascript/deepagents/memory#advanced-usage)。
 
 有关完整的命名空间工厂 API，请参阅[namespace factories](/oss/javascript/deepagents/backends#namespace-factories)。对于自我改进指令和知识库等记忆模式，请参阅[long-term memory](/oss/javascript/deepagents/memory)。
 
@@ -459,7 +494,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 根据需要保留的内容选择后端：
 
 * [StateBackend](https://reference.langchain.com/javascript/deepagents/backends/StateBackend)（默认）：线程范围的暂存空间。文件通过检查指针在线程内持续存在，但不会跨线程共享。每一步都有检查点，因此避免写入大文件。
-* [StoreBackend](https://reference.langchain.com/javascript/deepagents/backends/StoreBackend)：跨会话的跨线程存储。带有[namespace factory](/oss/javascript/deepagents/backends#namespace-factories)的瞄准镜。
+* [StoreBackend](https://reference.langchain.com/javascript/deepagents/backends/StoreBackend)：跨会话的跨线程存储。使用 [namespace factory](/oss/javascript/deepagents/backends#namespace-factories) 瞄准镜。
 * [CompositeBackend](https://reference.langchain.com/javascript/deepagents/backends/CompositeBackend)：将两者混合。默认情况下，线程范围的暂存空间具有针对特定路径（如`/memories/`）的跨线程路由。
 
 有关后端的完整列表以及如何构建自定义后端，请参阅[backends](/oss/javascript/deepagents/backends)。
@@ -474,7 +509,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 #### 生命周期
 
-关键的决定是沙箱的寿命有多长。每次对话都是新的，还是对话共享一个持久的环境？|范围 |沙箱 ID 存储于 |生命周期 |示例用例 |
+关键的决定是沙箱的寿命有多长。每次对话都是新的，还是对话共享一个持久的环境？|范围 |沙箱 ID 存储于 |生命周期|示例用例 |
 | - | - | - | - |
 | **线程范围** | [Thread](/langsmith/use-threads) 元数据 |每次对话都是新鲜的，在 TTL 上进行了清理 |每个对话都以干净的方式开始的数据分析机器人 |
 | **助理范围** | [Assistant](/langsmith/assistants)配置|在所有对话中共享 |跨对话维护克隆存储库的编码助手 |
@@ -1213,6 +1248,99 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   middleware: [createSandboxSyncMiddleware(sandboxBackend)],
 > });
 > ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createMiddleware } from "langchain";
+> import {
+>   createDeepAgent,
+>   CompositeBackend,
+>   LangSmithSandbox,
+>   StoreBackend,
+> } from "deepagents";
+> import { SandboxClient } from "langsmith/sandbox";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> function safeFilename(key: string): string {
+>   const name = key.split("/").pop()!;
+>   if (name.includes("..") || /[*?]/.test(name)) {
+>     throw new Error(`Invalid key: ${key}`);
+>   }
+>   return name;
+> }
+>
+> // Call the sandbox directly. CompositeBackend routes /skills/ and /memories/
+> // to StoreBackend, so uploadFiles on the composite would write back to the
+> // store instead of seeding the container.
+> const createSandboxSyncMiddleware = (sandbox: LangSmithSandbox) => {
+>   return createMiddleware({
+>     name: "SandboxSyncMiddleware",
+>     beforeAgent: async (state, runtime) => {
+>       // Upload skill scripts and memories into the sandbox
+>       const userId = runtime.serverInfo.user.identity; // [!code highlight]
+>       const store = runtime.store;
+>       const encoder = new TextEncoder();
+>       const files: [string, Uint8Array][] = [];
+>       for (const item of await store.search(["skills", userId])) {
+>         const name = safeFilename(item.key);
+>         files.push([`/skills/${name}`, encoder.encode(item.value.content)]);
+>       }
+>       for (const item of await store.search(["memories", userId])) {
+>         const name = safeFilename(item.key);
+>         files.push([`/memories/${name}`, encoder.encode(item.value.content)]);
+>       }
+>       if (files.length > 0) {
+>         await sandbox.uploadFiles(files);
+>       }
+>     },
+>     afterAgent: async (state, runtime) => {
+>       // Sync updated memories back to the store
+>       const userId = runtime.serverInfo.user.identity; // [!code highlight]
+>       const store = runtime.store;
+>       const items = await store.search(["memories", userId]);
+>       const results = await sandbox.downloadFiles(
+>         items.map((item) => `/memories/${item.key}`),
+>       );
+>       const decoder = new TextDecoder();
+>       for (const result of results) {
+>         if (result.content) {
+>           await store.put(
+>             ["memories", userId],
+>             result.path.split("/").pop()!,
+>             { content: decoder.decode(result.content) },
+>           );
+>         }
+>       }
+>     },
+>   });
+> };
+>
+> const client = new SandboxClient();
+> const lsSandbox = await client.createSandbox();
+> const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
+>
+> const backend = new CompositeBackend(sandboxBackend, {
+>   "/skills/": new StoreBackend({
+>     namespace: (rt) => ["skills", rt.serverInfo.user.identity], // [!code highlight]
+>   }),
+>   "/memories/": new StoreBackend({
+>     namespace: (rt) => ["memories", rt.serverInfo.user.identity], // [!code highlight]
+>   }),
+> });
+>
+> export const agent = await createDeepAgent({
+>   model: gatewayModel,
+>   backend,
+>   middleware: [createSandboxSyncMiddleware(sandboxBackend)],
+> });
+> ```
 
 #### 管理秘密
 
@@ -1245,7 +1373,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 }
 ```
 
-`${SECRET_KEY}` 引用将针对您的 LangSmith [workspace secrets](/langsmith/workspace-secrets) 进行解析。在创建引用秘密的模板之前添加秘密。**工作区机密。** 对于不需要基于代理注入的 API 密钥（例如，代理服务器本身使用的密钥，而不是沙箱代码），将它们存储为 LangSmith 中的 [workspace secrets](/langsmith/workspace-secrets)。这些在运行时可用作工作区中所有代理的环境变量。
+`${SECRET_KEY}` 引用将针对您的 LangSmith [workspace secrets](/langsmith/workspace-secrets) 进行解析。在创建引用秘密的模板之前添加秘密。**工作空间机密。** 对于不需要基于代理注入的 API 密钥（例如，代理服务器本身使用的密钥，而不是沙箱代码），将它们存储为 LangSmith 中的 [workspace secrets](/langsmith/workspace-secrets)。这些在运行时可用作工作区中所有代理的环境变量。
 
 > [!警告]
 >
@@ -1259,7 +1387,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 * **[Fault tolerance](#fault-tolerance)**：速率限制、重试、回退和错误处理。
 * **[Data privacy](#data-privacy)**：在 PII 到达模型或存储在日志中之前检测和处理 PII 的中间件。
 
-### 权限[Permissions](/oss/javascript/deepagents/permissions) 是声明性允许/拒绝规则，用于控制代理可以读取或写入哪些文件和目录。使用权限将代理隔离到工作目录、保护敏感文件或强制使用只读内存。规则按声明顺序进行评估，第一个匹配的规则获胜。
+### 权限[Permissions](/oss/javascript/deepagents/permissions) 是声明性允许/拒绝规则，用于控制代理可以读取或写入哪些文件和目录。使用权限将代理隔离到工作目录、保护敏感文件或强制执行只读内存。规则按声明顺序进行评估，第一个匹配的规则获胜。
 
 ### 容错
 
@@ -1289,7 +1417,7 @@ const agent = createAgent({
 
 ## 前端
 
-Deep Agents 使用 [⟦T100⟧](/oss/javascript/langchain/frontend/overview) 将您的 UI 连接到代理后端。 [⟦T101⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 是来自 `@langchain/react` 的 React hook，可实时传输来自代理的消息、子代理进度和自定义状态。在本地，`useStream`指向`http://localhost:2024`。在生产中，将其指向您的[Agent Server](/langsmith/agent-server)。当连接断开时，服务器上的运行会继续进行，因此用户不会丢失进度。 `useStream` 重新连接最多 `maxReconnectAttempts` 次（默认为 5 次），并且再次加载线程的页面会加入其正在运行的运行。参见[Join & rejoin streams](/oss/javascript/langchain/frontend/join-rejoin)。
+Deep Agents 使用 [⟦T102⟧](/oss/javascript/langchain/frontend/overview) 将您的 UI 连接到代理后端。 [⟦T103⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 是来自 `@langchain/react` 的 React hook，可实时传输来自代理的消息、子代理进度和自定义状态。在本地，`useStream`指向`http://localhost:2024`。在生产中，将其指向您的[Agent Server](/langsmith/agent-server)。当连接断开时，服务器上的运行会继续进行，因此用户不会丢失进度。 `useStream` 重新连接最多 `maxReconnectAttempts` 次（默认为 5 次），并且再次加载线程的页面会加入其正在运行的运行。参见[Join & rejoin streams](/oss/javascript/langchain/frontend/join-rejoin)。
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";
@@ -1302,7 +1430,7 @@ function App() {
 }
 ```
 
-对于产生许多子代理的深度代理工作流程，请在提交时设置较高的 `recursion_limit` 以避免切断长时间运行的执行：
+对于产生许多子代理的深层代理工作流程，请在提交时设置较高的 `recursion_limit` 以避免切断长时间运行的执行：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 stream.submit(

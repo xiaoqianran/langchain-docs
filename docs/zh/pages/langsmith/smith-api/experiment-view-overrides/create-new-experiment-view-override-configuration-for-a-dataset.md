@@ -4,7 +4,7 @@
 
 # 为数据集创建新的实验视图覆盖配置
 
-/langsmith/langsmith-platform-openapi.json 发布 /datasets/{dataset_id}/experiment-view-overrides
+/langsmith/langsmith-platform-openapi.json 发布 /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides
 为具有列显示设置的数据集创建新的实验视图覆盖配置。
 该端点允许您通过配置来自定义实验结果的显示方式
 特定于列的覆盖，包括颜色、精度和可见性。

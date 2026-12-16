@@ -121,6 +121,30 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    subagents=[{
+        "name": "reviewer",
+        "description": "Reviews code for security issues, citing lines and severity",
+        "system_prompt": "You are a security-focused code reviewer. Report issues with line numbers and severity.",
+    }],
+    middleware=[CodeInterpreterMiddleware()],
+)
+```
+
 For install steps and interpreter setup, see [Interpreters](/oss/python/deepagents/interpreters#quickstart).
 
 For specialized work, configure custom [subagents](/oss/python/deepagents/subagents) with their own names, descriptions, and system prompts. The subagents' names and descriptions serve as information for the agent to evaluate which role to reach for.
@@ -395,6 +419,42 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[
+>         {
+>             "name": "bug-fixer",
+>             "description": "Investigates bug reports and provides reproduction steps",
+>             "system_prompt": "You are a bug triage specialist. Investigate each bug report and provide clear reproduction steps.",
+>         },
+>         {
+>             "name": "feature-analyst",
+>             "description": "Evaluates feature requests for feasibility and effort",
+>             "system_prompt": "You are a product analyst. Evaluate each feature request for technical feasibility, estimated effort, and potential impact.",
+>         },
+>         {
+>             "name": "support-agent",
+>             "description": "Answers user questions based on documentation",
+>             "system_prompt": "You are a support specialist. Answer user questions clearly based on the available documentation.",
+>         },
+>     ],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **What the agent writes**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -533,6 +593,30 @@ Discovering files from interpreter code requires [programmatic tool calling (PTC
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     subagents=[{
+>         "name": "reviewer",
+>         "description": "Reviews code for security issues, citing lines and severity",
+>         "system_prompt": "You are a security-focused code reviewer. Read the file carefully and report any authentication or authorization issues with line numbers and severity.",
+>     }],
+>     middleware=[CodeInterpreterMiddleware(ptc=["glob"])],
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     subagents=[{
 >         "name": "reviewer",
 >         "description": "Reviews code for security issues, citing lines and severity",
@@ -742,6 +826,37 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[
+>         {
+>             "name": "reviewer",
+>             "description": "Finds potential security vulnerabilities in code",
+>             "system_prompt": "You are a security auditor. Find potential vulnerabilities and report each with file, line, and description.",
+>         },
+>         {
+>             "name": "verifier",
+>             "description": "Independently verifies whether a reported vulnerability is real",
+>             "system_prompt": "You are a security verification specialist. Given a reported vulnerability, independently verify whether it is exploitable. Be skeptical. Only confirm real issues.",
+>         },
+>     ],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **What the agent writes**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -884,6 +999,30 @@ graph LR
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     subagents=[{
+>         "name": "architect",
+>         "description": "Proposes a database schema design with tradeoff analysis",
+>         "system_prompt": "You are a database architect. Propose a schema design for the given requirements. Include tradeoffs, migration considerations, and a clear rationale.",
+>     }],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     subagents=[{
 >         "name": "architect",
 >         "description": "Proposes a database schema design with tradeoff analysis",
@@ -1087,6 +1226,37 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[
+>         {
+>             "name": "writer",
+>             "description": "Rewrites a function with a focus on readability and clarity",
+>             "system_prompt": "You are an expert programmer focused on clean code. Rewrite the given function to maximize readability. Explain your choices.",
+>         },
+>         {
+>             "name": "judge",
+>             "description": "Compares two code implementations and picks the more readable one",
+>             "system_prompt": "You are a code quality judge. Compare two implementations and pick the more readable one. Justify your choice with specific criteria.",
+>         },
+>     ],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **What the agent writes**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1235,6 +1405,30 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[{
+>         "name": "analyzer",
+>         "description": "Analyzes code for unused exports, functions, and dead code paths",
+>         "system_prompt": "You are a code analyst specializing in dead code detection. Find unused exports, unreachable functions, and orphaned modules. Report each with file path and evidence.",
+>     }],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **What the agent writes**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1335,6 +1529,26 @@ from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    subagents=[{"name": "reviewer", "description": "Reviews code", "system_prompt": "Review code."}],
+    middleware=[CodeInterpreterMiddleware(subagents=False)],
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     subagents=[{"name": "reviewer", "description": "Reviews code", "system_prompt": "Review code."}],
     middleware=[CodeInterpreterMiddleware(subagents=False)],
 )

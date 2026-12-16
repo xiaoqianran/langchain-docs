@@ -95,7 +95,10 @@ Use the fetch_url tool to read the selected documentation URLs, then answer the 
 
 **4.创建代理时通过技能路径**
 
-创建代理时，在 `skills` 参数中传递顶级技能目录的路径：
+创建代理时，在 `skills` 参数中传递技能源路径。每个路径可以是：
+
+* 技能目录（例如`/skills/`），其中每个子目录包含一个`SKILL.md`
+* 单个技能目录（例如`/skills/langgraph-docs/`），其中该目录本身包含`SKILL.md`
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, FilesystemBackend } from "deepagents";
@@ -107,9 +110,7 @@ const agent = await createDeepAgent({
   backend,
   skills: ["/skills/"],
 });
-```
-
-此示例使用 `FilesystemBackend` 从磁盘加载技能。有关其他存储选项，包括从远程源加载技能，请参阅[Backends and remote skill loading](#backends-and-remote-skill-loading)。每个源路径可以指向包含技能目录的目录，或者直接指向带有`SKILL.md`的技能目录。
+```此示例使用 `FilesystemBackend` 从磁盘加载技能。有关其他存储选项，包括从远程源加载技能，请参阅[Backends and remote skill loading](#backends-and-remote-skill-loading)。
 
 **技能** `list[str]`
 
@@ -129,7 +130,7 @@ const agent = await createDeepAgent({
 >
 > 当多个技能来源包含同名技能时，`skills` 数组中后面列出的来源中的技能优先（最后一个获胜）。这使您可以对来自不同来源的技能进行分层，例如被特定于项目的版本覆盖的基本技能。
 
-**5.调用代理**使用`invoke()`向代理发送任务。启动时，代理将每个技能的 [⟦T72⟧](#frontmatter-fields) 和 [⟦T73⟧](#frontmatter-fields) 从 [frontmatter](#frontmatter-fields) 加载到系统提示符中。当您的任务与技能的描述相匹配时，代理会读取该技能的 `SKILL.md` 并遵循其说明。
+**5.调用代理**使用`invoke()`向代理发送任务。启动时，代理将每个技能的 [⟦T77⟧](#frontmatter-fields) 和 [⟦T78⟧](#frontmatter-fields) 从 [frontmatter](#frontmatter-fields) 加载到系统提示符中。当您的任务与技能的描述相匹配时，代理会读取该技能的 `SKILL.md` 并遵循其说明。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const result = await agent.invoke(
@@ -138,7 +139,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/2144b534-cb85-4109-aa1e-52358bdfb095/r)
+> [卡][View example trace](https://smith.langchain.com/public/670e39b8-bd6a-4b01-ab02-a0c2f4a19b00/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -152,9 +153,9 @@ const result = await agent.invoke(
 
 技能负载分为三个级别。每个级别仅在任务需要时添加更多细节：|水平|加载什么 |当 |
 | - | - | - |
-| **1.元数据** | `SKILL.md` [frontmatter](#frontmatter-fields) | [⟦T76⟧](#frontmatter-fields) 和 [⟦T77⟧](#frontmatter-fields) |代理启动，针对每个配置的技能 |
-| **2.说明** | `SKILL.md`全身|当技能被调用时 |
-| **3.资源** | [Supporting files](#add-supporting-resources) 下`scripts/`、`references/` 和 `assets/` |调用后根据需要，当指令引用它们时 |
+| **1.元数据** | `SKILL.md` [frontmatter](#frontmatter-fields) | [⟦T81⟧](#frontmatter-fields) 和 [⟦T82⟧](#frontmatter-fields) |代理启动，针对每个配置的技能 |
+| **2.说明** | `SKILL.md`全身|当技能被调用时|
+| **3.资源** | [Supporting files](#add-supporting-resources) 位于 `scripts/`、`references/` 和 `assets/` |调用后根据需要，当指令引用它们时 |
 
 下图显示了给定时刻代理上下文中出现的内容。启动时，每个技能的 1 级元数据都在系统提示中。当调用技能时，2 级指令会加入上下文。 3 级文件保留在后端，直到代理在调用后读取它们。
 
@@ -164,7 +165,7 @@ const result = await agent.invoke(
 
 ![How skills load in layers from metadata to instructions to resources](https://mintcdn.com/langchain-5e9cc07a/-Q4wgirblfw7Ioet/oss/images/deepagents/skills-progressive-disclosure.svg?fit=max\&auto=format\&n=-Q4wgirblfw7Ioet\&q=85\&s=ba55587d858f5588bea425dc503e3246)
 
-在Deep Agents中，[⟦T83⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware)（当你通过`skills`时，[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack)的一部分）处理前两个级别，第三个级别由LLM处理：1. **发现**（级别1）：在代理启动时，中间件扫描配置的技能路径，解析每个`SKILL.md`[frontmatter](#frontmatter-fields)，并将[⟦T86⟧](#frontmatter-fields)和[⟦T87⟧](#frontmatter-fields)字段注入系统提示符中。
+在Deep Agents中，[⟦T88⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware)（当你通过`skills`时，[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack)的一部分）处理前两个级别，第三个级别由LLM处理：1. **发现**（级别1）：在代理启动时，中间件扫描配置的技能路径，解析每个`SKILL.md`[frontmatter](#frontmatter-fields)，并将[⟦T91⟧](#frontmatter-fields)和[⟦T92⟧](#frontmatter-fields)字段注入系统提示符中。
 2. **读取**（2级）：当代理调用技能时，它会通过`read_file`读取完整的`SKILL.md`内容。
 3. **执行**（级别 3）：调用后，代理遵循技能的指示，仅根据指示要求读取支持文件（脚本、参考、资产）。
 
@@ -185,9 +186,9 @@ const result = await agent.invoke(
 
 ## 写出有效的技巧
 
-[Agent Skills specification](https://agentskills.io/specification) 包括有关可靠发现和激活的结构化技能的指导。以下建议建立在该基础上，并提供 Deep Agents 的实用模式。**保持[frontmatter](#frontmatter-fields)简洁**和`SKILL.md`正文保持在5,000个令牌以下。每个技能的前文都会在[discovery](#how-skills-work)处添加到系统提示中，而全文只有在激活时才会被读取。保持两个层都较小意味着您可以加载许多技能，而不会拥挤上下文窗口。
+[Agent Skills specification](https://agentskills.io/specification) 包括有关可靠发现和激活的结构化技能的指导。以下建议建立在该基础上，并提供了适用于 Deep Agents 的实用模式。**保持 [frontmatter](#frontmatter-fields) 简洁**，并将 `SKILL.md` 正文保持在 5,000 个令牌以下。每个技能的前文都会在[discovery](#how-skills-work)处添加到系统提示中，而全文只有在激活时才会被读取。保持两个层都较小意味着您可以加载许多技能，而不会拥挤上下文窗口。
 
-**编写具体描述。** 在 [discovery](#how-skills-work) 期间，[⟦T91⟧](#frontmatter-fields) 字段是代理看到的每个技能的唯一信息。良好的描述可以告诉代理该技能的作用以及何时激活它，并使用代理可以匹配的特定关键字：
+**编写具体描述。** 在 [discovery](#how-skills-work) 期间，[⟦T96⟧](#frontmatter-fields) 字段是代理看到的每个技能的唯一信息。良好的描述可以告诉代理该技能的作用以及何时激活它，并使用代理可以匹配的特定关键字：
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Good: specific about what and when
@@ -216,7 +217,7 @@ description: Helps with PDFs.
 
 **错误代码.md**代理仅在指令需要时才加载参考文件，从而保持渐进公开的每一层的大小适当。将文件引用保持在距`SKILL.md`深一层的位置，并避免深度嵌套的引用链，这会迫使代理通过多次读取来获取所需的信息。
 
-**代理的结构说明。** 将您的 `SKILL.md` 正文写为代理可以遵循的明确说明：
+**代理的结构说明。** 将您的 `SKILL.md` 正文写为代理可以遵循的清晰说明：
 
 * **多步骤工作流程的分步程序**
 * **选择方法的决策标准**
@@ -228,7 +229,7 @@ description: Helps with PDFs.
 * 将相关能力整合为一项技能，其中每个子任务都有相应的部分
 * 使用参考文件保持主要`SKILL.md`简洁，同时涵盖多个子任务> [!提示]
 >
-> 使用 [⟦T97⟧ validation tool](https://github.com/agentskills/agentskills/tree/main/skills-ref) 检查您的 `SKILL.md` [frontmatter](#frontmatter-fields) 是否遵循代理技能规范命名和格式约定。
+> 使用 [⟦T102⟧ validation tool](https://github.com/agentskills/agentskills/tree/main/skills-ref) 检查您的 `SKILL.md` [frontmatter](#frontmatter-fields) 是否遵循代理技能规范命名和格式约定。
 
 ## 添加支持资源
 
@@ -277,7 +278,7 @@ scripts/extract.py
 
 ## 将工具添加到技能中
 
-技能可以自带工具。代理只有在读取技能后才能看到它们，因此它们的模式不会出现在提示中，直到任务需要它们为止。技能工具是 Deep Agents 的功能，而不是 [Agent Skills specification](https://agentskills.io/specification) 的一部分。 Deep Agents 从规范的自由格式`metadata` 字段中读取工具名称。它们与规范的 `allowed-tools` 字段无关，该字段预先批准工具而不是添加它们。
+技能可以自带工具。代理只有在读取技能后才能看到它们，因此它们的模式不会出现在提示中，直到任务需要它们为止。技能工具是Deep Agents功能，而不是[Agent Skills specification](https://agentskills.io/specification)的一部分。 Deep Agents 从规范的自由格式`metadata` 字段中读取工具名称。它们与规范的 `allowed-tools` 字段无关，该字段预先批准工具而不是添加它们。
 
 > [!注意]
 >
@@ -339,7 +340,7 @@ const agent = createDeepAgent({
 技能工具遵循以下规则：
 
 * 技能工具是有门控的。在代理读取技能的 `SKILL.md` 之前，即使模型猜测其名称和参数，对技能的调用也会作为未知工具而失败。
-* 当[summarization](/oss/javascript/deepagents/context-engineering#summarization)删除从对话中读取的内容时，该工具将不可用，直到代理再次读取该技能。
+* 当[summarization](/oss/javascript/deepagents/context-engineering#summarization)删除从对话中读取的内容时，该工具将不可用，直到客服人员再次读取该技能。
 * [Pinning a skill](#pin-skills) 使其工具可用，就像阅读其 `SKILL.md` 一样。它们将保持可用状态，直到摘要删除固定技能的消息为止。> [!注意]
 >
 > 在对话中接受新工具的模型上，Deep Agents在读取后添加了技能工具，这使提示缓存保持有效。在其他模型上，它会将该工具添加到请求的 `tools` 中，这会使缓存失效。请参阅 [Anthropic](/oss/javascript/integrations/chat/anthropic#change-tools-mid-conversation) 和 [OpenAI](/oss/javascript/integrations/chat/openai#add-tools-mid-conversation) 集成页面。
@@ -451,7 +452,7 @@ const result = await agent.invoke(
   },
   { context: { userId: "user-123" } },
 );
-```> [卡][View example trace](https://smith.langchain.com/public/3e72a7c9-d3be-4537-a210-3b4d5ec80ffb/r)
+```> [卡][View example trace](https://smith.langchain.com/public/c1dd7857-3675-4aa9-8476-84e80d7567ec/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -463,7 +464,7 @@ const result = await agent.invoke(
 
 ### 保持工具可搜索
 
-技能工具，即你传递给`createSkillsMiddleware`的那些，只能通过他们的技能来获得。对于[⟦T138⟧](https://reference.langchain.com/javascript/langchain/index/providerToolSearchMiddleware)，模型通过搜索找到标记为`extras: { defer_loading: true }`的[deferred tools](/oss/javascript/langchain/middleware/built-in#provider-tool-search)。要使工具可以通过搜索或阅读技能来访问，请将其传递给代理的 `tools` 并推迟它。阅读该技能后无需搜索即可显示它：
+技能工具，即你传递给`createSkillsMiddleware`的那些，只能通过他们的技能来获得。对于[⟦T143⟧](https://reference.langchain.com/javascript/langchain/index/providerToolSearchMiddleware)，模型通过搜索找到标记为`extras: { defer_loading: true }`的[deferred tools](/oss/javascript/langchain/middleware/built-in#provider-tool-search)。要使工具可以通过搜索或阅读技能来访问，请将其传递给代理的 `tools` 并推迟它。阅读该技能后无需搜索即可显示它：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { providerToolSearchMiddleware, tool } from "langchain";
@@ -492,11 +493,11 @@ const agent = createDeepAgent({
 
 代理如何到达工具取决于您将其传递到的位置：
 
-|将工具传递给 |特工读取技能前|特工读取技能后|
+|将工具传递给 |特工读取技能前|特工读取技能后 |
 | - | - | - |
 | `createSkillsMiddleware({ tools })` |隐藏，调用失败|可见|
 |代理的`tools`，延期|可通过提供商工具搜索获得 |无需搜索即可看到 |
-|代理的`tools` |可见，所以`include_tools`没有效果 |可见|当技能列出代理已经拥有的工具时，包括`edit_file`、Deep Agents等内置工具，使用代理的工具，而不是传递给`createSkillsMiddleware`的同名工具。
+|代理的`tools` |可见，所以`include_tools`没有效果 |可见|当技能列出代理已经拥有的工具时，包括内置工具（例如`edit_file`、Deep Agents）使用代理的工具，而不是传递给`createSkillsMiddleware`的同名工具。
 
 ## 后端和远程技能加载
 
@@ -550,7 +551,7 @@ Deep Agents支持不同的后端，具体取决于您想要如何存储和管理
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/aa8d270b-82e6-4da6-8823-d963015b2ddd/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/857b4962-20ca-49e7-b3e5-5aa4125cec88/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -596,7 +597,7 @@ Deep Agents支持不同的后端，具体取决于您想要如何存储和管理
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/37e1c3ec-4fb6-481d-a758-253b6d44fc8f/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/b6031a3c-e794-483b-a87d-547fc0093879/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -641,7 +642,7 @@ Deep Agents支持不同的后端，具体取决于您想要如何存储和管理
 > );
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/3d6cdf6b-cbce-4862-84f9-6c89a8b18960/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/8de146e6-9119-4b68-a396-6ee20d3786ce/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -682,7 +683,7 @@ function createAgentForUser(userRole: string) {
 >
 > 对于Deep Agents代码存储约定，请参阅[App data](/oss/deepagents/code/configuration#data-locations)。
 >
->> [accordion] 模拟Deep Agents SDK中代码源码顺序
+>> [手风琴] 模拟Deep Agents SDK中代码源码顺序
 >>
 >> 为了匹配 SDK 代码中的 Deep Agents 代码分层，请按照从低到高的优先级顺序显式传递所有所需的源：
 >>
@@ -695,7 +696,7 @@ function createAgentForUser(userRole: string) {
 > > ]
 > > ```
 >>
->> 然后在创建代理时将有序列表作为 `skills` 传递。
+> > 然后在创建代理时将有序列表作为 `skills` 传递。
 
 ### 隔离技能库
 
@@ -727,10 +728,10 @@ const agent = await createDeepAgent({
 
 要填充共享库，请从应用程序代码或管理工作流程中为商店播种：
 
-* 按组织 ID 命名空间，以获取工作区范围的技能。当代理应该使用库但不修改它时，将其与 [read-only skills](#read-only-skills) 配对。
+* 按组织 ID 命名空间，以获取工作区范围的技能。当代理应该使用库但不修改它时，将此与 [read-only skills](#read-only-skills) 配对。
 * 当每个用户需要独立的库时，按用户ID命名空间，如上例。
 
-使用 `/company-policies/SKILL.md` 等键和包含 `content` 和 `encoding` 字段的值为商店播种。在从存储中读取记录之前，`/skills/` 路由前缀将被删除。
+使用 `/company-policies/SKILL.md` 等键和包含 `content` 和 `encoding` 字段的值为商店播种。从存储读取记录之前，`/skills/` 路由前缀将被删除。
 
 您还可以组合共享库和个人库：将 `/skills/approved/` 路由到组织范围的 `StoreBackend`，将 `/skills/editable/` 路由到用户范围的后端，并在 `skills` 中传递两个路径。参见[Writable skills](#writable-skills)。
 
@@ -777,7 +778,7 @@ const result = await agent.invoke(
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 await agent.updateState(config, { skillsMetadata: null });
-```使用`null`，而不是空列表。空列表意味着源已加载且没有技能，因此代理在线程的其余部分看不到任何技能。
+```使用`null`，而不是空列表。空列表意味着源已加载且不包含任何技能，因此代理在线程的其余部分看不到任何技能。
 
 > [!注意]
 >
@@ -802,7 +803,7 @@ const reloadEditedSkills = createMiddleware({
 
 ## 引脚技巧
 
-仅当代理确定技能与任务匹配时才会读取该技能。当用户在您的应用中命名一项技能时，例如通过键入 `/langgraph-docs` 或从菜单中选择它，请固定该技能。然后Deep Agents将技能的指令添加到对话中，因此代理不必选择它。
+仅当代理确定技能与任务匹配时才会读取该技能。当用户在您的应用中命名一项技能时，例如通过键入 `/langgraph-docs` 或从菜单中选择它，请固定该技能。 Deep Agents 然后将技能的指令添加到对话中，因此代理不必选择它。
 
 > [!注意]
 >
@@ -831,7 +832,7 @@ const result = await agent.invoke(
 </skill>
 ```
 
-每条消息都携带 [notification metadata](/oss/javascript/langchain/messages#notifications) 以及源 `"pinned_skill"`，`getNotificationMetadata` 返回。该消息还将技能的 `name`、`path` 和 `description` 放入 `additional_kwargs.skill`。前端可以使用这些字段将固定技能显示为标签而不是其全文。
+每条消息都携带 [notification metadata](/oss/javascript/langchain/messages#notifications) 和源 `"pinned_skill"`，`getNotificationMetadata` 返回。该消息还将技能的 `name`、`path` 和 `description` 放入 `additional_kwargs.skill`。前端可以使用这些字段将固定技能显示为标签而不是其全文。
 
 固定技能遵循以下规则：
 
@@ -856,7 +857,7 @@ const result = await agent.invoke(
 );
 ```
 
-该模式与位于消息开头或空格后的 `/` 后跟技能名称相匹配。它不会根据您的技能检查名称，因为中间件会跳过未知名称。要支持其他语法，例如 `$skill-name`，请更改模式。
+该模式与 `/` 匹配，后跟技能名称，位于消息开头或空格之后。它不会根据您的技能检查名称，因为中间件会跳过未知名称。要支持其他语法，例如 `$skill-name`，请更改模式。
 
 ## 下级代理的技能
 
@@ -887,7 +888,7 @@ const agent = await createDeepAgent({
 
 有关子代理配置和技能继承的更多信息，请参阅[Subagents](/oss/javascript/deepagents/subagents)。
 
-## 技能权限技能可用性控制客服人员可以查看哪些技能文件。技能权限控制代理是否可以读取这些文件、写入这些文件，或者在写入之前暂停以供人工批准。对于基于路径的读写规则使用[filesystem permissions](/oss/javascript/deepagents/permissions)，当写入需要批准时使用[⟦T194⟧](/oss/javascript/deepagents/human-in-the-loop)或带有`mode="interrupt"`的权限规则。
+## 技能权限技能可用性控制客服人员可以查看哪些技能文件。技能权限控制代理是否可以读取这些文件、写入这些文件，或者在写入之前暂停以供人工批准。对于基于路径的读写规则使用[filesystem permissions](/oss/javascript/deepagents/permissions)，当写入需要批准时使用[⟦T199⟧](/oss/javascript/deepagents/human-in-the-loop)或带有`mode="interrupt"`的权限规则。
 
 ### 只读技能
 
@@ -1103,11 +1104,50 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { InMemoryStore } from "@langchain/langgraph";
+import {
+  createDeepAgent,
+  CompositeBackend,
+  StateBackend,
+  StoreBackend,
+} from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Agent Server
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  backend: new CompositeBackend(new StateBackend(), {
+    "/skills/": new StoreBackend({
+      namespace: (rt) => ["curated-skills", rt.context.orgId],
+    }),
+  }),
+  skills: ["/skills/"],
+  permissions: [
+    {
+      operations: ["write"],
+      paths: ["/skills/**"],
+      mode: "deny",
+    },
+  ],
+  store,
+});
+```
+
 将此用于企业知识库、批准的工具说明或集中管理的技能包，其中代理应使用内容但不应重写事实来源。
 
 ### 写作技巧
 
-默认情况下，如果后端允许并且没有权限规则阻止路径，代理可以写入技能文件。让特工在保护其他人的同时创造或完善一些技能：1. 将可写路径路由到可以保留代理编辑的后端。
+默认情况下，如果后端允许并且没有权限规则阻止路径，代理可以写入技能文件。让特工创造或完善一些技能，同时保护其他人：1. 将可写路径路由到可以保留代理编辑的后端。
 2. 通过`skills`中的这些路径。
 3. 为任何应保持只读的路径添加 `deny` 规则。如果路径重叠 ([rule ordering](/oss/javascript/deepagents/permissions#rule-ordering))，则将更具体的规则放在更广泛的拒绝规则之前。
 
@@ -1151,7 +1191,7 @@ const agent = await createDeepAgent({
 
 ### 写批准
 
-如果客服人员可以写入技能文件，但您希望首先有人参与循环，请使用 [⟦T202⟧](/oss/javascript/deepagents/human-in-the-loop) 或带有 `mode="interrupt"` 的权限规则。两者都在 `write_file` 或 `edit_file` 运行之前暂停并使用相同的恢复流程。
+如果代理可以写入技能文件，但您希望首先有人参与循环，请使用 [⟦T207⟧](/oss/javascript/deepagents/human-in-the-loop) 或带有 `mode="interrupt"` 的权限规则。两者都在 `write_file` 或 `edit_file` 运行之前暂停并使用相同的恢复流程。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { MemorySaver } from "@langchain/langgraph";
@@ -1177,7 +1217,7 @@ const agent = await createDeepAgent({
 
 技能通过[sandbox scripts](#sandbox-scripts)执行代码：代理在需要安装依赖项、运行测试、调用 CLI 或使用操作系统文件系统时运行捆绑的脚本。
 
-### 沙箱脚本
+### 沙盒脚本
 
 技能可以包含脚本以及 `SKILL.md` 文件。参考`SKILL.md`中的脚本，以便代理知道它们存在以及何时运行它们：
 
@@ -1208,7 +1248,7 @@ Search arXiv for papers matching the user's query.
 3. If the user asks for more detail on a specific paper, fetch the full abstract.
 ```
 
-代理可以从任何后端“读取”脚本，但要“执行”它们，代理需要访问 shell，而只有 [sandbox backends](/oss/javascript/deepagents/sandboxes) 提供。[Sandbox backends](/oss/javascript/deepagents/sandboxes) 在隔离的容器中运行。存储在沙箱外部的技能文件在沙箱内部不可用，这意味着代理无法执行技能脚本或访问技能资源，除非先将它们转移进来。使用[custom middleware](/oss/javascript/langchain/middleware/custom)来处理此传输：
+代理可以从任何后端*读取*脚本，但要*执行*它们，代理需要访问 shell，而只有 [sandbox backends](/oss/javascript/deepagents/sandboxes) 提供。[Sandbox backends](/oss/javascript/deepagents/sandboxes) 在隔离的容器中运行。存储在沙箱外部的技能文件在沙箱内部不可用，这意味着代理无法执行技能脚本或访问技能资源，除非先将它们转移进来。使用[custom middleware](/oss/javascript/langchain/middleware/custom)来处理此传输：
 
 * **`before_agent`**：从后端读取技能文件并将其上传到沙箱中，以便代理可以从头开始执行脚本。
 * **`after_agent`**：从沙箱下载任何更新或新创建的技能文件并将它们写回后端，以便更改在运行中持续存在。
@@ -2179,7 +2219,154 @@ main().catch((err) => {
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/64017c55-a795-4794-967f-81f121028962/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { readFile, readdir } from "node:fs/promises";
+import { join, posix, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { createMiddleware } from "langchain";
+import {
+  CompositeBackend,
+  createDeepAgent,
+  type FileData,
+  LangSmithSandbox,
+  StoreBackend,
+} from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+import { SandboxClient } from "langsmith/sandbox";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+/** Identical skill bundles for every user: one shared store namespace. */
+const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
+
+function createFileData(content: string): FileData {
+  const now = new Date().toISOString();
+  return {
+    content: content.split("\n"),
+    created_at: now,
+    modified_at: now,
+  };
+}
+
+function normalizeSkillsStoreKey(key: string): string {
+  const k = String(key);
+  if (k.includes("..") || /[*?]/.test(k)) {
+    throw new Error(`Invalid key: ${key}`);
+  }
+  return k.startsWith("/") ? k : `/${k}`;
+}
+
+async function walkFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files: string[] = [];
+  for (const entry of entries) {
+    const fullPath = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await walkFiles(fullPath)));
+    } else if (entry.isFile()) {
+      files.push(fullPath);
+    }
+  }
+  return files.sort((a, b) => a.localeCompare(b));
+}
+
+/** Load canonical skill files from disk into the shared store namespace (run once at deploy).
+ *  You can retrieve skills from any source (local filesystem, remote URL, etc.).
+ */
+async function seedSkillStore(store: InMemoryStore) {
+  const moduleDir = resolve(fileURLToPath(new URL(".", import.meta.url)));
+  const skillsDir = resolve(moduleDir, "skills");
+  const filePaths = await walkFiles(skillsDir);
+  for (const filePath of filePaths) {
+    const rel = relative(skillsDir, filePath);
+    // StoreBackend keys are paths *relative to the routed backend root*.
+    // CompositeBackend strips the route prefix (`/skills/`) before delegating,
+    // so store keys should look like "/<skillname>/SKILL.md".
+    const key = `/${posix.normalize(rel.split("\\").join("/"))}`;
+    const content = await readFile(filePath, "utf8");
+    await store.put([...SKILLS_SHARED_NAMESPACE], key, createFileData(content));
+  }
+}
+
+/** Copy shared skill files from the store into the sandbox before each agent run. */
+// Call the sandbox directly. CompositeBackend routes /skills/ to StoreBackend,
+// so uploadFiles on the composite would write back to the store instead of
+// seeding the container for script execution.
+function createSkillSandboxSyncMiddleware(sandbox: LangSmithSandbox) {
+  return createMiddleware({
+    name: "SkillSandboxSyncMiddleware",
+    beforeAgent: async (state, runtime) => {
+      const store = (runtime as any).store;
+      if (!store) {
+        throw new Error(
+          "Store is required for syncing skills into the sandbox. " +
+            "Pass `store` to createDeepAgent and ensure your runtime provides it.",
+        );
+      }
+
+      const encoder = new TextEncoder();
+      const files: Array<[string, Uint8Array]> = [];
+
+      for (const item of await store.search([...SKILLS_SHARED_NAMESPACE])) {
+        const normalized = normalizeSkillsStoreKey(String(item.key));
+        const data = item.value as FileData;
+        files.push([
+          `/skills${normalized}`,
+          encoder.encode(data.content.join("\n")),
+        ]);
+      }
+
+      if (files.length > 0) await sandbox.uploadFiles(files);
+
+      return state;
+    },
+  });
+}
+
+async function main() {
+  const store = new InMemoryStore();
+  await seedSkillStore(store);
+
+  const client = new SandboxClient();
+  const lsSandbox = await client.createSandbox();
+
+  const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
+
+  try {
+    const agent = await createDeepAgent({
+      model: gatewayModel,
+      backend,
+      skills: ["/skills/"],
+      store,
+      middleware: [createSkillSandboxSyncMiddleware(sandboxBackend)],
+    });
+
+  } finally {
+    await client.deleteSandbox(lsSandbox.name);
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/134f906e-6c5a-49bf-8790-9814b3abb065/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -2193,7 +2380,7 @@ main().catch((err) => {
 
 **问题**：代理在没有读取技能的`SKILL.md`的情况下处理任务。
 
-**解决方案**：1. **让描述更具体。** 代理在[discovery](#how-skills-work)单独从[⟦T214⟧](#frontmatter-fields)字段中选择技能。包括该技能的用途、何时使用它以及代理可以匹配的关键字：
+**解决方案**：1. **让描述更具体。** 代理在[discovery](#how-skills-work)单独从[⟦T219⟧](#frontmatter-fields)字段中选择技能。包括该技能的用途、何时使用它以及代理可以匹配的关键字：
 
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    # Good
@@ -2213,13 +2400,13 @@ main().catch((err) => {
 
 ### 启动时缺少的技能
 
-**问题**：代理未在其系统提示中列出技能，或 `SKILL.md` 上的 `read_file` 失败。
+**问题**：代理未在其系统提示中列出技能，或者 `SKILL.md` 上的 `read_file` 失败。
 
 **解决方案**：
 
-1. **检查技能路径。** 路径必须使用正斜杠且相对于后端根目录。对于`FilesystemBackend`，路径是相对于`root_dir`的。通过`StateBackend`，使用`create_file_data()`传递`invoke(files={...})`中的技能文件。
+1. **检查技能路径。** 路径必须使用正斜杠且相对于后端根目录。对于`FilesystemBackend`，路径是相对于`root_dir`的。使用`StateBackend`，使用`create_file_data()`传递`invoke(files={...})`中的技能文件。
 
-2. **验证`SKILL.md` [frontmatter](#frontmatter-fields)。** [⟦T225⟧](#frontmatter-fields) 必须与父目录名称匹配并遵循[Agent Skills specification](https://agentskills.io/specification)。使用[⟦T226⟧ validation tool](https://github.com/agentskills/agentskills/tree/main/skills-ref)检查格式。3. **检查文件大小。** Deep Agents 在发现过程中跳过超过 10 MB 的 `SKILL.md` 文件。
+2. **验证`SKILL.md` [frontmatter](#frontmatter-fields)。** [⟦T230⟧](#frontmatter-fields) 必须与父目录名称匹配并遵循[Agent Skills specification](https://agentskills.io/specification)。使用[⟦T231⟧ validation tool](https://github.com/agentskills/agentskills/tree/main/skills-ref)检查格式。3. **检查文件大小。** Deep Agents 在发现过程中跳过超过 10 MB 的 `SKILL.md` 文件。
 
 4. **分层查看来源。** 当多个来源中出现相同的技能名称时，[last source wins](#usage)。较晚的路径中的旧技能或空技能可能会覆盖您期望的技能。
 
@@ -2235,11 +2422,11 @@ main().catch((err) => {
 
 **解决方案**：
 
-1. **来自`SKILL.md`的参考文件。** 代理不会自动发现支持文件。说明每个文件包含的内容以及何时使用它。从技能根使用[relative paths](#reference-files-from-skill-md)。
+1. **来自`SKILL.md`的参考文件。**代理不会自动发现支持文件。说明每个文件包含的内容以及何时使用它。从技能根使用[relative paths](#reference-files-from-skill-md)。
 
 2. **将路径保留在技能目录内。** 文件路径根据后端进行解析。确认支持文件存在于您的说明引用的路径中。
 
-3. **Sync skills into sandboxes.** If you use [sandbox backends](/oss/javascript/deepagents/sandboxes), skill files outside the container are not available until you copy them in. See [Sandbox scripts](#sandbox-scripts) and [syncing skills and memories with custom middleware](/oss/javascript/deepagents/going-to-production#example-syncing-skills-and-memories-with-custom-middleware).
+3. **将技能同步到沙箱中。** 如果您使用[sandbox backends](/oss/javascript/deepagents/sandboxes)，容器外部的技能文件将无法使用，直到您将其复制进去。参见[Sandbox scripts](#sandbox-scripts)和[syncing skills and memories with custom middleware](/oss/javascript/deepagents/going-to-production#example-syncing-skills-and-memories-with-custom-middleware)。
 
 ### 技能工具不可用**问题**：代理无法调用`include_tools`中列出的技能工具。
 
@@ -2275,11 +2462,11 @@ main().catch((err) => {
 | **分层** |用户，然后项目（最后获胜）|用户，然后项目（合并）|在代理创建时定义 |
 | **何时使用** |指令是特定于任务的并且可能很大 |上下文始终相关（项目惯例、偏好）|代理需要编程操作，或者无权访问文件系统 |
 
-这些是指导方针，而不是硬性界限。在实践中，技能和记忆力是有一定范围的。代理可以在工作时更新自己的技能，随着时间的推移捕捉新的程序并完善指令。 In this way, skills can function as a form of progressive-disclosure memory: context the agent builds up and retrieves on demand rather than loading on every prompt.
+这些是指导方针，而不是硬性界限。在实践中，技能和记忆是有一定范围的。代理可以在工作时更新自己的技能，随着时间的推移捕捉新的程序并完善指令。通过这种方式，技能可以作为渐进式公开记忆的一种形式发挥作用：代理根据需要构建和检索上下文，而不是在每个提示上加载。
 
 ### Frontmatter 字段
 
-[Agent Skills specification](https://agentskills.io/specification) 定义了以下 frontmatter 字段：|领域 |必填 |描述 |
+[Agent Skills specification](https://agentskills.io/specification) 定义了以下 frontmatter 字段：|领域 |必填|描述 |
 | - | - | - |
 | `name` |是的 |带连字符的小写字母数字，1-64 个字符。必须与父目录名称匹配。 |
 | `description` |是的 |该技能的作用是什么以及何时使用它。最多 1,024 个字符。 |

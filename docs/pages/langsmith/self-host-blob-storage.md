@@ -312,17 +312,21 @@ For example, if you have workspaces configured with 90-day and 180-day extended 
 >
 > ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > rule {
->   id      = "ttl-90d"
->   prefix  = "ttl_90d/"
->   enabled = true
+>   id     = "ttl-90d"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_90d/"
+>   }
 >   expiration {
 >     days = 90
 >   }
 > }
 > rule {
->   id      = "ttl-180d"
->   prefix  = "ttl_180d/"
->   enabled = true
+>   id     = "ttl-180d"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_180d/"
+>   }
 >   expiration {
 >     days = 180
 >   }
@@ -413,17 +417,21 @@ If you have customized the TTLs in your LangSmith configuration, you will need t
 >
 > ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > rule {
->   id      = "short-term-ttl"
->   prefix  = "ttl_s/"
->   enabled = true
+>   id     = "short-term-ttl"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_s/"
+>   }
 >   expiration {
 >     days = 14
 >   }
 > }
 > rule {
->   id      = "long-term-ttl"
->   prefix  = "ttl_l/"
->   enabled = true
+>   id     = "long-term-ttl"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_l/"
+>   }
 >   expiration {
 >     days = 400
 >   }

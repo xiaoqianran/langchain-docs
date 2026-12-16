@@ -16,7 +16,7 @@
 
 > [!提示]
 >
-> 背景工程新手？请参阅 [conceptual overview](/oss/javascript/concepts/context) 了解不同类型的上下文以及何时使用它们。
+> 背景工程新手？请参阅[conceptual overview](/oss/javascript/concepts/context)了解不同类型的上下文以及何时使用它们。
 
 ## 上下文类型|上下文类型 |你控制什么 |范围 |
 | - | - | - |
@@ -118,6 +118,25 @@ const agent = await createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: `You are a research assistant specializing in scientific literature.
+  Always cite sources. Use subagents for parallel research on different topics.`,
+});
+```
+
 `systemPrompt` 参数是静态的，这意味着它在每次调用时都不会改变。
 对于某些用例，您可能需要动态提示：例如，告诉模型“您具有管理员访问权限”与“您具有只读访问权限”，或者注入用户首选项，例如来自 [long-term memory](#long-term-memory) 的“用户更喜欢简洁的响应”。
 如果您的提示取决于上下文或 `runtime.store`，请使用 `dynamicSystemPromptMiddleware` 构建上下文感知指令。
@@ -128,9 +147,9 @@ const agent = await createDeepAgent({
 
 > [!提示]
 >
-> 要调整特定提供商或模型的组装系统提示符，请使用 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles)： `base_system_prompt` 完全替换基本提示符，并附加 `system_prompt_suffix`。
+> 要调整特定提供商或模型的组装系统提示符，请使用 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles)：`base_system_prompt` 完全替换基本提示符，并附加 `system_prompt_suffix`。
 
-＃＃＃ 记忆内存文件 ([⟦T50⟧](https://agents.md/)) 提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
+＃＃＃ 记忆内存文件（[⟦T55⟧](https://agents.md/)）提供持久上下文，**始终加载**到系统提示符中。记住项目约定、用户偏好和适用于每次对话的关键准则：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -191,6 +210,24 @@ import { createDeepAgent } from "deepagents";
 
 const agent = await createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  memory: ["/project/AGENTS.md", "~/.deepagents/preferences.md"],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
   memory: ["/project/AGENTS.md", "~/.deepagents/preferences.md"],
 });
 ```
@@ -201,7 +238,7 @@ const agent = await createDeepAgent({
 
 ### 技能
 
-技能提供**按需**功能。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
+技能提供**按需**能力。代理在启动时从每个`SKILL.md`读取frontmatter，然后仅在确定技能相关时加载完整的技能内容。这减少了令牌的使用，同时仍然提供专门的工作流程：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -262,6 +299,24 @@ import { createDeepAgent } from "deepagents";
 
 const agent = await createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  skills: ["/skills/research/", "/skills/web-search/"],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
   skills: ["/skills/research/", "/skills/web-search/"],
 });
 ```让每项技能专注于单一工作流程或领域；广泛或重叠的技能会削弱相关性，并在加载时使上下文变得臃肿。在技​​能中，保持主要内容简洁，并将详细的参考材料移至技能文件中引用的单独文件中。将始终相关的约定放入[memory](#memory)。有关创作和配置，请参阅[Skills](/oss/javascript/deepagents/skills)。
@@ -319,13 +374,13 @@ order status. Always filter by the provided status.`,
 >
 > 请参阅[Harness profiles](/oss/javascript/deepagents/profiles#harness-profiles) 和[Running without the default filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access)。
 >
-> 如果工具与技能相关，您可以将该工具的架构保留在提示之外，直到技能需要为止。有关更多信息，请参阅[Add tools to skills](/oss/javascript/deepagents/skills#add-tools-to-skills)。
+> 如果工具与技能相关，您可以将该工具的架构保留在提示之外，直到技能需要为止。欲了解更多信息，请参阅[Add tools to skills](/oss/javascript/deepagents/skills#add-tools-to-skills)。
 
 有关内置功能，请参阅[Overview](/oss/javascript/deepagents/overview#execution-environment)；有关直接传递工具的信息，请参阅[Customization](/oss/javascript/deepagents/customization#tools)。
 
 ### 完成系统提示
 
-深度代理的系统消息（模型在运行开始时收到的组装系统提示）由以下部分组成：1.定制`system_prompt`（如果提供）
+深度代理的系统消息（模型在运行开始时收到的组装系统提示）由以下部分组成：1. 定制`system_prompt`（如果提供）
 2.[Base agent prompt](https://github.com/langchain-ai/deepagents/blob/e18e9dcd0e6edc72c0a4a5b76ae752c4bc539752/libs/deepagents/deepagents/graph.py#L37)
 3.内存提示：`AGENTS.md`+内存使用指南（仅当提供`memory`时）
 4.技能提示：技能位置+技能列表及前置信息+用法（仅当提供技能时）
@@ -585,6 +640,50 @@ const result = await agent.invoke(
 );
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { tool } from "langchain";
+import type { ToolRuntime } from "@langchain/core/tools";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const contextSchema = z.object({
+  userId: z.string(),
+  apiKey: z.string(),
+});
+
+const fetchUserData = tool(
+  async (input, runtime: ToolRuntime<unknown, typeof contextSchema>) => {
+    const userId = runtime.context?.userId;
+    return `Data for user ${userId}: ${input.query}`;
+  },
+  {
+    name: "fetch_user_data",
+    description: "Fetch data for the current user",
+    schema: z.object({ query: z.string() }),
+  },
+);
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  tools: [fetchUserData],
+  contextSchema,
+});
+
+const result = await agent.invoke(
+  { messages: [{ role: "user", content: "Get my recent activity" }] },
+  { context: { userId: "user-123", apiKey: "sk-..." } },
+);
+```
+
 运行时上下文**传播到所有子代理**。当子代理运行时，它会接收与父代理相同的运行时上下文。有关每个子代理上下文（命名空间键），请参阅 [Subagents](/oss/javascript/deepagents/subagents#context-management)。
 
 ## 自定义状态模式
@@ -622,7 +721,7 @@ const agent = createDeepAgent({
 >
 > Delta 消息存储需要`deepagents>=1.17.0`。
 
-`createDeepAgent` 用 `deepAgentStateSchema()` 包装您的 `stateSchema`（或默认值），这会应用 `MessagesDeltaValue` 和 `snapshotFrequency: 50`。自定义 `stateSchema` 保留此增量通道，除非它声明 `messages` 本身。
+`createDeepAgent` 用 `deepAgentStateSchema()` 包装`stateSchema`（或默认值），这会应用 `MessagesDeltaValue` 和 `snapshotFrequency: 50`。自定义 `stateSchema` 保留此增量通道，除非它声明 `messages` 本身。
 
 现有线程继续原地不动。删除 ID 不在状态中的消息将被忽略，而不是抛出。
 
@@ -654,7 +753,7 @@ const agent = createDeepAgent({
 >
 > 当接近限制时，旧消息会被压缩到 LLM 生成的摘要中。
 
-要在压缩运行之前缩小每次发送的工具模式，请通过 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles) (`excluded_tools`) 排除未使用的内置工具。参见[Tool prompts](#tool-prompts)。
+要在压缩运行之前缩小每轮发送的工具模式，请通过 [harness profile](/oss/javascript/deepagents/profiles#harness-profiles) (`excluded_tools`) 排除未使用的内置工具。参见[Tool prompts](#tool-prompts)。
 
 ### 卸载Deep Agents 使用 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) 自动卸载内容并根据需要搜索和检索卸载的内容。
 当工具调用输入或结果超过令牌阈值（默认 20,000）时，就会发生内容卸载：
@@ -677,7 +776,7 @@ const agent = createDeepAgent({
 >
 > 当前的汇总行为（通过`wrapModelCall`进行模型内汇总、准确的令牌计数和自动`ContextOverflowError`回退）需要`deepagents>=1.6.0`。
 
-每个 `create_deep_agent` 调用都会在 [bare stack](/oss/javascript/deepagents/customization#bare-stack) 中包含 [⟦T118⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
+每个 `create_deep_agent` 调用都会在 [bare stack](/oss/javascript/deepagents/customization#bare-stack) 中包含 [⟦T123⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)。当上下文大小超过模型的上下文窗口限制（例如 `max_input_tokens` 的 85%），并且没有更多上下文符合卸载条件时，深度代理会自动汇总消息历史记录。
 
 这个过程有两个组成部分：
 
@@ -690,7 +789,7 @@ const agent = createDeepAgent({
 
 ![An example of summarization showing an agent's conversation history, where several steps get compacted](https://mintcdn.com/langchain-5e9cc07a/0G7fpRWZQ2tFN1wL/oss/images/deepagents/summarization.png?fit=max\&auto=format\&n=0G7fpRWZQ2tFN1wL\&q=85\&s=a8fea59d4365dd688e49ce118e706e76)**配置：**
 
-* 在模型 `max_input_tokens` 的 [model profile](/oss/javascript/langchain/models#model-profiles) 的 85% 处触发
+* 在模型 `max_input_tokens` 与 [model profile](/oss/javascript/langchain/models#model-profiles) 的 85% 时触发
 * 保留 10% 的 token 作为最近的上下文
 * 如果模型配置文件不可用，则回落至 170,000 个令牌触发/保留 6 条消息
 * 如果任何模型调用提出标准[ContextOverflowError](https://reference.langchain.com/javascript/langchain-core/errors/ContextOverflowError)，深度代理会立即回退到摘要并使用摘要+最近保留的消息重试
@@ -698,16 +797,16 @@ const agent = createDeepAgent({
 
 > [!提示]
 >
-> 对于`deepagents>=1.17.1`，汇总步骤的标记不会出现在[⟦T124⟧ stream](/oss/javascript/deepagents/streaming#llm-tokens) 中。
+> 对于`deepagents>=1.17.1`，汇总步骤的标记不会出现在[⟦T129⟧ stream](/oss/javascript/deepagents/streaming#llm-tokens) 中。
 
 ## 使用子代理进行上下文隔离
 
 子代理解决了**上下文膨胀问题**。当主代理使用具有大量输出的工具（网络搜索、文件读取、数据库查询）时，上下文窗口很快就会填满。子代理隔离了这项工作——主代理仅接收最终结果，而不是产生该结果的数十个工具调用。您还可以独立于主代理配置每个子代理（例如，模型、工具、系统提示和技能）。
 
-**它是如何工作的：*** 主代理有一个`task`工具来委派工作
+**它是如何工作的：*** 主代理拥有`task`工具来委派工作
 * 子代理以自己的新上下文运行
 * 子代理自主执行直至完成
-* 子代理向主代理返回一份最终报告
+* 子代理返回一份最终报告给主代理
 * 主要代理的上下文保持干净
 
 **最佳实践：**
@@ -740,7 +839,7 @@ const agent = createDeepAgent({
 深度代理可以使用长期记忆来存储用户偏好、积累的知识、研究进展或任何应在单个会话之后持续存在的信息。
 
 要使用长期内存，您必须使用 `CompositeBackend` 将特定路径（通常为 `/memories/`）路由到 LangGraph 存储，从而提供持久的跨线程持久性。
-`CompositeBackend` 是一种混合存储系统，其中一些文件无限期地保留，而其他文件则保持在单个线程范围内。
+`CompositeBackend` 是一种混合存储系统，其中一些文件无限期地保留，而另一些文件则保留在单个线程范围内。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -889,7 +988,37 @@ const agent = await createDeepAgent({
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/379c1130-1b93-43f2-9098-c839479f374d/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import {
+  CompositeBackend,
+  createDeepAgent,
+  StateBackend,
+  StoreBackend,
+} from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  store: new InMemoryStore(),
+  backend: new CompositeBackend(new StateBackend(), {
+    "/memories/": new StoreBackend({
+      namespace: () => ["memories"],
+    }),
+  }),
+  systemPrompt: `When users tell you their preferences, save them to /memories/user_preferences.txt so you remember them in future conversations.`,
+});
+```
+
+> [卡片][View example trace](https://smith.langchain.com/public/379c1130-1b93-43f2-9098-c839479f374d/r)
 >
 > 为此示例打开公共 LangSmith 运行。您不需要使用文件预先填充 `/memories/`。
 您提供后端配置、存储和系统提示指令，告诉代理“保存什么”和“在哪里”。
@@ -902,8 +1031,8 @@ const agent = await createDeepAgent({
 ## 最佳实践1. **从正确的输入上下文开始**：为始终相关的约定保持最小的内存；使用专注技能来实现特定任务的能力。
 2. **利用子代理完成繁重的工作**：委派多步骤、输出繁重的任务，以保持主代理的上下文干净。
 3. **在配置中调整子代理输出**：如果您在调试时注意到子代理生成长输出，您可以向子代理的 `system_prompt` 添加指导以创建摘要和综合结果。
-4. **使用文件系统**：将大量输出持久保存到文件中（例如子代理写入或[automatic offloading](#offloading)），以便活动上下文保持较小；当模型需要细节时，可以使用`read_file`和`grep`拉取片段。
-5. **记录长期记忆结构**：告诉代理`/memories/`中有什么以及如何使用它。
+4. **使用文件系统**：将大量输出保留到文件（例如子代理写入或[automatic offloading](#offloading)），以便活动上下文保持较小；当模型需要细节时，可以使用`read_file`和`grep`拉取片段。
+5. **记录长期记忆结构**：告诉代理`/memories/`里有什么以及如何使用它。
 6. **传递工具的运行时上下文**：使用 `context` 来获取用户元数据、API 密钥和工具所需的其他静态配置。
 
 ## 相关资源* [Harness](/oss/javascript/deepagents/overview)：上下文管理概述、卸载、

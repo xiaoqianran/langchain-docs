@@ -178,7 +178,7 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Governed OpenAI-compatible endpoint for model access, policy checks, and usage accounting.
 
-> [card] [Vercel AI Gateway](/oss/javascript/integrations/chat/vercel-ai-gateway)
+> [card] [Vercel AI Gateway](/oss/javascript/integrations/providers/vercel-ai-gateway)
 >
 > Access models from multiple providers through Vercel AI Gateway.
 

@@ -17,7 +17,7 @@ Deep Agents 构建在 LangGraph 的流基础架构上，为子代理流提供一
 
 ## 启用子图流
 
-Deep Agents 使用LangGraph 的子图流来处理来自子代理执行的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
+Deep Agents 使用 LangGraph 的子图流来处理来自子代理执行的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -278,13 +278,59 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/610332db-e55f-4d5d-9357-ba237e350b21/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: "You are a helpful research assistant",
+  subagents: [
+    {
+      name: "researcher",
+      description: "Researches a topic in depth",
+      systemPrompt: "You are a thorough researcher.",
+    },
+  ],
+});
+
+for await (const [namespace, chunk] of await agent.stream(
+  {
+    messages: [
+      { role: "user", content: "Research quantum computing advances" },
+    ],
+  },
+  {
+    streamMode: "updates",
+    subgraphs: true, // [!code highlight]
+  },
+)) {
+  if (namespace.length > 0) {
+    // Subagent event - namespace identifies the source
+    console.log(`[subagent: ${namespace.join("|")}]`);
+  } else {
+    // Main agent event
+    console.log("[main agent]");
+  }
+  console.log(chunk);
+}
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/a1519de8-35ec-4c50-b586-37f1df07054c/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 ## 命名空间
 
-当启用`subgraphs`时，每个流事件都包含一个**命名空间**，用于标识哪个代理生成了它。命名空间是代表代理层次结构的节点名称和任务 ID 的路径。|命名空间 |来源 |
+当启用`subgraphs`时，每个流事件都包含一个**命名空间**，用于标识哪个代理生成了它。命名空间是代表代理层次结构的节点名称和任务 ID 的路径。|命名空间|来源 |
 | - | - |
 | `()`（空）|主代理|
 | `("tools:<task_id>",)` |由主代理的 `task` 工具启动的子代理。 `<task_id>` 是运行该工具的`tools` 节点任务的 ID，而不是工具调用 ID。 |
@@ -317,7 +363,7 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/6d6edc07-845b-4e58-a670-f4c40547e0ee/r)
+> [卡][View example trace](https://smith.langchain.com/public/60a71770-41cc-44e5-9a56-6978e2cbc395/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -325,7 +371,7 @@ for await (const [namespace, chunk] of await agent.stream(
 
 `createDeepAgent` 返回一个 DeepAgent。通过 `agent.graph` 访问编译后的 LangGraph 图。
 
-使用 `streamMode: "updates"`，每个块都由节点名称作为键控，因此您需要这些名称来过滤或渲染进度。
+使用`streamMode: "updates"`，每个块都由节点名称作为键控，因此您需要这些名称来过滤或渲染进度。
 
 列出代理配置的节点：
 
@@ -724,7 +770,70 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/73568e24-dc29-4987-a9a5-feed01934f84/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  systemPrompt:
+    "You are a project coordinator with no research knowledge. " +
+    "For every user request, you must call the task() tool with " +
+    "subagent_type set to researcher. Never answer research questions yourself. " +
+    "Keep your final response to one sentence.",
+  subagents: [
+    {
+      name: "researcher",
+      description: "Researches topics thoroughly",
+      systemPrompt:
+        "You are a thorough researcher. Research the given topic " +
+        "and provide a concise summary in 2-3 sentences.",
+    },
+  ],
+});
+
+for await (const [namespace, chunk] of await agent.stream(
+  {
+    messages: [
+      { role: "user", content: "Write a short summary about AI safety" },
+    ],
+  },
+  { streamMode: "updates", subgraphs: true },
+)) {
+  // Main agent updates (empty namespace)
+  if (namespace.length === 0) {
+    for (const [nodeName, data] of Object.entries(chunk)) {
+      if (nodeName === "tools") {
+        // Subagent results returned to main agent
+        for (const msg of (data as any).messages ?? []) {
+          if (msg.type === "tool") {
+            console.log(`\nSubagent complete: ${msg.name}`);
+            console.log(`  Result: ${String(msg.content).slice(0, 200)}...`);
+          }
+        }
+      } else {
+        console.log(`[main agent] step: ${nodeName}`);
+      }
+    }
+  }
+  // Subagent updates (non-empty namespace)
+  else {
+    for (const [nodeName] of Object.entries(chunk)) {
+      console.log(`  [${namespace[0]}] step: ${nodeName}`);
+    }
+  }
+}
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/07d26e16-8a2d-4782-997a-f2062dcd467b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -794,7 +903,7 @@ for await (const [namespace, chunk] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/4f8c1201-08e9-4b1d-ab0b-4fed119026d0/r)
+> [卡][View example trace](https://smith.langchain.com/public/24356532-56c5-498e-9b8c-48e91be99c8b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -857,7 +966,7 @@ for await (const [namespace, chunk] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/77c17346-6af9-4414-9148-f76fc47c87e7/r)
+> [卡][View example trace](https://smith.langchain.com/public/46f4bed7-3fde-457c-90f9-74781ad33277/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1383,7 +1492,90 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/1fcb82c7-aa46-4c36-9772-1b0858371354/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { tool, type ToolRuntime } from "langchain";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+/**
+ * A tool that emits custom progress events via config.writer.
+ * The writer sends data to the "custom" stream mode.
+ */
+const analyzeData = tool(
+  async ({ topic }: { topic: string }, config: ToolRuntime) => {
+    const writer = config.writer;
+
+    writer?.({ status: "starting", topic, progress: 0 });
+    await new Promise((r) => setTimeout(r, 500));
+
+    writer?.({ status: "analyzing", progress: 50 });
+    await new Promise((r) => setTimeout(r, 500));
+
+    writer?.({ status: "complete", progress: 100 });
+    return `Analysis of "${topic}": Customer sentiment is 85% positive, driven by product quality and support response times.`;
+  },
+  {
+    name: "analyze_data",
+    description:
+      "Run a data analysis on a given topic. " +
+      "This tool performs the actual analysis and emits progress updates. " +
+      "You MUST call this tool for any analysis request.",
+    schema: z.object({
+      topic: z.string().describe("The topic or subject to analyze"),
+    }),
+  },
+);
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  systemPrompt:
+    "You are a coordinator. For any analysis request, you MUST delegate " +
+    "to the analyst subagent using the task tool. Never try to answer directly. " +
+    "After receiving the result, summarize it in one sentence.",
+  subagents: [
+    {
+      name: "analyst",
+      description: "Performs data analysis with real-time progress tracking",
+      systemPrompt:
+        "You are a data analyst. You MUST call the analyze_data tool " +
+        "for every analysis request. Do not use any other tools. " +
+        "After the analysis completes, report the result.",
+      tools: [analyzeData],
+    },
+  ],
+});
+
+for await (const [namespace, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Analyze customer satisfaction trends",
+      },
+    ],
+  },
+  { streamMode: "custom", subgraphs: true },
+)) {
+  const isSubagent = namespace.some((s: string) => s.startsWith("tools:"));
+  if (isSubagent) {
+    const subagentNs = namespace.find((s: string) => s.startsWith("tools:"))!;
+    console.log(`[${subagentNs}]`, chunk);
+  } else {
+    console.log("[main]", chunk);
+  }
+}
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/0e957504-04dc-4a5e-bb34-12070d97bd97/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1458,7 +1650,7 @@ for await (const [namespace, mode, data] of await agent.stream(
 process.stdout.write("\n");
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/4a1ffad3-b84b-4cf5-8b32-6de876a691a3/r)
+> [卡][View example trace](https://smith.langchain.com/public/2de4ca34-ccd4-4c79-93a9-9e47e7348089/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1580,13 +1772,13 @@ for (const [id, sub] of activeSubagents) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/802a3926-5857-46be-aeba-ad4f00ab7a32/r)
+> [卡][View example trace](https://smith.langchain.com/public/4dc00ab5-5575-4ab2-9fb5-aadc9ae62d7a/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 ### 处理人机交互中断
 
-配置 [⟦T59⟧](/oss/javascript/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：
+配置 [⟦T62⟧](/oss/javascript/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { v7 as uuid7 } from "uuid";
@@ -1611,7 +1803,7 @@ for await (const [mode, data] of await agent.stream(
 
 对于 `subgraphs: true`，块形状取决于您是否传递一种或多种流模式：
 
-| `streamMode` |块状|
+| `streamMode` |块状 |
 | - | - |
 |单模式（例如`"updates"`）| `[namespace, data]` |
 |多种模式（例如`["messages", "updates"]`）| `[namespace, mode, data]` |
@@ -1639,7 +1831,7 @@ for await (const [namespace, mode, data] of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/0d9b5339-9b7a-4bc9-abfe-5ca91be0bfc0/r)
+> [卡][View example trace](https://smith.langchain.com/public/89a10b80-04f7-4d49-aa41-2a825a9802f2/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1647,7 +1839,7 @@ for await (const [namespace, mode, data] of await agent.stream(
 
 * [Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)：为敏感工具操作配置审批工作流程
 * [Subagents](/oss/javascript/deepagents/subagents)：通过 Deep Agents 配置和使用子代理
-* [Frontend streaming](/oss/javascript/deepagents/frontend/overview)：使用 [⟦T74⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
+* [Frontend streaming](/oss/javascript/deepagents/frontend/overview)：使用 [⟦T77⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
 * [LangChain streaming](/oss/javascript/langchain/streaming)：使用LangChain代理的一般流媒体概念
 
 ***

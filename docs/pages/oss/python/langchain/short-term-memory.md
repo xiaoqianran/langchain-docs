@@ -258,6 +258,47 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def get_user_info() -> str:
+    """Look up information about the current user."""
+    return "No user profile on file."
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[get_user_info],
+    checkpointer=InMemorySaver(),  # [!code highlight]
+)
+
+thread_config = {"configurable": {"thread_id": "1"}}
+response = agent.invoke(
+    {"messages": [{"role": "user", "content": "Hi! My name is Bob."}]},
+    thread_config,  # [!code highlight]
+)["messages"][-1].content
+
+print(response)  # "Hi Bob! Nice to see you here. How are you doing?"
+
+response = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's my name?"}]},
+    thread_config,  # [!code highlight]
+)["messages"][-1].content
+
+print(response)  # "You are Bob!"
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/0ef3450f-b19a-4407-91fa-cc4f16da89a3/r)
 >
 > Open a public LangSmith run for this example.

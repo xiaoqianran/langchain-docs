@@ -3003,6 +3003,12 @@
           "rel": "langsmith/self-hosted-platform-features.md"
         }
       ],
+      "self-hosted-shared-responsibility": [
+        {
+          "title": "Self-hosted shared responsibility model",
+          "rel": "langsmith/self-hosted-shared-responsibility.md"
+        }
+      ],
       "semantic-search": [
         {
           "title": "How to add semantic search to your agent deployment",
@@ -3083,7 +3089,7 @@
       ],
       "shared-responsibility-model": [
         {
-          "title": "LangSmith shared responsibility model",
+          "title": "Cloud shared responsibility model",
           "rel": "langsmith/shared-responsibility-model.md"
         }
       ],
@@ -5707,6 +5713,10 @@
           "rel": "langsmith/smith-api/gateway-policies/list-gateway-policies.md"
         },
         {
+          "title": "List gateway policies",
+          "rel": "langsmith/smith-api/gateway-policies/list-gateway-policies-1.md"
+        },
+        {
           "title": "Search gateway policies by subject value set",
           "rel": "langsmith/smith-api/gateway-policies/search-gateway-policies-by-subject-value-set.md"
         },
@@ -6477,6 +6487,10 @@
         {
           "title": "Create rule",
           "rel": "langsmith/smith-api/run/create-rule.md"
+        },
+        {
+          "title": "Create trajectory model rule",
+          "rel": "langsmith/smith-api/run/create-trajectory-model-rule.md"
         },
         {
           "title": "Delete rule",
@@ -7799,6 +7813,10 @@
           "rel": "oss/javascript/integrations/chat/openai.md"
         },
         {
+          "title": "Vercel AI Gateway",
+          "rel": "oss/javascript/integrations/chat/vercel-ai-gateway.md"
+        },
+        {
           "title": "Checkpointer integrations",
           "rel": "oss/javascript/integrations/checkpointers/index.md"
         },
@@ -7873,6 +7891,10 @@
         {
           "title": "LangChain JavaScript integrations",
           "rel": "oss/javascript/integrations/providers/overview.md"
+        },
+        {
+          "title": "Vercel AI Gateway integrations",
+          "rel": "oss/javascript/integrations/providers/vercel-ai-gateway.md"
         },
         {
           "title": "Retriever integrations",
@@ -8767,6 +8789,10 @@
         {
           "title": "LangChain Python integrations",
           "rel": "oss/python/integrations/providers/overview.md"
+        },
+        {
+          "title": "Vercel AI Gateway integrations",
+          "rel": "oss/python/integrations/providers/vercel-ai-gateway.md"
         },
         {
           "title": "Retriever integrations",

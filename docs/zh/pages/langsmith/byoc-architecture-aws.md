@@ -53,7 +53,7 @@ LangChain 在您的帐户中提供以下内容：* **VPC**：默认情况下，�
 * **配置基础设施**：创建和配置 VPC、子网、安全组和其他网络组件。通过 BYOVPC，该角色可以在您管理基础网络时保留工作负载网络权限。
 * **管理 Kubernetes 集群**：部署和维护 EKS 集群、其节点组和集群附加组件。
 * **创建存储资源**：配置用于应用程序数据和备份的 RDS、ElastiCache 和 S3 存储桶。
-* **创建 IAM 角色**：创建并配置 Kubernetes 服务帐户和支持服务使用的角色。
+* **创建 IAM 角色**：创建和配置 Kubernetes 服务帐户和支持服务使用的角色。
 * **运营支持服务**：部署和管理入口和自动扩展，以及扩展和升级LangSmith工作负载。
 
 权限是通过您在入职期间应用 [⟦T7⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/langsmith-byoc-role) 创建的单个跨账户 IAM 角色授予的。
@@ -89,7 +89,7 @@ LangChain 在您的帐户中提供以下内容：* **VPC**：默认情况下，�
 
 ### DNS 和入口
 
-流量通过 AWS NLB 或 [ALB data plane](/langsmith/byoc-shared-responsibility#platform-and-infrastructure) 上的 ALB 前面的 Istio 入口到达 LangSmith。 Route 53 解析数据平面主机名。创建数据平面后，其 API URL 将列在 LangSmith UI 中的 **设置 > 数据平面** 下。
+流量通过 AWS NLB 或 [ALB data plane](/langsmith/byoc-shared-responsibility#platform-and-infrastructure) 上的 ALB 前面的 Istio 入口到达 LangSmith。 Route 53 解析数据平面主机名。创建数据平面后，其 API URL 将列在 LangSmith UI 中的 **设置 > 数据平面** 下。使用 [custom domain](/langsmith/byoc-onboarding-aws#use-a-custom-domain)，您可以提供主机名、ACM 证书和公共 DNS 记录。
 
 ## 另请参阅
 
@@ -99,6 +99,6 @@ LangChain 在您的帐户中提供以下内容：* **VPC**：默认情况下，�
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/byoc-architecture-aws.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

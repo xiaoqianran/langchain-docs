@@ -21,30 +21,38 @@
 
 ## 开始之前
 
-您必须拥有：* **为您的组织启用 ABAC**：在 LangSmith 云上，ABAC 是企业计划的一部分。 On a self-hosted deployment, [enable ABAC](#enable-abac-on-a-self-hosted-deployment) first.
+您必须拥有：* **为您的组织启用 ABAC**：在 LangSmith 云上，ABAC 是企业计划的一部分。对于自托管部署，请检查[ABAC is enabled by default](#enable-abac-on-a-self-hosted-deployment)。
 * **管理策略的权限**：创建、编辑或删除策略需要`organization:access-control:manage`，[Organization Admins](/langsmith/rbac#organization-admin)和[Organization Operators](/langsmith/rbac#organization-operator)持有。
 * **资源标签**：对于基于标签的条件，工作区中的[set up resource tags](/langsmith/set-up-resource-tags)。仅使用根运行元数据的策略不需要资源标签。
-* **API credentials**: To manage policies with the API, use a personal access token (PAT) from a user with `organization:access-control:manage`, or an organization-scoped service key with Organization Admin permissions. Send requests to your API URL.对于 LangSmith 云，在 [Region URLs](/langsmith/cloud-regions#region-urls) 中找到您所在区域的 API URL。 For a self-hosted deployment, use `https://<your-langsmith-domain>/api`.
+* **API 凭据**：要使用 API 管理策略，请使用具有 `organization:access-control:manage` 的用户的个人访问令牌 (PAT)，或具有组织管理员权限的组织范围的服务密钥。将请求发送到您的 API URL。对于 LangSmith 云，在 [Region URLs](/langsmith/cloud-regions#region-urls) 中找到您所在区域的 API URL。对于自托管部署，请使用 `https://<your-langsmith-domain>/api`。
 
-## Enable ABAC on a self-hosted deployment
+## 在自托管部署上启用 ABAC
 
-[self-hosted](/langsmith/self-hosted) 部署上的 ABAC 需要 Helm Chart 0.11.28 或更高版本（应用程序版本 0.12.1）。升级后，请使用以下选项之一来启用它：
+[self-hosted](/langsmith/self-hosted) 部署上的 ABAC 需要 Helm 图表版本 0.11.28 或更高版本。从图表版本 0.13.38 开始，LangSmith 默认为非个人组织启用 ABAC。您需要执行的操作取决于您的图表版本：|图表版本| ABAC默认|优先级|行动|
+| - | - | - | - |
+| 28 年 11 月 37 日 13 日 |关闭 |组织设置|为特定组织启用它或设置部署默认值。 |
+| 0.13.38 至 0.15.x |上 |组织设置|如果某个组织禁用了 ABAC，请为该组织启用它。 |
+| 0.16.0 或更高版本 |上 |部署默认 |没有任何。 |
 
-* **Enable for a specific organization**: Run the following against your LangSmith PostgreSQL database, replacing `<organization_id>` with the ID copied from the organization settings page in the UI:
+在 0.16.0 之前的图表版本上，使用以下选项之一来启用 ABAC。在 0.16.0 或更高版本中，部署默认值适用于每个非个人组织，并且每个组织的设置不起作用。
+
+* **为特定组织启用**：针对您的 LangSmith PostgreSQL 数据库运行以下命令，将 `<organization_id>` 替换为从 UI 中的组织设置页面复制的 ID：
 
   ```sql theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   UPDATE organizations SET config = config || '{"can_use_abac": true}' WHERE id = '<organization_id>' AND NOT is_personal;
-  ```* **为所有组织启用**：将以下环境变量添加到 `values.yaml` 中的 `commonEnv`：
-
-  ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-  DEFAULT_ORG_FEATURE_CAN_USE_ABAC: "true"
   ```
 
-  > [!注意]
-  >
-  > 该环境变量对个人组织没有影响，因为个人组织未启用 [RBAC](/langsmith/rbac)。
+* **设置部署默认值**：将以下环境变量添加到您的`values.yaml`：
 
-## Access policy structure
+  ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+  commonEnv:
+    - name: DEFAULT_ORG_FEATURE_CAN_USE_ABAC
+      value: "true"
+  ```
+
+  在这些图表版本上，部署默认值不会覆盖已具有显式 ABAC 设置的组织。要更改该组织，请使用每个组织选项。
+
+  此设置对个人组织没有影响，因为未为其启用 [RBAC](/langsmith/rbac)。## 访问策略结构
 
 访问策略是一个 JSON 对象，用于设置效果、一个或多个条件组以及策略适用的角色：
 
@@ -80,19 +88,19 @@
 
 > [!注意]
 >
-> Deny policies always take precedence.如果允许和拒绝策略均匹配，则访问将被拒绝。
+> 拒绝策略始终优先。如果允许和拒绝策略均匹配，则访问将被拒绝。
 
 ### 条件组
 
-`condition_groups` 数组包含一个或多个条件组。 LangSmith 使用 **OR 逻辑** 评估多个条件组。 If any group matches, the policy applies.
+`condition_groups` 数组包含一个或多个条件组。 LangSmith 使用 **OR 逻辑** 评估多个条件组。如果有任何组匹配，则应用该策略。
 
-Each condition group has the following fields:
+每个条件组都有以下字段：
 
 * **`permission`**：该组适用的权限。
-* **`resource_type`**: The resource type to match.
+* **`resource_type`**：要匹配的资源类型。
 * **`conditions`**：条件数组，在组内使用 **AND 逻辑** 进行评估。
 
-#### Resource types and permissions|资源类型|支持的权限 |
+#### 资源类型和权限|资源类型|支持的权限 |
 | - | - |
 | `project` | `projects:read`、`projects:update`、`projects:delete`、`runs:read`、`runs:read-inputs`、`runs:read-outputs`、`runs:share`、`runs:delete`、`projects:increase-trace-tier`、`projects:decrease-trace-tier` |
 | `prompt` | `prompts:read`、`prompts:update`、`prompts:delete`、`prompts:share`、`prompts:tag` |
@@ -105,7 +113,7 @@ Each condition group has the following fields:
 某些资源类型的评估方式不同：
 
 * **运行**：运行没有自己的标签。运行权限（`runs:read`、`runs:read-inputs`、`runs:read-outputs`、`runs:create`、`runs:share`、`runs:delete`）根据父项目的标签进行评估。输入输出权限对响应的影响请参见[Control access to run inputs and outputs](#control-access-to-run-inputs-and-outputs)。
-* **代理环境**：`project` 资源类型涵盖代理环境。其策略分别适用于每个[environment](/langsmith/agent-environments)，而不适用于整个代理。
+* **代理环境**：`project` 资源类型涵盖代理环境。其政策分别适用于每个[environment](/langsmith/agent-environments)，而不适用于整个代理。
 * **数据集克隆**：克隆将示例从源数据集复制到目标数据集。 LangSmith 检查 `datasets:clone` 两次，一次针对每个数据集的标签。策略必须在两个数据集上授予`datasets:clone`。
 
 #### 条件
@@ -169,7 +177,7 @@ Each condition group has the following fields:
 6. 单击“**添加条件**”，然后选择条件源：
    * **资源标签**：输入 **标签键**、运算符和 **标签值**。在策略中使用它们之前[Create the resource tags](/langsmith/set-up-resource-tags)。* **根运行元数据**：首先选择**项目**作为**资源类型**，并选择`runs:read`作为**权限**。输入**元数据键**和**元数据值**。运算符固定为`equals`，**元数据值**预填充`${user.ls_user_id}`，与当前用户匹配。将其替换为文字值以匹配固定值。有关要求和示例，请参阅[Create a root run metadata policy in the UI](#create-a-root-run-metadata-policy-in-the-ui)。
 7. 单击“**保存条件**”，添加更多条件，然后单击“**添加规则**”返回到策略编辑器。规则中的所有条件都必须匹配，并且多个规则使用 OR 逻辑。
-8. （可选）将策略附加到角色。在将策略附加到角色或 [user group](/langsmith/user-groups#access-policies) 之前，策略不会生效。在 **角色** 下的对话框中，单击 **添加角色**。选择策略适用的工作区角色，然后单击“**添加角色**”。您可以在添加之前检查每个角色的权限。您还可以稍后将策略附加到角色。
+8. （可选）将策略附加到角色。在将策略附加到角色或 [user group](/langsmith/user-groups#access-policies) 之前，策略无效。在 **角色** 下的对话框中，单击 **添加角色**。选择策略适用的工作区角色，然后单击“**添加角色**”。您可以在添加之前检查每个角色的权限。您还可以稍后将策略附加到角色。
 9. （可选）设置[end time](#set-an-end-time)以使策略过期。
 10. 要完成，请单击 **创建策略**。
 
@@ -217,7 +225,7 @@ Each condition group has the following fields:
 |启用 RBAC | ABAC 已启用 |行为 |
 | - | - | - |
 | ✗ | ✗ |所有工作区成员都具有管理员级别访问权限 |
-| ✓ | ✗ |标准RBAC（基于角色权限的访问）|
+| ✓ | ✗ |标准RBAC（基于角色权限的访问） |
 | ✓ | ✓ | RBAC + ABAC（细粒度、基于属性的访问控制）|
 
 当 RBAC 和 ABAC 均启用时，每个请求将按如下方式解析：
@@ -234,7 +242,7 @@ Each condition group has the following fields:
 
 ## 控制对运行输入和输出的访问
 
-`runs:read` 控制用户是否可以看到跑步。 `runs:read-inputs` 和 `runs:read-outputs` 控制用户是否可以看到运行的输入和输出。消息和轨迹视图两者都需要。这些权限的策略使用 `resource_type: "project"` 并评估每个运行的父项目的标签。使用它们隐藏敏感项目中的输入、输出或两者，同时保持工作区中的其他项目不变。 RBAC 和 ABAC 组合这些权限的方式与组合任何其他权限的方式相同，如 [How ABAC works with RBAC](#how-abac-works-with-rbac) 中所述。例如，请参阅[Hide run inputs and outputs in sensitive projects](#6-hide-run-inputs-and-outputs-in-sensitive-projects)。
+`runs:read` 控制用户是否可以看到跑步。 `runs:read-inputs` 和 `runs:read-outputs` 控制用户是否可以看到运行的输入和输出。消息和轨迹视图两者都需要。这些权限的策略使用`resource_type: "project"`并评估每个运行的父项目的标签。使用它们隐藏敏感项目中的输入、输出或两者，同时保持工作区中的其他项目不变。 RBAC 和 ABAC 组合这些权限的方式与组合任何其他权限的方式相同，如 [How ABAC works with RBAC](#how-abac-works-with-rbac) 中所述。例如，请参阅[Hide run inputs and outputs in sensitive projects](#6-hide-run-inputs-and-outputs-in-sensitive-projects)。
 
 ## 使用 root 运行元数据控制跟踪访问
 
@@ -242,7 +250,7 @@ Each condition group has the following fields:
 
 `root_run_metadata` 条件仅在包含 `permission: "runs:read"` 和 `resource_type: "project"` 的条件组中有效。它接受以下字段：* **`attribute_key`**：根运行元数据中的顶级密钥。不支持嵌套键，因此键不能包含`.`。
 * **`operator`**：仅限`equals`。匹配区分大小写。
-* **`attribute_value`**：要匹配的值，或占位符`${user.ls_user_id}`。占位符与发出请求的用户的 `ls_user_id` 匹配。从 [⟦T131⟧](/langsmith/smith-api/auth/get-public-auth-info) 检索该值。使用响应的 `ls_user_id` 字段，该字段不同于 `user_id` 或用户对象的 `id`。
+* **`attribute_value`**：要匹配的值，或占位符`${user.ls_user_id}`。占位符与发出请求的用户的 `ls_user_id` 匹配。从 [⟦T130⟧](/langsmith/smith-api/auth/get-public-auth-info) 检索该值。使用响应的 `ls_user_id` 字段，该字段不同于 `user_id` 或用户对象的 `id`。
 
 `attribute_key` 和 `attribute_value` 都不能包含双引号或反斜杠，并且每个都限制为 255 个字节。以 `${` 开头的值必须恰好是 `${user.ls_user_id}`。
 
@@ -271,9 +279,9 @@ Each condition group has the following fields:
 
 元数据条件遵循与其他策略相同的优先级：首先应用拒绝策略，然后应用 RBAC，最后应用允许策略。* **拒绝策略**：带有元数据条件的拒绝策略会隐藏匹配的痕迹，而不是阻止整个项目。用户可以访问项目中的其他跟踪。当应用多个拒绝策略时，与其中任何一个匹配的跟踪都会被隐藏。
 * **允许策略**：具有元数据条件的允许策略仅在匹配的跟踪上授予`runs:read`。当应用多个允许策略时，用户可以读取与其中任何一个匹配的跟踪。
-* **RBAC**：如果用户的角色授予`runs:read`，则用户可以读取拒绝策略未隐藏的每个跟踪，并且允许策略不起作用。要将角色限制为允许策略匹配的跟踪，请从角色中删除 `runs:read`。
+* **RBAC**：如果用户的角色授予`runs:read`，则用户可以读取拒绝策略未隐藏的每个跟踪，并且允许策略无效。要将角色限制为允许策略匹配的跟踪，请从角色中删除 `runs:read`。
 
-使用服务密钥进行身份验证的请求没有关联的`ls_user_id`，因此使用`${user.ls_user_id}`的条件不匹配。使用个人访问令牌 (PAT) 或登录的浏览器会话进行身份验证的请求具有用户的 `ls_user_id`。有关PAT和服务密钥的详细信息，请参阅[API keys](/langsmith/create-account-api-key#api-keys)。
+使用服务密钥进行身份验证的请求没有关联的`ls_user_id`，因此使用`${user.ls_user_id}`的条件不匹配。使用个人访问令牌 (PAT) 或登录的浏览器会话进行身份验证的请求具有用户的 `ls_user_id`。有关 PAT 和服务密钥的详细信息，请参阅[API keys](/langsmith/create-account-api-key#api-keys)。
 
 ### 元数据条件下的响应
 
@@ -348,7 +356,7 @@ Each condition group has the following fields:
 
 ### 4. 客户端和目的隔离（AND 逻辑）
 
-仅当满足两个条件时才授予访问权限 - 数据集用于训练且属于特定客户端：
+仅当满足两个条件时才授予访问权限 - 数据集用于训练并且属于特定客户端：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -525,17 +533,17 @@ Each condition group has the following fields:
 
 **运行输入或输出丢失？**
 
-* 检查用户的角色是否授予 `runs:read-inputs` 和 `runs:read-outputs`，或者允许策略是否为运行的项目授予它们
+* 检查用户的角色是否授予 `runs:read-inputs` 和 `runs:read-outputs`，或者允许策略是否授予它们运行项目的权限
 * 检查 `runs:read-inputs` 或 `runs:read-outputs` 上是否有与项目标签匹配的拒绝策略
-* 消息和轨迹视图返回`403 Forbidden`，除非这两个权限都被授予
+* 消息和轨迹视图返回`403 Forbidden`，除非同时授予这两个权限
 
 **痕迹丢失或返回`404 Not Found`？*** 检查是否有与跟踪的根运行元数据匹配的 `root_run_metadata` 条件的拒绝策略
 * 如果用户的访问来自具有 `root_run_metadata` 条件的允许策略，请检查 root 运行是否具有元数据键和准确的值，包括大小写
 * 条件仅匹配根运行上的顶级键，而不匹配子运行上的元数据
 
-**主题、共享或实验比较返回 `403 Forbidden`？**
+**主题、分享或实验比较返回 `403 Forbidden`？**
 
-* 这些表面在用户适用 `root_run_metadata` 条件的任何项目中均不可用。完整列表请参考[Responses under metadata conditions](#responses-under-metadata-conditions)
+* 这些表面在 `root_run_metadata` 条件适用于用户的任何项目中不可用。完整列表请参考[Responses under metadata conditions](#responses-under-metadata-conditions)
 
 **政策未生效？**
 
@@ -545,6 +553,6 @@ Each condition group has the following fields:
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/abac.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

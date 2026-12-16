@@ -644,6 +644,35 @@ const agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createMiddleware, SystemMessage, createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const addContextMiddleware = createMiddleware({
+  name: "AddContextMiddleware",
+  wrapModelCall: async (request, handler) => {
+    return handler({
+      ...request,
+      systemMessage: request.systemMessage.concat(`Additional context.`),
+    });
+  },
+});
+
+const agent = createAgent({
+  model: gatewayModel,
+  systemPrompt: "You are a helpful assistant.",
+  middleware: [addContextMiddleware],
+});
+```
+
 Use [`SystemMessage.concat`](https://reference.langchain.com/javascript/langchain-core/utils/stream/concat) to preserve cache control metadata or structured content blocks created by other middleware.
 
 ### Dynamic model selection

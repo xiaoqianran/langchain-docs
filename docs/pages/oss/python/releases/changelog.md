@@ -14,6 +14,13 @@ Log of updates and improvements to our Python packages
 * **[Selective model fallback](/oss/python/langchain/middleware/built-in#model-fallback)**: Set `fallback_on` in `ModelFallbackMiddleware` to exception types or a predicate. Exceptions that do not match propagate without trying another model.
 * **[MCP timeouts and recovery](/oss/python/langchain/mcp/tools#errors)**: Clients created by `MCPAdapter` use a five-minute timeout per request. Tool-call timeouts and dropped connections reach the model as error `ToolMessage`s instead of ending the run.
 
+**Dec 8, 2026**
+
+## `langgraph` v1.3.0
+
+* **Python 3.11 or later required**: `langgraph` 1.3 drops Python 3.10 support, matching `langchain-core` 1.8. Upgrade Python before upgrading this package. ([#9977](https://github.com/langchain-ai/langgraph/pull/9977))
+* **Stable ids for id-less input messages**: When `configurable["run_id"]` is a UUID, root-graph input messages with no id (or `""`) get a deterministic `uuid5` derived from that run id, channel, and index. Servers can find those messages without reading checkpoints. The trace `run_id` in the config is not used. Without a UUID `configurable["run_id"]`, or when the derived id is already on the thread, ids stay random. ([#9991](https://github.com/langchain-ai/langgraph/pull/9991))
+
 **Nov 11, 2026**
 
 ## `langchain` v1.5.0

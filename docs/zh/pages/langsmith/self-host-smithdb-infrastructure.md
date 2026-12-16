@@ -16,7 +16,7 @@ SmithDB 在自托管 LangSmith 部署中添加了三个基础设施依赖项：P
 
 ## 要求
 
-在启用 SmithDB 之前，请提供：* 用于 SmithDB 元存储的**专用的空 PostgreSQL 数据库**。不要使用存储其余LangSmith操作数据的PostgreSQL数据库。
+在启用 SmithDB 之前，请提供：* **专用 PostgreSQL 实例**，带有用于 SmithDB 元存储的空数据库。
 * 用于 SmithDB 持久数据的**专用对象存储桶**。
 * **用于查询、摄取和压缩工作的缓存存储**：网络连接磁盘或本地 SSD，以获得最佳缓存性能。
 * 与数据库和对象存储的专用网络连接，以及两者的凭据或工作负载身份。
@@ -24,7 +24,7 @@ SmithDB 在自托管 LangSmith 部署中添加了三个基础设施依赖项：P
 
 ## PostgreSQL 元存储
 
-元存储保存 SmithDB 目录和协调数据。为元存储创建一个空数据库。 SmithDB 在安装期间初始化架构。
+元存储保存 SmithDB 目录和协调数据。在其自己的 PostgreSQL 实例上为元存储创建一个空数据库。这将 SmithDB 与 LangSmith 数据库的加载和恢复操作隔离开来。 SmithDB 在安装期间初始化架构。
 
 使用 PostgreSQL 18 或更高版本并允许来自 Kubernetes 集群的数据库连接。有关数据库选项和连接性，请参阅[Provider setup](#provider-setup)。
 
@@ -67,7 +67,7 @@ SmithDB 在自托管 LangSmith 部署中添加了三个基础设施依赖项：P
 
 对象存储是 SmithDB 的持久数据层。使用与 Kubernetes 集群位于同一区域的为 SmithDB 数据保留的存储桶，以最大程度地减少延迟和传输成本。
 
-此存储桶与可选的 [LangSmith blob storage](/langsmith/self-host-blob-storage) 分开，后者存储更广泛的 LangSmith 部署的有效负载和附件。
+该存储桶与可选的 [LangSmith blob storage](/langsmith/self-host-blob-storage) 分开，后者存储更广泛的 LangSmith 部署的有效负载和附件。
 
 不要添加使对象按自己的计划过期的存储桶生命周期规则。删除活动对象可能会导致数据不可用。
 
@@ -97,7 +97,7 @@ SmithDB 工作负载共享 `smithdb.serviceAccount`。* **默认**：图表创�
 >
 > `smithdb.cache` 需要 Helm 图表 `0.17.0` 或更高版本。 LangSmith 0.16 选项卡显示早期图表的等效配置。
 
-* **网络附加磁盘**：LangSmith 0.17 上的默认值。 Kubernetes 从 StorageClass 为每个 Pod 提供一个卷，因此不需要专用的节点池。
+* **网络连接磁盘**：LangSmith 0.17 上的默认值。 Kubernetes 从 StorageClass 为每个 Pod 提供一个卷，因此不需要专用的节点池。
 * **本地 SSD**：LangSmith 0.16 上的默认值和 0.17 上的显式覆盖。推荐用于生产，它可以提供最佳的缓存性能。需要一个节点池，其本地磁盘支持 Kubernetes 临时存储。升级到 0.17 将默认缓存从 `emptyDir` 移动到每个 Pod 的 PersistentVolumeClaim。要保留本地 SSD，请将 [0.17 local SSD values](#local-ssd) 添加到同一升级中。如果您向前传输自定义缓存卷，请将它们从 `local-ssd-storage` 重命名为 `cache`。
 
 ### 网络附加磁盘
@@ -214,7 +214,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 
 > [标签] LangSmith 0.17
 >
-> 在每个使用磁盘的组件上，设置一个名为 `cache` 的 `emptyDir` 以及匹配的 `ephemeral-storage` 请求和限制。该图表从该限制得出查询磁盘缓存限制。
+> 在每个使用磁盘的组件上，设置一个名为 `cache` 的 `emptyDir` 以及匹配的 `ephemeral-storage` 请求和限制。该图表根据该限制得出查询磁盘缓存限制。
 >
 > ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > smithdb:
@@ -570,7 +570,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 > > ```
 >>>> 在此示例中，`instanceStorePolicy: RAID0` 使本地 NVMe 可用作节点临时存储。 `smithdb-instance-store` NodePool 需要至少 800 GiB，并且仅在空时进行整合，避免使用热缓存对节点进行不必要的改动。
 >>
->> 800 GiB 楼层适合 `medium` 层。根据您所选层中最大的每个副本临时存储请求以及节点余量来确定需求大小。参见[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale)。
+>> 800 GiB 楼层适合 `medium` 层。根据您选择的层中最大的每个副本临时存储请求以及节点余量来确定需求大小。参见[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale)。
 >
 > 对于自定义 AMI，引导程序必须格式化并挂载 kubelet 和容器运行时存储的实例存储设备。
 >
@@ -725,7 +725,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >
 > 使用满足 [metastore requirements](#postgresql-metastore) 的 AlloyDB 或 Cloud SQL for PostgreSQL。
 >
->> [accordion] 通过 AlloyDB Auth Proxy 连接
+>> [accordion] 通过 AlloyDB Auth 代理连接
 >>
 >> SmithDB 可以通过在每个 SmithDB pod 中作为 sidecar 运行的 [AlloyDB Auth Proxy](https://docs.cloud.google.com/alloydb/docs/auth-proxy/overview) 访问 AlloyDB。 SmithDB 通过环回连接到代理；代理向 Google Cloud 进行身份验证并加密上游连接。代理不会创建网络连接，因此 GKE 仍然需要通过私有 IP、Private Service Connect 或公共 IP 到 AlloyDB 的路由。
 >>
@@ -766,7 +766,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 > >     metastore:
 > >       useSsl: false
 > > ```
->>> > Add `--psc` for Private Service Connect, `--public-ip` for public IP, or `--auto-iam-authn` for IAM database authentication, which also needs `roles/alloydb.databaseUser` and a matching IAM database user.如果迁移作业从未完成，请确认`restartPolicy: Always`。如果环回连接因 TLS 错误而失败，请确认 `useSsl` 是 `false`。
+>>>> 添加`--psc`用于私有服务连接，`--public-ip`用于公共IP，或`--auto-iam-authn`用于IAM数据库身份验证，还需要`roles/alloydb.databaseUser`和匹配的IAM数据库用户。如果迁移作业从未完成，请确认`restartPolicy: Always`。如果环回连接因 TLS 错误而失败，请确认 `useSsl` 是 `false`。
 >
 > ### 配置云存储访问
 >
@@ -793,7 +793,7 @@ kubectl exec -n NAMESPACE POD_NAME -- df -h /data
 >
 >> [手风琴] GCS HMAC 迁移配置
 >>
->> 优先选择 Workload Identity 进行 GCS blob 访问。 If LangSmith must use GCS HMAC keys, set `smithdb.migration.job.extraEnv` (`smithdb.migration.deployment.extraEnv` on LangSmith 0.16) to force the S3-compatible source and reference the existing LangSmith secret (`blob_storage_access_key` / `blob_storage_access_key_secret`):
+>> 优先选择 Workload Identity 进行 GCS blob 访问。如果 LangSmith 必须使用 GCS HMAC 密钥，请设置 `smithdb.migration.job.extraEnv`（LangSmith 0.16 上的 `smithdb.migration.deployment.extraEnv`）以强制 S3 兼容源并引用现有 LangSmith 密钥 (`blob_storage_access_key` / `blob_storage_access_key_secret`)：
 >>
 >> ```yaml LangSmith 0.17 theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > smithdb:

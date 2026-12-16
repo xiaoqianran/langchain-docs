@@ -651,7 +651,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 
 > [tab] cURL
 >
-> `GET /api/v2/runs/{run_id}` requires an additional `project_id` (UUID) query parameter that `GET /api/v1/runs/{run_id}` did not need. It also accepts an optional `start_time`—providing it speeds up retrieval but is not required. Resolve the project UUID via a `GET /api/v1/sessions` request first.
+> `GET /api/v2/runs/{run_id}` requires an additional `project_id` (UUID) query parameter that `GET /api/v1/runs/{run_id}` did not need. It also accepts an optional `start_time`—providing it speeds up retrieval but is not required. To resolve the project UUID by name, call `GET /api/v2/sessions?name=<project-name>&page_size=1` and read `items[0].id`.
 >
 > > [tab] Before
 > >

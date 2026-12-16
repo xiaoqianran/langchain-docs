@@ -6,9 +6,9 @@
 
 为 Deep Agents 选择并配置文件系统后端。您可以指定到不同后端的路由、实施虚拟文件系统并实施策略。
 
-Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `grep` 等工具向代理公开文件系统表面。这些工具通过可插入后端运行。 `read_file` 工具本身支持所有后端的二进制文件（图像、PDF、音频、视频），返回带有类型 `content` 和 `mimeType` 的 `ReadResult`。
+Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `grep` 等工具向代理公开文件系统表面。这些工具通过可插入后端运行。 `read_file` 工具本身支持跨所有后端的二进制文件（图像、PDF、音频、视频），返回带有类型 `content` 和 `mimeType` 的 `ReadResult`。
 
-沙箱和 [⟦T52⟧](https://reference.langchain.com/javascript/deepagents/backends/LocalShellBackend) 还提供了 `execute` 工具。
+沙箱和 [⟦T56⟧](https://reference.langchain.com/javascript/deepagents/backends/LocalShellBackend) 还提供了 `execute` 工具。
 本页说明如何：
 
 * [Choose a backend](#specify-a-backend)
@@ -31,7 +31,7 @@ Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `
 >
 > 当您在 [LangSmith Agent Server](/langsmith/agent-server#persistence) 上部署时，会自动配置商店。使用 [LangSmith](/langsmith/observability) 跟踪来调试文件路径、权限拒绝和跨线程存储。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
 >
-> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
+> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监控您的痕迹、检测问题并提出修复建议。
 
 > [!提示]
 >
@@ -42,7 +42,7 @@ Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `
 以下是一些预构建的文件系统后端，您可以将它们快速与深度代理一起使用：|内置后端|描述 |
 | - | - |
 | [Default](#statebackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen")` 线程范围。代理的默认文件系统后端存储在`langgraph`状态。文件在线程内持续存在（通过检查点），并且不会跨线程共享。 |
-| [Local filesystem persistence](#filesystembackend-local-disk) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=FilesystemBackend(root_dir="/Users/nh/Desktop/"))` 这使深度代理可以访问本地计算机的文件系统。您可以指定代理有权访问的根目录。请注意，任何提供的 `root_dir` 必须是绝对路径。通常，包装在[CompositeBackend](#compositebackend-router)中，以将内部代理数据（卸载的工具结果、对话历史记录）与项目文件分开。 |
+| [Local filesystem persistence](#filesystembackend-local-disk) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=FilesystemBackend(root_dir="/Users/nh/Desktop/"))` 这使深度代理可以访问本地计算机的文件系统。您可以指定代理有权访问的根目录。请注意，任何提供的 `root_dir` 必须是绝对路径。通常，包装在 [CompositeBackend](#compositebackend-router) 中，以将内部代理数据（卸载的工具结果、对话历史记录）与项目文件分开。 |
 | [Durable store (LangGraph store)](#storebackend-langgraph-store) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=StoreBackend(namespace=lambda rt: (rt.server_info.user.identity,)), store=InMemoryStore())` 这使代理可以访问“跨线程持久化”的长期存储。这对于存储适用于代理多次执行的长期记忆或指令非常有用。 |
 | [Context Hub](#contexthubbackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=ContextHubBackend("my-agent"))` 将文件持久存储在 LangSmith Hub 存储库中，无需配置单独的 LangGraph 存储。 |
 | [Sandbox](/oss/javascript/deepagents/sandboxes) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=sandbox)` 在隔离环境中执行代码。沙箱提供文件系统工具以及用于运行 shell 命令的`execute`工具。从 LangSmith、AgentCore、Daytona 或其他 [sandbox integrations](/oss/javascript/integrations/sandboxes) 中进行选择。 || [Local shell](#localshellbackend-local-shell) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=LocalShellBackend(root_dir=".", env={"PATH": "/usr/bin:/bin"}))` 文件系统和 shell 直接在主机上执行。无隔离——仅在受控开发环境中使用。请参阅下面的[security considerations](#localshellbackend-local-shell)。 |
@@ -99,7 +99,7 @@ const agent2 = createDeepAgent({
 
 **它是如何工作的：**
 
-* 通过[⟦T64⟧](https://reference.langchain.com/javascript/deepagents/backends/StateBackend)将文件存储在当前线程的LangGraph代理状态中。
+* 通过[⟦T68⟧](https://reference.langchain.com/javascript/deepagents/backends/StateBackend)将文件存储在当前线程的LangGraph代理状态中。
 * 通过检查点在同一线程上的多个代理之间持续存在。文件不在线程之间共享。
 
 **最适合：**
@@ -110,7 +110,7 @@ const agent2 = createDeepAgent({
 请注意，此后端在主管代理和子代理之间共享，子代理写入的任何文件都将保留在LangGraph代理状态
 即使该子代理执行完成后也是如此。这些文件将继续可供主管代理和其他子代理使用。
 
-### FilesystemBackend（本地磁盘）[⟦T65⟧](https://reference.langchain.com/javascript/deepagents/backends/FilesystemBackend) 在可配置的根目录下读取和写入真实文件。
+### FilesystemBackend（本地磁盘）[⟦T69⟧](https://reference.langchain.com/javascript/deepagents/backends/FilesystemBackend) 在可配置的根目录下读取和写入真实文件。
 
 > [!警告]
 >
@@ -136,7 +136,7 @@ const agent2 = createDeepAgent({
 >
 > 1. 开启[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)审核敏感操作。
 > 2. 从可访问的文件系统路径中排除机密（尤其是在 CI/CD 中）。
-> 3. 对于需要文件系统交互的生产环境，使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
+> 3. 对于需要文件系统交互的生产环境使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
 > 4. **始终** 将 `virtual_mode=True` 与 `root_dir` 一起使用以启用基于路径的访问限制（阻止 `..`、`~` 和根目录之外的绝对路径）。
 >
 > 请注意，即使设置了 `root_dir`，默认值 (`virtual_mode=False`) 也不提供安全性。
@@ -198,6 +198,24 @@ import { createDeepAgent, FilesystemBackend } from "deepagents";
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  backend: new FilesystemBackend({ rootDir: ".", virtualMode: true }),
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, FilesystemBackend } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   backend: new FilesystemBackend({ rootDir: ".", virtualMode: true }),
 });
 ```
@@ -350,11 +368,31 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, LocalShellBackend } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const backend = new LocalShellBackend({ workingDirectory: "." });
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  backend,
+});
+```
+
 **它是如何工作的：**
 
 * 使用 `execute` 工具扩展 `FilesystemBackend`，用于在主机上运行 shell 命令。
 * 命令使用 `subprocess.run(shell=True)` 直接在您的计算机上运行，​​无需沙箱。
-* 支持环境变量`timeout`（默认120秒）、`max_output_bytes`（默认100,000）、`env`和`inherit_env`。
+* 支持`timeout`（默认120秒）、`max_output_bytes`（默认100,000）、`env`和`inherit_env`环境变量。
 * Shell 命令使用`root_dir` 作为工作目录，但可以访问系统上的任何路径。
 
 **最适合：**
@@ -379,9 +417,7 @@ const agent = createDeepAgent({
   }),
   store,
 });
-```
-
-```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+``````ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, StoreBackend } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
 
@@ -413,7 +449,9 @@ const agent = createDeepAgent({
   }),
   store,
 });
-``````ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```
+
+```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, StoreBackend } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
 
@@ -481,6 +519,32 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, StoreBackend } from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Agent Server
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  backend: new StoreBackend({
+    namespace: ({ config }) => [
+      String(config?.configurable?.langgraph_auth_user_id),
+    ],
+  }),
+  store,
+});
+```
+
 > [!注意]
 >
 > 部署到[LangSmith Agent Server](/langsmith/agent-server#persistence)时，省略`store`参数。平台自动为您的代理商提供商店。
@@ -491,11 +555,11 @@ const agent = createDeepAgent({
 
 **它是如何工作的：**
 
-* [⟦T105⟧](https://reference.langchain.com/javascript/deepagents/backends/StoreBackend) 将文件存储在运行时提供的LangGraph [⟦T106⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 中，从而实现跨线程持久存储。
+* [⟦T109⟧](https://reference.langchain.com/javascript/deepagents/backends/StoreBackend) 将文件存储在运行时提供的LangGraph [⟦T110⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 中，从而实现跨线程持久存储。
 
 **最适合：**
 
-* 当您已经使用配置的 LangGraph 存储运行时（例如，Redis、Postgres 或[⟦T107⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 背后的云实现）。
+* 当您已经使用配置的 LangGraph 存储运行时（例如，Redis、Postgres 或[⟦T111⟧](https://reference.langchain.com/javascript/langchain-core/stores/BaseStore) 背后的云实现）。
 * 当您通过 [LangSmith Agent Server](/langsmith/agent-server#persistence) 部署代理时（会自动为您的代理配置商店）。
 
 #### 命名空间工厂
@@ -516,7 +580,7 @@ type StoreBackendNamespaceFactory = (context: {
 ```
 
 上下文规定：* `state`—当前图形状态（如果可用）
-* `config`—可运行的配置元数据和`configurable`值（如果可用）
+* `config`—可运行的配置元数据和 `configurable` 值（如果可用）
 * `assistantId`—从配置元数据或注入的运行时解析的助手标识符
 
 **常见的命名空间模式：**
@@ -560,9 +624,9 @@ const staticBackend = new StoreBackend({
 
 `ContextHubBackend` 将代理的文件系统存储在 LangSmith Context Hub 存储库中。它可以使用独立存储库或链接到技能存储库的代理存储库。
 
-**存储库结构：** 在 Context Hub 中，*代理存储库* 保存代理的顶级指令和配置（例如，`AGENTS.md`、`tools.json`）。它可以链接到一个或多个“技能库”，每个库都打包为可重用功能（例如，带有电子邮件格式或代码审查说明的`SKILL.md`）。当您通过`ContextHubBackend("my-agent")`时，后端将代理存储库挂载到文件系统根目录；链接的技能存储库显示为`/skills/`下的子目录。
+**存储库结构：** 在 Context Hub 中，*代理存储库* 保存代理的顶级指令和配置（例如，`AGENTS.md`、`tools.json`）。它可以链接到一个或多个“技能库”，每个库都打包为可重用功能（例如，带有电子邮件格式或代码审查说明的`SKILL.md`）。当您传递`ContextHubBackend("my-agent")`时，后端将代理存储库挂载到文件系统根目录；链接的技能存储库显示为`/skills/`下的子目录。
 
-这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解其基本原理。
+这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解原理。
 
 使用 `owner/name` 或 `name` 格式的存储库标识符构建它。
 
@@ -582,7 +646,7 @@ const staticBackend = new StoreBackend({
 
 **最适合：**
 
-* LangSmith-本机持久文件系统持久性，无需单独连接LangGraph`BaseStore`。
+* LangSmith-原生持久文件系统持久性，无需单独连接LangGraph`BaseStore`。
 * 受益于文件系统更改的集线器提交历史记录的工作流程。
 
 ### CompositeBackend（路由器）
@@ -741,9 +805,40 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import {
+  createDeepAgent,
+  CompositeBackend,
+  StateBackend,
+  StoreBackend,
+} from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const store = new InMemoryStore();
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  backend: new CompositeBackend(new StateBackend(), {
+    "/memories/": new StoreBackend({
+      namespace: () => ["memories"],
+    }),
+  }),
+  store,
+});
+```
+
 **它是如何工作的：**
 
-* [⟦T139⟧](https://reference.langchain.com/javascript/deepagents/backends/CompositeBackend) 根据路径前缀将文件操作路由到不同的后端。
+* [⟦T143⟧](https://reference.langchain.com/javascript/deepagents/backends/CompositeBackend) 根据路径前缀将文件操作路由到不同的后端。
 * 保留列表和搜索结果中的原始路径前缀。
 
 **最适合：*** 当您想要为代理提供线程范围和跨线程存储时，`CompositeBackend` 允许您同时提供 `StateBackend` 和 `StoreBackend`
@@ -795,7 +890,7 @@ const agent = createDeepAgent({
 
 有效负载存储在`/blobs/<sha256>`下。消息历史记录保留内容寻址引用。在每次模型调用之前，中间件都会从其缓存或后端恢复原始媒体。重新读取未更改的内容会重用相同的 blob；更改的内容会创建一个新的 blob。
 
-使用在图状态之外存储 blob 的后端，例如沙箱或`FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
+使用在图状态之外存储 blob 的后端，例如沙箱或 `FilesystemBackend`。当 blob 路径路由到`StateBackend`（包括通过`CompositeBackend`）时，卸载不起作用。如果保留 `StateBackend` 作为默认后端，请将 blob 目录路由到外部存储。
 
 > [!注意]
 >
@@ -803,11 +898,11 @@ const agent = createDeepAgent({
 
 ## 自定义后端
 
-实现自定义后端以将 Deep Agents 连接到存储系统，例如数据库、对象存储和远程文件系统。有关示例，请参阅[community-built backends](/oss/javascript/integrations/backends)。
+实现自定义后端以将Deep Agents连接到存储系统，例如数据库、对象存储和远程文件系统。有关示例，请参阅[community-built backends](/oss/javascript/integrations/backends)。
 
 ### 实现后端协议
 
-实现[⟦T178⟧](https://reference.langchain.com/javascript/deepagents/backends/BackendProtocol)（`BackendProtocolV2`）并提供以下方法：|方法|签名|它有什么作用 |
+实现[⟦T182⟧](https://reference.langchain.com/javascript/deepagents/backends/BackendProtocol)（`BackendProtocolV2`）并提供以下方法：|方法|签名|它有什么作用 |
 | - | - | - |
 | `ls` | `(path: string) => Promise<LsResult>` |列出给定路径中的文件和目录。 |
 | `read` | `(filePath: string, offset?, limit?) => Promise<ReadResult>` |返回文件内容，可以选择分页。二进制文件返回带有 `mimeType` 的 `Uint8Array` 内容。 |
@@ -817,9 +912,9 @@ const agent = createDeepAgent({
 | `glob` | `(pattern: string, path?: string) => Promise<GlobResult>` |返回与全局模式匹配的路径。 |
 | `grep` | `(pattern: string, path?, glob?) => Promise<GrepResult>` |在文件内容中搜索文字字符串。 |
 
-要还支持 `execute` 工具（运行 shell 命令），请实现 [⟦T198⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
+要同时支持 `execute` 工具（运行 shell 命令），请实现 [⟦T202⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
 
-所有方法都必须返回带有可选 `error` 字段的结构化 Result 对象，不要抛出丢失文件或无效模式。
+所有方法都必须返回带有可选 `error` 字段的结构化结果对象 - 不要抛出丢失文件或无效模式。
 
 > [accordion] 示例：S3 风格的后端骨架
 >
@@ -882,7 +977,7 @@ const agent = createDeepAgent({
 
 ## 添加策略挂钩
 
-对于超出基于路径的允许/拒绝规则（速率限制、审核日志记录、内容检查）的自定义验证逻辑，通过子类化或包装后端来强制实施企业规则。
+对于超出基于路径的允许/拒绝规则（速率限制、审核日志记录、内容检查）的自定义验证逻辑，通过子类化或包装后端来强制执行企业规则。
 
 阻止在选定前缀（子类）下写入/编辑：
 
@@ -962,7 +1057,7 @@ class PolicyWrapper implements BackendProtocolV2 {
 >
 > 多模式文件支持（PDF、音频、视频）需要`deepagents>=1.9.0`。
 
-V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文件扩展名的MIME类型确定）时，它返回一个带有`Uint8Array`内容的`ReadResult`和相应的`mimeType`。文本文件返回`string`内容。
+V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文件扩展名的MIME类型确定）时，它返回一个带有`Uint8Array`内容和相应的`mimeType`的`ReadResult`。文本文件返回`string`内容。
 
 ### 支持的 MIME 类型|类别 |扩展 | MIME 类型 |
 | - | - | - |
@@ -970,7 +1065,7 @@ V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文
 |音频| `.mp3`、`.wav`、`.aiff`、`.aac`、`.ogg`、`.flac` | `audio/mpeg`、`audio/wav`、`audio/aiff`、`audio/aac`、`audio/ogg`、`audio/flac` |
 |视频 | `.mp4`、`.webm`、`.mpeg`/`.mpg`、`.mov`、`.avi`、`.flv`、`.wmv`、`.3gpp` | `video/mp4`、`video/webm`、`video/mpeg`、`video/quicktime`、`video/x-msvideo`、`video/x-flv`、`video/x-ms-wmv`、`video/3gpp` |
 |文件 | `.pdf`、`.ppt`、`.pptx` | `application/pdf`、`application/vnd.ms-powerpoint`、`application/vnd.openxmlformats-officedocument.presentationml.presentation` |
-|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等 |
+|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等|
 
 ### 读取二进制文件
 
@@ -1085,7 +1180,7 @@ const agent = createDeepAgent({
   * 列出指定目录中的文件和目录（非递归）。目录的路径中有一个尾随的 `/` 和 `is_dir=true`。如果有，请包括 `is_dir`、`size`、`modified_at`。
 
 * **`read(filePath: string, offset?: number, limit?: number) → ReadResult`**
-  * 读取文件内容。对于文本文件，内容按行偏移量/限制（默认偏移量 0，限制 500）分页。对于二进制文件，将返回完整的原始 `Uint8Array` 内容以及 `mimeType` 字段集。如果文件丢失，则返回`{ error: "File '/x' not found" }`。
+  * 读取文件内容。对于文本文件，内容按行偏移量/限制（默认偏移量 0，限制 500）分页。对于二进制文件，将返回完整的原始 `Uint8Array` 内容以及 `mimeType` 字段集。如果文件丢失，请返回`{ error: "File '/x' not found" }`。
 
 * **`readRaw(filePath: string) → ReadRawResult`**
   * 将文件内容读取为原始`FileData`。返回包含时间戳的完整文件数据。
@@ -1179,4 +1274,4 @@ const agent = createDeepAgent({
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/backends.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/backends.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -4,7 +4,7 @@
 
 # 获取数据集的实验视图覆盖配置
 
-/langsmith/langsmith-platform-openapi.json 获取 /datasets/{dataset_id}/experiment-view-overrides
+/langsmith/langsmith-platform-openapi.json 获取 /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides
 检索特定数据集的所有实验视图覆盖配置。
 该端点返回列显示覆盖，包括颜色渐变，
 精度设置和列可见性配置，可自定义如何

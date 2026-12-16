@@ -207,6 +207,24 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, FilesystemBackend } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  backend: new FilesystemBackend({ rootDir: ".", virtualMode: true }),
+});
+```
+
 **How it works:**
 
 * Reads/writes real files under a configurable `root_dir`.
@@ -358,6 +376,26 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, LocalShellBackend } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const backend = new LocalShellBackend({ workingDirectory: "." });
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  backend,
+});
+```
+
 **How it works:**
 
 * Extends `FilesystemBackend` with the `execute` tool for running shell commands on the host.
@@ -482,6 +520,32 @@ const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Age
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  backend: new StoreBackend({
+    namespace: ({ config }) => [
+      String(config?.configurable?.langgraph_auth_user_id),
+    ],
+  }),
+  store,
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, StoreBackend } from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Agent Server
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   backend: new StoreBackend({
     namespace: ({ config }) => [
       String(config?.configurable?.langgraph_auth_user_id),
@@ -748,6 +812,37 @@ const store = new InMemoryStore();
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  backend: new CompositeBackend(new StateBackend(), {
+    "/memories/": new StoreBackend({
+      namespace: () => ["memories"],
+    }),
+  }),
+  store,
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import {
+  createDeepAgent,
+  CompositeBackend,
+  StateBackend,
+  StoreBackend,
+} from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const store = new InMemoryStore();
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   backend: new CompositeBackend(new StateBackend(), {
     "/memories/": new StoreBackend({
       namespace: () => ["memories"],

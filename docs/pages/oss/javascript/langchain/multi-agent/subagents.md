@@ -504,6 +504,32 @@ const mainAgent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const mainAgent = createAgent({
+  model: gatewayModel,
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
+```
+
 #### Enum constraint on dispatch tool
 
 Add an enum constraint to the `agent_name` parameter in your dispatch tool. This provides type safety and makes available agents explicit in the tool schema.
@@ -808,6 +834,53 @@ const task = tool(
 
 const mainAgent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: gatewayModel,
   tools: [task, listAgents],
   systemPrompt:
     "Use list_agents to discover available subagents, then use task to invoke them.",

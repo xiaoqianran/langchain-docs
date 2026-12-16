@@ -78,13 +78,13 @@ LangChain.js 以两种不同的方式对文档加载器进行分类：
 | - | - | :-: | - |
 | [⟦T9⟧](/oss/javascript/integrations/document_loaders/web_loaders/langsmith) |从 LangSmith 加载数据集和轨迹 | ✅ |应用程序接口 |
 
-## 所有文档加载器|整合 |下载 |
+## 所有文档加载器|整合|下载 |
 | :- | :- |
 | [⟦T10⟧](/oss/javascript/integrations/document_loaders/web_loaders/google_cloudsql_pg) | [  ⟦T22⟧](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
 | [⟦T11⟧](https://github.com/diffbot/langchain-diffbot-typescript) | [  ⟦T23⟧](https://www.npmjs.com/package/@diffbot/langchain) |
 | [⟦T12⟧](https://github.com/diffbot/langchain-diffbot-typescript) | [  ⟦T24⟧](https://www.npmjs.com/package/@diffbot/langchain) |
-| [⟦T13⟧](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader) | [  ⟦T25⟧](https://www.npmjs.com/package/@tubeagentkit/langchain-getyoutubetranscript) |
-| [⟦T14⟧](/oss/javascript/integrations/document_loaders/web_loaders/soniox) | [  ⟦T26⟧](https://www.npmjs.com/package/@soniox/langchain) |
+| [⟦T13⟧](/oss/javascript/integrations/document_loaders/web_loaders/soniox) | [  ⟦T25⟧](https://www.npmjs.com/package/@soniox/langchain) |
+| [⟦T14⟧](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader) | [  ⟦T26⟧](https://www.npmjs.com/package/@tubeagentkit/langchain-getyoutubetranscript) |
 | [⟦T15⟧](/oss/javascript/integrations/document_loaders/file_loaders/directory) |不适用 |
 | [⟦T16⟧](/oss/javascript/integrations/document_loaders/file_loaders/json) |不适用 |
 | [⟦T17⟧](/oss/javascript/integrations/document_loaders/file_loaders/jsonlines) |不适用 |

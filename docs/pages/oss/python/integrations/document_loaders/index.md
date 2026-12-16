@@ -131,6 +131,7 @@ The below document loaders allow you to load data from common data formats.
 | [`HwpHwpxLoader`](https://github.com/jaypakdevkr/HWP-Loader) | HWP/HWPX files |
 | [`DoclingLoader`](/oss/python/integrations/document_loaders/docling) | Various file types (see [https://docling-project.github.io/docling/](https://docling-project.github.io/docling/)) |
 | [`PolarisAIDataInsightLoader`](https://datainsight.polarisoffice.com/playground) | Various file types (see [https://datainsight.polarisoffice.com/documentation?docType=doc_extract](https://datainsight.polarisoffice.com/documentation?docType=doc_extract)) |
+| [`ReadAnyDocLoader`](https://readanydoc.com/docs/guides/integrations/) | PDF, images, DOCX, XLSX, PPTX, CSV and email files (see [https://readanydoc.com/docs/guides/file-types/](https://readanydoc.com/docs/guides/file-types/)) |
 
 > [!NOTE]
 >

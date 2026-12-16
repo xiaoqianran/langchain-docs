@@ -26,7 +26,7 @@
 >>
 >> `client.runs.retrieve()` 现在是异步的。用`await`来称呼它。
 >
-> 有关完整参数和字段列表，请参阅[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/runs/RunsResource/retrieve_v2)。
+> 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/runs/RunsResource/retrieve_v2)。
 
 > [选项卡] TypeScript
 >
@@ -34,7 +34,7 @@
 > | - | - |
 > | `client.readRun()` | `client.runs.retrieve()`（又名`client.runs.retrieveV2()`）|
 >
-> 完整参数和字段列表请参见[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Runs/retrieveV2)。
+> 有关完整参数和字段列表，请参阅[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Runs/retrieveV2)。
 
 > [选项卡] Java
 >
@@ -81,7 +81,7 @@
 > |之前 (`readRun`) |之后（`client.runs.retrieve`）|笔记|
 > | - | - | - |
 > | `runId` | `runId` |不变（位置参数）|
-> | `options.loadChildRuns` | *（已删除）* |使用 `client.traces.listRuns` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs)|
+> | `options.loadChildRuns` | *（已删除）* |使用 `client.traces.listRuns` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs) |
 > | *（不可用）* | `project_id` | **必填**—`snake_case`；拥有运行的项目的 UUID |
 > | *（不可用）* | `start_time` |可选—`snake_case`；运行的开始时间（RFC3339）；提供它可以加快检索速度。 v0.18 以下仅限 SmithDB 自托管所需 |
 > | *（默认返回所有字段）* | `selects` |现场投影；仅默认为`["ID"]`；字段名称均为大写 |> [选项卡] Java
@@ -97,20 +97,20 @@
 > | `startTime()` | `startTime()` |仍然是可选的；提供它可以加快检索速度。 v0.18 以下仅限 SmithDB 自托管所需 |
 > | `excludeS3StoredAttributes()` | *（已删除）* |没有同等的 |
 > | `excludeSerialized()` | *（已删除）* |没有同等的 |
-> | `includeMessages()` | *（已删除）* |没有同等的 |
+> | `includeMessages()` | *（已删除）* |没有同等的|
 > | *（不可用）* | `projectId()` | **必需** - 拥有运行的项目的 UUID |
 > | *（默认返回所有字段）* | `selects()` |现场投影；仅默认为`["ID"]`；字段名称均为大写 |> [选项卡] 前往
 >
 >> [!警告]
 >>
->> `GetV2()` 需要 `ProjectID`，它取代了删除的 `SessionID`。 `StartTime` 仍然是可选的——只要它可以加快检索速度，但不是必需的。
+>> `GetV2()` 需要`ProjectID`，它取代了删除的`SessionID`。 `StartTime` 仍然是可选的——只要它可以加快检索速度，但不是必需的。
 >
 > |之前 (`RunGetParams`) |之后（`RunGetV2Params`）|笔记|
 > | - | - | - |
 > | `runID`（位置）| `runID`（位置）|不变 |
-> | `ExcludeS3StoredAttributes` | *（已删除）* |没有同等的 |
-> | `ExcludeSerialized` | *（已删除）* |没有同等的 |
-> | `IncludeMessages` | *（已删除）* |没有同等的 |
+> | `ExcludeS3StoredAttributes` | *（已删除）* |没有同等的|
+> | `ExcludeSerialized` | *（已删除）* |没有同等的|
+> | `IncludeMessages` | *（已删除）* |没有同等的|
 > | `SessionID` | *（已删除）* |替换为`ProjectID` |
 > | `StartTime` | `StartTime` |仍然是可选的；提供它可以加快检索速度。 v0.18 以下仅限 SmithDB 自托管所需 |
 > | *（不可用）* | `ProjectID` | **必需** - 拥有运行的项目的 UUID |
@@ -215,7 +215,7 @@
 > | `run.firstTokenTime` | `run.first_token_time` |更名为`snake_case` |
 > | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒）|
 > | `run.inDataset` | `run.is_in_dataset` |更名|
-> | `run.child_run_ids` | *（已删除）* |过滤 `parent_run_ids` 上的跟踪运行。参见[Load a run's child runs](#load-a-runs-child-runs)|
+> | `run.child_run_ids` | *（已删除）* |过滤 `parent_run_ids` 上的跟踪运行。请参阅[Load a run's child runs](#load-a-runs-child-runs) |
 > | `run.child_runs` | *（已删除）* |按 `parent_run_ids` 中的最后一个条目对跟踪运行进行分组。请参阅[Load a run's child runs](#load-a-runs-child-runs) |
 > | `run.serialized` | *（已删除）* |使用`run.manifest` |
 > | `run.manifestId` | *（已删除）* |使用`run.manifest` |
@@ -273,18 +273,18 @@
 > | `run.referenceDatasetId()` | `run.referenceDatasetId()` |不变 |
 > | `run.threadId()` | `run.threadId()` |不变 |
 > | `run.shareToken()` | *（已删除）* |使用`run.shareUrl()`（完整 URL，仅在共享运行时设置）|
-> | `run.childRunIds()` | *（已删除）* |没有同等的 |
-> | `run.directChildRunIds()` | *（已删除）* |没有同等的 |
+> | `run.childRunIds()` | *（已删除）* |没有同等的|
+> | `run.directChildRunIds()` | *（已删除）* |没有同等的|
 > | `run.serialized()` | *（已删除）* |使用`run.manifest()` |
 > | `run.manifestId()` | *（已删除）* |使用`run.manifest()`|
-> | `run.messages()` | *（已删除）* |没有同等的 |
-> | `run.executionOrder()` | *（已删除）* |没有同等的 |
-> | `run.lastQueuedAt()` | *（已删除）* |没有同等的 |
-> | `run.traceFirstReceivedAt()` | *（已删除）* |没有同等的 |
-> | `run.traceMaxStartTime()` | *（已删除）* |没有同等的 |
-> | `run.traceMinStartTime()` | *（已删除）* |没有同等的 |
-> | `run.traceTier()` | *（已删除）* |没有同等的 |
-> | `run.traceUpgrade()` | *（已删除）* |没有同等的 |> | `run.ttlSeconds()` | *（已删除）* |没有同等的 |
+> | `run.messages()` | *（已删除）* |没有同等的|
+> | `run.executionOrder()` | *（已删除）* |没有同等的|
+> | `run.lastQueuedAt()` | *（已删除）* |没有同等的|
+> | `run.traceFirstReceivedAt()` | *（已删除）* |没有同等的|
+> | `run.traceMaxStartTime()` | *（已删除）* |没有同等的|
+> | `run.traceMinStartTime()` | *（已删除）* |没有同等的|
+> | `run.traceTier()` | *（已删除）* |没有同等的|
+> | `run.traceUpgrade()` | *（已删除）* |没有同等的|> | `run.ttlSeconds()` | *（已删除）* |没有同等的|
 > | *（不可用）* | `run.attachments()` |新功能：附件的预签名下载 URL（替换 S3 URL 字段）|
 > | *（不可用）* | `run.latencySeconds()` |新：挂钟持续时间（以秒为单位）|
 > | *（不可用）* | `run.isRoot()` |新 |
@@ -323,7 +323,7 @@
 > | `run.PromptTokens` | `run.PromptTokens` |不变 |
 > | `run.CompletionCost` | `run.CompletionCost` |不变 |
 > | `run.CompletionCostDetails` | `run.CompletionCostDetails.Raw` |字段现在包裹了地图；访问`.Raw`以获得`map[string]float64`（原为`map[string]string`）|
-> | `run.CompletionTokenDetails` | `run.CompletionTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变）|
+> | `run.CompletionTokenDetails` | `run.CompletionTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变） |
 > | `run.CompletionTokens` | `run.CompletionTokens` |不变 |
 > | `run.TotalCost` | `run.TotalCost` |不变 |
 > | `run.TotalTokens` | `run.TotalTokens` |不变 |
@@ -333,24 +333,24 @@
 > | `run.ThreadID` | `run.ThreadID` |不变 |
 > | `run.SessionID` | `run.ProjectID` |更名|
 > | `run.InDataset` | `run.IsInDataset` |更名|
-> | `run.ChildRunIDs` | *（已删除）* |没有同等的 |
-> | `run.DirectChildRunIDs` | *（已删除）* |没有同等的 |
-> | `run.ExecutionOrder` | *（已删除）* |没有同等的 |
+> | `run.ChildRunIDs` | *（已删除）* |没有同等的|
+> | `run.DirectChildRunIDs` | *（已删除）* |没有同等的|
+> | `run.ExecutionOrder` | *（已删除）* |没有同等的|
 > | `run.InputsS3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `run.LastQueuedAt` | *（已删除）* |没有同等的 |
+> | `run.LastQueuedAt` | *（已删除）* |没有同等的|
 > | `run.ManifestID` | *（已删除）* |使用`run.Manifest` |
 > | `run.ManifestS3ID` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `run.Messages` | *（已删除）* |没有同等的 |> | `run.OutputsS3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
+> | `run.Messages` | *（已删除）* |没有同等的|> | `run.OutputsS3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `run.ParentRunID` | *（已删除）* |使用`run.ParentRunIDs` |
 > | `run.S3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `run.Serialized` | *（已删除）* |使用`run.Manifest` |
 > | `run.ShareToken` | *（已删除）* |使用`run.ShareURL` |
-> | `run.TraceFirstReceivedAt` | *（已删除）* |没有同等的 |
-> | `run.TraceMaxStartTime` | *（已删除）* |没有同等的 |
-> | `run.TraceMinStartTime` | *（已删除）* |没有同等的 |
-> | `run.TraceTier` | *（已删除）* |没有同等的 |
-> | `run.TraceUpgrade` | *（已删除）* |没有同等的 |
-> | `run.TtlSeconds` | *（已删除）* |没有同等的 |
+> | `run.TraceFirstReceivedAt` | *（已删除）* |没有同等的|
+> | `run.TraceMaxStartTime` | *（已删除）* |没有同等的|
+> | `run.TraceMinStartTime` | *（已删除）* |没有同等的|
+> | `run.TraceTier` | *（已删除）* |没有同等的|
+> | `run.TraceUpgrade` | *（已删除）* |没有同等的|
+> | `run.TtlSeconds` | *（已删除）* |没有同等的|
 > | *（不可用）* | `run.Attachments` |新功能：将附件文件名映射到预签名的下载 URL |
 > | *（不可用）* | `run.ErrorPreview` |新：截断的错误片段 |
 > | *（不可用）* | `run.IsRoot` |新 |
@@ -399,24 +399,24 @@
 > | `thread_id` | `thread_id` |不变 |
 > | `session_id` | `project_id` |更名|
 > | `in_dataset` | `is_in_dataset` |更名|
-> | `child_run_ids` | *（已删除）* |没有同等的 |
-> | `direct_child_run_ids` | *（已删除）* |没有同等的 |
-> | `execution_order` | *（已删除）* |没有同等的 |
+> | `child_run_ids` | *（已删除）* |没有同等的|
+> | `direct_child_run_ids` | *（已删除）* |没有同等的|
+> | `execution_order` | *（已删除）* |没有同等的|
 > | `inputs_s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `last_queued_at` | *（已删除）* |没有同等的 |
+> | `last_queued_at` | *（已删除）* |没有同等的|
 > | `manifest_id` | *（已删除）* |使用`manifest` |
 > | `manifest_s3_id` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `messages` | *（已删除）* |没有同等的 |
+> | `messages` | *（已删除）* |没有同等的|
 > | `outputs_s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |> | `parent_run_id` | *（已删除）* |使用`parent_run_ids`|
 > | `s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `serialized` | *（已删除）* |使用`manifest` |
 > | `share_token` | *（已删除）* |使用`share_url`|
-> | `trace_first_received_at` | *（已删除）* |没有同等的 |
-> | `trace_max_start_time` | *（已删除）* |没有同等的 |
-> | `trace_min_start_time` | *（已删除）* |没有同等的 |
-> | `trace_tier` | *（已删除）* |没有同等的 |
-> | `trace_upgrade` | *（已删除）* |没有同等的 |
-> | `ttl_seconds` | *（已删除）* |没有同等的 |
+> | `trace_first_received_at` | *（已删除）* |没有同等的|
+> | `trace_max_start_time` | *（已删除）* |没有同等的|
+> | `trace_min_start_time` | *（已删除）* |没有同等的|
+> | `trace_tier` | *（已删除）* |没有同等的|
+> | `trace_upgrade` | *（已删除）* |没有同等的|
+> | `ttl_seconds` | *（已删除）* |没有同等的|
 > | *（不可用）* | `attachments` |新功能：将附件文件名映射到预签名的下载 URL |
 > | *（不可用）* | `error_preview` |新：截断的错误片段 |
 > | *（不可用）* | `is_root` |新 |
@@ -436,7 +436,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> | |之前 (`client.readRun()`) |之后(`client.runs.retrieve()`)|
+> | |之前 (`client.readRun()`) |之后(`client.runs.retrieve()`) |
 > | - | - | - |
 > |限制|每 60 秒 30 个请求 |每 10 秒 300 个请求 |
 
@@ -448,7 +448,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 前往
 >
-> | |之前 (`client.Runs.Get()`) |之后(`client.Runs.GetV2()`) |
+> | |之前 (`client.Runs.Get()`) |之后(`client.Runs.GetV2()`)|
 > | - | - | - |
 > |限制|每 60 秒 30 个请求 |每 10 秒 300 个请求 |
 
@@ -617,7 +617,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 卷曲
 >
-> `GET /api/v2/runs/{run_id}` 需要额外的 `project_id` (UUID) 查询参数，而 `GET /api/v1/runs/{run_id}` 不需要。它还接受可选的 `start_time` — 前提是它可以加快检索速度，但不是必需的。首先通过 `GET /api/v1/sessions` 请求解析项目 UUID。
+> `GET /api/v2/runs/{run_id}` 需要额外的 `project_id` (UUID) 查询参数，而 `GET /api/v1/runs/{run_id}` 不需要。它还接受可选的 `start_time` — 前提是它可以加快检索速度，但不是必需的。要按名称解析项目 UUID，请调用 `GET /api/v2/sessions?name=<project-name>&page_size=1` 并读取 `items[0].id`。
 >
 >> [选项卡] 之前
 >>
@@ -1056,7 +1056,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 卷曲
 >
-> 对于缺少运行，`GET /api/v1/runs/{run_id}` 和 `GET /api/v2/runs/{run_id}` 都会返回 HTTP 404。检查响应状态码。
+> 对于丢失的运行，`GET /api/v1/runs/{run_id}` 和 `GET /api/v2/runs/{run_id}` 都会返回 HTTP 404。检查响应状态码。
 >
 >> [选项卡] 之前
 >>
@@ -1256,7 +1256,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >
 >> [!注意]
 >>
->> `client.runs.get_url()` 现在是异步的。用`await`来调用。
+>> `client.runs.get_url()` 现在是异步的。用`await`来调用它。
 >
 > 完整参数列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/runs/RunsResource/get_url)。
 
@@ -1321,7 +1321,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >>
 >> `client.runs.getURL` 需要直接传递运行的 `project_id` 和 `trace_id`，而不是从 `run` 对象或 `runId` 后备解析它们。
 >
-> |之前 (`getRunUrl`) |之后(`getURL`) |笔记|
+> |之前 (`getRunUrl`) |之后(`getURL`)|笔记|
 > | - | - | - |
 > | `run` (`Run`) | *（已删除）* |不需要完整的运行对象；单独传递其识别字段 |
 > | `runId` | `runID`（位置）|目的不变；现在第一个位置参数而不是命名选项 |
@@ -1361,7 +1361,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >
 > |之前 |之后 |笔记|
 > | - | - | - |
-> | `str`（网址）| `RunGetURLResponse.url` |响应现在被包装在一个对象中；读取`.url`属性|
+> | `str`（网址）| `RunGetURLResponse.url` |响应现在被包装在一个对象中；读取`.url`属性 |
 
 > [选项卡] TypeScript
 >
@@ -1436,7 +1436,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> `getRunUrl` 接受完整运行对象。 `runs.getURL` 需要运行的 `project_id` （旧 v1 模式下的 `session_id`）和 `trace_id` 单独传递，`start_time` 可选。
+> `getRunUrl` 接受完整运行对象。 `runs.getURL` 需要运行的 `project_id` （其在旧 v1 模式下的 `session_id`）和 `trace_id` 单独传递，`start_time` 可选。
 >
 >> [选项卡] 之前
 >>
@@ -1578,4 +1578,4 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-runs.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-runs.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

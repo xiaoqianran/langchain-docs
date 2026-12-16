@@ -4,7 +4,7 @@
 
 # 通过特定ID获取实验视图覆盖配置
 
-/langsmith/langsmith-platform-openapi.json 获取 /datasets/{dataset_id}/experiment-view-overrides/{id}
+/langsmith/langsmith-platform-openapi.json 获取 /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}
 使用数据集 ID 和覆盖 ID 检索特定实验视图覆盖配置。
 当您有以下权限时，此端点可以更精确地访问实验视图覆盖
 特定的覆盖 ID，对于直接链接或缓存引用很有用。

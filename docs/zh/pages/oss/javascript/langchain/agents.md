@@ -18,7 +18,7 @@
 >
 > 线束的工作：为给定任务在正确的时间为模型提供正确的上下文。
 
-[⟦T115⟧](https://reference.langchain.com/javascript/langchain/index/createAgent) 是一款高度可配置的安全带。最简单的是，您可以使用以下命令创建一个：
+[⟦T130⟧](https://reference.langchain.com/javascript/langchain/index/createAgent) 是一款高度可配置的安全带。最简单的是，您可以使用以下命令创建一个：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent } from "langchain";
@@ -60,6 +60,21 @@ var agent = createAgent({ model: "baseten:zai-org/GLM-5.2", tools });
 import { createAgent } from "langchain";
 
 var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools });
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({ model: gatewayModel, tools });
 ```
 
 在此基础上，您可以直接使用 `model=`、`tools=` 和 `system_prompt=` 参数配置基础知识。如需更高级的功能，请使用 [middleware](#configure-the-harness) 延长线束。
@@ -72,7 +87,7 @@ var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools });
 
 ![Agent model and harness components diagram](https://mintcdn.com/langchain-5e9cc07a/jtty0O--UJOKG0nK/oss/images/agent_model_harness.svg?fit=max\&auto=format\&n=jtty0O--UJOKG0nK\&q=85\&s=5ac6a7e0343af7cb5ba3ca632e2224af)
 
-### 型号传递模型标识符字符串 (`"provider:model"`) 或初始化的模型实例来为您的代理选择模型。有关参数、提供程序设置和动态模型选择，请参阅[Models](/oss/javascript/langchain/models)。
+### 型号传递模型标识符字符串 (`"provider:model"`) 或初始化的模型实例来为代理选择模型。有关参数、提供程序设置和动态模型选择，请参阅[Models](/oss/javascript/langchain/models)。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent } from "langchain";
@@ -114,6 +129,21 @@ var agent = createAgent({ model: "baseten:zai-org/GLM-5.2", tools });
 import { createAgent } from "langchain";
 
 var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools });
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({ model: gatewayModel, tools });
 ```
 
 ### 工具
@@ -211,6 +241,28 @@ var search = tool(({ query }) => `Results for: ${query}`, {
 var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools: [search] });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Results for: ${query}`, {
+  name: "search",
+  description: "Search for information",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({ model: gatewayModel, tools: [search] });
+```
+
 ###系统提示
 
 塑造代理处理任务的方式。系统提示参数接受字符串或`SystemMessage`。对于运行时的动态提示，请使用[middleware](/oss/javascript/langchain/middleware)。
@@ -266,6 +318,24 @@ var agent = createAgent({
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 var agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools,
+  systemPrompt: "You are a helpful assistant. Be concise and accurate.",
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({
+  model: gatewayModel,
   tools,
   systemPrompt: "You are a helpful assistant. Be concise and accurate.",
 });
@@ -373,13 +443,37 @@ const result = await agent.invoke({
 result.structuredResponse; // { summary: ..., confidence: ... }
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const Answer = z.object({ summary: z.string(), confidence: z.number() });
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools,
+  responseFormat: Answer,
+});
+const result = await agent.invoke({
+  messages: [{ role: "user", content: "Summarize AI trends" }],
+});
+result.structuredResponse; // { summary: ..., confidence: ... }
+```
+
 ### 代理状态
 
 每个代理都通过一个 `AgentState` 对象来管理其执行上下文，该对象保存当前对话历史记录以及您的工具和中间件所需的任何自定义字段。
 
 内置字段是：|领域 |类型 |描述 |
 | - | - | - |
-| `messages` | `BaseMessage[]` |当前线程的完整对话历史记录。仅追加：添加新消息，永不替换。 |
+| `messages` | `BaseMessage[]` |当前线程的完整对话历史记录。仅附加：添加新消息，从不替换。 |
 
 `AgentState` 也是传递给每个节点样式中间件挂钩的类型（`beforeModel`、`afterModel` 等）。钩子接收当前状态并可以返回更新对象以合并回其中。
 
@@ -539,15 +633,46 @@ const agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, createMiddleware } from "langchain";
+import { StateSchema } from "@langchain/langgraph";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const MyState = new StateSchema({
+  userId: z.string(),
+  callCount: z.number().default(0),
+});
+
+const stateMiddleware = createMiddleware({
+  name: "StateExtension",
+  stateSchema: MyState, // [!code highlight]
+});
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [],
+  middleware: [stateMiddleware],
+});
+```
+
 有关完整的详细信息、示例和中间件级状态模式，请参阅[Short-term memory](/oss/javascript/langchain/short-term-memory#customizing-agent-memory)和[Custom middleware](/oss/javascript/langchain/middleware/custom#state-updates)。
 
 ## 调用
 
 > [!提示]
 >
-> 跟踪此循环的每个步骤，调试工具调用，并使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-agents) 评估代理输出。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
+> 跟踪此循环的每个步骤，调试工具调用，并使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-agents) 评估代理输出。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
 
-您可以使用消息调用代理。在幕后将更新传递给代理的[⟦T132⟧](/oss/javascript/langgraph/graph-api#state)。所有代理在其所在州都包含[sequence of messages](/oss/javascript/langgraph/graph-api-state#messagesvalue)；要调用代理，请传递一条新消息以及 `thread_id`，以便代理可以保留并恢复对话历史记录：
+您可以使用消息调用代理。在幕后将更新传递给代理的[⟦T147⟧](/oss/javascript/langgraph/graph-api#state)。所有代理在其所在州都包含[sequence of messages](/oss/javascript/langgraph/graph-api-state#messagesvalue)；要调用代理，请传递一条新消息以及 `thread_id`，以便代理可以保留并恢复对话历史记录：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessage } from "@langchain/core/messages";
@@ -757,7 +882,46 @@ result = await agent.invoke(
   { messages: [{ role: "user", content: "What about tomorrow?" }] },
   config,
 );
-```> [卡][View example trace](https://smith.langchain.com/public/54f889de-9282-4a2e-931b-6c403472b83d/r)
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { AIMessage } from "@langchain/core/messages";
+import { uuid7 } from "langsmith";
+import { createAgent } from "langchain";
+import { MemorySaver } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [],
+  checkpointer: new MemorySaver(),
+});
+
+const config = { configurable: { thread_id: uuid7() } };
+
+let result = await agent.invoke(
+  {
+    messages: [
+      { role: "user", content: "What's the weather in San Francisco?" },
+    ],
+  },
+  config,
+);
+
+// A follow-up turn on the same conversation: reuse the same thread_id to keep history
+result = await agent.invoke(
+  { messages: [{ role: "user", content: "What about tomorrow?" }] },
+  config,
+);
+```> [卡][View example trace](https://smith.langchain.com/public/99d16264-9603-4aac-ab0b-d6a8a9ade226/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -984,7 +1148,47 @@ const result = await agent.invoke(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/a53e639a-85da-47c8-bf27-5bcdb2e53896/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import * as z from "zod";
+import { uuid7 } from "langsmith";
+import { AIMessage } from "@langchain/core/messages";
+import { createAgent } from "langchain";
+import { MemorySaver } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const contextSchema = z.object({
+  user_id: z.string(),
+});
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [],
+  contextSchema,
+  checkpointer: new MemorySaver(),
+});
+
+const result = await agent.invoke(
+  {
+    messages: [
+      { role: "user", content: "What's the weather in San Francisco?" },
+    ],
+  },
+  {
+    configurable: { thread_id: uuid7() },
+    context: { user_id: "user-123" },
+  },
+);
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/9b9caaf6-37d1-4c98-8853-7fec5228c3f3/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1021,7 +1225,7 @@ for await (const chunk of await agent.stream(
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/4e127a43-f7df-4552-a616-917d6013dac1/r)
+> [卡][View example trace](https://smith.langchain.com/public/bbec02d2-b2d0-4d16-af7f-33d0cbffe116/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!提示]
 >
@@ -1053,17 +1257,17 @@ for await (const chunk of await agent.stream(
 >
 > 重试、回退和调用限制
 
-> [卡][Guardrails](#guardrails)
+> [卡片][Guardrails](#guardrails)
 >
 > PII 检测和内容控制
 
-> [卡][Steering](#steering)
+> [卡片][Steering](#steering)
 >
 > 在采取高影响力行动之前进行人机交互批准
 
 > [!提示]
 >
-> `create_deep_agent` 为长时间运行的编码和研究任务预先组装此堆栈（默认情况下包括文件系统、摘要、子代理和提示缓存）。请参阅[Deep Agents](/oss/javascript/deepagents/harness)了解完整的预制线束。### 执行环境
+> `create_deep_agent` 为长时间运行的编码和研究任务预先组装此堆栈（默认情况下包括文件系统、摘要、子代理和提示缓存）。有关完整的预制线束，请参阅[Deep Agents](/oss/javascript/deepagents/harness)。### 执行环境
 
 当代理可以采取行动而不仅仅是生成文本时，它们特别有用。执行环境为代理提供了一个工作空间：它可以调用的工具、用于跨轮读写文件的文件系统以及用于运行脚本或 shell 命令的代码执行。
 
@@ -1144,7 +1348,27 @@ var agent = createAgent({
 });
 ```
 
-参见[⟦T144⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)、[Sandboxes](/oss/javascript/deepagents/sandboxes)、[Interpreters](/oss/javascript/deepagents/interpreters)。
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+import { createFilesystemMiddleware, StateBackend } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [createFilesystemMiddleware({ backend: new StateBackend() })],
+});
+```
+
+参见[⟦T159⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)、[Sandboxes](/oss/javascript/deepagents/sandboxes)、[Interpreters](/oss/javascript/deepagents/interpreters)。
 
 > [!注意]
 >
@@ -1327,7 +1551,39 @@ var agent = createAgent({
 });
 ```
 
-参见[⟦T146⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)、[⟦T147⟧](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware)、[Skills](/oss/javascript/langchain/multi-agent/skills)、[Context engineering](/oss/javascript/deepagents/context-engineering)。
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+import {
+  StateBackend,
+  createFilesystemMiddleware,
+  createSkillsMiddleware,
+  createSummarizationMiddleware,
+} from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var backend = new StateBackend();
+const model = gatewayModel;
+
+var agent = createAgent({
+  model,
+  tools: [search],
+  middleware: [
+    createFilesystemMiddleware({ backend }),
+    createSummarizationMiddleware({ model, backend }),
+    createSkillsMiddleware({ backend, sources: ["./skills/"] }),
+  ],
+});
+```
+
+请参阅[⟦T161⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)、[⟦T162⟧](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware)、[Skills](/oss/javascript/langchain/multi-agent/skills)、[Context engineering](/oss/javascript/deepagents/context-engineering)。
 
 > [!注意]
 >
@@ -1641,6 +1897,57 @@ var agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, todoListMiddleware, tool } from "langchain";
+import {
+  createFilesystemMiddleware,
+  createSubAgentMiddleware,
+  StateBackend,
+} from "deepagents";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var backend = new StateBackend();
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [
+    createFilesystemMiddleware({ backend }),
+    todoListMiddleware(),
+    createSubAgentMiddleware({
+      defaultModel: "anthropic:claude-sonnet-4-6",
+      defaultTools: [],
+      subagents: [
+        {
+          name: "researcher",
+          description: "Searches and returns a structured summary.",
+          systemPrompt:
+            "Use the search tool to research the question and summarize key points.",
+          tools: [search],
+          model: gatewayModel,
+          middleware: [],
+        },
+      ],
+    }),
+  ],
+});
+```
+
 参见[Subagents](/oss/javascript/langchain/multi-agent/subagents)。
 
 > [!注意]
@@ -1661,7 +1968,7 @@ var agent = createAgent({
 
 ### 命名您的代理人
 
-可以选择使用代理的标识符。当将代理作为子图嵌入到[multi-agent](/oss/javascript/langchain/multi-agent)系统中时，这特别有用。
+可以选择使用代理的标识符。当将代理作为子图嵌入到 [multi-agent](/oss/javascript/langchain/multi-agent) 系统中时，这特别有用。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 var agent = createAgent({
@@ -1714,6 +2021,24 @@ var agent = createAgent({
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 var agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools,
+  name: "research_assistant",
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({
+  model: gatewayModel,
   tools,
   name: "research_assistant",
 });
@@ -1898,7 +2223,41 @@ var agent = createAgent({
 });
 ```
 
-请参阅[⟦T150⟧](https://reference.langchain.com/javascript/langchain/index/modelRetryMiddleware)、[⟦T151⟧](https://reference.langchain.com/javascript/langchain/index/toolRetryMiddleware)、[Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)。
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import {
+  createAgent,
+  modelRetryMiddleware,
+  tool,
+  toolRetryMiddleware,
+} from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [
+    modelRetryMiddleware({ maxRetries: 3 }),
+    toolRetryMiddleware({ maxRetries: 2 }),
+  ],
+});
+```
+
+请参阅[⟦T165⟧](https://reference.langchain.com/javascript/langchain/index/modelRetryMiddleware)、[⟦T166⟧](https://reference.langchain.com/javascript/langchain/index/toolRetryMiddleware)、[Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)。
 
 ### 护栏有些策略不能立即生效——无论模型做什么，它们都需要确定性地执行。 Guardrails 在数据流经代理循环时拦截数据，在工具结果到达模型上下文之前应用合规性规则或内容策略。
 
@@ -2021,7 +2380,33 @@ var agent = createAgent({
 });
 ```
 
-参见[⟦T152⟧](https://reference.langchain.com/javascript/langchain/index/piiMiddleware)、[Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)。
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, piiMiddleware, tool } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [piiMiddleware("email")],
+});
+```
+
+参见[⟦T167⟧](https://reference.langchain.com/javascript/langchain/index/piiMiddleware)、[Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)。
 
 ### 转向
 
@@ -2146,19 +2531,45 @@ var agent = createAgent({
 });
 ```
 
-参见[⟦T153⟧](https://reference.langchain.com/javascript/langchain/middleware/humanInTheLoopMiddleware)、[Human-in-the-loop](/oss/javascript/langchain/human-in-the-loop)。
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, humanInTheLoopMiddleware, tool } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [humanInTheLoopMiddleware({ interruptOn: { writeFile: true } })],
+});
+```
+
+参见[⟦T168⟧](https://reference.langchain.com/javascript/langchain/middleware/humanInTheLoopMiddleware)、[Human-in-the-loop](/oss/javascript/langchain/human-in-the-loop)。
 
 ### 中间件资源
 
-> [卡片][Middleware overview](/oss/javascript/langchain/middleware/overview)
+> [卡][Middleware overview](/oss/javascript/langchain/middleware/overview)
 >
 > 中间件堆栈如何工作以及钩子何时触发
 
-> [卡片][Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)
+> [卡][Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)
 >
 > 带有配置示例的完整参考
 
-> [卡片][Custom middleware](/oss/javascript/langchain/middleware/custom)
+> [卡][Custom middleware](/oss/javascript/langchain/middleware/custom)
 >
 > 编写您自己的业务逻辑、PII 清理等挂钩
 

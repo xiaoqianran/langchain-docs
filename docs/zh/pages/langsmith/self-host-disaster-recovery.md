@@ -10,7 +10,7 @@
 
 > [!注意]
 >
-> **分担责任。** 对于自托管部署，您负责每个组件的备份、复制、恢复测试和恢复过程，包括 LangSmith Pod 和所有后备数据存储。 LangChain 仅对LangSmith 软件本身负责。有关等效的 SaaS 职责，请参阅[Shared responsibility model](/langsmith/shared-responsibility-model)。
+> **分担责任。** 对于自托管部署，您负责每个组件的备份、复制、恢复测试和恢复过程，包括 LangSmith Pod 和所有后备数据存储。 LangChain仅对LangSmith软件本身负责。完整的职责分工请参见[self-hosted shared responsibility model](/langsmith/self-hosted-shared-responsibility)。
 
 > [!提示]
 >
@@ -22,7 +22,7 @@
 | - | - | - | - |
 | LangSmith服务 | `langsmith-frontend`、`langsmith-backend`、`langsmith-platform-backend`、`langsmith-queue`、`langsmith-ingest-queue`、`langsmith-playground`、`langsmith-ace-backend` |无国籍|重新安装 Helm 图表 |
 | PostgreSQL |操作数据：组织、工作区、用户、API 密钥、数据集、提示、项目、部署元数据 | **耐用** |从备份或副本恢复 |
-|点击屋|跟踪和反馈（大量分析数据）| **耐用** |从备份或副本恢复 |
+|点击屋 |跟踪和反馈（大量分析数据）| **耐用** |从备份或副本恢复 |
 | Blob 存储（S3/GCS/Azure Blob 或集群内 RustFS）|运行输入、输出、错误、清单、额外内容、事件、附件 | **耐用** |从版本控制的存储桶或副本恢复；像其他集群内数据存储一样备份 RustFS 卷 |
 | Redis（或 Valkey）|临时队列状态、发布/订阅、缓存、运行心跳 |短暂的|重新配置；无需恢复|| Kubernetes 对象 | Helm 值、`Secret`s、TLS 材料、IRSA / 工作负载身份绑定 |配置|从源代码管理重新应用或备份集群状态 |
 
@@ -82,7 +82,7 @@ LangSmith 使用 PostgreSQL 作为操作和事务数据的主要存储。 **与 
 
 ## ClickHouse
 
-ClickHouse 保存大量跟踪和反馈数据，通常是 LangSmith 部署中最大的数据存储。需要针对成本和恢复时间影响来规划备份和复制。
+ClickHouse 保存大量跟踪和反馈数据，通常是 LangSmith 部署中最大的数据存储。需要针对成本和恢复时间的影响来规划备份和复制。
 
 ### 托管 ClickHouse
 
@@ -154,15 +154,15 @@ Helm 图表值、Kubernetes `Secret` 和身份绑定与数据备份一样重要�
 ### 具有多可用区 HA 的单区域（推荐基线）
 
 这是最低的生产状态，可以防止区域故障。它不能防止区域性停电。* 跨至少两个可用区的 Kubernetes 节点池。
-* Postgres in Multi-AZ HA mode (RDS Multi-AZ, Cloud SQL HA, or Flexible Server zone-redundant).
+* 多可用区 HA 模式下的 Postgres（RDS 多可用区、云 SQL HA 或灵活服务器区域冗余）。
 * ClickHouse 作为托管服务，或分布在可用区的 3 节点复制集群。
 * 启用了多可用区故障转移的 Redis。
-* Blob storage with versioning enabled and a redundancy tier of at least zone-redundant.
-* Daily snapshots of every data store retained for at least 7 days.
+* 启用版本控制且至少具有区域冗余的冗余层的 Blob 存储。
+* 每个数据存储的每日快照保留至少 7 天。
 
 ### 跨区域主动/被动容灾
 
-这可以防止区域性停电。它的成本要高得多，但对于一级部署来说是正确的模式。* A second Kubernetes cluster in the DR region with the LangSmith Helm chart installed but scaled to a low replica count (warm) or zero (cold).
+这可以防止区域性停电。它的成本要高得多，但对于一级部署来说是正确的模式。* 灾难恢复区域中的第二个 Kubernetes 集群安装了 LangSmith Helm 图表，但扩展到低副本数（热）或零（冷）。
 * Postgres 跨区域副本（RDS 或 Aurora 跨区域副本、Cloud SQL 跨区域副本、Azure 灵活服务器跨区域副本）。促进故障转移。
 * ClickHouse Cloud 或 LangSmith 具有区域故障转移计划的托管 ClickHouse，**或** ClickHouse 备份复制到 DR 区域并在故障转移时恢复到新的自我管理集群。通常不支持跨区域 ClickHouse 复制（ClickHouse Cloud 也不提供），因此请规划备份/恢复而不是热灾难恢复副本。
 * Blob 存储复制到具有版本控制和匹配生命周期规则的 DR 存储桶。
@@ -171,7 +171,7 @@ Helm 图表值、Kubernetes `Secret` 和身份绑定与数据备份一样重要�
 
 > [!注意]
 >
-> LangSmith is a single-write platform.跨区域部署应该是**主动/被动**，而不是主动/主动。不支持针对同一逻辑安装同时写入两个区域，这会产生数据不一致。## 恢复过程
+> LangSmith是单写平台。跨区域部署应该是**主动/被动**，而不是主动/主动。不支持针对同一逻辑安装同时写入两个区域，这会产生数据不一致。## 恢复程序
 
 ### 区域故障后恢复
 
@@ -212,9 +212,9 @@ Helm 图表值、Kubernetes `Secret` 和身份绑定与数据备份一样重要�
 
 更新 DNS 以将流量路由到 DR 入口。向利益相关者传达切换情况。
 
-**8.计划故障回复**
+**8.计划故障恢复**
 
-一旦主要区域正常，就计划受控故障恢复。这通常被安排在维护窗口中，并涉及在再次交换之前将主数据库重建为新的 DR 副本。
+一旦主要区域正常，就计划受控的故障恢复。这通常被安排在维护窗口中，并涉及在再次交换之前将主数据库重建为新的 DR 副本。
 
 ### 从快照恢复如果您完全丢失了主数据存储并需要从快照恢复：
 
@@ -252,7 +252,7 @@ Helm 图表值、Kubernetes `Secret` 和身份绑定与数据备份一样重要�
 
 * [Recovery admin login for self-hosted SSO](/langsmith/self-host-sso-recovery)
 * [Scalability and resilience](/langsmith/scalability-and-resilience)
-* [Shared responsibility model](/langsmith/shared-responsibility-model)
+* [Self-hosted shared responsibility model](/langsmith/self-hosted-shared-responsibility)
 * [Connect external Postgres](/langsmith/self-host-external-postgres)
 * [Connect external ClickHouse](/langsmith/self-host-external-clickhouse)
 * [Connect external Redis](/langsmith/self-host-external-redis)

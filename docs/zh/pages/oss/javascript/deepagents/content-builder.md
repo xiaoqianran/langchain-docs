@@ -17,7 +17,7 @@
 3. 根据加载的技能起草博客或社交内容
 4.用Gemini生成封面或社交图片并保存在项目目录下
 
-对于完整的可运行的 SDK 项目，请参阅 [content-builder-agent](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent) 示例。
+对于完整的可运行 SDK 项目，请参阅 [content-builder-agent](https://github.com/langchain-ai/deepagents/tree/main/examples/content-builder-agent) 示例。
 
 ### 关键概念
 
@@ -40,13 +40,13 @@ Node.js 18 或更高版本。
 
 ## 选择你的路径
 
-从 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 工具时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。> [选项卡] 托管代理
+从 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 Deep Agents SDK 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。> [选项卡] 托管代理
 >
 >> [!注意]
 >>
 >> LangSmith 托管代理位于 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance) 上的 [beta](/langsmith/release-stages)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 >
-> 托管代理搭建项目并托管运行时。品牌声音进入`instructions.md`，技能保持在`skills/`，并且您在代码中声明工具和研究人员子代理。 `mda dev`期间，图像工具写入项目目录下。
+> 托管代理搭建项目并托管运行时。品牌声音进入`instructions.md`，技能保持在`skills/`，并且您在代码中声明工具和研究人员子代理。 `mda dev`期间图像工具写入项目目录下。
 >
 > ### 设置
 >
@@ -75,7 +75,7 @@ Node.js 18 或更高版本。
 >
 > **2。添加 API 密钥**
 >
-> `.env` 添加聊天、图片、搜索、LangSmith 键：
+> `.env`添加聊天、图片、搜索、LangSmith键：
 >
 > ```text .env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > ANTHROPIC_API_KEY=<ANTHROPIC_API_KEY>
@@ -84,7 +84,7 @@ Node.js 18 或更高版本。
 > LANGSMITH_API_KEY=<LANGSMITH_API_KEY>
 > ```
 >
-> 即使聊天模型是克劳德，生成 Gemini 图像也需要`GOOGLE_API_KEY`。
+> 即使聊天模型是克劳德，生成双子座图像也需要`GOOGLE_API_KEY`。
 >
 >> [!警告]
 >>
@@ -108,7 +108,7 @@ Node.js 18 或更高版本。
 >
 > **1。添加工具**
 >
-> 创建搜索和图像工具。 Markdown 研究笔记使用代理文件系统 (`write_file`)。封面和社交图片在本地`mda dev`期间写入主机上的项目目录下。
+> 创建搜索和图像工具。 Markdown 研究笔记使用代理文件系统（`write_file`）。封面和社交图片在本地`mda dev`期间写入主机上的项目目录下。
 >
 > 创建`tools/content.ts`：
 >> ```ts tools/content.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1231,7 +1231,7 @@ Node.js 18 或更高版本。
 >
 > **2。创建代理**
 >
-> 使用 [createDeepAgent](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 创建深度代理时，传递内存路径、技能目录、图像工具、内联子代理定义以及以示例目录为根的 [FilesystemBackend](/oss/javascript/deepagents/backends)，以便正确解析 `./AGENTS.md` 和 `./skills/` 等路径。
+> 使用 [createDeepAgent](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 创建深度代理时，传递内存路径、技能目录、图像工具、内联子代理定义以及以示例目录为根的 [FilesystemBackend](/oss/javascript/deepagents/backends)，以便正确解析`./AGENTS.md` 和 `./skills/` 等路径。
 >
 > ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, FilesystemBackend } from "deepagents";
@@ -1401,6 +1401,39 @@ Node.js 18 或更高版本。
 > }
 > ```
 >
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, FilesystemBackend } from "deepagents";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> function createContentWriter() {
+>   const researcherSubagent = {
+>     name: "researcher",
+>     description:
+>       "Research subagent with web search capability. Delegate research tasks here.",
+>     systemPrompt:
+>       "You are a research assistant. Use the web_search tool to find current, accurate information and return well-organized findings.",
+>     tools: [webSearch],
+>   };
+>
+>   return createDeepAgent({
+>     model: gatewayModel,
+>     memory: ["./AGENTS.md"],
+>     skills: ["./skills/"],
+>     tools: [generateCover, generateSocialImage],
+>     subagents: [researcherSubagent],
+>     backend: new FilesystemBackend({ rootDir: EXAMPLE_DIR }),
+>   });
+> }
+> ```
+>
 > **3。添加入口点**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1461,7 +1494,7 @@ Node.js 18 或更高版本。
 
 ## 后续步骤* 在`instructions.md`（LangSmith托管代理）或`AGENTS.md`（SDK）中编辑品牌规则
 * 在`skills/<name>/SKILL.md`下添加新内容类型的技能
-* SDK路径上，在`subagents.yaml`添加子代理，在`load_subagents`注册工具；在托管代理上，编辑 `agent.py` 或 `agent.ts` 中的内联 `researcher`
+* SDK路径上，在`subagents.yaml`中添加子代理，在`load_subagents`中注册工具；在托管代理上，编辑 `agent.py` 或 `agent.ts` 中的内联 `researcher`
 *阅读[Subagents](/oss/javascript/deepagents/subagents)、[Skills](/oss/javascript/deepagents/skills)和[Customization](/oss/javascript/deepagents/customization)
 * [Managed Agents](/langsmith/javascript/managed-agents-overview) 和 [Move from Deep Agents](/langsmith/javascript/managed-agents-migrate)
 

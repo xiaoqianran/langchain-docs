@@ -6,21 +6,21 @@
 
 **订阅**：我们的变更日志包括一个 [RSS feed](https://docs.langchain.com/langsmith/agent-server-changelog/rss.xml)，可以与 [Slack](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack)、[email](https://zapier.com/apps/email/integrations/rss/1441/send-new-rss-feed-entries-via-email)、Discord 机器人（如 [Readybot](https://readybot.io/) 或 [RSS Feeds to Discord Bot](https://rss.app/en/bots/rssfeeds-discord-bot)）以及其他订阅工具集成。
 
-[Agent Server](/langsmith/agent-server) is an API platform for creating and managing agent-based applications. It provides built-in persistence, a task queue, and supports deploying, configuring, and running assistants (agentic workflows) at scale. This changelog documents all notable updates, features, and fixes to Agent Server releases.
+[Agent Server](/langsmith/agent-server) 是一个用于创建和管理基于代理的应用程序的 API 平台。它提供内置持久性、任务队列，并支持大规模部署、配置和运行助手（代理工作流）。此变更日志记录了代理服务器版本的所有值得注意的更新、功能和修复。
 
-For fixes that change what a client receives from a stream, see [Streaming behavior changes](/langsmith/streaming-behavior-changes).
+有关更改客户端从流接收的内容的修复，请参阅[Streaming behavior changes](/langsmith/streaming-behavior-changes)。
 
 ## 发布节奏
 
-`langgraph-api` maintains three release streams:* `latest`: Published every weekday morning from the main development line when there are new changes, with the latest bug fixes and test features.语义版本控制使用次要版本之外的开发标签，例如 `0.9.0.dev1`。
-* `rc` (release candidate): A new minor release train starts every two weeks. While the train bakes, release candidate builds are published on weekdays when there are qualifying changes.推荐给想要测试下一个稳定版本中的功能的用户。 Semantic versioning uses an rc tag off the minor version, for example `0.9.0rc1`.
-* `stable`: A new minor version is promoted from rc every two weeks, for example `0.9.0`.默认情况下，补丁版本支持两个最新的稳定次要版本，例如`0.9.1`。 Patch releases carry security fixes, such as dependency updates for CVEs, and critical bug fixes, and can ship as often as daily when there are qualifying fixes. This is the default version used by new deployments and is recommended for production use.默认情况下，部署使用最新的 `stable` 版本，并在每个新修订版上自动更新到最新的 `stable` 版本。要固定到特定版本，请在 langgraph.json 中将 [⟦T12⟧](/langsmith/cli#pinning-api-version) 设置为所需版本。
+`langgraph-api` 维护三个发布流：* `latest`：每周日早上有新变化时从主开发线发布，包含最新的错误修复和测试功能。语义版本控制使用次要版本之外的开发标记，例如 `0.9.0.dev1`。
+* `rc`（候选版本）：每两周启动一次新的次要版本系列。当火车烘烤时，发布候选版本会在工作日发生合格更改时发布。推荐给想要测试下一个稳定版本中的功能的用户。语义版本控制使用次要版本的 rc 标签，例如 `0.9.0rc1`。
+* `stable`：每两周从 rc 升级一个新的次要版本，例如 `0.9.0`。默认情况下，补丁版本支持两个最新的稳定次要版本，例如`0.9.1`。补丁版本包含安全修复程序，例如 CVE 的依赖项更新和关键错误修复，并且在有合格修复程序时可以每天发布。这是新部署使用的默认版本，建议用于生产使用。默认情况下，部署使用最新的 `stable` 版本，并在每个新修订版上自动更新到最新的 `stable` 版本。要固定到特定版本，请在 langgraph.json 中将 [⟦T12⟧](/langsmith/cli#pinning-api-version) 设置为所需版本。
 
 ## v0.21
 
-最新版本：`0.21.0rc4`
+最新版本：`0.21.0rc5`
 
-这条小行仍然是候选版本。最后一个稳定版本是`0.20.2`。
+这条小行仍然是候选版本。最后一个稳定版本是`0.20.4`。
 
 ### 变化
 
@@ -44,7 +44,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 将捆绑的 langgraph 升级到 1.2.25。节点写入的消息现在在 `updates` 流事件中携带其保存的 id，并且重播会保留这些 id。
 * 保留从同一服务器上阻止其他请求和运行流读取的长线程历史记录。
 * 修复了回滚，将取消的运行的检查点保留在使用 DeltaChannel 的线程上，包括在挂起时回滚的运行。
-* 将 Deep Agents 移出线程状态的图像或文件（其 `deepagents_blob` 摘要）保留在线程记录中，而不是删除它。
+* 将Deep Agents移出线程状态（其`deepagents_blob`摘要）的图像或文件保留在线程转录本中，而不是删除它。
 * 将运行和扫描失败指标初始化为零，以便 Prometheus 在抓取基线后计算第一个事件。
 * 修复了本地开发服务器在 Windows 上启动时间歇性的 `PermissionError`。* 在状态更新后修复线程值和状态，该状态更新从过去的检查点分叉或更新子图，该子图在线程上存储分叉或子图状态。
 * 修复了当 `before` 是检查点配置时使用 `before` 的线程历史分页，这会在内存运行时再次返回最新的检查点，并在 Postgres 运行时的 Python 检查点上失败并返回 500。
@@ -56,8 +56,9 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 修复了 `keep_latest` 线程修剪和线程 TTL，在具有 DeltaChannel 的线程（例如深度代理线程）上保留每个检查点。现在，修剪仅保留读取每个线程最新状态所需的检查点。
 * 修复了当 BYOC 或自托管部署使用组织范围的 LangSmith API 密钥时代理服务器启动失败的问题。
 * 修复了当两个本地开发服务器在 Windows 上共享一个 SQLite 文件时出现“数据库已锁定”错误的问题
+* 更新线程事件流弃用警告：`@langchain/vue`、`@langchain/svelte` 或 `@langchain/angular` 1.x 上的应用程序现在从 `@langchain/langgraph-sdk` 移动到 `client.runs.stream`，因为这些软件包不再维护。
 
-#### 安全* 阻止未经身份验证的`/info`端点报告工作区和部署ID。
+＃＃＃＃ 安全* 阻止未经身份验证的`/info`端点报告工作区和部署ID。
 * 更新捆绑的 Datadog init 二进制文件以解决易受攻击的依赖项。
 * 在所有平台上都需要加密技术 50.0.0 或更高版本，包括从源代码构建的 Intel macOS。
 * 在具有自定义身份验证的部署中，强制执行线程更新和删除权限，以取消连接以及删除助手及其线程。
@@ -67,6 +68,14 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 * 需要 protobuf 7（7.35.1 或更高版本）和 grpcio 1.86。依赖项将 protobuf 固定在 7 以下的部署必须升级它们。
 * 弃用线程事件流端点（`POST /threads/{thread_id}/stream/events`、其 WebSocket 和 `POST /threads/{thread_id}/commands`），它们现在发送 `Deprecation` 和 `Link` 标头并记录警告。请使用`POST /threads/{thread_id}/runs/stream`和`GET /threads/{thread_id}/stream`代替，或将`@langchain/react`升级到2.0。> [手风琴] v0.21 发布
+>
+> **2026-12-15**
+>
+> ## v0.21.0rc5
+>
+> ### 修复
+>
+> * 更新线程事件流弃用警告：`@langchain/vue`、`@langchain/svelte` 或 `@langchain/angular` 1.x 上的应用程序现在从 `@langchain/langgraph-sdk` 移动到 `client.runs.stream`，因为这些软件包不再维护。
 >
 > **2026-12-14**
 >
@@ -78,7 +87,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 一般说明
 >
-> * 弃用线程事件流端点（`POST /threads/{thread_id}/stream/events`、其 WebSocket 和 `POST /threads/{thread_id}/commands`），这些端点现在发送 `Deprecation` 和 `Link` 标头并记录警告。请使用`POST /threads/{thread_id}/runs/stream`和`GET /threads/{thread_id}/stream`代替，或将`@langchain/react`升级到2.0。
+> * 弃用线程事件流端点（`POST /threads/{thread_id}/stream/events`、其 WebSocket 和 `POST /threads/{thread_id}/commands`），这些端点现在发送 `Deprecation` 和 `Link` 标头并记录警告。使用`POST /threads/{thread_id}/runs/stream`和`GET /threads/{thread_id}/stream`代替，或将`@langchain/react`升级到2.0。
 >
 > **2026-12-11**
 >
@@ -101,30 +110,30 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ## v0.21.0rc1
 >
 > ### 新功能
->
-> * 添加线程 GIN 索引挂起列表（`LS_GIN_CLEANUP_ENABLED`、`LS_GIN_CLEANUP_INTERVAL_MS`）的选择加入后台清理，以防止在使用大型线程表创建运行时出现锁定超时。
-> * 添加 `LS_APM_DATADOG_USE_EXTERNAL_AGENT` 将 Datadog 跟踪发送到现有 Datadog 代理（sidecar 或主机）而不是嵌入式代理> * 将 `run_status` 事件添加到线程流（`lifecycle` 和 `run_modes` 模式），报告运行状态的每个更改，包括在开始之前排队或取消的运行。
+>> * 添加线程 GIN 索引挂起列表（`LS_GIN_CLEANUP_ENABLED`、`LS_GIN_CLEANUP_INTERVAL_MS`）的选择加入后台清理，以防止在使用大型线程表创建运行时出现锁定超时。
+> * 添加 `LS_APM_DATADOG_USE_EXTERNAL_AGENT` 以将 Datadog 跟踪发送到现有 Datadog 代理（sidecar 或主机）而不是嵌入式代理
+> * 将 `run_status` 事件添加到线程流（`lifecycle` 和 `run_modes` 模式），报告运行状态的每个更改，包括在开始之前排队或取消的运行。
 > * 添加 `CORE_LOG_FILE` 将核心 gRPC 应用程序日志镜像到文件并支持基于重命名的轮换。
 > * Cron 创建端点接受可选的 `cron_id` 和 `if_exists`（`raise` 或 `do_nothing`），因此客户端可以幂等地创建 cron。
-> * 多进程调度会写入与单进程相同的运行开始、结果和失败日志行，每个日志行都会说明是平台还是部署的代码写入的 (`origin`)。
+> * 多进程调度会写入与单进程相同的运行开始、结果和失败日志行，并且每个日志行都会说明是平台还是部署的代码写入的 (`origin`)。
 > * 将 A2UI v1.0 支持与 v0.9 一起添加到 A2A 端点，包括 UI 和代理之间的双向函数调用
-> * 在多进程调度中，日志行命名每次运行的执行程序进程，并且非 JSON 的执行程序输出将以其执行程序 ID 写入 JSON。
-> * 通过在事件循环上内联序列化小流事件而不是将每个事件卸载到线程池，减少每个令牌的流开销。> * 将 `lg_api_run_success_counter_total` 和 `lg_api_run_failed_terminal_counter_total`（由 `error_category` 标记）添加到所有部署的 Prometheus `/metrics` 端点，并将对已禁用代理 (`agent_disabled`) 和拒绝中断恢复 (`refused_resume`) 的调用计为运行失败。
+> * 在多进程调度中，日志行命名每次运行的执行程序进程，并且非 JSON 的执行程序输出将以其执行程序 ID 写入 JSON。> * 通过在事件循环上内联序列化小流事件而不是将每个事件卸载到线程池，减少每个令牌的流开销。
+> * 将 `lg_api_run_success_counter_total` 和 `lg_api_run_failed_terminal_counter_total`（由 `error_category` 标记）添加到所有部署的 Prometheus `/metrics` 端点，并将对已禁用代理 (`agent_disabled`) 和拒绝中断恢复 (`refused_resume`) 的调用计为运行失败。
 > * 当调用者要求时，允许使用 `cache_set` 设置的服务器端缓存条目最多保留 7 天，并且 `swr` 条目最多保留 6 天。没有 TTL 的条目仍会在 24 小时后过期。
-> * 为 `lg_api_http_requests_total` 中的 5xx 响应添加 `error_category` 标签，对在 `path="not-routed"` 下路由之前应答的请求进行计数，以及由自定义身份验证、优先级回调、路由和用户代码检查点导致的属性运行和 API 失败。访问记录器现在在自定义中间件之前运行：如果您记录请求标头并且您的中间件剥离了敏感标头，请将其添加到`http.logging_headers.excludes`。
+> * 为 `lg_api_http_requests_total` 中的 5xx 响应添加 `error_category` 标签，对在 `path="not-routed"` 下路由之前应答的请求进行计数，以及由自定义身份验证、优先级回调、路由和用户代码检查点导致的属性运行和 API 失败。访问记录器现在在自定义中间件之前运行：如果您记录请求标头并且您的中间件删除了敏感标头，请将其添加到`http.logging_headers.excludes`。
 > * 运行接受 `langsmith_tracer.project_names`，最多 10 个额外 LangSmith 项目的列表，每个项目都会获取运行跟踪的副本。
 > * 通过传递原始 JSON 字节而无需中间解析，从而改善线程读取延迟和内存使用
 >
 > ### 修复
 >> * 当 Redis 达到其内存限制时，保持向实时订阅者流式传输事件，释放过期的流条目，以便 Redis 自行恢复，并告诉正在恢复的客户端有关无法存储的事件。
-> * 修复了内存运行时 (`langgraph dev`) 上的线程流有时会在两个事件同时发布到线程时丢弃事件。
+> * 修复了内存运行时 (`langgraph dev`) 上的线程流，当两个事件同时发布到一个线程时，有时会丢弃一个事件。
 > * 将捆绑的 langgraph 升级到 1.2.25。节点写入的消息现在在 `updates` 流事件中携带其保存的 id，并且重播会保留这些 id。
 > * 保留从同一服务器上阻止其他请求和运行流读取的长线程历史记录。
 > * 修复回滚，将取消的运行的检查点保留在使用 DeltaChannel 的线程上，包括在挂起时回滚的运行。
 > * 将 Deep Agents 移出线程状态的图像或文件（其 `deepagents_blob` 摘要）保留在线程转录本中，而不是删除它。
 > * 将运行和扫描失败指标初始化为零，以便 Prometheus 在抓取基线后对第一个事件进行计数。
 > * 修复了本地开发服务器在 Windows 上启动时间歇性的 `PermissionError`。> * 在状态更新后修复线程值和状态，该状态更新从过去的检查点分叉或更新子图，该子图在线程上存储分叉或子图状态。
-> * 当 `before` 是检查点配置时，修复了使用 `before` 的线程历史分页，这会在内存运行时再次返回最新的检查点，并在 Postgres 运行时的 Python 检查点上失败并返回 500。
+> * 修复了当 `before` 是检查点配置时使用 `before` 的线程历史分页，这会在内存运行时再次返回最新的检查点，并在 Postgres 运行时的 Python 检查点上失败并返回 500。
 > * Deep Agents 移出线程状态的图像或文件将其 `deepagents_blob` 摘要保留在转录数据块的 `extras` 下。
 > * 保留加载或保存检查点时取消运行的原因。
 > * 修复了在线程或运行本身被删除后继续运行、调用工具和写入检查点的运行。现在删除正在运行的运行还会释放其线程并开始该线程的下一个排队运行。弃用删除运行端点：改为使用 `action=rollback` 取消运行。
@@ -145,13 +154,13 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.20
 
-最新版本：`0.20.2`
+最新版本：`0.20.4`
 
 ### 变化
 
 #### 新功能* 通过向接受事件流的客户端发送 SSE keepalive ping 来保持长时间运行的 MCP 工具调用处于活动状态
-* 当部署有一个时，代理服务器会根据已验证的代理身份令牌在运行的元数据中设置`run_agent_identifier`，并删除调用者在元数据、可配置或上下文中发送的任何`run_agent_identifier`。
-* 默认情况下，为运行 langgraph 1.2.15 或更高版本的 Postgres 部署启用协作耗尽和恢复。设置 `FF_RESUME_DRAINED_RUNS=false` 选择退出。
+* 当部署有一个时，代理服务器会通过已验证的代理身份令牌在运行的元数据中设置`run_agent_identifier`，并删除调用者在元数据、可配置或上下文中发送的任何`run_agent_identifier`。
+* 对于运行 langgraph 1.2.15 或更高版本的 Postgres 部署，默认启用协作排空和恢复。设置 `FF_RESUME_DRAINED_RUNS=false` 选择退出。
 * 代理服务器映像现在使用 `EXPOSE` 声明其服务器端口 (8000)。
 * 在公共指标中公开成功的多进程运行计数。
 * 添加 `A2A_ALLOWED_DATA_MIME_TYPES` 设置，该设置允许具有列出的 MIME 类型的代理数据内容块作为 DataPart 传递通过 A2A 响应，并保留其元数据。
@@ -176,7 +185,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 在事件流 `values` 事件中的消息上保留 `additional_kwargs`
 * 防止终端运行失败指标在多进程模式下对失败的状态更新进行计数。
 * 当只有一小部分检查点历史记录需要重放时，加快线程状态读取速度。
-* 修复了 `/info` 在没有它的 langgraph 版本上报告 `strict_resume` 的问题，并加快服务器启动速度。* 将捆绑的 langgraph 升级到 1.2.22。运行输出以及`values`和`updates`流事件中的中断现在包括`response_schema`（未设置时为`null`），并且在Postgres上，在关闭排水管时运行并在另一个工作线程上恢复。
+* 修复了没有它的 langgraph 版本上的 `/info` 报告 `strict_resume`，并加快服务器启动速度。* 将捆绑的 langgraph 升级到 1.2.22。运行输出以及`values`和`updates`流事件中的中断现在包括`response_schema`（未设置时为`null`），并且在Postgres上，在关闭排水管时运行并在另一个工作线程上恢复。
 * 修复了当线程上较早的延迟运行被取消时，延迟运行最多延迟一分钟启动的问题。
 * 修复了删除运行并将其检查点保留在自定义检查点中的问题。
 * 修复了当图形流速度快于服务器发布其事件（例如模型流令牌）时取消的运行完成其运行步骤并保存其输出的问题。
@@ -189,6 +198,8 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 修复了在线程或运行本身被删除后继续运行、调用工具和写入检查点的运行。现在删除正在运行的运行还会释放其线程并开始该线程的下一个排队运行。弃用删除运行端点：改为使用 `action=rollback` 取消运行。还修复了删除正在运行的运行，或使用`action=rollback`取消它，清除其线程在早期运行中出现的错误。
 * 减少使用 `select` 并启用 `LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES` 的线程历史记录请求的序列化开销。* 在启用异步发布队列时，在发布耗尽重试后，停止剩余运行的流发布，因此在流中断期间运行不再停止。超过流发布速率限制突发的单个事件将被替换为间隙，而不是使流失败。当调用者要求时，允许使用 `cache_set` 设置的服务器端缓存条目最多保留 7 天，而 `swr` 条目最多保留 6 天。没有 TTL 的条目仍会在 24 小时后过期。
 * 修复了当 BYOC 或自托管部署使用组织范围的 LangSmith API 密钥时代理服务器启动失败的问题。
+* 修复了当两个本地开发服务器在 Windows 上共享一个 SQLite 文件时出现“数据库已锁定”错误的问题
+* 更新线程事件流弃用警告：`@langchain/vue`、`@langchain/svelte` 或 `@langchain/angular` 1.x 上的应用程序现在从 `@langchain/langgraph-sdk` 移动到 `client.runs.stream`，因为这些软件包不再维护。
 
 ＃＃＃＃ 安全* Wolfi -fips 映像中的 Python 包（psycopg、密码学、grpcio）现在使用映像的 FIPS 验证 OpenSSL，而不是它们自己的捆绑副本。
 * 在 JavaScript 测试图中将 Hono 更新至 4.13.16，以修复依赖项安全问题。
@@ -206,8 +217,27 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 #### 一般说明
 
 * 放弃对早于 1.2.6 的 langgraph 版本的支持，这修复了保存在父级命名空间下的嵌套子图检查点。
-
-> [手风琴] v0.20 发布
+* 弃用线程事件流端点（`POST /threads/{thread_id}/stream/events`、其 WebSocket 和 `POST /threads/{thread_id}/commands`），它们现在发送 `Deprecation` 和 `Link` 标头并记录警告。请使用`POST /threads/{thread_id}/runs/stream`和`GET /threads/{thread_id}/stream`代替，或将`@langchain/react`升级到2.0。> [手风琴] v0.20 发布
+>
+> **2026-12-15**
+>
+> ## v0.20.4
+>
+> ### 修复
+>
+> * 更新线程事件流弃用警告：`@langchain/vue`、`@langchain/svelte` 或 `@langchain/angular` 1.x 上的应用程序现在从 `@langchain/langgraph-sdk` 移动到 `client.runs.stream`，因为这些软件包不再维护。
+>
+> **2026-12-14**
+>
+> ## v0.20.3
+>
+> ### 修复
+>
+> * 修复了当两个本地开发服务器在 Windows 上共享一个 SQLite 文件时出现“数据库已锁定”错误的问题
+>
+> ### 一般说明
+>
+> * 弃用线程事件流端点（`POST /threads/{thread_id}/stream/events`、其 WebSocket 和 `POST /threads/{thread_id}/commands`），它们现在发送 `Deprecation` 和 `Link` 标头并记录警告。请使用`POST /threads/{thread_id}/runs/stream`和`GET /threads/{thread_id}/stream`代替，或将`@langchain/react`升级到2.0。
 >
 > **2026-12-11**
 >
@@ -238,8 +268,8 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ## v0.20.0rc7
 >
 > ### 新功能
->
-> * 通过在事件循环上内联序列化小流事件而不是将每个事件卸载到线程池，减少每个令牌的流开销。> * 通过传递原始 JSON 字节而无需中间解析，从而改善线程读取延迟和内存使用
+>> * 通过在事件循环上内联序列化小流事件而不是将每个事件卸载到线程池，减少每个令牌的流开销。
+> * 通过传递原始 JSON 字节而无需中间解析，从而改善线程读取延迟和内存使用
 >
 > ### 修复
 >
@@ -265,7 +295,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 新功能
 >
-> * 针对每次运行状态更改，将 `run_status` 事件添加到线程流（`lifecycle` 和 `run_modes` 模式），当 Redis 达到其内存限制时保持流式传输到实时订阅者，并修复 `langgraph dev` 线程流有时会丢弃事件。
+> * 针对每次运行状态更改，将 `run_status` 事件添加到线程流（`lifecycle` 和 `run_modes` 模式），当 Redis 达到其内存限制时继续流式传输到实时订阅者，并修复 `langgraph dev` 线程流有时会丢弃事件。
 >
 > ### 修复
 >> * 修复了当 `before` 是检查点配置时使用 `before` 的线程历史分页，这会在内存运行时再次返回最新的检查点，并在 Postgres 运行时的 Python 检查点上失败并返回 500。
@@ -306,13 +336,13 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >> ### 新功能
 >
 > * 通过向接受事件流的客户端发送 SSE keepalive ping 来保持长时间运行的 MCP 工具调用处于活动状态
-> * 当部署有一个时，代理服务器通过已验证的代理身份令牌在运行的元数据中设置`run_agent_identifier`，并删除调用者在元数据、可配置或上下文中发送的任何`run_agent_identifier`。
+> * 当部署有一个时，代理服务器通过已验证的代理身份令牌在运行的元数据中设置 `run_agent_identifier`，并删除调用者在元数据、可配置或上下文中发送的任何 `run_agent_identifier`。
 > * 对于运行 langgraph 1.2.15 或更高版本的 Postgres 部署，默认启用协作耗尽和恢复。设置 `FF_RESUME_DRAINED_RUNS=false` 选择退出。
 > * 代理服务器映像现在使用 `EXPOSE` 声明其服务器端口 (8000)。
 > * 在公共指标中公开成功的多进程运行计数。
 > * 添加 `A2A_ALLOWED_DATA_MIME_TYPES` 设置，该设置允许具有列出的 MIME 类型的代理数据内容块作为 DataPart 传递通过 A2A 响应，并保留其元数据。
 > * 压缩 JSON 和文本回复，包括自定义路由，并为发送 `Accept-Encoding: zstd` 的客户端使用 zstd。
-> * 使用 zstd 为发送 `Accept-Encoding: zstd` 的客户端压缩事件流，并在每个事件后刷新。
+> * 使用 zstd 为发送 `Accept-Encoding: zstd` 的客户端压缩事件流，在每个事件后刷新。
 > * 添加 `metadata_any` 过滤器以进行线程搜索和线程计数。> * 允许多进程调度 (`DISPATCH_MODE=multi-process`) 在并发运行之间共享 Python 执行器进程。 `N_JOBS_PER_WORKER`（默认 10）设置每个工作副本的并发运行总数； `N_PROCESSES`（默认值 1）将该容量分配给执行程序进程。
 > * 将 `refused_resume` 添加到运行中，当严格恢复拒绝运行的答案时设置。
 > * Cron 接受 `tools` 和 `lifecycle` 流模式，并且 `GET /info` 报告 `flags.cron_stream_lifecycle`。
@@ -328,9 +358,9 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 修复了线程 TTL `keep_latest` 和线程修剪不会从自定义检查点中删除旧检查点。> * 在事件流 `values` 事件中的消息上保留 `additional_kwargs`
 > * 防止终端运行失败指标在多进程模式下对失败的状态更新进行计数。
 > * 当只有一小部分检查点历史记录需要重播时，加快线程状态读取速度。
-> * 修复了没有它的 langgraph 版本上的 `/info` 报告 `strict_resume`，并加快了服务器启动速度。
+> * 修复了 `/info` 在没有它的 langgraph 版本上报告 `strict_resume` 的问题，并加快服务器启动速度。
 > * 将捆绑的 langgraph 升级到 1.2.22。运行输出以及`values`和`updates`流事件中的中断现在包括`response_schema`（未设置时为`null`），并且在Postgres上，在关闭排水管时运行并在另一个工作线程上恢复。
-> * 修复了当线程上较早的延迟运行被取消时，延迟运行最多延迟一分钟启动的问题。
+> * 修复了当线程上较早的延迟运行被取消时延迟运行启动最多一分钟的问题。
 > * 修复了删除运行并将其检查点保留在自定义检查点中的问题。
 > * 修复了取消的运行，当图形流的速度快于服务器发布其事件的速度时（例如模型流令牌），完成其运行步骤并保存其输出。
 >
@@ -367,12 +397,12 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * Cron 接受 `tools` 和 `lifecycle` 流模式，并且 `GET /info` 报告 `flags.cron_stream_lifecycle`。
 * 添加 `A2A_ALLOWED_DATA_MIME_TYPES` 设置，该设置允许具有列出的 MIME 类型的代理数据内容块作为 DataPart 传递通过 A2A 响应，并保留其元数据。* 添加 `LS_APM_DATADOG_USE_EXTERNAL_AGENT` 将 Datadog 跟踪发送到现有 Datadog 代理（sidecar 或主机）而不是嵌入式代理
 * 添加 `CORE_LOG_FILE` 将核心 gRPC 应用程序日志镜像到文件并支持基于重命名的轮换。
-* 默认情况下打开优化流式传输 (`FF_OPTIMIZED_STREAMING`)。运行联接和线程流读取每个运行的存储事件，并且来自检查点的联接恢复任何运行，而不仅仅是使用 `stream_resumable` 创建的运行。要关闭它，请在升级后在其自己的部署中设置`FF_OPTIMIZED_STREAMING=false`。如果您设置了`FF_OPTIMIZED_STREAMING=true`，请在本次升级期间以及之后至少一个小时内保留它。在 Redis 集群上，删除显式 `true` 需要两次部署。步骤请参见[⟦T239⟧](/langsmith/env-var-cloud#ff_optimized_streaming)。
-* 将每个运行的流事件存储在 Redis 中`RESUMABLE_STREAM_TTL_SECONDS`（默认为 2 分钟），无论 `stream_resumable` 说什么，这样客户端就可以重新加入任何运行，并且从一开始加入的线程流会重播仍在该窗口中的每个运行。这些事件的 Redis 内存可以达到每秒运行流的字节数，乘以 `RESUMABLE_STREAM_TTL_SECONDS` 的两倍，乘以 1.35。请参阅[Size Redis memory for streaming](/langsmith/agent-server-scale#size-redis-memory-for-streaming)。
-* 添加一个`namespace`查询参数来运行流（`GET /threads/{thread_id}/runs/{run_id}/stream`、`POST /threads/{thread_id}/runs/stream`和`POST /runs/stream`），因此客户端可以流式传输一个对话：主代理的（`namespace=`）或一个子代理的（`namespace=tools:<task_id>`），每个都没有启动子代理。* 将 `checkpoint_id` 添加到运行连接流，以便加载线程状态的客户端在该检查点之后重新加入运行，而不是重播它。当客户端应接收的事件可能丢失时，流会发送 `gap` 事件，并且运行联接会拒绝格式错误的 `Last-Event-ID` 或 `checkpoint_id` 422。
-* 运行流现在以 `end` 事件结束，该事件说明运行如何结束：`success`（当运行因中断而停止时也是如此）、`error`、`timeout`、`interrupted`（取消）或`rollback`（用于无状态运行）。检查最后一个事件以发现故障的代码应该查找 `error` 事件。
+* 默认情况下打开优化流式传输 (`FF_OPTIMIZED_STREAMING`)。运行联接和线程流读取每个运行的存储事件，并且来自检查点的联接恢复任何运行，而不仅仅是使用 `stream_resumable` 创建的运行。要关闭它，请在升级后在其自己的部署中设置`FF_OPTIMIZED_STREAMING=false`。如果您设置了`FF_OPTIMIZED_STREAMING=true`，请在本次升级期间以及之后至少一个小时内保留它。在 Redis 集群上，删除显式 `true` 需要两次部署。步骤请参见[⟦T273⟧](/langsmith/env-var-cloud#ff_optimized_streaming)。
+* 将每个运行的流事件存储在 Redis 中`RESUMABLE_STREAM_TTL_SECONDS`（默认为 2 分钟），无论 `stream_resumable` 说什么，这样客户端就可以重新加入任何运行，并且从一开始就加入的线程流会重播仍在该窗口中的每个运行。这些事件的 Redis 内存可以达到每秒运行流的字节数，乘以 `RESUMABLE_STREAM_TTL_SECONDS` 的两倍，乘以 1.35。请参阅[Size Redis memory for streaming](/langsmith/agent-server-scale#size-redis-memory-for-streaming)。
+* 添加一个 `namespace` 查询参数来运行流（`GET /threads/{thread_id}/runs/{run_id}/stream`、`POST /threads/{thread_id}/runs/stream` 和 `POST /runs/stream`），因此客户端可以流式传输一个对话：主代理 (`namespace=`) 或一个子代理 (`namespace=tools:<task_id>`)，每个都没有启动子代理。* 将 `checkpoint_id` 添加到运行连接流，以便加载线程状态的客户端在该检查点之后重新加入运行，而不是重播它。当客户端应接收的事件可能丢失时，流会发送 `gap` 事件，并且运行联接会拒绝格式错误的 `Last-Event-ID` 或 `checkpoint_id` 422。
+* 运行流现在以 `end` 事件结束，该事件说明运行如何结束：`success`（当运行因中断而停止时也是如此）、`error`、`timeout`、`interrupted`（取消）或`rollback`（用于无状态运行）。检查最后一个事件以发现故障的代码应该改为查找 `error` 事件。
 * 运行流接受`lifecycle`流模式，该模式在每个子代理启动和结束时发送一个事件，并带有启动它的工具调用的ID。 `tools` 流模式现在以 React `useStream` 钩子读取的形式发送工具事件（langgraph 1.2.19 或更高版本，或者 @langchain/langgraph 1.6.0 或更高版本）。除了 `langgraph dev` 之外，名为 `stream_mode` 的联接也会接收每个尝试的 `metadata` 事件。
-* 按 ID 应答中断的运行现在会告诉线程的其他客户端是哪些：线程流获取 `interrupts` 事件，事件流 API 客户端获取 `input.answered`，因此其他选项卡可以隐藏它们。* `lifecycle` 模式下的线程流现在也发送 `interrupts` 事件，包括在 `langgraph dev` 上，因此观看线程的客户端可以了解哪个中断了另一个客户端的应答。
+* 按 ID 应答中断的运行现在会告诉线程的其他客户端是哪些：线程流获取 `interrupts` 事件，事件流 API 客户端获取 `input.answered`，因此其他选项卡可以隐藏它们。* `lifecycle` 模式下的线程流现在也发送 `interrupts` 事件，包括在 `langgraph dev` 上，因此观看线程的客户端了解哪个中断了另一个客户端的应答。
 
 #### 修复
 
@@ -382,7 +412,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 修复了通过事件流 API 传输的运行中缺少的自定义事件、节点更新和检查点。
 * 修复了来自事件流 API 的重播事件，显示重播时间而不是事件发生时间。
 * 修复了出口代理后面的自托管代理服务器的使用情况报告。使用情况报告客户端现在支持 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY`。
-* 当只有一小部分检查点历史记录需要重放时，加快线程状态读取速度。* 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时，代理服务器无法启动，因为仍然导入来自映像版本的过时编译文件。还修复了没有它的 langgraph 版本上的 `/info` 报告 `strict_resume`。
+* 当只有一小部分检查点历史记录需要重放时，加快线程状态读取速度。* 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时代理服务器无法启动的问题，因为仍会导入来自映像版本的过时编译文件。还修复了没有它的 langgraph 版本上的 `/info` 报告 `strict_resume`。
 * 修复了当图形流速度快于服务器发布其事件（例如模型流令牌）时取消的运行完成其运行步骤并保存其输出的问题。
 * 将运行和扫描失败指标初始化为零，以便 Prometheus 在抓取基线后计算第一个事件。
 * 当 Redis 达到内存限制时，保持向实时订阅者流式传输事件，释放过期的流条目，以便 Redis 自行恢复，并告诉正在恢复的客户端有关无法存储的事件。
@@ -489,7 +519,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 新功能
 >
-> * 使用 zstd 为发送 `Accept-Encoding: zstd` 的客户端压缩事件流，并在每个事件后刷新。
+> * 使用 zstd 为发送 `Accept-Encoding: zstd` 的客户端压缩事件流，在每个事件后刷新。
 >
 > **2026-11-20**
 >
@@ -501,7 +531,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 修复
 >
-> * 修复了当部署的要求替换基础映像中捆绑的软件包（例如 `mcp`）时代理服务器无法启动的问题，因为仍会导入来自映像版本的过时编译文件。还修复了没有它的 langgraph 版本上的 `/info` 报告 `strict_resume`。
+> * 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时，代理服务器无法启动的问题，因为仍会导入来自映像版本的过时编译文件。还修复了没有它的 langgraph 版本上的 `/info` 报告 `strict_resume`。
 >
 > ### 安全
 >
@@ -562,23 +592,23 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ### 新功能
 >
 > * `langgraph dev` 运行在带有 SQLite 的 Go 核心上，更紧密地匹配已部署的服务器。> * 仅在 0.19 上，将 `FF_INMEM_CORE=false` 设置为在 Python 内存运行时而不是 Go 核心上运行 `langgraph dev`；如果您的环境还没有安装`langgraph-runtime-inmem>=0.39,<0.40`。一个运行时保存的数据不会出现在另一运行时中。
-> * 默认情况下打开优化流式传输 (`FF_OPTIMIZED_STREAMING`)。运行联接和线程流读取每个运行的存储事件，并且来自检查点的联接恢复任何运行，而不仅仅是使用 `stream_resumable` 创建的运行。要关闭它，请在升级后在其自己的部署中设置`FF_OPTIMIZED_STREAMING=false`。如果您设置了`FF_OPTIMIZED_STREAMING=true`，请在本次升级期间以及之后至少一个小时内保留它。在 Redis 集群上，删除显式 `true` 需要两次部署。步骤请参见[⟦T329⟧](/langsmith/env-var-cloud#ff_optimized_streaming)。
-> * 将每个运行的流事件存储在 Redis 中`RESUMABLE_STREAM_TTL_SECONDS`（默认为 2 分钟），无论 `stream_resumable` 说什么，这样客户端就可以重新加入任何运行，并且从一开始加入的线程流会重播仍在该窗口中的每个运行。这些事件的 Redis 内存可以达到每秒运行流的字节数，乘以 `RESUMABLE_STREAM_TTL_SECONDS` 的两倍，乘以 1.35。请参阅[Size Redis memory for streaming](/langsmith/agent-server-scale#size-redis-memory-for-streaming)。
-> * 添加一个 `namespace` 查询参数来运行流（`GET /threads/{thread_id}/runs/{run_id}/stream`、`POST /threads/{thread_id}/runs/stream` 和 `POST /runs/stream`），因此客户端可以流式传输一个对话：主代理 (`namespace=`) 或一个子代理 (`namespace=tools:<task_id>`)，每个都没有启动子代理。> * 将 `checkpoint_id` 添加到运行连接流，以便加载线程状态的客户端在该检查点之后重新加入运行，而不是重播它。当客户端应接收的事件可能丢失时，流会发送 `gap` 事件，并且运行联接会拒绝格式错误的 `Last-Event-ID` 或 `checkpoint_id` 422。
-> * 运行流现在以 `end` 事件结束，该事件说明运行如何结束：`success`（当运行因中断而停止时也是如此）、`error`、`timeout`、`interrupted`（取消）或`rollback`（用于无状态运行）。检查最后一个事件以发现失败的代码应该查找 `error` 事件。
-> * 运行流接受 `lifecycle` 流模式，该模式在每个子代理启动和结束时发送一个事件，并包含启动它的工具调用的 ID。 `tools` 流模式现在以 React `useStream` 钩子读取的形式发送工具事件（langgraph 1.2.19 或更高版本，或者 @langchain/langgraph 1.6.0 或更高版本）。除了 `langgraph dev` 之外，名为 `stream_mode` 的联接也会接收每个尝试的 `metadata` 事件。
-> * 按 ID 应答中断的运行现在会告诉线程的其他客户端是哪些：线程流获取 `interrupts` 事件，事件流 API 客户端获取 `input.answered`，因此其他选项卡可以隐藏它们。> * `lifecycle` 模式下的线程流现在也发送 `interrupts` 事件，包括在 `langgraph dev` 上，因此观看线程的客户端可以了解哪个中断了另一个客户端的应答。
+> * 默认情况下打开优化流式传输 (`FF_OPTIMIZED_STREAMING`)。运行联接和线程流读取每个运行的存储事件，并且来自检查点的联接会恢复任何运行，而不仅仅是使用 `stream_resumable` 创建的运行。要关闭它，请在升级后在其自己的部署中设置`FF_OPTIMIZED_STREAMING=false`。如果您设置了`FF_OPTIMIZED_STREAMING=true`，请在本次升级期间以及之后至少一个小时内保留它。在 Redis 集群上，删除显式 `true` 需要两次部署。步骤请参见[⟦T363⟧](/langsmith/env-var-cloud#ff_optimized_streaming)。
+> * 将每个运行的流事件存储在 Redis 中`RESUMABLE_STREAM_TTL_SECONDS`（默认为 2 分钟），无论 `stream_resumable` 说什么，这样客户端就可以重新加入任何运行，并且从开始加入的线程流会重播仍在该窗口中的每个运行。这些事件的 Redis 内存可以达到每秒运行流的字节数，乘以 `RESUMABLE_STREAM_TTL_SECONDS` 的两倍，乘以 1.35。参见[Size Redis memory for streaming](/langsmith/agent-server-scale#size-redis-memory-for-streaming)。
+> * 添加一个 `namespace` 查询参数来运行流（`GET /threads/{thread_id}/runs/{run_id}/stream`、`POST /threads/{thread_id}/runs/stream` 和 `POST /runs/stream`），因此客户端可以流式传输一个对话：主代理 (`namespace=`) 或一个子代理 (`namespace=tools:<task_id>`)，每个对话都没有启动子代理。> * 将 `checkpoint_id` 添加到运行连接流，以便加载线程状态的客户端在该检查点之后重新加入运行，而不是重播它。当客户端应接收的事件可能丢失时，流会发送 `gap` 事件，并且运行联接会拒绝格式错误的 `Last-Event-ID` 或 `checkpoint_id` 422。
+> * 运行流现在以 `end` 事件结束，该事件说明运行如何结束：`success`（当运行因中断而停止时也是如此）、`error`、`timeout`、`interrupted`（取消）或`rollback`（用于无状态运行）。检查最后一个事件以发现失败的代码应该改为查找 `error` 事件。
+> * 运行流接受 `lifecycle` 流模式，该模式在每个子代理启动和结束时发送一个事件，并带有启动它的工具调用的 ID。 `tools` 流模式现在以 React `useStream` 钩子读取的形式发送工具事件（langgraph 1.2.19 或更高版本，或者 @langchain/langgraph 1.6.0 或更高版本）。除了 `langgraph dev` 之外，名为 `stream_mode` 的联接也会接收每个尝试的 `metadata` 事件。
+> * 按 ID 应答中断的运行现在会告诉线程的其他客户端是哪些：线程流获取 `interrupts` 事件，事件流 API 客户端获取 `input.answered`，因此其他选项卡可以隐藏它们。> * `lifecycle` 模式下的线程流现在也会发送 `interrupts` 事件，包括在 `langgraph dev` 上，因此观看线程的客户端可以了解哪个中断了另一个客户端的应答。
 >
 > ### 修复
 >
 > * 修复了在图对检查点的请求超时后，JS 图的检查点写入继续运行的问题。
-> * 修复了按优先级队列指标，仅对可以启动的运行进行计数，并将其重命名为 `lg_api_num_startable_runs` 和 `lg_api_startable_runs_wait_time_{max,med}`； `queue.by_priority` 下的 `/metrics?format=json` 键更改为匹配。
+> * 修复了按优先级队列指标，仅对可以启动的运行进行计数，并将其重命名为 `lg_api_num_startable_runs` 和 `lg_api_startable_runs_wait_time_{max,med}`； `queue.by_priority` 下的`/metrics?format=json` 键更改为匹配。
 > * 修复了存储读取超过 4 MiB 时失败并出现 `RESOURCE_EXHAUSTED` 的问题。
-> * 修复了在开始之前取消的运行连接，或者已经结束的运行连接，不返回任何结果：运行流连接现在以运行错误结束，并且 `/join` 和 `/wait` 将其返回为 `__error__`。> * 当运行流式传输子图 (`stream_subgraphs=True`) 时，仅从根图存储线程的 `status`、`values` 和 `interrupts` 以及 Webhook 的 `values`，与不流式传输子图的运行相同。以前，子图的最后一个检查点可能成为线程的存储状态。当子图等待中断时，`GET /threads/{thread_id}`不再返回子图节点写入的值；从 `GET /threads/{thread_id}/state?subgraphs=true` 中暂停任务的 `state` 中读取它们。当恢复的任务失败时，还会在线程上保留中断。
+> * 修复了在开始之前取消的运行连接，或者已经结束的运行连接，不返回任何结果：运行流连接现在以运行错误结束，并且 `/join`​​ 和 `/wait` 将其返回为 `__error__`。> * 当运行流式传输子图 (`stream_subgraphs=True`) 时，仅从根图存储线程的 `status`、`values` 和 `interrupts` 以及 Webhook 的 `values`，与不流式传输子图的运行相同。以前，子图的最后一个检查点可能成为线程的存储状态。当子图等待中断时，`GET /threads/{thread_id}`不再返回子图节点写入的值；从 `GET /threads/{thread_id}/state?subgraphs=true` 中暂停任务的 `state` 中读取它们。当恢复的任务失败时，还会在线程上保留中断。
 >
 > ### 一般说明
 >
-> * Agent Server OpenAPI 规范现在的标题为“LangSmith Agent Server”。
+> * 代理服务器 OpenAPI 规范现在的标题为“LangSmith 代理服务器”。
 
 ## v0.18
 
@@ -592,11 +622,11 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 添加了 `FF_RESUME_DRAINED_RUNS` 以从检查点恢复由 `RunControl.request_drain()` 停止的运行，而不是让它们失败。部署依赖项中需要 langgraph 1.2.15+；在较旧的 langgraph 上，该标志将被忽略并出现启动警告。
 * 在运行 langgraph 1.2.15 或更高版本并启用 `FF_RESUME_DRAINED_RUNS` 的 Postgres 支持的部署上，当副本关闭时，将运行中的运行移交给另一个副本。
 * 添加`LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES`（默认关闭）以限制一个历史请求返回的线程状态数量。设置后，历史记录将返回最新状态，然后在超出限制的条目之前停止。* GET 和 POST /threads//history 接受 `select` 仅返回每个状态的命名字段，包括状态值的单个键，例如 `values.messages`。在 Postgres 支持的服务器上，`select` 还可以防止服务器加载未选择的状态。
-* 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括`otel_scope_*` 标签，资源属性包括`service.instance.id`。
+* 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。
 * JS 图可以使用 SDK 客户端调用自己的部署，使用 `langgraph_api:url` 上下文变量作为其 `apiUrl`，包括在自定义身份验证下。
-* 版本 2026-07-28 上支持表单获取的 MCP 客户端现在，当图形在 `interrupt()` 上暂停并出现文本问题时，会要求输入内容，并且工具调用会恢复其答案。
+* 版本 2026-07-28 上支持表单获取的 MCP 客户端现在，当图形在 `interrupt()` 上暂停并出现文本问题时，会要求输入内容，并且工具调用将恢复并显示答案。
 * 修订版 2026-07-28 上未声明表单获取的 MCP 客户端现在会收到错误 -32021，当工具因表单可以回答的问题而暂停时，会命名该功能，而不是明确的错误结果。
-* 修订版 2026-07-28 上的 MCP 客户端现在可以获得声明 `response_schema` 的中断的键入表单，以及通过 `langchain.mcp` 或 `@langchain/mcp-adapters` 调用 MCP 工具的图表，将这些工具的表单和 URL 问题传递给客户端。* 修订版 2026-07-28 上的 MCP 客户端现在可以在 Python 和 JS 中以批处理和每次调用模式批准、编辑、拒绝或应答 LangChain 的人机交互中间件暂停的工具调用。
+* 修订版 2026-07-28 上的 MCP 客户端现在可以获得声明 `response_schema` 的中断的键入表单，以及通过 `langchain.mcp` 或 `@langchain/mcp-adapters` 调用 MCP 工具的图表，将这些工具的表单和 URL 问题传递给客户端。* 修订版 2026-07-28 的 MCP 客户端现在可以在 Python 和 JS 中以批处理和每次调用模式批准、编辑、拒绝或应答 LangChain 的人机交互中间件暂停的工具调用。
 * 运行尝试现在存储在 postgres 中。请注意，在推出此更改期间，活动运行的运行时间可能会超过分配的失败重试次数。
 * 添加一个功能标志以选择进入多进程执行模式，该模式会启动单独的 python 进程来执行运行。设置 `DISPATCH_MODE=multi-process` 以便 Go 队列工作线程声明后台运行并执行它们。这是积极开发中的测试版功能。目前仅适用于 python。
 * 在多进程模式下发出终端运行故障指标（`lg_api_run_failed_terminal_counter`，标记为`error_category`）和清理器故障指标（`lg_api_sweep_failed_counter`）。
@@ -606,11 +636,11 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 在工作日志中保留通过 HTTP 事件流命令启动或恢复的运行的请求 ID。
 * 修复了在故障转移或缩减删除 Redis 节点后在取消或回滚请求后继续运行的 Redis 集群上运行的问题。
 * 修复了 A2A SendMessage 忽略非阻塞配置的问题。
-* 修复了当中断仍在运行时`input.respond`​​因`no_such_interrupt`而失败的问题；现在，答案已排队并在运行暂停时应用。
+* 修复了当中断仍在运行时`input.respond`因`no_such_interrupt`而失败的问题；现在，答案已排队并在运行暂停时应用。
 * 修复了当引发中断的运行失败、超时或被取消或从较早的检查点开始时，`input.respond` 使用 `no_such_interrupt` 拒绝中断。
 * 忽略在运行或 cron 的 `config.configurable`、`context` 或 `checkpoint` 中发送的 `cron_id`；服务器将其设置为 cron 运行。
 * 当线程在多个中断上暂停时发送的 `run.start` 输入现在返回 `invalid_argument` 并使线程保持暂停状态，而不是启动失败的运行。* 当服务器保留的键（例如 cron_id 和 **after_seconds**）到达 v2 事件流 run.start 配置、cron 的存储检查点或与 http.configurable_headers 匹配的请求标头时，会忽略它们，就像 REST 路由已经对请求主体所做的那样。
-* 降低流式 v2 SSE 连接的代理服务器内存使用量，不再保留每次运行事件重播缓冲区。
+* 降低流 v2 SSE 连接的代理服务器内存使用量，不再保留每次运行事件重播缓冲区。
 * 线程事件流现在拒绝调用者在流式传输之前无法读取的线程：`POST /threads/{thread_id}/stream/events` 返回 403 或 404，而不是带有错误帧的 200（对于格式错误的线程 ID 为 422），并且 WebSocket 端点以 4403、4404 或 4422 关闭。
 * 在运行期间使用 `run.start` 发送的消息现在会立即排队，而不是最多等待 5 秒，并且在应答中断正在运行时或取消没有打开的运行后发送时不再丢失。
 * 修复了运行取消，以便工作线程在取消期间启动的运行仍会停止，在取消期间完成的运行保持其最终状态，并且正在运行的运行在一个心跳间隔内停止，即使它们的取消信号丢失。* 修复了 Redis 运行队列同时启动一个线程的两次运行的问题，并在取消或删除挂起的运行后保持线程的下一次运行继续进行。
@@ -620,9 +650,9 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 修复了使用 gRPC 检查指针时工厂图的历史记录和状态操作失败的问题。
 * 再次在运行路线上接受 `stream_mode` `"tools"`，因此跟踪工具进度的 `useStream` 应用程序可以发送消息。这些路线尚不传输工具事件。
 * 线程流遵循 `threads.join_stream` (Python) 和 `threads.joinStream` (JS) 发送的 `stream_mode` 过滤器，而不是返回每个事件。
-* 无法发布流事件的运行现在完成，而不是提前停止并记录为成功，超时运行以 `error` 事件结束其流，而 `messages` 流模式下的可恢复运行在重新加入时重播其消息事件。* 修复了以 `messages` 模式流式传输的 JS 图形，其中子图从不发送 `messages/complete`，以及时不时崩溃的 JS 图形进程，在第四次退出时不再停止整个服务器。
+* 流事件无法发布的运行现在完成，而不是提前停止并被记录为成功，超时运行以 `error` 事件结束其流，而 `messages` 流模式下的可恢复运行在重新加入时重播其消息事件。* 修复了以 `messages` 模式流式传输的 JS 图形，其中子图从不发送 `messages/complete`，以及时不时崩溃的 JS 图形进程，然后在第四次退出时不再停止整个服务器。
 * 修复核心重新启动后长达 90 秒的 API 错误，并放弃持有服务器资源的线程流，直到它们被垃圾收集。
-* 修复了 `http.disable_event_streaming`，它被忽略并留下 v2 事件流挂载。
+* 修复了 `http.disable_event_streaming`，该问题被忽略并导致 v2 事件流挂载。
 * 结束客户端已停止读取 2 分钟的流响应，而不是无限期地保持其流打开。
 * 修复了曾经使用事件流端点以事件流格式而不是其请求的流模式进行流的线程上运行的问题。
 * 修复了 Playwright 的浏览器驱动程序和其他从工作线程启动的子进程无法在 LangSmith 部署上启动的问题。
@@ -634,28 +664,28 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 使用 `Last-Event-ID` 恢复 `langgraph dev` 中的流不再跳过同一毫秒内发布的事件。
 * 修复了 JS 图表在旧版 `messages` 模式下在两个消息 ID 下流式传输一个 Anthropic 回复。
 * 线程流现在接受负数`Last-Event-ID`，例如`-1`，就像 run join 所做的那样，并重播每个事件。
-* 修复了 `langgraph dev` 让线程的下一次运行在中断的运行停止之前开始，中断不停止超过四分钟的运行，以及在重新启动重新运行运行之前请求回滚。* Fixes a memory leak in `langgraph dev` where every closed thread stream left behind a queue that kept receiving state updates.
-* `stream_mode="events"` now omits events from runs tagged `nostream` (`langsmith:nostream` in LangGraph.js), as the `messages` stream mode does.
+* 修复了 `langgraph dev` 让线程的下一次运行在中断的运行停止之前开始，中断不停止超过四分钟的运行，以及在重新启动重新运行运行之前请求回滚。* 修复了 `langgraph dev` 中的内存泄漏，其中每个关闭的线程流都留下一个不断接收状态更新的队列。
+* `stream_mode="events"` 现在会忽略标记为 `nostream` 的运行事件（LangGraph.js 中的`langsmith:nostream`），就像 `messages` 流模式一样。
 * 恢复中断和回滚流运行的终端错误事件，包括可恢复流上的中断重放，并将用户中断报告为中断而不是 v2 流上的失败。
 * 修复了当 `stream_mode` 列出多种模式时，`GET /threads/{thread_id}/runs/{run_id}/stream` 仅返回一种模式，如 Python SDK 和 JS SDK 1.12+ 发送。
-* 修复了 redis 重新启动时工作进程心跳可能会丢失，从而导致所有活动运行被清除的错误。工作人员心跳现在写入 postgres。 (The redis heartbeat is also preserved until `0.19.0` for backwards compatibility during upgrades).
+* 修复了 redis 重新启动时工作进程心跳可能会丢失，从而导致所有活动运行被清除的错误。工作人员心跳现在写入 postgres。 （redis 心跳也会保留到`0.19.0`，以便在升级期间向后兼容）。
 * 停止将运行上下文和其他内部运行配置复制到每个检查点的元数据中，因此检查点行不再随着运行上下文的大小而增长。
 * 修复了启用自定义路由身份验证或身份验证优先中间件排序时包含 FastAPI 的路由器的启动失败问题，同时保留身份验证和中间件的嵌套路由路径参数。* 忽略优先级回调返回的`fairness_weight`，并发出警告，而不是使运行失败。
 * 发布 langgraph-sdk 0.4.12。它的 `PrioritySettings` 不再提供 `fairness_weight`，并且它的文档现在声明 -5 首先运行，与服务器匹配。
 * 当`DISPATCH_MODE`设置为`multi-process`时公开队列循环指标。
 * 允许在代理服务器映像和用户图依赖项中使用 redis-py 8.x。
 * 减少大型线程上线程获取和搜索响应的内存使用，因为不再对线程值进行解码和重新编码。
-* 修复了当线程传输大状态（超过 8 MB）的时间间隔超过一分钟时，LangSmith 托管部署中实时流中丢弃的事件。
+* 修复了当线程传输大型状态（超过 8 MB）的时间间隔超过一分钟时，LangSmith 托管部署中的实时流中丢弃的事件。
 * 在线程等待中断时使用分叉检查点修复`run.start`：它现在从该检查点开始新的运行，而不是应答中断，或者在有几个中断待处理时被拒绝。
 * 在页面中而不是在 Redis 中重播运行的存储事件，因此重新加入长时间运行不再会导致其他客户端的 Redis 停顿
-* 修复了按优先级队列指标，仅计算可以启动的运行，并将它们重命名为 `lg_api_num_startable_runs` 和 `lg_api_startable_runs_wait_time_{max,med}`； `queue.by_priority` 下的`/metrics?format=json` 键更改为匹配。
+* 修复了按优先级队列指标，仅计算可以启动的运行，并将它们重命名为 `lg_api_num_startable_runs` 和 `lg_api_startable_runs_wait_time_{max,med}`； `queue.by_priority` 下的 `/metrics?format=json` 键更改为匹配。
 * 修复了存储读取超过 4 MiB 时失败并出现 `RESOURCE_EXHAUSTED` 的问题。* 修复了出口代理后面的自托管代理服务器的使用情况报告。使用情况报告客户端现在支持 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY`。
-* 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时，代理服务器无法启动，因为仍然导入来自映像版本的过时编译文件。
+* 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时代理服务器无法启动的问题，因为仍会导入来自映像版本的过时编译文件。
 * 将运行和扫描失败指标初始化为零，以便 Prometheus 在抓取基线后计算第一个事件。
 
 ＃＃＃＃ 安全* 图表中的存储操作现在拒绝空或包含 `.` 的命名空间标签，如 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
 * 更新 Python 依赖项以解决已知的安全漏洞。
-* MCP 端点现在会在每个 MCP 修订版上拒绝其 `Origin` 标头服务器 CORS 设置不允许的请求 (HTTP 403)，以阻止 DNS 重新绑定。始终允许环回源，并且 `*` 通配符不允许其他源，因此请在 `CORS_ALLOW_ORIGINS` 或 `CORS_CONFIG` 中列出浏览器 MCP 客户端的源。还修复了仅 `allow_origin_regex` 允许每个来源的 `CORS_CONFIG`。
+* MCP 端点现在会在每个 MCP 修订版上拒绝其 `Origin` 标头服务器 CORS 设置不允许的请求 (HTTP 403)，以阻止 DNS 重新绑定。始终允许环回源，并且 `*` 通配符不允许其他源，因此请在 `CORS_ALLOW_ORIGINS` 或 `CORS_CONFIG` 中列出浏览器 MCP 客户端的源。还修复了 `CORS_CONFIG` 仅允许 `allow_origin_regex` 允许每个来源。
 * 更新 Go 版本以减轻 eMudhra 证书颁发机构的危害。
 * 更新 Python 证书信任包。
 * 修补代理服务器网络和跟踪依赖性。
@@ -753,7 +783,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ## v0.18.0
 >
 > ### 修复
->> * 修复了按优先级队列指标，仅对可以启动的运行进行计数，并将其重命名为 `lg_api_num_startable_runs` 和 `lg_api_startable_runs_wait_time_{max,med}`； `queue.by_priority` 下的 `/metrics?format=json` 键更改为匹配。
+>> * 修复了按优先级队列指标，仅对可以启动的运行进行计数，并将其重命名为 `lg_api_num_startable_runs` 和 `lg_api_startable_runs_wait_time_{max,med}`； `queue.by_priority` 下的`/metrics?format=json` 键更改为匹配。
 > * 修复了存储读取超过 4 MiB 时失败并出现 `RESOURCE_EXHAUSTED` 的问题。
 >
 > ### 安全
@@ -832,14 +862,14 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 更新了 CI 基础设施，以针对具有隔离基线的特定协议修订运行 MCP 一致性测试 (`0.2.0-alpha.12`)。> * MCP 端点现在还接受 MCP 修订版 2026-07-28 上的客户端，这些客户端通过每个请求发送其协议版本和功能，并使用 `server/discover` 发现服务器。
 > * 添加了 `FF_RESUME_DRAINED_RUNS` 以从检查点恢复由 `RunControl.request_drain()` 停止的运行，而不是让它们失败。部署依赖项中需要 langgraph 1.2.15+；在较旧的 langgraph 上，该标志将被忽略并出现启动警告。
 > * 在运行 langgraph 1.2.15 或更高版本并启用 `FF_RESUME_DRAINED_RUNS` 的 Postgres 支持的部署上，当副本关闭时，将运行中的运行移交给另一个副本。
-> * 添加`LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES`（默认关闭）以限制一个历史请求返回的线程状态数量。设置后，历史记录将返回最新状态，然后在超出限制的条目之前停止。
+> * 添加 `LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES` （默认关闭）以限制一个历史请求返回的线程状态数量。设置后，历史记录将返回最新状态，然后在超出限制的条目之前停止。
 > * GET 和 POST /threads//history 接受 `select` 仅返回每个状态的命名字段，包括状态值的单个键，例如 `values.messages`。在 Postgres 支持的服务器上，`select` 还可以防止服务器加载未选择的状态。
-> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括`otel_scope_*` 标签，资源属性包括`service.instance.id`。> * JS 图可以使用 SDK 客户端调用自己的部署，使用 `langgraph_api:url` 上下文变量作为其 `apiUrl`，包括在自定义身份验证下。
-> * 版本 2026-07-28 上支持表单获取的 MCP 客户端现在，当图形在 `interrupt()` 上暂停并出现文本问题时，会要求输入内容，并且工具调用将恢复并显示其答案。
+> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。> * JS 图可以使用 SDK 客户端调用自己的部署，使用 `langgraph_api:url` 上下文变量作为其 `apiUrl`，包括在自定义身份验证下。
+> * 版本 2026-07-28 上支持表单获取的 MCP 客户端现在，当图形在 `interrupt()` 上暂停并出现文本问题时，会要求输入内容，并且工具调用将恢复并显示答案。
 > * 修订版 2026-07-28 上不声明表单获取的 MCP 客户端现在会收到错误 -32021，当工具因表单可以回答的问题而暂停时，命名该功能，而不是明确的错误结果。
 > * 修订版 2026-07-28 上的 MCP 客户端现在可以获得声明 `response_schema` 的中断的键入表单，以及通过 `langchain.mcp` 或 `@langchain/mcp-adapters` 调用 MCP 工具的图表，将这些工具的表单和 URL 问题传递给客户端。
 > * 修订版 2026-07-28 的 MCP 客户端现在可以在 Python 和 JS 中以批处理和每次调用模式批准、编辑、拒绝或应答 LangChain 的人机交互中间件暂停的工具调用。
-> * 运行尝试现在存储在 postgres 中。请注意，在推出此更改期间，活动运行的运行时间可能会超过分配的失败重试次数。> * 添加一个功能标志以选择进入多进程执行模式，该模式会启动单独的 python 进程来执行运行。设置`DISPATCH_MODE=multi-process`，以便 Go 队列工作线程声明后台运行并执行它们。这是积极开发中的测试版功能。目前仅适用于 python。
+> * 运行尝试现在存储在 postgres 中。请注意，在推出此更改期间，活动运行的运行时间可能会超过分配的失败重试次数。> * 添加一个功能标志以选择进入多进程执行模式，该模式会启动单独的 python 进程来执行运行。设置 `DISPATCH_MODE=multi-process` 以便 Go 队列工作线程声明后台运行并执行它们。这是积极开发中的测试版功能。目前仅适用于 python。
 >
 > ### 修复
 >
@@ -847,7 +877,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 在工作日志中保留通过 HTTP 事件流命令启动或恢复的运行的请求 ID。
 > * 修复了在故障转移或缩减删除 Redis 节点后在取消或回滚请求后继续运行的 Redis 集群上运行的问题。
 > * 修复了 A2A SendMessage 忽略非阻塞配置的问题。
-> * 修复了当中断仍在运行时 `input.respond` 因 `no_such_interrupt` 失败的问题；现在，答案已排队并在运行暂停时应用。
+> * 修复 `input.respond` 在中断仍在运行时因 `no_such_interrupt` 失败的问题；现在，答案已排队并在运行暂停时应用。
 > * 修复了当引发中断的运行失败、超时或被取消或从较早的检查点开始时，`input.respond` 使用 `no_such_interrupt` 拒绝中断。> * 忽略在运行或 cron 的 `config.configurable`、`context` 或 `checkpoint` 中发送的 `cron_id`；服务器将其设置为 cron 运行。
 > * 当线程在多个中断上暂停时发送的 `run.start` 输入现在返回 `invalid_argument` 并使线程保持暂停状态，而不是启动失败的运行。
 > * 当服务器保留的键（例如 cron_id 和 **after_seconds**）到达 v2 事件流 run.start 配置、cron 的存储检查点或与 http.configurable_headers 匹配的请求标头时，会忽略它们，就像 REST 路由已经对请求主体所做的那样。
@@ -861,7 +891,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 修复了使用 gRPC 检查指针时工厂图的历史记录和状态操作失败的问题。
 > * 再次在运行路线上接受 `stream_mode` `"tools"`，因此跟踪工具进度的 `useStream` 应用程序可以发送消息。这些路线尚不传输工具事件。
 > * 线程流遵循 `threads.join_stream` (Python) 和 `threads.joinStream` (JS) 发送的 `stream_mode` 过滤器，而不是返回每个事件。> * 流事件无法发布的运行现在完成，而不是提前停止并被记录为成功，超时运行以 `error` 事件结束其流，而 `messages` 流模式下的可恢复运行在重新加入时重放其消息事件。
-> * 修复了以 `messages` 模式流式传输的 JS 图形，其中子图从不发送 `messages/complete`，以及时不时崩溃的 JS 图形进程，在第四次退出时不再停止整个服务器。
+> * 修复了以 `messages` 模式传输的 JS 图表，其子图从不发送 `messages/complete`，并且 JS 图表进程时而崩溃，然后在第四次退出时不再停止整个服务器。
 > * 修复核心重新启动后长达 90 秒的 API 错误，并放弃持有服务器资源的线程流，直到它们被垃圾收集。
 > * 修复了 `http.disable_event_streaming`，该问题被忽略并导致 v2 事件流挂载。
 > * 结束客户端已停止读取 2 分钟的流响应，而不是无限期地保持其流打开。
@@ -873,18 +903,18 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 修复了当客户端停止读取后 Redis 流读取失败时 Go 核心中的 goroutine 泄漏（优化流）。
 > * 修复了线程流以 `Last-Event-ID` 为 `0` 或毫秒时间戳不返回任何事件以及 `<ms>-*` id 在线程和运行流上失败的问题。
 > * 使用 `Last-Event-ID` 恢复 `langgraph dev` 中的流不再跳过在同一毫秒内发布的事件。
-> * 修复了 JS 图表在传统 `messages` 模式下在两个消息 ID 下流式传输一个 Anthropic 回复的问题。
-> * 线程流现在接受负数 `Last-Event-ID` 例如 `-1`，就像 run join 所做的那样，并重放每个事件。> * 修复了 `langgraph dev` 让线程的下一次运行在中断的运行停止之前开始，中断不停止超过四分钟的运行，以及在重新启动重新运行运行之前请求回滚。
+> * 修复了 JS 图表在旧版 `messages` 模式下在两个消息 ID 下流式传输一个 ⟦T1384​​⟧ 回复。
+> * 线程流现在接受负数`Last-Event-ID`，例如`-1`，就像 run join 所做的那样，并重播每个事件。> * 修复了 `langgraph dev` 让线程的下一次运行在中断的运行停止之前开始，中断不停止超过四分钟的运行，以及在重新启动重新运行运行之前请求回滚。
 > * 修复了 `langgraph dev` 中的内存泄漏，其中每个关闭的线程流都留下一个不断接收状态更新的队列。
 > * `stream_mode="events"` 现在会忽略标记为 `nostream` 的运行事件（LangGraph.js 中的`langsmith:nostream`），就像 `messages` 流模式一样。
 > * 恢复中断和回滚流运行的终端错误事件，包括可恢复流上的中断重播，并将用户中断报告为中断而不是 v2 流上的失败。
 > * 修复了当 `stream_mode` 列出多种模式时，`GET /threads/{thread_id}/runs/{run_id}/stream` 仅返回一种模式，如 Python SDK 和 JS SDK 1.12+ 发送。
-> * 修复了 redis 重新启动时工作进程心跳可能会丢失，从而导致所有活动运行被清除的错误。工作人员心跳现在写入 postgres。 （redis 心跳也保留到`0.19.0`，以便在升级过程中向后兼容）。
+> * 修复了 redis 重新启动时工作进程心跳可能会丢失，从而导致所有活动运行被清除的错误。工作人员心跳现在写入 postgres。 （redis 心跳也保留到`0.19.0`，以便在升级期间向后兼容）。
 > * 停止将运行上下文和其他内部运行配置复制到每个检查点的元数据中，因此检查点行不再随着运行上下文的大小而增长。> * 修复了启用自定义路由身份验证或身份验证优先中间件排序时包含 FastAPI 的路由器的启动失败问题，同时保留身份验证和中间件的嵌套路由路径参数。
 >
 > ### 安全
 >
-> * 来自图表的存储操作现在拒绝空的或包含 `.` 的命名空间标签，就像 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
+> * 来自图表的存储操作现在拒绝空或包含 `.` 的命名空间标签，如 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
 > * 更新 Python 依赖项以解决已知的安全漏洞。
 > * MCP 端点现在会在每个 MCP 修订版上拒绝其 `Origin` 标头服务器 CORS 设置不允许的请求 (HTTP 403)，以阻止 DNS 重新绑定。始终允许环回源，并且 `*` 通配符不允许其他源，因此请在 `CORS_ALLOW_ORIGINS` 或 `CORS_CONFIG` 中列出浏览器 MCP 客户端的源。还修复了仅 `allow_origin_regex` 允许每个来源的 `CORS_CONFIG`。
 > * 更新 Go 版本以减轻 eMudhra 证书颁发机构的危害。
@@ -902,23 +932,23 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 在运行 langgraph 1.2.15 或更高版本并启用 `FF_RESUME_DRAINED_RUNS` 的 Postgres 支持的部署上，当副本关闭时，将运行中的运行移交给另一个副本。
 * 添加`LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES`（默认关闭）以限制一个历史请求返回的线程状态数量。设置后，历史记录将返回最新状态，然后在超出限制的条目之前停止。
 * GET 和 POST /threads//history 接受 `select` 仅返回每个状态的命名字段，包括状态值的单个键，例如 `values.messages`。在 Postgres 支持的服务器上，`select` 还可以防止服务器加载未选择的状态。
-* 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。
-* 默认为 langgraph >= 0.5 上的 Go 检查指针；设置 `PREFER_GRPC_CHECKPOINTER=false` 临时恢复 Python 检查点。* 添加带有版本化密文信封和旧密钥迁移的惰性 AES 密钥轮换。
+* 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括`otel_scope_*` 标签，资源属性包括`service.instance.id`。
+* 默认为 langgraph >= 0.5 上的 Go 检查指针；设置 `PREFER_GRPC_CHECKPOINTER=false` 来临时恢复 Python 检查点。* 添加带有版本化密文信封和旧密钥迁移的惰性 AES 密钥轮换。
 * 添加 `LS_APM_DATADOG_USE_EXTERNAL_AGENT` 将 Datadog 跟踪发送到现有 Datadog 代理（sidecar 或主机）而不是嵌入式代理
 * 添加 `CORE_LOG_FILE` 将核心 gRPC 应用程序日志镜像到文件并支持基于重命名的轮换。
 
 #### 修复
 
-* 加快 DeltaChannel 在 Postgres 上读取添加通道之前存在的线程的速度，并且在 1.2.13 之前在 langgraph 下运行`update_state`。
+* 加快 DeltaChannel 在 Postgres 上读取添加通道之前存在的线程的速度，并且在 1.2.13 之前在 langgraph 下运行 `update_state`。
 * 修复了一个修剪，该修剪可能会删除稍后在 1.2.13 之前在 langgraph 下运行 `update_state` 的线程上读取所需的 DeltaChannel 历史记录。
 * 修复了在故障转移或缩减删除 Redis 节点后在取消或回滚请求后继续运行的 Redis 集群上运行的问题。
-* 修复了当中断仍在运行时`input.respond`因`no_such_interrupt`而失败的问题；现在，答案已排队并在运行暂停时应用。
+* 修复了当中断仍在运行时`input.respond` 因`no_such_interrupt` 失败的问题；现在，答案已排队并在运行暂停时应用。
 * 修复了当引发中断的运行失败、超时或被取消或从较早的检查点开始时，`input.respond` 使用 `no_such_interrupt` 拒绝中断。
 * 当线程在多个中断上暂停时发送的 `run.start` 输入现在返回 `invalid_argument` 并使线程保持暂停状态，而不是启动失败的运行。* 在工作日志中保留通过 HTTP 事件流命令启动或恢复的运行的请求 ID。
 * 在运行期间使用 `run.start` 发送的消息现在会立即排队，而不是最多等待 5 秒，并且在应答中断正在运行时或取消没有打开的运行后发送时不再丢失。
 * 线程事件流现在拒绝调用者在流式传输之前无法读取的线程：`POST /threads/{thread_id}/stream/events` 返回 403 或 404，而不是带有错误帧的 200（对于格式错误的线程 ID 为 422），并且 WebSocket 端点以 4403、4404 或 4422 关闭。
-* 恢复运行时发送的 `run.start` 输入的 0.17.0rc1 处理，因此在中断（例如来自 `RemoteGraph`）后立即发送的恢复将恢复运行，而不是使用恢复值作为输入开始新的运行。
-* 降低流式 v2 SSE 连接的代理服务器内存使用量，不再保留每次运行事件重播缓冲区。
+* 恢复运行时发送的 `run.start` 输入的 0.17.0rc1 处理，因此在中断后立即发送的恢复（例如来自 `RemoteGraph`）会恢复运行，而不是使用恢复值作为输入开始新的运行。
+* 降低流 v2 SSE 连接的代理服务器内存使用量，不再保留每次运行事件重播缓冲区。
 * 修复了使用 gRPC 检查指针时工厂图的历史记录和状态操作失败的问题。
 * 修复了 Playwright 的浏览器驱动程序和其他从工作线程启动的子进程无法在 LangSmith 部署上启动的问题。* 修复了首次运行使用带有 DeltaChannel 的 `durability="exit"` 的线程历史记录和检查点清理失败的问题。
 * JS 图现在将每个写入的任务路径传递给检查点，DeltaChannel 从并行任务写入的内容需要按照它们运行的​​顺序重播。
@@ -933,7 +963,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 修复了 AES 加密的 JSON 数据丢失数字格式和精度的问题（例如，`4.0` 存储为 `4`）。
 * 修复了`langgraph dev`丢失数据的问题：线程状态和长期存储项现在按预期每10秒保存到`.langgraph_api/`，并且当保存的状态引用图形文件中的类或移动或重命名的类时，重新启动不再删除每个线程（不可读的文件保留为`.bak`副本）。
 * 允许在代理服务器映像和用户图依赖项中使用 redis-py 8.x。* 在页面中而不是在 Redis 中重播运行的存储事件，因此重新加入长时间运行不再会导致其他客户端的 Redis 停顿
-* 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时，代理服务器无法启动，因为仍然导入来自映像版本的过时编译文件。
+* 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时代理服务器无法启动的问题，因为仍会导入来自映像版本的陈旧编译文件。
 * 将队列工作线程运行指标初始化为零，以便 Prometheus 在抓取基线后计算第一次运行结果。
 
 ＃＃＃＃ 安全* 图表中的存储操作现在拒绝空或包含 `.` 的命名空间标签，如 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
@@ -992,7 +1022,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ## v0.17.6
 >
 > ### 修复
->> * 修复了当部署的要求替换基础映像中捆绑的软件包（例如 `mcp`）时，代理服务器无法启动的问题，因为仍会导入来自映像版本的陈旧编译文件。
+>> * 修复了当部署的要求替换基础映像中捆绑的软件包（例如`mcp`）时代理服务器无法启动的问题，因为仍会导入来自映像版本的过时编译文件。
 >
 > ### 安全
 >
@@ -1067,7 +1097,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 新功能
 >
-> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括`otel_scope_*` 标签，资源属性包括`service.instance.id`。
+> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。
 >
 > ### 修复
 >
@@ -1086,7 +1116,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 新功能
 >
-> * 添加 `LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES` （默认关闭）以限制一个历史请求返回的线程状态数量。设置后，历史记录将返回最新状态，然后在超出限制的条目之前停止。
+> * 添加`LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES`（默认关闭）以限制一个历史请求返回的线程状态数量。设置后，历史记录将返回最新状态，然后在超出限制的条目之前停止。
 >
 > ### 修复
 >
@@ -1094,7 +1124,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 安全
 >
-> * 来自图表的存储操作现在拒绝空的或包含 `.` 的命名空间标签，就像 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
+> * 图表中的存储操作现在拒绝空或包含 `.` 的命名空间标签，如 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
 >
 > **2026-10-16**
 >
@@ -1106,7 +1136,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 修复
 >
-> * 恢复运行时发送的 `run.start` 输入的 0.17.0rc1 处理，因此在中断后立即发送恢复（例如来自 `RemoteGraph`）可恢复运行，而不是使用恢复值作为输入开始新的运行。
+> * 恢复运行时发送的 `run.start` 输入的 0.17.0rc1 处理，因此在中断（例如来自 `RemoteGraph`）后立即发送的恢复将恢复运行，而不是使用恢复值作为输入开始新的运行。
 >
 > **2026-10-15**
 >
@@ -1115,10 +1145,10 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ### 修复
 >
 > * 修复了在故障转移或缩减删除 Redis 节点后在取消或回滚请求后继续运行的 Redis 集群上运行的问题。
-> * 修复了当中断仍在运行时 `input.respond` 因`no_such_interrupt` 失败的问题；现在，答案已排队并在运行暂停时应用。
+> * 修复 `input.respond` 在中断仍在运行时因 `no_such_interrupt` 失败的问题；现在，答案已排队并在运行暂停时应用。
 > * 修复了当引发中断的运行失败、超时或被取消或从较早的检查点开始时，`input.respond` 使用 `no_such_interrupt` 拒绝中断。
 > * 当线程在多个中断上暂停时发送的 `run.start` 输入现在返回 `invalid_argument` 并使线程保持暂停状态，而不是启动失败的运行。
-> * 在工作日志中保留通过 HTTP 事件流命令启动或恢复的运行的请求 ID。> * 在运行过程中使用 `run.start` 发送的消息现在会立即排队，而不是最多等待 5 秒，并且在应答中断正在运行时或取消没有打开的运行后发送时不再丢失。
+> * 在工作日志中保留通过 HTTP 事件流命令启动或恢复的运行的请求 ID。> * 在运行期间使用 `run.start` 发送的消息现在会立即排队，而不是最多等待 5 秒，并且在应答中断正在运行时或取消没有打开的运行后发送时不再丢失。
 > * 线程事件流现在拒绝调用者在流式传输之前无法读取的线程：`POST /threads/{thread_id}/stream/events` 返回 403 或 404，而不是带有错误帧的 200（对于格式错误的线程 ID 为 422），并且 WebSocket 端点以 4403、4404 或 4422 关闭。
 >
 > **2026-10-10**
@@ -1128,7 +1158,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ### 新功能
 >
 > * 将 `exclude_metadata` 添加到线程搜索和计数中，以排除元数据与任何给定对象匹配的线程
-> * 默认为 langgraph >= 0.5 上的 Go 检查指针；设置`PREFER_GRPC_CHECKPOINTER=false`临时恢复Python检查点。
+> * 默认为 langgraph >= 0.5 上的 Go 检查指针；设置 `PREFER_GRPC_CHECKPOINTER=false` 临时恢复 Python 检查点。
 > * 添加带有版本化密文信封和旧密钥迁移的惰性 AES 密钥轮换。
 >
 > ### 修复
@@ -1139,7 +1169,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 修复了本地开发服务器上的运行取消：回滚正在运行的后台运行不再将该运行的消息保留在线程中，并且按状态取消运行或删除助手现在实际上会停止正在执行的运行。
 > * 修复了读取事件失败时线程和运行事件流关闭的问题，就像它们已完成一样；流现在以 `error` 帧结束。
 > * 修复了内存中（非 Postgres/gRPC）缓存后端忽略 `cache_set()` 的 `ttl` 参数的错误；条目现在按照请求的 ttl 过期，而不是固定的 24 小时默认值。
-> * 删除了代理服务器在使用 LangSmith API 密钥而不是许可证密钥进行验证时记录的过时的“以精简模式运行”警告。这些服务器已经具备了所有功能。> * 修复了在第一个检查点之前取消或回滚运行后显示为 `idle` 的暂停线程。现在，取消的运行会在 `cancel_reason` 中报告原因，而不是在线程的 `error` 中。
+> * 删除代理服务器在使用 LangSmith API 密钥而不是许可证密钥进行验证时记录的过时的“以精简模式运行”警告。这些服务器已经具备了所有功能。> * 修复了在第一个检查点之前取消或回滚运行后显示为 `idle` 的暂停线程。现在，取消的运行会在 `cancel_reason` 中报告原因，而不是在线程的 `error` 中。
 > * 修复了使用顶级 `context` 创建的 cron 在内存运行时首次运行后停止的问题。
 > * 修复了当核心服务器拥有所有数据库访问权限时 `GET /threads/{thread_id}/storage` 返回 500。
 > * 修复了服务器端关闭的 Postgres 连接（例如通过idle_session_timeout）从池中重用。
@@ -1159,8 +1189,8 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 #### 新功能* 添加了 `A2A_A2UI_ENABLED` 来为部署中的每个助手打开 A2UI（每个助手的 `metadata.a2a.a2ui` 设置仍然有效），禁用 A2UI 的助手现在会丢弃 A2UI 输出，而不是使请求失败。
 * 取消的运行现在会报告取消的原因。 `UserInterrupt` 消息（在 LangSmith 跟踪、线程 `error` 和服务器日志中显示）区分显式 API 取消、`on_disconnect="cancel"`、被 `multitask_strategy="interrupt"` 和 `"rollback"` 取代的运行（命名取代的运行 ID）以及辅助删除。
 * 添加了`GET /threads/{thread_id}/storage`，它报告线程的检查点在内置检查点中占用的字节数（检查点、每个通道的通道值、挂起的写入）。配置自定义检查点时返回 501。
-* 中断现在在线程状态、运行输出和 A2A 工件（当图表提供时）中包含可选的 `response_schema`（用于预期恢复值的 JSON 架构）。
-* `/ok` 现在报告它在 `services` 键下检查的每个依赖项（数据库、Redis、JS 运行时和 core-api）的运行状况，因此失败的运行状况检查可以识别哪个组件不健康。 HTTP 状态代码未更改。* 代理服务器现在报告 DeltaChannel 使用情况。它添加了`delta_channel_read_counter`（由`seed_kind`）和`delta_channel_replay_depth`指标，以及DeltaChannel使用情况和已安装的`deepagents`、`langgraph-checkpoint`和`langgraph-checkpoint-postgres`版本的部署元数据。
+* 中断现在在线程状态、运行输出和 A2A 工件（当图表提供时）中包含一个可选的 `response_schema`（用于预期恢复值的 JSON 架构）。
+* `/ok` 现在报告它在 `services` 键下检查的每个依赖项（数据库、Redis、JS 运行时和 core-api）的运行状况，因此失败的运行状况检查会识别哪个组件不健康。 HTTP 状态代码未更改。* 代理服务器现在报告 DeltaChannel 使用情况。它添加了`delta_channel_read_counter`（由`seed_kind`）和`delta_channel_replay_depth`指标，以及DeltaChannel使用情况和已安装的`deepagents`、`langgraph-checkpoint`和`langgraph-checkpoint-postgres`版本的部署元数据。
 * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。
 
 #### 修复
@@ -1168,18 +1198,18 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * Studio 身份验证用户现在包含 ls_user_id（如果可用）。
 * 添加了对包含单个消息对象的 A2UI DataParts 的支持。
 * 将可选的 OpenTelemetry 跟踪器的请求依赖项固定到独立于应用程序锁定文件的修补版本。
-* 修复运行时隐式创建线程（包括使用 `if_not_exists="create"` 创建的命名线程）时未应用全局检查点 TTL 的问题。
+* 修复了运行时隐式创建线程（包括使用 `if_not_exists="create"` 创建的命名线程）时未应用全局检查点 TTL 的问题。
 * 修复了在消耗剩余流事件时删除运行时内存中回滚取消错误的问题。
 * 修复了使用 gRPC 检查点时历史子图重播的问题。
 * 防止过时的 Python 包文件和元数据在代理服务器映像中保留依赖项升级。
-* 修复私有运行时配置包含非 JSON 值时 gRPC 检查指针失败的问题。* 修复了 0.15.0rc4 及更高版本上 HTTPS webhook 因 `AttributeError: 'bytes' object has no attribute 'encode'` 失败的问题。
+* 修复私有运行时配置包含非 JSON 值时 gRPC 检查指针失败的问题。* 修复了 0.15.0rc4 及更高版本上 HTTPS webhook 失败并出现 `AttributeError: 'bytes' object has no attribute 'encode'` 的问题。
 * 当重试并恢复运行时，运行期间的可重试错误（例如暂时的数据库连接丢失）不再作为终端 `error` 事件发送到流客户端，因此客户端不再失败服务器成功完成的请求。
 * 修复 TypeScript 工具中断，无需运行该工具即可恢复。
 * A2A回复仅由数据部分组成的消息不再重复上一回合的答案或工具UI。
 * 通过大型线程表上的元数据加快线程搜索速度，以前对于匹配少量线程的过滤器可能需要几秒钟的时间。
 * 修复了如果先取消其父调用则环回客户端调用可能无法取消的错误。
 * 修复了由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
-* 修复了使用顶级 `context` 创建的 cron 每次触发时都会失败并显示 400 的错误。
+* 修复了使用顶级 `context` 创建的 cron 每次触发时都会失败并返回 400 的错误。
 * 修复了当运行在没有状态快照的情况下结束时挂起的中断被擦除的问题，这使得后面的答案失败并出现`no_such_interrupt`。* 修复了内存服务器上的线程，这些线程在服务器在运行中被终止后停止拾取新的运行。现在重新启动时会重试这些运行。
 * 修复了由过时的 Datadog 跟踪依赖项导致的 Go 核心 Postgres 检查指针中的内存泄漏。
 * 修复了使用 Go 检查点的部署中线程历史记录和状态中检查点元数据缺失的 `run_id`。
@@ -1187,7 +1217,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 修复了首次运行使用带有增量通道的 `durability="exit"` 的线程历史记录失败的问题。
 * 当 `PREFER_GRPC_CHECKPOINTER=false` 时，加快 Postgres 上使用 DeltaChannel 的线程的状态读取速度。
 * 使用 Postgres 加速长线程上保持最新的检查点修剪。
-* 使用 `durability="exit"` 增量通道的线程在通道第一个快照后不再丢失状态。
+* 使用带有`durability="exit"`的增量通道的线程在通道的第一个快照之后不再丢失状态。
 * 加快状态读取速度并在使用 DeltaChannel 和 Postgres 的长线程上运行。
 * 修复了 Postgres 上的 DeltaChannel 读取可能会错过长线程上通道快照的问题，并加快读取旧检查点和历史记录的速度。
 * 修复了 1.2.13 之前在 langgraph 下运行 `update_state` 的线程上读回空或不完整的增量通道。* 加快 DeltaChannel 在 Postgres 上读取添加通道之前存在的线程的速度，并且在 1.2.13 之前在 langgraph 下运行 `update_state`。
@@ -1204,7 +1234,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 确保 LangGraph 服务器映像安装 AnyIO 4.14.2 或更高版本，以解决上游安全漏洞。
 * JS/TS 自定义身份验证处理程序现在由服务器应用其请求突变，包括用于确定每个用户的项目范围的存储命名空间重写。这按照记录的模式修复了 LangGraph.js 部署中的跨用户存储隔离。现在，由任何自定义身份验证处理程序（Python 或 JS）生成的命名空间都会在到达存储之前进行验证：空标签或包含句点的标签将被拒绝并返回 422，而不是写入无法读回的项目。
 * 更新捆绑的 Datadog serverless-init、ddtrace、langgraph-sdk 和 MongoDB Go 驱动程序以清除已知的 CVE。
-* 使用上游安全修复程序更新代理服务器的 Go 工具链和 HTTP/2 依赖项。* 图表中的存储操作现在拒绝空的或包含 `.` 的命名空间标签，就像 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
+* 使用上游安全修复程序更新代理服务器的 Go 工具链和 HTTP/2 依赖项。* 图表中的存储操作现在拒绝空或包含 `.` 的命名空间标签，如 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
 * 将 PyJWT、urllib3 和 Werkzeug 更新为修补版本，以解决已发布的安全建议。
 * 将 JS 图形服务器中的 undici 更新为修补版本，以解决已发布的安全建议。
 * 更新代理服务器的 Go 工具链以缓解证书链验证中的 CVE-2026-111943。
@@ -1308,7 +1338,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 新功能
 >
-> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括`otel_scope_*` 标签，资源属性包括`service.instance.id`。
+> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。
 >
 > **2026-10-22**
 >
@@ -1368,7 +1398,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 修复了首次运行使用带有增量通道的 `durability="exit"` 的线程历史记录失败的问题。
 > * 当 `PREFER_GRPC_CHECKPOINTER=false` 时，加快 Postgres 上使用 DeltaChannel 的线程的状态读取速度。
 > * 使用 Postgres 加速长线程上保持最新的检查点修剪。
-> * 使用具有 `durability="exit"` 的增量通道的线程在通道的第一个快照之后不再丢失状态。
+> * 使用 `durability="exit"` 增量通道的线程在通道第一个快照后不再丢失状态。
 > * 加快状态读取速度并在使用 DeltaChannel 和 Postgres 的长线程上运行。> * 修复了 Postgres 上的 DeltaChannel 读取可能会错过长线程上通道快照的问题，并加快读取旧检查点和历史记录的速度。
 > * 修复了 1.2.13 之前在 langgraph 下运行 `update_state` 的线程上读回空或不完整的增量通道。
 > * 加快 DeltaChannel 在 Postgres 上读取添加通道之前存在的线程的速度，并且在 1.2.13 之前在 langgraph 下运行 `update_state`。
@@ -1406,7 +1436,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ### 修复
 >
 > * 修复了使用顶级 `context` 创建的 cron 每次触发时都会失败并返回 400 的错误。
-> * 修复了当运行在没有状态快照的情况下结束时挂起的中断被擦除的问题，这使得后面的答案失败并出现`no_such_interrupt`。
+> * 修复了当运行在没有状态快照的情况下结束时，挂起的中断被擦除，这使得后面的答案失败并出现`no_such_interrupt`。
 > * 修复了内存服务器上的线程，这些线程在服务器在运行中被终止后停止拾取新的运行。现在重新启动时会重试这些运行。
 >
 > **2026-09-25**
@@ -1415,7 +1445,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 修复
 >
-> * 修复代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)，该崩溃是由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 引起的。
+> * 修复由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
 >
 > **2026-09-25**
 >
@@ -1424,9 +1454,9 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ### 新功能
 >
 > * 添加了 `A2A_A2UI_ENABLED` 来为部署中的每个助手打开 A2UI（每个助手的 `metadata.a2a.a2ui` 设置仍然有效），禁用 A2UI 的助手现在会丢弃 A2UI 输出，而不是使请求失败。
-> * 取消的运行现在会报告取消的原因。 `UserInterrupt` 消息（显示在 LangSmith 跟踪、线程 `error` 和服务器日志中）区分显式 API 取消、`on_disconnect="cancel"`、被 `multitask_strategy="interrupt"` 和 `"rollback"` 取代的运行（命名取代的运行 ID）以及辅助删除。> * 添加了`GET /threads/{thread_id}/storage`，它报告线程的检查点在内置检查点中占用的字节数（检查点、每个通道的通道值、挂起的写入）。配置自定义检查点时返回 501。
+> * 取消的运行现在会报告取消的原因。 `UserInterrupt` 消息（在 LangSmith 跟踪、线程 `error` 和服务器日志中显示）区分显式 API 取消、`on_disconnect="cancel"`、被 `multitask_strategy="interrupt"` 和 `"rollback"` 取代的运行（命名取代的运行 ID）以及辅助删除。> * 添加了`GET /threads/{thread_id}/storage`，它报告线程的检查点在内置检查点中占用的字节数（检查点、每个通道的通道值、挂起的写入）。配置自定义检查点时返回 501。
 > * 中断现在在线程状态、运行输出和 A2A 工件（当图表提供时）中包含一个可选的 `response_schema`（用于预期恢复值的 JSON 架构）。
-> * `/ok` 现在报告它在 `services` 键下检查的每个依赖项（数据库、Redis、JS 运行时和 core-api）的运行状况，因此失败的运行状况检查会识别哪个组件不健康。 HTTP 状态代码未更改。
+> * `/ok` 现在报告它在 `services` 键下检查的每个依赖项（数据库、Redis、JS 运行时和 core-api）的运行状况，因此失败的运行状况检查可以识别哪个组件不健康。 HTTP 状态代码未更改。
 >
 > ### 修复
 >
@@ -1434,10 +1464,10 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 添加了对包含单个消息对象的 A2UI DataParts 的支持。
 > * 将可选的 OpenTelemetry 跟踪器的请求依赖项固定到独立于应用程序锁定文件的修补版本。
 > * 修复运行时隐式创建线程（包括使用 `if_not_exists="create"` 创建的命名线程）时未应用全局检查点 TTL 的问题。
-> * 修复了在消耗剩余流事件时删除运行时内存中回滚取消错误的问题。> * 修复了使用 gRPC 检查点时历史子图重播的问题。
+> * 修复在消耗剩余流事件时删除运行时的内存中回滚取消错误。> * 修复了使用 gRPC 检查点时历史子图重播的问题。
 > * 防止过时的 Python 包文件和元数据在代理服务器映像中保留依赖项升级。
 > * 修复私有运行时配置包含非 JSON 值时 gRPC 检查指针失败的问题。
-> * 修复了 0.15.0rc4 及更高版本上的 HTTPS webhooks 因 `AttributeError: 'bytes' object has no attribute 'encode'` 失败的问题。
+> * 修复了 0.15.0rc4 及更高版本上的 HTTPS webhook 因 `AttributeError: 'bytes' object has no attribute 'encode'` 失败的问题。
 > * 当重试并恢复运行时，运行期间的可重试错误（例如暂时的数据库连接丢失）不再作为终端 `error` 事件发送到流客户端，因此客户端不再失败服务器成功完成的请求。
 > * 修复 TypeScript 工具中断，无需运行该工具即可恢复。
 > * A2A回复仅由数据部分组成的消息不再重复上一回合的答案或工具UI。
@@ -1469,7 +1499,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 支持与标准 A2A 扩展标头和规范 MIME 类型协商的 A2UI v0.9 客户端。
 * 修复了使用 gRPC 检查点时历史子图重播的问题。
 * 修复私有运行时配置包含非 JSON 值时 gRPC 检查指针失败的问题。
-* 修复了当图形状态仅包含文本 `__interrupt__` 时（例如，当检索代理引用有关中断的文档时），`/runs/wait`、`/runs/{run_id}/join` 和 A2A 任务端点返回空的 `{"__interrupt__": []}`，而不是运行的最终状态。* 修复 AnyIO 安全升级后 HTTPS webhook 失败的问题。
+* 修复了当图形状态仅包含文本 `__interrupt__` 时（例如，当检索代理引用有关中断的文档时），`/runs/wait`、`/runs/{run_id}/join` 和 A2A 任务端点返回空的 `{"__interrupt__": []}` 而不是运行的最终状态。* 修复 AnyIO 安全升级后 HTTPS webhook 失败的问题。
 * 修复了由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
 * 修复了由过时的 Datadog 跟踪依赖项导致的 Go 核心 Postgres 检查指针中的内存泄漏。
 * 修复了 Playwright 的浏览器驱动程序和其他从工作线程启动的子进程无法在 LangSmith 部署上启动的问题。
@@ -1484,7 +1514,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 向后移植 Go 和 Hono 安全依赖项更新。
 * JS/TS 自定义身份验证处理程序现在由服务器应用其请求突变，包括用于确定每个用户的项目范围的存储命名空间重写。这按照记录的模式修复了 LangGraph.js 部署中的跨用户存储隔离。现在，由任何自定义身份验证处理程序（Python 或 JS）生成的命名空间都会在到达存储之前进行验证：空标签或包含句点的标签将被拒绝并返回 422，而不是写入无法读回的项目。
 * 更新捆绑的 Datadog serverless-init、ddtrace、langgraph-sdk、MongoDB Go 驱动程序和 OpenTelemetry SDK 以清除已知的 CVE。
-* 使用上游安全修复程序更新代理服务器的 Go 工具链和 HTTP/2 依赖项。* 图表中的存储操作现在拒绝空的或包含 `.` 的命名空间标签，就像 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
+* 使用上游安全修复程序更新代理服务器的 Go 工具链和 HTTP/2 依赖项。* 图表中的存储操作现在拒绝空或包含 `.` 的命名空间标签，如 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
 * 更新捆绑的 PyJWT、urllib3、Werkzeug、langgraph-sdk 和 undici 以清除已知的 CVE。
 * 更新代理服务器的 Go 工具链以缓解证书链验证中的 CVE-2026-111943。
 * 更新捆绑的证书和 Hono 以清除已知的 CVE。
@@ -1608,7 +1638,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 安全
 >
-> * 使用上游安全修复程序更新代理服务器的 Go 工具链和 HTTP/2 依赖项。> * 图表中的存储操作现在拒绝空的或包含 `.` 的命名空间标签，就像 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
+> * 使用上游安全修复程序更新代理服务器的 Go 工具链和 HTTP/2 依赖项。> * 来自图表的存储操作现在拒绝空的或包含 `.` 的命名空间标签，就像 HTTP 存储 API 所做的那样，因此此类标签无法再读取或更改另一个命名空间的项目。
 >
 > **2026-10-08**
 >
@@ -1640,7 +1670,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 修复
 >
-> * 修复代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)，该崩溃是由未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 引起的。
+> * 修复代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)，该崩溃是由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 引起的。
 >
 > **2026-09-25**
 >
@@ -1738,7 +1768,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 * 自定义加密 (`LANGGRAPH_ENCRYPTION`) 现在可与 gRPC Postgres 检查点 (`PREFER_GRPC_CHECKPOINTER=true`) 配合使用。迁移到自定义加密时，现有 AES 加密检查点仍然可读。
 * 自定义身份验证现在可以接受 LangSmith API 密钥以及现有处理程序。将`auth.allow_langsmith_api_keys: true`设置为`langgraph.json`（需要`LANGGRAPH_AUTH_TYPE=langsmith`）。带有 `Authorization` 标头的请求仍会进行自定义身份验证。所有其他人都转到LangSmith（`x-api-key`）。 LangSmith 经过身份验证的调用者有两个参数：ctx.user.identity = LangSmith user_id（或缺失）和 ctx.permissions = \["authenticated"]。 `@auth.on` 处理程序仍在运行。默认关闭。
-* 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。
+* 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括`otel_scope_*` 标签，资源属性包括`service.instance.id`。
 
 #### 修复* 修复了增量通道重建，删除在通道种子检查点早于通道迁移到 DeltaChannel 之前存储的写入。
 * 自定义加密 JSON 处理程序现在接收与加密值匹配的 `EncryptionContext`。检查点 JSON 列使用 `field="metadata"` 或 `field="channel_values"`；运行配置元数据解密为`model="run"`、`field="metadata"`。 Blob 处理程序未更改。忽略模型和字段的处理程序不需要更改，并且静态格式不变。
@@ -1751,7 +1781,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 修复了 JavaScript 代理运行的取消问题，以便信号感知图形节点、工具和模型调用在中断后停止。
 * 修复了历史子图重播的错误。* 重建基于 Wolfi 的 Python 和 Node Agent Server 映像时刷新系统包。
 * 修复私有运行时配置包含非 JSON 值时 gRPC 检查指针失败的问题。
-* 修复了由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
+* 修复了因未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
 * 修复了由过时的 Datadog 跟踪依赖项导致的 Go 核心 Postgres 检查指针中的内存泄漏。
 * 修复了 Playwright 的浏览器驱动程序和其他从工作线程启动的子进程无法在 LangSmith 部署上启动的问题。
 
@@ -1804,7 +1834,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 新功能
 >
-> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括`otel_scope_*` 标签，资源属性包括`service.instance.id`。
+> * 支持 OpenTelemetry SDK 1.45 和 Prometheus 导出器 0.66。 Prometheus 指标现在包括 `otel_scope_*` 标签，资源属性包括 `service.instance.id`。
 >
 > ### 安全
 >
@@ -1823,7 +1853,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 修复
 >
-> * 修复代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)，该崩溃是由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 引起的。
+> * 修复因未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
 >
 > **2026-09-22**
 >
@@ -1927,7 +1957,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ## 新功能
 >
-> * 自定义身份验证现在可以与现有处理程序一起接受 LangSmith API 密钥。将`auth.allow_langsmith_api_keys: true`设置为`langgraph.json`（需要`LANGGRAPH_AUTH_TYPE=langsmith`）。带有 `Authorization` 标头的请求仍会进行自定义身份验证。所有其他人都转到LangSmith (`x-api-key`)。 LangSmith 经过身份验证的调用者有两个参数：ctx.user.identity = LangSmith user_id（或缺失）和 ctx.permissions = \["authenticated"]。 `@auth.on` 处理程序仍在运行。默认关闭。
+> * 自定义身份验证现在可以接受 LangSmith API 密钥以及现有处理程序。将`auth.allow_langsmith_api_keys: true`设置为`langgraph.json`（需要`LANGGRAPH_AUTH_TYPE=langsmith`）。带有 `Authorization` 标头的请求仍会进行自定义身份验证。所有其他人都转到LangSmith（`x-api-key`）。 LangSmith 经过身份验证的调用者有两个参数：ctx.user.identity = LangSmith user_id（或缺失）和 ctx.permissions = \["authenticated"]。 `@auth.on` 处理程序仍在运行。默认关闭。
 >
 > ### 修复
 >
@@ -1951,7 +1981,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ### 修复
 >
 > * 修复了增量通道重建，删除了在通道迁移到 DeltaChannel 之前的检查点处存储的写入。
-> * 自定义加密 JSON 处理程序现在会收到与加密值匹配的 `EncryptionContext`。检查点 JSON 列使用 `field="metadata"` 或 `field="channel_values"`；运行配置元数据解密为`model="run"`、`field="metadata"`。 Blob 处理程序未更改。忽略模型和字段的处理程序不需要更改，并且静态格式不变。
+> * 自定义加密 JSON 处理程序现在接收与加密值匹配的 `EncryptionContext`。检查点 JSON 列使用 `field="metadata"` 或 `field="channel_values"`；运行配置元数据解密为`model="run"`、`field="metadata"`。 Blob 处理程序未更改。忽略模型和字段的处理程序不需要更改，并且静态格式不变。
 > * 修复使用自定义 FastAPI 或 Starlette 应用程序的部署的重复队列调度程序启动问题。
 > * 修复了 webhook 字段白名单。
 > * 修复了由于自定义加密的线程锁争用导致的间歇性运行创建失败。
@@ -1960,7 +1990,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > * 修复了使用 if_not_exists 运行可以绕过 create_run auth 的错误。
 > * 修复了默认通配符 CORS 策略，因此除非配置了可信来源，否则浏览器凭据将被禁用。
-> * 将@langchain/langgraph 碰撞到`1.4.12`，将@langchain/langgraph-checkpoint 碰撞到`1.1.5` 以解析[GHSA-j87f-x5h5-gr75](https://github.com/langchain-ai/langgraphjs/security/advisories/GHSA-j87f-x5h5-gr75)。
+> * 将@langchain/langgraph 碰撞到`1.4.12` 并将@langchain/langgraph-checkpoint 碰撞到`1.1.5` 以解析[GHSA-j87f-x5h5-gr75](https://github.com/langchain-ai/langgraphjs/security/advisories/GHSA-j87f-x5h5-gr75)。
 
 ## v0.13
 
@@ -1992,7 +2022,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 在 gRPC 序列化中拒绝 Send.timeout，以防止每个任务超时语义的无提示丢失。* 修复配置自定义静态加密时 DeltaChannel 线程的静默修剪失败问题。
 * 恢复任务历史记录中的 A2A 工具结果 DataPart 和流状态更新。
 * 从 0.3.5 开始恢复对 `langgraph-sdk` 版本的支持。
-* 修复了由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
+* 修复由于未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
 
 #### 安全
 
@@ -2012,7 +2042,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 修复
 >
-> * 修复因未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
+> * 修复因未固定的 Datadog 跟踪器安装拉动 opentelemetry-api 1.45.0 导致的代理服务器启动崩溃 (`ImportError: _ExtendedAttributes`)。
 >
 > **2026-09-22**
 >
@@ -2171,7 +2201,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 #### 修复* 将面向客户的支持链接更新到支持门户。
 * 修复仅 TLS 集群上的 Redis 集群发布/订阅连接失败问题。
 * 修复了在无状态线程命令上导致虚假 no_such_interrupt 错误的竞争条件。
-* 修复在 JS 部署中使用stream_subgraphs=True 时删除子图的自定义流事件。
+* 修复在 JS 部署中使用 stream_subgraphs=True 时删除子图的自定义流事件。
 * 修复 join_stream 以在按流模式过滤时正确包含命名空间子图事件。
 * 修复受影响助手、事件流和 inmem 部署路由的 OpenAPI 文档字符串解析警告。
 * 通过等待中断持续来修复 WebSocket 输入响应中的竞争条件。
@@ -2184,7 +2214,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 将 JS 部署的读取空闲超时从 15 秒延长至 30 秒。* 修复 JavaScript 远程图形运行以转发请求的持久性模式。
 * 当给定无效的速率限制配置时，禁用速率限制并发出警告，而不是阻止启动。
 * 重命名 Postgres 和 Redis 的 IAM 身份验证环境变量以防止命名冲突。
-* 接受 A2A FilePart 输入并将其转换为 ⟦T1384​​⟧ 多模式内容块。
+* 接受 A2A FilePart 输入并将其转换为 LangChain 多模式内容块。
 * 修复并置 API 和队列工作进程之间的自定义 JavaScript 身份验证端口冲突。
 * 修复存储搜索和 list_namespaces 以精确匹配命名空间段，并将 `_` 和 `%` 视为文字字符。
 * 修复工具路由使用 Send 对象时 JS 图形检查点失败的问题。
@@ -2405,7 +2435,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > * 将面向客户的支持链接更新到支持门户。
 > * 修复仅 TLS 集群上的 Redis 集群发布/订阅连接失败问题。
 > * 修复在无状态线程命令上导致虚假 no_such_interrupt 错误的竞争条件。
-> * 修复在 JS 部署中使用 stream_subgraphs=True 时删除子图的自定义流事件。
+> * 修复在 JS 部署中使用stream_subgraphs=True 时删除子图的自定义流事件。
 > * 修复 join_stream 以在按流模式过滤时正确包含命名空间子图事件。
 > * 修复受影响助手、事件流和 inmem 部署路由的 OpenAPI 文档字符串解析警告。
 > * 通过等待中断持续来修复 WebSocket 输入响应中的竞争条件。
@@ -2438,7 +2468,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 添加了选择加入 Prometheus 指标抓取支持。设置 `LSD_PROM_METRICS_ENABLED=true` 以在端口 `LSD_PROM_METRICS_PORT`（默认 9464）的专用 Prometheus 抓取端点上公开 OTel 指标（运行生命周期、延迟、流、工作量指标）。当两者都配置完毕后，Datadog OTLP 推送将继续与 Prometheus 一起工作。
 * 添加了针对一元 core-api RPC 和 Redis 流发布字节的选择加入 Go 核心速率限制，以及 Redis 支持的 GCRA 强制、影子/强制模式以及带有 YAML 覆盖的 `LS_RATE_LIMITS` 引导配置。
 * 允许传递自定义证书和密钥文件（`ssl_certfile`、`ssl_keyfile`）以通过 HTTPS 运行开发服务器。
-* 添加了 `coreApi.runQueueTraceLog` 配置标志（`LSD_RUN_QUEUE_TRACE_LOG` 环境变量，默认为 `false`）以启用详细的 Redis 运行队列跟踪日志。* 添加了速率限制可观测性指标，包括配置限制仪表（`lg_api_rate_limit_configured_rate`、`lg_api_rate_limit_configured_burst`）以及决策、错误和成本指标上的每个存储桶`rate_limit_key`标签。
+* 添加了 `coreApi.runQueueTraceLog` 配置标志（`LSD_RUN_QUEUE_TRACE_LOG` 环境变量，默认为 `false`）以启用详细的 Redis 运行队列跟踪日志。* 添加了速率限制可观测性指标，包括配置限制指标（`lg_api_rate_limit_configured_rate`、`lg_api_rate_limit_configured_burst`）和每个存储桶的`rate_limit_key` 决策、错误和成本指标标签。
 * 为助手、运行、crons 和线程搜索添加了核心搜索成本率限制，通过现有的速率限制配置和指标进行连接。
 * 在每次运行中添加了 `langsmith_session_name` 字段。该字段是启用跟踪时的LangSmith跟踪项目名称。通过 `/info` 公开支持，以便 Studio 可以检测支持该字段的 API 版本。
 * 添加了 Wolfi Python 和 JS 服务器映像的 `-fips` 变体（例如 `3.13-wolfi-fips`、`22-wolfi-fips`），使用 Go FIPS 140 加密模块和适用于 Node.js 的 FIPS 强化 OpenSSL 构建。
@@ -2465,9 +2495,9 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 #### 一般说明
 
 * 包括 PyJWT、LangSmith、密码学、Hono、undici、`golang.org/x/net`、`golang.org/x/crypto` 和 Starlette 的安全依赖项更新。
-* 代理服务器指标现在通过专用 Prometheus 抓取端点上的 OpenTelemetry/Prometheus 客户端发出（`LSD_PROM_METRICS_PORT`，默认 9464）。设置 `LSD_PROM_METRICS_ENABLED=true` 以启用端点，设置 `EXPOSE_INTERNAL_METRICS_PROMETHEUS=true` 以公开从主 API `/metrics` 路径迁移的内部指标。默认情况下，Prometheus 端点仅提供 LSD 部署 UI 指标。* **对于 Prometheus 抓取工具和仪表板可能会造成破坏**：点收集器位于 OTLP Prometheus 端口，而不是主 API `/metrics` 路径。 `lg_api_http_requests_latency_seconds` 现在是 `lg_api_http_requests_latency` 并报告毫秒而不是秒。池请求计数器现在使用 `_total` 后缀（`lg_api_pg_pool_requests_queued_total`、`lg_api_pg_pool_requests_errors_total`）。删除了 `lg_api_pending_runs_wait_time_*` 仪表，取而代之的是 `lg_api_run_queue_wait_time_1st_attempt` 延迟直方图。
+* 代理服务器指标现在通过专用 Prometheus 抓取端点上的 OpenTelemetry/Prometheus 客户端发出（`LSD_PROM_METRICS_PORT`，默认 9464）。设置 `LSD_PROM_METRICS_ENABLED=true` 以启用端点，并设置 `EXPOSE_INTERNAL_METRICS_PROMETHEUS=true` 以公开从主 API `/metrics` 路径迁移的内部指标。默认情况下，Prometheus 端点仅提供 LSD 部署 UI 指标。* **对于 Prometheus 抓取工具和仪表板可能会造成破坏**：点收集器位于 OTLP Prometheus 端口，而不是主 API `/metrics` 路径。 `lg_api_http_requests_latency_seconds` 现在为 `lg_api_http_requests_latency`，并报告毫秒而不是秒。池请求计数器现在使用 `_total` 后缀（`lg_api_pg_pool_requests_queued_total`、`lg_api_pg_pool_requests_errors_total`）。删除了 `lg_api_pending_runs_wait_time_*` 仪表，取而代之的是 `lg_api_run_queue_wait_time_1st_attempt` 延迟直方图。
 * Wolfi (`chainguard-base-fips`) 服务器映像现在提供符合 FIPS 的 Go 核心服务器和 FIPS 模式节点，并且不再包含未使用的 Bun 运行时。
-* 针对 `thread_ls_user_id_idx` 和 `thread_assistant_id_idx` btree 索引应用搁浅的 Postgres 迁移 `061`。> [手风琴] v0.11 发布
+* 针对 `thread_ls_user_id_idx` 和 `thread_assistant_id_idx` btree 索引应用了搁浅的 Postgres 迁移 `061`。> [手风琴] v0.11 发布
 >
 > **2026-08-20**
 >
@@ -2483,7 +2513,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 安全
 >
-> * 在 Postgres 运行时创建条件线程期间强制执行线程授权过滤器 ([GHSA-747p-c922-m55f](https://github.com/langchain-ai/helm/security/advisories/GHSA-747p-c922-m55f))。受影响的版本并未始终在此路径上应用自定义`@auth`过滤器，因此知道其他用户线程 ID 的经过身份验证的用户可以针对该线程创建运行并观察或修改其对话状态。仅使用内存运行时的部署不受影响。
+> * 在 Postgres 运行时创建条件线程期间强制执行线程授权过滤器 ([GHSA-747p-c922-m55f](https://github.com/langchain-ai/helm/security/advisories/GHSA-747p-c922-m55f))。受影响的版本并未始终在此路径上应用自定义 `@auth` 过滤器，因此知道其他用户线程 ID 的经过身份验证的用户可以针对该线程创建运行并观察或修改其对话状态。仅使用内存运行时的部署不受影响。
 >
 > **2026-07-28**
 >
@@ -2514,7 +2544,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 修复
 >
-> * 修复了协议 v2 在 JS 图上运行时默默失败的问题。由于严格的流模式验证，sidecar 以 400 拒绝了`streamEvents`，错误被吞没，并运行错误报告成功，执行了 0 个节点。在 HTTP 边界处放宽了流模式验证，现在在非 2xx sidecar 响应上引发明显的错误，而不是掩盖故障。> * 修复了针对 JS sidecar（远程）图的协议 v2 事件流，该事件流通过遗留重建路径被错误地提供。远程图现在使用 LangGraphJS 的本机 v3 流进行 v2 事件流运行，解决工具调用不渲染、无头中断从不执行或恢复以及恢复后最终消息上出现 `400: tool_use ids must be unique` 错误的问题。
+> * 修复了协议 v2 在 JS 图上运行时默默失败的问题。由于严格的流模式验证，sidecar 以 400 拒绝了`streamEvents`，错误被吞没，并运行错误地报告成功，执行了 0 个节点。在 HTTP 边界处放宽了流模式验证，现在在非 2xx sidecar 响应上引发明显的错误，而不是掩盖故障。> * 修复了针对 JS sidecar（远程）图的协议 v2 事件流，该事件流通过遗留重建路径被错误地提供。远程图现在使用 LangGraphJS 的本机 v3 流进行 v2 事件流运行，解决工具调用不渲染、无头中断从不执行或恢复以及恢复后最终消息上出现 `400: tool_use ids must be unique` 错误的问题。
 > * 现在删除运行会跳过使用 DeltaChannel 的线程的检查点删除，并仅删除运行记录。存储增量写入的检查点稍后检查点所依赖的将被保留。使用线程修剪 API 回收增量通道线程上的检查点存储。
 > * 修复了 Event Streaming v2 的 HTTP `input.respond` 验证，以从持久线程行读取挂起的中断，而不是重建线程状态，从而防止有效的 HITL 恢复在重新连接、重新部署或线程状态查找失败后错误地返回 `no_such_interrupt`。
 > * 修复了 `input.respond`，因此可选的 `update` 和 `goto` 参数将转发到与恢复值相同的 `Command`。> * 修复了从非增量通道迁移到 DeltaChannel 的通道的 DeltaChannel 重播问题。检查点无法正确识别头部种子检查点，这可能会为非加法减速器产生错误的重建状态。
@@ -2585,7 +2615,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 一般说明
 >
-> * 代理服务器指标现在通过专用 Prometheus 抓取端点上的 OpenTelemetry/Prometheus 客户端发出（`LSD_PROM_METRICS_PORT`，默认 9464）。设置 `LSD_PROM_METRICS_ENABLED=true` 以启用端点，设置 `EXPOSE_INTERNAL_METRICS_PROMETHEUS=true` 以公开从主 API `/metrics` 路径迁移的内部指标。默认情况下，Prometheus 端点仅提供 LSD 部署 UI 指标。> * **对于 Prometheus 抓取工具和仪表板可能会造成破坏**：点收集器位于 OTLP Prometheus 端口，而不是主 API `/metrics` 路径。 `lg_api_http_requests_latency_seconds` 现在为 `lg_api_http_requests_latency`，并报告毫秒而不是秒。池请求计数器现在使用 `_total` 后缀（`lg_api_pg_pool_requests_queued_total`、`lg_api_pg_pool_requests_errors_total`）。删除了 `lg_api_pending_runs_wait_time_*` 仪表，取而代之的是 `lg_api_run_queue_wait_time_1st_attempt` 延迟直方图。
+> * 代理服务器指标现在通过专用 Prometheus 抓取端点上的 OpenTelemetry/Prometheus 客户端发出（`LSD_PROM_METRICS_PORT`，默认 9464）。设置 `LSD_PROM_METRICS_ENABLED=true` 以启用端点，设置 `EXPOSE_INTERNAL_METRICS_PROMETHEUS=true` 以公开从主 API `/metrics` 路径迁移的内部指标。默认情况下，Prometheus 端点仅提供 LSD 部署 UI 指标。> * **对于 Prometheus 抓取工具和仪表板可能会造成破坏**：点收集器位于 OTLP Prometheus 端口，而不是主 API `/metrics` 路径。 `lg_api_http_requests_latency_seconds` 现在是 `lg_api_http_requests_latency` 并报告毫秒而不是秒。池请求计数器现在使用 `_total` 后缀（`lg_api_pg_pool_requests_queued_total`、`lg_api_pg_pool_requests_errors_total`）。删除了 `lg_api_pending_runs_wait_time_*` 仪表，取而代之的是 `lg_api_run_queue_wait_time_1st_attempt` 延迟直方图。
 >
 > **2026-06-30**
 >
@@ -2605,7 +2635,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 >
 > ### 新功能
 >
-> * 添加了速率限制可观测性指标，包括配置限制指标（`lg_api_rate_limit_configured_rate`、`lg_api_rate_limit_configured_burst`）以及决策、错误和成本指标上的每个存储桶`rate_limit_key`标签。
+> * 添加了速率限制可观测性指标，包括配置限制指标（`lg_api_rate_limit_configured_rate`、`lg_api_rate_limit_configured_burst`）和每个存储桶的 `rate_limit_key` 决策、错误和成本指标标签。
 >
 > **2026-06-25**
 >
@@ -2679,12 +2709,13 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 #### 安全
 
-* **可能会破坏** 现在默认会拒绝环回 Webhook 目标，以修复身份验证绕过原语 ([GHSA-2c9q-c2q9-qgqv](https://github.com/langchain-ai/helm/security/advisories/GHSA-2c9q-c2q9-qgqv))。 `webhooks.url.disable_loopback` 策略现在默认为 `true`，阻止相对 URL Webhook（通过进程内 ASGI 传输进行调度并绕过身份验证），以及 localhost / 127.x / ::1 / host.docker.internal 绝对 URL 和 DNS 解析到环回范围的任何主机名（减轻 DNS 重新绑定）。合法需要环回 Webhook 的部署（例如，具有本地主机 Webhook 接收器的 `langgraph dev`，或分派到安装在同一服务器上的自定义 FastAPI 路由的生产设置）可以通过在 `langgraph.json`（或等效的 `LANGGRAPH_WEBHOOKS` JSON env var）中设置 `webhooks.url.disable_loopback: false` 来选择重新加入。仅当您 c控制环回 Webhook 到达的路由，因为这些路由是在未经身份验证的情况下调度的。
-* **可能会破坏** `POST /runs` 和 `POST /threads/{thread_id}/runs` 现在通过 `assistants.read` auth 事件（匹配 cron 创建和直接 GET）而不是之前使用的负载不完整的 `assistants.search` 事件 ([GHSA-jfj5-wrj9-63x4](https://github.com/langchain-ai/helm/security/advisories/GHSA-jfj5-wrj9-63x4)) 授权附加的助手。仅注册 `@auth.on.assistants.read`（且没有 `.search` 处理程序）的部署容易受到跨用户授权绕过的攻击；现在将在运行创建路径上调用它们现有的读取处理程序。作为深度防御的后续措施，客户端提供的 run/cron 元数据不再从 `Runs.put` 或 `Crons.put` 转发到 `assistants.read` auth 事件有效负载，并且 inmem/postgres 运行时现在同意值形状。使用自定义身份验证处理程序进行部署的重大更改：(1) 之前在运行创建期间调用的任何 `@auth.on.assistants.search` 处理程序不再在那里调用 - 确保您有一个等效的 `@auth.on.assistants.read` 处理程序返回相同的所有者样式过滤器； (2) 从 run/cron 创建调用的 `assistants.read` 事件上的 `value["metadata"]` 不再填充，因此检查或改变它的处理程序必须将该逻辑移至 `@auth.on.runs.create_run` 和 `@auth.on.crons.create` 并依赖于返回过滤器来执行所有权。* 现在，部署会在服务器开始时看到一个结构化警告，列出每个未覆盖的调度路径以及要复制的默认拒绝片段。对于注册全局 `@auth.on` 处理程序或仅使用 `@auth.authenticate` 而不使用任何资源级处理程序的部署，该警告不会出现。
+* **可能会破坏** 现在默认会拒绝环回 Webhook 目标，以修复身份验证绕过原语 ([GHSA-2c9q-c2q9-qgqv](https://github.com/langchain-ai/helm/security/advisories/GHSA-2c9q-c2q9-qgqv))。 `webhooks.url.disable_loopback` 策略现在默认为 `true`，阻止相对 URL Webhooks（通过进程内 ASGI 传输进行调度并绕过身份验证），以及 localhost / 127.x / ::1 / host.docker.internal 绝对 URL 和 DNS 解析到环回范围的任何主机名（减轻 DNS 重新绑定）。合法需要环回 Webhook 的部署（例如，具有本地主机 Webhook 接收器的 `langgraph dev`，或分派到安装在同一服务器上的自定义 FastAPI 路由的生产设置）可以通过在 `langgraph.json`（或等效的 `LANGGRAPH_WEBHOOKS` JSON env var）中设置 `webhooks.url.disable_loopback: false` 来选择重新加入。仅在以下情况下执行此操作您可以控制环回 Webhook 到达的路由，因为这些路由是在未经身份验证的情况下调度的。
+* **可能会破坏** `POST /runs` 和 `POST /threads/{thread_id}/runs` 现在通过 `assistants.read` auth 事件（匹配 cron 创建和直接 GET）而不是之前使用的负载不完整的 `assistants.search` 事件 ([GHSA-jfj5-wrj9-63x4](https://github.com/langchain-ai/helm/security/advisories/GHSA-jfj5-wrj9-63x4)) 授权附加的助手。仅注册 `@auth.on.assistants.read`（且没有 `.search` 处理程序）的部署容易受到跨用户授权绕过的攻击；现在将在运行创建路径上调用它们现有的读取处理程序。作为深度防御的后续措施，客户端提供的 run/cron 元数据不再从 `Runs.put` 或 `Crons.put` 转发到 `assistants.read` auth 事件有效负载，并且 inmem/postgres 运行时现在在值形状上达成一致。使用自定义身份验证处理程序进行部署的重大更改：(1) 之前在运行创建期间调用的任何 `@auth.on.assistants.search` 处理程序不再被调用 — 确保您有一个等效的 `@auth.on.assistants.read` 处理程序返回相同的所有者样式过滤器； (2) 从 run/cron 创建调用的 `assistants.read` 事件上的 `value["metadata"]` 不再填充，因此检查或改变它的处理程序必须将该逻辑移至 `@auth.on.runs.create_run` 和 `@auth.on.crons.create` 并依赖于返回自己的过滤器船舶执法。
+* 现在，部署会在服务器开始时看到一个结构化警告，列出每个未覆盖的调度路径以及要复制的默认拒绝片段。对于注册全局 `@auth.on` 处理程序或仅使用 `@auth.authenticate` 而不使用任何资源级处理程序的部署，该警告不会出现。
 
 #### 一般说明
 
-* v0.10.0rc1 包含针对安全性和正确性的重大更改。更多详情请参阅[Security section](#security)。
+* v0.10.0rc1 包含安全性和正确性方面的重大更改。更多详情请参阅[Security section](#security)。
 * v0.10.0是v0.10.0rc线的稳定升级。特别注意 0.10.0rc1 中潜在的破坏性安全更改。> [手风琴] v0.10 发布
 >
 > **2026-07-09**
@@ -2755,12 +2786,12 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 > ### 修复
 >> * 修复了事件流 v2 运行开始处理，以便遵守通过 `config.configurable.checkpoint_id` 提供的检查点重播目标。
 > * 修复了事件流 v2 `input.respond` 通过 HTTP `POST /commands` 返回 `no_such_interrupt` 的 postgres 后端合法中断。
-> * 修复了先前时间旅行运行中的线程 `checkpoint_map` 会持续存在并污染后续 `Command(resume=...)` 的错误，导致嵌套子图从一开始就错误地重播。
+> * 修复了先前时间旅行运行中的线程 `checkpoint_map` 会持续存在并污染后续 `Command(resume=...)` 的错误，导致嵌套子图从一开始就错误地重放。
 >
 > ### 安全
 >
-> * **可能会破坏** 现在默认情况下会拒绝环回 Webhook 目标，以修复身份验证绕过原语 ([GHSA-2c9q-c2q9-qgqv](https://github.com/langchain-ai/helm/security/advisories/GHSA-2c9q-c2q9-qgqv))。 `webhooks.url.disable_loopback` 策略现在默认为 `true`，阻止相对 URL Webhooks（通过进程内 ASGI 传输进行调度并绕过身份验证），以及 localhost / 127.x / ::1 / host.docker.internal 绝对 URL 和 DNS 解析到环回范围的任何主机名（减轻 DNS 重新绑定）。合法需要环回 Webhook 的部署（例如，具有本地主机 Webhook 接收器的 `langgraph dev`，或分派到安装在同一服务器上的自定义 FastAPI 路由的生产设置）可以通过在 `langgraph.json`（或等效的 `LANGGRAPH_WEBHOOKS` JSON env var）中设置 `webhooks.url.disable_loopback: false` 来选择重新加入。仅当您控制路线时才执行此操作在环回 webhooks 到达时，因为这些路由是在未经身份验证的情况下调度的。
-> * **可能会破坏** `POST /runs` 和 `POST /threads/{thread_id}/runs` 现在通过`assistants.read` auth 事件（匹配 cron 创建和直接 GET）而不是之前使用的负载不完整的 `assistants.search` 事件 ([GHSA-jfj5-wrj9-63x4](https://github.com/langchain-ai/helm/security/advisories/GHSA-jfj5-wrj9-63x4)) 来授权附加的助手。仅注册 `@auth.on.assistants.read`（且没有 `.search` 处理程序）的部署容易受到跨用户授权绕过的影响；现在将在运行创建路径上调用它们现有的读取处理程序。作为深度防御的后续措施，客户端提供的 run/cron 元数据不再从 `Runs.put` 或 `Crons.put` 转发到 `assistants.read` auth 事件有效负载，并且 inmem/postgres 运行时现在在值形状上达成一致。使用自定义身份验证处理程序进行部署的重大更改：(1) 之前在运行创建期间调用的任何 `@auth.on.assistants.search` 处理程序不再被调用 — 确保您有一个等效的 `@auth.on.assistants.read` 处理程序返回相同的所有者样式过滤器； (2) 从 run/cron 创建调用的 `assistants.read` 事件上的 `value["metadata"]` 不再填充，因此检查或改变它的处理程序必须将该逻辑移至 `@auth.on.runs.create_run` 和 `@auth.on.crons.create` 并依赖于返回过滤器来执行所有权。> * 部署现在会在服务器开始时看到一个结构化警告，列出每个未覆盖的调度路径以及要复制的默认拒绝片段。对于注册全局 `@auth.on` 处理程序或仅使用 `@auth.authenticate` 而不使用任何资源级处理程序的部署，该警告不会出现。
+> * **可能会破坏** 现在默认情况下会拒绝环回 Webhook 目标，以修复身份验证绕过原语 ([GHSA-2c9q-c2q9-qgqv](https://github.com/langchain-ai/helm/security/advisories/GHSA-2c9q-c2q9-qgqv))。 `webhooks.url.disable_loopback` 策略现在默认为 `true`，阻止相对 URL Webhook（通过进程内 ASGI 传输进行调度并绕过身份验证），以及 localhost / 127.x / ::1 / host.docker.internal 绝对 URL 和 DNS 解析到环回范围的任何主机名（减轻 DNS 重新绑定）。合法需要环回 Webhook 的部署（例如，具有本地主机 Webhook 接收器的 `langgraph dev`，或分派到安装在同一服务器上的自定义 FastAPI 路由的生产设置）可以通过在 `langgraph.json` 中设置 `webhooks.url.disable_loopback: false`（或等效的 `LANGGRAPH_WEBHOOKS` JSON env var）来选择重新加入。仅当您控制路线时才执行此操作环回 Webhook 会到达，因为这些路由是在未经身份验证的情况下调度的。
+> * **可能会破坏** `POST /runs` 和 `POST /threads/{thread_id}/runs` 现在通过`assistants.read` auth 事件（匹配 cron 创建和直接 GET）而不是之前使用的具有不完整负载的 `assistants.search` 事件 ([GHSA-jfj5-wrj9-63x4](https://github.com/langchain-ai/helm/security/advisories/GHSA-jfj5-wrj9-63x4)) 来授权附加的助手。仅注册 `@auth.on.assistants.read`（且没有 `.search` 处理程序）的部署容易受到跨用户授权绕过的影响；现在将在运行创建路径上调用它们现有的读取处理程序。作为深度防御的后续措施，客户端提供的 run/cron 元数据不再从 `Runs.put` 或 `Crons.put` 转发到 `assistants.read` auth 事件有效负载，并且 inmem/postgres 运行时现在在值形状上达成一致。使用自定义身份验证处理程序进行部署的重大更改：(1) 之前在运行创建期间调用的任何 `@auth.on.assistants.search` 处理程序不再在那里调用 - 确保您有一个等效的 `@auth.on.assistants.read` 处理程序返回相同的所有者样式过滤器； (2) 从 run/cron 创建调用的 `assistants.read` 事件上的 `value["metadata"]` 不再填充，因此检查或改变它的处理程序必须将该逻辑移至 `@auth.on.runs.create_run` 和 `@auth.on.crons.create` 并依赖于返回过滤器来执行所有权。> * 部署现在会在服务器开始时看到一个结构化警告，列出每个未覆盖的调度路径以及要复制的默认拒绝片段。对于注册全局 `@auth.on` 处理程序或仅使用 `@auth.authenticate` 而不使用任何资源级处理程序的部署，该警告不会出现。
 
 ## v0.9.0
 
@@ -2845,7 +2876,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 **2026-04-23**
 
-## v0.8.1* 当不需要完整的线程主体时，通过跳过线程状态中的大`values`列和运行端点来提高性能。
+## v0.8.1* 通过在不需要完整线程主体时跳过线程状态和运行端点中的大 `values` 列来提高性能。
 * 限制检查点摄取批量大小和延迟窗口，以最大限度地减少长时间运行的事务和行锁争用，并使用用于批量大小和延迟控制的新配置标志。
 
 **2026-04-16**
@@ -2858,7 +2889,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 这不需要更改代码即可升级，但有几点需要注意：* 升级后立即部署时，队列会转移。可能存在一个短暂的窗口，其中线程按非时间顺序进行调度。每个线程内的运行执行顺序仍然得到保证。
 * **仅限自托管：** Redis 流量可能会略有增加。在内部测试中，增长幅度不大。
-* **仅限自托管：** 此版本将最低 Redis 版本提高到 6.2。 Redis 支持的运行队列使用 `ZADD ... LT` 标志来排队运行，该标志是在 Redis 6.2 中添加的。在 Redis 5.0 到 6.1 上，运行 enqueue 失败，并显示通用 `ERR syntax error`，这并不表示版本不匹配，因此在部署此版本之前，请将 Redis 升级到 6.2 或更高版本。 Valkey 8 包含该标志。请参阅[self-hosted dependency versions](/langsmith/self-host-dependency-versions)。
+* **仅限自托管：** 此版本将最低 Redis 版本提高到 6.2。 Redis 支持的运行队列使用 `ZADD ... LT` 标志来排队运行，该标志是在 Redis 6.2 中添加的。在 Redis 5.0 到 6.1 上，运行 enqueue 失败，并显示通用 `ERR syntax error`，这并不表示版本不匹配，因此在部署此版本之前，请将 Redis 升级到 6.2 或更高版本。 Valkey 8 包含该标志。参见[self-hosted dependency versions](/langsmith/self-host-dependency-versions)。
 
 **2026-04-15**
 
@@ -2870,7 +2901,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.7.102* 通过合并多个中断块并确保一致的中断返回行为，改进了并行中断的处理。
 * 更新了 Vite 依赖项以修补安全漏洞 CVE-2026-39363 和 CVE-2026-39364。
-* 由于 `1.9.10` ​​清单中缺少 `arm64` 支持，因此将 Datadog 映像版本固定到 `1.9.9`。
+* 由于 `1.9.10` 清单中缺少 `arm64` 支持，因此将 Datadog 映像版本固定到 `1.9.9`。
 
 **2026-04-14**
 
@@ -2908,7 +2939,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 * 改进了 JS 图的错误传播，确保来自 `/assistants/<ID>/schemas` 端点的错误消息更清晰。
 * 确保当`LANGGRAPH_SERVER_HOST`等环境变量设置为IPv6地址时稳定启动。
-* 通过使用`->>`作为`EqAuthFilter`中的字符串值过滤器来增强查询性能，从而可以使用B树索引。
+* 通过使用`->>`作为`EqAuthFilter`中的字符串值过滤器来增强查询性能，从而支持使用B树索引。
 
 **2026-04-03**
 
@@ -2919,7 +2950,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 **2026-04-03**
 
 ## v0.7.95* 通过确保在模块加载时导入 `ddtrace` 解决了 `BlockingError`，防止初始化期间发生异步上下文冲突。
-* 将 `ddtrace` 上下文传播给工作线程，确保 `langgraph.graph_load` 具有父级跨度，而不是作为根发出。
+* 将 `ddtrace` 上下文传播给工作人员，确保 `langgraph.graph_load` 具有父级跨度，而不是作为根发出。
 * 在`PATCH /threads/{id}`上添加了对`Prefer: return=minimal`的支持，通过返回没有正文的204状态来提高效率。
 * 增强了`run_server`，具有动态端口发现功能，可在使用默认端口 (`2024`) 时自动选择可用端口。
 
@@ -2927,7 +2958,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.7.94
 
-* 解决了 JavaScript 安装在重试超时后错误地成功的问题，确保正确的故障处理。
+* 解决了重试超时后 JavaScript 安装错误地成功的问题，确保正确的故障处理。
 * 在图工厂负载周围添加了 `langgraph.graph_load` ddtrace 跨度，以提高 APM 可见性。
 
 **2026-03-31**
@@ -2941,7 +2972,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 ## v0.7.92
 
 * 修复了运行完成后重新创建 `thread_ttl` 条目，`keep_latest` 线程可以无限期累积检查点的问题。
-* 通过缓存`importlib.metadata.packages_distributions()`提高了导入性能，显着减少了将`ddtrace`与Google API包一起使用时的启动时间。
+* 通过缓存`importlib.metadata.packages_distributions()`提高导入性能，显着减少将`ddtrace`与Google API包一起使用时的启动时间。
 
 **2026-03-29**
 
@@ -2972,7 +3003,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.7.86
 
-* 在所有映像中设置默认值`DD_TRACE_ENABLED=false`，以减少非 Datadog 部署的 Orchestrion 日志噪音。
+* 在所有镜像中设置默认值`DD_TRACE_ENABLED=false`，以减少非 Datadog 部署的 Orchestrion 日志噪音。
 
 **2026-03-23**
 
@@ -2994,10 +3025,10 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 **2026-03-17**
 
-## v0.7.77* 引入 `HTTP_MAX_REQUEST_BODY_BYTES` 配置，将 HTTP 请求正文大小限制为 300MB，对于过大的请求返回 413 错误，以防止内存耗尽。
+## v0.7.77* 引入 `HTTP_MAX_REQUEST_BODY_BYTES` 配置，将 HTTP 请求正文大小限制为 300MB，对于超大请求返回 413 错误，以防止内存耗尽。
 * 添加了对通过 JS 图工厂中的配置访问存储和检查指针的支持，以促进深度代理初始化。
 * 将 `pyasn1` 依赖项从版本 0.6.2 更新到 0.6.3，以增强安全性并修复解析问题。
-* 添加了记录首字节时间 (TTFB) 和流端点响应大小的工具，改进了访问日志详细信息。
+* 添加了记录首字节时间 (TTFB) 和流端点响应大小的检测，改进了访问日志详细信息。
 
 **2026-03-17**
 
@@ -3055,7 +3086,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.7.66
 
-* 当 `LANGGRAPH_CHECKPOINTER` 未设置时，为默认检查点配置添加了`LS_CHECKPOINTER_BACKEND` 的回退。
+* 当`LANGGRAPH_CHECKPOINTER`未设置时，为默认检查点配置添加了`LS_CHECKPOINTER_BACKEND`的回退。
 
 **2026-03-05**
 
@@ -3142,7 +3173,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.7.46
 
-* webhook 中的结构化错误负载现在包括 `error` 和 `message` 字段，取代了之前的平面字符串格式，这可能会影响系统解析 `error` 字段。
+* webhooks 中的结构化错误负载现在包括 `error` 和 `message` 字段，取代了之前的平面字符串格式，这可能会影响系统解析 `error` 字段。
 * 通过名称空间重写扩展了商店身份验证测试，以增强名称空间处理和跨用户隔离。
 
 **2026-02-19**
@@ -3160,7 +3191,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.7.40
 
-* 通过确保在未提供时将 `metadata` 和 `config` 填充为空对象 `{}` 而不是 `null`，修复了助理创建中的回归问题。
+* 通过确保在未提供时将`metadata`和`config`填充为空对象`{}`而不是`null`，修复了助理创建中的回归。
 
 **2026-02-17**
 
@@ -3362,7 +3393,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 * 在`message/stream`和`message/send`路由中为`parts`、`role`和`messageId`字段添加了A2A验证检查。
 * 添加了原生 A2A 中断支持：当图形中断时，现在会返回`input-required` 状态。在 `message/stream` 和 `message/send` 请求中使用新的 `command` 参数，以使用 `Command` 负载恢复。
 * 将 `.well-known/agent-card.json` 安装在 `/a2a/{assistant_id}/` 下，用于 A2A 代理发现。
-* 在 `tasks/cancel` 中添加了用于任务存在检查的正确 A2A 错误代码。
+* 在`tasks/cancel`中添加了用于任务存在检查的正确A2A错误代码。
 
 **2026-01-21**
 
@@ -3461,7 +3492,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 **2026-01-07**
 
-## v0.6.23* 将 gRPC 服务器健康检查与活性探针中的`/ok`端点集成，以确保正确的启动协调。
+## v0.6.23* 将 gRPC 服务器运行状况检查与活性探针中的`/ok`端点集成，以确保正确的启动协调。
 * 恢复了之前禁用检查点的更改，并添加了仅在测试期间启用 RemoteCheckpointer 的条件。
 * 抑制检查点元数据中的 `langgraph_auth_*` 和 `langgraph_request_id` 字段，以防止包含临时用户数据。
 
@@ -3598,7 +3629,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.5.42
 
-* 修改了 Go 服务器，使其仅依赖 CLI `-service` 标志来确定服务模式，忽略全局设置的 `FF_USE_CORE_API` 以实现更好的部署特异性。
+* 修改了 Go 服务器，使其仅依靠 CLI `-service` 标志来确定服务模式，忽略全局设置的 `FF_USE_CORE_API` 以获得更好的部署特异性。
 
 **2025-12-11**
 
@@ -3630,7 +3661,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 **2025-12-09**
 
 ## v0.5.36* 引入了可配置的 webhook 支持，允许用户自定义提交的 webhook 和标头。
-* 在根目录中添加了 `/ok` 端点，以便更轻松地进行运行状况检查和简化配置。
+* 在根添加了`/ok`端点，以便更轻松地进行健康检查和简化配置。
 
 **2025-12-08**
 
@@ -3857,7 +3888,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 ## v0.4.40
 
 * 通过解决竞争条件并添加测试以确保行为一致，防止可恢复运行和线程流中出现重复消息。
-* 确保在确认 pubsub 订阅之前不会开始运行，以防止启动时消息丢失。
+* 确保在确认 pubsub 订阅之前不会启动运行，以防止启动时消息丢失。
 * 将平台从 langgraph 重命名为提高清晰度和品牌化。
 * 使用后重置 PostgreSQL 连接以防止锁定并改进事务问题的错误报告。
 
@@ -3865,7 +3896,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.4.39
 
-* 将`hono`从4.7.6版本升级到4.9.7，解决`bodyLimit`中间件相关的安全问题。
+* `hono`从4.7.6版本升级到4.9.7，解决`bodyLimit`中间件相关的安全问题。
 * 允许自定义基本身份验证 URL 以增强灵活性。
 * 使用“uv”将“ty”依赖项固定到稳定版本，以防止意外的 linting 失败。**2025-10-08**
 
@@ -3934,9 +3965,9 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.4.28* 向队列指标服务器添加了格式参数以增强自定义功能。
 * 更正了 CLI 中的 `MOUNT_PREFIX` 环境变量用法，以与文档保持一致并防止混淆。
-* 添加了一项功能，用于在由于没有订阅者而丢失消息时记录警告，可通过功能标志进行控制。
+* 添加了一项功能，用于在由于没有订阅者而导致消息丢失时记录警告，可通过功能标志进行控制。
 * 在 Node 镜像中添加了对 Bookworm 和 Bullseye 发行版的支持。
-* 通过将执行器定义从 `langgraph-go` 存储库中移出，提高了可管理性并更新了服务器迁移的检查点设置方法，从而合并了执行器定义。
+* 通过将执行器定义从`langgraph-go`存储库中移出来合并执行器定义，提高可管理性并更新服务器迁移的检查点设置方法。
 * 确保为 a2a 发送正确的响应标头，提高兼容性和通信。
 * 整合 PostgreSQL 检查点实现，添加`/core`目录的 CI 测试，修复 RemoteStore 测试错误，并通过事务增强 Store 实现。
 * 将 PostgreSQL 迁移添加到队列服务器，以防止在执行迁移之前添加图表时出现错误。
@@ -4349,7 +4380,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 ## v0.2.95
 
 * 如果已经完成，则避免设置未来，以防止冗余操作。
-* 通过将低于 3.12 的 Python 版本从`typing.TypedDict`切换为`typing_extensions.TypedDict`，解决了 CI 中的兼容性错误。
+* 通过将低于 3.12 的 Python 版本从`typing.TypedDict`切换到`typing_extensions.TypedDict`，解决了 CI 中的兼容性错误。
 
 **2025-07-16**
 
@@ -4372,7 +4403,7 @@ For fixes that change what a client receives from a stream, see [Streaming behav
 
 ## v0.2.91
 
-通过内联小值（null、numeric、str 等）减少对 `checkpoint_blobs` 表的写入。这意味着我们不需要为尚未更新的频道存储额外的值。
+通过内联小值（null、numeric、str 等）减少对 `checkpoint_blobs` 表的写入。这意味着我们不需要为尚未更新的通道存储额外的值。
 
 **2025-07-16**
 

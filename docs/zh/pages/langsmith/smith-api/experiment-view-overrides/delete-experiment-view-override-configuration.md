@@ -4,7 +4,7 @@
 
 # 删除实验视图覆盖配置
 
-/langsmith/langsmith-platform-openapi.json 删除 /datasets/{dataset_id}/experiment-view-overrides/{id}
+/langsmith/langsmith-platform-openapi.json 删除 /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}
 永久删除数据集的实验视图覆盖配置。
 此操作删除所有列覆盖设置，包括颜色渐变、
 精确配置和可见性设置。

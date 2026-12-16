@@ -35,13 +35,15 @@
   UPDATE organizations SET config = config || '{"can_use_teams": true}' WHERE id = '<organization_id>' AND NOT is_personal;
   ```
 
-* **为所有组织启用**：将以下环境变量添加到`values.yaml`中的`commonEnv`：
+* **为所有组织启用**：将以下环境变量添加到您的 `values.yaml`：
 
   ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-  DEFAULT_ORG_FEATURE_CAN_USE_TEAMS: "true"
+  commonEnv:
+    - name: DEFAULT_ORG_FEATURE_CAN_USE_TEAMS
+      value: "true"
   ```
 
-要在 UI 中管理用户组，还需[enable ABAC](/langsmith/abac#enable-abac-on-a-self-hosted-deployment)。
+要在 UI 中管理用户组，您的组织必须拥有 [ABAC enabled](/langsmith/abac#enable-abac-on-a-self-hosted-deployment)。
 
 ## 创建用户组
 
@@ -77,7 +79,7 @@ LangSmith 一起保存更改。如果失败，LangSmith 会保留未保存的更
 
 ### 访问策略
 
-单击 **+ 附加策略** 以附加 [access policy](/langsmith/abac#access-policy-structure)。用户组的访问策略适用于该用户组可以访问的每个工作区中的成员。要将用户组的策略限制为一个工作区，请通过 [API](#manage-user-groups-with-the-api) 和 `workspace_id` 集将其附加。用户组必须有权访问该工作区，并且您必须是该工作区的成员。用户组对话框显示应用此类策略的工作区。
+单击 **+ 附加策略** 以附加 [access policy](/langsmith/abac#access-policy-structure)。用户组的访问策略适用于该用户组可以访问的每个工作区中的成员。要将用户组的策略限制到一个工作区，请通过 [API](#manage-user-groups-with-the-api) 和 `workspace_id` 集将其附加。用户组必须有权访问该工作区，并且您必须是该工作区的成员。用户组对话框显示应用此类策略的工作区。
 
 ## 添加仅限工作区的成员和策略
 
@@ -119,7 +121,7 @@ LangSmith 一起保存更改。如果失败，LangSmith 会保留未保存的更
 
 * **成员身份**：同步用户组的成员是 IdP 组中的用户。您在 LangSmith 中所做的更改将持续到该用户下次同步。
 
-* **组织角色**：当没有`LS:`组设置用户的组织角色时，用户组匹配设置它：* 通过 SSO 组同步，新用户作为 [Organization Viewer](/langsmith/rbac#organization-viewer) 加入组织。 SSO Groups Sync 管理其成员资格的用户被设置为组织查看者。其他成员资格（例如来自邀请的成员资格）保留其角色。
+* **组织角色**：当没有`LS:`组设置用户的组织角色时，用户组匹配设置它：* 通过 SSO 组同步，新用户作为 [Organization Viewer](/langsmith/rbac#organization-viewer) 加入组织。 SSO Groups Sync 管理其成员身份的用户被设置为组织查看者。其他成员资格（例如来自邀请的成员资格）保留其角色。
   * 通过 SCIM，将 SCIM 不管理成员资格的用户设置为[Organization User](/langsmith/rbac#organization-user)，之后由 SCIM 管理成员资格。这包括具有更高角色的用户，例如组织管理员。
 
 * **工作区成员资格**：同步将用户添加到用户组可以访问的每个工作区。该成员资格本身没有任何作用。用户的访问权限来自于用户组的角色。在用户下次同步时，如果没有用户组有权访问该工作区，LangSmith 将删除成员资格。

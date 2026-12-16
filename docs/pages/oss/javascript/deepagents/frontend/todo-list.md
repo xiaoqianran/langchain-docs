@@ -106,6 +106,25 @@ const agent = await createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { todoListMiddleware } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  middleware: [todoListMiddleware()],
+});
+```
+
 Then point [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) at that agent and
 read the `todos` from `stream.values`.
 

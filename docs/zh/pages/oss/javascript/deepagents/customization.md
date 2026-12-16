@@ -92,6 +92,27 @@ const agent = await createDeepAgent({
   memory: ["./AGENTS.md"],
   skills: ["./skills/"],
 });
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: "You are a helpful assistant.",
+  tools: [search, fetchUrl],
+  memory: ["./AGENTS.md"],
+  skills: ["./skills/"],
+});
 ```|参数|它有什么作用 |
 | - | - |
 | `model` |使用哪种型号 |
@@ -105,18 +126,18 @@ const agent = await createDeepAgent({
 | `middleware` |附加到 [Deep Agents stack](#deep-agents-stack) | 的额外中间件
 | `interruptOn` |在工具请求人工批准之前暂停 |
 | `responseFormat` |结构化输出模式|
-| [⟦T160⟧](/oss/javascript/deepagents/context-engineering#custom-state-schema) |自定义图状态模式 |
-| [⟦T161⟧](/oss/javascript/deepagents/context-engineering#runtime-context) |每次运行的运行时上下文架构（用户 ID、API 密钥、功能标志）|
+| [⟦T174⟧](/oss/javascript/deepagents/context-engineering#custom-state-schema) |自定义图状态模式 |
+| [⟦T175⟧](/oss/javascript/deepagents/context-engineering#runtime-context) |每次运行的运行时上下文架构（用户 ID、API 密钥、功能标志）|
 
-有关完整参数列表，请参阅 [⟦T162⟧](https://reference.langchain.com/javascript/deepagents/types/CreateDeepAgentParams) API 参考。要从头开始构建完全自定义的线束，请参阅 [Configure the harness](/oss/javascript/langchain/agents#configure-the-harness) 或按照分步 [Build a deep agent from scratch](/oss/javascript/langchain/deep-agent-from-scratch) 指南进行操作。
+有关完整参数列表，请参阅 [⟦T176⟧](https://reference.langchain.com/javascript/deepagents/types/CreateDeepAgentParams) API 参考。要从头开始构建完全自定义的线束，请参阅 [Configure the harness](/oss/javascript/langchain/agents#configure-the-harness) 或按照分步 [Build a deep agent from scratch](/oss/javascript/langchain/deep-agent-from-scratch) 指南​​进行操作。
 
 > [!提示]
 >
-> 添加工具、子代理和后端时，使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-customization) 跟踪每个部分的行为方式。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
+> 添加工具、子代理和后端时，使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-customization) 跟踪每个部分的共同行为。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
 >
 > 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
-＃＃ 模型传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。请参阅 [supported models](/oss/javascript/deepagents/models#supported-models) 了解所有提供商，并参阅 [suggested models](/oss/javascript/deepagents/models#suggested-models) 了解经过测试的建议。
+＃＃ 模型传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。请参阅[supported models](/oss/javascript/deepagents/models#supported-models)了解所有提供商，并参阅[suggested models](/oss/javascript/deepagents/models#suggested-models)了解经过测试的建议。
 
 > [!提示]
 >
@@ -572,9 +593,7 @@ const agent = createDeepAgent({
   model: "anthropic:claude-sonnet-5",
   tools: [internetSearch],
 });
-```
-
-```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+``````ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
 import { TavilySearch } from "@langchain/tavily";
 import { createDeepAgent } from "deepagents";
@@ -619,7 +638,9 @@ const agent = createDeepAgent({
   model: "openrouter:z-ai/glm-5.2",
   tools: [internetSearch],
 });
-``````ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```
+
+```ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
 import { TavilySearch } from "@langchain/tavily";
 import { createDeepAgent } from "deepagents";
@@ -756,6 +777,62 @@ const internetSearch = tool(
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [internetSearch],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import { TavilySearch } from "@langchain/tavily";
+import { createDeepAgent } from "deepagents";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const internetSearch = tool(
+  async ({
+    query,
+    maxResults = 5,
+    topic = "general",
+    includeRawContent = false,
+  }: {
+    query: string;
+    maxResults?: number;
+    topic?: "general" | "news" | "finance";
+    includeRawContent?: boolean;
+  }) => {
+    const tavilySearch = new TavilySearch({
+      maxResults,
+      tavilyApiKey: process.env.TAVILY_API_KEY,
+      includeRawContent,
+      topic,
+    });
+    return await tavilySearch._call({ query });
+  },
+  {
+    name: "internet_search",
+    description: "Run a web search",
+    schema: z.object({
+      query: z.string().describe("The search query"),
+      maxResults: z.number().optional().default(5),
+      topic: z
+        .enum(["general", "news", "finance"])
+        .optional()
+        .default("general"),
+      includeRawContent: z.boolean().optional().default(false),
+    }),
+  },
+);
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   tools: [internetSearch],
 });
 ```
@@ -940,6 +1017,39 @@ const result = await agent.invoke({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const { MultiServerMCPClient } = await import("@langchain/mcp-adapters");
+
+const client = new MultiServerMCPClient({
+    my_server: {
+        transport: "http",
+        url: "http://localhost:8000/mcp",
+    },
+});
+
+const tools = await client.getTools();
+
+const agent = await createDeepAgent({
+    model: gatewayModel,
+    tools,
+});
+
+const result = await agent.invoke({
+    messages: [{ role: "user", content: "Use the MCP server to help me." }],
+});
+```
+
 有关详细的配置选项，包括 stdio 服务器、OAuth 身份验证、工具过滤和有状态会话，请参阅完整的 [MCP guide](/oss/javascript/langchain/mcp)。
 
 ## 系统提示
@@ -1044,13 +1154,36 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const researchInstructions =
+  `You are an expert researcher. ` +
+  `Your job is to conduct thorough research, and then ` +
+  `write a polished report.`;
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: researchInstructions,
+});
+```
+
 > [!注意]
 >
-> 除了字符串之外，主代理还接受具有结构化[content blocks](/oss/javascript/langchain/messages#standard-content-blocks)的[⟦T172⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage)； Deep Agents 保留这些块（[subagent](/oss/javascript/deepagents/subagents) 字典规范保留字符串）。
+> 除了字符串之外，主代理还接受具有结构化[content blocks](/oss/javascript/langchain/messages#standard-content-blocks)的[⟦T186⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage)； Deep Agents 保留这些块（[subagent](/oss/javascript/deepagents/subagents) 字典规范保留字符串）。
 
 > [手风琴] 子代理提示
 >
-> 声明式 [subagents](/oss/javascript/deepagents/subagents) 根据自己的模型解析配置文件覆盖，然后将解析的配置文件的 `base_system_prompt` / `system_prompt_suffix` 应用到子代理编写的 `system_prompt`。仅附带 `system_prompt_suffix`（内置 Anthropic​​ / OpenAI 配置文件的常见情况）的配置文件会附加到编写的提示中。设置 `base_system_prompt` 的配置文件会完全取代它。> [accordion] 通用子代理提示符
+> 声明式 [subagents](/oss/javascript/deepagents/subagents) 根据自己的模型解析配置文件覆盖，然后将解析的配置文件的 `base_system_prompt` / `system_prompt_suffix` 应用到子代理编写的 `system_prompt`。仅附带 `system_prompt_suffix`（内置 Anthropic / OpenAI 配置文件的常见情况）的配置文件会附加到编写的提示中。设置 `base_system_prompt` 的配置文件会完全取代它。> [accordion] 通用子代理提示符
 >
 > 自动添加的 [general-purpose subagent](/oss/javascript/deepagents/subagents#the-general-purpose-subagent) 将其基本提示解析为 **`general_purpose_subagent.system_prompt`（如果设置）-> `HarnessProfile.base_system_prompt`（如果设置）-> SDK 通用默认**，配置文件后缀位于顶部。当两个覆盖字段都被设置时，通用特定的字段获胜，因此调整这两个字段的调用者永远不会看到他们的 GP 覆盖被默默地丢弃：
 >
@@ -1082,61 +1215,61 @@ const agent = createDeepAgent({
 
 Deep Agents 支持任何 [middleware](/oss/javascript/langchain/middleware/overview)，包括下面列出的内置中间件、来自 LangChain 的预构建中间件、特定于提供商的中间件以及您自己编写的自定义中间件。
 
-将中间件传递给 `createDeepAgent` 的 `middleware` 参数。每个实例都通过其 `.name` 合并到 [Deep Agents stack](#deep-agents-stack) 中。名称与内置条目匹配的实例会就地替换该条目。其他任何内容都插入在[⟦T185⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)之后。
+将中间件传递给 `createDeepAgent` 的 `middleware` 参数。每个实例都通过其 `.name` 合并到 [Deep Agents stack](#deep-agents-stack) 中。名称与内置条目匹配的实例会就地替换该条目。其他任何内容都插入在[⟦T199⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)之后。
 
 ### Deep Agents 堆栈
 
-`createDeepAgent` 以固定的顺序构建中间件。 [bare stack](#bare-stack) 只需一个模型即可获得。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/javascript/deepagents/profiles) 贡献它们时才出现的槽。
+`createDeepAgent` 以固定的顺序构建中间件。只需一个模型即可获得 [bare stack](#bare-stack)。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/javascript/deepagents/profiles) 贡献它们时才出现的槽。
 
 #### 裸栈只有一个`model`（没有其他可选参数），主代理通常包括：
 
-1.[⟦T188⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)
-2. [⟦T189⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（因为 [general-purpose subagent](/oss/javascript/deepagents/subagents#default-subagent) 是自动添加的，除非线束配置文件禁用它）
-3.[⟦T190⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)
-4.[⟦T191⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)
+1. [⟦T202⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)
+2. [⟦T203⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（因为 [general-purpose subagent](/oss/javascript/deepagents/subagents#default-subagent) 是自动添加的，除非线束配置文件禁用它）
+3.[⟦T204⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)
+4.[⟦T205⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)
 5. **提示缓存**中间件（为受支持的提供程序添加；其他地方无操作）
 6. **线束配置文件附加**，如果解析的模型配置文件定义了它们
-7. [⟦T192⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)
+7. [⟦T206⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)
 8. **排除工具过滤**，如果解析的模型配置文件定义了它们
-9. [⟦T193⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)
+9. [⟦T207⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)
 
 #### 全栈
 
 从第一个到最后一个：
 
-1. [⟦T194⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)：处理文件系统操作，例如读取、写入和导航目录。当您通过`permissions`时，文件系统权限强制执行包含在此处，因此它可以评估代理可能调用的每个工具。
+1. [⟦T208⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)：处理文件系统操作，例如读取、写入和导航目录。当您通过`permissions`时，文件系统权限强制执行包含在此处，因此它可以评估代理可能调用的每个工具。
 
-2. [⟦T196⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)：仅当至少有一个同步子代理可用时。生成并协调子代理来委派任务。包含在[bare stack](#bare-stack)中，因为默认情况下会自动添加通用子代理；通过禁用该子代理并不传递同步`subagents`来省略它。参见[Running without subagents](/oss/javascript/deepagents/subagents#running-without-subagents)。
+2. [⟦T210⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)：仅当至少有一个同步子代理可用时。生成并协调子代理来委派任务。包含在[bare stack](#bare-stack)中，因为默认情况下会自动添加通用子代理；通过禁用该子代理并不传递同步`subagents`来省略它。参见[Running without subagents](/oss/javascript/deepagents/subagents#running-without-subagents)。
 
-3. [⟦T198⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)：当对话变长时，压缩消息历史记录以保持在上下文限制内（通过[createSummarizationMiddleware](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)）。4. [⟦T199⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)：当运行在中断后恢复或收到格式错误的工具调用参数时，修复消息历史记录中悬空的工具调用。 **在** Anthropic提示缓存和下面的尾堆栈之前运行。
+3. [⟦T212⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)：当对话变长时，压缩消息历史记录以保持在上下文限制内（通过[createSummarizationMiddleware](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)）。4. [⟦T213⟧](https://reference.langchain.com/javascript/deepagents/middleware/createPatchToolCallsMiddleware)：当运行在中断后恢复或收到格式错误的工具调用参数时，修复消息历史记录中悬空的工具调用。 **在** Anthropic 提示符缓存和下面的尾堆栈之前运行。
 
-5. [⟦T200⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)：仅当您配置异步子代理时。
+5. [⟦T214⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)：仅当您配置异步子代理时。
 
 6. **您的中间件参数**：作为 `middleware` 参数传递的可选中间件在 Patch 之后、堆栈的其余部分之前合并。 `.name` 与内置条目匹配的实例会就地替换该条目，而不是复制它。其他任何东西都会落到这里。
 
 7. **利用配置文件附加**：来自解析的模型配置文件的特定于提供商的中间件（如果有）。
 
-8. [⟦T203⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware)：仅当您传递`skills`，或者在`middleware`中传递`createSkillsMiddleware`实例时。无论哪种方式，它都在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。
+8. [⟦T217⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware)：仅当您传递`skills`，或者在`middleware`中传递`createSkillsMiddleware`实例时。无论哪种方式，它都在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。
 
-9. **提示缓存**（[⟦T207⟧](https://reference.langchain.com/javascript/langchain/index/anthropicPromptCachingMiddleware) 和 [⟦T208⟧](https://reference.langchain.com/javascript/langchain/index/bedrockPromptCachingMiddleware)）：分别为 `ChatAnthropic` 型号和 Amazon Bedrock Converse 型号自动添加。两者都在** Patch 之后和中间件之后运行，因此缓存的前缀与实际发送到模型的内容相匹配。
+9. **提示缓存**（[⟦T221⟧](https://reference.langchain.com/javascript/langchain/index/anthropicPromptCachingMiddleware) 和 [⟦T222⟧](https://reference.langchain.com/javascript/langchain/index/bedrockPromptCachingMiddleware)）：分别为 `ChatAnthropic` 型号和 Amazon Bedrock Converse 型号自动添加。两者都在** Patch 之后和中间件之后运行，因此缓存的前缀与实际发送到模型的内容相匹配。
 
-10. [⟦T210⟧](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware)：仅当您通过`memory`时。> [!注意]
+10. [⟦T224⟧](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware)：仅当您通过`memory`时。> [!注意]
     >
     > `MemoryMiddleware` 放置在配置文件附加功能和提示缓存中间件的**之后，因此对注入内存的更新不太可能使缓存前缀无效。 `createDeepAgent` 实现注释中也提出了相同的排序问题。
 
 11. `HumanInTheLoopMiddleware`：仅当您通过`interruptOn`时。在配置的工具调用时暂停以供人工批准或输入。
 
-12. [⟦T216⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)：当模型拒绝时抛出[⟦T217⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T218⟧](https://reference.langchain.com/javascript/langchain/index/modelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
+12. [⟦T230⟧](https://reference.langchain.com/javascript/langchain/index/modelRefusalMiddleware)：当模型拒绝时抛出[⟦T231⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T232⟧](https://reference.langchain.com/javascript/langchain/index/modelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
 
 13. **排除工具过滤**：当线束配置文件列出排除工具时，中间件将从代理中删除这些工具。
 
-14. [⟦T219⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
+14. [⟦T233⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
 
 > [!注意]
 >
-> 内置Deep Agents中间件将`tracePolicy`设置为`{ processInputs: omitPayload }`，因此LangSmith记录生命周期挂钩跨度的空输入，而不是完整的代理状态。仍会跟踪挂钩输出、模型调用和工具调用。 `langchain` 中的中间件（例如提示缓存和人机交互）和 [⟦T223⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware) 不受影响。需要`deepagents>=1.16.3`。
+> 内置Deep Agents中间件将`tracePolicy`设置为`{ processInputs: omitPayload }`，因此LangSmith记录生命周期挂钩跨度的空输入，而不是完整的代理状态。仍会跟踪挂钩输出、模型调用和工具调用。 `langchain` 中的中间件（例如提示缓存和人机交互）和 [⟦T237⟧](https://reference.langchain.com/javascript/deepagents/middleware/createUnsupportedContentMiddleware) 不受影响。需要`deepagents>=1.16.3`。
 
-### 同步子代理堆栈内置的**通用**子代理和每个声明性同步`SubAgent`图使用`createDeepAgent`在代码中构建的堆栈。它与主要代理在广义上匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T227⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（只有父代理公开`task`工具）。
+### 同步子代理堆栈内置的**通用**子代理和每个声明性同步`SubAgent`图使用`createDeepAgent`在代码中构建的堆栈。它与大体上的主代理匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T241⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSubAgentMiddleware)（只有父代理公开`task`工具）。
 
 当声明性子代理设置 `interruptOn` 时，该值将转发到子代理的 `createAgent`，从而为已配置的工具调用连接人机交互处理。
 
@@ -1144,7 +1277,7 @@ Deep Agents 支持任何 [middleware](/oss/javascript/langchain/middleware/overv
 
 LangChain 公开了额外的预构建中间件，让您可以添加各种功能，例如重试、回退或 PII 检测。更多信息请参见[Prebuilt middleware](/oss/javascript/langchain/middleware/built-in)。
 
-`deepagents` 包还为相同的工作流程公开了 [⟦T232⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)。欲了解更多详情，请参阅[Summarization](/oss/javascript/deepagents/context-engineering#summarization)。
+`deepagents` 包还为相同的工作流程公开了 [⟦T246⟧](https://reference.langchain.com/javascript/deepagents/middleware/createSummarizationMiddleware)。有关更多详细信息，请参阅[Summarization](/oss/javascript/deepagents/context-engineering#summarization)。
 
 ### 特定于提供商的中间件
 
@@ -1495,6 +1628,64 @@ const agent = await createDeepAgent({
   tools: [getWeather] as any,
   middleware: [logToolCallsMiddleware] as any,
 });
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool, createMiddleware } from "langchain";
+import { createDeepAgent } from "deepagents";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const getWeather = tool(
+  ({ city }: { city: string }) => {
+    return `The weather in ${city} is sunny.`;
+  },
+  {
+    name: "get_weather",
+    description: "Get the weather in a city.",
+    schema: z.object({
+      city: z.string(),
+    }),
+  },
+);
+
+let callCount = 0;
+
+const logToolCallsMiddleware = createMiddleware({
+  name: "LogToolCallsMiddleware",
+  wrapToolCall: async (request, handler) => {
+    // Intercept and log every tool call - demonstrates cross-cutting concern
+    callCount += 1;
+    const toolName = request.toolCall.name;
+
+    console.log(`[Middleware] Tool call #${callCount}: ${toolName}`);
+    console.log(
+      `[Middleware] Arguments: ${JSON.stringify(request.toolCall.args)}`,
+    );
+
+    // Execute the tool call
+    const result = await handler(request);
+
+    // Log the result
+    console.log(`[Middleware] Tool call #${callCount} completed`);
+
+    return result;
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  tools: [getWeather] as any,
+  middleware: [logToolCallsMiddleware] as any,
+});
 ```> [!警告]
 >
 > **初始化后不要改变属性**
@@ -1530,7 +1721,7 @@ const agent = await createDeepAgent({
 >
 > 如果必须在自定义中间件中使用突变，请考虑当子代理、并行工具或并发代理调用同时运行时会发生什么情况。
 
-### 覆盖默认中间件实例传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T237⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)，以替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
+### 覆盖默认中间件实例传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T251⟧](https://reference.langchain.com/javascript/langchain/index/summarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
 
 ```js theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import {
@@ -1556,15 +1747,15 @@ const agent = createDeepAgent({
 
 > [!注意]
 >
-> 覆盖 **替换** 默认中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给`createFilesystemMiddleware`，因为它不会继承传递给`createDeepAgent`的`backend`和`permissions`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T247⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware) 实例；参见[Virtual filesystem access](/oss/javascript/deepagents/overview#virtual-filesystem-access)。
+> 覆盖 **替换** 默认中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给`createFilesystemMiddleware`，因为它不会继承传递给`createDeepAgent`的`backend`和`permissions`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T261⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware) 实例；参见[Virtual filesystem access](/oss/javascript/deepagents/overview#virtual-filesystem-access)。
 
-Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T249⟧](/oss/javascript/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware` 与主代理的匹配方式相同。
+Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T263⟧](/oss/javascript/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware` 与主代理的匹配方式相同。
 
 #### 示例
 
 > [accordion] 将二进制文件内容保留在检查点历史记录之外
 >
-> 使用 `offloadBinaryContent: true` 覆盖 [⟦T251⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)，以将二进制 `read_file` 有效负载和内联 `HumanMessage` 媒体存储在后端的 `/blobs` 下，而不是存储在检查点消息历史记录中。状态保留一个小的参考；模型请求从每次运行的缓存或后端重新水化。当代理跨轮读取许多二进制文件时，这可以使检查点大小保持较小。
+> 使用 `offloadBinaryContent: true` 覆盖 [⟦T265⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware)，以将二进制 `read_file` 有效负载和内联 `HumanMessage` 媒体存储在后端的 `/blobs` 下，而不是存储在检查点消息历史记录中。状态保留一个小的参考；模型请求从每次运行的缓存或后端重新水化。当代理跨轮读取许多二进制文件时，这可以使检查点大小保持较小。
 >
 >> [!注意]
 >>
@@ -1661,6 +1852,25 @@ import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  middleware: [createCodeInterpreterMiddleware()],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   middleware: [createCodeInterpreterMiddleware()],
 });
 ```
@@ -2063,11 +2273,76 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import { TavilySearch } from "@langchain/tavily";
+import { createDeepAgent, type SubAgent } from "deepagents";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const internetSearch = tool(
+  async ({
+    query,
+    maxResults = 5,
+    topic = "general",
+    includeRawContent = false,
+  }: {
+    query: string;
+    maxResults?: number;
+    topic?: "general" | "news" | "finance";
+    includeRawContent?: boolean;
+  }) => {
+    const tavilySearch = new TavilySearch({
+      maxResults,
+      tavilyApiKey: process.env.TAVILY_API_KEY,
+      includeRawContent,
+      topic,
+    });
+    return await tavilySearch._call({ query });
+  },
+  {
+    name: "internet_search",
+    description: "Run a web search",
+    schema: z.object({
+      query: z.string().describe("The search query"),
+      maxResults: z.number().optional().default(5),
+      topic: z
+        .enum(["general", "news", "finance"])
+        .optional()
+        .default("general"),
+      includeRawContent: z.boolean().optional().default(false),
+    }),
+  },
+);
+
+const researchSubagent: SubAgent = {
+  name: "research-agent",
+  description: "Used to research more in depth questions",
+  systemPrompt: "You are a great researcher",
+  tools: [internetSearch],
+  model: gatewayModel, // Optional override, defaults to main agent model
+};
+const subagents = [researchSubagent];
+
+const agent = createDeepAgent({
+  model: "google:gemini-4-hydrogen",
+  subagents,
+});
+```
+
 有关更多信息，请参阅[Subagents](/oss/javascript/deepagents/subagents)。
 
 ## 后端
 
-深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T264⟧](https://reference.langchain.com/javascript/deepagents/backends/StateBackend)。
+深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T278⟧](https://reference.langchain.com/javascript/deepagents/backends/StateBackend)。
 
 如果您使用[skills](#skills)或[memory](#memory)，则必须在创建代理之前将所需的技能或内存文件添加到后端。
 
@@ -2095,7 +2370,7 @@ const agent = createDeepAgent({
 >>
 >> 该后端授予代理直接文件系统读/写访问权限。
 >> 请谨慎使用，并且仅在适当的环境中使用。
->> 更多信息请参见[⟦T266⟧](/oss/javascript/deepagents/backends#filesystembackend-local-disk)。
+>> 更多信息请参见[⟦T280⟧](/oss/javascript/deepagents/backends#filesystembackend-local-disk)。
 >
 > ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, FilesystemBackend } from "deepagents";
@@ -2156,6 +2431,24 @@ const agent = createDeepAgent({
 >
 > const agent = createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   backend: new FilesystemBackend({ rootDir: ".", virtualMode: true }),
+> });
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, FilesystemBackend } from "deepagents";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
 >   backend: new FilesystemBackend({ rootDir: ".", virtualMode: true }),
 > });
 > ```
@@ -2172,7 +2465,7 @@ const agent = createDeepAgent({
 >>
 >> 该后端授予代理直接文件系统读/写访问权限**和**在您的主机上不受限制的 shell 执行。
 >> 请极其谨慎地使用，并且仅在适当的环境中使用。
->> 更多信息，请参阅[⟦T270⟧](/oss/javascript/deepagents/backends#localshellbackend-local-shell)。
+>> 更多信息请参见[⟦T284⟧](/oss/javascript/deepagents/backends#localshellbackend-local-shell)。
 >
 > ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, LocalShellBackend } from "deepagents";
@@ -2247,6 +2540,26 @@ const agent = createDeepAgent({
 >
 > const agent = createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   backend,
+> });
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, LocalShellBackend } from "deepagents";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const backend = new LocalShellBackend({ workingDirectory: "." });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
 >   backend,
 > });
 > ```> [选项卡] 商店后端
@@ -2372,6 +2685,32 @@ const agent = createDeepAgent({
 > });
 > ```
 >
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, StoreBackend } from "deepagents";
+> import { InMemoryStore } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Agent Server
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
+>   backend: new StoreBackend({
+>     namespace: ({ config }) => [
+>       String(config?.configurable?.langgraph_auth_user_id),
+>     ],
+>   }),
+>   store,
+> });
+> ```
+>
 >> [!注意]
 >>
 >> 部署到[LangSmith Agent Server](/langsmith/agent-server#persistence)时，省略`store`参数。平台自动为您的代理商提供商店。
@@ -2384,7 +2723,7 @@ const agent = createDeepAgent({
 >
 > LangSmith Hub 存储库中的持久文件系统存储。
 >
-> 更多详情请参见[⟦T273⟧](/oss/javascript/deepagents/backends#contexthubbackend)。
+> 更多详情请参见[⟦T287⟧](/oss/javascript/deepagents/backends#contexthubbackend)。
 
 > [选项卡] 复合后端
 >
@@ -2543,6 +2882,37 @@ const agent = createDeepAgent({
 >   store,
 > });
 > ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import {
+>   createDeepAgent,
+>   CompositeBackend,
+>   StateBackend,
+>   StoreBackend,
+> } from "deepagents";
+> import { InMemoryStore } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const store = new InMemoryStore();
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
+>   backend: new CompositeBackend(new StateBackend(), {
+>     "/memories/": new StoreBackend({
+>       namespace: () => ["memories"],
+>     }),
+>   }),
+>   store,
+> });
+> ```
 
 有关更多信息，请参阅[Backends](/oss/javascript/deepagents/backends)。
 
@@ -2657,7 +3027,7 @@ const agent = createDeepAgent({
 ```
 
 您可以在工具调用时以及工具调用内部为代理和子代理配置中断。
-有关更多信息，请参阅[Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)。
+欲了解更多信息，请参阅[Human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)。
 
 ## 技能
 
@@ -2809,7 +3179,7 @@ const agent = createDeepAgent({
 
 ## 内存
 
-使用 [⟦T277⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
+使用 [⟦T291⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
 
 > [!提示]
 >
@@ -3143,6 +3513,64 @@ const agent = createDeepAgent({
 >
 > const agent = await createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   memory: ["/AGENTS.md"],
+>   checkpointer: checkpointer,
+> });
+>
+> const result = await agent.invoke(
+>   {
+>     messages: [
+>       {
+>         role: "user",
+>         content: "Please tell me what's in your memory files.",
+>       },
+>     ],
+>     // Seed the default StateBackend's in-state filesystem (virtual paths must start with "/").
+>     files: { "/AGENTS.md": createFileData(agentsMd) },
+>   },
+>   { configurable: { thread_id: "12345" } },
+> );
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, type FileData } from "deepagents";
+> import { MemorySaver } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const AGENTS_MD_URL =
+>   "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md";
+>
+> async function fetchText(url: string): Promise<string> {
+>   const res = await fetch(url);
+>   if (!res.ok) {
+>     throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+>   }
+>   return await res.text();
+> }
+>
+> const agentsMd = await fetchText(AGENTS_MD_URL);
+> const checkpointer = new MemorySaver();
+>
+> function createFileData(content: string): FileData {
+>   const now = new Date().toISOString();
+>   return {
+>     content,
+>     mimeType: "text/plain",
+>     created_at: now,
+>     modified_at: now,
+>   };
+> }
+>
+> const agent = await createDeepAgent({
+>   model: gatewayModel,
 >   memory: ["/AGENTS.md"],
 >   checkpointer: checkpointer,
 > });
@@ -3560,6 +3988,71 @@ const agent = createDeepAgent({
 > );
 > ```
 >
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, StoreBackend, type FileData } from "deepagents";
+> import { InMemoryStore, MemorySaver } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const AGENTS_MD_URL =
+>   "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md";
+>
+> async function fetchText(url: string): Promise<string> {
+>   const res = await fetch(url);
+>   if (!res.ok) {
+>     throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+>   }
+>   return await res.text();
+> }
+>
+> const agentsMd = await fetchText(AGENTS_MD_URL);
+>
+> function createFileData(content: string): FileData {
+>   const now = new Date().toISOString();
+>   return {
+>     content,
+>     mimeType: "text/plain",
+>     created_at: now,
+>     modified_at: now,
+>   };
+> }
+>
+> const store = new InMemoryStore();
+> const fileData = createFileData(agentsMd);
+> await store.put(["filesystem"], "/AGENTS.md", fileData);
+>
+> const checkpointer = new MemorySaver();
+>
+> const agent = await createDeepAgent({
+>   model: gatewayModel,
+>   backend: new StoreBackend({
+>     namespace: () => ["filesystem"],
+>   }),
+>   store: store,
+>   checkpointer: checkpointer,
+>   memory: ["/AGENTS.md"],
+> });
+>
+> const result = await agent.invoke(
+>   {
+>     messages: [
+>       {
+>         role: "user",
+>         content: "Please tell me what's in your memory files.",
+>       },
+>     ],
+>   },
+>   { configurable: { thread_id: "12345" } },
+> );
+> ```
+>
 >>【卡】[View example trace](https://smith.langchain.com/public/854f2766-af40-4e68-b12c-618b31a24de1/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
@@ -3705,6 +4198,35 @@ const agent = createDeepAgent({
 >   checkpointer, // Required!
 > });
 > ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, FilesystemBackend } from "deepagents";
+> import { MemorySaver } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> // Checkpointer is REQUIRED for human-in-the-loop
+> const checkpointer = new MemorySaver();
+>
+> const agent = await createDeepAgent({
+>   model: gatewayModel,
+>   backend: new FilesystemBackend({ rootDir: "/Users/user/{project}" }),
+>   memory: ["./AGENTS.md", "./.deepagents/AGENTS.md"],
+>   interruptOn: {
+>     read_file: true,
+>     write_file: true,
+>     delete_file: true,
+>   },
+>   checkpointer, // Required!
+> });
+> ```
 
 ## 结构化输出
 
@@ -3797,7 +4319,7 @@ console.log(result.structuredResponse);
 
 ## 高级
 
-`createDeepAgent` 在`createAgent` 之上预组装了一个中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/javascript/langchain/agents#configure-the-harness)。
+`createDeepAgent` 在`createAgent` 之上预组装中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/javascript/langchain/agents#configure-the-harness)。
 
 ***
 

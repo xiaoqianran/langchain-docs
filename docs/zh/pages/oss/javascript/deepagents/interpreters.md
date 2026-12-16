@@ -8,7 +8,7 @@
 
 解释器在代理循环内为代理提供了一个可编程的**内存中**工作空间。代理编写代码来完成任务，运行时执行它并仅返回相关结果。中间结果不会成为模型上下文的一部分。
 
-其中，[sandboxes](/oss/javascript/deepagents/sandboxes)是一种对环境进行操作的代码优先方式（例如运行命令、安装依赖项和编辑文件），而解释器是一种代码优先方式，用于编写工具、保留状态以及决定应返回模型的信息。
+其中 [sandboxes](/oss/javascript/deepagents/sandboxes) 是一种对环境进行操作的代码优先方式（例如运行命令、安装依赖项和编辑文件），而解释器是一种用于编写工具、保留状态以及决定应返回模型的信息的代码优先方式。
 
 > [!注意]
 >
@@ -38,7 +38,7 @@
 
 使用 [sandboxes](/oss/javascript/deepagents/sandboxes) 针对环境编写代码：shell 命令、包安装、测试、文件系统编辑和操作系统级执行。
 
-|需要|使用|
+|需要|使用 |
 | - | - |
 |一两个简单的外部通话|正常工具调用 |
 |纯内存 JavaScript：循环、分支、重试或数据转换（无外部工具）|口译 |
@@ -132,7 +132,26 @@ const agent = createDeepAgent({
 });
 ```
 
-## 口译员如何工作中间件向代理添加了一个`eval`工具。当有用时，代理编写 JavaScript 并调用 `eval`；您不直接致电口译员。该工具在 QuickJS 上下文中运行代码，其变量可以在 `eval` 调用之间持续存在，具体取决于持久性 `mode`。它捕获 `console.log`、`console.warn` 和 `console.error`，并返回最后一个表达式的结果。
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  middleware: [createCodeInterpreterMiddleware()],
+});
+```
+
+## 口译员如何工作中间件向代理添加了`eval`工具。当有用时，代理编写 JavaScript 并调用 `eval`；您不直接致电口译员。该工具在 QuickJS 上下文中运行代码，其变量可以在 `eval` 调用之间持续存在，具体取决于持久性 `mode`。它捕获 `console.log`、`console.warn` 和 `console.error`，并返回最后一个表达式的结果。
 
 代理可以编写如下代码：
 
@@ -167,7 +186,7 @@ totals;
 
 当中间结果仅作为下一步的输入时，这会有所帮助：解释器在任何内容返回到模型之前过滤或聚合它们，从而保持多步骤工作流的令牌效率。它与模型无关，由中间件而不是特定于提供商的工具调用 API 实现。
 
-中间件将每个列入白名单的工具公开为 `tools` 下的异步函数。代理使用 `await` 调用它，在代码中处理结果，模型只能看到最终的解释器输出，而不是每个中间值。工具名称将转换为驼峰式命名法，而输入对象仍遵循工具的架构，因此名为 `web_search` 的工具将变为 `tools.webSearch(...)`：
+中间件将每个列入白名单的工具公开为 `tools` 下的异步函数。代理使用 `await` 调用它，在代码中处理结果，模型只能看到最终的解释器输出，而不是每个中间值。工具名称将转换为驼峰命名法，而输入对象仍遵循工具的架构，因此名为 `web_search` 的工具将变为 `tools.webSearch(...)`：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const result: string = await tools.webSearch({
@@ -247,6 +266,25 @@ const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
   middleware: [createCodeInterpreterMiddleware({ ptc: ["web_search"] })],
 });
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  middleware: [createCodeInterpreterMiddleware({ ptc: ["web_search"] })],
+});
 ```启用 PTC 后，代理可以从解释器代码调用列入许可名单的工具。此示例并行搜索多个主题并在返回模型之前合并结果：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -263,7 +301,7 @@ results.join("\n\n");
 
 > [!警告]
 >
-> PTC 调用当前通过解释器桥执行，不经过正常的工具调用路径。因此，每次 PTC 调用的工具调用都不会强制执行`interruptOn` 批准工作流程。
+> PTC 调用当前通过解释器桥执行，不经过正常的工具调用路径。因此，每次 PTC 调用的工具调用都不会强制执行`interruptOn` 审批工作流。
 
 ## 动态子代理
 
@@ -301,19 +339,19 @@ reviews.join("\n\n");
 | `console.log`、`warn`、`error` 捕捉 |是的 |使用 `captureConsole: false` 禁用 |
 |代理工具|没有 |添加 PTC 许可名单 |
 |文件系统访问 |没有 |通过 PTC 许可名单添加 [built-in filesystem tools](/oss/javascript/deepagents/overview#virtual-filesystem-access) |
-|网络接入|没有 |通过PTC公开特定的网络工具|
+|网络接入|没有 |通过PTC公开特定的网络工具 |
 |挂钟或日期时间访问 |没有 |如果需要，公开显式时间工具 |
-| Shell commands, package installs, tests, OS-level execution |没有 |使用 [sandbox backend](/oss/javascript/deepagents/sandboxes) |
+| Shell 命令、软件包安装、测试、操作系统级执行 |没有 |使用 [sandbox backend](/oss/javascript/deepagents/sandboxes) |
 
 > [!注意]
 >
 > **代码执行如何工作**
 >
-> Interpreter code runs in a WASM-sandboxed QuickJS runtime via [QuickJS-Emscripten](https://github.com/justjake/quickjs-emscripten), not in the host Node.js process. Treat interpreters as a capability-scoped execution layer: bridge only the tools and subagents the agent needs, and keep the PTC allowlist narrow.
+> 解释器代码通过 [QuickJS-Emscripten](https://github.com/justjake/quickjs-emscripten) 在 WASM 沙盒 QuickJS 运行时运行，而不是在主机 Node.js 进程中运行。将解释器视为功能范围内的执行层：仅桥接代理所需的工具和子代理，并缩小 PTC 许可名单的范围。
 
 ## 配置
 
-`createCodeInterpreterMiddleware`接受以下选项：|选项|默认|目的|
+`createCodeInterpreterMiddleware`接受以下选项：|选项 |默认|目的|
 | - | - | - |
 | `memoryLimitBytes` | `64 * 1024 * 1024` (64 MB) |每个会话的 QuickJS 堆内存上限。 |
 | `maxStackSizeBytes` | `320 * 1024` |每个会话的 QuickJS 堆栈大小上限。 |

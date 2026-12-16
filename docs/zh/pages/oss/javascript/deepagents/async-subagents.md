@@ -25,13 +25,13 @@ graph TB
 
 > [!注意]
 >
-> 异步子代理可以在任何实现 [Agent Protocol](https://github.com/langchain-ai/agent-protocol) 的服务器上运行，例如 [LangSmith Agent Server](/langsmith/agent-server) 或自托管代理协议服务器。每个子代理独立于主管运行。 Supervisor通过SDK启动、检查、更新、取消。通知和 Webhook 需要 [Agent Server](/langsmith/agent-server)。
+> 异步子代理可以在任何实现 [Agent Protocol](https://github.com/langchain-ai/agent-protocol) 的服务器上运行，例如 [LangSmith Agent Server](/langsmith/agent-server) 或自托管代理协议服务器。每个子代理独立于主管运行。 Supervisor通过SDK启动、检查、更新、取消。通知和 Webhooks 需要 [Agent Server](/langsmith/agent-server)。
 
 ## 比较同步和异步子代理|尺寸|同步子代理 |异步子代理 |
 | - | - | - |
 | **执行模型** |主管阻塞直到子代理完成 |立即返回任务ID；主管继续|
 | **它在哪里运行** |在主管的运行中|在服务器（代理服务器或另一个代理协议服务器）上的自己的线程上 |
-| **并发** |并行但阻塞 |并行和非阻塞|
+| **并发** |并行但阻塞|并行和非阻塞|
 | **结果** |作为工具结果返回 |在代理服务器上，子代理通知主管；否则主管会致电 `check_async_task` |
 | **任务中期更新** |不可能|通过`update_async_task`发送后续指令 |
 | **取消** |不阻止主管就不可能 |通过`cancel_async_task`取消任务 |
@@ -40,7 +40,7 @@ graph TB
 
 ## 配置异步子代理
 
-将异步子代理定义为[⟦T31⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)规范列表，每个都指向一个代理协议服务器：
+将异步子代理定义为 [⟦T33⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 规范列表，每个都指向一个代理协议服务器：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, type AsyncSubAgent } from "deepagents";
@@ -208,6 +208,39 @@ const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
   subagents: [...asyncSubagents],
 });
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, type AsyncSubAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const asyncSubagents: AsyncSubAgent[] = [
+  {
+    name: "researcher",
+    description: "Research agent for information gathering and synthesis",
+    graphId: "researcher",
+    // No url → ASGI transport (co-deployed in the same deployment)
+  },
+  {
+    name: "coder",
+    description: "Coding agent for code generation and review",
+    graphId: "coder",
+    // url: "https://coder-deployment.langsmith.dev"  // Optional: HTTP transport for remote
+  },
+];
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  subagents: [...asyncSubagents],
+});
 ```|领域 |类型 |描述 |
 | - | - | - |
 | `name` | `string` |必需的。唯一标识符。主管在启动任务时使用它。 |
@@ -216,10 +249,10 @@ const agent = createDeepAgent({
 | `url` | `string` |选修的。省略时，与同一代理服务器部署进行对话（服务器为运行图提供的地址）。为远程服务器设置`url`，或者当您的代理服务器尚未提供该地址时。参见[Choose a transport](#choose-a-transport)。 |
 | `headers` | `Record<string, string>` |选修的。用于向远程服务器发出请求的附加标头。用于使用自托管代理协议服务器进行自定义身份验证。 |
 | `mode` | `"isolated" \| "fork"` |选修的。控制子代理在启动时接收的对话上下文。默认为`"isolated"`。参见[Choose a launch mode](#choose-a-launch-mode)。 |
-| `updateStrategy` | `"interrupt" \| "enqueue"` |选修的。 `update_async_task` 如何在跑步活动期间发送后续信息。默认为 `"interrupt"`。参见[Understand the lifecycle](#understand-the-lifecycle)。 |
-| `webhook` | `string` |选修的。每当此子代理运行完成时，代理服务器都会调用 URL。参见[Deliver results through your app](#deliver-results-through-your-app)。 || `notifyParent` | `boolean` |选修的。当子代理完成或在主管空闲时失败时，子代理是否可以唤醒主管。默认为 `true`。 |
+| `updateStrategy` | `"interrupt" \| "enqueue"` |选修的。 `update_async_task` 如何在跑步活动时发送后续信息。默认为`"interrupt"`。参见[Understand the lifecycle](#understand-the-lifecycle)。 |
+| `webhook` | `string` |选修的。每当此子代理运行完成时，代理服务器都会调用 URL。参见[Deliver results through your app](#deliver-results-through-your-app)。 || `notifyParent` | `boolean` |选修的。当子代理完成或在主管空闲时失败时，子代理是否可以唤醒主管。默认为`true`。 |
 
-对于基于 LangGraph 的部署，请在同一 `langgraph.json` 中注册所有图表以进行共同部署设置：
+对于基于 LangGraph 的部署，请在同一 `langgraph.json` 中注册所有图以进行共同部署设置：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -233,7 +266,7 @@ const agent = createDeepAgent({
 
 ## 使用异步子代理工具
 
-配置异步子代理时，[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack)中包含的[⟦T57⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)为主管提供了五种工具：
+配置异步子代理时，[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack) 中包含的 [⟦T59⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 为主管提供了五种工具：
 
 |工具|目的|返回|
 | - | - | - |
@@ -281,13 +314,13 @@ sequenceDiagram
 >
 > `updateStrategy` 需要 `deepagents>=1.16.0`。位于[**beta**](/oss/javascript/versioning)； API 和行为可能会在版本之间发生变化。
 
-如果子代理暂停输入或批准，**检查**和**列表**将其报告为 `waiting`。更新 `waiting` 任务会删除其待处理请求，取消任务只会将其标记为 `"cancelled"`，因为它没有活动的运行。参见[Handle subagents waiting for input](#handle-subagents-waiting-for-input)。
+如果子代理暂停输入或批准，**检查**和**列表**将其报告为 `waiting`。更新`waiting`任务会删除其挂起的请求，而取消任务只会将其标记为`"cancelled"`，因为它没有活动的运行。参见[Handle subagents waiting for input](#handle-subagents-waiting-for-input)。
 
 在[Agent Server](/langsmith/agent-server)，子代理在完成、失败或需要输入时通知主管。当主管忙碌时，它会在下一次模型调用之前收到这些通知。完成或失败的子代理会通过新的运行唤醒空闲的主管（如果两者都在[same deployment](#single-deployment)上）。只有深度代理的子代理才能唤醒空闲的主管。等待输入的子代理不会唤醒主管。主管在下次运行时会收到该通知。> [!注意]
 >
 > 任务通知需要`deepagents>=1.16.0`，通知元数据需要`deepagents>=1.16.2`。他们在[**beta**](/oss/javascript/versioning)； API 和行为可能会在版本之间发生变化。
 
-主管以`HumanMessage` 的形式收到每条通知。通知可以包括图像和其他多模式媒体。每个通知都携带[notification metadata](/oss/javascript/langchain/messages#notifications)：其`source`是`"async_subagent"`，其`data`是`TaskEvent`（`task_id`、`agent_name`、`status`、`run_id`）。使用 `getNotificationMetadata` 读取它，以不同于用户消息的方式显示通知：
+主管以`HumanMessage` 的形式接收每条通知。通知可以包括图像和其他多模式媒体。每个通知都携带[notification metadata](/oss/javascript/langchain/messages#notifications)：其`source`是`"async_subagent"`，其`data`是`TaskEvent`（`task_id`、`agent_name`、`status`、`run_id`）。使用 `getNotificationMetadata` 读取它，以不同于用户消息的方式显示通知：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { getNotificationMetadata } from "@langchain/core/messages";
@@ -303,7 +336,7 @@ for (const message of state.messages) {
 
 > [!注意]
 >
-> 异步子代理的拒绝结果需要 `deepagents>=1.16.4`。
+> 异步子代理的拒绝结果需要`deepagents>=1.16.4`。
 
 如果子代理的运行以模型拒绝结束，主管会收到一个简短的结果，而不是拒绝本身。参见[Model refusals](/oss/javascript/deepagents/subagents#model-refusals)。
 
@@ -313,7 +346,7 @@ for (const message of state.messages) {
 >
 > `webhook` 和 `notifyParent` 需要 `deepagents>=1.16.0`。 `notifyParent`在[**beta**](/oss/javascript/versioning)； API 和行为可能会在版本之间发生变化。
 
-设置 `webhook` 以使代理服务器在子代理运行完成时调用您的应用程序。该调用包括运行的线程 ID、运行 ID、状态和元数据，包括 `parent_thread_id` 和 `subagent_name`。要通过应用程序提供结果而不是唤醒主管，还要关闭家长通知。 Supervisor 在运行时仍会收到通知。
+设置 `webhook` 以使代理服务器在子代理运行完成时调用您的应用程序。该调用包括运行的线程 ID、运行 ID、状态和元数据，包括 `parent_thread_id` 和 `subagent_name`。要通过您的应用程序提供结果而不是唤醒主管，还要关闭家长通知。 Supervisor 在运行时仍会收到通知。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { AsyncSubAgent } from "deepagents";
@@ -331,7 +364,7 @@ const asyncSubagents: AsyncSubAgent[] = [
 
 > [!注意]
 >
-> `waiting` 状态需要 `deepagents>=1.16.0`。位于[**beta**](/oss/javascript/versioning)； API 和行为可能会在版本之间发生变化。
+> `waiting` 状态需要`deepagents>=1.16.0`。位于[**beta**](/oss/javascript/versioning)； API 和行为可能会在版本之间发生变化。
 
 当子代理暂停输入或批准`interrupt()`或[human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)时，`check_async_task`和`list_async_tasks`将其报告为`waiting`。只有`check_async_task`也返回其挂起的中断。主管不能代表用户答复或批准。该请求是针对用户的。
 
@@ -508,6 +541,35 @@ function researcher(config: LangGraphRunnableConfig) {
 }
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { Client } from "@langchain/langgraph-sdk";
+import type { LangGraphRunnableConfig } from "@langchain/langgraph";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+async function findSubagentThreads(parentThreadId: string) {
+  const client = new Client();
+  return client.threads.search({ metadata: { parent_thread_id: parentThreadId } });
+}
+
+function researcher(config: LangGraphRunnableConfig) {
+  // Set when a supervisor launched this run with `start_async_task`
+  const parentThreadId = config.metadata?.parent_thread_id;
+  return createDeepAgent({
+    model: gatewayModel,
+    systemPrompt: "You research topics thoroughly.",
+  });
+}
+```
+
 ## 选择交通工具
 
 ### 相同部署（省略`url`）
@@ -533,7 +595,7 @@ function researcher(config: LangGraphRunnableConfig) {
 
 ## 选择启动模式
 
-每个 [⟦T124⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 规范上的 `mode` 字段控制任务启动时子代理接收的对话上下文。
+每个 [⟦T126⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent) 规范上的 `mode` 字段控制任务启动时子代理接收的对话上下文。
 
 |模式|行为 |
 | - | - |
@@ -546,7 +608,7 @@ function researcher(config: LangGraphRunnableConfig) {
 
 > [!警告]
 >
-> 叉子模式需要`deepagents>=1.16.0`。它是实验性的，可能会在未来的版本中发生变化。在任何 `AsyncSubAgent` 规格上设置 `mode: "fork"`：
+> Fork 模式需要`deepagents>=1.16.0`。它是实验性的，可能会在未来的版本中发生变化。在任何 `AsyncSubAgent` 规格上设置 `mode: "fork"`：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const asyncSubagents: AsyncSubAgent[] = [
@@ -577,7 +639,7 @@ const asyncSubagents: AsyncSubAgent[] = [
 
 ### 混合动力
 
-在混合部署中，一些子代理省略`url`（同一代理服务器），其他子代理为远程服务器设置`url`：
+在混合部署中，某些子代理省略 `url`（同一代理服务器），其他子代理为远程服务器设置 `url`：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { AsyncSubAgent } from "deepagents";
@@ -611,7 +673,7 @@ const asyncSubagents: AsyncSubAgent[] = [
 
 ### 调整工人池规模以适应当地发展
 
-使用 `langgraph dev` 在本地运行时，增加工作池以适应并发子代理运行。每个活动运行都会占用一个工作槽。具有 3 个并发子代理任务的主管需要 4 个插槽（1 个主管 + 3 个子代理）。配置不足会导致启动排队。
+当使用 `langgraph dev` 在本地运行时，增加工作池以适应并发子代理运行。每个活动运行都会占用一个工作槽。具有 3 个并发子代理任务的主管需要 4 个插槽（1 个主管 + 3 个子代理）。配置不足会导致启动排队。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langgraph dev --n-jobs-per-worker 10

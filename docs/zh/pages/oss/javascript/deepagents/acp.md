@@ -51,7 +51,7 @@ await startServer({
 npx deepagents-acp
 ```
 
-> [卡][Deep Agents ACP on npm](https://www.npmjs.com/package/deepagents-acp)
+> [卡片][Deep Agents ACP on npm](https://www.npmjs.com/package/deepagents-acp)
 >
 > `deepagents-acp` 包提供 CLI 和编程 API，用于通过 ACP 公开深度代理。
 
@@ -64,7 +64,7 @@ npx deepagents-acp
 
 ### 泽德
 
-通过将深度代理添加到 Zed 设置中，向 [Zed](https://zed.dev/docs/ai/external-agents) 注册深度代理（在 Linux 上为 `~/.config/zed/settings.json`，在 macOS 上为 `~/Library/Application Support/Zed/settings.json`）：
+通过将深度代理添加到 Zed 设置中，向 [Zed](https://zed.dev/docs/ai/external-agents) 注册您的深度代理（Linux 上为 `~/.config/zed/settings.json`，macOS 上为 `~/Library/Application Support/Zed/settings.json`）：
 
 **设置简单（无需代码）：**
 
@@ -154,12 +154,12 @@ CLI 是启动 ACP 服务器的最快方法。它不需要任何代码 - 只需�
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npx deepagents-acp [options]
-```|选项|短|描述 |
+```|选项 |短|描述 |
 | - | - | - |
 | `--name <name>` | `-n` |代理名称（默认：`"deepagents"`）|
 | `--description <desc>` | `-d` |代理说明 |
 | `--model <model>` | `-m` | LLM模型（默认：`"claude-sonnet-4-6"`）|
-| `--workspace <path>` | `-w` |工作区根目录（默认：cwd） |
+| `--workspace <path>` | `-w` |工作区根目录（默认：cwd）|
 | `--skills <paths>` | `-s` |以逗号分隔的技能路径 |
 | `--memory <paths>` | |逗号分隔的 AGENTS.md 路径 |
 | `--debug` | |启用调试日志记录到 stderr |
@@ -386,22 +386,58 @@ const server = new DeepAgentsServer({
 await server.start();
 ```
 
-#### 服务器选项|选项|类型 |默认|描述 |
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { DeepAgentsServer } from "deepagents-acp";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const server = new DeepAgentsServer({
+  agents: [
+    {
+      name: "code-agent",
+      description: "Full-featured coding assistant",
+      model: gatewayModel,
+      skills: ["./skills/"],
+      memory: ["./.deepagents/AGENTS.md"],
+    },
+    {
+      name: "reviewer",
+      description: "Code review specialist",
+      systemPrompt: "You are a code review expert...",
+    },
+  ],
+  serverName: "my-deepagents-acp",
+  serverVersion: "1.0.0",
+  workspaceRoot: process.cwd(),
+  debug: true,
+});
+
+await server.start();
+```
+
+#### 服务器选项|选项 |类型 |默认|描述 |
 | - | - | - | - |
 | `agents` | `DeepAgentConfig \| DeepAgentConfig[]` |必填|代理配置 |
 | `serverName` | `string` | `"deepagents-acp"` | ACP | 的服务器名称
 | `serverVersion` | `string` | `"0.0.1"` |服务器版 |
-| `workspaceRoot` | `string` | `process.cwd()` |工作区根目录 |
+| `workspaceRoot` | `string` | `process.cwd()` |工作区根目录|
 | `debug` | `boolean` | `false` |启用调试日志记录 |
 
 #### 代理配置
 
-|选项|类型 |描述 |
+|选项 |类型 |描述 |
 | - | - | - |
 | `name` | `string` |唯一的代理名称（必填）|
 | `description` | `string` |代理说明 |
 | `model` | `string` | LLM模型（默认：`"anthropic:claude-sonnet-4-6"`）|
-| `tools` | `StructuredTool[]` |自定义LangChain工具|
+| `tools` | `StructuredTool[]` |定制LangChain工具|
 | `systemPrompt` | `string` |自定义系统提示|
 | `middleware` | `AgentMiddleware[]` |自定义中间件附加到 [Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack) |
 | `backend` | `AnyBackendProtocol` |文件系统后端 |

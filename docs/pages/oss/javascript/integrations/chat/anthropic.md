@@ -1149,10 +1149,6 @@ Anthropic supports a context editing feature that will automatically manage the 
 
 See [Anthropic documentation](https://platform.claude.com/docs/en/build-with-claude/context-editing) for details and configuration options.
 
-> [!NOTE]
->
-> **Context management is supported since `@langchain/anthropic@0.3.29`**
-
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatAnthropic } from "@langchain/anthropic";
 

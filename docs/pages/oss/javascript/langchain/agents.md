@@ -60,6 +60,21 @@ import { createAgent } from "langchain";
 var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({ model: gatewayModel, tools });
+```
+
 Building on that, you can configure the basics directly with the `model=`, `tools=`, and `system_prompt=` parameters. For more advanced capabilities, extend the harness with [middleware](#configure-the-harness).
 
 > [!TIP]
@@ -114,6 +129,21 @@ var agent = createAgent({ model: "baseten:zai-org/GLM-5.2", tools });
 import { createAgent } from "langchain";
 
 var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools });
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({ model: gatewayModel, tools });
 ```
 
 ### Tools
@@ -211,6 +241,28 @@ var search = tool(({ query }) => `Results for: ${query}`, {
 var agent = createAgent({ model: "ollama:north-mini-code-1.0", tools: [search] });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Results for: ${query}`, {
+  name: "search",
+  description: "Search for information",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({ model: gatewayModel, tools: [search] });
+```
+
 ### System prompt
 
 Shape how the agent approaches tasks. The system prompt parameter accepts a string or `SystemMessage`. For dynamic prompts at runtime, use [middleware](/oss/javascript/langchain/middleware).
@@ -266,6 +318,24 @@ var agent = createAgent({
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 var agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools,
+  systemPrompt: "You are a helpful assistant. Be concise and accurate.",
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({
+  model: gatewayModel,
   tools,
   systemPrompt: "You are a helpful assistant. Be concise and accurate.",
 });
@@ -364,6 +434,30 @@ const Answer = z.object({ summary: z.string(), confidence: z.number() });
 
 var agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools,
+  responseFormat: Answer,
+});
+const result = await agent.invoke({
+  messages: [{ role: "user", content: "Summarize AI trends" }],
+});
+result.structuredResponse; // { summary: ..., confidence: ... }
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const Answer = z.object({ summary: z.string(), confidence: z.number() });
+
+var agent = createAgent({
+  model: gatewayModel,
   tools,
   responseFormat: Answer,
 });
@@ -536,6 +630,37 @@ const stateMiddleware = createMiddleware({
 
 const agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [],
+  middleware: [stateMiddleware],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, createMiddleware } from "langchain";
+import { StateSchema } from "@langchain/langgraph";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const MyState = new StateSchema({
+  userId: z.string(),
+  callCount: z.number().default(0),
+});
+
+const stateMiddleware = createMiddleware({
+  name: "StateExtension",
+  stateSchema: MyState, // [!code highlight]
+});
+
+const agent = createAgent({
+  model: gatewayModel,
   tools: [],
   middleware: [stateMiddleware],
 });
@@ -739,6 +864,45 @@ import { MemorySaver } from "@langchain/langgraph";
 
 const agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [],
+  checkpointer: new MemorySaver(),
+});
+
+const config = { configurable: { thread_id: uuid7() } };
+
+let result = await agent.invoke(
+  {
+    messages: [
+      { role: "user", content: "What's the weather in San Francisco?" },
+    ],
+  },
+  config,
+);
+
+// A follow-up turn on the same conversation: reuse the same thread_id to keep history
+result = await agent.invoke(
+  { messages: [{ role: "user", content: "What about tomorrow?" }] },
+  config,
+);
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { AIMessage } from "@langchain/core/messages";
+import { uuid7 } from "langsmith";
+import { createAgent } from "langchain";
+import { MemorySaver } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createAgent({
+  model: gatewayModel,
   tools: [],
   checkpointer: new MemorySaver(),
 });
@@ -988,6 +1152,46 @@ const result = await agent.invoke(
 );
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import * as z from "zod";
+import { uuid7 } from "langsmith";
+import { AIMessage } from "@langchain/core/messages";
+import { createAgent } from "langchain";
+import { MemorySaver } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const contextSchema = z.object({
+  user_id: z.string(),
+});
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [],
+  contextSchema,
+  checkpointer: new MemorySaver(),
+});
+
+const result = await agent.invoke(
+  {
+    messages: [
+      { role: "user", content: "What's the weather in San Francisco?" },
+    ],
+  },
+  {
+    configurable: { thread_id: uuid7() },
+    context: { user_id: "user-123" },
+  },
+);
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/9b9caaf6-37d1-4c98-8853-7fec5228c3f3/r)
 >
 > Open a public LangSmith run for this example.
@@ -1147,6 +1351,26 @@ import { createFilesystemMiddleware, StateBackend } from "deepagents";
 
 var agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [search],
+  middleware: [createFilesystemMiddleware({ backend: new StateBackend() })],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+import { createFilesystemMiddleware, StateBackend } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({
+  model: gatewayModel,
   tools: [search],
   middleware: [createFilesystemMiddleware({ backend: new StateBackend() })],
 });
@@ -1323,6 +1547,38 @@ import {
 
 var backend = new StateBackend();
 const model = "ollama:north-mini-code-1.0";
+
+var agent = createAgent({
+  model,
+  tools: [search],
+  middleware: [
+    createFilesystemMiddleware({ backend }),
+    createSummarizationMiddleware({ model, backend }),
+    createSkillsMiddleware({ backend, sources: ["./skills/"] }),
+  ],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+import {
+  StateBackend,
+  createFilesystemMiddleware,
+  createSkillsMiddleware,
+  createSummarizationMiddleware,
+} from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var backend = new StateBackend();
+const model = gatewayModel;
 
 var agent = createAgent({
   model,
@@ -1651,6 +1907,57 @@ var agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, todoListMiddleware, tool } from "langchain";
+import {
+  createFilesystemMiddleware,
+  createSubAgentMiddleware,
+  StateBackend,
+} from "deepagents";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var backend = new StateBackend();
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [
+    createFilesystemMiddleware({ backend }),
+    todoListMiddleware(),
+    createSubAgentMiddleware({
+      defaultModel: "anthropic:claude-sonnet-4-6",
+      defaultTools: [],
+      subagents: [
+        {
+          name: "researcher",
+          description: "Searches and returns a structured summary.",
+          systemPrompt:
+            "Use the search tool to research the question and summarize key points.",
+          tools: [search],
+          model: gatewayModel,
+          middleware: [],
+        },
+      ],
+    }),
+  ],
+});
+```
+
 See [Subagents](/oss/javascript/langchain/multi-agent/subagents).
 
 > [!NOTE]
@@ -1724,6 +2031,24 @@ var agent = createAgent({
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 var agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools,
+  name: "research_assistant",
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var agent = createAgent({
+  model: gatewayModel,
   tools,
   name: "research_assistant",
 });
@@ -1908,6 +2233,40 @@ var agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import {
+  createAgent,
+  modelRetryMiddleware,
+  tool,
+  toolRetryMiddleware,
+} from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [
+    modelRetryMiddleware({ maxRetries: 3 }),
+    toolRetryMiddleware({ maxRetries: 2 }),
+  ],
+});
+```
+
 See [`modelRetryMiddleware`](https://reference.langchain.com/javascript/langchain/index/modelRetryMiddleware), [`toolRetryMiddleware`](https://reference.langchain.com/javascript/langchain/index/toolRetryMiddleware), [Prebuilt middleware](/oss/javascript/langchain/middleware/built-in).
 
 ### Guardrails
@@ -2033,6 +2392,32 @@ var agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, piiMiddleware, tool } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({
+  model: gatewayModel,
+  tools: [search],
+  middleware: [piiMiddleware("email")],
+});
+```
+
 See [`piiMiddleware`](https://reference.langchain.com/javascript/langchain/index/piiMiddleware), [Prebuilt middleware](/oss/javascript/langchain/middleware/built-in).
 
 ### Steering
@@ -2153,6 +2538,32 @@ var search = tool(({ query }) => `Search results for: ${query}`, {
 
 var agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [search],
+  middleware: [humanInTheLoopMiddleware({ interruptOn: { writeFile: true } })],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, humanInTheLoopMiddleware, tool } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+var search = tool(({ query }) => `Search results for: ${query}`, {
+  name: "search",
+  description: "Search for a query and return a short summary.",
+  schema: z.object({ query: z.string() }),
+});
+
+var agent = createAgent({
+  model: gatewayModel,
   tools: [search],
   middleware: [humanInTheLoopMiddleware({ interruptOn: { writeFile: true } })],
 });

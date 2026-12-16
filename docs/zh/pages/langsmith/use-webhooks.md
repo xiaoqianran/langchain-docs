@@ -12,17 +12,17 @@ Webhook 支持从 LangSmith 应用程序到外部服务的事件驱动通信。�
 
 许多 LangSmith 端点接受 `webhook` 参数。如果此参数由可以接受 POST 请求的端点指定，LangSmith 将在运行完成时发送请求。
 
-使用 LangSmith 时，您可能希望使用 Webhooks 在 API 调用完成后接收更新。 Webhook 对于在运行完成处理后触发服务中的操作非常有用。为了实现这一点，您需要公开一个可以接受 `POST` 请求的端点，并将该端点作为 API 请求中的 `webhook` 参数传递。
+使用 LangSmith 时，您可能希望使用 Webhook 在 API 调用完成后接收更新。 Webhook 对于在运行完成处理后触发服务中的操作非常有用。为了实现这一点，您需要公开一个可以接受 `POST` 请求的端点，并将该端点作为 API 请求中的 `webhook` 参数传递。
 
 目前，SDK 不提供对定义 Webhook 端点的内置支持，但您可以使用 API 请求手动指定它们。
 
 ## 支持的端点以下 API 端点接受 `webhook` 参数：
 
-|运营| HTTP 方法 |端点|
+|运营| HTTP 方法 |端点 |
 | - | - | - |
 |创建运行 | `POST` | `/thread/{thread_id}/runs` |
 |创建线程 Cron | `POST` | `/thread/{thread_id}/runs/crons` |
-|流运行| `POST` | `/thread/{thread_id}/runs/stream` |
+|流运行 | `POST` | `/thread/{thread_id}/runs/stream` |
 |等待运行| `POST` | `/thread/{thread_id}/runs/wait` |
 |创建 Cron | `POST` | `/runs/crons` |
 |无状态流运行 | `POST` | `/runs/stream` |
@@ -136,11 +136,11 @@ Webhook 支持从 LangSmith 应用程序到外部服务的事件驱动通信。�
 >     }'
 > ```
 
-## Webhook 负载LangSmith 以[Run](/langsmith/runs) 的格式发送 webhook 通知。请求负载包括运行输入、配置和`kwargs`字段中的其他元数据。除了标准运行字段之外，Webhook 负载还包括 `values`、`webhook_sent_at` 和 `error` 字段。
+## Webhook 负载LangSmith 以[Run](/langsmith/runs) 的格式发送 Webhook 通知。请求负载包括运行输入、配置和`kwargs`字段中的其他元数据。除了标准运行字段之外，Webhook 负载还包括 `values`、`webhook_sent_at` 和 `error` 字段。
 
 完整的 Webhook 负载包含以下字段：
 
-|领域|类型 |描述 |
+|领域 |类型 |描述 |
 | - | - | - |
 | `run_id` | `string`（UUID）|运行的唯一标识符。 |
 | `thread_id` | `string`（UUID）|运行所属线程的标识符。 |
@@ -290,7 +290,7 @@ https://my-server.app/my-webhook-endpoint?token=YOUR_SECRET_TOKEN
 
 可用选项：
 
-|选项|描述 |
+|选项 |描述 |
 | - | - |
 | `allowed_domains` |主机名白名单。支持子域的通配符（例如，`*.mycompany.com`）。 |
 | `require_https` |当 `true` 时拒绝 `http://` URL。 |
@@ -333,6 +333,7 @@ https://my-server.app/my-webhook-endpoint?token=YOUR_SECRET_TOKEN
 您可以使用以下在线服务测试您的 webhook：
 
 * **[Beeceptor](https://beeceptor.com/)** – 快速创建测试端点并检查传入的 Webhook 负载。
+* **[Hookdeck Inspect](https://inspect.hookdeck.com/)** – 创建免费的测试 URL 并检查传入的 Webhook 请求，无需注册。
 * **[Webhook.site](https://webhook.site/)** – 实时查看、调试和记录传入的 Webhook 请求。
 
 这些工具可帮助您验证 LangSmith 是否正确触发 Webhook 并将其发送到您的服务。

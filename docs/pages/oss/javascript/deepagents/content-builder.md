@@ -1413,6 +1413,39 @@ Start with [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overv
 > }
 > ```
 >
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, FilesystemBackend } from "deepagents";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> function createContentWriter() {
+>   const researcherSubagent = {
+>     name: "researcher",
+>     description:
+>       "Research subagent with web search capability. Delegate research tasks here.",
+>     systemPrompt:
+>       "You are a research assistant. Use the web_search tool to find current, accurate information and return well-organized findings.",
+>     tools: [webSearch],
+>   };
+>
+>   return createDeepAgent({
+>     model: gatewayModel,
+>     memory: ["./AGENTS.md"],
+>     skills: ["./skills/"],
+>     tools: [generateCover, generateSocialImage],
+>     subagents: [researcherSubagent],
+>     backend: new FilesystemBackend({ rootDir: EXAMPLE_DIR }),
+>   });
+> }
+> ```
+>
 > **3. Add an entry point**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}

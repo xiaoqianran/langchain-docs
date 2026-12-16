@@ -8,7 +8,9 @@ The BYOC shared responsibility model defines what LangChain manages and what you
 
 > [!TIP]
 >
-> For the multi-tenant SaaS equivalent, see the [LangSmith shared responsibility model](/langsmith/shared-responsibility-model). For the technical structure of the control plane and data plane, see BYOC architecture on [AWS](/langsmith/byoc-architecture-aws), [GCP](/langsmith/byoc-architecture-gcp), or [Azure](/langsmith/byoc-architecture-azure).
+> For the other hosting options, see the [Cloud](/langsmith/shared-responsibility-model) and [self-hosted](/langsmith/self-hosted-shared-responsibility) shared responsibility models.
+>
+> For the technical structure of the control plane and data plane, see BYOC architecture on [AWS](/langsmith/byoc-architecture-aws), [GCP](/langsmith/byoc-architecture-gcp), or [Azure](/langsmith/byoc-architecture-azure).
 
 ## Access model
 
@@ -77,7 +79,8 @@ For the access that scopes LangChain on each cloud, see [Access model](#access-m
 * BYOC architecture on [AWS](/langsmith/byoc-architecture-aws), [GCP](/langsmith/byoc-architecture-gcp), and [Azure](/langsmith/byoc-architecture-azure)
 * BYOC operations on [AWS](/langsmith/byoc-operations-aws) and [Azure](/langsmith/byoc-operations-azure)
 * [BYOC FAQ](/langsmith/byoc-faq)
-* [LangSmith shared responsibility model](/langsmith/shared-responsibility-model)
+* [Cloud shared responsibility model](/langsmith/shared-responsibility-model)
+* [Self-hosted shared responsibility model](/langsmith/self-hosted-shared-responsibility)
 
 ***
 

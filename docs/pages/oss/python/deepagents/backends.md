@@ -178,6 +178,29 @@ agent2 = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import StateBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+# By default we provide a StateBackend
+agent = create_deep_agent(model=gateway_model)
+
+# Under the hood, it looks like
+agent2 = create_deep_agent(
+    model=gateway_model,
+    backend=StateBackend(),
+)
+```
+
 **How it works:**
 
 * Stores files in LangGraph agent state for the current thread via [`StateBackend`](https://reference.langchain.com/python/deepagents/backends/state/StateBackend).
@@ -294,6 +317,25 @@ from deepagents.backends import FilesystemBackend
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    backend=FilesystemBackend(root_dir=".", virtual_mode=True),
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import FilesystemBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     backend=FilesystemBackend(root_dir=".", virtual_mode=True),
 )
 ```
@@ -443,6 +485,25 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import LocalShellBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=LocalShellBackend(root_dir=".", virtual_mode=True, env={"PATH": "/usr/bin:/bin"}),
+)
+```
+
 **How it works:**
 
 * Extends `FilesystemBackend` with the `execute` tool for running shell commands on the host.
@@ -548,6 +609,29 @@ from langgraph.store.memory import InMemoryStore
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    backend=StoreBackend(
+        namespace=lambda rt: (rt.server_info.user.identity,),
+    ),
+    store=InMemoryStore(),  # Good for local dev; omit for LangSmith Agent Server
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import StoreBackend
+from langgraph.store.memory import InMemoryStore
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     backend=StoreBackend(
         namespace=lambda rt: (rt.server_info.user.identity,),
     ),
@@ -715,6 +799,25 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import ContextHubBackend
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=ContextHubBackend("my-agent"),
+)
+```
+
 Construct it with a repo identifier in `owner/name` or `name` format.
 
 > [!NOTE]
@@ -849,6 +952,32 @@ from langgraph.store.memory import InMemoryStore
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    backend=CompositeBackend(
+        default=StateBackend(),
+        routes={
+            "/memories/": StoreBackend(namespace=lambda _rt: ("memories",)),
+        },
+    ),
+    store=InMemoryStore(),  # Store passed to create_deep_agent, not backend
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
+from langgraph.store.memory import InMemoryStore
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     backend=CompositeBackend(
         default=StateBackend(),
         routes={

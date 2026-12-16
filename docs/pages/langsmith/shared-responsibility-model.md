@@ -1,14 +1,16 @@
-<!-- langchain-docs: LangSmith shared responsibility model | https://docs.langchain.com/langsmith/shared-responsibility-model -->
+<!-- langchain-docs: Cloud shared responsibility model | https://docs.langchain.com/langsmith/shared-responsibility-model -->
 
-# LangSmith shared responsibility model
+# Cloud shared responsibility model
 
-Overview of how LangChain and customers share security responsibilities for the LangSmith platform.
+How LangChain and your organization share security responsibilities for LangSmith Cloud, the multi-tenant SaaS deployment.
 
-LangSmith is a multi-tenant SaaS product. Under the shared responsibility model, LangChain secures the platform infrastructure and application, and you secure your usage, data inputs, and the agents you build.
+[LangSmith Cloud](/langsmith/cloud) is a multi-tenant SaaS deployment. Under the shared responsibility model, LangChain secures the platform infrastructure and application, and you secure your usage, data inputs, and the agents you build.
 
-For the Bring Your Own Cloud (BYOC) equivalent, see the [BYOC shared responsibility model](/langsmith/byoc-shared-responsibility).
-
-For LangSmith's certifications and the security controls available to administrators, see the [security overview](/langsmith/security-overview).
+> [!NOTE]
+>
+> For the other hosting options, see the [BYOC](/langsmith/byoc-shared-responsibility) and [self-hosted](/langsmith/self-hosted-shared-responsibility) shared responsibility models.
+>
+> For LangSmith's certifications and the security controls available to administrators, see the [security overview](/langsmith/security-overview).
 
 ## Responsibility matrix
 

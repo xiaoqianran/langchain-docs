@@ -25,7 +25,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/javascript/langchain/models#t
 | [Anthropic](/oss/javascript/integrations/providers/anthropic) | `claude-opus-4-8`、`claude-opus-4-7`、`claude-opus-4-6` |
 |自由重量 | `GLM-5.2`、`Kimi-K2.7 Code`、`MiniMax-M3` |
 
-开放重量模型可通过 [OpenRouter](/oss/javascript/integrations/chat/openrouter) 和 [Ollama](/oss/javascript/integrations/chat/ollama) 等提供商获得。
+开放权重模型可通过 [OpenRouter](/oss/javascript/integrations/chat/openrouter)、[Ollama](/oss/javascript/integrations/chat/ollama) 和 [Vercel AI Gateway](/oss/javascript/integrations/chat/vercel-ai-gateway) 等提供商获得。
 
 ### 模型评估[Deep Agents eval suite](https://github.com/langchain-ai/deepagents/tree/main/libs/evals#readme)测试热门机型：
 
@@ -44,7 +44,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/javascript/langchain/models#t
 | openrouter：minimax/minimax-m2.7 | [80%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | [92%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535)** | [89%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | — | [43%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | [60%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) |
 |开放路由器：z-ai/glm-5.1 | **[89%](https://github.com/langchain-ai/deepagents/actions/runs/25387853856)** | [92%](https://github.com/langchain-ai/deepagents/actions/runs/25234719085) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/25234686782)** | [89%](https://github.com/langchain-ai/deepagents/actions/runs/25387853856) | — | [33%](https://github.com/langchain-ai/deepagents/actions/runs/25225620506) | [80%](https://github.com/langchain-ai/deepagents/actions/runs/25235579950) |
 
-有关更多信息，请参阅[Eval runs](https://github.com/langchain-ai/deepagents/actions/workflows/evals.yml)。
+欲了解更多信息，请参阅[Eval runs](https://github.com/langchain-ai/deepagents/actions/workflows/evals.yml)。
 
 要了解 Deep Agents 与相同型号的其他安全带的比较，请参阅 [Benchmarks](/oss/javascript/deepagents/benchmarks)。
 
@@ -52,7 +52,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/javascript/langchain/models#t
 
 以 `provider:model` 格式将模型字符串传递给 [⟦T22⟧](https://reference.langchain.com/javascript/deepagents/agent/createDeepAgent)，或传递已配置的模型实例以实现完全控制。在底层，模型字符串通过 [⟦T24⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) 解析。
 
-要配置特定于模型的参数，请使用[⟦T25⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)或直接实例化提供程序模型类：
+要配置特定于模型的参数，请使用[⟦T25⟧](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel)或直接实例化提供者模型类：
 
 ```ts initChatModel theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain/chat_models/universal";
@@ -198,13 +198,13 @@ const result = await agent.invoke(
 );
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/9289ce6f-f364-43e0-b70d-4fb2a90bda4b/r)
+> [卡][View example trace](https://smith.langchain.com/public/6378987e-d28a-4897-b2e6-0650504cfe79/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 > [!提示]
 >
-> 有关更多动态模型模式（例如基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/javascript/langchain/models#dynamic-model-selection)。
+> 有关更多动态模型模式（例如，基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/javascript/langchain/models#dynamic-model-selection)。
 
 ## 了解更多
 

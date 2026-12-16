@@ -426,6 +426,54 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import CompiledSubAgent, create_deep_agent
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def internet_search(query: str) -> str:
+    """Run a web search."""
+    return f"search results for {query}"
+
+
+research_instructions = "You are a research coordinator."
+your_model = "openai:gpt-6.1-sol"
+specialized_tools: list = []
+
+# Create a custom agent graph
+custom_graph = create_agent(
+    model=your_model,
+    tools=specialized_tools,
+    system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
+)
+
+# Use it as a custom subagent
+custom_subagent = CompiledSubAgent(
+    name="data-analyzer",
+    description="Specialized agent for complex data analysis tasks",
+    runnable=custom_graph,
+)
+
+subagents = [custom_subagent]
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[internet_search],
+    system_prompt=research_instructions,
+    subagents=subagents,
+)
+```
+
 ## Forked subagents
 
 By default, a subagent runs with `mode: "isolated"`: it sees only the task description you give it and has no memory of the conversation that led up to the delegation. A **forked subagent** (`mode: "fork"`) inherits the parent's conversation history and state instead.
@@ -689,6 +737,30 @@ from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    subagents=[{
+        "name": "reviewer",
+        "description": "Reviews code for security issues, citing lines and severity",
+        "system_prompt": "You are a security-focused code reviewer. Report issues with line numbers and severity.",
+    }],
+    middleware=[CodeInterpreterMiddleware()],
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     subagents=[{
         "name": "reviewer",
         "description": "Reviews code for security issues, citing lines and severity",
@@ -1080,6 +1152,68 @@ from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    system_prompt=(
+        "You are a project coordinator with no research knowledge. "
+        "For every user request, you must call the task() tool with "
+        "subagent_type set to research-agent. Never answer research "
+        "questions yourself."
+    ),
+    subagents=[
+        {
+            "name": "research-agent",
+            "description": (
+                "Delegate research to this subagent. Give one topic at a time."
+            ),
+            "system_prompt": (
+                "You are a great researcher. Return a brief summary."
+            ),
+        },
+    ],
+    name="main-agent",
+)
+
+if __name__ == "__main__":
+    current_agent = None
+    for chunk in agent.stream(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "Research one recent advance in quantum computing.",
+                }
+            ]
+        },
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import (
+    create_deep_agent
+)
+from langchain.messages import AIMessage
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     system_prompt=(
         "You are a project coordinator with no research knowledge. "
         "For every user request, you must call the task() tool with "
@@ -1532,6 +1666,61 @@ result = asyncio.run(main())
 # '{"summary": "...", "confidence": 0.87, "sources": ["https://..."]}'
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+import asyncio
+
+from pydantic import BaseModel, Field
+
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def web_search(query: str) -> str:
+    """Search the web."""
+    return f"web results for {query}"
+
+
+class ResearchFindings(BaseModel):
+    """Structured findings from a research task."""
+
+    summary: str = Field(description="Summary of findings")
+    confidence: float = Field(description="Confidence score from 0 to 1")
+    sources: list[str] = Field(description="List of source URLs")
+
+
+research_subagent = {
+    "name": "researcher",
+    "description": "Researches topics and returns structured findings",
+    "system_prompt": "Research the given topic thoroughly. Return your findings.",
+    "tools": [web_search],
+    "response_format": ResearchFindings,
+}
+
+agent = create_deep_agent(
+    model=gateway_model,
+    subagents=[research_subagent],
+)
+
+async def main():
+    result = await agent.ainvoke(
+        {"messages": [{"role": "user", "content": "Research recent advances in quantum computing"}]}
+    )
+    return result
+
+result = asyncio.run(main())
+
+# The parent's ToolMessage contains JSON-serialized structured data:
+# '{"summary": "...", "confidence": 0.87, "sources": ["https://..."]}'
+```
+
 Without `response_format`, the parent receives the subagent's last message text as-is. With it, the parent always gets valid JSON matching the schema, which is useful when the parent needs to process the result programmatically or pass it to downstream tools.
 
 For full details on schema types and strategies (tool calling vs. provider-native), see [Structured output](/oss/python/langchain/structured-output).
@@ -1729,6 +1918,40 @@ def internet_search(query: str) -> str:
 # Main agent uses Gemini; general-purpose subagent uses GPT
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[internet_search],
+    subagents=[
+        {
+            "name": "general-purpose",
+            "description": "General-purpose agent for research and multi-step tasks",
+            "system_prompt": "You are a general-purpose assistant.",
+            "tools": [internet_search],
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
+        },
+    ],
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def internet_search(query: str) -> str:
+    """Run a web search."""
+    return f"search results for {query}"
+
+
+# Main agent uses Gemini; general-purpose subagent uses GPT
+agent = create_deep_agent(
+    model=gateway_model,
     tools=[internet_search],
     subagents=[
         {
@@ -2104,6 +2327,46 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+subagents = [
+    {
+        "name": "data-collector",
+        "description": "Gathers raw data from various sources",
+        "system_prompt": "Collect comprehensive data on the topic",
+        "tools": [web_search_tool, api_call, database_query],
+    },
+    {
+        "name": "data-analyzer",
+        "description": "Analyzes collected data for insights",
+        "system_prompt": "Analyze data and extract key insights",
+        "tools": [statistical_analysis],
+    },
+    {
+        "name": "report-writer",
+        "description": "Writes polished reports from analysis",
+        "system_prompt": "Create professional reports from insights",
+        "tools": [format_document],
+    },
+]
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt="You coordinate data analysis and reporting. Use subagents for specialized tasks.",
+    subagents=subagents,
+)
+```
+
 **Workflow:**
 
 1. Main agent creates high-level plan
@@ -2396,6 +2659,56 @@ research_subagent = {
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    subagents=[research_subagent],
+    context_schema=Context,
+)
+
+# Context flows to the researcher subagent and its tools automatically
+result = agent.invoke(
+    {"messages": [HumanMessage("Look up my recent activity")]},
+    context=Context(user_id="user-123", session_id="abc"),
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from dataclasses import dataclass
+
+from deepagents import create_deep_agent
+from langchain.messages import HumanMessage
+from langchain.tools import ToolRuntime, tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@dataclass
+class Context:
+    user_id: str
+    session_id: str
+
+
+@tool
+def get_user_data(query: str, runtime: ToolRuntime[Context]) -> str:
+    """Fetch data for the current user."""
+    user_id = runtime.context.user_id
+    return f"Data for user {user_id}: {query}"
+
+
+research_subagent = {
+    "name": "researcher",
+    "description": "Conducts research for the current user",
+    "system_prompt": "You are a research assistant.",
+    "tools": [get_user_data],
+}
+
+agent = create_deep_agent(
+    model=gateway_model,
     subagents=[research_subagent],
     context_schema=Context,
 )
@@ -2740,6 +3053,62 @@ result = agent.invoke(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from dataclasses import dataclass
+
+from deepagents import create_deep_agent
+from langchain.messages import HumanMessage
+from langchain.tools import ToolRuntime, tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@dataclass
+class Context:
+    user_id: str
+    researcher_max_depth: int | None = None
+    fact_checker_strict_mode: bool | None = None
+
+
+@tool
+def verify_claim(claim: str, runtime: ToolRuntime[Context]) -> str:
+    """Verify a factual claim."""
+    strict_mode = runtime.context.fact_checker_strict_mode or False
+    if strict_mode:
+        return strict_verification(claim)
+    return basic_verification(claim)
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    subagents=[
+        {
+            "name": "fact-checker",
+            "description": "Verifies factual claims",
+            "system_prompt": "You verify claims carefully.",
+            "tools": [verify_claim],
+        },
+    ],
+    context_schema=Context,
+)
+
+result = agent.invoke(
+    {"messages": [HumanMessage("Research this and verify the claims")]},
+    context=Context(
+        user_id="user-123",
+        researcher_max_depth=3,
+        fact_checker_strict_mode=True,
+    ),
+)
+```
+
 ### Identifying which subagent called a tool
 
 When the same tool is shared between the parent and multiple subagents, you can use the `lc_agent_name` metadata (the same value used in [streaming](#streaming)) to determine which agent initiated the call:
@@ -2935,6 +3304,34 @@ def flexible_search(query: str, runtime: ToolRuntime[Context]) -> str:
 
    agent = create_deep_agent(
        model="ollama:north-mini-code-1.0",
+       system_prompt="""...your instructions...
+
+       IMPORTANT: For complex tasks, delegate to your subagents using the task() tool.
+       This keeps your context clean and improves results.""",
+       subagents=[
+           {
+               "name": "research-agent",
+               "description": "Conducts research",
+               "system_prompt": "You are a researcher.",
+           },
+       ],
+   )
+   ```
+
+   ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   import os
+
+   from langchain_openai import ChatOpenAI
+   from deepagents import create_deep_agent
+
+   gateway_model = ChatOpenAI(
+       model="anthropic/claude-sonnet-5",
+       base_url="https://ai-gateway.vercel.sh/v1",
+       api_key=os.environ["AI_GATEWAY_API_KEY"],
+   )
+
+   agent = create_deep_agent(
+       model=gateway_model,
        system_prompt="""...your instructions...
 
        IMPORTANT: For complex tasks, delegate to your subagents using the task() tool.

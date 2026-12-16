@@ -7,7 +7,7 @@
 将 Deep Agents 连接到自定义函数、API、数据库和任何 MCP 服务器
 
 Deep Agents可以调用您定义的任何工具、任何[LangChain tool](/oss/javascript/langchain/tools)以及任何[MCP server](#mcp-tools)中的工具。
-通过 `tools=` 参数将它们与 [built-in harness tools](/oss/javascript/deepagents/overview#execution-environment) 一起传递给 `create_deep_agent` 以进行文件管理和子代理生成。
+通过 `tools=` 参数将它们传递给 `create_deep_agent` 以及 [built-in harness tools](/oss/javascript/deepagents/overview#execution-environment) 以进行文件管理和子代理生成。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -75,6 +75,25 @@ import { createDeepAgent } from "deepagents";
 
 const agent = await createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [search, fetchUrl, runQuery],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
   tools: [search, fetchUrl, runQuery],
 });
 ```
@@ -413,6 +432,62 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import { TavilySearch } from "@langchain/tavily";
+import { createDeepAgent } from "deepagents";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const internetSearch = tool(
+  async ({
+    query,
+    maxResults = 5,
+    topic = "general",
+    includeRawContent = false,
+  }: {
+    query: string;
+    maxResults?: number;
+    topic?: "general" | "news" | "finance";
+    includeRawContent?: boolean;
+  }) => {
+    const tavilySearch = new TavilySearch({
+      maxResults,
+      tavilyApiKey: process.env.TAVILY_API_KEY,
+      includeRawContent,
+      topic,
+    });
+    return await tavilySearch._call({ query });
+  },
+  {
+    name: "internet_search",
+    description: "Run a web search",
+    schema: z.object({
+      query: z.string().describe("The search query"),
+      maxResults: z.number().optional().default(5),
+      topic: z
+        .enum(["general", "news", "finance"])
+        .optional()
+        .default("general"),
+      includeRawContent: z.boolean().optional().default(false),
+    }),
+  },
+);
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  tools: [internetSearch],
+});
+```
+
 有关定义和使用 LangChain 工具（工具字典、`StructuredTool`、返回类型、错误处理等）的完整详细信息，请参阅[Tools](/oss/javascript/langchain/tools)。
 
 ## MCP 工具
@@ -421,7 +496,7 @@ const agent = createDeepAgent({
 >
 > Deep Agents 完全支持[Model Context Protocol (MCP)](/oss/javascript/langchain/mcp)，用于将代理连接到外部服务的开放标准。从任何 MCP 服务器加载工具并将其直接传递到`create_deep_agent`。MCP 是一种开放协议，允许代理通过标准接口连接到不断增长的服务器生态系统（数据库、API、文件系统、浏览器等）。您无需为每个服务编写自定义集成代码，而是将 Deep Agents 指向 MCP 服务器，它会获取服务器公开的所有工具。
 
-安装 `@langchain/mcp-adapters` 连接 MCP 服务器：
+安装`@langchain/mcp-adapters`以连接到MCP服务器：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 npm install @langchain/mcp-adapters
@@ -595,6 +670,39 @@ const result = await agent.invoke({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const { MultiServerMCPClient } = await import("@langchain/mcp-adapters");
+
+const client = new MultiServerMCPClient({
+  my_server: {
+    transport: "http",
+    url: "http://localhost:8000/mcp",
+  },
+});
+
+const tools = await client.getTools();
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  tools,
+});
+
+const result = await agent.invoke({
+  messages: [{ role: "user", content: "Use the MCP server to help me." }],
+});
+```
+
 有关详细的配置选项（包括 stdio 服务器、OAuth 身份验证、工具过滤和有状态会话），请参阅完整的 [MCP guide](/oss/javascript/langchain/mcp)。
 
 ## 内置线束工具
@@ -612,7 +720,7 @@ const result = await agent.invoke({
 | `execute` |运行 shell 命令（仅限沙箱后端）。 |
 | `task` |生成一个子代理来处理委托的任务。 |
 
-要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T38⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。有关每个内置工具功能的完整详细信息，请参阅[Harness overview](/oss/javascript/deepagents/overview#execution-environment)。
+要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T41⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。有关每个内置工具功能的完整详细信息，请参阅[Harness overview](/oss/javascript/deepagents/overview#execution-environment)。
 
 ## 多模式工具输出
 

@@ -10,7 +10,7 @@
 
 > [卡片][Anthropic](/oss/javascript/integrations/providers/anthropic)
 >
-> 与 Anthropic 的 Claude 模型集成以进行高级推理和对话。
+> 与 Anthropic 的 Claude 模型集成，进行高级推理和对话。
 
 > [卡][AWS](/oss/javascript/integrations/providers/aws)
 >
@@ -30,7 +30,7 @@
 
 ## LangGraph 集成
 
-将 LangGraph 代理连接到前端和可观察平台。
+将LangGraph代理连接到前端和可观察平台。
 
 > [卡][AG-UI Protocol](https://docs.ag-ui.com/)
 >
@@ -56,7 +56,7 @@
 
 > [卡][airub](https://airub.ru/docs/clients/langchain)
 >
-> OpenAI 兼容 API (`https://api.airub.ru/v1`)，一键适用于 GPT、Claude、Gemini 和 Grok 型号，可从俄罗斯通过 `ChatOpenAI` 获得。
+> OpenAI 兼容 API (`https://api.airub.ru/v1`)，一键适用于 GPT、Claude、Gemini 和 Grok 型号，可通过 `ChatOpenAI` 从俄罗斯购买。
 
 > [卡][Anthropic](/oss/javascript/integrations/chat/anthropic)
 >
@@ -156,7 +156,7 @@
 
 > [卡][OpenRouter](/oss/javascript/integrations/chat/openrouter)
 >
-> 通过 OpenRouter 的统一 API 访问多个提供商的模型。
+> 通过 OpenRouter 的统一 API 访问来自多个提供商的模型。
 
 > [卡][OpenAI](/oss/javascript/integrations/chat/openai)
 >
@@ -164,13 +164,17 @@
 
 > [卡][RecallToolkit](https://recallmem.dev/guides/langchain)
 >
-> 供代理搜索调用内存、询问有关用户的问题并保存事实的工具。
+> 代理用于搜索回忆、询问有关用户的问题并保存事实的工具。
 
 > [卡][SCX](https://scx.ai/)
 >
 > 开放式聊天和多模式模型，通过 SCX 的 OpenAI 兼容 API 输入图像和视频。> [卡][Tuning Engines](https://www.tuningengines.com/)
 >
 > 受控OpenAI兼容端点，用于模型访问、策略检查和使用情况统计。
+
+> [卡][Vercel AI Gateway](/oss/javascript/integrations/providers/vercel-ai-gateway)
+>
+> 通过 Vercel AI Gateway 访问来自多个提供商的模型。
 
 > [卡][xAI](/oss/javascript/integrations/chat/xai)
 >
@@ -226,15 +230,15 @@
 
 > [卡][Baidu Qianfan](/oss/javascript/integrations/embeddings/baidu_qianfan)
 >
-> 百度针对中文内容的文本嵌入模型。
-
-> [卡][Amazon Bedrock](/oss/javascript/integrations/embeddings/bedrock)
+> 百度针对中文内容的文本嵌入模型。> [卡][Amazon Bedrock](/oss/javascript/integrations/embeddings/bedrock)
 >
 > 通过 Amazon Bedrock 嵌入基础模型。
 
 > [卡][Cloudflare AI](/oss/javascript/integrations/embeddings/cloudflare_ai)
 >
-> Cloudflare 边缘 AI 平台上的文本嵌入。> [卡][Cohere](/oss/javascript/integrations/embeddings/cohere)
+> Cloudflare 边缘 AI 平台上的文本嵌入。
+
+> [卡][Cohere](/oss/javascript/integrations/embeddings/cohere)
 >
 > Cohere 的多语言嵌入模型。
 
@@ -288,13 +292,13 @@
 
 > [卡][SCX](https://scx.ai/)
 >
-> 基于 SCX 的 OpenAI 兼容 API 的 4096 维 E5-Mistral 嵌入。
-
-## 向量存储
+> 基于 SCX 的 OpenAI 兼容 API 的 4096 维 E5-Mistral 嵌入。## 向量存储
 
 > [卡][Azure DocumentDB](/oss/javascript/integrations/vectorstores/azure_documentdb)
 >
-> Azure DocumentDB（以前称为 Azure Cosmos DB for MongoDB vCore）中的矢量搜索。> [卡][Azure Cosmos DB NoSQL](/oss/javascript/integrations/vectorstores/azure_cosmosdb_nosql)
+> Azure DocumentDB（以前称为 Azure Cosmos DB for MongoDB vCore）中的矢量搜索。
+
+> [卡][Azure Cosmos DB NoSQL](/oss/javascript/integrations/vectorstores/azure_cosmosdb_nosql)
 >
 > Azure Cosmos DB NoSQL API 中的矢量存储。
 
@@ -344,15 +348,15 @@
 
 > [卡][SAP HANA Cloud Vector Engine](/oss/javascript/integrations/vectorstores/sap_hanavector)
 >
-> 矢量存储完全集成到 SAP HANA Cloud 数据库中。
-
-> [卡][Weaviate](/oss/javascript/integrations/vectorstores/weaviate)
+> 矢量存储完全集成到 SAP HANA Cloud 数据库中。> [卡][Weaviate](/oss/javascript/integrations/vectorstores/weaviate)
 >
 > 具有 GraphQL API 的开源矢量数据库。
 
 ## 文档加载器
 
-### 文件加载器> [卡][JSON](/oss/javascript/integrations/document_loaders/file_loaders/json)
+### 文件加载器
+
+> [卡][JSON](/oss/javascript/integrations/document_loaders/file_loaders/json)
 >
 > 通过灵活的结构处理加载和解析 JSON 文件。
 
@@ -368,7 +372,7 @@
 >
 > 加载 Oracle AI Vector Search 表和兼容文件。
 
-> [卡][Text](/oss/javascript/integrations/document_loaders/file_loaders/text)
+> [卡片][Text](/oss/javascript/integrations/document_loaders/file_loaders/text)
 >
 > 通过编码检测加载纯文本文件。
 
@@ -382,7 +386,7 @@
 >
 > 从 LangSmith 加载运行和数据集。
 
-> [卡片][Leap0](https://leap0.dev/docs)
+> [卡][Leap0](https://leap0.dev/docs)
 >
 > 用于具有快速冷启动功能的 AI 代理的云沙箱。
 
@@ -408,17 +412,17 @@
 
 > [卡][Cohere Rerank](/oss/javascript/integrations/document_compressors/cohere_rerank)
 >
-> 使用 Cohere 的重新排序模型对文档进行重新排序。
-
-> [卡][MixedBread AI](/oss/javascript/integrations/document_compressors/mixedbread_ai)
+> 使用 Cohere 的重新排序模型对文档进行重新排序。> [卡][MixedBread AI](/oss/javascript/integrations/document_compressors/mixedbread_ai)
 >
 > 使用 MixedBread AI 重新排序和压缩文档。
 
-＃＃ 工具> [卡][AgentForge](https://github.com/acarchidi/agentforge-tools#langchain-js)
+## 工具
+
+> [卡] [AgentForge](https://github.com/acarchidi/agentforge-tools#langchain-js)
 >
 > 面向代理的 DeFi 安全工具：交易模拟、签名网络钓鱼检查、制裁筛查和代币地毯检查，每次调用费用超过 402 倍。
 
-> [卡] [AgentReader](https://github.com/grokbot1233/agentreader/tree/master/packages/agentreader-langchain)
+> [卡][AgentReader](https://github.com/grokbot1233/agentreader/tree/master/packages/agentreader-langchain)
 >
 > AgentReader 为英国/欧盟公司尽职调查、制裁筛查和 x402 上的注册数据提供按次付费的 LangChain.js 工具。
 
@@ -446,7 +450,7 @@
 
 > [卡][Arcmira](https://github.com/arcmira/integrations/tree/master/packages/langchain)
 >
-> 使用 Arcmira 的 LangChain 工具搜索索引的 YouTube 转录本以获取带时间戳的引述并解析人员、公司和频道。
+> 使用 Arcmira 的 LangChain 工具搜索已索引的 YouTube 转录本以获取带时间戳的引用并解析人员、公司和频道。
 
 > [卡][Atomic Mail](https://docs.atomicmail.ai/langchain)
 >
@@ -458,7 +462,7 @@
 
 > [卡][Channel3Toolkit](https://channel3.ai/docs/langchain)
 >
-> 在数千家零售商中搜索产品，包括每个零售商的报价和实时价格。
+> 在数千家零售商中搜索产品，以及每个零售商的报价和实时价格。
 
 > [卡][check402Tool](https://github.com/agent402-dev/agent402-toolkit/tree/main/packages/langchain-tools#readme)
 >
@@ -472,7 +476,7 @@
 >
 > ClawFetch 为代理提供 Web 智能工具，包括获取、JavaScript 渲染、提取、文档解析和公司研究。> [卡][Continuity tools](https://github.com/zerohourzulu/continuity/blob/main/packages/remote-tools/README.md#langchain-tools)
 >
-> LangChain 具有应用程序定义的权限、稳定的操作身份和仅状态恢复的合作服务工具。
+> LangChain 工具，具有应用程序定义的权限、稳定的操作身份以及针对协作服务的仅状态恢复。
 
 > [卡][Corsair](https://docs.corsair.dev/mcp-adapters/langchain)
 >
@@ -574,7 +578,7 @@
 >
 > 适用于代理的 MIND 长期记忆和知识图：用于存储、搜索和加载上下文以及管理待办事项的工具以及检索器。> [卡][OceanAltPayeeCheckTool](https://oceanalt.com/en/developers/langchain)
 >
-> 代理预付款检查：允许、审查或拒绝收款人地址或付款 URL，以及失败关闭的付款工具防护。
+> 代理商的预付款检查：允许、审查或拒绝收款人地址或付款 URL，以及失败关闭的付款工具防护。
 
 > [卡][OpenAPI](/oss/javascript/integrations/tools/openapi)
 >
@@ -612,7 +616,7 @@
 
 > [卡][Protogrid](https://docs.protogrid.dev/sdk/langchain-js/)
 >
-> Protogrid 从其注册表中的 MCP 服务器加载LangChain 工具，以通过您的规则。
+> Protogrid 从其注册表中的 MCP 服务器加载LangChain 工具，这些工具可以通过您的规则。
 
 > [卡][Pushary](https://pushary.com/docs/agents/build/langgraph?utm_source=langchain\&utm_medium=integration-directory\&utm_campaign=pushary-langgraph-js)
 >
@@ -624,7 +628,7 @@
 
 > [卡][SerpbitCustomSearch](https://serpbit.com/custom-search-api-alternative/#frameworks)
 >
-> 谷歌搜索 API。该工具保留 LangChain.js GoogleCustomSearch 的名称、输入和输出，因此代理可以通过更改导入来进行切换。
+> 谷歌搜索API。该工具保留 LangChain.js GoogleCustomSearch 的名称、输入和输出，因此代理可以通过更改导入来进行切换。
 
 > [卡][Serpex](https://serpex.dev/docs)
 >
@@ -754,21 +758,29 @@
 >
 > 时间感知文档检索和排名。
 
+> [卡][WikiVectorsRetriever](https://wikivectors.com/docs/frameworks#langchain-js)
+>
+> 当前英文维基百科的检索器：返回带有页面链接和修订的匹配段落，每次编辑后一小时内更新。
+
 ## 商店
 
-> [卡][AlBuddyMemoryStore](https://github.com/flytomoon/al-buddy-memory/blob/main/docs/integrations/langchain.md)
+> [卡片][AlBuddyMemoryStore](https://github.com/flytomoon/al-buddy-memory/blob/main/docs/integrations/langchain.md)
 >
 > LangGraph 本地 SQLite 上的 BaseStore：记录作者、版本而不是覆盖，并保留信念历史。
 
-> [卡][File System](/oss/javascript/integrations/stores/file_system)
+> [卡片][File System](/oss/javascript/integrations/stores/file_system)
 >
-> 用于开发的本地文件系统存储。
+> 用于开发的本地文件系统存储。> [卡片][In-Memory](/oss/javascript/integrations/stores/in_memory)
+>
+> 临时数据的快速内存存储。
 
-> [卡片][In-Memory](/oss/javascript/integrations/stores/in_memory)
->
-> 临时数据的快速内存存储。> [卡片][LoomStore](https://github.com/ClickHouse/loom/blob/v1.4.1/docs/features/integrations/frameworks.md#langgraphjs)
+> [卡片][LoomStore](https://github.com/ClickHouse/loom/blob/v1.4.1/docs/features/integrations/frameworks.md#langgraphjs)
 >
 > LangGraph.js BaseStore 由自托管 Loom 服务器支持；使用 Python LoomStore 键布局，因此双方都可以读取对方的项目。
+
+> [卡片][MirabaseStore](https://github.com/mirabase/mirabase/blob/main/docs/integrations/langgraph.md)
+>
+> Mirabase 提供了一个 LangGraph BaseStore，它将项目存储为版本化 JSON 文件，并按含义搜索它们，而无需本地嵌入器。
 
 ## 沙箱
 
@@ -776,9 +788,13 @@
 >
 > CreateOS Sandbox 在 Firecracker 微虚拟机中运行代理代码，具有暂停/恢复和专用网络功能。
 
+> [卡片][TuistSandbox](https://tuist.dev/en/docs/guides/features/sandboxes/deepagents?utm_source=langchain\&utm_medium=referral\&utm_campaign=sandbox-integrations)
+>
+> Deep Agents 沙箱后端，在 Linux 或使用 Xcode 和 iOS 模拟器的 macOS 上的 Tuist 沙箱中运行代理的命令和文件。
+
 ## LLM 缓存
 
-> [卡片][Azure Cosmos DB NoSQL](/oss/javascript/integrations/llm_caching/azure_cosmosdb_nosql)
+> [卡][Azure Cosmos DB NoSQL](/oss/javascript/integrations/llm_caching/azure_cosmosdb_nosql)
 >
 > 在 Azure Cosmos DB 中缓存 LLM 响应。
 
@@ -788,21 +804,21 @@
 
 ## 中间件
 
-> [卡片][BRYDGE](https://github.com/contactkontey-dotcom/langchain-brydge#readme)
+> [卡][BRYDGE](https://github.com/contactkontey-dotcom/langchain-brydge#readme)
 >
 > 监督代理工具与 BRYDGE 的调用，并检查目标系统自己的记录，以报告每个操作是否在允许的情况下发生。
 
-> [卡片][guardChatOpenAI](https://github.com/canblmz1/prefix-safe-json#langchainjs--langgraphjs)
+> [卡][guardChatOpenAI](https://github.com/canblmz1/prefix-safe-json#langchainjs--langgraphjs)
 >
-> 当流未确认完成时，在 ToolNode 运行它们之前拒绝LangGraph.js 代理中的流式 ChatOpenAI 工具调用。
-
-> [卡][Nace](https://github.com/nace-ai/langchain-nace-js#readme)
+> 当流未确认完成时，在 ToolNode 运行它们之前拒绝LangGraph.js 代理中的流式 ChatOpenAI 工具调用。> [卡][Nace](https://github.com/nace-ai/langchain-nace-js#readme)
 >
 > Nace 的 Drex 决策模型：通过文本和图像输入带有校准概率的答案，用于路由、模型选择和工具调用门控。
 
-> [卡片][newmean-pii](https://github.com/newmean-ai/pii/blob/main/js/README.md#langchainjs)
+> [卡][newmean-pii](https://github.com/newmean-ai/pii/blob/main/js/README.md#langchainjs)
 >
-> 针对代理消息的设备上 PII 屏蔽：WebAssembly 中的小型多语言模型（54 种语言）屏蔽每个模型调用接收的内容。> [卡][OnchainCheckRecipientScreen](https://github.com/lx1112/token-safety-check#use-it-in-langchain-js)
+> 针对代理消息的设备上 PII 屏蔽：WebAssembly 中的小型多语言模型（54 种语言）屏蔽每个模型调用接收的内容。
+
+> [卡] [OnchainCheckRecipientScreen](https://github.com/lx1112/token-safety-check#use-it-in-langchain-js)
 >
 > createAgent 中间件，可在汇款工具调用（OFAC、drainers）运行前筛选接收者，以及代币安全工具。
 
@@ -818,7 +834,7 @@
 >
 > 代理中间件，根据 Pydantic 或 JSON 模式验证工具和 HTTP 响应，并在违规时提出警告。
 
-> [卡] [Sanity Context](https://www.npmjs.com/package/@sanity/context-langchain)
+> [卡][Sanity Context](https://www.npmjs.com/package/@sanity/context-langchain)
 >
 > Sanity Context 的代理中间件：引用根据您的内容或实时 Sanity 数据集构建的知识库中的事实。
 
@@ -826,9 +842,7 @@
 
 > [卡][OpenInference](https://arize.com/docs/ax/integrations/python-agent-frameworks/langchain/langchain-tracing)
 >
-> OpenTelemetry 工具使用 OpenInference 语义约定记录 LangChain 和 LangGraph 操作。
-
-> [卡][Respan](https://www.respan.ai/docs)
+> OpenTelemetry 工具使用 OpenInference 语义约定记录 LangChain 和 LangGraph 操作。> [卡][Respan](https://www.respan.ai/docs)
 >
 > 跟踪 LangChain.js、LangGraph.js 和 Langflow 风格的回调在 Respan 中运行。
 

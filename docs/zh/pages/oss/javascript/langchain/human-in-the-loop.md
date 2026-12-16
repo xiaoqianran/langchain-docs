@@ -9,7 +9,7 @@
 
 它通过根据可配置策略检查每个工具调用来实现此目的。如果需要干预，中间件会发出 [interrupt](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt) 来停止执行。图状态使用LangGraph的[persistence layer](/oss/javascript/langgraph/persistence)保存，因此执行可以安全地暂停并稍后恢复。
 
-然后，人类的决定决定接下来会发生什么：该操作可以按原样批准 (`approve`)、在运行前修改 (`edit`)、拒绝反馈 (`reject`) 或直接响应 (`respond`)“询问用户”风格的工具。
+然后，人类的决定决定接下来会发生什么：该操作可以按原样批准（`approve`），在运行前修改（`edit`），拒绝反馈（`reject`），或者直接响应（`respond`）“询问用户”风格的工具。
 
 ## 中断决策类型
 
@@ -79,9 +79,9 @@ const agent = createAgent({
 >
 > 您必须配置一个检查指针以跨中断保持图形状态。
 >
-> 在生产中，使用持久检查指针，例如 [⟦T57⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-postgres/index/PostgresSaver) 或 [⟦T58⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-mongodb/MongoDBSaver)。对于测试或原型设计，请使用[⟦T59⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint/index/MemorySaver)。
+> 在生产中，使用持久检查指针，例如 [⟦T58⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-postgres/index/PostgresSaver) 或 [⟦T59⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint-mongodb/MongoDBSaver)。对于测试或原型设计，请使用[⟦T60⟧](https://reference.langchain.com/javascript/langchain-langgraph-checkpoint/index/MemorySaver)。
 >
-> 调用代理时，传递包含 **线程 ID** 的 `config` 将执行与会话线程关联起来。
+> 调用代理时，传递包含 **线程 ID** 的 `config`，以将执行与会话线程关联起来。
 > 详情请参阅[LangGraph interrupts documentation](/oss/javascript/langgraph/interrupts)。
 
 > [手风琴] 配置选项
@@ -96,7 +96,7 @@ const agent = createAgent({
 >
 > **中断模式** `string`（默认：批量）
 >
-> 代理如何暂停以进行审查。 `"batched"` 每个模型回合都会引发一个中断，并以有序列表进行响应。 `"per_call"` 每个门控调用产生一个中断，由中断 ID 应答。 `"per_call"` 需要`langchain>=1.5.18`。参见[Set the interrupt mode](#set-the-interrupt-mode)。
+> 代理如何暂停以进行审查。 `"batched"` 每个模型回合都会引发一个中断，并以有序列表进行响应。 `"per_call"` 每个门控调用引发一个中断，由中断 ID 应答。 `"per_call"` 需要 `langchain>=1.5.18`。参见[Set the interrupt mode](#set-the-interrupt-mode)。
 >
 > **编辑通知** `string | null`
 >> 在每次调用模式下，在调用结果之前添加文本，审阅者将其替换为 `edit` 决策，以便模型知道调用已更改。默认为人工审阅者替换了呼叫的注释。通过 `null` 不添加任何内容。
@@ -117,7 +117,7 @@ const agent = createAgent({
 
 ## 条件中断
 
-默认情况下，`interruptOn` 中列出的每个工具调用都会暂停以供审核。要仅暂停某些调用，请将 `when` 谓词添加到工具的 `InterruptOnConfig`。该谓词接收 `ToolCallRequest` 并返回 `true` 以中断或返回 `false` 以自动批准，因此您可以控制工具的参数。
+默认情况下，`interruptOn` 中列出的每个工具调用都会暂停以供审核。要仅暂停某些调用，请将 `when` 谓词添加到工具的 `InterruptOnConfig`。该谓词接收 `ToolCallRequest` 并返回 `true` 进行中断或 `false` 进行自动批准，因此您可以控制工具的参数。
 
 > [!注意]
 >
@@ -158,7 +158,7 @@ const agent = createAgent({
   ],
   checkpointer: new MemorySaver(),
 });
-```当 `when` 谓词返回 `false` 时，调用将不间断地运行。当它返回 `true` 时，或者当您省略 `when` 时，呼叫将照常暂停。评估为 `false` 的调用永远不会暂停，因此审阅者只能看到需要做出决定的操作。
+```当 `when` 谓词返回 `false` 时，调用将不间断地运行。当它返回 `true` 时，或者当您省略 `when` 时，呼叫将照常暂停。计算结果为 `false` 的调用永远不会暂停，因此审阅者只能看到需要做出决定的操作。
 
 当代理恢复时，谓词再次运行，因此它必须为同一调用返回相同的结果。如果它在简历中返回`false`，则该工具将运行并且审阅者的答案将被忽略，即使是`reject`。在批处理模式下，如果仅部分调用的结果发生变化，中间件会抛出错误。
 
@@ -166,7 +166,7 @@ const agent = createAgent({
 
 中间件以两种模式之一暂停，使用 `interruptMode` 设置：
 
-* **`"per_call"`**：每个需要审查的工具调用在启动时都会引发自己的中断。每个中断都携带它接受的答案的[⟦T101⟧](/oss/javascript/langgraph/interrupts#define-an-interrupt-response-schema)。您可以通过一个决定来回答它，并以中断 ID 为关键。
+* **`"per_call"`**：每个需要审查的工具调用在启动时都会引发自己的中断。每个中断都携带它接受的答案的[⟦T102⟧](/oss/javascript/langgraph/interrupts#define-an-interrupt-response-schema)。您可以通过一个决定来回答它，并以中断 ID 为关键。
 * **`"batched"`**（默认）：每个模型回合一个中断会列出每个需要审核的调用。您以相同顺序列出一系列决定来回答。
 
 对新代理使用每次呼叫模式。 LangChain 计划在下一个主要版本中将其设为默认值。有关并排比较和每次调用模式解决的问题，请参阅[human-in-the-loop overview](/oss/javascript/concepts/human-in-the-loop)。
@@ -478,6 +478,58 @@ let agent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { MemorySaver } from "@langchain/langgraph";
+import { createAgent, humanInTheLoopMiddleware, tool } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const writeFile = tool(
+  ({ path, content }) => `Wrote ${content.length} characters to ${path}`,
+  {
+    name: "write_file",
+    description: "Write content to a file.",
+    schema: z.object({ path: z.string(), content: z.string() }),
+  },
+);
+
+const executeSql = tool(() => "Deleted 42 rows", {
+  name: "execute_sql",
+  description: "Run a SQL query.",
+  schema: z.object({ query: z.string() }),
+});
+
+const readData = tool(({ table }) => `3 rows from ${table}`, {
+  name: "read_data",
+  description: "Read rows from a table.",
+  schema: z.object({ table: z.string() }),
+});
+
+let agent = createAgent({
+  model: gatewayModel,
+  tools: [writeFile, executeSql, readData],
+  middleware: [
+    humanInTheLoopMiddleware({
+      interruptOn: {
+        write_file: true,
+        execute_sql: { allowedDecisions: ["approve", "reject"] },
+        read_data: false,
+      },
+      interruptMode: "per_call", // [!code highlight]
+    }),
+  ],
+  checkpointer: new MemorySaver(),
+});
+```
+
 ### 读取中断
 
 当模型一次调用所有三个工具时，`read_data` 立即运行。这两个门控调用各自引发一个中断：
@@ -520,11 +572,9 @@ for (const interrupt of approvals) {
 
 ### 读取响应模式
 
-每个中断还携带一个 `response_schema`：一种 JSON 模式，工具允许的每个决策有一个分支，与决策的 `type` 相匹配。 `execute_sql` 模式有 `approve` 和 `reject` 分支。 `write_file` 模式拥有全部四个。对于允许一个决策的工具，`response_schema` 是该决策的单独模式，没有 `oneOf`。
+每个中断还携带一个 `response_schema`：一种 JSON 模式，工具允许的每个决策有一个分支，与决策的 `type` 相匹配。 `execute_sql` 模式有 `approve` 和 `reject` 分支。 `write_file` 模式具有全部四个。对于允许一个决策的工具，`response_schema` 是该决策的单独模式，没有 `oneOf`。
 
-每个选项卡都会显示一个 `write_file` 分支、与其匹配的答案以及模型收到的 [ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)。为了便于阅读，下面的分支省略了 `additionalProperties` 字段。
-
-> [选项卡] 批准
+每个选项卡都会显示一个 `write_file` 分支、与其匹配的答案以及模型收到的 [ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)。为了便于阅读，下面的分支省略了 `additionalProperties` 字段。> [选项卡] 批准
 >
 > 按照建议运行呼叫。
 >
@@ -538,9 +588,11 @@ for (const interrupt of approvals) {
 >
 > ```text Model receives theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > Wrote 14 characters to orders_archive.csv
-> ```> [选项卡] 编辑
+> ```
+
+> [选项卡] 编辑
 >
-> 使用新参数运行调用。 `edited_action.name` 必须保留 `write_file`，并且 `edited_action.args` 必须匹配 `write_file` 的参数模式。工具未声明的参数的处理方式与模型发送参数时的处理方式相同：`z.object` 模式会删除它们，`z.looseObject` 模式会保留它们。
+> 使用新参数运行调用。 `edited_action.name` 必须保持 `write_file`，并且 `edited_action.args` 必须匹配 `write_file` 的参数模式。工具未声明的参数的处理方式与模型发送它们时相同：`z.object` 模式删除它们，`z.looseObject` 模式保留它们。
 >
 > ```json Schema branch theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > {
@@ -639,7 +691,7 @@ result = await agent.invoke(new Command({ resume: decisions }), config);
 
 您还可以一次应答一个中断。您未应答的中断将保持待处理状态，一旦获得应答，其工具就会运行。> [!警告]
 >
-> 如果一起发送的多个答案之一无效，其他工具可以运行，而它们的中断仍显示为待处理。再次回答他们会运行这些工具两次。在将答案一起发送之前，请检查`response_schema`，或者一次发送一个。
+> 如果一起发送的多个答案之一无效，其他工具可以运行，而它们的中断仍显示为待处理。再次回答他们会运行这些工具两次。在将答案一起发送之前，请根据 `response_schema` 检查答案，或者一次发送一个。
 
 ### 更正无效答案
 
@@ -682,7 +734,7 @@ result = await agent.invoke(
 
 在每次调用模式下，审查在工具调用开始时在工具调用中间件链内进行：* 在工具重试或错误处理中间件之前列出`humanInTheLoopMiddleware`，例如[toolRetryMiddleware](https://reference.langchain.com/javascript/langchain/index/toolRetryMiddleware)和[toolErrorMiddleware](https://reference.langchain.com/javascript/langchain/index/toolErrorMiddleware)，因此它将它们包装起来。否则，重试的调用会再次询问审阅者，并且会重试无效的答案或将其作为工具错误返回给模型。
 * 当代理恢复时，`humanInTheLoopMiddleware`之前列出的中间件将再次运行直到暂停，因此在调用其处理程序之前它不能有副作用。该工具仅在回答后运行。
-* 每次调用开始时都会运行 [⟦T146⟧ predicate](#conditional-interrupts)，因此它收到的 [ToolCallRequest](https://reference.langchain.com/javascript/langchain/index/ToolCallRequest) 包含该工具。
+* 每次调用开始时都会运行 [⟦T147⟧ predicate](#conditional-interrupts)，因此它收到的 [ToolCallRequest](https://reference.langchain.com/javascript/langchain/index/ToolCallRequest) 包含该工具。
 
 ## 响应中断
 
@@ -848,7 +900,7 @@ await agent.invoke(
 
 ***
 
-### 多项决策
+### 多项决定
 
 当审查多个操作时，请按照中断中出现的顺序为每个操作提供决策：
 
@@ -875,7 +927,7 @@ await agent.invoke(
 
 您可以使用 `stream()` 而不是 `invoke()` 在代理运行和处理中断时获取实时更新。
 
-使用 `streamMode: ["updates", "messages"]` 传输代理进度和 LLM 令牌。每个块作为 `[mode, chunk]` 元组到达。
+使用 `streamMode: ["updates", "messages"]` 传输代理进度和 LLM 令牌。每个块以 `[mode, chunk]` 元组的形式到达。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessage } from "langchain";
@@ -957,9 +1009,9 @@ for await (const [mode, chunk] of await agent.stream(
 2. 中间件检查工具调用的响应。
 3. 如果任何调用需要人工输入，中间件将使用 `actionRequests` 和 `reviewConfigs` 构建 [HITLRequest](https://reference.langchain.com/javascript/langchain/index/HITLRequest) 并调用 [interrupt](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)。
 4. 代理等待人类的决定。
-5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，综合[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)的拒绝调用，直接返回人工回复作为[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)的`respond`决策，并恢复执行。
+5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，针对拒绝的调用合成[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)，直接将人工回复作为`respond`决策的[ToolMessage](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)返回，然后恢复执行。
 
-在 [per-call mode](#pause-once-per-tool-call) 中，`afterModel` 钩子不执行任何操作。相反，中间件会在每个门控调用运行时暂停它，每次调用一个 [interrupt](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)，并在调用决策到达后运行该工具。
+在 [per-call mode](#pause-once-per-tool-call) 中，`afterModel` 钩子不执行任何操作。相反，中间件会在每个门控调用运行时暂停它，每次调用一个[interrupt](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)，并在调用决策到达后运行该工具。
 
 ## 自定义 HITL 逻辑
 

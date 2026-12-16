@@ -210,6 +210,39 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, type AsyncSubAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const asyncSubagents: AsyncSubAgent[] = [
+  {
+    name: "researcher",
+    description: "Research agent for information gathering and synthesis",
+    graphId: "researcher",
+    // No url → ASGI transport (co-deployed in the same deployment)
+  },
+  {
+    name: "coder",
+    description: "Coding agent for code generation and review",
+    graphId: "coder",
+    // url: "https://coder-deployment.langsmith.dev"  // Optional: HTTP transport for remote
+  },
+];
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  subagents: [...asyncSubagents],
+});
+```
+
 | Field | Type | Description |
 | - | - | - |
 | `name` | `string` | Required. Unique identifier. The supervisor uses this when launching tasks. |
@@ -516,6 +549,35 @@ function researcher(config: LangGraphRunnableConfig) {
   const parentThreadId = config.metadata?.parent_thread_id;
   return createDeepAgent({
     model: "ollama:north-mini-code-1.0",
+    systemPrompt: "You research topics thoroughly.",
+  });
+}
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { Client } from "@langchain/langgraph-sdk";
+import type { LangGraphRunnableConfig } from "@langchain/langgraph";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+async function findSubagentThreads(parentThreadId: string) {
+  const client = new Client();
+  return client.threads.search({ metadata: { parent_thread_id: parentThreadId } });
+}
+
+function researcher(config: LangGraphRunnableConfig) {
+  // Set when a supervisor launched this run with `start_async_task`
+  const parentThreadId = config.metadata?.parent_thread_id;
+  return createDeepAgent({
+    model: gatewayModel,
     systemPrompt: "You research topics thoroughly.",
   });
 }

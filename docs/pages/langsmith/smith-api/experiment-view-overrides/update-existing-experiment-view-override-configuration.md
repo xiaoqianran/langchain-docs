@@ -2,7 +2,7 @@
 
 # Update existing experiment view override configuration
 
-/langsmith/langsmith-platform-openapi.json patch /datasets/{dataset_id}/experiment-view-overrides/{id}
+/langsmith/langsmith-platform-openapi.json patch /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}
 Updates an existing experiment view override configuration by completely replacing
 the column overrides for the specified dataset and override ID.
 

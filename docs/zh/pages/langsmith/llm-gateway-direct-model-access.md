@@ -91,15 +91,15 @@ print(message.content[0].text)
 
 ## 创建嵌入
 
-网关通过直接路径将嵌入请求路由到 OpenAI、Azure Foundry 和 Gemini Enterprise Agent Platform。使用这些路径生成具有与其他网关请求相同的工作区凭据、策略和跟踪的向量。 [standard endpoint](/langsmith/llm-gateway-api-formats) 不接受嵌入请求。
+网关通过直接路径将嵌入请求路由到OpenAI、Azure Foundry 和 Gemini Enterprise Agent Platform。使用这些路径生成具有与其他网关请求相同的工作区凭据、策略和跟踪的向量。 [standard endpoint](/langsmith/llm-gateway-api-formats) 不接受嵌入请求。
 
 在发送请求之前配置提供商的[workspace credentials](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。使用您的 LangSmith API 密钥（而不是提供商密钥）对网关进行身份验证。这些示例使用 US Cloud 主机名。要使用其他区域，请将其替换为您的 [regional gateway](/langsmith/llm-gateway-how-it-works#use-a-regional-gateway) 主机名。|供应商|嵌入端点 |请求格式 |
 | - | - | - |
 | OpenAI | `POST /openai/v1/embeddings` | `model` 和 `input`。 |
 | Azure 铸造厂 | `POST /azure/v1/embeddings` | `model`（部署名称）和`input`。 |
-| Gemini企业代理平台 | `POST /vertex/v1/publishers/google/models/{model}:embedContent` | `content.parts`。 |
-| Gemini企业代理平台 | `POST /vertex/v1/publishers/google/models/{model}:batchEmbedContents` | `requests`，每个包含`content.parts`。 |
-| Gemini企业代理平台 | `POST /vertex/v1/publishers/google/models/{model}:predict` | `instances`，每个包含`content`。仅`gemini-embedding-*`型号。 |
+| Gemini企业代理平台| `POST /vertex/v1/publishers/google/models/{model}:embedContent` | `content.parts`。 |
+| Gemini企业代理平台| `POST /vertex/v1/publishers/google/models/{model}:batchEmbedContents` | `requests`，每个包含`content.parts`。 |
+| Gemini企业代理平台| `POST /vertex/v1/publishers/google/models/{model}:predict` | `instances`，每个包含`content`。仅`gemini-embedding-*`型号。 |
 
 ### 致电 OpenAI 或 Azure Foundry
 
@@ -188,7 +188,7 @@ vector = embeddings.embed_query("The quick brown fox")
 
 嵌入请求通过网关策略并在 LLM 运行时出现在 [gateway traces](/langsmith/llm-gateway-traces) 中。令牌的使用来自提供商的响应。嵌入请求不使用[fallback chains](/langsmith/llm-gateway-fallbacks)。
 
-如果模型没有匹配的价格条目，则使用 [add a model price](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 跟踪嵌入成本。
+如果模型没有匹配的价格条目，[add a model price](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 跟踪嵌入成本。
 
 ## 配置LangChain和Deep Agents
 
@@ -209,7 +209,7 @@ export LANGSMITH_GATEWAY_API_KEY="$LANGSMITH_API_KEY"
 >
 > `LANGSMITH_GATEWAY` 支持需要以下最低 Python 包版本：`langchain-anthropic>=1.5.1`、`langchain-baseten>=0.2.3`、`langchain-fireworks>=1.5.1`、`langchain-google-genai>=4.3.2` 和 `langchain-openai>=1.4.1`。每个受支持的集成都会附加其自己的提供程序路径，因此 `ChatAnthropic` 调用 `https://gateway.smith.langchain.com/anthropic`，`ChatOpenAI` 调用 `https://gateway.smith.langchain.com/openai/v1`。要通过标准端点路由请求，请参阅[Send your first LLM Gateway request](/langsmith/llm-gateway-first-request#send-a-request-from-your-code)。
 
-对于 Anthropic 型号，请使用 `anthropic:` 型号字符串和 `LANGSMITH_GATEWAY`，而不是 `langsmith:anthropic/...` 型号字符串。 `langsmith:` 模型字符串通过 `ChatOpenAI` 调用标准端点，这会跳过 Anthropic 提示缓存，除非您设置缓存字段。详情请参见[Use prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching)。
+将 `anthropic:` 模型字符串与 `LANGSMITH_GATEWAY` 一起使用，以保留本机 Anthropic 消息格式及其缓存控件。要改用标准响应端点，请参阅[Use prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching)。
 
 ## 另请参阅
 

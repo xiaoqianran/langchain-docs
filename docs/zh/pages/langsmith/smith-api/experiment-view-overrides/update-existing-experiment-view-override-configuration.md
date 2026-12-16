@@ -4,7 +4,7 @@
 
 # 更新现有实验视图覆盖配置
 
-/langsmith/langsmith-platform-openapi.json 补丁 /datasets/{dataset_id}/experiment-view-overrides/{id}
+/langsmith/langsmith-platform-openapi.json 补丁 /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}
 通过完全替换来更新现有实验视图覆盖配置
 指定数据集和覆盖 ID 的列覆盖。
 

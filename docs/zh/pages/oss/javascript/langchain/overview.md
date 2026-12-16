@@ -10,7 +10,7 @@ LangChain 提供 create_agent：一个最小的、高度可配置的代理工具
 >
 > **LangChain 与 LangGraph 与 Deep Agents**
 >
-> 当您想要运行生产代理而无需管理基础设施时，请从 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 开始使用包含电池的工具（上下文压缩、虚拟文件系统、子代理）。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/javascript/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。 Deep Agents 是在 LangChain [agents](/oss/javascript/langchain/agents/) 的基础上构建的，您也可以直接使用。
+> 当您想要运行生产代理而无需管理基础设施时，请从 [LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview) 开始使用包含电池的工具（上下文压缩、虚拟文件系统、子代理）。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/javascript/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。 Deep Agents 是基于LangChain [agents](/oss/javascript/langchain/agents/) 构建的，您也可以直接使用。
 >
 > 使用 [LangChain](/oss/javascript/langchain/agents) (`create_agent`) 打造高度可定制的线束，轻松根据您的用例和数据进行定制。
 >
@@ -20,7 +20,7 @@ LangChain 提供 create_agent：一个最小的、高度可配置的代理工具
 
 > [!提示]
 >
-> [⟦T11⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+> [⟦T12⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 创建代理
 
@@ -276,6 +276,43 @@ console.log(
     messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
   })
 );
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+// First install: npm install langchain zod @langchain/openai
+import { createAgent, tool } from "langchain";
+import { ChatOpenAI } from "@langchain/openai";
+import * as z from "zod";
+
+const getWeather = tool(
+  (input) => `It's always sunny in ${input.city}!`,
+  {
+    name: "get_weather",
+    description: "Get the weather for a given city",
+    schema: z.object({
+      city: z.string().describe("The city to get the weather for"),
+    }),
+  }
+);
+
+const model = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-4-6",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createAgent({
+  model,
+  tools: [getWeather],
+});
+
+console.log(
+  await agent.invoke({
+    messages: [{ role: "user", content: "What's the weather in San Francisco?" }],
+  })
+);
 ```请参阅 [Installation instructions](/oss/javascript/langchain/install) 和 [Quickstart guide](/oss/javascript/langchain/quickstart) 开始使用 LangChain 构建您自己的代理和应用程序。
 
 > [!提示]
@@ -288,11 +325,11 @@ console.log(
 >
 > 跨提供商使用一个界面来实现聊天模型、嵌入等。只需最少的代码更改即可切换模型，并随着需求的变化保持应用程序的可移植性。
 
-> [卡][Highly configurable harness](/oss/javascript/langchain/agents)
+> [卡片][Highly configurable harness](/oss/javascript/langchain/agents)
 >
 > 从 `create_agent` 作为最小的工具开始，并通过中间件逐步添加功能。仅编写您的用例所需的内容，从护栏和重试到路由和自定义工具策略。
 
-> [卡片][Built on top of LangGraph](/oss/javascript/langgraph/overview)
+> [卡][Built on top of LangGraph](/oss/javascript/langgraph/overview)
 >
 > LangChain 的代理构建在 LangGraph 之上。这使我们能够利用 LangGraph 的持久执行、人机交互支持、持久性等。
 

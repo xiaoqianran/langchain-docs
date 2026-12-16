@@ -12,13 +12,13 @@ LangSmith 实现支持任何符合 OIDC 的提供程序。配置完成后，您�
 
 默认情况下，LangSmith自托管支持`Authorization Code`流和`Client Secret`。在此版本的流程中，您的客户端密钥安全地存储在LangSmith（而不是在前端）中，并用于身份验证和建立身份验证会话。
 
-## 注意事项* 您可以将[⟦T19⟧ auth](/langsmith/self-host-basic-auth)安装升级到`oauth`模式，但不能将[⟦T21⟧ auth](/langsmith/authentication-methods#none)安装升级。
-  * 通过删除 [⟦T23⟧ auth configuration parameters](/langsmith/self-host-basic-auth#configuration) 并添加 [OAuth with client secret configuration parameters](#configuration) 来升级 `basic` 身份验证安装。然后，用户可以**仅**通过 OAuth 登录。要在升级后保持访问权限，**您必须有权使用之前通过基本身份验证登录的电子邮件地址通过 OAuth 登录。**
+## 注意事项* 您可以使用客户端密钥将 [⟦T18⟧ auth](/langsmith/self-host-basic-auth) 安装升级到 OAuth，但不能将 [⟦T19⟧ auth](/langsmith/authentication-methods#none) 安装升级。
+  * 通过删除 [⟦T21⟧ auth configuration parameters](/langsmith/self-host-basic-auth#configuration) 并添加 [OAuth with client secret configuration parameters](#configuration) 来升级 `basic` 身份验证安装。然后，用户可以**仅**通过 OAuth 登录。要在升级后保持访问权限，**您必须有权使用之前通过基本身份验证登录的电子邮件地址通过 OAuth 登录。**
 * LangSmith **不** 支持：
   * 在自托管中从 SSO 迁移到`basic` 身份验证模式。
-  * 从使用客户端密钥的 OAuth 迁移到使用 PKCE 的 OAuth。要从 PKCE 迁移到客户端密钥，请参阅 [Migrate from PKCE to client secret](#migrate-from-pkce-to-client-secret)。
+  * OAuth 与 PKCE，从 v0.19 开始。要从 PKCE 迁移到客户端密钥，请参阅 [Migrate from PKCE to client secret](#migrate-from-pkce-to-client-secret)。
   * 同时拥有 `basic` auth 和 OAuth。确保在启用 OAuth 时禁用 `basic` 身份验证配置。
-* SSO 将身份验证完全委托给您的 IdP。如果发生故障或配置错误，则任何人都无法登录。要让组织管理员在 IdP 中断期间使用本地密码登录，请参阅[Recovery admin login](/langsmith/self-host-sso-recovery)。
+* SSO 将身份验证完全委托给您的 IdP。如果出现故障或配置错误，则任何人都无法登录。要让组织管理员在 IdP 中断期间使用本地密码登录，请参阅[Recovery admin login](/langsmith/self-host-sso-recovery)。
 
 ## 先决条件
 
@@ -85,8 +85,8 @@ platformBackend:
 
 在开始之前，您需要：
 
-* A [SCIM bearer token](/langsmith/user-management#step-3-generate-scim-bearer-token)。 SCIM API 需要带有客户端密钥的 OAuth，而不是[PKCE](#pkce-flow-deprecated)。您不需要在身份提供商中连接 SCIM。
-* 每个成员的 `sub` 来自新的身份提供商。如果 [⟦T58⟧](#override-sub-claim) 适用于新发行人，请改用该声明。例如，Microsoft Entra ID 默认使用`oid`。
+* [SCIM bearer token](/langsmith/user-management#step-3-generate-scim-bearer-token)。 SCIM API 需要带有客户端密钥的 OAuth，而不是[PKCE](#migrate-from-pkce-to-client-secret)。您不需要在身份提供商中连接 SCIM。
+* 每个成员的 `sub` 来自新的身份提供商。如果 [⟦T56⟧](#override-sub-claim) 适用于新发行人，请改用该声明。例如，Microsoft Entra ID 默认使用`oid`。
 
 该成员必须仍然属于该组织。在您切换后以及成员通过新身份提供商登录之前更新成员。更新后，成员将无法再通过以前的身份提供商登录。如果新的身份提供商还更改了成员的电子邮件，则更新之前的登录会创建一个更新无法修复的单独帐户。
 
@@ -102,7 +102,7 @@ platformBackend:
      --data-urlencode 'filter=userName eq "alice@example.com"'
    ```
 
-   `Resources`中的`id`字段是SCIM ID。它不是 LangSmith 用户 ID。2. 将成员的`externalId`设置为新的`sub`：
+   `Resources` 中的`id` 字段是 SCIM ID。它不是 LangSmith 用户 ID。2. 将成员的`externalId`设置为新的`sub`：
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    curl -X PATCH "$LANGSMITH_URL/scim/v2/Users/$SCIM_ID" \
@@ -145,7 +145,7 @@ done < members.csv
 >
 > 在 Microsoft Entra ID 中注册应用程序需要租户中具有 `Application Administrator` 或 `Cloud Application Administrator` 角色或更高级别的角色。
 
-#### 步骤 1. 注册应用程序1. 在[Microsoft Entra admin center](https://entra.microsoft.com/)中，进入**应用程序** > **应用程序注册** > **新注册**。
+#### 步骤 1. 注册应用程序1. 在[Microsoft Entra admin center](https://entra.microsoft.com/)中，转到**应用程序** > **应用程序注册** > **新注册**。
 2. 将 **Name** 设置为标识应用程序的值，例如 `LangSmith Self-Hosted`。
 3. 将 **支持的帐户类型** 设置为 **仅限此组织目录中的帐户（单一租户）**。
 4. 在 **重定向 URI** 下，选择 **Web** 作为平台并输入 `https://<host>/api/v1/oauth/custom-oidc/callback`，其中 `<host>` 是您的 LangSmith 实例的域。
@@ -217,7 +217,7 @@ config:
 
 5. 在 `Authorized Javascript origins` 中输入您的 LangSmith 实例的域名，例如`https://langsmith.yourdomain.com`
 
-6. 在 `Authorized redirect URIs` 中输入 LangSmith 实例的域，后跟 `/api/v1/oauth/custom-oidc/callback`，例如`https://langsmith.yourdomain.com/api/v1/oauth/custom-oidc/callback`
+6. 在`Authorized redirect URIs`中输入LangSmith实例的域，后跟`/api/v1/oauth/custom-oidc/callback`，例如`https://langsmith.yourdomain.com/api/v1/oauth/custom-oidc/callback`
 
 7. 单击 `Create`，然后下载 JSON 或复制 `Client ID`（以 `.apps.googleusercontent.com` 结尾）和 `Client secret` 保存在安全的地方。 **如果需要，您稍后可以访问这些**。
 
@@ -232,7 +232,7 @@ config:
     1. `oauthClientId`: `Client ID`（以`.apps.googleusercontent.com`结尾）
     2.`oauthClientSecret`：`Client secret`
     3. `hostname`：您的LangSmith实例的域，例如`https://langsmith.yourdomain.com`（无尾部斜杠）
-    4. `oauthIssuerUrl`: `https://accounts.google.com`
+    4.`oauthIssuerUrl`：`https://accounts.google.com`
     5.`oauth.enabled`：`true`
     6.`authType`：`mixed`
 
@@ -302,7 +302,7 @@ config:
 1. 以管理员身份登录 Okta，然后转到 **Okta 管理控制台**。
 2. 在 **应用程序** > **应用程序** 下，单击 **创建应用程序集成**。
 3. 选择 **OIDC - OpenID Connect** 作为登录方法，选择 **Web 应用程序** 作为应用程序类型，然后单击 **下一步**。
-4. 输入 `App integration name`（例如，`LangSmith`）。
+4. 输入 `App integration name`（例如 `LangSmith`）。
 5. 建议：检查**核心补助>刷新令牌**（参见[session length controls](#session-length-controls)）。
 6. 在 **登录重定向 URI** 中，将 LangSmith 实例的域后跟 `/api/v1/oauth/custom-oidc/callback`，例如 `https://langsmith.yourdomain.com/api/v1/oauth/custom-oidc/callback`。如果您的安装配置了子域/路径前缀，请将其包含在 URL 中，例如 `https://langsmith.yourdomain.com/prefix/api/v1/oauth/custom-oidc/callback`。
 7. 在 **注销重定向 URI** 下，将值设置为您的 LangSmith URL，例如 `https://langsmith.yourdomain.com`。这可确保当用户注销 LangSmith 时 IdP 会话终止。
@@ -331,7 +331,7 @@ config:
 
 #### SP 发起的 SSO
 
-用户可以使用LangSmith主页上的**通过SSO登录**按钮登录。
+用户可以使用 LangSmith 主页上的 **通过 SSO 登录** 按钮登录。
 
 ## 高级选项
 
@@ -382,13 +382,13 @@ ISSUER_SUB_CLAIM_OVERRIDES='{"https://login.microsoftonline.com/": "oid", "https
 
 > [!注意]
 >
-> 自托管上的 SSO 组同步需要 LangSmith 图表版本 **0.15.0-rc.3**（应用程序版本 **0.15.2rc1**）或更高版本。[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative) 让 LangSmith 从 OIDC 令牌上的组成员身份声明中分配组织和工作区角色，作为 [SCIM](/langsmith/user-management#set-up-scim-for-your-organization) 的更简单替代方案。在自托管上，您必须将 IdP 配置为将组包含在 OIDC ID 令牌中，然后 LangSmith 才能读取它们。令牌中的组还可以在[synced user groups](/langsmith/user-groups#sync-user-group-members-from-your-identity-provider)中设置成员身份。
+> 自托管上的 SSO 组同步需要 LangSmith 图表版本 **0.15.0-rc.3**（应用程序版本 **0.15.2rc1**）或更高版本。[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative) 让 LangSmith 从 OIDC 令牌上的组成员身份声明中分配组织和工作区角色，作为 [SCIM](/langsmith/user-management#set-up-scim-for-your-organization) 的更简单替代方案。在自托管上，您必须将 IdP 配置为将组包含在 OIDC ID 令牌中，然后 LangSmith 才能读取它们。令牌中的组还可以在[synced user groups](/langsmith/user-groups#sync-user-group-members-from-your-identity-provider)中设置成员资格。
 
 **IdP 端配置（因提供商而异）：**
 
 1. 配置您的 IdP 应用程序以在 OIDC ID 令牌中发出组成员身份声明。源属性和生成的声明名称因 IdP 而异。常见示例包括 `groups`、`roles` 或自定义声明名称。 LangSmith 不规定源属性。
 2. 根据您的 IdP，您可能需要向 `oauthScopes` 添加额外范围（通常为 `groups`）才能接收声明。检查 IdP 的文档，了解所需的范围以及在令牌中包含组成员身份所需的任何其他配置。
-3. 群组名称必须遵循[SCIM naming convention](/langsmith/user-management#group-naming-convention)（例如`LS:Organization Admin`、`LS:Organization User:prod:Editor`）。分隔符通过 [⟦T184⟧](/langsmith/user-management#configure-custom-separator) 与 SCIM 共享。
+3. 群组名称必须遵循[SCIM naming convention](/langsmith/user-management#group-naming-convention)（例如`LS:Organization Admin`、`LS:Organization User:prod:Editor`）。分隔符通过 [⟦T182⟧](/langsmith/user-management#configure-custom-separator) 与 SCIM 共享。
 
 **头盔配置：**
 
@@ -437,7 +437,7 @@ config:
 >
 >> [!警告]
 >>
->> `DELETE` 也可在此资源中找到，但此处未介绍。如果组织启用了**仅通过 SSO 登录**，或者没有配置其他身份验证提供程序（例如社交登录），`DELETE` 会完全删除 SSO 提供程序并锁定登录。
+>> `DELETE` 也可在此资源上找到，但此处未介绍。如果组织启用了**仅通过 SSO 登录**，或者没有配置其他身份验证提供程序（例如社交登录），`DELETE` 会完全删除 SSO 提供程序并锁定登录。
 
 #### 从 Microsoft Entra ID 发出组声明对于自托管的 OIDC，请通过应用程序注册清单添加组声明。跳过 **令牌配置** > **添加组声明** 流程，该流程不支持纯云安全组的显示名称。
 
@@ -495,7 +495,7 @@ config:
 
 1. 退出LangSmith，然后通过 SSO 重新登录。
 2. 在浏览器的开发人员工具中，转至 **应用程序** > **Cookies** 并找到 OAuth 会话 cookie。
-3. 使用 JWT 解码器（例如 [jwt.io](https://jwt.io)）解码 ID 令牌，并确认 `groups` 声明包含显示名称，而不是对象 ID：
+3. 使用 JWT 解码器（例如，[jwt.io](https://jwt.io)）解码 ID 令牌，并确认 `groups` 声明包含显示名称，而不是对象 ID：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -508,15 +508,9 @@ config:
 
 如果组声明正确但 LangSmith 未分配角色，请检查令牌的 `iss` 声明。它必须匹配 `oauthIssuerUrl`，对于 Microsoft Entra ID 来说是 `https://login.microsoftonline.com/<tenant-id>/v2.0`。当它们不匹配时，`platform-backend` 日志显示`SSO groups gate skipped: no saml_providers row matched issuer`。 `https://sts.windows.net/<tenant-id>/` 的 `iss` 表示 `oauthIssuerUrl` 缺少 `/v2.0` 后缀。按照 [Step 1. Register the application](#step-1-register-the-application) 中的说明添加后缀。
 
-## PKCE 流程（已弃用）
+## 从 PKCE 迁移到客户端密钥
 
-我们建议使用 [⟦T220⟧](#provider-setup) 运行。但是，如果您的 IdP 不支持此功能，您可以使用 `Authorization Code with PKCE` 流。
-
-> [!警告]
->
-> PKCE 工作流程**自 v16** 起已弃用，并计划在未来版本中删除。尽快[Migrate to the client secret flow](#migrate-from-pkce-to-client-secret)。
-
-### 从 PKCE 迁移到客户端密钥
+LangSmith v0.19 删除了带有 PKCE 的 OAuth (`authType: oauth`)。 LangSmith 无法通过 `AUTH_TYPE=oauth` 进行启动验证，chart v19 无法呈现配置 PKCE 的值，并且当运行版本仍使用 PKCE 时，chart v19 的 `helm upgrade` 会停止。在升级到 v0.19 之前，请使用客户端密钥迁移到 OAuth。
 
 您可以在当前图表版本上将使用 PKCE 的安装切换为带有客户端密钥的 OAuth。只要用户使用相同的电子邮件地址登录，他们就可以保留自己的帐户、组织和工作区成员身份以及 API 密钥。
 
@@ -545,30 +539,10 @@ config:
 
 > [!注意]
 >
-> 切换到客户端密钥并在单独的 `helm upgrade` 运行中升级图表版本。 Helm 在应用新配置之前运行升级作业，因此组合运行可能会失败。
-
-### 要求
-
-> [!注意]
->
-> 此流程**不需要**需要`Client Secret`。
-
-将 OAuth SSO 与 LangSmith 结合使用有几个要求：* 您的 IdP 必须支持 `Authorization Code with PKCE` [flow](https://www.oauth.com/oauth2-servers/pkce)（例如，Google 不支持此流程，但请参阅 [above](#with-client-secret-recommended) 了解 Google 支持的替代配置）。这通常在您的 OAuth 提供程序中显示为配置“单页应用程序 (SPA)”
-* 您的 IdP 必须支持使用外部发现/颁发者 URL。我们将使用它来获取您的 IdP 所需的路由和密钥。
-* 您必须向 LangSmith 提供 `OIDC`、`email` 和 `profile` 范围。我们使用这些来获取您的用户所需的用户信息和电子邮件。
-* 您需要将 IdP 中的回调 URL 设置为 `http://<host>/oauth-callback`，其中主机是您为 LangSmith 实例配置的域或 IP。您的 IdP 将在用户通过身份验证后重定向用户。
-* 您需要在 `values.yaml` 文件中提供 `oauthClientId` 和 `oauthIssuerUrl`。您将在此处配置 LangSmith 实例。
-
-```yaml Helm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-config:
-  oauth:
-    enabled: true
-    oauthClientId: <YOUR CLIENT ID>
-    oauthIssuerUrl: <YOUR DISCOVERY URL>
-```
+> 切换到客户端密钥并在单独的 `helm upgrade` 运行中升级图表版本。 Helm 在应用新配置之前运行升级作业，因此组合运行可能会失败。如果您使用 Argo CD 或 Flux 进行部署，请在更改图表版本之前同步客户端密钥更改并确认用户可以登录。 Argo CD 在无法访问正在运行的版本的情况下渲染图表，因此图表 v19 无法停止那里的组合更改。
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-host-sso.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

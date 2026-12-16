@@ -16,14 +16,14 @@
 此页面涵盖 **三面板 UI**（文件树、代码查看器和聊天）和
 **自定义 API 路由**，将沙箱文件系统暴露给它。对于沙箱
 提供商、生命周期范围、种子文件、机密、部署和生产
-`useStream`配置，参见[Going to production](/oss/javascript/deepagents/going-to-production)。
+`useStream`配置参见[Going to production](/oss/javascript/deepagents/going-to-production)。
 
 ## 架构
 
 此设置分为三个部分：
 
 1. **具有沙箱后端的深度代理：** 代理获取文件系统工具
-   （`read_file`、`write_file`、`edit_file`、`execute`）自动从
+   (`read_file`、`write_file`、`edit_file`、`execute`) 自动从
    沙箱
 
 2. **自定义 API 服务器：** 通过 `langgraph.json` 的 `http.app` 公开的 Hono 应用程序
@@ -99,7 +99,7 @@ sequenceDiagram
     LG->>SB: connect to same sandbox
 ```
 
-对于 [multi-tenant](/oss/javascript/deepagents/going-to-production#multi-tenancy) 应用程序，
+对于[multi-tenant](/oss/javascript/deepagents/going-to-production#multi-tenancy)应用程序，
 而是由后端工厂中的用户或助理来范围沙箱。对于
 没有 LangGraph 线程的演示，在
 API 网址。会话 ID 不会在浏览器会话中持续存在。
@@ -146,7 +146,7 @@ export async function getOrCreateSandboxForThread(threadId: string) {
 ```
 
 将代理连接为读取的异步 [graph factory](/langsmith/graph-rebuild)
-运行配置中的`thread_id`并将解析后的后端传递给
+`thread_id` 来自运行配置并将解析后的后端传递给
 `createDeepAgent`：
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -289,9 +289,38 @@ export async function agent(config: LangGraphRunnableConfig) {
 }
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import type { LangGraphRunnableConfig } from "@langchain/langgraph";
+
+import { getOrCreateSandboxForThread } from "./api/utils.js";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+export async function agent(config: LangGraphRunnableConfig) {
+  const threadId = config.configurable?.thread_id;
+  if (!threadId) throw new Error("No thread_id — agent must run on a thread");
+
+  const backend = await getOrCreateSandboxForThread(threadId);
+
+  return createDeepAgent({
+    model: gatewayModel,
+    backend,
+    systemPrompt: "You are an expert developer working on a project in /app.",
+  });
+}
+```
+
 > [!注意]
 >
-> 与[Going to production](/oss/javascript/deepagents/going-to-production#lifecycle)中的示例类似，
+> 与[Going to production](/oss/javascript/deepagents/going-to-production#lifecycle)中的例子类似，
 > 代理是每次运行时调用的异步图工厂。将沙箱 ID 存储在
 > 线程元数据，因此自定义 `http.app` 路由可以调用相同的
 > `getOrCreateSandboxForThread` 帮手。进入生产使用提供商标签
@@ -379,7 +408,7 @@ app.get("/sandbox/:threadId/file", async (c) => {
 > 给定线程的同一沙箱。线程元数据中的沙箱 ID
 > 是唯一的事实来源——不需要内存缓存。
 
-### 配置`langgraph.json`Register both the agent graph and the API server. `http.app`字段告诉我们
+### 配置`langgraph.json`注册代理图和 API 服务器。 `http.app`字段告诉我们
 代理服务器为您的自定义路由和默认路由提供服务。
 参见 [application structure](/oss/javascript/langgraph/application-structure) 和
 [LangSmith Agent Server](/oss/javascript/deepagents/going-to-production#langsmith-deployments)
@@ -398,8 +427,8 @@ app.get("/sandbox/:threadId/file", async (c) => {
 }
 ```
 
-Your custom routes are available at the same host as the LangGraph API.对于
-local development with `langgraph dev`, that's `http://localhost:2024`.
+您的自定义路由可在与 LangGraph API 相同的主机上使用。对于
+使用`langgraph dev`进行本地开发，即`http://localhost:2024`。
 
 > [!注意]
 >
@@ -410,12 +439,12 @@ local development with `langgraph dev`, that's `http://localhost:2024`.
 ## 构建前端
 
 前端具有三个面板：文件树侧边栏、代码/差异查看器和
-聊天面板。它使用 [⟦T49⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
+聊天面板。它使用 [⟦T50⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
 文件浏览的端点。
 
-For production deployment, point `apiUrl` at your
+对于生产部署，请将 `apiUrl` 指向您的
 [Agent Server URL](/langsmith/agent-server)，并通过稳定
-每次运行时`thread_id`。参见
+每次运行`thread_id`。参见
 [Frontend](/oss/javascript/deepagents/going-to-production#frontend) 在
 [Going to production](/oss/javascript/deepagents/going-to-production) 对于这些设置
 和[invoking the agent](/oss/javascript/deepagents/going-to-production#invoking-the-agent)
@@ -423,8 +452,8 @@ For production deployment, point `apiUrl` at your
 
 ### 线程创建
 
-Create a LangGraph thread when the page loads and persist its ID in
-`sessionStorage` so page reloads reconnect to the same sandbox:
+页面加载时创建一个LangGraph线程，并将其ID持久化在
+`sessionStorage` 因此页面重新加载重新连接到同一个沙箱：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const THREAD_KEY = "sandbox-thread-id";
@@ -459,7 +488,7 @@ function IDEPreview() {
 }
 ```
 
-The "new thread" button clears the stored ID so the next mount creates a
+“新线程”按钮会清除存储的 ID，以便下一次安装创建一个
 新线程（和沙箱）：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -573,7 +602,7 @@ function detectChanges(
 ### 显示差异
 
 使用 diff 库来呈现统一的 diff。本示例使用
-[⟦T59⟧](https://diffs.com)，其 `<FileDiff>` 组件渲染
+[⟦T60⟧](https://diffs.com)，其 `<FileDiff>` 组件渲染
 `parseDiffFromFile`的结果：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -647,24 +676,24 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
   工具消息并立即刷新。
 
 * **默认为已更改文件的差异视图**。当用户单击一个文件时
-  被代理修改了，首先显示差异——这就是他们关心的。* **Show compact tool results for read-only operations**.而不是倾销
+  被代理修改了，首先显示差异——这就是他们关心的。* **显示只读操作的紧凑工具结果**。而不是倾销
   聊天中`read_file`的完整输出，显示一行字
-  `Read router.js L1-42`。 Reserve the full output display for mutating tools.
+  `Read router.js L1-42`。为变异工具保留完整的输出显示。
 
 * **从文件树中过滤`node_modules`**。没有人愿意浏览
   数千个依赖文件。获取树时将它们过滤掉。
 
 对于后端和沙箱：
 
-* **Use thread-scoped sandboxes** for production apps.参见
+* **对生产应用程序使用线程范围的沙箱**。参见
   [Sandbox lifecycle](/oss/javascript/deepagents/going-to-production#lifecycle)。
-* **在代理后端和 API 服务器之间共享沙箱解析**
+* **通过代理后端和 API 服务器之间共享沙箱解析**
   线程元数据，因此两者都解析相同的环境，没有内存缓存。
 * **用真实的项目为沙箱播种**。参见
   [File transfers](/oss/javascript/deepagents/going-to-production#file-transfers)。
 * **将秘密保密在沙箱之外**。使用
   [sandbox auth proxy](/oss/javascript/deepagents/going-to-production#managing-secrets)
-  instead of environment variables or file uploads for API keys.
+  而不是 API 密钥的环境变量或文件上传。
 * **发射前添加护栏**。配置
   [rate limits](/oss/javascript/deepagents/fault-tolerance#rate-limiting),
   [error handling](/oss/javascript/deepagents/fault-tolerance#error-handling)，以及
@@ -675,11 +704,11 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 
 > [卡][Going to production](/oss/javascript/deepagents/going-to-production)
 >
-> Deploy the agent with persistent sandboxes, auth, guardrails, and production `useStream` settings.
+> 使用持久沙箱、身份验证、护栏和生产 `useStream` 设置来部署代理。
 
 > [卡][Sandboxes](/oss/javascript/deepagents/sandboxes)
 >
-> Sandbox providers, security model, and file transfer APIs.> [卡][Frontend overview](/oss/javascript/deepagents/frontend/overview)
+> 沙箱提供程序、安全模型和文件传输 API。> [卡][Frontend overview](/oss/javascript/deepagents/frontend/overview)
 >
 > 其他深层代理 UI 模式：子代理流、待办事项列表和自定义状态。
 
@@ -689,8 +718,8 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 
 ## 相关LangChain指南
 
-沙盒 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
-本页使用相同的 `useStream` 原语：
+沙箱 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
+本页面使用相同的 `useStream` 原语：
 
 > [卡][Tool calling](/oss/javascript/langchain/frontend/tool-calling)
 >
@@ -700,11 +729,11 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 >
 > 在客户端运行浏览器和设备 API — 对于在 IDE 面板中嵌入实时预览或终端输出非常有用。
 
-> [卡][Open-ended generative UI](/oss/javascript/langchain/frontend/open-ended-generative-ui)
+> [卡] [Open-ended generative UI](/oss/javascript/langchain/frontend/open-ended-generative-ui)
 >
 > 在生成 UI 范围的开放端渲染沙盒应用程序预览和 MCP 生成的界面。
 
-> [卡] [Join & rejoin streams](/oss/javascript/langchain/frontend/join-rejoin)
+> [卡][Join & rejoin streams](/oss/javascript/langchain/frontend/join-rejoin)
 >
 > 页面重新加载后重新连接到正在运行的编码会话，而不会丢失沙箱状态。
 

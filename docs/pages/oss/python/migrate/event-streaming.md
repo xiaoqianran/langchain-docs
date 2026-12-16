@@ -22,7 +22,7 @@ Key changes:
 8. `astream_events(..., version="v3")`: `astream(..., version="v2")` with `async for`.
 9. The SDK's `client.threads.stream(...)`: `client.runs.stream(thread_id, assistant_id, input=..., stream_mode=[...])`. Use `"messages-tuple"` for messages and skip its `tool` messages, `"values"` for state and for interrupts (an `__interrupt__` key), `stream_subgraphs=True` for subgraphs, and `command={"resume": ...}` to answer an interrupt. A deployment's `tools` events are `on_tool_start`, `on_tool_event`, `on_tool_end`, and `on_tool_error`, each with `toolCallId` and `name`. Rejoin a run with `client.runs.join_stream(thread_id, run_id)`. Follow every run on a thread with `client.threads.join_stream(thread_id)`.
 
-Search the codebase for `stream_events(`, `astream_events(`, `version="v3"`, `.interleave(`, `.subagents`, `.subgraphs`, `.tool_calls`, `.extensions`, `StreamTransformer`, `StreamChannel`, `transformers=`, and `threads.stream(`, and apply the changes. Leave `stream_events()` and `astream_events()` calls made directly on a chat model as they are, because they are not deprecated. Flag code that relies on `PIIMiddleware` redacting streamed output, and anything else that cannot be migrated automatically.
+Search the codebase for `stream_events(`, `astream_events(`, `version="v3"`, `.interleave(`, `.subagents`, `.subgraphs`, `.tool_calls`, `.extensions`, `StreamTransformer`, `StreamChannel`, `transformers=`, and `threads.stream(`, and apply the changes. Leave `stream_events()` and `astream_events()` calls made directly on a chat model as they are, because they are not deprecated. Flag code that relies on `PIIMiddleware` redacting streamed output: with `stream()`, it redacts model replies and tool results only on `langchain>=1.7.0`, and never tool-call arguments or reasoning. Also flag anything else that cannot be migrated automatically.
 
 Event streaming on graphs and agents, `stream_events()` and `astream_events()` with `version="v3"`, is deprecated, and a future release will remove it. This includes the run objects it returns, with projections such as `stream.values`, `stream.messages`, `stream.tool_calls`, `stream.subagents`, `stream.interleave()`, and `stream.output`, and stream transformers. Calling `stream_events()` or `astream_events()` with `version="v3"` directly on a chat model is not deprecated. Code that uses `stream()` and `astream()` with stream modes keeps working after event streaming is removed. These APIs also get streaming fixes and new stream modes, such as `tools` for [tool progress](#stream-tool-calls). This guide maps each event streaming API to its replacement in LangGraph graphs, LangChain agents, and Deep Agents. For how stream modes work, see [Streaming](/oss/python/langgraph/streaming). For the deprecated API's full reference while migrating, see the event streaming pages under [See also](#see-also).
 
@@ -58,7 +58,7 @@ final_state = stream.output
 
 After:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 final_state = None
 for part in agent.stream(inputs, stream_mode="values", version="v2"):
     final_state = part["data"]
@@ -80,7 +80,7 @@ for message in stream.messages:
 
 After:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import AIMessageChunk
 
 for part in agent.stream(inputs, stream_mode="messages", version="v2"):
@@ -126,7 +126,7 @@ final_state = stream.output
 
 After:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.types import Command
 
 config = {"configurable": {"thread_id": "1"}}
@@ -161,7 +161,7 @@ for name, item in stream.interleave("messages", "tool_calls"):
 
 After:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import AIMessageChunk
 
 for part in agent.stream(inputs, stream_mode=["messages", "tools"], version="v2"):
@@ -214,7 +214,7 @@ for subagent in stream.subagents:
 
 After, with a Deep Agents subagent:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import AIMessageChunk
 
 for part in agent.stream(
@@ -266,7 +266,7 @@ for activity in stream.extensions["tool_activity"]:
 
 After:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langgraph.config import get_stream_writer
@@ -290,7 +290,7 @@ A stream transformer turned protocol events into a projection on `stream.extensi
 
 > [!WARNING]
 >
-> `PIIMiddleware` redacts streamed output with a stream transformer, so that redaction applies only to event streaming. With `stream()`, stream modes carry model output and tool results as they are produced, before the middleware redacts them in state. If readers must not see PII, send them messages from the final state instead of streamed tokens.
+> The stream transformer that `PIIMiddleware` registers redacts only event streaming output. With `langchain>=1.7.0`, `PIIMiddleware` also redacts model replies (`apply_to_output=True`) and tool results (`apply_to_tool_results=True`) before `stream()` emits them, but not tool-call arguments or reasoning, which the transformer redacts. In earlier versions, stream modes carry model output and tool results as they are produced, before the middleware redacts them in state, so if readers must not see PII, send them messages from the final state instead of streamed tokens.
 
 ## Stream from a deployment
 

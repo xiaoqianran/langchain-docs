@@ -118,7 +118,13 @@ Answers to common questions about LangSmith BYOC, covering data residency, acces
 
 > [accordion] Can I use my own DNS domain?
 >
-> No. Data planes are provisioned under the standard LangChain BYOC domain. Find your data plane API URL under **Settings > Data Planes**.
+> Yes, on AWS, Azure, and Google Cloud. Set a custom hostname and your own certificate when you create the data plane. You cannot add one later.
+>
+> * **AWS**: See [Use a custom domain](/langsmith/byoc-onboarding-aws#use-a-custom-domain).
+> * **Google Cloud**: See [Use a custom domain](/langsmith/byoc-onboarding-gcp#use-a-custom-domain).
+> * **Azure**: [Contact LangChain support](https://support.langchain.com).
+>
+> Without a custom domain, data planes are provisioned under the standard LangChain BYOC domain. Find your data plane API URL under **Settings > Data Planes**.
 
 > [accordion] How do I decommission a data plane?
 >

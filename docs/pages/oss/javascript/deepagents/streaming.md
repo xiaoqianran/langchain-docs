@@ -276,6 +276,52 @@ for await (const [namespace, chunk] of await agent.stream(
 }
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: "You are a helpful research assistant",
+  subagents: [
+    {
+      name: "researcher",
+      description: "Researches a topic in depth",
+      systemPrompt: "You are a thorough researcher.",
+    },
+  ],
+});
+
+for await (const [namespace, chunk] of await agent.stream(
+  {
+    messages: [
+      { role: "user", content: "Research quantum computing advances" },
+    ],
+  },
+  {
+    streamMode: "updates",
+    subgraphs: true, // [!code highlight]
+  },
+)) {
+  if (namespace.length > 0) {
+    // Subagent event - namespace identifies the source
+    console.log(`[subagent: ${namespace.join("|")}]`);
+  } else {
+    // Main agent event
+    console.log("[main agent]");
+  }
+  console.log(chunk);
+}
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/a1519de8-35ec-4c50-b586-37f1df07054c/r)
 >
 > Open a public LangSmith run for this example.
@@ -677,6 +723,69 @@ import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  systemPrompt:
+    "You are a project coordinator with no research knowledge. " +
+    "For every user request, you must call the task() tool with " +
+    "subagent_type set to researcher. Never answer research questions yourself. " +
+    "Keep your final response to one sentence.",
+  subagents: [
+    {
+      name: "researcher",
+      description: "Researches topics thoroughly",
+      systemPrompt:
+        "You are a thorough researcher. Research the given topic " +
+        "and provide a concise summary in 2-3 sentences.",
+    },
+  ],
+});
+
+for await (const [namespace, chunk] of await agent.stream(
+  {
+    messages: [
+      { role: "user", content: "Write a short summary about AI safety" },
+    ],
+  },
+  { streamMode: "updates", subgraphs: true },
+)) {
+  // Main agent updates (empty namespace)
+  if (namespace.length === 0) {
+    for (const [nodeName, data] of Object.entries(chunk)) {
+      if (nodeName === "tools") {
+        // Subagent results returned to main agent
+        for (const msg of (data as any).messages ?? []) {
+          if (msg.type === "tool") {
+            console.log(`\nSubagent complete: ${msg.name}`);
+            console.log(`  Result: ${String(msg.content).slice(0, 200)}...`);
+          }
+        }
+      } else {
+        console.log(`[main agent] step: ${nodeName}`);
+      }
+    }
+  }
+  // Subagent updates (non-empty namespace)
+  else {
+    for (const [nodeName] of Object.entries(chunk)) {
+      console.log(`  [${namespace[0]}] step: ${nodeName}`);
+    }
+  }
+}
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   systemPrompt:
     "You are a project coordinator with no research knowledge. " +
     "For every user request, you must call the task() tool with " +
@@ -1347,6 +1456,89 @@ const analyzeData = tool(
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  systemPrompt:
+    "You are a coordinator. For any analysis request, you MUST delegate " +
+    "to the analyst subagent using the task tool. Never try to answer directly. " +
+    "After receiving the result, summarize it in one sentence.",
+  subagents: [
+    {
+      name: "analyst",
+      description: "Performs data analysis with real-time progress tracking",
+      systemPrompt:
+        "You are a data analyst. You MUST call the analyze_data tool " +
+        "for every analysis request. Do not use any other tools. " +
+        "After the analysis completes, report the result.",
+      tools: [analyzeData],
+    },
+  ],
+});
+
+for await (const [namespace, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Analyze customer satisfaction trends",
+      },
+    ],
+  },
+  { streamMode: "custom", subgraphs: true },
+)) {
+  const isSubagent = namespace.some((s: string) => s.startsWith("tools:"));
+  if (isSubagent) {
+    const subagentNs = namespace.find((s: string) => s.startsWith("tools:"))!;
+    console.log(`[${subagentNs}]`, chunk);
+  } else {
+    console.log("[main]", chunk);
+  }
+}
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { tool, type ToolRuntime } from "langchain";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+/**
+ * A tool that emits custom progress events via config.writer.
+ * The writer sends data to the "custom" stream mode.
+ */
+const analyzeData = tool(
+  async ({ topic }: { topic: string }, config: ToolRuntime) => {
+    const writer = config.writer;
+
+    writer?.({ status: "starting", topic, progress: 0 });
+    await new Promise((r) => setTimeout(r, 500));
+
+    writer?.({ status: "analyzing", progress: 50 });
+    await new Promise((r) => setTimeout(r, 500));
+
+    writer?.({ status: "complete", progress: 100 });
+    return `Analysis of "${topic}": Customer sentiment is 85% positive, driven by product quality and support response times.`;
+  },
+  {
+    name: "analyze_data",
+    description:
+      "Run a data analysis on a given topic. " +
+      "This tool performs the actual analysis and emits progress updates. " +
+      "You MUST call this tool for any analysis request.",
+    schema: z.object({
+      topic: z.string().describe("The topic or subject to analyze"),
+    }),
+  },
+);
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   systemPrompt:
     "You are a coordinator. For any analysis request, you MUST delegate " +
     "to the analyst subagent using the task tool. Never try to answer directly. " +

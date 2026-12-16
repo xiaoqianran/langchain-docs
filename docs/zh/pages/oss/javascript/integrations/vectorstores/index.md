@@ -33,7 +33,7 @@ flowchart LR
 
 ### 接口
 
-LangChain 为矢量商店提供统一的界面，允许您：
+LangChain 为矢量商店提供统一的接口，允许您：
 
 * `addDocuments` - 将文档添加到商店。
 * `delete` - 按 ID 删除存储的文档。
@@ -615,31 +615,29 @@ LangChain.js 与各种矢量商店集成。您可以查看下面的完整列表�
 
 ## 所有向量存储
 
-|矢量商店 |下载 |
-| :-| :-|
-| [⟦T90⟧](/oss/javascript/integrations/vectorstores/weaviate) | [  ⟦T110⟧](https://www.npmjs.com/package/@langchain/weaviate) |
-| [⟦T91⟧](/oss/javascript/integrations/vectorstores/pinecone) | [  ⟦T111⟧](https://www.npmjs.com/package/@langchain/pinecone) |
-| [⟦T92⟧](/oss/javascript/integrations/vectorstores/mongodb_atlas) | [  ⟦T112⟧](https://www.npmjs.com/package/@langchain/mongodb) |
-| [⟦T93⟧](/oss/javascript/integrations/vectorstores/qdrant) | [  ⟦T113⟧](https://www.npmjs.com/package/@langchain/qdrant) |
-| [⟦T94⟧](/oss/javascript/integrations/vectorstores/redis) | [  ⟦T114⟧](https://www.npmjs.com/package/@langchain/redis) |
-| [⟦T95⟧](/oss/javascript/integrations/vectorstores/oracleai) | [  ⟦T115⟧](https://www.npmjs.com/package/@oracle/langchain-oracledb) |
-| [⟦T96⟧](/oss/javascript/integrations/vectorstores/pgvector) | [  ⟦T116⟧](https://www.npmjs.com/package/@langchain/pgvector) |
-| [⟦T97⟧](/oss/javascript/integrations/vectorstores/cloudflare_vectorize) | [  ⟦T117⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
-| [⟦T98⟧](/oss/javascript/integrations/vectorstores/turbopuffer) | [  ⟦T118⟧](https://www.npmjs.com/package/@langchain/turbopuffer) |
-| [⟦T99⟧](/oss/javascript/integrations/vectorstores/google_cloudsql_pg) | [  ⟦T119⟧](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
-| [⟦T100⟧](/oss/javascript/integrations/vectorstores/azure_cosmosdb_mongodb) | [  ⟦T120⟧](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
-| [⟦T101⟧](/oss/javascript/integrations/vectorstores/azure_cosmosdb_nosql) | [  ⟦T121⟧](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
-| [⟦T102⟧](/oss/javascript/integrations/vectorstores/azure_documentdb) | [  ⟦T122⟧](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
-| [⟦T103⟧](/oss/javascript/integrations/vectorstores/neo4jvector) | [  ⟦T123⟧](https://www.npmjs.com/package/@langchain/neo4j) |
-| [⟦T104⟧](/oss/javascript/integrations/vectorstores/sap_hanavector) | [  ⟦T124⟧](https://www.npmjs.com/package/@sap/hana-langchain) |
-| [⟦T105⟧](https://docs.rushdb.com/connect/langchain) | [  ⟦T125⟧](https://www.npmjs.com/package/@rushdb/langchain) |
-| [⟦T106⟧](https://docs.lambdadb.ai/guides/get-started/quickstart) | [  ⟦T126⟧](https://www.npmjs.com/package/@functional-systems/langchain-lambdadb) |
-| [⟦T107⟧](https://infino.ai/docs) | [  ⟦T127⟧](https://www.npmjs.com/package/@infino-ai/langchain-infino) |
-| [⟦T108⟧](/oss/javascript/integrations/vectorstores/ydb) | [  ⟦T128⟧](https://www.npmjs.com/package/@ydbjs/langchain) |
-| [⟦T109⟧](/oss/javascript/integrations/vectorstores/memory) |不适用 |
+|矢量商店 |按 ID 删除 |过滤|按矢量搜索|用分数搜索 |异步 |添加文档中的 ID |下载 |
+| :- | :- | :- | :- | :- | :- | :- | :- |
+| [⟦T90⟧](/oss/javascript/integrations/vectorstores/weaviate) | | | | | | | [  ⟦T110⟧](https://www.npmjs.com/package/@langchain/weaviate) |
+| [⟦T91⟧](/oss/javascript/integrations/vectorstores/pinecone) | | | | | | | [  ⟦T111⟧](https://www.npmjs.com/package/@langchain/pinecone) |
+| [⟦T92⟧](/oss/javascript/integrations/vectorstores/mongodb_atlas) | | | | | | | [  ⟦T112⟧](https://www.npmjs.com/package/@langchain/mongodb) |
+| [⟦T93⟧](/oss/javascript/integrations/vectorstores/qdrant) | | | | | | | [  ⟦T113⟧](https://www.npmjs.com/package/@langchain/qdrant) |
+| [⟦T94⟧](/oss/javascript/integrations/vectorstores/redis) | | | | | | | [  ⟦T114⟧](https://www.npmjs.com/package/@langchain/redis) |
+| [⟦T95⟧](/oss/javascript/integrations/vectorstores/pgvector) | | | | | | | [  ⟦T115⟧](https://www.npmjs.com/package/@langchain/pgvector) |
+| [⟦T96⟧](/oss/javascript/integrations/vectorstores/cloudflare_vectorize) | | | | | | | [  ⟦T116⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
+| [⟦T97⟧](/oss/javascript/integrations/vectorstores/google_cloudsql_pg) | | | | | | | [  ⟦T117⟧](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
+| [⟦T98⟧](/oss/javascript/integrations/vectorstores/turbopuffer) | | | | | | | [  ⟦T118⟧](https://www.npmjs.com/package/@langchain/turbopuffer) |
+| [⟦T99⟧](/oss/javascript/integrations/vectorstores/neo4jvector) | | | | | | | [  ⟦T119⟧](https://www.npmjs.com/package/@langchain/neo4j) |
+| [⟦T100⟧](/oss/javascript/integrations/vectorstores/azure_cosmosdb_mongodb) | | | | | | | [  ⟦T120⟧](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
+| [⟦T101⟧](/oss/javascript/integrations/vectorstores/azure_cosmosdb_nosql) | | | | | | | [  ⟦T121⟧](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
+| [⟦T102⟧](/oss/javascript/integrations/vectorstores/azure_documentdb) | | | | | | | [  ⟦T122⟧](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
+| [⟦T103⟧](/oss/javascript/integrations/vectorstores/ydb) | | | | | | | [  ⟦T123⟧](https://www.npmjs.com/package/@ydbjs/langchain) |
+| [⟦T104⟧](/oss/javascript/integrations/vectorstores/sap_hanavector) | | | | | | | [  ⟦T124⟧](https://www.npmjs.com/package/@sap/hana-langchain) |
+| [⟦T105⟧](https://docs.lambdadb.ai/guides/get-started/quickstart) | | | | | | | [  ⟦T125⟧](https://www.npmjs.com/package/@functional-systems/langchain-lambdadb) |
+| [⟦T106⟧](https://docs.rushdb.com/connect/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T126⟧](https://www.npmjs.com/package/@rushdb/langchain) |
+| [⟦T107⟧](https://infino.ai/docs) | | | | | | | [  ⟦T127⟧](https://www.npmjs.com/package/@infino-ai/langchain-infino) |
+| [⟦T108⟧](/oss/javascript/integrations/vectorstores/memory) | | | | | | |不适用 |
+| [⟦T109⟧](/oss/javascript/integrations/vectorstores/oracleai) | | | | | | |不适用 |
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
-
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/integrations/vectorstores/index.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/integrations/vectorstores/index.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

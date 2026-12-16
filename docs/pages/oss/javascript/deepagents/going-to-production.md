@@ -253,6 +253,41 @@ await agent.invoke(
 );
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { uuid7 } from "langsmith";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const contextSchema = z.object({ userId: z.string() });
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  contextSchema,
+});
+
+// Start a conversation
+const config = { configurable: { thread_id: uuid7() } };
+await agent.invoke(
+  { messages: [{ role: "user", content: "Plan a 3-day trip to Tokyo" }] },
+  { ...config, context: { userId: "user-123" } },
+);
+
+// Follow-up on the same conversation: reuse the same thread_id
+await agent.invoke(
+  { messages: [{ role: "user", content: "Make it 5 days instead" }] },
+  { ...config, context: { userId: "user-123" } },
+);
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/3967465e-3556-4321-8e61-a9e3b785bbf5/r)
 >
 > Open a public LangSmith run for this example.
@@ -1239,6 +1274,99 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >
 > export const agent = await createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   backend,
+>   middleware: [createSandboxSyncMiddleware(sandboxBackend)],
+> });
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createMiddleware } from "langchain";
+> import {
+>   createDeepAgent,
+>   CompositeBackend,
+>   LangSmithSandbox,
+>   StoreBackend,
+> } from "deepagents";
+> import { SandboxClient } from "langsmith/sandbox";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> function safeFilename(key: string): string {
+>   const name = key.split("/").pop()!;
+>   if (name.includes("..") || /[*?]/.test(name)) {
+>     throw new Error(`Invalid key: ${key}`);
+>   }
+>   return name;
+> }
+>
+> // Call the sandbox directly. CompositeBackend routes /skills/ and /memories/
+> // to StoreBackend, so uploadFiles on the composite would write back to the
+> // store instead of seeding the container.
+> const createSandboxSyncMiddleware = (sandbox: LangSmithSandbox) => {
+>   return createMiddleware({
+>     name: "SandboxSyncMiddleware",
+>     beforeAgent: async (state, runtime) => {
+>       // Upload skill scripts and memories into the sandbox
+>       const userId = runtime.serverInfo.user.identity; // [!code highlight]
+>       const store = runtime.store;
+>       const encoder = new TextEncoder();
+>       const files: [string, Uint8Array][] = [];
+>       for (const item of await store.search(["skills", userId])) {
+>         const name = safeFilename(item.key);
+>         files.push([`/skills/${name}`, encoder.encode(item.value.content)]);
+>       }
+>       for (const item of await store.search(["memories", userId])) {
+>         const name = safeFilename(item.key);
+>         files.push([`/memories/${name}`, encoder.encode(item.value.content)]);
+>       }
+>       if (files.length > 0) {
+>         await sandbox.uploadFiles(files);
+>       }
+>     },
+>     afterAgent: async (state, runtime) => {
+>       // Sync updated memories back to the store
+>       const userId = runtime.serverInfo.user.identity; // [!code highlight]
+>       const store = runtime.store;
+>       const items = await store.search(["memories", userId]);
+>       const results = await sandbox.downloadFiles(
+>         items.map((item) => `/memories/${item.key}`),
+>       );
+>       const decoder = new TextDecoder();
+>       for (const result of results) {
+>         if (result.content) {
+>           await store.put(
+>             ["memories", userId],
+>             result.path.split("/").pop()!,
+>             { content: decoder.decode(result.content) },
+>           );
+>         }
+>       }
+>     },
+>   });
+> };
+>
+> const client = new SandboxClient();
+> const lsSandbox = await client.createSandbox();
+> const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
+>
+> const backend = new CompositeBackend(sandboxBackend, {
+>   "/skills/": new StoreBackend({
+>     namespace: (rt) => ["skills", rt.serverInfo.user.identity], // [!code highlight]
+>   }),
+>   "/memories/": new StoreBackend({
+>     namespace: (rt) => ["memories", rt.serverInfo.user.identity], // [!code highlight]
+>   }),
+> });
+>
+> export const agent = await createDeepAgent({
+>   model: gatewayModel,
 >   backend,
 >   middleware: [createSandboxSyncMiddleware(sandboxBackend)],
 > });

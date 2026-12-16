@@ -44,7 +44,7 @@ The structured response is returned in the `structuredResponse` key of the agent
 
 > [!TIP]
 >
-> Support for native structured output features is read dynamically from the model's [profile data](/oss/javascript/langchain/models#model-profiles) if using `langchain>=1.1`. If data are not available, use another condition or specify manually:
+> Support for native structured output features is read dynamically from the model's [profile data](/oss/javascript/langchain/models#model-profiles). If data are not available, use another condition or specify manually:
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > const customProfile: ModelProfile = {

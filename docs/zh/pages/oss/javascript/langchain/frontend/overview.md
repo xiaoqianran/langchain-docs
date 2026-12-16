@@ -19,7 +19,7 @@ LangChain 前端 SDK 不仅是为 **代理应用程序** 构建的
 
 > [!注意]
 >
-> 这些模式使用`@langchain/react` 2.0。如果您使用的是早期版本，请参阅[⟦T6⟧ 2.0 migration guide](/oss/javascript/migrate/react-v2)。 Vue、Svelte 和 Angular 软件包没有 2.0。对于它们，请使用 0.4.x 行（npm 标记 `lts`），它通过代理服务器的运行流进行流式传输，就像 `@langchain/react` 2.0 一样。
+> 这些模式使用`@langchain/react` 2.0。如果您使用的是早期版本，请参阅[⟦T6⟧ 2.0 migration guide](/oss/javascript/migrate/react-v2)。 Vue、Svelte 和 Angular 软件包不再维护。在这些框架中，请使用 `@langchain/langgraph-sdk` 中的 `client.runs.stream` 代替：请参阅 [Stream from a deployment](/oss/javascript/migrate/event-streaming#stream-from-a-deployment)。
 
 ## 架构
 
@@ -131,13 +131,13 @@ const stream = useStream<typeof myAgent>({
 
 > [卡][Generative UI](/oss/javascript/langchain/frontend/generative-ui-overview)
 >
-> 呈现代理生成的界面，涵盖从受控到声明到开放式的各种范围。### 显示代理操作
+> 渲染代理生成的界面，涵盖从受控到声明到开放式的各种范围。### 显示代理操作
 
-> [卡][Tool calling](/oss/javascript/langchain/frontend/tool-calling)
+> [卡片][Tool calling](/oss/javascript/langchain/frontend/tool-calling)
 >
 > 将工具调用显示为包含加载和错误状态的丰富、类型安全的 UI 卡。
 
-> [卡片][Headless tools](/oss/javascript/langchain/frontend/headless-tools)
+> [卡][Headless tools](/oss/javascript/langchain/frontend/headless-tools)
 >
 > 在客户端上运行浏览器和设备 API，同时在代理上保留类型化工具架构。
 
@@ -189,7 +189,7 @@ SDK 拥有代理运行时状态、可恢复性、中断和检查点
 
 > [卡][assistant-ui](/oss/javascript/langchain/frontend/integrations/assistant-ui)
 >
-> Headless React 框架，具有内置线程管理、分支和附件支持。
+> 无头 React 框架，具有内置线程管理、分支和附件支持。
 
 > [卡][OpenUI](/oss/javascript/langchain/frontend/integrations/openui)
 >

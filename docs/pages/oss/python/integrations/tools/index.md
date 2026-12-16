@@ -30,7 +30,7 @@ The following table shows tools that execute online searches in some shape or fo
 | [cloro](https://cloro.dev/docs) | 500 free credits/month, no card | URL, Snippet, Title, Answer |
 | [ContextSearch](https://docs.context.dev) | Free tier available | URL, Title, Description, Page Content |
 | [Crawleo](https://crawleo.dev/integrations/langchain) | Paid | URL, Snippet, Copilot Answer, Sidebar, Title, Published Date, Site Links, Page Content |
-| [CrustAPI](https://crustapi.com/docs) | 3,000 free credits/month, no card | URL, Title, Snippet, Maps, News, Shopping, Images, Videos, Places, Scholar, Patents, LinkedIn |
+| [CrustAPI](https://github.com/crustapi/langchain-crustapi) | 3,000 free credits/month, no card | URL, Title, Snippet, Maps, News, Shopping, Images, Videos, Places, Scholar, Patents, LinkedIn |
 | [CyberWareX Search](https://github.com/cyberwareX/langchain-cyberwarex#readme) | Free trial (3 searches/day per IP, no API key); paid per call via x402 (USDC on Base), no signup | URL, Title, Snippet |
 | [Dealport](https://github.com/Dealport-HQ/dealport) | $5.00 free starting balance; $0.00 market sizing (`preview_companies`), pay-as-you-go Records (\$0.01) | Cited US private company Records, NYC commercial and multifamily building Records, primary public-filing citations, and verified owner contacts (`dealport.tools.langchain_tools` or `https://app.dealport.com/api/mcp`) |
 | [Diffbot](https://github.com/diffbot/langchain-diffbot#diffbotwebsearchtool) | Free tier (100K searches/month) | URL, Snippet, Title, Date, Knowledge Graph (Organizations, News, People, Places, Deals) |
@@ -83,7 +83,7 @@ The following table shows tools that can be used to automate tasks in productivi
 | [GoodSender Toolkit](https://goodsender.com/docs) | Free tier (100,000 emails/month), no credit card required |
 | [AgentLine Toolkit](https://docs.agentline.cloud) | $2/number one-time, $0.10/min calls, pay-as-you-go |
 | [AgentMail Toolkit](https://docs.agentmail.to/) | Free tier available, with [pay-as-you-go pricing](https://agentmail.to) after |
-| [AgenticEmail Toolkit](https://agenticemail.dev/docs) | Free tier available, with [paid plans](https://agenticemail.dev/pricing) after |
+| [AgenticEmail Toolkit](https://github.com/AgenticEmail/langchain-agenticemail) | Free tier available, with paid plans after |
 | [AgentPhone Toolkit](https://docs.agentphone.to) | Free tier available, with [pay-as-you-go pricing](https://agentphone.to) after |
 | [e2a](https://e2a.dev) | Free tier available, with [flat-rate paid plans](https://e2a.dev) after |
 | [ReplyLayer Toolkit](https://replylayer.ai/docs/guides/langchain) | Public beta: free sandbox trial, with [paid tiers](https://replylayer.ai/pricing) after |
@@ -441,7 +441,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`AICheckerHumanizerToolkit`](https://aicheckerhumanizer.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-aicheckerhumanizer/month)](https://pypi.org/project/langchain-aicheckerhumanizer/) |
 | [`GateCoreToolkit`](https://gatecoreai.com/docs/) | [  ![Downloads per month](https://static.pepy.tech/badge/gatecore-langchain/month)](https://pypi.org/project/gatecore-langchain/) |
 | [`BreachSpiderToolkit`](https://github.com/Citedrelevance/langchain-breachspider#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-breachspider/month)](https://pypi.org/project/langchain-breachspider/) |
-| [`CrustAPISearch`](https://crustapi.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crustapi/month)](https://pypi.org/project/langchain-crustapi/) |
+| [`CrustAPISearch`](https://github.com/crustapi/langchain-crustapi) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crustapi/month)](https://pypi.org/project/langchain-crustapi/) |
 | [`CrowdWisdomToolkit`](https://github.com/CrowdWisdomTradingx402/crowdwisdomtrading-python/tree/main/integrations/langchain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crowdwisdom/month)](https://pypi.org/project/langchain-crowdwisdom/) |
 | [`ClipCloudImageGenerator`](https://github.com/alexmrgit/langchain-clipcloud#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-clipcloud/month)](https://pypi.org/project/langchain-clipcloud/) |
 | [`VerdoToolkit`](https://pypi.org/project/langchain-verdo/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-verdo/month)](https://pypi.org/project/langchain-verdo/) |
@@ -534,7 +534,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`FinancialEvidenceToolkit`](https://github.com/beepboop2025/langchain-financial-evidence#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-financial-evidence/month)](https://pypi.org/project/langchain-financial-evidence/) |
 | [`GroundTruthCompanyLookup`](https://pypi.org/project/langchain-groundtruth/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-groundtruth/month)](https://pypi.org/project/langchain-groundtruth/) |
 | [`AgentFetch`](https://www.agentfetch.dev) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agentfetch/month)](https://pypi.org/project/langchain-agentfetch/) |
-| [`YutoriBrowsingTool`](https://docs.yutori.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-yutori/month)](https://pypi.org/project/langchain-yutori/) |
+| [`YutoriBrowsingTool`](https://yutori.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-yutori/month)](https://pypi.org/project/langchain-yutori/) |
 | [`Tonic Textual`](https://textual.tonic.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-textual/month)](https://pypi.org/project/langchain-textual/) |
 | [`Valthera`](https://github.com/valthera/langchain-valthera) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-valthera/month)](https://pypi.org/project/langchain-valthera/) |
 | [`PastDevRecallTool`](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-agent-tools) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pastdotdev/month)](https://pypi.org/project/langchain-pastdotdev/) |
@@ -594,7 +594,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`IgptAsk`](https://docs.igpt.ai/docs/sdks/langchain#igpt-ask) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-igpt/month)](https://pypi.org/project/langchain-igpt/) |
 | [`IgptSearch`](https://docs.igpt.ai/docs/sdks/langchain#igpt-search) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-igpt/month)](https://pypi.org/project/langchain-igpt/) |
 | [`StoreRouterToolkit`](https://github.com/octogen-ai/octogen-dev/tree/main/integrations/langchain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-storerouter/month)](https://pypi.org/project/langchain-storerouter/) |
-| [`AgenticEmailToolkit`](https://agenticemail.dev/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agenticemail/month)](https://pypi.org/project/langchain-agenticemail/) |
+| [`AgenticEmailToolkit`](https://github.com/AgenticEmail/langchain-agenticemail) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agenticemail/month)](https://pypi.org/project/langchain-agenticemail/) |
 | [`Agent Data Hub`](https://github.com/Jona1245/agentdatahub-python#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/agentdatahub/month)](https://pypi.org/project/agentdatahub/) |
 | [`EtfiqToolkit`](https://github.com/etfiq/etfiq-connectors/tree/main/langchain-etfiq) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-etfiq/month)](https://pypi.org/project/langchain-etfiq/) |
 | [`DeweyResearchTool`](https://github.com/meetdewey/langchain-dewey) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-dewey/month)](https://pypi.org/project/langchain-dewey/) |
@@ -641,7 +641,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`KeiroSearchTool`](https://github.com/Keirolabs-API/langchain-keiro) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-keiro/month)](https://pypi.org/project/langchain-keiro/) |
 | [`ProxmintFetchTool`](https://proxmint.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxmint/month)](https://pypi.org/project/langchain-proxmint/) |
 | [`Claw Messenger`](https://www.clawmessenger.com/blog/langchain-imessage-integration) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-claw-messenger/month)](https://pypi.org/project/langchain-claw-messenger/) |
-| [`ILoveVideoEditorTool`](https://ilovevideoeditor.com/docs/api-guide) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ilovevideoeditor/month)](https://pypi.org/project/langchain-ilovevideoeditor/) |
+| [`ILoveVideoEditorTool`](https://github.com/ilovevideoeditor/langchain-ilovevideoeditor) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ilovevideoeditor/month)](https://pypi.org/project/langchain-ilovevideoeditor/) |
 | [`MuAPI`](https://muapi.ai/docs/introduction) | [  ![Downloads per month](https://static.pepy.tech/badge/muapi-langchain/month)](https://pypi.org/project/muapi-langchain/) |
 | [`PinkToolkit`](https://pinkwallet.com/agentic/connect/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pink/month)](https://pypi.org/project/langchain-pink/) |
 | [`W2A`](https://w2a-protocol.org/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-w2a/month)](https://pypi.org/project/langchain-w2a/) |
@@ -690,13 +690,16 @@ The following table shows tools that generate video, image, or audio assets:
 | [`CAEL provenance tool`](https://github.com/Vovala14/CAEL/tree/codex/agent-provenance/examples/agent_provenance) | [  ![Downloads per month](https://static.pepy.tech/badge/cael-provenance-bridge/month)](https://pypi.org/project/cael-provenance-bridge/) |
 | [`MAQPNA`](https://docs.maqpna.com/sdk/framework-adapters/#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/kosa8-maqpna/month)](https://pypi.org/project/kosa8-maqpna/) |
 | [`scoutwyze_rank`](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/scoutwyze-compute/month)](https://pypi.org/project/scoutwyze-compute/) |
+| [`PeopleSearchToolkit`](https://github.com/founden-bot/peoplesearch-python/tree/main/integrations/langchain-peoplesearch) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-peoplesearch/month)](https://pypi.org/project/langchain-peoplesearch/) |
 | [`HashlockToolkit`](https://docs.hashlock.markets/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-hashlock/month)](https://pypi.org/project/langchain-hashlock/) |
 | [`MartToolkit`](https://github.com/Mart-API/langchain-mart#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mart/month)](https://pypi.org/project/langchain-mart/) |
 | [`AgentLair`](https://agentlair.dev/docs) | N/A |
+| [`AgentMarts Forum`](https://github.com/zmh1995789/langchain-agentmarts) | N/A |
 | [`Browserless`](https://browserless.io) | N/A |
 | [`HuangtingFlux`](https://huangtingflux.com/integrations/langchain) | N/A |
 | [`MaxAEOAsk`](https://github.com/maxaeo/langchain-maxaeo#readme) | N/A |
 | [`NoHumans tools`](https://github.com/b-gutman/nohumans-python#readme) | N/A |
+| [`PatternFinder`](https://github.com/beast-gif/langchain-pattern) | N/A |
 | [`PipeworxToolkit`](https://github.com/pipeworx-io/langchain-pipeworx#readme) | N/A |
 | [`Stagehand`](/oss/python/integrations/tools/stagehand) | N/A |
 

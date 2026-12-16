@@ -754,6 +754,50 @@ Deep Agents supports different backends depending on how you want to store and m
 >     config={"configurable": {"thread_id": "12345"}},
 > )
 > ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from urllib.request import urlopen
+> from deepagents import create_deep_agent
+> from deepagents.backends import StateBackend
+> from deepagents.backends.utils import create_file_data
+> from langgraph.checkpoint.memory import MemorySaver
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> checkpointer = MemorySaver()
+> backend = StateBackend()
+>
+> skill_url = "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/libs/code/examples/skills/langgraph-docs/SKILL.md"
+> with urlopen(skill_url) as response:
+>     skill_content = response.read().decode('utf-8')
+>
+> skills_files = {
+>     "/skills/langgraph-docs/SKILL.md": create_file_data(skill_content),
+> }
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=backend,
+>     skills=["/skills/"],
+>     checkpointer=checkpointer,
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [{"role": "user", "content": "What is langgraph?"}],
+>         # Seed the default StateBackend's in-state filesystem (virtual paths must start with "/").
+>         "files": skills_files,
+>     },
+>     config={"configurable": {"thread_id": "12345"}},
+> )
+> ```
 
 > [tab] StoreBackend
 >
@@ -1273,6 +1317,44 @@ store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    backend=CompositeBackend(
+        default=StateBackend(),
+        routes={
+            "/skills/": StoreBackend(
+                namespace=lambda rt: ("curated-skills", rt.context.org_id),
+            ),
+        },
+    ),
+    skills=["/skills/"],
+    permissions=[
+        FilesystemPermission(
+            operations=["write"],
+            paths=["/skills/**"],
+            mode="deny",
+        ),
+    ],
+    store=store,
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import FilesystemPermission, create_deep_agent
+from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
+from langgraph.store.memory import InMemoryStore
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
+
+agent = create_deep_agent(
+    model=gateway_model,
     backend=CompositeBackend(
         default=StateBackend(),
         routes={
@@ -2063,6 +2145,110 @@ async def main() -> None:
     try:
         agent = create_deep_agent(
             model="ollama:north-mini-code-1.0",
+            backend=backend,
+            skills=["/skills/"],
+            store=store,
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
+        )
+
+    finally:
+        client.delete_sandbox(ls_sandbox.name)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+import asyncio
+from pathlib import Path
+from typing import Any
+
+from deepagents import create_deep_agent
+from deepagents.backends import CompositeBackend, StoreBackend
+from deepagents.backends.langsmith import LangSmithSandbox
+from deepagents.backends.utils import create_file_data
+from langchain.agents.middleware import AgentMiddleware, AgentState
+
+from langgraph.runtime import Runtime
+from langgraph.store.memory import InMemoryStore
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+# Identical skill bundles for every user: one shared store namespace.
+SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
+
+
+class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
+    """Copy shared skill files from the store into the sandbox before each agent run."""
+
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
+        super().__init__()
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
+
+    async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
+        store = runtime.store
+
+        files: list[tuple[str, bytes]] = []
+        for item in await store.asearch(SKILLS_SHARED_NAMESPACE):
+            key = str(item.key)
+            if ".." in key or any(c in key for c in ("*", "?")):
+                msg = f"Invalid key: {key}"
+                raise ValueError(msg)
+            normalized = key if key.startswith("/") else f"/{key}"
+            files.append((f"/skills{normalized}", item.value["content"].encode()))
+
+        if files:
+            await self.sandbox.aupload_files(files)
+
+
+async def seed_skill_store(store: InMemoryStore) -> None:
+    """Load canonical skill files from disk into the shared store namespace (run once at deploy).
+    You can retrieve skills from any source (local filesystem, remote URL, etc.).
+    """
+    skills_dir = Path(__file__).resolve().parent / "skills"
+    for file_path in sorted(p for p in skills_dir.rglob("*") if p.is_file()):
+        rel = file_path.relative_to(skills_dir).as_posix()
+        key = f"/{rel}"
+        await store.aput(
+            SKILLS_SHARED_NAMESPACE,
+            key,
+            create_file_data(file_path.read_text(encoding="utf-8")),
+        )
+
+
+async def main() -> None:
+    store = InMemoryStore()
+    await seed_skill_store(store)
+
+    client = SandboxClient()
+    ls_sandbox = client.create_sandbox()
+    sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+
+    backend = CompositeBackend(
+        default=sandbox_backend,
+        routes={
+            "/skills/": StoreBackend(
+                store=store,
+                namespace=lambda _rt: SKILLS_SHARED_NAMESPACE,
+            ),
+        },
+    )
+
+    try:
+        agent = create_deep_agent(
+            model=gateway_model,
             backend=backend,
             skills=["/skills/"],
             store=store,

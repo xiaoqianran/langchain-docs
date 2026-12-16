@@ -92,6 +92,27 @@ const agent = await createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: "You are a helpful assistant.",
+  tools: [search, fetchUrl],
+  memory: ["./AGENTS.md"],
+  skills: ["./skills/"],
+});
+```
+
 | Parameter | What it does |
 | - | - |
 | `model` | Which model to use |
@@ -764,6 +785,62 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import { TavilySearch } from "@langchain/tavily";
+import { createDeepAgent } from "deepagents";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const internetSearch = tool(
+  async ({
+    query,
+    maxResults = 5,
+    topic = "general",
+    includeRawContent = false,
+  }: {
+    query: string;
+    maxResults?: number;
+    topic?: "general" | "news" | "finance";
+    includeRawContent?: boolean;
+  }) => {
+    const tavilySearch = new TavilySearch({
+      maxResults,
+      tavilyApiKey: process.env.TAVILY_API_KEY,
+      includeRawContent,
+      topic,
+    });
+    return await tavilySearch._call({ query });
+  },
+  {
+    name: "internet_search",
+    description: "Run a web search",
+    schema: z.object({
+      query: z.string().describe("The search query"),
+      maxResults: z.number().optional().default(5),
+      topic: z
+        .enum(["general", "news", "finance"])
+        .optional()
+        .default("general"),
+      includeRawContent: z.boolean().optional().default(false),
+    }),
+  },
+);
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  tools: [internetSearch],
+});
+```
+
 ### MCP tools
 
 > [!TIP]
@@ -944,6 +1021,39 @@ const result = await agent.invoke({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const { MultiServerMCPClient } = await import("@langchain/mcp-adapters");
+
+const client = new MultiServerMCPClient({
+    my_server: {
+        transport: "http",
+        url: "http://localhost:8000/mcp",
+    },
+});
+
+const tools = await client.getTools();
+
+const agent = await createDeepAgent({
+    model: gatewayModel,
+    tools,
+});
+
+const result = await agent.invoke({
+    messages: [{ role: "user", content: "Use the MCP server to help me." }],
+});
+```
+
 For detailed configuration options including stdio servers, OAuth authentication, tool filtering, and stateful sessions, see the full [MCP guide](/oss/javascript/langchain/mcp).
 
 ## System prompt
@@ -1044,6 +1154,29 @@ const researchInstructions =
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  systemPrompt: researchInstructions,
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const researchInstructions =
+  `You are an expert researcher. ` +
+  `Your job is to conduct thorough research, and then ` +
+  `write a polished report.`;
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   systemPrompt: researchInstructions,
 });
 ```
@@ -1511,6 +1644,64 @@ const agent = await createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool, createMiddleware } from "langchain";
+import { createDeepAgent } from "deepagents";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const getWeather = tool(
+  ({ city }: { city: string }) => {
+    return `The weather in ${city} is sunny.`;
+  },
+  {
+    name: "get_weather",
+    description: "Get the weather in a city.",
+    schema: z.object({
+      city: z.string(),
+    }),
+  },
+);
+
+let callCount = 0;
+
+const logToolCallsMiddleware = createMiddleware({
+  name: "LogToolCallsMiddleware",
+  wrapToolCall: async (request, handler) => {
+    // Intercept and log every tool call - demonstrates cross-cutting concern
+    callCount += 1;
+    const toolName = request.toolCall.name;
+
+    console.log(`[Middleware] Tool call #${callCount}: ${toolName}`);
+    console.log(
+      `[Middleware] Arguments: ${JSON.stringify(request.toolCall.args)}`,
+    );
+
+    // Execute the tool call
+    const result = await handler(request);
+
+    // Log the result
+    console.log(`[Middleware] Tool call #${callCount} completed`);
+
+    return result;
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  tools: [getWeather] as any,
+  middleware: [logToolCallsMiddleware] as any,
+});
+```
+
 > [!WARNING]
 >
 > **Do not mutate attributes after initialization**
@@ -1683,6 +1874,25 @@ import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  middleware: [createCodeInterpreterMiddleware()],
+});
+```
+
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   middleware: [createCodeInterpreterMiddleware()],
 });
 ```
@@ -2085,6 +2295,71 @@ const agent = createDeepAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import { TavilySearch } from "@langchain/tavily";
+import { createDeepAgent, type SubAgent } from "deepagents";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const internetSearch = tool(
+  async ({
+    query,
+    maxResults = 5,
+    topic = "general",
+    includeRawContent = false,
+  }: {
+    query: string;
+    maxResults?: number;
+    topic?: "general" | "news" | "finance";
+    includeRawContent?: boolean;
+  }) => {
+    const tavilySearch = new TavilySearch({
+      maxResults,
+      tavilyApiKey: process.env.TAVILY_API_KEY,
+      includeRawContent,
+      topic,
+    });
+    return await tavilySearch._call({ query });
+  },
+  {
+    name: "internet_search",
+    description: "Run a web search",
+    schema: z.object({
+      query: z.string().describe("The search query"),
+      maxResults: z.number().optional().default(5),
+      topic: z
+        .enum(["general", "news", "finance"])
+        .optional()
+        .default("general"),
+      includeRawContent: z.boolean().optional().default(false),
+    }),
+  },
+);
+
+const researchSubagent: SubAgent = {
+  name: "research-agent",
+  description: "Used to research more in depth questions",
+  systemPrompt: "You are a great researcher",
+  tools: [internetSearch],
+  model: gatewayModel, // Optional override, defaults to main agent model
+};
+const subagents = [researchSubagent];
+
+const agent = createDeepAgent({
+  model: "google:gemini-4-hydrogen",
+  subagents,
+});
+```
+
 For more information, see [Subagents](/oss/javascript/deepagents/subagents).
 
 ## Backends
@@ -2184,6 +2459,24 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 > });
 > ```
 >
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, FilesystemBackend } from "deepagents";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
+>   backend: new FilesystemBackend({ rootDir: ".", virtualMode: true }),
+> });
+> ```
+>
 > > [!TIP]
 > >
 > > Wrap `FilesystemBackend` in a `CompositeBackend` to prevent internal agent data (offloaded tool results, conversation history) from being written to disk alongside your project files. See the [recommended pattern](/oss/javascript/deepagents/backends#filesystembackend-local-disk).
@@ -2271,6 +2564,26 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >
 > const agent = createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   backend,
+> });
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, LocalShellBackend } from "deepagents";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const backend = new LocalShellBackend({ workingDirectory: "." });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
 >   backend,
 > });
 > ```
@@ -2389,6 +2702,32 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >
 > const agent = createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   backend: new StoreBackend({
+>     namespace: ({ config }) => [
+>       String(config?.configurable?.langgraph_auth_user_id),
+>     ],
+>   }),
+>   store,
+> });
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, StoreBackend } from "deepagents";
+> import { InMemoryStore } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Agent Server
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
 >   backend: new StoreBackend({
 >     namespace: ({ config }) => [
 >       String(config?.configurable?.langgraph_auth_user_id),
@@ -2561,6 +2900,37 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >
 > const agent = createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   backend: new CompositeBackend(new StateBackend(), {
+>     "/memories/": new StoreBackend({
+>       namespace: () => ["memories"],
+>     }),
+>   }),
+>   store,
+> });
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import {
+>   createDeepAgent,
+>   CompositeBackend,
+>   StateBackend,
+>   StoreBackend,
+> } from "deepagents";
+> import { InMemoryStore } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const store = new InMemoryStore();
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
 >   backend: new CompositeBackend(new StateBackend(), {
 >     "/memories/": new StoreBackend({
 >       namespace: () => ["memories"],
@@ -3192,6 +3562,64 @@ You can pass one or more file paths to the `memory` parameter when creating your
 > );
 > ```
 >
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, type FileData } from "deepagents";
+> import { MemorySaver } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const AGENTS_MD_URL =
+>   "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md";
+>
+> async function fetchText(url: string): Promise<string> {
+>   const res = await fetch(url);
+>   if (!res.ok) {
+>     throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+>   }
+>   return await res.text();
+> }
+>
+> const agentsMd = await fetchText(AGENTS_MD_URL);
+> const checkpointer = new MemorySaver();
+>
+> function createFileData(content: string): FileData {
+>   const now = new Date().toISOString();
+>   return {
+>     content,
+>     mimeType: "text/plain",
+>     created_at: now,
+>     modified_at: now,
+>   };
+> }
+>
+> const agent = await createDeepAgent({
+>   model: gatewayModel,
+>   memory: ["/AGENTS.md"],
+>   checkpointer: checkpointer,
+> });
+>
+> const result = await agent.invoke(
+>   {
+>     messages: [
+>       {
+>         role: "user",
+>         content: "Please tell me what's in your memory files.",
+>       },
+>     ],
+>     // Seed the default StateBackend's in-state filesystem (virtual paths must start with "/").
+>     files: { "/AGENTS.md": createFileData(agentsMd) },
+>   },
+>   { configurable: { thread_id: "12345" } },
+> );
+> ```
+>
 > > [card] [View example trace](https://smith.langchain.com/public/cb53f429-51fb-4e20-9f8d-56bec0fc8eeb/r)
 > >
 > > Open a public LangSmith run for this example.
@@ -3590,6 +4018,71 @@ You can pass one or more file paths to the `memory` parameter when creating your
 > );
 > ```
 >
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, StoreBackend, type FileData } from "deepagents";
+> import { InMemoryStore, MemorySaver } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const AGENTS_MD_URL =
+>   "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md";
+>
+> async function fetchText(url: string): Promise<string> {
+>   const res = await fetch(url);
+>   if (!res.ok) {
+>     throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+>   }
+>   return await res.text();
+> }
+>
+> const agentsMd = await fetchText(AGENTS_MD_URL);
+>
+> function createFileData(content: string): FileData {
+>   const now = new Date().toISOString();
+>   return {
+>     content,
+>     mimeType: "text/plain",
+>     created_at: now,
+>     modified_at: now,
+>   };
+> }
+>
+> const store = new InMemoryStore();
+> const fileData = createFileData(agentsMd);
+> await store.put(["filesystem"], "/AGENTS.md", fileData);
+>
+> const checkpointer = new MemorySaver();
+>
+> const agent = await createDeepAgent({
+>   model: gatewayModel,
+>   backend: new StoreBackend({
+>     namespace: () => ["filesystem"],
+>   }),
+>   store: store,
+>   checkpointer: checkpointer,
+>   memory: ["/AGENTS.md"],
+> });
+>
+> const result = await agent.invoke(
+>   {
+>     messages: [
+>       {
+>         role: "user",
+>         content: "Please tell me what's in your memory files.",
+>       },
+>     ],
+>   },
+>   { configurable: { thread_id: "12345" } },
+> );
+> ```
+>
 > > [card] [View example trace](https://smith.langchain.com/public/854f2766-af40-4e68-b12c-618b31a24de1/r)
 > >
 > > Open a public LangSmith run for this example.
@@ -3725,6 +4218,35 @@ You can pass one or more file paths to the `memory` parameter when creating your
 >
 > const agent = await createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   backend: new FilesystemBackend({ rootDir: "/Users/user/{project}" }),
+>   memory: ["./AGENTS.md", "./.deepagents/AGENTS.md"],
+>   interruptOn: {
+>     read_file: true,
+>     write_file: true,
+>     delete_file: true,
+>   },
+>   checkpointer, // Required!
+> });
+> ```
+>
+> ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent, FilesystemBackend } from "deepagents";
+> import { MemorySaver } from "@langchain/langgraph";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> // Checkpointer is REQUIRED for human-in-the-loop
+> const checkpointer = new MemorySaver();
+>
+> const agent = await createDeepAgent({
+>   model: gatewayModel,
 >   backend: new FilesystemBackend({ rootDir: "/Users/user/{project}" }),
 >   memory: ["./AGENTS.md", "./.deepagents/AGENTS.md"],
 >   interruptOn: {

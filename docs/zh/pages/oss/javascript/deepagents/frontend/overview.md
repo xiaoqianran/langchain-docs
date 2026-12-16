@@ -10,7 +10,7 @@
 展示如何呈现子代理进度、任务规划、流内容以及
 使用 `createDeepAgent` 创建的代理提供类似 IDE 的沙盒体验。
 
-当 UI 使委托可见时，深度代理最为有用。而不是
+当 UI 使委派可见时，深度代理最为有用。而不是
 显示一个不透明的助手气泡，LangChain SDK 公开了
 协调器、子代理发现、自定义状态和沙箱支持的工件，以便
 用户可以检查长时间运行的任务是如何分解和完成的。
@@ -57,7 +57,7 @@ graph LR
   class SUB1,SUB2 purpleHighlight;
 ```
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
 
 const agent = createDeepAgent({
@@ -98,8 +98,8 @@ function App() {
 | `stream.messages` |协调员对话和最终综合。 |
 | `stream.subagents` |实时发现专业工作人员，包括状态和任务元数据。 |
 | `stream.values` |共享状态，例如待办事项、计划、报告部分、沙箱元数据或代理编写的任何自定义密钥。 |
-|工具调用状态|将文件系统、搜索、浏览器或域工具呈现为带有进度和结果的卡片。 |
-|中断|暂停委派的工作以供用户批准或丢失输入，而不会丢失运行状态。 |
+|工具调用状态 |将文件系统、搜索、浏览器或域工具呈现为带有进度和结果的卡片。 |
+|中断 |暂停委派的工作以供用户批准或丢失输入，而不会丢失运行状态。 |
 
 这使您可以构建感觉更接近 IDE、任务板或
 工作流程监视器而不是简单的聊天记录。

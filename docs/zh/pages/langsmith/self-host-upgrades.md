@@ -10,7 +10,7 @@
 >
 > 升级可以运行数据库迁移并重新启动LangSmith服务。在此期间，UI 和 API 可能不可用，并且可以删除在 API 无法访问时应用程序发送的跟踪。在升级之前，安排一个维护时段并向您的 LangSmith 实例的用户公布。调整窗口大小以覆盖迁移并重新启动。
 >
-> 降级不受官方支持，因为升级迁移和其他更改可能不向后兼容。如需回滚到之前版本，请通过[Support Portal](https://support.langchain.com)联系技术支持。
+> 不支持降级和回滚，因为升级迁移和其他更改可能不向后兼容。如果升级失败，请通过[Support Portal](https://support.langchain.com)联系技术支持。
 
 升级到 v0.18 将现有跟踪项目移至代理和环境，并更改 SCIM 和 SSO 组同步解析自定义角色的方式。升级之前，请阅读[What changes in LangSmith v0.18](/langsmith/self-host-agent-migration)和[Upgrade from v17 to v18](#upgrade-from-v17-to-v18)。
 
@@ -113,7 +113,7 @@ langsmith-queue-d58cb64f7-87d68          1/1     Running     0          15h
 
 ## 升级单独的沙箱集群
 
-当沙箱在 [separate cluster](/langsmith/self-host-sandbox-separate-cluster) 中运行时，每次升级都会涉及两个 Helm 版本：LangSmith 集群中的 `langsmith` 和沙箱集群中的 `langsmith-sandbox`。将两者保持在同一 LangSmith 版本上：
+当沙箱在 [separate cluster](/langsmith/self-host-sandbox-separate-cluster) 中运行时，每次升级都会涉及两个 Helm 版本：LangSmith 集群中的 `langsmith` 和沙箱集群中的 `langsmith-sandbox`。将两者保留在同一 LangSmith 版本上：
 
 * **订单**：先升级`langsmith`，然后在几天内升级`langsmith-sandbox`。不要在比控制平面更新的版本上运行沙箱主机，除非运行时升级推出。如果版本的发行说明给出了不同的顺序，请遵循它们。 LangSmith [warns in the UI](/langsmith/self-host-sandbox-separate-cluster#watch-for-a-release-mismatch) 当运行时间落后超过 72 小时或超前运行超过 30 分钟时。
 * **版本**：使用最新的 `langsmith-sandbox` 图表，其 appVersion 等于您的 `langsmith` 图表的 appVersion。这两个图表按应用程序版本配对，而不是按图表版本配对。参见[Release policy](/langsmith/release-versions#pair-the-sandbox-runtime-chart)。
@@ -194,8 +194,10 @@ helm upgrade langsmith-sandbox langchain/langsmith-sandbox \
 
 ### 更改拓扑或卸载
 
-* **Move from the embedded runtime**: Set `sandboxes.external.enabled: true` on the `langsmith` release first, then install `langsmith-sandbox` against the same JuiceFS metadata store and bucket.参见[Move an existing installation to a separate cluster](/langsmith/self-host-sandbox-separate-cluster#move-an-existing-installation-to-a-separate-cluster)。
+* **从嵌入式运行时移动**：首先在 `langsmith` 版本上设置 `sandboxes.external.enabled: true`，然后针对相同的 JuiceFS 元数据存储和存储桶安装 `langsmith-sandbox`。参见[Move an existing installation to a separate cluster](/langsmith/self-host-sandbox-separate-cluster#move-an-existing-installation-to-a-separate-cluster)。
 * **卸载**：先卸载`langsmith-sandbox`，然后卸载或重新配置`langsmith`。参见[Uninstall](/langsmith/self-host-sandbox-separate-cluster#uninstall)。
+
+## 从 v18 升级到 v19* **OAuth with PKCE**：v0.19 删除了 OAuth with PKCE (`config.authType: oauth`)。如果您的安装使用 PKCE，则在当前图表版本上使用[migrate to OAuth with client secret](/langsmith/self-host-sso#migrate-from-pkce-to-client-secret)，并在升级之前确认用户可以登录。 Chart v19 无法呈现配置 PKCE 的值，并且当正在运行的版本仍然使用 PKCE 时停止 `helm upgrade`。使用 Argo CD 或 Flux，在更改图表版本之前自行同步客户端密钥更改。 Argo CD 在无法访问正在运行的版本的情况下渲染图表，因此图表 v19 无法停止那里的组合更改。
 
 ## 从 v17 升级到 v18
 
@@ -203,24 +205,24 @@ Chart v17 到 v18 将现有跟踪项目移至代理和环境。升级之前，�
 
 ## 从 v16 升级到 v17
 
-Chart v17 更改了 SmithDB、沙箱和引擎的值。在运行 `helm upgrade` 之前更新您的值文件。 Chart v17 无法渲染下面的 SmithDB、沙箱和引擎值，除非您更改它们。如果使用 Terraform 模块进行部署，请按照 [AWS](/langsmith/self-host-terraform-aws-deploy#upgrade-from-chart-v16-to-v17)、[GCP](/langsmith/self-host-terraform-gcp-deploy) 或 [Azure](/langsmith/self-host-terraform-azure-deploy) 部署指南中的升级步骤进行操作，这些步骤会将这些更改应用到模块的值文件。
+Chart v17 更改了 SmithDB、沙箱和引擎的值。在运行 `helm upgrade` 之前更新您的值文件。 Chart v17 无法渲染下面的 SmithDB、沙箱和引擎值，除非您更改它们。如果您使用 Terraform 模块进行部署，请按照 [AWS](/langsmith/self-host-terraform-aws-deploy#upgrade-from-chart-v16-to-v17)、[GCP](/langsmith/self-host-terraform-gcp-deploy) 或 [Azure](/langsmith/self-host-terraform-azure-deploy) 部署指南中的升级步骤进行操作，这些步骤会将这些更改应用到模块的值文件。
 
 > [!警告]
 >
-> 不支持从图表 v17 降级到 v16。升级前备份数据库。* **SmithDB**：将`smithdb.migration.deployment`移动到`smithdb.migration.job`。使用 `smithdb.enabled: true`，将平面自动缩放键（`enabled`、`minReplicas`、`maxReplicas` 等）移动到`query`、`ingestion`、`mutations`、`runRules`、`statsQuery` 和`compactionWorker`位于`autoscaling.hpa.*`之下。对于`compactionWorker`，您可以使用`autoscaling.keda.*`代替，但只能启用一个缩放器。缓存卷变化请参见[Cache storage](/langsmith/self-host-smithdb-infrastructure#cache-storage)。
+> 不支持从图表 v17 降级到 v16。升级前备份数据库。* **SmithDB**：将`smithdb.migration.deployment`移动到`smithdb.migration.job`。使用 `smithdb.enabled: true`，将平面自动缩放键（`enabled`、`minReplicas`、`maxReplicas` 等）移动到 `query`、`ingestion`、`mutations`、`runRules`、`statsQuery` 和`compactionWorker`位于`autoscaling.hpa.*`之下。对于`compactionWorker`，您可以使用`autoscaling.keda.*`代替，但只能启用一个缩放器。缓存卷变化请参见[Cache storage](/langsmith/self-host-smithdb-infrastructure#cache-storage)。
 * **沙箱**：Chart v17 删除了捆绑的 JuiceFS CSI 驱动程序，并且 `sandbox-host` 安装了 JuiceFS 本身。 Chart v17 忽略剩余的 `sandboxes.juicefs.csi` 块，然后其验证失败并显示 `sandboxes.juicefs.redis.metaURL is required when sandboxes.enabled is true and sandboxes.juicefs.existingSecretName is not set.` 移动设置：* `sandboxes.juicefs.csi.existingSecretName` 变为 `sandboxes.juicefs.existingSecretName`。秘密保留着它的钥匙。
   * `sandboxes.juicefs.csi.mountPodPatch`中的缓存选项移至`sandboxes.juicefs.hostMount`。 `cacheDirs` 设置 JuiceFS 缓存的主机路径，默认为 `/var/cache/juicefs`。如果您覆盖它，请至少列出一个绝对路径。在`--flag=value`形式的`mountOptions`中设置其他JuiceFS选项，并且不要在那里设置`--cache-dir`。默认缓存大小从 300 GiB (`cache-size=307200`) 降至 50 GiB (`--cache-size=51200`)。
-  * 将 IRSA 或工作负载身份注释从 `sandboxes.juicefs.csi.node.serviceAccount.annotations` 移至 `sandboxes.sandboxHost.serviceAccount.annotations`。在 GKE 上，`sandbox-host` 在主机网络上运行，并且 GKE 不会向主机网络 Pod 提供工作负载身份，因此注释仅服务于 `juicefs-format` 作业。还要在存储桶上授予沙盒节点池的服务帐户`roles/storage.objectAdmin`，受 IAM 条件限制为 JuiceFS 前缀。如果没有该授权，挂载将从 Cloud Storage 获取 403。
+  * 将 IRSA 或工作负载身份注释从 `sandboxes.juicefs.csi.node.serviceAccount.annotations` 移至 `sandboxes.sandboxHost.serviceAccount.annotations`。在 GKE 上，`sandbox-host` 在主机网络上运行，并且 GKE 不会向主机网络 Pod 提供工作负载身份，因此注释仅服务于 `juicefs-format` 作业。同时在存储桶上授予沙箱节点池的服务帐户`roles/storage.objectAdmin`，受 IAM 条件限制为 JuiceFS 前缀。如果没有该授权，挂载将从 Cloud Storage 获取 403。
 
-  升级之前，请在 CSI 驱动程序仍在运行时清空 JuiceFS 卷。否则，旧的 `sandbox-host` Pod 会保留在 `Terminating` 中。使用默认版本名称：
+  升级之前，请在 CSI 驱动程序仍在运行时清空 JuiceFS 卷。否则，旧的 `sandbox-host` Pod 仍保留在 `Terminating` 中。使用默认版本名称：
 
   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   kubectl delete -n langsmith deployment.apps/langsmith-sandbox-host
   kubectl delete -n langsmith persistentvolumeclaim/smithbox-juicefs-csi
   kubectl delete -n langsmith persistentvolumeclaim/smithbox-juicefs-csi-host
   kubectl get pods -n langsmith | grep juicefs   # wait until only juicefs-csi-* pods remain
-  ```正在运行的沙箱停止。它们的数据保留在对象存储和 Redis 中，因为两个 Chart v16 PersistentVolume 都使用 `Retain` 回收策略。
-* **引擎**：启用引擎后，将 `engine.usageSigningSecret` 设置为至少 32 个字符的值（使用 `openssl rand -hex 32` 生成一个值），或者，当您使用 `config.existingSecretName` 时，向该 Secret 添加一个 `engine_usage_signing_secret` 密钥。默认的`engine.intelligenceBaseUrl`更改为`https://beacon.langchain.com/intelligence`，仅记录使用情况。要继续在 LangSmith Intelligence 模型上运行引擎，如图表 v16 所示，请保留 `https://beacon.aws.langchain.com/intelligence` 并在 **设置** > **引擎** > **模型提供商**下选择 LangSmith Intelligence。详情请参见[LangSmith Engine on Self-hosted](/langsmith/engine-self-hosted)。
+  ```正在运行的沙箱停止。它们的数据保留在对象存储和 Redis 中，因为这两个图表 v16 PersistentVolume 都使用 `Retain` 回收策略。
+* **Engine**：启用引擎后，将 `engine.usageSigningSecret` 设置为至少 32 个字符的值（使用 `openssl rand -hex 32` 生成一个值），或者，当您使用 `config.existingSecretName` 时，向该 Secret 添加一个 `engine_usage_signing_secret` 密钥。默认的`engine.intelligenceBaseUrl`更改为`https://beacon.langchain.com/intelligence`，仅记录使用情况。要继续在 LangSmith Intelligence 模型上运行引擎，如图表 v16 所示，请保留 `https://beacon.aws.langchain.com/intelligence` 并在 **设置** > **引擎** > **模型提供商**下选择 LangSmith Intelligence。详情请参见[LangSmith Engine on Self-hosted](/langsmith/engine-self-hosted)。
 
 ***
 

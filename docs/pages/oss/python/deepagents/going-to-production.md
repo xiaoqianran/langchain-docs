@@ -300,6 +300,48 @@ agent.invoke(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from dataclasses import dataclass
+
+from deepagents import create_deep_agent
+from langchain_core.utils.uuid import uuid7
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@dataclass
+class Context:
+    user_id: str
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    context_schema=Context,
+)
+
+# Start a conversation
+config = {"configurable": {"thread_id": str(uuid7())}}
+agent.invoke(
+    {"messages": [{"role": "user", "content": "Plan a 3-day trip to Tokyo"}]},
+    config=config,
+    context=Context(user_id="user-123"),
+)
+
+# Follow-up on the same conversation: reuse the same thread_id
+agent.invoke(
+    {"messages": [{"role": "user", "content": "Make it 5 days instead"}]},
+    config=config,
+    context=Context(user_id="user-123"),
+)
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/f195c465-cef4-4af7-a382-38b036bf4f07/r)
 >
 > Open a public LangSmith run for this example.
@@ -1289,6 +1331,97 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=backend,
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StoreBackend
+> from deepagents.backends.langsmith import LangSmithSandbox
+> from langchain.agents.middleware import AgentMiddleware, AgentState
+> from langgraph.runtime import Runtime
+> from langsmith.sandbox import SandboxClient
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+>
+>
+> def _safe_filename(key: str) -> str:
+>     """Reject keys that contain path traversal or glob characters."""
+>     name = key.split("/")[-1]
+>     if ".." in name or any(c in name for c in ("*", "?")):
+>         raise ValueError(f"Invalid key: {key}")
+>     return name
+>
+>
+> class SandboxSyncMiddleware(AgentMiddleware):
+>     """Sync skills and memories between the store and the sandbox."""
+>
+>     def __init__(self, sandbox: LangSmithSandbox):
+>         super().__init__()
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
+>
+>     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Upload skill scripts and memories into the sandbox."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         files = []
+>         for item in await store.asearch(("skills", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/skills/{name}", item.value["content"].encode()))
+>         for item in await store.asearch(("memories", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/memories/{name}", item.value["content"].encode()))
+>         if files:
+>             await self.sandbox.aupload_files(files)
+>
+>     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Sync updated memories back to the store."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         items = await store.asearch(("memories", user_id))
+>         results = await self.sandbox.adownload_files(
+>             [f"/memories/{item.key}" for item in items]
+>         )
+>         for result in results:
+>             if result.content is not None:
+>                 await store.aput(
+>                     ("memories", user_id),
+>                     result.path.split("/")[-1],
+>                     {"content": result.content.decode()},
+>                 )
+>
+>
+> client = SandboxClient()
+> ls_sandbox = client.create_sandbox()
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+>
+> backend = CompositeBackend(
+>     default=sandbox_backend,
+>     routes={
+>         "/skills/": StoreBackend(
+>             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>         "/memories/": StoreBackend(
+>             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>     },
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=backend,
 >     middleware=[SandboxSyncMiddleware(sandbox_backend)],
 > )

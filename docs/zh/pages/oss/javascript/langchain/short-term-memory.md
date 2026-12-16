@@ -24,7 +24,7 @@
 
 要为代理添加短期内存（线程级持久性），您需要在创建代理时指定`checkpointer`。> [!注意]
 >
-> LangChain 的代理将短期记忆作为代理状态的一部分进行管理。
+> LangChain 的智能体将短期记忆作为智能体状态的一部分进行管理。
 >
 > 通过将这些存储在图的状态中，代理可以访问给定对话的完整上下文，同时保持不同线程之间的分离。
 >
@@ -277,7 +277,51 @@ response = result.messages.at(-1)?.content;
 console.log(response); // "You are Bob!"
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/6ef30a98-e10f-436d-8360-72c89fe710d0/r)
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, tool } from "langchain";
+import { MemorySaver } from "@langchain/langgraph"; // [!code highlight]
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const getUserInfo = tool(() => "No user profile on file.", {
+  name: "get_user_info",
+  description: "Look up information about the current user.",
+  schema: z.object({}),
+});
+
+const checkpointer = new MemorySaver(); // [!code highlight]
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [getUserInfo],
+  checkpointer,
+});
+
+const threadConfig = { configurable: { thread_id: "1" } };
+let result = await agent.invoke(
+  { messages: [{ role: "user", content: "Hi! My name is Bob." }] },
+  threadConfig, // [!code highlight]
+);
+let response = result.messages.at(-1)?.content;
+console.log(response); // "Hi Bob! Nice to see you here. How are you doing?"
+
+result = await agent.invoke(
+  { messages: [{ role: "user", content: "What's my name?" }] },
+  threadConfig, // [!code highlight]
+);
+response = result.messages.at(-1)?.content;
+console.log(response); // "You are Bob!"
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/8da7eeee-885f-4c76-a3e4-61461fe43d1b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -355,9 +399,9 @@ const result = await agent.invoke({
 
 大多数法学硕士都有最大支持的上下文窗口（以令牌计价）。
 
-决定何时截断消息的一种方法是计算消息历史记录中的标记，并在接近该限制时进行截断。如果您使用LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的`strategy`（例如，保留最后一个`maxTokens`）。
+决定何时截断消息的一种方法是计算消息历史记录中的标记，并在接近该限制时进行截断。如果您使用 LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的 `strategy`（例如，保留最后一个 `maxTokens`）。
 
-要修剪代理中的消息历史记录，请使用 [⟦T26⟧](https://reference.langchain.com/javascript/langchain/index/createMiddleware) 和 `beforeModel` 挂钩：
+要修剪代理中的消息历史记录，请使用 [⟦T27⟧](https://reference.langchain.com/javascript/langchain/index/createMiddleware) 和 `beforeModel` 挂钩：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { RemoveMessage } from "@langchain/core/messages";
@@ -400,7 +444,7 @@ const agent = createAgent({
 
 您可以从图形状态中删除消息以管理消息历史记录。当您想要删除特定消息或清除整个消息历史记录时，这非常有用。
 
-要从图状态中删除消息，可以使用`RemoveMessage`。为了使 `RemoveMessage` 工作，您需要使用带有 [⟦T30⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/messagesStateReducer) [reducer](/oss/javascript/langgraph/graph-api#reducers) 的状态密钥，如 `MessagesValue`。
+要从图形状态中删除消息，您可以使用`RemoveMessage`。为了使 `RemoveMessage` 工作，您需要使用带有 [⟦T31⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/messagesStateReducer) [reducer](/oss/javascript/langgraph/graph-api#reducers) 的状态密钥，如 `MessagesValue`。
 
 要删除特定消息：
 
@@ -513,7 +557,7 @@ for await (const event of streamC) {
 
 ![Summary](https://mintcdn.com/langchain-5e9cc07a/ybiAaBfoBvFquMDz/oss/images/summary.png?fit=max\&auto=format\&n=ybiAaBfoBvFquMDz\&q=85\&s=c8ed3facdccd4ef5c7e52902c72ba938)
 
-要汇总代理中的消息历史记录，请使用内置的 [⟦T35⟧](/oss/javascript/langchain/middleware#summarization)：
+要汇总代理中的消息历史记录，请使用内置的 [⟦T36⟧](/oss/javascript/langchain/middleware#summarization)：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, summarizationMiddleware } from "langchain";
@@ -544,7 +588,7 @@ console.log(finalResponse.messages.at(-1)?.content);
 // Your name is Bob!
 ```
 
-更多配置选项请参见[⟦T36⟧](/oss/javascript/langchain/middleware#summarization)。
+更多配置选项请参见[⟦T37⟧](/oss/javascript/langchain/middleware#summarization)。
 
 ## 访问内存
 

@@ -161,7 +161,7 @@ Voici la traduction en français :
 J'adore la programmation.
 ```
 
-## 内容块Anthropic 模型与大多数其他模型之间需要注意的一个关键区别是，单个 Anthropic [⟦T63⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 的内容可以是单个字符串或**内容块列表**。例如，当Anthropic模型[calls a tool](/oss/javascript/langchain/tools)时，工具调用是消息内容的一部分（并且在标准化的`AIMessage.tool_calls`字段中公开）：
+## 内容块Anthropic 模型与大多数其他模型之间需要注意的一个关键区别是，单个 Anthropic [⟦T63⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 的内容可以是单个字符串或**内容块列表**。例如，当Anthropic模型[calls a tool](/oss/javascript/langchain/tools)时，工具调用是消息内容的一部分（并且在标准化`AIMessage.tool_calls`字段中公开）：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatAnthropic } from "@langchain/anthropic";
@@ -735,7 +735,7 @@ await modelWithCustomClient.invoke([{ role: "user", content: "Hello!" }]);
 
 Anthropic 支持 [citations](https://platform.claude.com/docs/en/build-with-claude/citations) 功能，让 Claude 根据用户提供的源材料将上下文附加到其答案中。该源材料可以以 [document content blocks](https://platform.claude.com/docs/en/build-with-claude/citations#document-types) 的形式提供，它描述完整的文档，也可以以 [search results](https://platform.claude.com/docs/en/build-with-claude/search-results) 的形式提供，它描述从检索系统返回的相关段落或片段。当查询中包含`"citations": { "enabled": true }`时，Claude 可能会在其响应中生成对所提供材料的直接引用。
 
-### 文档示例在这个例子中，我们传递了一个[plain text document](https://platform.claude.com/docs/en/build-with-claude/citations#plain-text-documents)。在后台，Claude [automatically chunks](https://platform.claude.com/docs/en/build-with-claude/citations#plain-text-documents) 将输入文本转换成句子，在生成引文时使用。
+### 文档示例在这个例子中，我们传递一个[plain text document](https://platform.claude.com/docs/en/build-with-claude/citations#plain-text-documents)。在后台，Claude [automatically chunks](https://platform.claude.com/docs/en/build-with-claude/citations#plain-text-documents) 将输入文本转换成句子，在生成引文时使用。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatAnthropic } from "@langchain/anthropic";
@@ -936,7 +936,7 @@ console.log(JSON.stringify(result.content, null, 2));
 
 [Learn more about tool calling](/oss/javascript/langchain/tools)
 
-### 与文本分割器一起使用Anthropic 还允许您使用 [custom document](https://platform.claude.com/docs/en/build-with-claude/citations#custom-content-documents) 类型指定自己的分割。 LangChain 文本分割器可用于为此目的生成有意义的分割。请参阅下面的示例，其中我们拆分了 LangChain.js README（一个 Markdown 文档）并将其作为上下文传递给 Claude：
+### 与文本分割器一起使用Anthropic 还允许您使用 [custom document](https://platform.claude.com/docs/en/build-with-claude/citations#custom-content-documents) 类型指定自己的拆分。 LangChain 文本分割器可用于为此目的生成有意义的分割。请参阅下面的示例，其中我们拆分了 LangChain.js README（一个 Markdown 文档）并将其作为上下文传递给 Claude：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatAnthropic } from "@langchain/anthropic";
@@ -1016,7 +1016,7 @@ console.log(JSON.stringify(resWithSplits.content, null, 2));
 
 支持的 Claude 型号接受 [system message partway through a conversation](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages)。其指示从那时起适用。添加 1 会使前面的回合保持不变，因此不会使它们的 [prompt cache](#prompt-caching) 失效。
 
-`ChatAnthropic` 在顶级 `system` 字段中发送引导系统消息，并且以后的 [⟦T75⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) 在对话中自己的位置发送。稍后的`SystemMessage`必须遵循人类或工具消息，并且必须是最后一条消息或后面跟着人工智能消息。
+`ChatAnthropic` 在顶级 `system` 字段中发送引导系统消息，并且每个后续的 [⟦T75⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) 在对话中自己的位置发送。稍后的`SystemMessage`必须遵循人类或工具消息，并且必须是最后一条消息或后面跟着人工智能消息。
 
 并非每个 Claude 模型都支持对话中系统消息。 [Claude documentation](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) 列出了哪些可以。 `ChatAnthropic` 不会检查模型或消息的位置，因此当其中任何一个无效时，API 都会返回 400 错误。
 
@@ -1041,7 +1041,7 @@ const response = await llm.invoke([
 
 > [!注意]
 >
-> 对话过程中更换工具需要`@langchain/anthropic>=1.5.12`。对话中`SystemMessage`还可以使用Anthropic的[⟦T80⟧ and ⟦T81⟧](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes)内容块添加或删除工具。在请求上编辑 `tools` 会使整个对话的提示缓存无效。这些块使`tools`保持不变，因此缓存的前缀仍然匹配。
+> 对话过程中更换工具需要`@langchain/anthropic>=1.5.12`。对话中的 `SystemMessage` 还可以使用 Anthropic 的 [⟦T80⟧ and ⟦T81⟧](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes) 内容块添加或删除工具。在请求上编辑 `tools` 会使整个对话的提示缓存无效。这些块使`tools`保持不变，因此缓存的前缀仍然匹配。
 
 上述[placement and model rules](#mid-conversation-system-messages)适用。
 
@@ -1137,9 +1137,7 @@ const response = await llm.invoke([
 
 Anthropic 支持上下文编辑功能，该功能将自动管理模型的上下文窗口（例如，通过清除工具结果）。
 
-有关详细信息和配置选项，请参阅[Anthropic documentation](https://platform.claude.com/docs/en/build-with-claude/context-editing)。> [!注意]
->
-> **自 `@langchain/anthropic@0.3.29`** 起支持上下文管理
+有关详细信息和配置选项，请参阅[Anthropic documentation](https://platform.claude.com/docs/en/build-with-claude/context-editing)。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatAnthropic } from "@langchain/anthropic";
@@ -1159,9 +1157,7 @@ const response = await llmWithTools.invoke("Search for recent developments in AI
 
 ***
 
-## API 参考
-
-有关所有`ChatAnthropic`功能和配置的详细文档，请前往[API reference](https://reference.langchain.com/javascript/langchain-anthropic/ChatAnthropic)。
+## API 参考有关所有`ChatAnthropic`功能和配置的详细文档，请前往[API reference](https://reference.langchain.com/javascript/langchain-anthropic/ChatAnthropic)。
 
 ***
 

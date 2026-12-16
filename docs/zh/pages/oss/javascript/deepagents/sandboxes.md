@@ -53,11 +53,11 @@ graph LR
 
 > [!注意]
 >
-> **如果您正在寻找 LangSmith 沙箱：** LangSmith 提供第一方托管沙箱，您可以直接从 LangSmith UI 或 SDK 使用，无需第三方帐户。有关托管沙箱资源、快照、服务 URL 和身份验证代理，请参阅[LangSmith Sandboxes](/langsmith/sandboxes)。
+> **如果您正在寻找 LangSmith 沙箱：** LangSmith 提供第一方托管沙箱，您可以直接从 LangSmith UI 或 SDK 使用，无需第三方帐户。对于托管沙箱资源、快照、服务 URL 和身份验证代理，请参阅[LangSmith Sandboxes](/langsmith/sandboxes)。
 
 ## 基本用法
 
-这些示例假设您已经使用提供商的 SDK 创建了沙箱/开发箱并设置了凭据。有关注册、身份验证和特定于提供商的生命周期详细信息，请参阅 [Available providers](#available-providers)。
+这些示例假设您已经使用提供商的 SDK 创建了沙箱/开发箱并设置了凭据。有关注册、身份验证和特定于提供商的生命周期详细信息，请参阅[Available providers](#available-providers)。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
@@ -88,25 +88,25 @@ try {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/b6d78ad3-6742-4840-ba4c-21d2863da079/r)
+> [卡][View example trace](https://smith.langchain.com/public/d97e0e13-3f61-431f-b45c-0655283c52b7/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!提示]
 >
-> [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-sandboxes) 跟踪显示哪些 shell 命令在沙箱内运行以及代理如何使用文件系统工具。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。对于托管沙箱托管，请参阅[LangSmith Sandboxes](/langsmith/sandboxes)。
+> [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-sandboxes) 跟踪显示哪些 shell 命令在沙箱内运行以及代理如何使用文件系统工具。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。对于托管沙盒托管，请参阅[LangSmith Sandboxes](/langsmith/sandboxes)。
 >
-> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监控您的痕迹、检测问题并提出修复建议。
+> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
 ## 可用的提供商
 
-有关提供商特定的设置、身份验证和生命周期详细信息，请参阅 [sandbox integrations](/oss/javascript/integrations/sandboxes)。
+有关提供商特定的设置、身份验证和生命周期详细信息，请参阅[sandbox integrations](/oss/javascript/integrations/sandboxes)。
 
 ## 生命周期和范围
 
-大多数应用程序为每个[thread](/langsmith/use-threads)（线程范围）选择一个沙箱，或者为同一[assistant](/langsmith/assistants)（助理范围）上的每个线程选择一个共享沙箱。
+大多数应用程序选择每个[thread](/langsmith/use-threads)（线程范围）使用一个沙箱，或者为同一[assistant](/langsmith/assistants)（助理范围）上的每个线程选择一个共享沙箱。
 
 沙箱会消耗资源并耗费金钱，直到它们被关闭为止。确保在不再使用沙箱后将其关闭。
 
-有关完整生命周期表、异步 [graph factory](/langsmith/graph-rebuild) 注释、TTL 行为、代理服务器接线和客户端示例，请参阅投入生产中的 [Sandbox lifecycle](/oss/javascript/deepagents/going-to-production#lifecycle)。
+有关完整生命周期表、异步 [graph factory](/langsmith/graph-rebuild) 注释、TTL 行为、代理服务器接线和客户端示例，请参阅走向生产中的 [Sandbox lifecycle](/oss/javascript/deepagents/going-to-production#lifecycle)。
 
 ### 线程范围（默认）
 
@@ -296,6 +296,41 @@ export async function agent(config: LangGraphRunnableConfig) {
 }
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, LangSmithSandbox } from "deepagents";
+import { SandboxClient } from "langsmith/sandbox";
+import type { LangGraphRunnableConfig } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const client = new SandboxClient();
+
+export async function agent(config: LangGraphRunnableConfig) {
+  const threadId = config.configurable?.thread_id as string; // [!code highlight]
+  const sandboxName = `thread-${threadId}`;
+  const existing = (await client.listSandboxes()).filter(
+    (sb) => sb.name === sandboxName,
+  );
+  const lsSandbox =
+    existing[0] ??
+    (await client.createSandbox({
+      name: sandboxName,
+      idleTtlSeconds: 3600, // TTL: clean up when idle
+    }));
+  return createDeepAgent({
+    model: gatewayModel,
+    backend: new LangSmithSandbox({ sandbox: lsSandbox }),
+  });
+}
+```
+
 ### 助理范围
 
 同一助手上的每个线程都重复使用一个沙箱。文件、已安装的包和克隆的存储库在对话中保留。
@@ -479,6 +514,40 @@ export async function agent(config: LangGraphRunnableConfig) {
 }
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, LangSmithSandbox } from "deepagents";
+import { SandboxClient } from "langsmith/sandbox";
+import type { LangGraphRunnableConfig } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const client = new SandboxClient();
+
+export async function agent(config: LangGraphRunnableConfig) {
+  const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
+  const sandboxName = `assistant-${assistantId}`;
+  const existing = (await client.listSandboxes()).filter(
+    (sb) => sb.name === sandboxName,
+  );
+  const lsSandbox =
+    existing[0] ??
+    (await client.createSandbox({
+      name: sandboxName,
+    }));
+  return createDeepAgent({
+    model: gatewayModel,
+    backend: new LangSmithSandbox({ sandbox: lsSandbox }),
+  });
+}
+```
+
 对于图工厂外部的手动创建、执行和拆卸，请参阅 [Basic usage](#basic-usage) 和 [sandbox integrations](/oss/javascript/integrations/sandboxes) 了解特定于提供者的 API。
 
 ## 集成模式
@@ -510,7 +579,7 @@ RUN pip install deepagents-code
 
 ### 沙箱作为工具模式
 
-代理在您的计算机或服务器上运行。当它需要执行代码时，它会调用沙箱工具（例如`execute`、`read_file`或`write_file`），这些工具调用提供者的API以在远程沙箱中运行操作。
+代理在您的计算机或服务器上运行。当它需要执行代码时，它会调用沙箱工具（例如`execute`、`read_file`或`write_file`），这些工具会调用提供程序的API以在远程沙箱中运行操作。
 
 好处：
 
@@ -558,7 +627,7 @@ try {
 } finally {
   await client.deleteSandbox(lsSandbox.name);
 }
-```> [卡][View example trace](https://smith.langchain.com/public/34adc19c-1e09-4590-88e4-1d0db5e76e2e/r)
+```> [卡][View example trace](https://smith.langchain.com/public/594264f6-b014-44cd-8d2b-ff9e99e8ca9d/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -577,9 +646,9 @@ try {
 
 ### `execute` 方法
 
-沙箱后端有一个简单的架构：提供者必须实现的唯一方法是`execute()`，它运行 shell 命令并返回其输出。
+沙箱后端具有简单的架构：提供者必须实现的唯一方法是`execute()`，它运行 shell 命令并返回其输出。
 
-所有其他文件系统操作（`read`、`write`、`edit`、`ls`、`glob`、`grep`）均由 [⟦T48⟧](https://reference.langchain.com/javascript/deepagents/backends/BaseSandbox) 基类构建在 `execute()` 之上，该基类构建脚本并通过以下方式在沙箱内运行它们： `execute()`。
+所有其他文件系统操作（`read`、`write`、`edit`、`ls`、`glob`、`grep`）均由 [⟦T50⟧](https://reference.langchain.com/javascript/deepagents/backends/BaseSandbox) 基类构建在 `execute()` 之上，该基类构建脚本并通过以下方式在沙箱内运行它们： `execute()`。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph TB
@@ -604,11 +673,11 @@ graph TB
 这个设计的意思是：
 
 * **添加新的提供程序非常简单。** 实现 `execute()` — 基类处理其他所有事情。
-* **`execute` 工具有条件可用。** 在每次模型调用时，线束都会检查后端是否实现 [⟦T52⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)。如果不是，该工具将被过滤掉，代理永远不会看到它。
+* **`execute` 工具有条件可用。** 在每次模型调用时，线束都会检查后端是否实现 [⟦T54⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)。如果不是，该工具将被过滤掉，代理永远不会看到它。
 
 当代理调用 `execute` 工具时，它会提供 `command` 字符串，并返回组合的 stdout/stderr、退出代码以及输出太大时的截断通知。
 
-您还可以直接在应用程序代码中调用后端 `execute()` 方法。
+您还可以直接在应用程序代码中调用后端`execute()`方法。
 
 例如：
 
@@ -717,7 +786,7 @@ for (const result of results) {
 >
 > 如果必须将机密注入沙箱（不推荐），请采取以下预防措施：
 >
-> * 为**所有**工具调用启用[human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)批准，而不仅仅是敏感的工具调用
+> * 对**所有**工具调用启用[human-in-the-loop](/oss/javascript/deepagents/human-in-the-loop)批准，而不仅仅是敏感的工具调用
 > * 阻止或限制沙箱的网络访问以限制渗透路径
 > * 使用尽可能窄的凭证范围和尽可能短的生命周期
 > * 监控沙箱网络流量以发现意外的出站请求
@@ -727,7 +796,7 @@ for (const result of results) {
 ### 一般最佳实践
 
 * 在应用程序中对沙箱输出进行操作之前先检查它们
-* 在不需要时阻止沙箱网络访问
+* 在不需要时阻止沙盒网络访问
 * 使用[middleware](/oss/javascript/langchain/middleware)过滤或编辑工具输出中的敏感模式
 * 将沙箱内产生的所有内容视为不可信输入
 

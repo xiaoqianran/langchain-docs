@@ -24,17 +24,17 @@
 >
 > 不，但建议：
 >
-> * **AWS**: LangChain recommends a fresh account for clearer billing, and because some permissions cannot be scoped to specific resources.
-> * **GCP**: Use a project that holds only LangSmith resources. If the project also holds other resources, set `byo_iam = true` in the Terraform module.参见[Before you start on GCP](/langsmith/byoc-onboarding-gcp#before-you-start)。
+> * **AWS**：LangChain 建议使用新帐户以实现更清晰的计费，并且因为某些权限无法限定于特定资源。
+> * **GCP**：使用仅包含 LangSmith 资源的项目。如果项目还拥有其他资源，请在 Terraform 模块中设置 `byo_iam = true`。参见[Before you start on GCP](/langsmith/byoc-onboarding-gcp#before-you-start)。
 > * **Azure**：建议专用订阅。每个数据平面都在其自己的资源组中运行。参见[Before you start on Azure](/langsmith/byoc-onboarding-azure#before-you-start)。
 
 > [accordion] 我可以将 BYOC 安装到现有 VPC 中吗？
 >
-> 在 AWS 上，是的。使用 [Bring your own VPC (BYOVPC)](/langsmith/byoc-byovpc-aws)，您可以提供 VPC 和子网。 You can create the VPC with the [reference Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byovpc) or use an existing VPC that meets the network requirements.
+> 在 AWS 上，是的。使用 [Bring your own VPC (BYOVPC)](/langsmith/byoc-byovpc-aws)，您可以提供 VPC 和子网。您可以使用[reference Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byovpc)创建VPC，也可以使用现有的满足网络要求的VPC。
 >
-> To remove VPC creation permissions from the customer role, set `allow_vpc_creation_permissions = false` in the [⟦T2⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/langsmith-byoc-role) and include your VPC ID in `vpc_ids`.
+> 要从客户角色中删除 VPC 创建权限，请在 [⟦T2⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/langsmith-byoc-role) 中设置 `allow_vpc_creation_permissions = false`，并在 `vpc_ids` 中包含您的 VPC ID。
 >
-> On GCP and Azure, LangSmith creates the data plane network, a VPC on GCP and a VNet on Azure.> [手风琴] 我可以在同一个VPC中部署多个数据平面吗？
+> 在 GCP 和 Azure 上，LangSmith 创建数据平面网络、GCP 上的 VPC 和 Azure 上的 VNet。> [手风琴] 我可以在同一个VPC中部署多个数据平面吗？
 >
 > 在 AWS 上，是的。在同一个VPC中部署多个数据平面需要[Bring your own VPC (BYOVPC)](/langsmith/byoc-byovpc-aws)。每个数据平面必须使用不同的子网。不要在数据平面之间共享子网。
 >
@@ -55,12 +55,12 @@
 > 在 Kubernetes 集群中，不干扰LangSmith的被动工作负载就可以，例如可观察性和安全监控代理。当您部署它们时：
 >
 > * 使用您自己的节点组和容忍度，而不是运行 LangSmith 的节点组和容忍度。
-> * 部署到 LangSmith 使用的命名空间之外的命名空间中。
-> * 请勿编辑资源LangChain条款。
+> * 部署到 LangSmith 使用的命名空间以外的命名空间中。
+> * 请勿编辑资源LangChain 规定。
 >
-> LangChain 对干扰工作负载引起的停机或问题不承担任何责任。> [accordion] 我应该使用什么值作为外部 ID？
+> LangChain 对干扰工作负载引起的停机或问题不承担任何责任。> [accordion] 外部 ID 使用什么值？
 >
-> LangChain 提供外部ID。导航到 **设置 > 数据平面**，然后使用 **数据平面** 标题旁边的复制按钮进行复制。不创造自己的价值。将其传递给您的云的 Terraform 模块：
+> LangChain 提供外部 ID。导航到 **设置 > 数据平面**，然后使用 **数据平面** 标题旁边的复制按钮进行复制。不创造自己的价值。将其传递给您的云的 Terraform 模块：
 >
 > * **AWS**：应用 `langsmith-byoc-role` Terraform 模块时使用它。角色的信任策略必须在其 `ExternalId` 条件下使用此值。
 > * **GCP**：`langsmith-byoc-service-account` Terraform 模块将其设置为配置者服务帐户的描述。参见[Checks at create](/langsmith/byoc-architecture-gcp#checks-at-create)。
@@ -106,7 +106,13 @@
 
 > [accordion] 我可以使用自己的 DNS 域吗？
 >
-> 不需要。数据平面是在标准 LangChain BYOC 域下配置的。在 **设置 > 数据平面** 下找到您的数据平面 API URL。> [手风琴] 如何停用数据平面？
+> 是的，在 AWS、Azure 和 Google Cloud 上。创建数据平面时设置自定义主机名和您自己的证书。您以后无法添加。
+>
+> * **AWS**：请参阅 [Use a custom domain](/langsmith/byoc-onboarding-aws#use-a-custom-domain)。
+> * **Google Cloud**：请参阅 [Use a custom domain](/langsmith/byoc-onboarding-gcp#use-a-custom-domain)。
+> * **蔚蓝**：[Contact LangChain support](https://support.langchain.com)。
+>
+> 如果没有自定义域，数据平面将在标准 LangChain BYOC 域下配置。在 **设置 > 数据平面** 下找到您的数据平面 API URL。> [手风琴] 如何停用数据平面？
 >
 > 在删除 LangChain 的访问权限之前删除 LangSmith 中的数据平面，因为 LangSmith 需要该访问权限来删除资源：
 >
@@ -128,7 +134,7 @@
 >
 > * **AWS**：只要 AWS 支持资源级范围界定，权限范围就由 `managed_by=langsmith` 标签和名称前缀确定。该角色不拥有授予数据访问的权限。参见[How least privilege is enforced](/langsmith/byoc-architecture-aws#how-least-privilege-is-enforced)。
 > * **GCP**：大多数权限仅适用于名称以 `langsmith-` 开头的资源，或标记为 `managed_by: langsmith` 的 GKE 集群。有些覆盖整个项目。参见[What LangChain can and cannot access on GCP](/langsmith/byoc-architecture-gcp#what-langchain-can-and-cannot-access)。
-> * **Azure**：角色的范围仅限于数据平面资源组及其 AKS 群集。 LangChain 没有数据角色，但在您设置 `reduced_access = true` 之前，其 `User Access Administrator` 赋值可以授予数据角色。参见[What LangChain can and cannot access on Azure](/langsmith/byoc-architecture-azure#what-langchain-can-and-cannot-access)。> [手风琴] LangChain 可以读取我的痕迹或数据库内容吗？
+> * **Azure**：角色的范围仅限于数据平面资源组及其 AKS 群集。 LangChain 没有数据角色，但在设置 `reduced_access = true` 之前，它的 `User Access Administrator` 赋值可以授予数据角色。参见[What LangChain can and cannot access on Azure](/langsmith/byoc-architecture-azure#what-langchain-can-and-cannot-access)。> [手风琴] LangChain 可以读取我的痕迹或数据库内容吗？
 >
 > 不。LangChain 的访问是基础设施范围而不是数据范围。它可以管理保存数据的资源，但其角色没有读取数据的权限：
 >
@@ -160,7 +166,7 @@
 
 > [accordion] 我可以撤销配置期间授予的个人权限吗？
 >
-> 是的，但是 LangChain 需要其权限来持续协调数据平面，并管理、升级和扩展它。删除它们可能会破坏这些操作。
+> 是的，但是LangChain需要其权限来持续协调数据平面，并管理、升级和扩展它。删除它们可能会破坏这些操作。
 >
 > 如果您需要删除特定权限，请先联系 LangChain 团队，以便审核更改。 LangChain 不对因未经审查而删除权限而导致的停机或问题负责。> [手风琴] LangChain 控制平面里有什么？
 >
@@ -195,11 +201,11 @@
 > * **控制平面到 GKE**：集群基于 DNS 的控制平面端点，它接受外部流量并需要 IAM 身份验证。
 > * **Google API 和容器映像**：私有 Google 访问权限，可将流量保留在 Google 网络上。
 >
-> 参见 [How traffic flows on GCP](/langsmith/byoc-architecture-gcp#how-traffic-flows) 和 [Outbound traffic](/langsmith/byoc-networking-gcp#outbound-traffic)。
+> 请参阅[How traffic flows on GCP](/langsmith/byoc-architecture-gcp#how-traffic-flows) 和[Outbound traffic](/langsmith/byoc-networking-gcp#outbound-traffic)。
 >
 > 在 Azure 上：
 >
-> * **控制平面和数据平面**：专用链路，双向。 AKS API 没有公共端点。
+> * **控制平面和数据平面**：专用链接，双向。 AKS API 没有公共端点。
 > * **到 Azure 资源管理器的控制平面**：HTTPS 到公共 Azure 资源管理器终结点，使用 Microsoft Entra ID 进行身份验证。
 > * **容器镜像**：通过 NAT 网关从 LangChain 的容器注册表中提取。
 >
@@ -224,7 +230,7 @@
 >
 > * **AWS**：通过 AWS PrivateLink。管理路径仅公开集群的 Kubernetes API 服务器。 EKS 集群是私有的：API 服务器端点没有公共访问权限，工作节点没有公共 IP 地址。参见[Connectivity on AWS](/langsmith/byoc-architecture-aws#connectivity)。
 > * **GCP**：通过 GKE 集群基于 DNS 的控制平面端点，这需要带有 `container.clusters.connect` 的 Google 令牌，然后是 Kubernetes RBAC。节点是私有的。参见[GKE and compute](/langsmith/byoc-architecture-gcp#gke-and-compute)。
-> * **Azure**：通过专用链接，连接到没有公共 API 终结点的专用 AKS 群集，并使用 Microsoft Entra ID 和 Azure RBAC。参见[Connectivity on Azure](/langsmith/byoc-architecture-azure#connectivity)。> [手风琴] 如果我的数据平面位于美国境外，控制平面在哪里运行？
+> * **Azure**：通过专用链接，连接到没有公共 API 终结点的专用 AKS 群集，并使用 Microsoft Entra ID 和 Azure RBAC。参见[Connectivity on Azure](/langsmith/byoc-architecture-azure#connectivity)。> [accordion] 如果我的数据平面位于美国境外，控制平面在哪里运行？
 >
 > 无论您将数据平面放置在何处，控制平面都在每个云的一个区域中运行：`us-east-2` 在 AWS 上、`us-central1` 在 GCP 上以及 `centralus` 在 Azure 上。如果您在美国境外配置数据平面，您的敏感应用程序数据将保留在该地区，而控制平面元数据将保留在美国。参见[Regions and cloud providers](/langsmith/byoc#regions-and-cloud-providers)。
 
@@ -256,7 +262,7 @@
 >
 > 对发布渠道的支持即将推出。参见[LangSmith upgrades on AWS](/langsmith/byoc-operations-aws#langsmith-upgrades)和[LangSmith upgrades on Azure](/langsmith/byoc-operations-azure#langsmith-upgrades)。> [手风琴] Kubernetes 升级怎么样？
 >
-> 在 AWS 上，LangChain 在 AWS 支持终止日期之前在数据平面的 [maintenance window](/langsmith/byoc-operations-aws#maintenance-window) 中主动拥有并执行 EKS 升级。控制平面升级是透明的。节点组升级使用 make-before-break 语义逐个滚动节点，因此您可能会在 Pod 重新启动时看到短暂的连接重置，但不会丢失数据。参见[Kubernetes cluster upgrades on AWS](/langsmith/byoc-operations-aws#kubernetes-cluster-upgrades)。
+> 在 AWS 上，LangChain 在 AWS 支持终止日期之前在数据平面的 [maintenance window](/langsmith/byoc-operations-aws#maintenance-window) 中主动拥有并执行 EKS 升级。控制平面升级是透明的。节点组升级使用 make-before-break 语义逐一滚动节点，因此您可能会在 Pod 重新启动时看到短暂的连接重置，但不会丢失数据。参见[Kubernetes cluster upgrades on AWS](/langsmith/byoc-operations-aws#kubernetes-cluster-upgrades)。
 >
 > 在 Azure 上，AKS 在维护时段自动应用 Kubernetes 补丁版本和节点映像更新。参见[Kubernetes cluster upgrades on Azure](/langsmith/byoc-operations-azure#kubernetes-cluster-upgrades)。
 >
@@ -272,7 +278,7 @@
 
 > [手风琴] 谁监控数据平面？
 >
-> LangChain 在配置后操作数据平面，包括监控正常运行时间和错误恢复、扩展、升级和安全修补。由于部署在您自己的帐户中运行，因此您已经操作的云控制也适用于它。> [accordion] 我可以为 LangSmith BYOC 设置自己的可观测性吗？
+> LangChain 在配置后操作数据平面，包括监控正常运行时间和错误恢复、扩展、升级和安全修补。由于部署在您自己的帐户中运行，因此您已经操作的云控制也适用于它。> [手风琴] 我可以为 LangSmith BYOC 设置自己的可观察性吗？
 >
 > 是的。您可以在数据平面的 Kubernetes 集群中安装收集器、代理等可观测性工具，只要不干扰LangSmith的运行即可。
 >
@@ -339,4 +345,4 @@
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/byoc-faq.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/byoc-faq.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -4,7 +4,7 @@
 
 # 子代理
 
-在**子代理**架构中，中央主[agent](/oss/javascript/langchain/agents)（通常称为**主管**）通过将子代理称为[tools](/oss/javascript/langchain/tools)来协调子代理。主代理决定调用哪个子代理、提供什么输入以及如何组合结果。默认情况下，子代理是无状态的——它们不记得过去的交互，所有对话记忆都由主代理维护。这提供了[context](/oss/javascript/langchain/context-engineering)隔离：每个子代理调用都在一个干净的上下文窗口中工作，防止主对话中的上下文膨胀。
+在**子代理**架构中，中央主[agent](/oss/javascript/langchain/agents)（通常称为**主管**）通过将子代理称为[tools](/oss/javascript/langchain/tools)来协调子代理。主代理决定调用哪个子代理、提供什么输入以及如何组合结果。默认情况下，子代理是无状态的——它们不记得过去的交互，所有对话记忆都由主代理维护。这提供了[context](/oss/javascript/langchain/context-engineering)隔离：每个子代理调用都在干净的上下文窗口中工作，防止主对话中的上下文膨胀。
 
 当子代理需要上下文时，您还可以将主代理的对话历史记录传递给子代理。参见[Subagent inputs](#subagent-inputs)。
 
@@ -35,7 +35,7 @@ graph LR
 * Subagents via tools：子代理通过工具调用
 * 并行执行：主代理可以单轮调用多个子代理> [!注意]
 >
-> **Supervisor 与 Router**：Supervisor 代理（此模式）与 [router](/oss/javascript/langchain/multi-agent/router) 不同。主管是一个完整的代理，它维护对话上下文并动态决定在多个回合中调用哪些子代理。路由器通常是一个单一的分类步骤，它在不维护正在进行的对话状态的情况下分派给代理。
+> **Supervisor 与 Router**：Supervisor 代理（此模式）与 [router](/oss/javascript/langchain/multi-agent/router) 不同。主管是一个完整的代理，它维护对话上下文并动态决定在多个回合中调用哪些子代理。路由器通常是一个单一的分类步骤，它向代理进行分派，而不维护正在进行的对话状态。
 
 ## 何时使用
 
@@ -91,7 +91,7 @@ const mainAgent = createAgent({ model: "google:gemini-4-hydrogen", tools: [callR
 
 ## 同步与异步
 
-子代理执行可以是**同步**（阻塞）或**异步**（后台）。您的选择取决于主代理是否需要结果才能继续。
+子代理执行可以是**同步**（阻塞）或**异步**（后台）。你的选择取决于主代理是否需要结果才能继续。
 
 |模式|主要代理行为|最适合 |权衡 |
 | - | - | - | - |
@@ -385,9 +385,11 @@ List available agents directly in the main agent's system prompt. The main agent
 
 ⟦T14⟧
 
+⟦T15⟧
+
 #### Enum constraint on dispatch tool
 
-Add an enum constraint to the ⟦T31⟧ parameter in your dispatch tool. This provides type safety and makes available agents explicit in the tool schema.
+Add an enum constraint to the ⟦T33⟧ parameter in your dispatch tool. This provides type safety and makes available agents explicit in the tool schema.
 
 **When to use:**
 
@@ -397,11 +399,11 @@ Add an enum constraint to the ⟦T31⟧ parameter in your dispatch tool. This pr
 
 **Example:**
 
-⟦T15⟧
+⟦T16⟧
 
 #### Tool-based discovery
 
-Provide a separate tool (e.g., ⟦T32⟧ or ⟦T33⟧) that the main agent can call to discover available agents on-demand. This enables progressive disclosure and supports dynamic registries.
+Provide a separate tool (e.g., ⟦T34⟧ or ⟦T35⟧) that the main agent can call to discover available agents on-demand. This enables progressive disclosure and supports dynamic registries.
 
 **When to use:**
 
@@ -678,6 +680,53 @@ const mainAgent = createAgent({
 });
 ```
 
+```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: gatewayModel,
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
 ### 子代理输入
 
 自定义子代理接收的上下文来执行其任务。通过从代理的状态中提取，添加无法在静态提示中捕获的输入（完整消息历史记录、先前结果或任务元数据）。
@@ -709,19 +758,19 @@ const callSubagent1 = tool(
 );
 ```
 
-`some_logic` 控制子代理接收多少上下文。仅传递任务描述 (`query`) 可使子代理保持隔离。相反，传递父级的消息历史记录 (`runtime.state["messages"]`) 会为子代理播种之前的工作，这在需要继续父级已开始的操作（例如恢复 PR 审核或修复错误）时很有帮助。
+`some_logic` 控制子代理接收多少上下文。仅传递任务描述 (`query`) 可使子代理保持隔离。相反，传递父代理的消息历史记录 (`runtime.state["messages"]`) 会为子代理播下先前的工作，这在需要继续父代理已开始的操作（例如恢复 PR 审核或修复错误）时很有帮助。
 
 [Deep Agents](/oss/javascript/deepagents/subagents#forked-subagents) 将这些模式命名为`mode: "isolated"`（默认）和`mode: "fork"`，并为您实现分叉：分叉的子代理接收父代理的完整消息历史记录（包括工具调用）和系统提示。|模式|子代理接收 |最适合 |权衡 |
 | - | - | - | - |
 | **隔离**（默认）|仅任务描述 |无需事先背景的重点工作 |上下文隔离，但重新派生父级已经执行的所有操作 |
-| **分叉** |家长的对话历史（以及Deep Agents中的系统提示）|继续父母已经开始的任务 |播种先前的上下文，但代价是更大的提示和更少的隔离 |
+| **分叉** |家长的对话历史（以及Deep Agents中的系统提示）|继续父母已经开始的任务 |植入先前的上下文，但代价是更大的提示和更少的隔离 |
 
 ### 子代理输出
 
 自定义主代理收到的返回内容，以便它可以做出正确的决策。两种策略：
 
 1. **提示子代理**：准确指定应返回的内容。一种常见的失败模式是子代理执行工具调用或推理，但在其最终消息中不包含结果 - 提醒它主管只能看到最终输出。
-2. **代码格式**：在返回响应之前调整或丰富响应。例如，使用 [⟦T39⟧](/oss/javascript/langgraph/graph-api#command) 除了最终文本之外还传递回特定状态键。
+2. **代码格式**：在返回响应之前调整或丰富响应。例如，使用 [⟦T41⟧](/oss/javascript/langgraph/graph-api#command) 除了最终文本之外还传递回特定状态键。
 
 ```typescript Subagent outputs example expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool, ToolMessage } from "langchain";
@@ -760,7 +809,7 @@ const callSubagent1 = tool(
 
 ## 检查点和状态检查默认情况下，子代理使用 **继承的检查点** 模式 - 每个调用都以新鲜状态开始，支持[interrupts](/oss/javascript/langgraph/interrupts#pause-using-interrupt)，并安全地并行运行。如果您需要子代理在调用之间维护其自己的持久对话历史记录，请使用`checkpointer=True`（连续模式）进行编译。有关模式的完整比较，请参阅[subgraph persistence](/oss/javascript/langgraph/use-subgraphs#subgraph-persistence)。
 
-因为子代理是在工具函数内部调用的，所以LangGraph不能[statically discover](/oss/javascript/langgraph/use-subgraphs#view-subgraph-state)它们。这意味着[⟦T41⟧ with ⟦T42⟧](/oss/javascript/langgraph/use-subgraphs#view-subgraph-state)不会返回子代理状态。如果您需要读取嵌套图状态（例如，在[interrupt](/oss/javascript/langgraph/interrupts#pause-using-interrupt)期间），请从自定义图中的[node function](/oss/javascript/langgraph/use-subgraphs#call-a-subgraph-inside-a-node)调用子代理。有关每种模式如何影响状态可见性的详细信息，请参阅[subgraph persistence](/oss/javascript/langgraph/use-subgraphs#subgraph-persistence)。
+因为子代理是在工具函数内部调用的，所以LangGraph不能[statically discover](/oss/javascript/langgraph/use-subgraphs#view-subgraph-state)它们。这意味着[⟦T43⟧ with ⟦T44⟧](/oss/javascript/langgraph/use-subgraphs#view-subgraph-state)不会返回子代理状态。如果您需要读取嵌套图状态（例如，在 [interrupt](/oss/javascript/langgraph/interrupts#pause-using-interrupt) 期间），请从自定义图中的 [node function](/oss/javascript/langgraph/use-subgraphs#call-a-subgraph-inside-a-node) 调用子代理。有关每种模式如何影响状态可见性的详细信息，请参阅[subgraph persistence](/oss/javascript/langgraph/use-subgraphs#subgraph-persistence)。
 
 ***
 

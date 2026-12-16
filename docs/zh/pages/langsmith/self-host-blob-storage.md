@@ -113,7 +113,7 @@ RustFS 支持只读根文件系统。将`readOnlyRootFilesystem: true`设置为`
 >>
 >> 如果您使用自定义发布名称，服务帐户名称将会不同。您可以通过在集群中运行 `kubectl get serviceaccounts` 来查找服务帐户名称。
 > 3. 您需要向LangSmith提供角色ARN。您可以通过将 `eks.amazonaws.com/role-arn: "<role_arn>"` 注释添加到 Helm Chart 安装中的 `queue`、`backend`、`platform-backend` 和 `ingest-queue` 服务来完成此操作。> 2. [Access Key and Secret Key](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html)：您可以向LangSmith提供访问密钥和秘密密钥。这是使用 Amazon S3 进行身份验证的最简单方法。但是，不建议将其用于生产用途，因为它的安全性较低。
-> 1. 您需要创建一个附加策略的用户。然后您可以为该用户提供访问密钥和秘密密钥。
+> 1. 您需要创建一个附加策略的用户。然后，您可以为该用户提供访问密钥和秘密密钥。
 > 3. [VPC Endpoint Access](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html)：您可以通过 VPC 终端节点启用对 S3 存储桶的访问，这允许流量安全地从您的 VPC 流向 S3 存储桶。
 > 1. 您需要配置 VPC 终端节点并将其配置为允许访问您的 S3 存储桶。
 > 2. 您可以参考我们的[public Terraform modules](https://github.com/langchain-ai/terraform/tree/main/modules/aws)获取指导和配置示例。
@@ -292,17 +292,21 @@ config:
 >
 > ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > rule {
->   id      = "ttl-90d"
->   prefix  = "ttl_90d/"
->   enabled = true
+>   id     = "ttl-90d"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_90d/"
+>   }
 >   expiration {
 >     days = 90
 >   }
 > }
 > rule {
->   id      = "ttl-180d"
->   prefix  = "ttl_180d/"
->   enabled = true
+>   id     = "ttl-180d"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_180d/"
+>   }
 >   expiration {
 >     days = 180
 >   }
@@ -393,17 +397,21 @@ config:
 >
 > ```hcl theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > rule {
->   id      = "short-term-ttl"
->   prefix  = "ttl_s/"
->   enabled = true
+>   id     = "short-term-ttl"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_s/"
+>   }
 >   expiration {
 >     days = 14
 >   }
 > }
 > rule {
->   id      = "long-term-ttl"
->   prefix  = "ttl_l/"
->   enabled = true
+>   id     = "long-term-ttl"
+>   status = "Enabled"
+>   filter {
+>     prefix = "ttl_l/"
+>   }
 >   expiration {
 >     days = 400
 >   }

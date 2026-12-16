@@ -1377,6 +1377,32 @@ Start with [LangSmith Managed Agents](/langsmith/python/managed-agents-overview)
 >     )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import FilesystemBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+>
+> def create_content_writer():
+>     """Create a content writer agent configured by filesystem files."""
+>     return create_deep_agent(
+>         model=gateway_model,
+>         memory=["./AGENTS.md"],
+>         skills=["./skills/"],
+>         tools=[generate_cover, generate_social_image],
+>         subagents=load_subagents(EXAMPLE_DIR / "subagents.yaml"),
+>         backend=FilesystemBackend(root_dir=EXAMPLE_DIR),
+>     )
+> ```
+>
 > **3. Add an entry point**
 >
 > Invoke the agent with a user message to verify the agent is working:

@@ -12,7 +12,7 @@
 * [**Content**](#message-content) - 表示消息的实际内容（如文本、图像、音频、文档等）
 * [**Metadata**](#message-metadata) - 可选字段，例如响应信息、消息 ID 和令牌使用情况
 
-LangChain 提供了适用于所有模型提供者的标准消息类型，确保无论调用哪个模型，行为都保持一致。
+LangChain 提供了适用于所有模型提供程序的标准消息类型，确保无论调用哪个模型，行为都保持一致。
 
 ## 基本用法
 
@@ -203,7 +203,7 @@ const response = await model.invoke(messages);
 >
 > **id** `string`
 >
-> 消息的唯一标识符（由LangChain自动生成或在提供商响应中返回）
+> 消息的唯一标识符（由 LangChain 自动生成或在提供商响应中返回）
 >
 > **使用元数据** `UsageMetadata | None`
 >
@@ -433,7 +433,7 @@ const humanMessage = new HumanMessage({
 
 LangChain 为跨提供商的消息内容提供标准表示。
 
-消息对象实现了一个 `contentBlocks` 属性，它将惰性地将 `content` 属性解析为标准的、类型安全的表示形式。例如，从[⟦T100⟧](/oss/javascript/integrations/chat/anthropic)或[⟦T101⟧](/oss/javascript/integrations/chat/openai)生成的消息将包含相应提供者格式的`thinking`或`reasoning`块，但可以延迟解析为一致的[⟦T104⟧](#content-block-reference)表示：> [标签] Anthropic
+消息对象实现一个 `contentBlocks` 属性，它将延迟地将 `content` 属性解析为标准的、类型安全的表示形式。例如，从[⟦T100⟧](/oss/javascript/integrations/chat/anthropic)或[⟦T101⟧](/oss/javascript/integrations/chat/openai)生成的消息将包含相应提供者格式的`thinking`或`reasoning`块，但可以延迟解析为一致的[⟦T104⟧](#content-block-reference)表示：> [标签] Anthropic
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { AIMessage } from "@langchain/core/messages";
@@ -552,6 +552,10 @@ const fileIdMessage = new HumanMessage({
 });
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/4571f2ab-e2a2-41f7-8a0a-697773a115e1/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
@@ -591,6 +595,10 @@ const fileIdMessage = new HumanMessage({
 });
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/8fffef05-95bc-44fe-be28-adad3025d12d/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
@@ -617,7 +625,9 @@ const fileIdMessage = new HumanMessage({
 });
 ```
 
-```typescript Video input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> [卡][View example trace](https://smith.langchain.com/public/cd0dc765-2710-4dd5-a627-45407af6e3ed/r)
+>
+> 为此示例打开公共 LangSmith 运行。```typescript Video input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -647,7 +657,9 @@ const fileIdMessage = new HumanMessage({
 >
 > 并非所有型号都支持所有文件类型。检查模型提供商的[reference](https://reference.langchain.com/python/integrations/)以了解支持的格式和大小限制。
 
-### 内容块引用内容块（在创建消息或访问`contentBlocks`字段时）表示为类型对象列表。列表中的每个项目必须遵守以下块类型之一：
+### 内容块引用
+
+内容块（在创建消息或访问`contentBlocks`字段时）表示为类型对象列表。列表中的每个项目必须遵守以下块类型之一：
 
 > [手风琴] 核心
 >
@@ -699,15 +711,15 @@ const fileIdMessage = new HumanMessage({
 > > ```
 >
 >> [手风琴] ContentBlock.Refusal
->>
->> **目的：** 模型提供者报告的明确拒绝，例如 OpenAI `refusal` 内容部分、Anthropic `stop_reason: "refusal"` 或 Gemini 安全完成原因。 LangChain 不会检测模型以普通文本形式写入的拒绝。需要`@langchain/core>=1.3.7`。
+>>>> **目的：** 模型提供者报告的明确拒绝，例如 OpenAI `refusal` 内容部分、Anthropic `stop_reason: "refusal"` 或 Gemini 安全完成原因。 LangChain 不会检测模型以普通文本形式写入的拒绝。需要`@langchain/core>=1.3.7`。
 >>
 >> **类型** `string` *必填*
 >>
 >> 永远`"refusal"`
 >>
 >> **拒绝** `string` *必填*
->>>> 拒绝消息，如果提供商未发送任何消息，则为空字符串
+>>
+>> 拒绝消息，如果提供商未发送任何消息，则为空字符串
 >>
 >> **额外** `object`
 >>
@@ -721,9 +733,7 @@ const fileIdMessage = new HumanMessage({
 > >     refusal: "",
 > >     extras: { category: "cyber" }
 > > }
-> > ```
-
-> [手风琴] 多式联运
+> > ```> [手风琴] 多式联运
 >
 >> [手风琴] ContentBlock.Multimodal.Image
 >>
@@ -743,11 +753,11 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **文件ID** `string`
 >>
->> 引用外部文件存储系统中的图像（例如，OpenAI或Anthropic的文件API）。
+>> 引用外部文件存储系统中的图像（例如OpenAI或Anthropic的文件API）。
 >>
 >> **mimeType** `string`
 >>
->> 图片[MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image)（例如，`image/jpeg`、`image/png`）。对于 Base64 数据是必需的。
+>> 图片 [MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image)（例如，`image/jpeg`、`image/png`）。对于 Base64 数据是必需的。
 >
 >> [手风琴] ContentBlock.Multimodal.Audio
 >>
@@ -767,10 +777,11 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **文件ID** `string`
 >>
->> 引用外部文件存储系统中的音频文件（例如OpenAI或Anthropic的文件API）。
+>> 引用外部文件存储系统中的音频文件（例如，OpenAI或Anthropic的文件API）。
 >>
 >> **mimeType** `string`
->>>> 音频[MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#audio)（例如，`audio/mpeg`、`audio/wav`）。对于 Base64 数据是必需的。
+>>
+>> 音频[MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#audio)（例如，`audio/mpeg`、`audio/wav`）。对于 Base64 数据是必需的。
 >
 >> [手风琴] ContentBlock.Multimodal.Video
 >>
@@ -781,8 +792,7 @@ const fileIdMessage = new HumanMessage({
 >> 永远`"video"`
 >>
 >> **网址** `string`
->>
->> 指向视频位置的 URL。
+>>>> 指向视频位置的 URL。
 >>
 >> **数据** `string`
 >>
@@ -814,7 +824,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **文件ID** `string`
 >>
->> 引用外部文件存储系统中的文件（例如OpenAI或Anthropic的文件API）。
+>> 对外部文件存储系统中文件的引用（例如，OpenAI或Anthropic的文件API）。
 >>
 >> **mimeType** `string`
 >>
@@ -825,7 +835,8 @@ const fileIdMessage = new HumanMessage({
 >> **用途：** 文档文本（`.txt`、`.md`）
 >>
 >> **类型** `string` *必填*
->>>> 永远`"text-plain"`
+>>
+>> 永远`"text-plain"`
 >>
 >> **文字** `string` *必填*
 >>
@@ -837,9 +848,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **mimeType** `string`
 >>
->> 文本的[MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml)（例如，`text/plain`、`text/markdown`）
-
-> [手风琴] 工具调用
+>> 文本的[MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml)（例如，`text/plain`、`text/markdown`）> [手风琴] 工具调用
 >
 >> [手风琴] ContentBlock.Tools.ToolCall
 >>
@@ -901,7 +910,8 @@ const fileIdMessage = new HumanMessage({
 >> **目的：** 格式错误的调用
 >>
 >> **类型** `string` *必填*
->>>> 永远`"invalid_tool_call"`
+>>
+>> 永远`"invalid_tool_call"`
 >>
 >> **姓名** `string`
 >>
@@ -912,8 +922,7 @@ const fileIdMessage = new HumanMessage({
 >> 无法解析的原始参数
 >>
 >> **错误** `string` *必填*
->>
->> 错误描述
+>>>> 错误描述
 >>
 >> **常见错误：** 无效 JSON、缺少必填字段
 
@@ -960,7 +969,8 @@ const fileIdMessage = new HumanMessage({
 >> 部分工具参数（可能是不完整的 JSON）
 >>
 >> **索引** `number | string`
->>>> 该块在流中的位置
+>>
+>> 该块在流中的位置
 >
 >> [手风琴] ContentBlock.Tools.ServerToolResult
 >>
@@ -969,8 +979,7 @@ const fileIdMessage = new HumanMessage({
 >> **类型** `string` *必填*
 >>
 >> 永远`"server_tool_result"`
->>
->> **tool_call_id** `string` *必填*
+>>>> **tool_call_id** `string` *必填*
 >>
 >> 相应服务器工具调用的标识符。
 >>
@@ -1025,11 +1034,11 @@ const imageBlock: ContentBlock.Multimodal.Image = {
 
 > [!提示]
 >
-> 查看[API reference](https://reference.langchain.com/javascript/langchain-core/messages)中的规范类型定义。> [!注意]
+> 查看[API reference](https://reference.langchain.com/javascript/langchain-core/messages) 中的规范类型定义。> [!注意]
 >
 > 内容块作为 LangChain v1 中消息的新属性引入，以标准化跨提供商的内容格式，同时保持与现有代码的向后兼容性。
 >
-> 内容块不是 [⟦T205⟧](https://reference.langchain.com/javascript/langchain-core/messages/BaseMessage) 属性的替代品，而是一个可用于以标准化格式访问消息内容的新属性。
+> 内容块并不是 [⟦T205⟧](https://reference.langchain.com/javascript/langchain-core/messages/BaseMessage) 属性的替代品，而是一个可用于以标准化格式访问消息内容的新属性。
 
 ## 通知
 
@@ -1101,7 +1110,7 @@ const restored = await load<HumanMessage>(JSON.stringify(serialized));
 
 ## 与聊天模型一起使用
 
-[Chat models](/oss/javascript/langchain/models) 接受一系列消息对象作为输入，并返回 [⟦T230⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 作为输出。交互通常是无状态的，因此简单的对话循环涉及调用具有不断增长的消息列表的模型。
+[Chat models](/oss/javascript/langchain/models) 接受一系列消息对象作为输入并返回 [⟦T230⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 作为输出。交互通常是无状态的，因此简单的对话循环涉及调用具有不断增长的消息列表的模型。
 
 请参阅以下指南以了解更多信息：
 
