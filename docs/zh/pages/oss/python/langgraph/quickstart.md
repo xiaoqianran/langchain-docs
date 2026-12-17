@@ -482,7 +482,7 @@ python agent.py
 >     m.pretty_print()
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/0f048c8c-51b8-4ba2-8587-3d3fea131ca8/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/8d85def4-7ae3-4a13-bdc0-e3972aedabcd/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 

@@ -380,10 +380,7 @@ Pass a `model` string in `provider:model` format, or an initialized model instan
 > # Follow the steps here to configure your credentials:
 > # https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html
 >
-> agent = create_deep_agent(
->     model="anthropic.claude-sonnet-4-6",
->     model_provider="bedrock_converse",
-> )
+> agent = create_deep_agent(model="bedrock_converse:anthropic.claude-sonnet-4-6")
 > # this calls init_chat_model for the specified model with default parameters
 > # to use specific model parameters, use init_chat_model directly
 > ```
@@ -413,9 +410,12 @@ Pass a `model` string in `provider:model` format, or an initialized model instan
 > agent = create_deep_agent(model=model)
 > ```
 
-> [tab] HuggingFace
+> [tab] Hugging Face
 >
-> 👉 Read the [HuggingFace chat model integration docs](/oss/python/integrations/chat/huggingface/)
+> Read the [Hugging Face chat model integration docs](/oss/python/integrations/chat/huggingface).
+>
+> Set `HUGGINGFACEHUB_API_TOKEN` to a token with the **Make calls to Inference Providers** permission.
+> Use `backend="endpoint"` to run the model through Hugging Face Inference Providers instead of loading it locally.
 >
 > ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[huggingface]"
@@ -425,51 +425,20 @@ Pass a `model` string in `provider:model` format, or an initialized model instan
 > uv add "langchain[huggingface]"
 > ```
 >
-> ```python default parameters theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import os
-> from deepagents import create_deep_agent
->
-> os.environ["HUGGINGFACEHUB_API_TOKEN"] = "hf_..."
->
-> agent = create_deep_agent(
->     model="microsoft/Phi-3-mini-4k-instruct",
->     model_provider="huggingface",
->     temperature=0.7,
->     max_tokens=1024,
-> )
-> # this calls init_chat_model for the specified model with default parameters
-> # to use specific model parameters, use init_chat_model directly
-> ```
->
 > ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import os
-> from langchain.chat_models import init_chat_model
 > from deepagents import create_deep_agent
+> from langchain.chat_models import init_chat_model
 >
-> os.environ["HUGGINGFACEHUB_API_TOKEN"] = "hf_..."
->
-> model = init_chat_model(
->     model="microsoft/Phi-3-mini-4k-instruct",
->     model_provider="huggingface",
->     temperature=0.7,
->     max_tokens=1024,
-> )
+> model = init_chat_model("huggingface:openai/gpt-oss-20b", backend="endpoint")
 > agent = create_deep_agent(model=model)
 > ```
 >
 > ```python model class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import os
-> from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 > from deepagents import create_deep_agent
+> from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 >
-> os.environ["HUGGINGFACEHUB_API_TOKEN"] = "hf_..."
->
-> llm = HuggingFaceEndpoint(
->     repo_id="microsoft/Phi-3-mini-4k-instruct",
->     temperature=0.7,
->     max_length=1024,
-> )
-> model = ChatHuggingFace(llm=llm)
+> llm = HuggingFaceEndpoint(repo_id="openai/gpt-oss-20b")
+> model = ChatHuggingFace(llm=llm, temperature=0.7, max_tokens=1024)
 > agent = create_deep_agent(model=model)
 > ```
 

@@ -904,110 +904,112 @@ vector_store.similarity_search(
 >     text_key="text",
 >     embedding=embeddings,
 > )
-> ```|矢量商店 |按 ID 删除 |过滤 |按矢量搜索|用分数搜索 |异步|通过标准测试 |多租户 |添加文档中的 ID |下载 |
+> ```|矢量商店 |按 ID 删除 |过滤 |按矢量搜索|用分数搜索 |异步 |通过标准测试 |多租户 |添加文档中的 ID |下载 |
 | :- | :- | :- | :- | :- | :- | :- | :- | :- | :- |
-| [⟦T117⟧](/oss/python/integrations/vectorstores/valkey) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T219⟧](https://pypi.org/project/langchain-aws/) |
-| [⟦T118⟧](/oss/python/integrations/vectorstores/mongodb_atlas) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T220⟧](https://pypi.org/project/langchain-mongodb/) |
-| [⟦T119⟧](/oss/python/integrations/vectorstores/qdrant) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T221⟧](https://pypi.org/project/langchain-qdrant/) |
-| [⟦T120⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_mongo_vcore) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T222⟧](https://pypi.org/project/langchain-azure-ai/) |
-| [⟦T121⟧](/oss/python/integrations/vectorstores/databricks_vector_search) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T223⟧](https://pypi.org/project/databricks-langchain/) |
-| [⟦T122⟧](/oss/python/integrations/vectorstores/pinecone) | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | [  ⟦T224⟧](https://pypi.org/project/langchain-pinecone/) |
-| [⟦T123⟧](/oss/python/integrations/vectorstores/milvus) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T225⟧](https://pypi.org/project/langchain-milvus/) |
-| [⟦T124⟧](/oss/python/integrations/vectorstores/weaviate) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T226⟧](https://pypi.org/project/langchain-weaviate/) |
-| [⟦T125⟧](/oss/python/integrations/vectorstores/oracle) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T227⟧](https://pypi.org/project/langchain-oracledb/) |
-| [⟦T126⟧](/oss/python/integrations/vectorstores/astradb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T228⟧](https://pypi.org/project/langchain-astradb/) |
-| [⟦T127⟧](/oss/python/integrations/vectorstores/elasticsearch) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T229⟧](https://pypi.org/project/langchain-elasticsearch/) |
-| [⟦T128⟧](/oss/python/integrations/vectorstores/redis) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T230⟧](https://pypi.org/project/langchain-redis/) |
-| [⟦T129⟧](/oss/python/integrations/vectorstores/google_alloydb) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T231⟧](https://pypi.org/project/langchain-google-alloydb-pg/) |
-| [⟦T130⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_no_sql) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T232⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
+| [⟦T117⟧](/oss/python/integrations/vectorstores/valkey) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T221⟧](https://pypi.org/project/langchain-aws/) |
+| [⟦T118⟧](/oss/python/integrations/vectorstores/mongodb_atlas) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T222⟧](https://pypi.org/project/langchain-mongodb/) |
+| [⟦T119⟧](/oss/python/integrations/vectorstores/qdrant) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T223⟧](https://pypi.org/project/langchain-qdrant/) |
+| [⟦T120⟧](/oss/python/integrations/vectorstores/pinecone) | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | [  ⟦T224⟧](https://pypi.org/project/langchain-pinecone/) |
+| [⟦T121⟧](/oss/python/integrations/vectorstores/databricks_vector_search) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T225⟧](https://pypi.org/project/databricks-langchain/) |
+| [⟦T122⟧](/oss/python/integrations/vectorstores/weaviate) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T226⟧](https://pypi.org/project/langchain-weaviate/) |
+| [⟦T123⟧](/oss/python/integrations/vectorstores/milvus) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T227⟧](https://pypi.org/project/langchain-milvus/) |
+| [⟦T124⟧](/oss/python/integrations/vectorstores/astradb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T228⟧](https://pypi.org/project/langchain-astradb/) |
+| [⟦T125⟧](/oss/python/integrations/vectorstores/oracle) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T229⟧](https://pypi.org/project/langchain-oracledb/) |
+| [⟦T126⟧](/oss/python/integrations/vectorstores/elasticsearch) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T230⟧](https://pypi.org/project/langchain-elasticsearch/) |
+| [⟦T127⟧](/oss/python/integrations/vectorstores/redis) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T231⟧](https://pypi.org/project/langchain-redis/) |
+| [⟦T128⟧](/oss/python/integrations/vectorstores/google_alloydb) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T232⟧](https://pypi.org/project/langchain-google-alloydb-pg/) |
+| [⟦T129⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_mongo_vcore) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T233⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
+| [⟦T130⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_no_sql) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T234⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
 | [⟦T131⟧](/oss/python/integrations/vectorstores/in_memory) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ |不适用 |
 
-## 所有向量存储|矢量商店 |按 ID 删除 |过滤 |按矢量搜索|用分数搜索 |异步|通过标准测试 |多租户 |添加文档中的 ID |下载 |
+## 所有向量存储|矢量商店 |按 ID 删除 |过滤 |按矢量搜索|用分数搜索 |异步 |通过标准测试 |多租户 |添加文档中的 ID |下载 |
 | :- | :- | :- | :- | :- | :- | :- | :- | :- | :- |
-| [⟦T132⟧](/oss/python/integrations/vectorstores/google_vertex_ai_feature_store) | | | | | | | | | [  ⟦T233⟧](https://pypi.org/project/langchain-google-vertexai/) |
-| [⟦T133⟧](/oss/python/integrations/vectorstores/google_bigquery_vector_search) | | | | | | | | | [  ⟦T234⟧](https://pypi.org/project/langchain-google-vertexai/) |
-| [⟦T134⟧](/oss/python/integrations/vectorstores/google_vertex_ai_vector_search) | | | | | | | | | [  ⟦T235⟧](https://pypi.org/project/langchain-google-vertexai/) |
-| [⟦T135⟧](/oss/python/integrations/vectorstores/memorydb) | | | | | | | | | [  ⟦T236⟧](https://pypi.org/project/langchain-aws/) |
-| [⟦T136⟧](/oss/python/integrations/vectorstores/valkey) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T237⟧](https://pypi.org/project/langchain-aws/) |
-| [⟦T137⟧](/oss/python/integrations/vectorstores/pgvector) | | | | | | | | | [  ⟦T238⟧](https://pypi.org/project/langchain-postgres/) |
-| [⟦T138⟧](/oss/python/integrations/vectorstores/pgvectorstore) | ✅ | ✅ | ✅ | ✅ | ✅ | | | ✅ | [  ⟦T239⟧](https://pypi.org/project/langchain-postgres/) |
-| [⟦T139⟧](/oss/python/integrations/vectorstores/mongodb_atlas) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T240⟧](https://pypi.org/project/langchain-mongodb/) |
-| [⟦T140⟧](/oss/python/integrations/vectorstores/chroma) | | | | | | | | | [  ⟦T241⟧](https://pypi.org/project/langchain-chroma/) |
-| [⟦T141⟧](/oss/python/integrations/vectorstores/qdrant) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T242⟧](https://pypi.org/project/langchain-qdrant/) |
-| [⟦T142⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_mongo_vcore) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T243⟧](https://pypi.org/project/langchain-azure-ai/) |
-| [⟦T143⟧](/oss/python/integrations/vectorstores/databricks_vector_search) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T244⟧](https://pypi.org/project/databricks-langchain/) |
-| [⟦T144⟧](/oss/python/integrations/vectorstores/pinecone_sparse) | | | | | | | | | [  ⟦T245⟧](https://pypi.org/project/langchain-pinecone/) |
-| [⟦T145⟧](/oss/python/integrations/vectorstores/pinecone) | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | [  ⟦T246⟧](https://pypi.org/project/langchain-pinecone/) |
-| [⟦T146⟧](/oss/python/integrations/vectorstores/milvus) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T247⟧](https://pypi.org/project/langchain-milvus/) |
-| [⟦T147⟧](/oss/python/integrations/vectorstores/weaviate) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T248⟧](https://pypi.org/project/langchain-weaviate/) |
-| [⟦T148⟧](/oss/python/integrations/vectorstores/oracle) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T249⟧](https://pypi.org/project/langchain-oracledb/) |
-| [⟦T149⟧](/oss/python/integrations/vectorstores/astradb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T250⟧](https://pypi.org/project/langchain-astradb/) |
-| [⟦T150⟧](/oss/python/integrations/vectorstores/neo4jvector) | | | | | | | | | [  ⟦T251⟧](https://pypi.org/project/langchain-neo4j/) |
-| [⟦T151⟧](/oss/python/integrations/vectorstores/elasticsearch) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T252⟧](https://pypi.org/project/langchain-elasticsearch/) |
-| [⟦T152⟧](/oss/python/integrations/vectorstores/redis) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T253⟧](https://pypi.org/project/langchain-redis/) || [⟦T153⟧](/oss/python/integrations/vectorstores/google_alloydb) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T254⟧](https://pypi.org/project/langchain-google-alloydb-pg/) |
-| [⟦T154⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_no_sql) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T255⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
-| [⟦T155⟧](/oss/python/integrations/vectorstores/google_cloud_sql_pg) | | | | | | | | | [  ⟦T256⟧](https://pypi.org/project/langchain-google-cloud-sql-pg/) |
-| [⟦T156⟧](/oss/python/integrations/vectorstores/sap_hanavector)​​ | | | | | | | | | [  ⟦T257⟧](https://pypi.org/project/langchain-hana/) |
-| [⟦T157⟧](/oss/python/integrations/vectorstores/google_firestore) | | | | | | | | | [  ⟦T258⟧](https://pypi.org/project/langchain-google-firestore/) |
-| [⟦T158⟧](https://docs.getsemantica.ai/integrations/langchain) | ❌ | | | | | | | | [  ⟦T259⟧](https://pypi.org/project/semantica/) |
-| [⟦T159⟧](/oss/python/integrations/vectorstores/google_spanner) | | | | | | | | | [  ⟦T260⟧](https://pypi.org/project/langchain-google-spanner/) |
-| [⟦T160⟧](https://cockroachdb.github.io/langchain-cockroachdb/guides/vector-store/) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T261⟧](https://pypi.org/project/langchain-cockroachdb/) |
-| [⟦T161⟧](https://pypi.org/project/langchain-oceanbase/) | | | | | | | | | [  ⟦T262⟧](https://pypi.org/project/langchain-oceanbase/) |
-| [⟦T162⟧](https://github.com/langchain-ai/langchain-ibm/tree/main/libs/langchain-db2) | | | | | | | | | [  ⟦T263⟧](https://pypi.org/project/langchain-db2/) |
-| [⟦T163⟧](https://infino.ai/docs) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T264⟧](https://pypi.org/project/langchain-infino/) |
-| [⟦T164⟧](https://opensolr.com/langchain) | | | | | | | | | [  ⟦T265⟧](https://pypi.org/project/langchain-opensolr/) |
-| [⟦T165⟧](https://github.com/Teradata/langchain-teradata) | | | | | | | | | [  ⟦T266⟧](https://pypi.org/project/langchain-teradata/) |
-| [⟦T166⟧](https://docs.singlestore.com/cloud/developer-resources/functional-extensions/working-with-vector-data/) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | [  ⟦T267⟧](https://pypi.org/project/langchain-singlestore/) |
-| [⟦T167⟧](https://ydb.tech/) | | | | | | | | | [  ⟦T268⟧](https://pypi.org/project/langchain-ydb/) |
-| [⟦T168⟧](https://docs.couchbase.com/server/current/vector-search/vector-search.html) | | | | | | | | | [  ⟦T269⟧](https://pypi.org/project/langchain-couchbase/) |
-| [⟦T169⟧](/oss/python/integrations/vectorstores/azure_db_for_postgresql) | | | | | | | | | [  ⟦T270⟧](https://pypi.org/project/langchain-azure-postgresql/) |
-| [⟦T170⟧](https://bernard357.github.io/duckdb-vectors/langchain-guide) | ✅ | ✅ | ❌ | ✅ | | | | ✅ | [  ⟦T271⟧](https://pypi.org/project/duckdb-vectors/) |
-| [⟦T171⟧](https://github.com/IntelLabs/vdms) | | | | | | | | | [  ⟦T272⟧](https://pypi.org/project/langchain-vdms/) |
-| [⟦T172⟧](https://learn.microsoft.com/en-us/azure/azure-sql/database/ai-artificial-intelligence-intelligent-applications?view=azuresql) | | | | | | | | | [  ⟦T273⟧](https://pypi.org/project/langchain-sqlserver/) |
-| [⟦T173⟧](https://docs.falkordb.com/genai-tools/langchain.html) | | ✅ | ✅ | | | | | | [  ⟦T274⟧](https://pypi.org/project/langchain-falkordb/) |
-| [⟦T174⟧](https://github.com/vast-data/vast-vector-store) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T275⟧](https://pypi.org/project/langchain-vastdb/) |
-| [⟦T175⟧](https://mariadb.com/docs/connectors/other/langchain-mariadb/api-reference) | | | | | | | | | [  ⟦T276⟧](https://pypi.org/project/langchain-mariadb/) |
-| [⟦T176⟧](https://github.com/sangaraju1988/amu-pgvector#readme) | ✅ | | | | | | | | [  ⟦T277⟧](https://pypi.org/project/langchain-amu/) |
-| [⟦T177⟧](https://mixpeek.com/docs/agent-integrations/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T278⟧](https://pypi.org/project/langchain-mixpeek/) |
-| [⟦T178⟧](https://surrealdb.com/docs/build/deployment/surrealdb-cloud/getting-started) | | | | | | | | | [  ⟦T279⟧](https://pypi.org/project/langchain-surrealdb/) |
-| [⟦T179⟧](https://github.com/polardb/langchain-polardbx) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T280⟧](https://pypi.org/project/langchain-polardbx/) |
-| [⟦T180⟧](https://github.com/infinispan/langchain-infinispan/blob/main/libs/infinispan/README.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | [  ⟦T281⟧](https://pypi.org/project/langchain-infinispan/) || [⟦T181⟧](https://cloud.google.com/bigtable) | | | | | | | | | [  ⟦T282⟧](https://pypi.org/project/langchain-google-bigtable/) |
-| [⟦T182⟧](https://github.com/apoorva-01/langchain-shannonbase) | | | | | | | | | [  ⟦T283⟧](https://pypi.org/project/langchain-shannonbase/) |
-| [⟦T183⟧](https://github.com/mpb159753/langchain-opengauss) | | | | | | | | | [  ⟦T284⟧](https://pypi.org/project/langchain-opengauss/) |
-| [⟦T184⟧](/oss/python/integrations/vectorstores/google_memorystore_redis) | | | | | | | | | [  ⟦T285⟧](https://pypi.org/project/langchain-google-memorystore-redis/) |
-| [⟦T185⟧](https://mchl-labs.github.io/chronovec/integrations/langchain) | | | | | | | | | [  ⟦T286⟧](https://pypi.org/project/chronovec/) |
-| [⟦T186⟧](/oss/python/integrations/vectorstores/turbopuffer) | | | | | | | | | [  ⟦T287⟧](https://pypi.org/project/langchain-turbopuffer/) |
-| [⟦T187⟧](https://github.com/typesense/langchain-typesense#readme) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T288⟧](https://pypi.org/project/langchain-typesense/) |
-| [⟦T188⟧](https://docs.lambdadb.ai/guides/get-started/quickstart) | | | | | | | | | [  ⟦T289⟧](https://pypi.org/project/langchain-lambdadb/) |
-| [⟦T189⟧](https://docs.zeusdb.com/en/latest/) | | | | | | | | | [  ⟦T290⟧](https://pypi.org/project/langchain-zeusdb/) |
-| [⟦T190⟧](https://docs.pixeltable.com/overview/pixeltable) | | | | | | | | | [  ⟦T291⟧](https://pypi.org/project/langchain-pixeltable/) |
-| [⟦T191⟧](https://github.com/geldata/langchain-gel) | | | | | | | | | [  ⟦T292⟧](https://pypi.org/project/langchain-gel/) |
-| [⟦T192⟧](https://www.vectorpanda.com/docs/tutorials/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T293⟧](https://pypi.org/project/langchain-vectorpanda/) |
-| [⟦T193⟧](/oss/python/integrations/vectorstores/google_cloud_sql_mysql) | | | | | | | | | [  ⟦T294⟧](https://pypi.org/project/langchain-google-cloud-sql-mysql/) |
-| [⟦T194⟧](https://github.com/kineticadb/langchain-kinetica) | | | | | | | | | [  ⟦T295⟧](https://pypi.org/project/langchain-kinetica/) |
-| [⟦T195⟧](https://github.com/moorcheh-ai/langchain-moorcheh) | | | | | | | | | [  ⟦T296⟧](https://pypi.org/project/langchain-moorcheh/) |
-| [⟦T196⟧](https://github.com/polardb/langchain-polardb-pg) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T297⟧](https://pypi.org/project/langchain-polardb-pg/) |
-| [⟦T197⟧](https://docs.vectara.com/) | | | | | | | | | [  ⟦T298⟧](https://pypi.org/project/langchain-vectara/) |
-| [⟦T198⟧](https://github.com/houyidb-community/houyidb/blob/main/sdk/python/langchain-houyidb/README.en.md) | ✅ | ✅ | | | | | | | [  ⟦T299⟧](https://pypi.org/project/langchain-houyidb/) |
-| [⟦T199⟧](https://docs.vectoraidb.actian.com) | ✅ | ✅ | ✅ | ✅ | ✅ | | | ✅ | [  ⟦T300⟧](https://pypi.org/project/langchain-actian-vectorai/) |
-| [⟦T200⟧](https://github.com/Polign/polign/tree/main/python/langchain-polign) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T301⟧](https://pypi.org/project/langchain-polign/) |
-| [⟦T201⟧](https://docs.firebolt.io/guides/integrations/langchain) | | | | | | | | | [  ⟦T302⟧](https://pypi.org/project/langchain-firebolt/) |
-| [⟦T202⟧](https://serenedb.com/docs/clients/langchain-serenedb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T303⟧](https://pypi.org/project/langchain-serenedb/) |
-| [⟦T203⟧](https://github.com/meetdewey/langchain-dewey) | | | | | | | | | [  ⟦T304⟧](https://pypi.org/project/langchain-dewey/) |
-| [⟦T204⟧](https://docs.cyborg.co/versions/latest/integrations/langchain/introduction) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T305⟧](https://pypi.org/project/langchain-cyborgdb/) |
-| [⟦T205⟧](https://docs.deeplake.ai/) | | | | | | | | | [  ⟦T306⟧](https://pypi.org/project/langchain-deeplake/) |
-| [⟦T206⟧](https://docs.volcengine.com/docs/6357?lang=en) | | | | | | | | | [  ⟦T307⟧](https://pypi.org/project/langchain-volcengine-mysql/) |
-| [⟦T207⟧](https://docs.volcengine.com/docs/6313?lang=en) | | | | | | | | | [  ⟦T308⟧](https://pypi.org/project/langchain-volcengine-mysql/) |
-| [⟦T208⟧](https://github.com/rostamlabs/rostam/tree/main/clients/langchain-rostam) | | | | | | | | | [  ⟦T309⟧](https://pypi.org/project/langchain-rostam/) |
-| [⟦T209⟧](https://github.com/wangkuahai/langchain-alibabacloud-mysql) | | | | | | | | | [  ⟦T310⟧](https://pypi.org/project/langchain-alibabacloud-mysql/) |
-| [⟦T210⟧](https://help.aliyun.com/en/lindorm/user-guide/enable-vector-engine) | | | | | | | | | [  ⟦T311⟧](https://pypi.org/project/langchain-lindorm-integration/) || [⟦T211⟧](https://github.com/chdb-io/langchain-chdb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T312⟧](https://pypi.org/project/langchain-chdb/) |
-| [⟦T212⟧](https://github.com/yantrikos/langchain-yantrikdb) | ✅ | | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T313⟧](https://pypi.org/project/langchain-yantrikdb/) |
-| [⟦T213⟧](https://github.com/SynapCores/langchain-synapcores#readme) | | ✅ | | ✅ | | | | ✅ | [  ⟦T314⟧](https://pypi.org/project/langchain-synapcores/) |
-| [⟦T214⟧](https://docs.rushdb.com/connect/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | | ✅ | [  ⟦T315⟧](https://pypi.org/project/langchain-rushdb/) |
-| [⟦T215⟧](https://github.com/dxmt/dxmt/tree/main/vectordb/clients/langchain-dxmt) | ✅ | ✅ | ✅ | ✅ | ✅ | | | ✅ | [  ⟦T316⟧](https://pypi.org/project/langchain-dxmt/) |
-| [⟦T216⟧](https://github.com/facebookresearch/faiss) | | | | | | | | |不适用 |
-| [⟦T217⟧](/oss/python/integrations/vectorstores/in_memory) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ |不适用 |
-| [⟦T218⟧](https://docs.negentro.tech/integrations/langchain) | ✅ | | ❌ | ✅ | | | | |不适用 |
+| [⟦T132⟧](/oss/python/integrations/vectorstores/google_vertex_ai_feature_store) | | | | | | | | | [  ⟦T235⟧](https://pypi.org/project/langchain-google-vertexai/) |
+| [⟦T133⟧](/oss/python/integrations/vectorstores/google_bigquery_vector_search) | | | | | | | | | [  ⟦T236⟧](https://pypi.org/project/langchain-google-vertexai/) |
+| [⟦T134⟧](/oss/python/integrations/vectorstores/google_vertex_ai_vector_search) | | | | | | | | | [  ⟦T237⟧](https://pypi.org/project/langchain-google-vertexai/) |
+| [⟦T135⟧](/oss/python/integrations/vectorstores/memorydb) | | | | | | | | | [  ⟦T238⟧](https://pypi.org/project/langchain-aws/) |
+| [⟦T136⟧](/oss/python/integrations/vectorstores/s3_vectors) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T239⟧](https://pypi.org/project/langchain-aws/) |
+| [⟦T137⟧](/oss/python/integrations/vectorstores/valkey) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T240⟧](https://pypi.org/project/langchain-aws/) |
+| [⟦T138⟧](/oss/python/integrations/vectorstores/pgvector) | | | | | | | | | [  ⟦T241⟧](https://pypi.org/project/langchain-postgres/) |
+| [⟦T139⟧](/oss/python/integrations/vectorstores/pgvectorstore) | ✅ | ✅ | ✅ | ✅ | ✅ | | | ✅ | [  ⟦T242⟧](https://pypi.org/project/langchain-postgres/) |
+| [⟦T140⟧](/oss/python/integrations/vectorstores/mongodb_atlas) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T243⟧](https://pypi.org/project/langchain-mongodb/) |
+| [⟦T141⟧](/oss/python/integrations/vectorstores/qdrant) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T244⟧](https://pypi.org/project/langchain-qdrant/) |
+| [⟦T142⟧](/oss/python/integrations/vectorstores/chroma) | | | | | | | | | [  ⟦T245⟧](https://pypi.org/project/langchain-chroma/) |
+| [⟦T143⟧](/oss/python/integrations/vectorstores/azuresearch) | ✅ | ✅ | | ✅ | ✅ | | | | [  ⟦T246⟧](https://pypi.org/project/langchain-azure-ai/) |
+| [⟦T144⟧](/oss/python/integrations/vectorstores/pinecone_sparse) | | | | | | | | | [  ⟦T247⟧](https://pypi.org/project/langchain-pinecone/) |
+| [⟦T145⟧](/oss/python/integrations/vectorstores/pinecone) | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ✅ | [  ⟦T248⟧](https://pypi.org/project/langchain-pinecone/) |
+| [⟦T146⟧](/oss/python/integrations/vectorstores/databricks_vector_search) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T249⟧](https://pypi.org/project/databricks-langchain/) |
+| [⟦T147⟧](/oss/python/integrations/vectorstores/weaviate) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | [  ⟦T250⟧](https://pypi.org/project/langchain-weaviate/) |
+| [⟦T148⟧](/oss/python/integrations/vectorstores/milvus) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T251⟧](https://pypi.org/project/langchain-milvus/) |
+| [⟦T149⟧](/oss/python/integrations/vectorstores/astradb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T252⟧](https://pypi.org/project/langchain-astradb/) |
+| [⟦T150⟧](/oss/python/integrations/vectorstores/neo4jvector) | | | | | | | | | [  ⟦T253⟧](https://pypi.org/project/langchain-neo4j/) |
+| [⟦T151⟧](/oss/python/integrations/vectorstores/oracle) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T254⟧](https://pypi.org/project/langchain-oracledb/) |
+| [⟦T152⟧](/oss/python/integrations/vectorstores/elasticsearch) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T255⟧](https://pypi.org/project/langchain-elasticsearch/) || [⟦T153⟧](/oss/python/integrations/vectorstores/redis) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T256⟧](https://pypi.org/project/langchain-redis/)​​ |
+| [⟦T154⟧](/oss/python/integrations/vectorstores/google_alloydb) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T257⟧](https://pypi.org/project/langchain-google-alloydb-pg/) |
+| [⟦T155⟧](/oss/python/integrations/vectorstores/google_cloud_sql_pg) | | | | | | | | | [  ⟦T258⟧](https://pypi.org/project/langchain-google-cloud-sql-pg/) |
+| [⟦T156⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_mongo_vcore) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T259⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
+| [⟦T157⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_no_sql) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T260⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
+| [⟦T158⟧](/oss/python/integrations/vectorstores/google_firestore) | | | | | | | | | [  ⟦T261⟧](https://pypi.org/project/langchain-google-firestore/) |
+| [⟦T159⟧](https://docs.getsemantica.ai/integrations/langchain) | ❌ | | | | | | | | [  ⟦T262⟧](https://pypi.org/project/semantica/) |
+| [⟦T160⟧](/oss/python/integrations/vectorstores/sap_hanavector) | | | | | | | | | [  ⟦T263⟧](https://pypi.org/project/langchain-hana/) |
+| [⟦T161⟧](https://bernard357.github.io/duckdb-vectors/langchain-guide) | ✅ | ✅ | ❌ | ✅ | | | | ✅ | [  ⟦T264⟧](https://pypi.org/project/duckdb-vectors/) |
+| [⟦T162⟧](/oss/python/integrations/vectorstores/google_spanner) | | | | | | | | | [  ⟦T265⟧](https://pypi.org/project/langchain-google-spanner/) |
+| [⟦T163⟧](https://cockroachdb.github.io/langchain-cockroachdb/guides/vector-store/) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T266⟧](https://pypi.org/project/langchain-cockroachdb/) |
+| [⟦T164⟧](https://docs.couchbase.com/server/current/vector-search/vector-search.html) | | | | | | | | | [  ⟦T267⟧](https://pypi.org/project/langchain-couchbase/) |
+| [⟦T165⟧](https://github.com/langchain-ai/langchain-ibm/tree/main/libs/langchain-db2) | | | | | | | | | [  ⟦T268⟧](https://pypi.org/project/langchain-db2/) |
+| [⟦T166⟧](https://mixpeek.com/docs/agent-integrations/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | [  ⟦T269⟧](https://pypi.org/project/langchain-mixpeek/) |
+| [⟦T167⟧](https://pypi.org/project/langchain-oceanbase/) | | | | | | | | | [  ⟦T270⟧](https://pypi.org/project/langchain-oceanbase/) |
+| [⟦T168⟧](https://opensolr.com/langchain) | | | | | | | | | [  ⟦T271⟧](https://pypi.org/project/langchain-opensolr/) |
+| [⟦T169⟧](https://docs.singlestore.com/cloud/developer-resources/functional-extensions/working-with-vector-data/) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | [  ⟦T272⟧](https://pypi.org/project/langchain-singlestore/) |
+| [⟦T170⟧](https://learn.microsoft.com/en-us/azure/azure-sql/database/ai-artificial-intelligence-intelligent-applications?view=azuresql) | | | | | | | | | [  ⟦T273⟧](https://pypi.org/project/langchain-sqlserver/) |
+| [⟦T171⟧](/oss/python/integrations/vectorstores/azure_db_for_postgresql) | | | | | | | | | [  ⟦T274⟧](https://pypi.org/project/langchain-azure-postgresql/) |
+| [⟦T172⟧](https://docs.cyborg.co/versions/latest/integrations/langchain/introduction) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T275⟧](https://pypi.org/project/langchain-cyborgdb/) |
+| [⟦T173⟧](https://infino.ai/docs) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T276⟧](https://pypi.org/project/langchain-infino/) |
+| [⟦T174⟧](https://mariadb.com/docs/connectors/other/langchain-mariadb/api-reference) | | | | | | | | | [  ⟦T277⟧](https://pypi.org/project/langchain-mariadb/) |
+| [⟦T175⟧](https://github.com/Teradata/langchain-teradata) | | | | | | | | | [  ⟦T278⟧](https://pypi.org/project/langchain-teradata/) |
+| [⟦T176⟧](https://ydb.tech/) | | | | | | | | | [  ⟦T279⟧](https://pypi.org/project/langchain-ydb/) |
+| [⟦T177⟧](https://cloud.google.com/bigtable) | | | | | | | | | [  ⟦T280⟧](https://pypi.org/project/langchain-google-bigtable/) |
+| [⟦T178⟧](https://docs.negentro.tech/integrations/langchain) | ✅ | | ❌ | ✅ | | | | | [  ⟦T281⟧](https://pypi.org/project/piyapi-langchain/) |
+| [⟦T179⟧](https://github.com/IntelLabs/vdms) | | | | | | | | | [  ⟦T282⟧](https://pypi.org/project/langchain-vdms/) |
+| [⟦T180⟧](https://serenedb.com/docs/clients/langchain-serenedb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T283⟧](https://pypi.org/project/langchain-serenedb/) || [⟦T181⟧](https://github.com/houyidb-community/houyidb/blob/main/sdk/python/langchain-houyidb/README.en.md) | ✅ | ✅ | | | | | | | [  ⟦T284⟧](https://pypi.org/project/langchain-houyidb/) |
+| [⟦T182⟧](https://github.com/polardb/langchain-polardbx) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T285⟧](https://pypi.org/project/langchain-polardbx/) |
+| [⟦T183⟧](https://github.com/apoorva-01/langchain-shannonbase) | | | | | | | | | [  ⟦T286⟧](https://pypi.org/project/langchain-shannonbase/) |
+| [⟦T184⟧](/oss/python/integrations/vectorstores/google_cloud_sql_mysql) | | | | | | | | | [  ⟦T287⟧](https://pypi.org/project/langchain-google-cloud-sql-mysql/) |
+| [⟦T185⟧](https://github.com/mpb159753/langchain-opengauss) | | | | | | | | | [  ⟦T288⟧](https://pypi.org/project/langchain-opengauss/) |
+| [⟦T186⟧](https://docs.zeusdb.com/en/latest/) | | | | | | | | | [  ⟦T289⟧](https://pypi.org/project/langchain-zeusdb/) |
+| [⟦T187⟧](https://docs.deeplake.ai/) | | | | | | | | | [  ⟦T290⟧](https://pypi.org/project/langchain-deeplake/) |
+| [⟦T188⟧](https://github.com/SynapCores/langchain-synapcores#readme) | | ✅ | | ✅ | | | | ✅ | [  ⟦T291⟧](https://pypi.org/project/langchain-synapcores/) |
+| [⟦T189⟧](https://surrealdb.com/docs/build/deployment/surrealdb-cloud/getting-started) | | | | | | | | | [  ⟦T292⟧](https://pypi.org/project/langchain-surrealdb/) |
+| [⟦T190⟧](https://docs.falkordb.com/genai-tools/langchain.html) | | ✅ | ✅ | | | | | | [  ⟦T293⟧](https://pypi.org/project/langchain-falkordb/) |
+| [⟦T191⟧](https://docs.lambdadb.ai/guides/get-started/quickstart) | | | | | | | | | [  ⟦T294⟧](https://pypi.org/project/langchain-lambdadb/) |
+| [⟦T192⟧](https://github.com/sangaraju1988/amu-pgvector#readme) | ✅ | | | | | | | | [  ⟦T295⟧](https://pypi.org/project/langchain-amu/) |
+| [⟦T193⟧](https://github.com/kineticadb/langchain-kinetica) | | | | | | | | | [  ⟦T296⟧](https://pypi.org/project/langchain-kinetica/) |
+| [⟦T194⟧](/oss/python/integrations/vectorstores/turbopuffer) | | | | | | | | | [  ⟦T297⟧](https://pypi.org/project/langchain-turbopuffer/) |
+| [⟦T195⟧](/oss/python/integrations/vectorstores/google_memorystore_redis) | | | | | | | | | [  ⟦T298⟧](https://pypi.org/project/langchain-google-memorystore-redis/) |
+| [⟦T196⟧](https://github.com/geldata/langchain-gel) | | | | | | | | | [  ⟦T299⟧](https://pypi.org/project/langchain-gel/) |
+| [⟦T197⟧](https://docs.pixeltable.com/overview/pixeltable) | | | | | | | | | [  ⟦T300⟧](https://pypi.org/project/langchain-pixeltable/) |
+| [⟦T198⟧](https://github.com/vast-data/vast-vector-store) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T301⟧](https://pypi.org/project/langchain-vastdb/) |
+| [⟦T199⟧](https://docs.vectara.com/) | | | | | | | | | [  ⟦T302⟧](https://pypi.org/project/langchain-vectara/) |
+| [⟦T200⟧](https://github.com/moorcheh-ai/langchain-moorcheh) | | | | | | | | | [  ⟦T303⟧](https://pypi.org/project/langchain-moorcheh/) |
+| [⟦T201⟧](https://docs.volcengine.com/docs/6357?lang=en) | | | | | | | | | [  ⟦T304⟧](https://pypi.org/project/langchain-volcengine-mysql/) |
+| [⟦T202⟧](https://docs.volcengine.com/docs/6313?lang=en) | | | | | | | | | [  ⟦T305⟧](https://pypi.org/project/langchain-volcengine-mysql/) |
+| [⟦T203⟧](https://docs.firebolt.io/guides/integrations/langchain) | | | | | | | | | [  ⟦T306⟧](https://pypi.org/project/langchain-firebolt/) |
+| [⟦T204⟧](https://github.com/polardb/langchain-polardb-pg) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T307⟧](https://pypi.org/project/langchain-polardb-pg/) |
+| [⟦T205⟧](https://github.com/typesense/langchain-typesense#readme) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T308⟧](https://pypi.org/project/langchain-typesense/) |
+| [⟦T206⟧](https://docs.vectoraidb.actian.com) | ✅ | ✅ | ✅ | ✅ | ✅ | | | ✅ | [  ⟦T309⟧](https://pypi.org/project/langchain-actian-vectorai/) |
+| [⟦T207⟧](https://github.com/meetdewey/langchain-dewey) | | | | | | | | | [  ⟦T310⟧](https://pypi.org/project/langchain-dewey/) |
+| [⟦T208⟧](https://github.com/dxmt/dxmt/tree/main/vectordb/clients/langchain-dxmt) | ✅ | ✅ | ✅ | ✅ | ✅ | | | ✅ | [  ⟦T311⟧](https://pypi.org/project/langchain-dxmt/) |
+| [⟦T209⟧](https://www.vectorpanda.com/docs/tutorials/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T312⟧](https://pypi.org/project/langchain-vectorpanda/) || [⟦T210⟧](https://docs.rushdb.com/connect/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | | ✅ | [  ⟦T313⟧](https://pypi.org/project/langchain-rushdb/) |
+| [⟦T211⟧](https://github.com/infinispan/langchain-infinispan/blob/main/libs/infinispan/README.md) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | [  ⟦T314⟧](https://pypi.org/project/langchain-infinispan/) |
+| [⟦T212⟧](https://github.com/wangkuahai/langchain-alibabacloud-mysql) | | | | | | | | | [  ⟦T315⟧](https://pypi.org/project/langchain-alibabacloud-mysql/) |
+| [⟦T213⟧](https://github.com/chdb-io/langchain-chdb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T316⟧](https://pypi.org/project/langchain-chdb/) |
+| [⟦T214⟧](https://github.com/rostamlabs/rostam/tree/main/clients/langchain-rostam) | | | | | | | | | [  ⟦T317⟧](https://pypi.org/project/langchain-rostam/) |
+| [⟦T215⟧](https://github.com/Polign/polign/tree/main/python/langchain-polign) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T318⟧](https://pypi.org/project/langchain-polign/) |
+| [⟦T216⟧](https://github.com/yantrikos/langchain-yantrikdb) | ✅ | | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T319⟧](https://pypi.org/project/langchain-yantrikdb/) |
+| [⟦T217⟧](https://help.aliyun.com/en/lindorm/user-guide/enable-vector-engine) | | | | | | | | | [  ⟦T320⟧](https://pypi.org/project/langchain-lindorm-integration/) |
+| [⟦T218⟧](https://mchl-labs.github.io/chronovec/integrations/langchain) | | | | | | | | | [  ⟦T321⟧](https://pypi.org/project/chronovec/) |
+| [⟦T219⟧](https://github.com/facebookresearch/faiss) | | | | | | | | |不适用 |
+| [⟦T220⟧](/oss/python/integrations/vectorstores/in_memory) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ |不适用 |
 
 ***
 

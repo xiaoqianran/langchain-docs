@@ -6,14 +6,14 @@
 
 为LangChain代理添加长期记忆，以跨对话和会话存储和调用数据
 
-长期记忆让您的座席能够存储和回忆不同对话和会话中的信息。
-与仅限于单个线程的[short-term memory](/oss/python/langchain/short-term-memory)不同，长期记忆跨线程持续存在，并且可以随时调用。
+长期记忆可让您的客服人员存储和回忆不同对话和会话中的信息。
+与仅限于单个线程的[short-term memory](/oss/python/langchain/short-term-memory)不同，长期记忆跨线程持续存在并且可以随时调用。
 
 长期记忆建立在[LangGraph stores](/oss/python/langgraph/stores)之上，它将数据保存为按命名空间和键组织的 JSON 文档。
 
 ## 用法
 
-要将长期记忆添加到代理，请创建一个存储并将其传递给[⟦T22⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
+要将长期记忆添加到代理，请创建一个存储并将其传递给 [⟦T24⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
 
 > [选项卡] InMemoryStore
 >
@@ -74,7 +74,7 @@
 
 ## 内存存储LangGraph 将长期记忆作为 JSON 文档存储在 [store](/oss/python/langgraph/stores) 中。
 
-每个内存都组织在自定义的 `namespace` （类似于文件夹）和独特的 `key` （类似于文件名）下。命名空间通常包含用户或组织 ID 或其他标签，以便更轻松地组织信息。
+每个内存都按照自定义的 `namespace`（类似于文件夹）和独特的 `key`（类似于文件名）进行组织。命名空间通常包含用户或组织 ID 或其他标签，以便更轻松地组织信息。
 
 这种结构可以实现存储器的分层组织。然后通过内容过滤器支持跨命名空间搜索。
 
@@ -555,7 +555,72 @@
 > )
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/5946cae1-60bb-419a-abb2-702803b9193a/r)
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from dataclasses import dataclass
+>
+> from langchain.agents import create_agent
+> from langchain.tools import ToolRuntime, tool
+> from langchain_core.runnables import Runnable
+> from langgraph.store.memory import InMemoryStore
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+>
+> @dataclass
+> class Context:
+>     user_id: str
+>
+>
+> # InMemoryStore saves data to an in-memory dictionary. Use a DB-backed store in production.
+> store = InMemoryStore()
+>
+> # Write sample data to the store using the put method
+> store.put(
+>     (
+>         "users",
+>     ),  # Namespace to group related data together (users namespace for user data)
+>     "user_123",  # Key within the namespace (user ID as key)
+>     {
+>         "name": "John Smith",
+>         "language": "English",
+>     },  # Data to store for the given user
+> )
+>
+>
+> @tool
+> def get_user_info(runtime: ToolRuntime[Context]) -> str:
+>     """Look up user info."""
+>     # Access the store - same as that provided to `create_agent`
+>     assert runtime.store is not None
+>     user_id = runtime.context.user_id
+>     # Retrieve data from store - returns StoreValue object with value and metadata
+>     user_info = runtime.store.get(("users",), user_id)
+>     return str(user_info.value) if user_info else "Unknown user"
+>
+>
+> agent: Runnable = create_agent(
+>     model=gateway_model,
+>     tools=[get_user_info],
+>     # Pass store to agent - enables agent to access store when running tools
+>     store=store,
+>     context_schema=Context,
+> )
+>
+> # Run the agent
+> agent.invoke(
+>     {"messages": [{"role": "user", "content": "look up user information"}]},
+>     context=Context(user_id="user_123"),
+> )
+> ```
+>
+>>【卡牌】[View example trace](https://smith.langchain.com/public/bb07b806-5c4d-4aa8-9840-5e612dc68267/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -601,7 +666,7 @@
 >     )
 > ```
 >
->>【卡片】[View example trace](https://smith.langchain.com/public/23b38cfc-f6f7-478b-a7a6-9cf35c6cd775/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/2b77e9a4-0acc-4d83-a665-5427149bf969/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -987,7 +1052,70 @@
 > item = store.get(("users",), "user_123")
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/97b910b3-993e-40e1-b2b2-fd440b5c2421/r)
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from dataclasses import dataclass
+>
+> from langchain.agents import create_agent
+> from langchain.tools import ToolRuntime, tool
+> from langchain_core.runnables import Runnable
+> from langgraph.store.memory import InMemoryStore
+> from typing_extensions import TypedDict
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> # InMemoryStore saves data to an in-memory dictionary. Use a DB-backed store in production.
+> store = InMemoryStore()
+>
+>
+> @dataclass
+> class Context:
+>     user_id: str
+>
+>
+> # TypedDict defines the structure of user information for the LLM
+> class UserInfo(TypedDict):
+>     name: str
+>
+>
+> # Tool that allows agent to update user information (useful for chat applications)
+> @tool
+> def save_user_info(user_info: UserInfo, runtime: ToolRuntime[Context]) -> str:
+>     """Save user info."""
+>     # Access the store - same as that provided to `create_agent`
+>     assert runtime.store is not None
+>     store = runtime.store
+>     user_id = runtime.context.user_id
+>     # Store data in the store (namespace, key, data)
+>     store.put(("users",), user_id, dict(user_info))
+>     return "Successfully saved user info."
+>
+>
+> agent: Runnable = create_agent(
+>     model=gateway_model,
+>     tools=[save_user_info],
+>     store=store,
+>     context_schema=Context,
+> )
+>
+> # Run the agent
+> agent.invoke(
+>     {"messages": [{"role": "user", "content": "My name is John Smith"}]},
+>     # user_id passed in context to identify whose information is being updated
+>     context=Context(user_id="user_123"),
+> )
+>
+> # You can access the store directly to get the value
+> item = store.get(("users",), "user_123")
+> ```
+>
+>>【卡牌】[View example trace](https://smith.langchain.com/public/7e4f7f4f-3653-4032-adc8-e9ccafdb8fb5/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -1037,10 +1165,10 @@
 >     )
 > ```
 >
->>【卡牌】[View example trace](https://smith.langchain.com/public/91fa8f98-cc76-4f78-977e-31e6524bc822/r)
+>>【卡牌】[View example trace](https://smith.langchain.com/public/cb2f5bd9-15f2-4feb-ab80-e7fd4bce80bb/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
-***
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/long-term-memory.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/long-term-memory.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

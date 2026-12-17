@@ -12,7 +12,9 @@
 >
 > 不支持降级和回滚，因为升级迁移和其他更改可能不向后兼容。如果升级失败，请通过[Support Portal](https://support.langchain.com)联系技术支持。
 
-升级到 v0.18 将现有跟踪项目移至代理和环境，并更改 SCIM 和 SSO 组同步解析自定义角色的方式。升级之前，请阅读[What changes in LangSmith v0.18](/langsmith/self-host-agent-migration)和[Upgrade from v17 to v18](#upgrade-from-v17-to-v18)。
+升级到 v0.18 将现有跟踪项目移至代理和环境，并更改 SCIM 和 SSO 组同步解析自定义角色的方式。升级之前，请阅读[What changes in LangSmith v0.18](/langsmith/self-host-agent-migration)和[Upgrade from v17 to v18](#upgrade-from-v17-to-v18)。> [!提示]
+>
+> 如果您使用 [Mission Control](/langsmith/self-hosted-mission-control) 安装了 LangSmith 并且尚未将版本移交给 Helm，或者您在 [manage mode](/langsmith/self-hosted-mission-control#manage-existing-langsmith) 中运行 Mission Control，并且针对现有安装打开了 [deploy permissions](/langsmith/self-hosted-mission-control#turn-on-deploy-permissions)，请从控制台中的 **许可证和升级** 页面进行升级。它一次升级一个发布线，并在步骤之间检查 LangSmith 是否正常。参见[Upgrade LangSmith and change its license](/langsmith/self-hosted-mission-control#upgrade-langsmith-and-change-its-license)。
 
 如果您没有添加存储库，请运行以下命令来添加它：
 
@@ -26,7 +28,9 @@ helm repo add langchain https://langchain-ai.github.io/helm/
 helm repo update
 ```
 
-使用新版本中所需的任何更新来更新您的 Helm Chart 配置文件。这些将在新版本的发行说明中详细说明。运行以下命令升级图表（将`version`替换为您要升级到的版本）：
+使用新版本中所需的任何更新来更新您的 Helm Chart 配置文件。这些将在新版本的发行说明中详细说明。
+
+运行以下命令升级图表（将`version`替换为您要升级到的版本）：
 
 > [!注意]
 >
@@ -49,9 +53,7 @@ langchain/langsmith              	0.16.41      	0.16.70    	Helm chart to deploy
 langchain/langsmith              	0.16.40      	0.16.70    	Helm chart to deploy the langsmith application ...
 ```
 
-选择您要升级到的版本（一般建议使用最新版本）并记下版本号：
-
-> [!注意]
+选择您要升级到的版本（一般建议使用最新版本）并记下版本号：> [!注意]
 >
 > 如果您的安装有多个主要版本落后于最新图表，请一次升级一个主要版本。不要跳过主要版本。在升级到最新支持的版本之前，对每个中间主要版本重复此升级过程。
 >
@@ -98,7 +100,9 @@ langsmith-queue-d58cb64f7-87d68          1/1     Running     0          15h
    langsmith-playground         ClusterIP      172.20.167.132   <none>          3001/TCP                     21d
    langsmith-postgres           ClusterIP      172.20.59.63     <none>          5432/TCP                     21d
    langsmith-redis              ClusterIP      172.20.229.98    <none>          6379/TCP                     20d
-   ```2、curl`langsmith-frontend`服务的外网ip：
+   ```
+
+2、curl`langsmith-frontend`服务的外网ip：
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    curl <external ip>/api/info
@@ -113,9 +117,7 @@ langsmith-queue-d58cb64f7-87d68          1/1     Running     0          15h
 
 ## 升级单独的沙箱集群
 
-当沙箱在 [separate cluster](/langsmith/self-host-sandbox-separate-cluster) 中运行时，每次升级都会涉及两个 Helm 版本：LangSmith 集群中的 `langsmith` 和沙箱集群中的 `langsmith-sandbox`。将两者保留在同一 LangSmith 版本上：
-
-* **订单**：先升级`langsmith`，然后在几天内升级`langsmith-sandbox`。不要在比控制平面更新的版本上运行沙箱主机，除非运行时升级推出。如果版本的发行说明给出了不同的顺序，请遵循它们。 LangSmith [warns in the UI](/langsmith/self-host-sandbox-separate-cluster#watch-for-a-release-mismatch) 当运行时间落后超过 72 小时或超前运行超过 30 分钟时。
+当沙箱在 [separate cluster](/langsmith/self-host-sandbox-separate-cluster) 中运行时，每次升级都会涉及两个 Helm 版本：LangSmith 集群中的 `langsmith` 和沙箱集群中的 `langsmith-sandbox`。将两者保留在同一 LangSmith 版本上：* **订单**：先升级`langsmith`，然后在几天内升级`langsmith-sandbox`。不要在比控制平面更新的版本上运行沙箱主机，除非运行时升级推出。如果版本的发行说明给出了不同的顺序，请遵循它们。 LangSmith [warns in the UI](/langsmith/self-host-sandbox-separate-cluster#watch-for-a-release-mismatch) 当运行时间落后超过 72 小时或超前运行超过 30 分钟时。
 * **版本**：使用最新的 `langsmith-sandbox` 图表，其 appVersion 等于您的 `langsmith` 图表的 appVersion。这两个图表按应用程序版本配对，而不是按图表版本配对。参见[Release policy](/langsmith/release-versions#pair-the-sandbox-runtime-chart)。
 * **固定**：将两个版本固定到确切的图表版本。切勿使用版本范围。
 
@@ -126,7 +128,9 @@ helm repo update
 APP=$(helm get metadata langsmith --kube-context <langsmith-context> -n <langsmith-namespace> -o json | jq -r .appVersion)
 helm search repo langchain/langsmith-sandbox --versions --devel -o json \
   | jq -r --arg a "$APP" '[.[] | select(.name == "langchain/langsmith-sandbox" and .app_version == $a)][0].version // error("no langsmith-sandbox chart for appVersion \($a)")'
-```每次主机升级都会一次重新启动一台主机，并且每次重新启动都会暂停该主机上运行的沙箱。参见[Understand a rolling upgrade](/langsmith/self-host-sandbox-operations#understand-a-rolling-upgrade)。
+```
+
+每次主机升级都会一次重新启动一台主机，并且每次重新启动都会暂停该主机上运行的沙箱。参见[Understand a rolling upgrade](/langsmith/self-host-sandbox-operations#understand-a-rolling-upgrade)。
 
 ### 使用 Helm CLI 升级
 
@@ -147,17 +151,15 @@ helm upgrade langsmith-sandbox langchain/langsmith-sandbox \
   --values langsmith_sandbox_config.yaml \
   --wait \
   --timeout <timeout>
-```
-
-* **运行时无自动回滚**：不要将 `--atomic` 或 `--rollback-on-failure` 传递给 `langsmith-sandbox` 升级。主机一次耗尽一台主机，因此缓慢的推出可能会超过 `--wait` 超时而不会失败，并且回滚会再次重新启动每台主机。
+```* **运行时无自动回滚**：不要将 `--atomic` 或 `--rollback-on-failure` 传递给 `langsmith-sandbox` 升级。主机一次耗尽一台主机，因此缓慢的推出可能会超过 `--wait` 超时而不会失败，并且回滚会再次重新启动每台主机。
 * **超时**：将`--timeout`设置为大约主机数量乘以`sandboxHost.deployment.terminationGracePeriodSeconds`（默认为300秒），加上主机启动所需的时间。要跟踪部署，请以类似的超时运行 `kubectl rollout status`。
 * **重用值**：如果您重用以前版本的值，请优先选择 `--reset-then-reuse-values` 而不是 `--reuse-values`。 `--reuse-values` 保留之前图表的默认设置，包括其图像标签。
 
-### 使用 Argo CD 或 Flux 升级* **两项更改**：在一项 Git 更改中增加 `langsmith`。同步成功且应用程序运行正常后（Flux：HelmRelease 为 `Ready`），在第二次更改中将 `langsmith-sandbox` 提升到完全匹配的版本。
-* **无合并更改**：一项更改会同时影响两个图表同步它们。如果 `langsmith` 升级随后被阻止（例如，由于预升级挂钩失败），主机将在控制平面之前运行，直到它通过。
-* **无浮动版本**：切勿让运行时图表浮动。不要在 Flux HelmRelease 中使用范围、`*` 或 `*-0`，也不要省略 `version`。
+### 使用 Argo CD 或 Flux 升级
 
-### 使用您自己的基础设施即代码进行升级
+* **两项更改**：在一项 Git 更改中增加 `langsmith`。同步成功且应用程序运行正常后（Flux：HelmRelease 为 `Ready`），在第二次更改中将 `langsmith-sandbox` 提升到完全匹配的版本。
+* **无合并更改**：一项更改会同时影响两个图表同步它们。如果 `langsmith` 升级随后被阻止（例如，由于预升级挂钩失败），主机将在控制平面之前运行，直到它通过。
+* **无浮动版本**：切勿让运行时图表浮动。不要在 Flux HelmRelease 中使用范围、`*` 或 `*-0`，也不要省略 `version`。### 使用您自己的基础设施即代码进行升级
 
 将两个图表建模为具有显式依赖关系的两个 Helm 版本，例如 Terraform 中的 `depends_on`，因此 `langsmith` 在 `langsmith-sandbox` 之前应用。将两者固定到精确的图表版本。
 
@@ -188,16 +190,18 @@ helm upgrade langsmith-sandbox langchain/langsmith-sandbox \
      -o jsonpath='{.spec.template.spec.containers[?(@.name=="sandbox-host")].image}{"\n"}'
    ```
 
-这些命令假定版本名称为 `langsmith` 和 `langsmith-sandbox`。### 回滚运行时
+这些命令假定版本名称为 `langsmith` 和 `langsmith-sandbox`。
+
+### 回滚运行时
 
 仅回滚 `langsmith-sandbox` 版本，使用 `helm rollback` 或恢复其 Git 更改。不要回滚 `langsmith` 版本：它的数据库迁移只会向前移动，因此请改为向前修复。主机回滚会重新启动每个主机，就像升级一样。它并不总是安全的：如果较新的主机已经以较旧的主机无法读取的格式写入沙箱数据，则前滚。如果您不确定，请在回滚主机之前联系支持人员。
 
-### 更改拓扑或卸载
-
-* **从嵌入式运行时移动**：首先在 `langsmith` 版本上设置 `sandboxes.external.enabled: true`，然后针对相同的 JuiceFS 元数据存储和存储桶安装 `langsmith-sandbox`。参见[Move an existing installation to a separate cluster](/langsmith/self-host-sandbox-separate-cluster#move-an-existing-installation-to-a-separate-cluster)。
+### 更改拓扑或卸载* **从嵌入式运行时移动**：首先在 `langsmith` 版本上设置 `sandboxes.external.enabled: true`，然后针对相同的 JuiceFS 元数据存储和存储桶安装 `langsmith-sandbox`。参见[Move an existing installation to a separate cluster](/langsmith/self-host-sandbox-separate-cluster#move-an-existing-installation-to-a-separate-cluster)。
 * **卸载**：先卸载`langsmith-sandbox`，然后卸载或重新配置`langsmith`。参见[Uninstall](/langsmith/self-host-sandbox-separate-cluster#uninstall)。
 
-## 从 v18 升级到 v19* **OAuth with PKCE**：v0.19 删除了 OAuth with PKCE (`config.authType: oauth`)。如果您的安装使用 PKCE，则在当前图表版本上使用[migrate to OAuth with client secret](/langsmith/self-host-sso#migrate-from-pkce-to-client-secret)，并在升级之前确认用户可以登录。 Chart v19 无法呈现配置 PKCE 的值，并且当正在运行的版本仍然使用 PKCE 时停止 `helm upgrade`。使用 Argo CD 或 Flux，在更改图表版本之前自行同步客户端密钥更改。 Argo CD 在无法访问正在运行的版本的情况下渲染图表，因此图表 v19 无法停止那里的组合更改。
+## 从 v18 升级到 v19
+
+* **OAuth with PKCE**：v0.19 删除了 OAuth with PKCE (`config.authType: oauth`)。如果您的安装使用 PKCE，则在当前图表版本上使用[migrate to OAuth with client secret](/langsmith/self-host-sso#migrate-from-pkce-to-client-secret)，并在升级之前确认用户可以登录。 Chart v19 无法呈现配置 PKCE 的值，并且当正在运行的版本仍然使用 PKCE 时停止 `helm upgrade`。使用 Argo CD 或 Flux，在更改图表版本之前自行同步客户端密钥更改。 Argo CD 在无法访问正在运行的版本的情况下呈现图表，因此图表 v19 无法停止那里的组合更改。
 
 ## 从 v17 升级到 v18
 
@@ -205,7 +209,7 @@ Chart v17 到 v18 将现有跟踪项目移至代理和环境。升级之前，�
 
 ## 从 v16 升级到 v17
 
-Chart v17 更改了 SmithDB、沙箱和引擎的值。在运行 `helm upgrade` 之前更新您的值文件。 Chart v17 无法渲染下面的 SmithDB、沙箱和引擎值，除非您更改它们。如果您使用 Terraform 模块进行部署，请按照 [AWS](/langsmith/self-host-terraform-aws-deploy#upgrade-from-chart-v16-to-v17)、[GCP](/langsmith/self-host-terraform-gcp-deploy) 或 [Azure](/langsmith/self-host-terraform-azure-deploy) 部署指南中的升级步骤进行操作，这些步骤会将这些更改应用到模块的值文件。
+Chart v17 更改了 SmithDB、沙箱和引擎的值。在运行 `helm upgrade` 之前更新您的值文件。 Chart v17 无法渲染下面的 SmithDB、沙箱和引擎值，除非您更改它们。如果使用 Terraform 模块进行部署，请按照 [AWS](/langsmith/self-host-terraform-aws-deploy#upgrade-from-chart-v16-to-v17)、[GCP](/langsmith/self-host-terraform-gcp-deploy) 或 [Azure](/langsmith/self-host-terraform-azure-deploy) 部署指南中的升级步骤进行操作，这些步骤会将这些更改应用到模块的值文件。
 
 > [!警告]
 >

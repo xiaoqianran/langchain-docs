@@ -6,7 +6,7 @@
 
 了解如何为敏感工具操作配置人工审批
 
-某些工具操作可能很敏感，需要人工批准才能执行。 Deep Agents 通过LangGraph 的中断功能支持人机交互工作流程。您可以使用 `interrupt_on` 参数配置哪些工具需要批准。当设置`interrupt_on`时，`HumanInTheLoopMiddleware`将添加到[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack)。如果在工具返回结果之前运行被取消或中断，同一堆栈中的[⟦T33⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)会自动修复消息历史记录。
+某些工具操作可能很敏感，需要人工批准才能执行。 Deep Agents 通过LangGraph 的中断功能支持人机交互工作流程。您可以使用 `interrupt_on` 参数配置哪些工具需要批准。当设置`interrupt_on`时，`HumanInTheLoopMiddleware`将添加到[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack)。如果在工具返回结果之前运行被取消或中断，同一堆栈中的 ⟦​​T100⟧ 会自动修复消息历史记录。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -35,14 +35,14 @@ graph LR
 
 ## 基本配置
 
-`interrupt_on`参数接受字典映射工具名称以中断配置。每个工具都可以配置：
+`interrupt_on` 参数接受字典映射工具名称以中断配置。每个工具都可以配置：
 
 * **`True`**：以默认行为启用中断
   （允许批准、编辑、拒绝和回复）
 
 * **`False`**：禁用该工具的中断
 
-* **`InterruptOnConfig`**：自定义配置。设置 `allowed_decisions` 来控制审阅选项。
+* **`InterruptOnConfig`**：自定义配置。设置`allowed_decisions`来控制审阅选项。
   在 Python 中，添加可选的 `when` 谓词以仅中断特定调用（请参阅 [Conditional interrupts](#conditional-interrupts)）。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -318,6 +318,54 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.tools import tool
+from deepagents import create_deep_agent
+from langgraph.checkpoint.memory import MemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def remove_file(path: str) -> str:
+    """Delete a file from the filesystem."""
+    return f"Deleted {path}"
+
+
+@tool
+def fetch_file(path: str) -> str:
+    """Read a file from the filesystem."""
+    return f"Contents of {path}"
+
+
+@tool
+def notify_email(to: str, subject: str, body: str) -> str:
+    """Send an email."""
+    return f"Sent email to {to}"
+
+
+# Checkpointer is REQUIRED for human-in-the-loop
+checkpointer = MemorySaver()
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[remove_file, fetch_file, notify_email],
+    interrupt_on={
+        "remove_file": True,  # Default: approve, edit, reject, respond
+        "fetch_file": False,  # No interrupts needed
+        "notify_email": {"allowed_decisions": ["approve", "reject"]},  # No editing
+    },
+    checkpointer=checkpointer,  # Required!
+)
+```
+
 ## 决策类型
 
 `allowed_decisions` 列表控制人们在查看工具调用时可以采取的操作：|决策类型|描述 |示例用例 |
@@ -348,7 +396,7 @@ interrupt_on = {
 }
 ```## 条件中断
 
-默认情况下，`interrupt_on` 中列出的每个工具调用都会暂停以供审核。要仅暂停某些调用，请将 `when` 谓词添加到工具的 `InterruptOnConfig`。该谓词接收 [ToolCallRequest](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolCallRequest) 并返回 `True` 以中断或返回 `False` 以自动批准，因此您可以控制工具的参数。
+默认情况下，`interrupt_on` 中列出的每个工具调用都会暂停以供审核。要仅暂停某些调用，请将 `when` 谓词添加到工具的 `InterruptOnConfig`。该谓词接收 [ToolCallRequest](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolCallRequest) 并返回 `True` 进行中断或 `False` 进行自动批准，因此您可以控制工具的参数。
 
 > [!注意]
 >
@@ -512,6 +560,39 @@ def writes_outside_workspace(request: ToolCallRequest) -> bool:
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    interrupt_on={
+        "write_file": {
+            "allowed_decisions": ["approve", "edit", "reject"],
+            "when": writes_outside_workspace,
+        },
+    },
+    checkpointer=MemorySaver(),
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain.agents.middleware import ToolCallRequest
+from langgraph.checkpoint.memory import MemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def writes_outside_workspace(request: ToolCallRequest) -> bool:
+    """Pause writes to paths outside the workspace directory."""
+    path = request.tool_call["args"].get("file_path", "")
+    return not path.startswith("/workspace/")
+
+
+agent = create_deep_agent(
+    model=gateway_model,
     interrupt_on={
         "write_file": {
             "allowed_decisions": ["approve", "edit", "reject"],
@@ -749,7 +830,7 @@ agent = create_deep_agent(
 
 当子代理触发中断时，处理是相同的 - 检查结果中的 `__interrupt__` 并使用 `Command` 恢复。
 
-流式传输时，子代理中断也会作为父 `updates` 流中的 `__interrupt__` 条目出现。您不需要 `subgraphs=True` 来进行中断传送。如果您还想流式传输子代理令牌和进度事件，请启用`subgraphs=True`。完整图案请参见[Handle interrupts with streaming](#handle-interrupts-with-streaming)。### 工具调用中的中断
+流式传输时，子代理中断也会作为父 `updates` 流中的 `__interrupt__` 条目出现。您不需要 `subgraphs=True` 来进行中断传递。如果您还想流式传输子代理令牌和进度事件，请启用`subgraphs=True`。完整图案请参见[Handle interrupts with streaming](#handle-interrupts-with-streaming)。### 工具调用中的中断
 
 子代理工具可以直接调用`interrupt()`暂停执行并等待批准：
 
@@ -875,7 +956,7 @@ Execution completed!
 >
 > 文件系统权限中断需要`deepagents>=0.6.8`。
 
-除了`interrupt_on`之外，您可以通过用`mode="interrupt"`标记[permission rule](/oss/python/deepagents/permissions)来暂停内置文件系统工具。当代理在与中断模式规则匹配的路径上调用 `write_file` 或 `edit_file` 时，`create_deep_agent` 会引发与已配置工具相同的人机循环中断，并使用文件系统工具的名称作为操作名称。
+除了`interrupt_on`之外，您可以通过用`mode="interrupt"`标记[permission rule](/oss/python/deepagents/permissions)来暂停内置文件系统工具。当代理在与中断模式规则匹配的路径上调用 `write_file` 或 `edit_file` 时，`create_deep_agent` 会引发与配置工具相同的人机循环中断，并使用文件系统工具的名称作为操作名称。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import FilesystemPermission, create_deep_agent

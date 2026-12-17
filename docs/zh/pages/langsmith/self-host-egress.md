@@ -4,7 +4,7 @@
 
 # 用于计费和操作遥测的出口
 
-了解自托管 LangSmith 实例发送到 LangChain 的计费、操作和使用遥测数据，以及如何禁用可选遥测数据。
+了解自托管 LangSmith 实例向 LangChain 发送哪些计费、操作和使用遥测数据，以及如何禁用可选遥测数据。
 
 > [!注意]
 >
@@ -12,9 +12,9 @@
 
 自托管 LangSmith 将平台数据存储在您的环境中。除非您在离线模式下运行，否则 LangSmith 需要出口到 `https://beacon.langchain.com` 才能进行以下遥测：
 
-|遥测|它发送什么 |必填|
+|遥测|它发送什么 |必填 |
 | - | - | - |
-| [Billing](#billing-telemetry) |许可证验证、订阅/使用报告以及使用和合同查找 |是的 |
+| [Billing](#billing-telemetry) |许可证验证、订阅/使用报告以及使用情况和合同查找 |是的 |
 | [Operational](#operational-telemetry) |用于支持诊断的日志、指标和跟踪不，可以禁用 |
 | [Usage](#usage-telemetry) |匿名使用指标以及组织安全联系人电子邮件地址 |不，可以禁用 |
 | [Model price sync](#model-price-sync) |许可证密钥，拉LangChain默认型号价格 |不，可以禁用 |
@@ -104,7 +104,7 @@
 
 #### 使用图
 
-在具有在线许可证的实例上，[usage graph](/langsmith/view-usage#usage-graph) 从此端点读取每月的计费使用情况。 LangSmith 每次用户打开使用图时都会调用它，并且不会缓存响应。
+在具有在线许可证的实例上，[usage graph](/langsmith/view-usage#usage-graph)从此端点读取每月计费使用情况。 LangSmith 每次用户打开使用图时都会调用它，并且不会缓存响应。
 
 **端点：** `POST beacon.langchain.com/v1/beacon/usage`
 
@@ -123,7 +123,7 @@
 
 响应是一个列表，其中每月每个计费指标有一个条目。下表列出了每个条目当前包含的字段。该端点是内部的，因此其字段可以在 LangSmith 版本之间更改。
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `customer_id` | LangChain 为您的许可证计费客户 ID。 |
 | `billable_metric_id`、`billable_metric_name` |条目计数的计费指标。 |
@@ -149,13 +149,13 @@
 
 **回应：**
 
-响应仅包含合同和计费数据。它不包含跟踪、运行数据或用户信息。下表列出了响应当前包含的字段。该端点是内部的，因此其字段可以在 LangSmith 版本之间更改。|领域 |描述 |
+响应仅包含合同和计费数据。它不包含跟踪、运行数据或用户信息。下表列出了响应当前包含的字段。该端点是内部的，因此其字段可以在 LangSmith 版本之间更改。|领域|描述 |
 | - | - |
 | `type` |合约类型：`prepaid`、`unlimited`、`null`（未找到合约时）。 |
 | `contract_name` |有效合约的名称。 |
 | `contract_start`、`contract_end` |有效合同的开始和结束日期。 |
 | `has_upcoming_contract` |续订合同是否安排在有效合同之后。 |
-| `balances` |每个预付承诺或积分一项：`name`、`credit_type`、`balance_type`、`priority`、`commitment`、`used`、`remaining`、`start_date` 和 `end_date`。 |
+| `balances` |每个预付承诺或信用额一项：`name`、`credit_type`、`balance_type`、`priority`、`commitment`、`used`、`remaining`、`start_date` 和 `end_date`。 |
 | `usage` |合同期总计：`total_usage`、`total_credits`、`total_overages`。 |
 | `monthly_usage` |每月使用情况，如 `month` (`YYYY-MM`) 和 `amount`，可选的每个产品细分为 `by_product`。 |
 | `product_rates` |授权产品，每个产品都带有`name`、`price`和`unit`。 |
@@ -163,48 +163,59 @@
 
 ## 操作遥测
 
-从版本 **0.11** 开始，LangSmith 部署默认发送操作遥测数据。此遥测可帮助LangChain团队为自托管实例提供主动支持和更快的故障排除。
+从 v0.11 开始，在线自托管 LangSmith 安装默认将指标、跟踪和日志发送到 `https://beacon.langchain.com`。您可以独立关闭每个信号，而不影响[required billing telemetry](#billing-telemetry)。
 
-> [!注意]
->
-> 操作遥测与计费遥测**分开。您可以在计费遥测保持活动状态时禁用操作遥测。
+### 它的作用
 
-### 它的作用* 实现主动支持并更快地排除自托管实例的故障
-* 协助性能调整
-* 帮助根据实际使用模式确定改进的优先顺序
+LangChain 支持人员使用这些信号来排除您的安装故障。例如，如果跟踪出现较晚，队列深度可以显示积压情况，操作跟踪可以显示哪个处理步骤花费的时间最长，而日志可以识别数据库超时。|信号|您的实例发送什么 |舵设置|
+| - | - | - |
+| [Metrics](#operational-metrics) |请求计数、大小、延迟、队列深度和数据存储性能 | `config.telemetry.metrics` |
+| [Traces](#operational-traces) |内部服务操作、计时和错误状态 | `config.telemetry.traces` |
+| [Logs](#operational-log-messages) |服务消息，包括警告和错误，带有时间戳和诊断属性 | `config.telemetry.logs` |
 
 ### 我们收集什么
 
-* **请求元数据**：匿名请求计数、大小和持续时间
-* **数据库指标**：查询持续时间、错误率和性能计数器
-* **操作跟踪**：高延迟或失败请求的计时和错误信息（这些**不是**客户跟踪 - 它们是有关 LangSmith 实例本身功能的跟踪）
-* **日志消息**：仅警告和错误日志消息
+您的实例使用 OpenTelemetry 协议 (OTLP) 通过 HTTPS 发送这些信号。有效负载可以包括服务名称和环境。在 LangSmith v0.19 及更高版本中，它还包括安装 ID，如果设置 `config.installationName`，还包括安装名称。在 v0.18 及更早版本中，它在所有三个信号中包含您许可证中的 `customer.id` 和 `customer.name`。
+
+LangChain 的收集器使用您的许可证来识别您的组织并过滤数据**收到后**：* **指标：** 收集器仅保留 [listed metrics and attributes](/langsmith/self-host-telemetry-metrics)。例如，即使收集器将其删除，请求路径也可能离开您的环境。
+* **痕迹：**收集器对LangSmith内部操作的痕迹进行采样，包括缓慢或失败的请求。操作跟踪描述了LangSmith如何处理请求，而不是应用程序的LLM跟踪中的提示和完成。
+* **日志：** 默认情况下，收集器将日志保留在警告级别或更高级别，包括错误。
 
 > [!注意]
 >
 > 我们不会收集实际的有效负载内容、数据库记录或任何可以识别您的最终用户或客户的数据。所有遥测数据都与组织和部署相关联，但从未与个人用户标识。我们**不以任何形式收集 PII**（个人身份信息）。
 
-对于 LangChain 保留的每个度量以及与其一起保留的属性，请参阅 [operational telemetry metrics reference](/langsmith/self-host-telemetry-metrics)。
-
 ### 如何禁用
 
-您可以通过在 `langsmith_config.yaml` 文件中设置以下值来禁用操作遥测：
+在您的 Helm 值文件 (`langsmith_config.yaml`) 中，将要停止发送的每个信号设置为 `false`。选择与您的出口策略匹配的配置：
 
-```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```yaml Disable all operational telemetry theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 config:
   telemetry:
     logs: false
     metrics: false
     traces: false
-```您还可以通过仅将特定值设置为 `false` 来禁用各个遥测类型。
+```
 
-> [!警告]
->
-> 禁用操作遥测会停止导出本节中描述的日志、指标和跟踪。它**不会**禁用计费遥测（许可证验证和订阅/使用报告）。
+```yaml Metrics only theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+config:
+  telemetry:
+    logs: false
+    metrics: true
+    traces: false
+```
 
-### 禁用一个数据存储的指标
+```yaml Metrics and traces only theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+config:
+  telemetry:
+    logs: false
+    metrics: true
+    traces: true
+```
 
-`queue` 部署收集 PostgreSQL、Redis、ClickHouse 和 SmithDB 指标。要停止发送一个数据存储的指标并保留其余指标，请将其环境变量设置为 `queue.deployment.extraEnv` 中的 `false`。例如，要停止发送 SmithDB 指标：
+即使您关闭所有三个信号，也要保持`beacon.langchain.com`的出口开放，以进行许可证验证和计费。
+
+### 禁用一个数据存储的指标`queue` 部署收集 PostgreSQL、Redis、ClickHouse 和 SmithDB 指标。要停止发送一个数据存储的指标并保留其余指标，请将其环境变量设置为 `queue.deployment.extraEnv` 中的 `false`。例如，要停止发送 SmithDB 指标：
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 queue:
@@ -214,253 +225,181 @@ queue:
         value: "false"
 ```
 
-|数据存储 |环境变量 |
+|数据存储|环境变量|
 | - | - |
 | PostgreSQL | `ENABLE_POSTGRES_METRICS_CRON` |
 | Redis | `ENABLE_REDIS_METRICS_CRON` |
-|点击屋 | `ENABLE_CLICKHOUSE_METRICS_CRON` |
+|点击屋| `ENABLE_CLICKHOUSE_METRICS_CRON` |
 |史密斯数据库 | `ENABLE_SMITHDB_METRICS_CRON`（LangSmith v0.18 或更高版本）|
 
 LangSmith 服务不断发送自己的指标。要停止所有指标，请将 `config.telemetry.metrics` 设置为 `false`。
 
 ### 负载示例
 
+LangSmith v0.18 Python 后端通过 HTTPS 发送二进制 Protobuf。这些示例显示了收集器过滤之前与 JSON 相同的 OTLP 数据。它们使用说明性值并省略一些属性和异常详细信息。
+
 #### 运营指标
 
 **端点：** `POST beacon.langchain.com/v1/beacon/v1/metrics`
 
-以下简短的请求显示了两个指标。值是说明性的，默认的 OpenTelemetry SDK 资源属性被省略。 LangChain 的收集器会删除[operational telemetry metrics reference](/langsmith/self-host-telemetry-metrics) 中不存在的所有指标和属性，例如下面的 `path` 属性。
+后端在一分钟内返回了 456 个 `GET /sessions` 请求的 HTTP `200`。计数仅涵盖该分钟（`aggregationTemporality: 1`，或 delta）。
 
-**要求：**
+> [手风琴] 查看运营指标请求
+>
+> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> {
+>   "resourceMetrics": [
+>     {
+>       "resource": {
+>         "attributes": [
+>           {"key": "env", "value": {"stringValue": "ls_self_hosted"}},
+>           {"key": "customer.id", "value": {"stringValue": "<CUSTOMER_ID_FROM_LICENSE>"}},
+>           {"key": "customer.name", "value": {"stringValue": "<CUSTOMER_NAME_FROM_LICENSE>"}}
+>         ]
+>       },
+>       "scopeMetrics": [
+>         {
+>           "scope": {"name": "langsmith.self_hosted"},
+>           "metrics": [
+>             {
+>               "name": "self_hosted_langsmith_http_responses_total",
+>               "description": "Total count of responses by method, path and status codes.",
+>               "sum": {
+>                 "dataPoints": [
+>                   {
+>                     "asInt": "456",
+>                     "startTimeUnixNano": "1796126400000000000",
+>                     "timeUnixNano": "1796126460000000000",
+>                     "attributes": [
+>                       {"key": "method", "value": {"stringValue": "GET"}},
+>                       {"key": "path", "value": {"stringValue": "/sessions"}},
+>                       {"key": "status_code", "value": {"intValue": "200"}},
+>                       {"key": "app_name", "value": {"stringValue": "backend"}},
+>                       {"key": "team", "value": {"stringValue": "langsmith-obs"}}
+>                     ]
+>                   }
+>                 ],
+>                 "aggregationTemporality": 1,
+>                 "isMonotonic": true
+>               }
+>             }
+>           ]
+>         }
+>       ]
+>     }
+>   ]
+> }
+> ```
 
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-{
-  "resourceMetrics": [
-    {
-      "resource": {
-        "attributes": [
-          { "key": "env", "value": { "stringValue": "ls_self_hosted" } },
-          { "key": "customer.id", "value": { "stringValue": "<CUSTOMER_ID_FROM_LICENSE>" } },
-          { "key": "customer.name", "value": { "stringValue": "<CUSTOMER_NAME_FROM_LICENSE>" } }
-        ]
-      },
-      "scopeMetrics": [
-        {
-          "scope": { "name": "langsmith.self_hosted" },
-          "metrics": [
-            {
-              "name": "self_hosted_langsmith_http_responses_total",
-              "description": "Total count of responses by method, path and status codes.",
-              "sum": {
-                "dataPoints": [
-                  {
-                    "asInt": "456",
-                    "startTimeUnixNano": "1678886400000000000",
-                    "timeUnixNano": "1678886460000000000",
-                    "attributes": [
-                      { "key": "method", "value": { "stringValue": "GET" } },
-                      { "key": "path", "value": { "stringValue": "/sessions" } },
-                      { "key": "status_code", "value": { "stringValue": "200" } },
-                      { "key": "app_name", "value": { "stringValue": "backend" } }
-                    ]
-                  }
-                ],
-                "aggregationTemporality": 1,
-                "isMonotonic": true
-              }
-            }
-          ]
-        },
-        {
-          "scope": { "name": "self_hosted.postgres" },
-          "metrics": [
-            {
-              "name": "self_hosted_pg_stat_activity_count",
-              "description": "Number of connections in this state",
-              "gauge": {
-                "dataPoints": [
-                  {
-                    "asDouble": 12,
-                    "timeUnixNano": "1678886460000000000",
-                    "attributes": [
-                      { "key": "state", "value": { "stringValue": "active" } }
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```#### 操作痕迹
+#### 操作痕迹
 
 **端点：** `POST beacon.langchain.com/v1/beacon/v1/traces`
 
-**要求：**
-
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-{
-  "resourceSpans": [
-    {
-      "resource": {
-        "attributes": [
-          {
-            "key": "env",
-            "value": {
-              "stringValue": "ls_self_hosted"
-            }
-          },
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "langsmith_backend"
-            }
-          }
-        ]
-      },
-      "scopeSpans": [
-        {
-          "scope": {},
-          "spans": [
-            {
-              "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
-              "spanId": "3c191d03fa8be0",
-              "parentSpanId": "",
-              "name": "receive_request",
-              "startTimeUnixNano": "1581452772000000321",
-              "endTimeUnixNano": "1581452773000000789",
-              "droppedAttributesCount": 1,
-              "events": [
-                {
-                  "timeUnixNano": "1581452773000000123",
-                  "name": "parse_request",
-                  "attributes": [
-                    {
-                      "key": "request_size",
-                      "value": {
-                        "stringValue": "100"
-                      }
-                    }
-                  ],
-                  "droppedAttributesCount": 2
-                },
-                {
-                  "timeUnixNano": "1581452773000000123",
-                  "name": "event",
-                  "droppedAttributesCount": 2
-                }
-              ],
-              "droppedEventsCount": 1,
-              "status": {
-                "message": "status-cancelled",
-                "code": 2
-              }
-            },
-            {
-              "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
-              "spanId": "0932ksdka12345",
-              "parentSpanId": "3c191d03fa8be0",
-              "name": "process_request",
-              "startTimeUnixNano": "1581452772000000321",
-              "endTimeUnixNano": "1581452773000000789",
-              "links": [],
-              "droppedLinksCount": 3,
-              "status": {}
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
+后端在 120 毫秒内处理了一个 `GET /sessions` 请求。服务器范围 (`kind: 2`) 包括 40 毫秒 PostgreSQL 查询。客户端跨度 (`kind: 3`) 通过 `parentSpanId` 指向服务器跨度。> [手风琴] 查看操作痕迹请求
+>
+> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> {
+>   "resourceSpans": [
+>     {
+>       "resource": {
+>         "attributes": [
+>           {"key": "service.name", "value": {"stringValue": "langsmith-backend"}},
+>           {"key": "env", "value": {"stringValue": "ls_self_hosted"}},
+>           {"key": "customer.id", "value": {"stringValue": "<CUSTOMER_ID_FROM_LICENSE>"}},
+>           {"key": "customer.name", "value": {"stringValue": "<CUSTOMER_NAME_FROM_LICENSE>"}}
+>         ]
+>       },
+>       "scopeSpans": [
+>         {
+>           "scope": {"name": "opentelemetry.instrumentation.fastapi"},
+>           "spans": [
+>             {
+>               "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
+>               "spanId": "3c191d03fa8be001",
+>               "name": "GET /sessions",
+>               "kind": 2,
+>               "startTimeUnixNano": "1796126415000000000",
+>               "endTimeUnixNano": "1796126415120000000",
+>               "attributes": [
+>                 {"key": "http.route", "value": {"stringValue": "/sessions"}}
+>               ]
+>             }
+>           ]
+>         },
+>         {
+>           "scope": {"name": "opentelemetry.instrumentation.asyncpg"},
+>           "spans": [
+>             {
+>               "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
+>               "spanId": "0932abcd12345678",
+>               "parentSpanId": "3c191d03fa8be001",
+>               "name": "SELECT",
+>               "kind": 3,
+>               "startTimeUnixNano": "1796126415030000000",
+>               "endTimeUnixNano": "1796126415070000000"
+>             }
+>           ]
+>         }
+>       ]
+>     }
+>   ]
+> }
+> ```
 
 #### 操作日志消息
 
-我们仅从自托管 LangSmith 实例导出错误日志消息。这使得LangChain团队能够排除应用程序错误，而无需与您的团队来回沟通。
-
 **端点：** `POST beacon.langchain.com/v1/beacon/v1/logs`
 
-**要求：**
+缓存警告共享上面服务器跨度的`traceId`和`spanId`。该错误来自单独的请求。后端将每条日志消息格式化为 `body.stringValue` 中的 JSON 字符串。
 
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-{
-  "resourceLogs": [
-    {
-      "resource": {
-        "attributes": [
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "langsmith_backend"
-            }
-          }
-        ]
-      },
-      "scopeLogs": [
-        {
-          "scope": {},
-          "logRecords": [
-            {
-              "timeUnixNano": "1581452773000009875",
-              "severityNumber": 13,
-              "severityText": "Warning",
-              "body": {
-                "stringValue": "Database connection pool approaching capacity"
-              },
-              "attributes": [
-                {
-                  "key": "component",
-                  "value": {
-                    "stringValue": "langsmith_backend"
-                  }
-                },
-                {
-                  "key": "pool_size",
-                  "value": {
-                    "intValue": "95"
-                  }
-                }
-              ],
-              "droppedAttributesCount": 0,
-              "traceId": "08040201000000000000000000000000",
-              "spanId": "0102040800000000"
-            },
-            {
-              "timeUnixNano": "1581452773000000789",
-              "severityNumber": 17,
-              "severityText": "Error",
-              "body": {
-                "stringValue": "Failed to process trace batch"
-              },
-              "attributes": [
-                {
-                  "key": "component",
-                  "value": {
-                    "stringValue": "langsmith_queue_worker"
-                  }
-                },
-                {
-                  "key": "error_type",
-                  "value": {
-                    "stringValue": "timeout"
-                  }
-                }
-              ],
-              "droppedAttributesCount": 0,
-              "traceId": "",
-              "spanId": ""
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
+> [accordion] 查看操作日志消息请求
+>
+> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> {
+>   "resourceLogs": [
+>     {
+>       "resource": {
+>         "attributes": [
+>           {"key": "service.name", "value": {"stringValue": "langsmith-backend"}},
+>           {"key": "env", "value": {"stringValue": "ls_self_hosted"}},
+>           {"key": "customer.id", "value": {"stringValue": "<CUSTOMER_ID_FROM_LICENSE>"}},
+>           {"key": "customer.name", "value": {"stringValue": "<CUSTOMER_NAME_FROM_LICENSE>"}}
+>         ]
+>       },
+>       "scopeLogs": [
+>         {
+>           "scope": {"name": "app.memoize"},
+>           "logRecords": [
+>             {
+>               "timeUnixNano": "1796126415010000000",
+>               "severityNumber": 13,
+>               "severityText": "WARN",
+>               "body": {
+>                 "stringValue": "{\"level\": \"warning\", \"message\": \"Failed to get cached result\"}"
+>               },
+>               "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
+>               "spanId": "3c191d03fa8be001"
+>             }
+>           ]
+>         },
+>         {
+>           "scope": {"name": "app.main"},
+>           "logRecords": [
+>             {
+>               "timeUnixNano": "1796126420000000000",
+>               "severityNumber": 17,
+>               "severityText": "ERROR",
+>               "body": {
+>                 "stringValue": "{\"level\": \"error\", \"message\": \"Exception in request\"}"
+>               }
+>             }
+>           ]
+>         }
+>       ]
+>     }
+>   ]
+> }
+> ```
 
 ## 使用遥测
 
@@ -531,7 +470,7 @@ commonEnv:
 
 ### 如何禁用
 
-您可以通过在部署配置中设置以下环境变量来禁用使用遥测：
+您可以通过在部署配置中设置以下环境变量来禁用使用情况遥测：
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 PHONE_HOME_USAGE_REPORTING_ENABLED: false
@@ -584,9 +523,9 @@ queue:
 }
 ```
 
-**回应：**响应是一个带有 `items` 价格列表和始终为 `null` 的 `next_cursor` 的对象。价格是LangChain的默认价格，对每个客户都是一样的。下表列出了每个价格当前包含的字段。该端点是内部的，因此其字段可以在 LangSmith 版本之间更改。
+**回应：**响应是一个对象，其中包含 `items` 价格列表和始终为 `null` 的 `next_cursor`。价格是LangChain的默认价格，对每个客户都是一样的。下表列出了每个价格当前包含的字段。该端点是内部的，因此其字段可以在 LangSmith 版本之间更改。
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `name` |型号名称。 |
 | `provider` |模型提供者。 |
@@ -607,7 +546,7 @@ queue:
 
 允许出站 HTTPS 到在 `engine.intelligenceBaseUrl` 中为您的 [model-provider choice](/langsmith/engine-self-hosted#choose-how-engine-runs-its-models) 配置的端点：
 
-* **LangSmith 智力：** `beacon.aws.langchain.com`。要将此流量保留在专用网络上，[connect with AWS PrivateLink](/langsmith/engine-self-hosted-model-providers#connect-with-aws-privatelink)。
+* **LangSmith 智能：** `beacon.aws.langchain.com`。要将此流量保留在专用网络上，[connect with AWS PrivateLink](/langsmith/engine-self-hosted-model-providers#connect-with-aws-privatelink)。
 * **您自己的模型提供商：** `beacon.langchain.com`，此页面已经需要的同一主机，用于使用情况报告。还允许到每个提供商的 API 端点的出站 HTTPS。
 
 > [!警告]
@@ -619,7 +558,7 @@ queue:
 * **当组织选择 LangSmith 智能时，运行引擎的模型**。
 * **记录引擎的使用情况**以进行计费，无论引擎以哪种方式运行其模型。
 
-### 我们收集什么当 Engine 运行在LangSmith Intelligence 上时，每个请求都可能携带 Engine 完成其工作所需的跟踪内容、源代码和中间输出。 LangSmith 智能不会保留提示体或完成体。当引擎在您自己的模型提供程序上运行时，LangSmith Intelligence 仅接收使用元数据。
+### 我们收集什么当Engine运行在LangSmithIntelligence上时，每个请求都可能携带Engine完成其工作所需的跟踪内容、源代码和中间输出。 LangSmith 智能不会保留提示或完成体。当引擎在您自己的模型提供程序上运行时，LangSmith Intelligence 仅接收使用元数据。
 
 LangSmith Intelligence 保留以下元数据用于使用归因和计费：
 
@@ -632,7 +571,7 @@ LangSmith Intelligence 保留以下元数据用于使用归因和计费：
 >
 > 离线（气隙）自托管可以在您自己的模型提供商上运行引擎。参见[Air-gapped installations](/langsmith/engine-self-hosted#air-gapped-installations)。
 
-## 我们的承诺以下承诺适用于本页所述的计费、操作和使用遥测。 LangChain 不会在该遥测数据中存储除上述安全联系人电子邮件地址之外的敏感信息，也不会与第三方共享遥测数据。日志消息被过滤为仅包含错误严重性级别，并且我们不会捕获可能包含敏感应用程序数据的日志消息。引擎对LangSmith智能的使用是[Engine on Self-hosted](/langsmith/engine-self-hosted)中描述的单独数据流。如果您对发送的数据有任何疑问，请禁用可选遥测或[contact our sales team](https://www.langchain.com/contact-sales)。
+## 我们的承诺以下承诺适用于本页所述的计费、操作和使用遥测。 LangChain 不会在该遥测数据中存储除上述安全联系人电子邮件地址之外的敏感信息，也不会与第三方共享遥测数据。默认情况下，收集器将操作日志保留在警告级别或更高级别，包括错误。 LangChain 不会捕获可能包含敏感应用程序数据的日志消息。引擎对LangSmith智能的使用是[Engine on Self-hosted](/langsmith/engine-self-hosted)中描述的单独数据流。如果您对发送的数据有任何疑问，请禁用可选遥测或[contact our sales team](https://www.langchain.com/contact-sales)。
 
 ***
 

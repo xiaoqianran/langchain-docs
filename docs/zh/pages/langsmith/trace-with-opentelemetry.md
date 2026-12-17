@@ -58,7 +58,7 @@ OTLP 基本 URL 是您的 LangSmith API URL (`LANGSMITH_ENDPOINT`) 加上 `/otel
 |自带设备 | `https://<data_plane_host>/otel` |
 |自托管 | `https://<host>/api/v1/otel` |
 
-## 追踪 LangChain 特工
+## 追踪LangChain特工
 
 如果您使用 LangChain 或 LangGraph，请使用内置集成来跟踪您的代理：
 
@@ -103,7 +103,7 @@ OTLP 基本 URL 是您的 LangSmith API URL (`LANGSMITH_ENDPOINT`) 加上 `/otel
 
 4. 代理运行后，在 LangSmith 仪表板中查看跟踪。
 
-## 追踪非LangChain特工对于非 LangChain 代理或自定义检测，您可以使用标准 OpenTelemetry 客户端在 LangSmith 中跟踪代理。 （我们建议 **langsmith ≥ 0.4.25**。）
+## 追踪非LangChain代理对于非 LangChain 代理或自定义检测，您可以使用标准 OpenTelemetry 客户端在 LangSmith 中跟踪代理。 （我们建议 **langsmith ≥ 0.4.25**。）
 
 1. 安装 OpenTelemetry SDK、OpenTelemetry 导出程序包以及 OpenAI 包：
 
@@ -140,11 +140,13 @@ OTLP 基本 URL 是您的 LangSmith API URL (`LANGSMITH_ENDPOINT`) 加上 `/otel
    >
    > 例如，设置`OTEL_EXPORTER_OTLP_HEADERS="x-api-key=<your langsmith api key>,Langsmith-Agent-Id=<agent id>,Langsmith-Agent-Environment=<environment>"`。使用 `langsmith>=0.14.9`，当 `OTEL_EXPORTER_OTLP_HEADERS` 未设置时，Python SDK 的 OpenTelemetry 导出器会设置 `LANGSMITH_AGENT_ID` 和 `LANGSMITH_AGENT_ENVIRONMENT` 的标头。使用 TypeScript SDK 或其他 OpenTelemetry 导出器，自行设置标头。
    >
-   > 标头适用于请求中的每个范围。发送两个标头或都不发送：LangSmith 拒绝设置一个标头而没有另一个标头的请求，或者与 `Langsmith-Project` 一起设置的请求，并出现 `400` 错误。 Span 属性（包括 `gen_ai.agent.name`）不会将跟踪发送到代理。要了解有关向代理发送跟踪的更多信息，请参阅[Log traces to an agent](/langsmith/log-traces-to-agent)。
+   > 标头适用于请求中的每个范围。发送两个标头或都不发送：LangSmith 拒绝设置其中一个而没有另一个标头的请求，或者与 `Langsmith-Project` 一起设置的请求，并出现 `400` 错误。 Span 属性（包括 `gen_ai.agent.name`）不会将跟踪发送到代理。要了解有关向代理发送跟踪的更多信息，请参阅[Log traces to an agent](/langsmith/log-traces-to-agent)。
 
 3. 记录跟踪。此代码设置一个 OTEL 跟踪器和导出器，将跟踪发送到 LangSmith。然后，它调用 OpenAI 并发送所需的 OpenTelemetry 属性。
 
    ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   import os
+
    from openai import OpenAI
    from opentelemetry import trace
    from opentelemetry.sdk.trace import TracerProvider
@@ -221,7 +223,7 @@ OTLP 基本 URL 是您的 LangSmith API URL (`LANGSMITH_ENDPOINT`) 加上 `/otel
 
 ### 使用环境变量进行全局配置
 
-默认情况下，LangSmith OpenTelemetry 导出器会将数据发送到LangSmith API OTEL 端点，但这可以通过设置标准 OTEL 环境变量来自定义：
+默认情况下，LangSmith OpenTelemetry 导出器会将数据发送到LangSmith API OTEL 端点，但这可以通过设置标准 OTEL 环境变量进行自定义：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 OTEL_EXPORTER_OTLP_ENDPOINT: Override the endpoint URL
@@ -298,7 +300,7 @@ print(result.content)
 
 | OpenTelemetry 属性 | LangSmith 领域 |笔记|
 | - | - | - |
-| `langsmith.trace.name` |运行名称 |覆盖运行的跨度名称 |
+| `langsmith.trace.name` |运行名称|覆盖运行的跨度名称 |
 | `langsmith.span.kind` | [Run type](/langsmith/run-data-format#run-types) |值：`llm`、`chain`、`tool`、`retriever`、`embedding`、`prompt`、`parser` |
 | `langsmith.trace.id` |跟踪 ID |跨度所属的跟踪（根运行）；设置为附加到现有跟踪 |
 | `langsmith.span.id` |运行 ID |该跨度的运行 ID（UUID）；覆盖从 OTLP 跨度 ID 派生的 ID |
@@ -308,6 +310,7 @@ print(result.content)
 | `langsmith.trace.session_id` |会话 ID |相关跟踪的会话标识符 |
 | `langsmith.trace.session_name` |会议名称 |会议名称 || `langsmith.span.tags` |标签 |附加到跨度的自定义标签（逗号分隔） |
 | `langsmith.metadata.{key}` | `metadata.{key}` |带有 langsmith 前缀的自定义元数据 |
+| `langsmith.metadata.ls_run_status` | `status` |已结束的跨度的显式运行状态：`cancelled`（有意停止）或`interrupted`（暂停输入）。参见[Run status](/langsmith/ls-metadata-parameters#run-status-cancelled-and-interrupted)|
 
 ### GenAI 标准属性
 
@@ -325,13 +328,13 @@ print(result.content)
 | `gen_ai.completion.{n}.content` | `outputs.messages[n].content` |第 n 条输出消息的内容 |
 | `gen_ai.completion.{n}.message.role` | `outputs.messages[n].role` |角色的替代格式 |
 | `gen_ai.completion.{n}.message.content` | `outputs.messages[n].content` |内容的替代格式 |
-| `gen_ai.input.messages` | `inputs.messages` |输入消息数组 |
-| `gen_ai.system_instructions` | `inputs.messages` |前导`system`消息。接受纯文本、指令部分的 OTLP 数组或 JSON 编码的数组或单个部分对象。 |
-| `gen_ai.output.messages` | `outputs.messages` |输出消息数组 || `gen_ai.tool.name` | `invocation_params.tool_name` |工具名称，还将运行类型设置为“工具” |
+| `gen_ai.input.messages` | `inputs.messages` |输入消息数组 || `gen_ai.system_instructions` | `inputs.messages` |前导`system`消息。接受纯文本、指令部分的 OTLP 数组或 JSON 编码的数组或单个部分对象。 |
+| `gen_ai.output.messages` | `outputs.messages` |输出消息数组 |
+| `gen_ai.tool.name` | `invocation_params.tool_name` |工具名称，还将运行类型设置为“工具”|
 
 ### GenAI请求参数
 
-| OpenTelemetry 属性 | LangSmith 领域 |笔记|
+| OpenTelemetry 属性 | LangSmith领域|笔记|
 | - | - | - |
 | `gen_ai.request.model` | `invocation_params.model` |用于请求的型号名称 |
 | `gen_ai.response.model` | `invocation_params.model` |响应中返回的型号名称 |
@@ -345,7 +348,7 @@ print(result.content)
 | `gen_ai.request.top_k` | `invocation_params.top_k` | Top-k 采样参数 |
 | `gen_ai.request.encoding_formats` | `invocation_params.encoding_formats` |输出编码格式 |
 
-### GenAI 使用指标| OpenTelemetry 属性 | LangSmith 领域 |笔记|
+### GenAI 使用指标| OpenTelemetry 属性 | LangSmith领域|笔记|
 | - | - | - |
 | `gen_ai.usage.input_tokens` | `usage_metadata.input_tokens` |使用的输入令牌数量 |
 | `gen_ai.usage.output_tokens` | `usage_metadata.output_tokens` |使用的输出令牌数量 |
@@ -356,19 +359,19 @@ print(result.content)
 | `gen_ai.usage.prompt_tokens` | `usage_metadata.input_tokens` |使用的输入令牌数量（已弃用） |
 | `gen_ai.usage.completion_tokens` | `usage_metadata.output_tokens` |使用的输出令牌数量（已弃用）|
 | `gen_ai.usage.cache_creation.input_tokens` | `usage_metadata.input_token_details.cache_creation` |写入提供程序缓存的输入令牌（已弃用） |
-| `gen_ai.usage.details.reasoning_tokens` | `usage_metadata.output_token_details.reasoning` |使用的推理令牌数量（已弃用）|
+| `gen_ai.usage.details.reasoning_tokens` | `usage_metadata.output_token_details.reasoning` |使用的推理令牌数量（已弃用） |
 | `gen_ai.usage.cache_read_input_tokens` | `usage_metadata.input_token_details.cache_read` |从提供者缓存读取的输入令牌（OpenLLMetry 拼写） |
 | `gen_ai.usage.cache_creation_input_tokens` | `usage_metadata.input_token_details.cache_creation` |写入提供程序缓存的输入令牌（OpenLLMetry 拼写）|
 
 如果一个跨度为同一缓存或推理字段设置多个属性，LangSmith 首先使用当前语义约定属性，然后是已弃用的点式拼写，然后是 OpenLLMetry 下划线拼写。
 
-### TraceLoop 属性| OpenTelemetry 属性 | LangSmith 领域 |笔记|
+### TraceLoop 属性| OpenTelemetry 属性 | LangSmith领域|笔记|
 | - | - | - |
 | `traceloop.entity.input` | `inputs` |来自 TraceLoop 的完整输入值 |
 | `traceloop.entity.output` | `outputs` | TraceLoop 的完整输出值 |
-| `traceloop.entity.name` |运行名称 |来自 TraceLoop 的实体名称 |
+| `traceloop.entity.name` |运行名称|来自 TraceLoop 的实体名称 |
 | `traceloop.span.kind` |运行类型 |映射到 LangSmith 运行类型 |
-| `traceloop.llm.request.type` |运行类型 | “embedding”映射到“embedding”，其他映射到“llm”|
+| `traceloop.llm.request.type` |运行类型 | “embedding”映射到“embedding”，其他映射到“llm” |
 | `traceloop.association.properties.{key}` | `metadata.{key}` |带有traceloop前缀的自定义元数据|
 
 ### OpenInference 属性
@@ -380,7 +383,7 @@ print(result.content)
 | `openinference.span.kind` |运行类型 |将各种类型映射到 LangSmith 运行类型 |
 | `llm.system` | `metadata.ls_provider` | LLM系统提供商|
 | `llm.model_name` | `metadata.ls_model_name` |模型名称来自 OpenInference |
-| `tool.name` |运行名称 |跨度类型为“TOOL”时的工具名称 |
+| `tool.name` |运行名称|跨度类型为“TOOL”时的工具名称 |
 | `metadata` | `metadata.*` |要合并的元数据的 JSON 字符串 |
 
 ### 法学硕士属性| OpenTelemetry 属性 | LangSmith领域|笔记|
@@ -398,9 +401,9 @@ print(result.content)
 
 ### 提示模板属性
 
-| OpenTelemetry 属性 | LangSmith领域|笔记|
+| OpenTelemetry 属性 | LangSmith 领域 |笔记|
 | - | - | - |
-| `llm.prompt_template.variables` |运行类型 |将运行类型设置为“提示”，与 input.value | 一起使用
+| `llm.prompt_template.variables` |运行类型 |将运行类型设置为“提示”，与 input.value 一起使用 |
 
 ### 检索器属性
 
@@ -416,7 +419,7 @@ print(result.content)
 | `tools` | `invocation_params.tools` |工具定义数组 |
 | `tool_arguments` | `invocation_params.tool_arguments` | JSON 或键值对形式的工具参数 |
 
-### Logfire 属性| OpenTelemetry 属性 | LangSmith 领域 |笔记|
+### Logfire 属性| OpenTelemetry 属性 | LangSmith领域|笔记|
 | - | - | - |
 | `prompt` | `inputs` | Logfire提示输入|
 | `all_messages_events` | `outputs` | Logfire消息事件输出|
@@ -445,9 +448,9 @@ print(result.content)
 * `gen_ai.event.content` → 完整消息 JSON
 
 对于选择事件：* `finish_reason` → 选择完成原因
-* `message.content`→选择留言内容
+* `message.content` → 选择留言内容
 * `message.role` → 选择消息角色
-* `tool_calls.{n}.id` → 工具调用ID
+* `tool_calls.{n}.id` → 工具调用 ID
 * `tool_calls.{n}.function.name` → 工具功能名称
 * `tool_calls.{n}.function.arguments` → 工具函数参数
 * `tool_calls.{n}.type` → 工具调用类型
@@ -509,9 +512,9 @@ if __name__ == "__main__":
 
 > [!注意]
 >
-> 您不需要设置 OTEL 环境变量或导出器。 `configure()` 自动连接LangSmith；乐器（如`GoogleADKInstrumentor`）创建跨度。
+> 您不需要设置 OTEL 环境变量或导出器。 `configure()`自动连接至LangSmith；乐器（如`GoogleADKInstrumentor`）创建跨度。
 
-### 将 OpenTelemetry 跨度链接到 LangSmith SDK 跟踪本机 OTLP `parentSpanId` 无法引用现有 LangSmith 运行：OTLP 范围 ID 为 8 字节，而 LangSmith 运行 ID 是完整的 UUID。要将 OpenTelemetry 范围附加到在其他位置创建的运行（例如，LangChain-SDK 运行），请使用父级的完整 UUID 设置 `langsmith.*` 属性。它们会覆盖从本机 OTLP 范围派生的 ID，因此该范围嵌套在同一跟踪中的现有运行下。
+### 将 OpenTelemetry 跨度链接到 LangSmith SDK 跟踪本机 OTLP `parentSpanId` 无法引用现有的 LangSmith 运行：OTLP 范围 ID 为 8 字节，而 LangSmith 运行 ID 是完整的 UUID。要将 OpenTelemetry 范围附加到在其他位置创建的运行（例如，LangChain-SDK 运行），请使用父级的完整 UUID 设置 `langsmith.*` 属性。它们会覆盖从本机 OTLP 范围派生的 ID，因此该范围嵌套在同一跟踪中的现有运行下。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import uuid7
@@ -547,13 +550,13 @@ def my_agent():
 
 > [!注意]
 >
-> `langsmith.span.dotted_order` 对跨度在跟踪树中的位置进行编码。从父级的 [⟦T264⟧](https://docs.langchain.com/langsmith/run-data-format#what-is-dotted_order)（一个点）构建它，然后是该跨度的时间戳，后跟它的 `langsmith.span.id`。
+> `langsmith.span.dotted_order` 对跨度在跟踪树中的位置进行编码。从父级的 [⟦T268⟧](https://docs.langchain.com/langsmith/run-data-format#what-is-dotted_order)（一个点）构建它，然后是该跨度的时间戳，后跟它的 `langsmith.span.id`。
 
 ### 将附件添加到跟踪
 
 LangSmith支持[attaching files to traces](/langsmith/upload-files-with-traces)。当构建具有多模式输入或输出的代理时，这非常有用。使用 OpenTelemetry 进行跟踪时也支持附件。
 
-下面的示例 [traces a Google ADK agent](/langsmith/trace-with-google-adk) 并向跟踪添加了附件。它使用 LangSmith 的 `OtelSpanProcessor` 和自定义 `AttachmentSpanProcessor` 的组合，后者使用 [⟦T268⟧](https://opentelemetry-python.readthedocs.io/en/latest/sdk/trace.export.html#opentelemetry.sdk.trace.export.SimpleSpanProcessor.on_end) 将图像附件添加到父范围。
+下面的示例 [traces a Google ADK agent](/langsmith/trace-with-google-adk) 并向跟踪添加了附件。它使用 LangSmith 的 `OtelSpanProcessor` 和自定义 `AttachmentSpanProcessor` 的组合，该自定义 `AttachmentSpanProcessor` 使用 [⟦T272⟧](https://opentelemetry-python.readthedocs.io/en/latest/sdk/trace.export.html#opentelemetry.sdk.trace.export.SimpleSpanProcessor.on_end) 将图像附件添加到父范围。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -680,11 +683,11 @@ if __name__ == "__main__":
 
 ### 使用 OpenTelemetry 收集器进行扇出当您需要 OTEL 扇出时，请使用`LANGSMITH_OTEL_ENABLED=true`。配置您的代理以发出 OTEL 跨度一次，然后使用 OpenTelemetry Collector 将它们路由到 LangSmith 和任何其他可观察性后端。
 
-当您跟踪代理并需要多目的地路由时，请使用此方法。如果您正在操作 LangSmith 平台基础设施遥测（来自 Kubernetes 上自托管 LangSmith 服务的日志、指标、跟踪），请改用 [Configure your collector for LangSmith telemetry](/langsmith/langsmith-collector) 指南​​。
+当您跟踪代理并需要多目的地路由时，请使用此方法。如果您正在操作 LangSmith 平台基础设施遥测（来自 Kubernetes 上自托管 LangSmith 服务的日志、指标、跟踪），请改用 [Configure your collector for LangSmith telemetry](/langsmith/langsmith-collector) 指南。
 
 对于更高级的场景，您可以使用 OpenTelemetry Collector 将遥测数据分散到多个目标。与在代理代码中配置多个导出器相比，这是一种更具可扩展性的方法。
 
-1. [Install the OpenTelemetry Collector](https://opentelemetry.io/docs/collector/getting-started/) 适用于您的环境。
+1. [Install the OpenTelemetry Collector](https://opentelemetry.io/docs/collector/getting-started/)适合您的环境。
 
 2. 创建导出到多个目的地的配置文件（例如`otel-collector-config.yaml`）：
 
@@ -769,11 +772,11 @@ if __name__ == "__main__":
 * **Span ID**：当前span的唯一标识符
 * **采样决策**：指示是否应该对该迹线进行采样> [!警告]
 >
-> **父级从未发送到LangSmith的跨度将被删除。**
+> **父级从未发送到 LangSmith 的跨度将被删除。**
 >
 > OTel 端点是异步的：它接受批处理，返回 `200`，并在后台实现运行。当跨度的 `parentSpanId` 引用 LangSmith 尚未接收到的父级时，一旦父级到达，子级就会被缓冲和链接。无论顺序如何，这都有效；子级可以在单独的请求中先于其父级到达，并且仍然可以正确链接。
 >
-> 但是，如果父级 Span **从不** 导出到 LangSmith，则缓冲的子级将过期并且永远不会显示为运行。 LangSmith不会返回错误，因为`200`是在处理之前发送的。当只有部分分布式跟踪达到LangSmith时，通常会发生这种情况：父级由导出到不同后端的服务发出，或者通过采样决策删除。
+> 但是，如果父跨度**从不**导出到LangSmith，则缓冲的子跨度将过期并且永远不会显示为运行。 LangSmith不会返回错误，因为`200`是在处理之前发送的。当分布式跟踪的只有一部分达到LangSmith时，通常会发生这种情况：父级由导出到不同后端的服务发出，或者通过采样决策删除。
 >
 > 为了避免无声丢失，请确保 LangSmith 中所需的每个跨度也将其祖先导出到缓冲窗口内的LangSmith。在自托管部署中，此窗口由 `REDIS_RUNS_EXPIRY_SECONDS` 控制（默认 12 小时）。
 >> 如果故意不将父级发送到 LangSmith，请在您发送的最上面的跨度上将布尔属性 `langsmith.is_root` 设置为 `true`。 LangSmith 忽略该跨度的 `parentSpanId` 并将其记录为根运行，其后代嵌套在其下。其他后端仍然看到原始父级。仅在该一个跨度上设置它：标记为根的跨度，其祖先也达到LangSmith，将跟踪分成单独的树。

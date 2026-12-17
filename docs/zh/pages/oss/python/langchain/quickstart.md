@@ -8,7 +8,7 @@
 
 本快速入门向您展示如何在短短几分钟内创建功能齐全的 AI 代理。
 
-构建LangChain快速启动代理
+构建LangChain快速入门代理
 
 按照 LangChain 快速入门，在此工作目录中构建基本的 LangChain 代理。
 
@@ -27,11 +27,11 @@
 
 检查是否已设置受支持的提供商 API 密钥（例如 `OPENAI_API_KEY`、`GOOGLE_API_KEY` 或 `ANTHROPIC_API_KEY`）。如果未设置，请询问用户要使用哪个提供程序，然后停止并等待他们创建密钥并将其设置在 shell 或 `.env` 文件中。请勿发明、硬编码或提交 API 密钥。
 
-## 第四步：实现基本代理根据指南创建“构建基本代理”示例：`create_agent`、一个简单的工具（例如`get_weather`）、一个简短的系统提示符和一个`invoke` 调用。使用用户选择的提供程序的型号字符串。打印最终消息内容（Python：`.content_blocks`），以便用户可以验证运行。
+## 第四步：实现基本代理根据指南创建“构建基本代理”示例：`create_agent`、一个简单的工具（如`get_weather`）、一个简短的系统提示符和一个`invoke` 调用。使用用户选择的提供程序的型号字符串。打印最终消息内容（Python：`.content_blocks`），以便用户可以验证运行。
 
 ## 步骤 5：可选 LangSmith 追踪
 
-询问用户是否想要跟踪。如果是，请按照[https://docs.langchain.com/langsmith/create-an-agent](https://docs.langchain.com/langsmith/create-an-agent)注册代理。让他们设置 `LANGSMITH_AGENT_ID`、`LANGSMITH_AGENT_ENVIRONMENT`、`LANGSMITH_TRACING=true` 和 `LANGSMITH_API_KEY`，然后重新运行。不要发明 LangSmith 钥匙。
+询问用户是否想要跟踪。如果是，请按照[https://docs.langchain.com/langsmith/create-an-agent](https://docs.langchain.com/langsmith/create-an-agent)注册代理。让他们设置 `LANGSMITH_AGENT_ID`、`LANGSMITH_AGENT_ENVIRONMENT`、`LANGSMITH_TRACING=true` 和 `LANGSMITH_API_KEY`，然后重新运行。不要发明 LangSmith 密钥。
 
 ## 规则
 
@@ -52,17 +52,17 @@
 > * `docs-langchain`: [https://docs.langchain.com/mcp](https://docs.langchain.com/mcp)
 > * `reference-langchain`: [https://reference.langchain.com/mcp](https://reference.langchain.com/mcp)
 >
-> 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用 [https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md) 中的匹配设置：
+> 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用[https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md)中的匹配设置：
 >
 > * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下项目范围；仅当我要求全局访问时才使用`--scope user`）。
 > * Codex CLI：`codex mcp add` 以及每个服务器 URL。
-> * 光标、Deep Agents 代码、VS 代码或反重力：使用该页面上为我的客户显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
+> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 > * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 >
 > 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。
 > * 安装 [LangChain Skills](https://github.com/langchain-ai/langchain-skills) 以提高代理在 LangChain 生态系统任务上的性能。
 >
-> 安装LangChain技巧
+> 安装LangChain技能
 >> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
 >
 > 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
@@ -171,7 +171,7 @@ pip install -U langchain
 > BASETEN_API_KEY=your-api-key
 > ```
 
-> [标签] 奥拉玛
+> [标签] 奥拉马
 >
 > ```bash Shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Local: Ollama must be running (https://ollama.com)
@@ -223,11 +223,21 @@ pip install -U langchain
 > HUGGINGFACEHUB_API_TOKEN=hf_...
 > ```
 
+> [选项卡] Vercel AI 网关
+>
+> ```bash Shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> export AI_GATEWAY_API_KEY="your-api-key"
+> ```
+>
+> ```bash .env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> AI_GATEWAY_API_KEY=your-api-key
+> ```
+
 > [选项卡] 其他
 >
-> 查看受支持的 [chat model integrations](/oss/python/integrations/chat) 的完整列表。
+> 查看支持的 [chat model integrations](/oss/python/integrations/chat) 的完整列表。
 
-要加载 `.env` 文件，请使用 [⟦T92⟧](https://pypi.org/project/python-dotenv/) (`load_dotenv()`)。
+要加载 `.env` 文件，请使用 [⟦T96⟧](https://pypi.org/project/python-dotenv/) (`load_dotenv()`)。
 
 > [!提示]
 >
@@ -237,7 +247,7 @@ pip install -U langchain
 
 首先创建一个可以回答问题和调用工具的简单代理。此示例中的代理使用所选的语言模型、基本天气函数作为工具以及指导其行为的简单提示。
 
-在项目目录中创建 `agent.py`（如果您计划使用 [Studio](/oss/python/langchain/studio)，则创建 `src/agent.py`）。
+在项目目录中创建`agent.py`（如果您计划使用[Studio](/oss/python/langchain/studio)，则创建`src/agent.py`）。
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -433,6 +443,32 @@ result = agent.invoke(
     {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]}
 )
 print(result["messages"][-1].content_blocks)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+from langchain.agents import create_agent
+from langchain.chat_models import init_chat_model
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+model = init_chat_model(
+    "openai:anthropic/claude-sonnet-4-6",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+agent = create_agent(
+    model=model,
+    tools=[get_weather],
+    system_prompt="You are a helpful assistant",
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]}
+)
+print(result["messages"][-1].content_blocks)
 ```当您运行代码并提示代理告诉您旧金山的天气时，代理会使用该输入及其可用上下文。
 代理了解您正在询问旧金山市的天气，因此会使用提供的城市名称调用天气工具。
 
@@ -454,7 +490,7 @@ print(result["messages"][-1].content_blocks)
 5. **Deep Agents** 用于内置功能
 6. **测试**您的代理
 
-将本节中的片段放入`src/research_agent.py`（或项目根目录下的单个`research_agent.py`）中。
+将此部分中的片段放入`src/research_agent.py`（或项目根目录下的单个`research_agent.py`）中。
 
 **1.定义系统提示**系统提示定义了座席的角色和行为。保持具体且可操作：
 
@@ -501,7 +537,7 @@ def fetch_text_from_url(url: str) -> str:
 > [!提示]
 >
 > 工具应该有详细的文档记录：它们的名称、描述和参数名称成为模型提示的一部分。
-> LangChain 的 [⟦T98⟧ decorator](https://reference.langchain.com/python/langchain-core/tools/convert/tool) 添加元数据并使用 `ToolRuntime` 参数启用运行时注入。
+> LangChain 的 [⟦T102⟧ decorator](https://reference.langchain.com/python/langchain-core/tools/convert/tool) 添加元数据并使用 `ToolRuntime` 参数启用运行时注入。
 > 在[tools guide](/oss/python/langchain/tools)了解更多信息。
 
 **3.配置您的模型**
@@ -625,6 +661,20 @@ model = init_chat_model(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+from langchain.chat_models import init_chat_model
+
+model = init_chat_model(
+    "openai:anthropic/claude-sonnet-4-6",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+    temperature=0.5,
+    timeout=300,
+    max_tokens=25000,
+)
+```
+
 根据选择的模型和提供程序，初始化参数可能会有所不同；有关详细信息，请参阅其参考页。
 
 **4.添加内存**
@@ -641,9 +691,9 @@ checkpointer = InMemorySaver()
 > [!注意]
 >
 > 在生产中，使用持久检查指针将消息历史记录保存到数据库中。
-> 更多详情请参阅[Add and manage memory](/oss/python/langgraph/add-memory#manage-short-term-memory)。
+> 更多详情请参阅[Add and manage memory](/oss/python/langgraph/add-memory#manage-short-term-memory)。**5.创建并运行代理**
 
-**5.创建并运行代理**现在将您的代理与所有组件组装起来并运行它。
+现在将您的代理与所有组件组装起来并运行它。
 
 有两种不同的框架用于创建代理：LangChain代理和深度代理。
 LangChain 和深度代理都可以为您提供对工具、内存等的细粒度控制。
@@ -848,18 +898,18 @@ print(deep_agent_result["messages"][-1].content_blocks)
 
 另一方面，深度代理可以：
 
-1. **规划其方法**，使用内置的[⟦T101⟧](/oss/python/deepagents/harness#task-planning)工具来分解研究任务。
+1. **规划其方法**，使用内置的[⟦T105⟧](/oss/python/deepagents/harness#task-planning)工具来分解研究任务。
 2. **通过调用`fetch_text_from_url`工具收集信息来加载文件**。
-3. **使用文件系统工具（[⟦T103⟧](/oss/python/deepagents/harness#virtual-filesystem-access) 和 [⟦T104⟧](/oss/python/deepagents/harness#virtual-filesystem-access)）管理上下文**。
+3. **使用文件系统工具（[⟦T107⟧](/oss/python/deepagents/harness#virtual-filesystem-access) 和 [⟦T108⟧](/oss/python/deepagents/harness#virtual-filesystem-access)）管理上下文**。
 4. **根据需要生成子代理**，将复杂的子任务委托给专门的子代理。
 
-对于LangChain代理，您必须实现更多功能才能获得类似的服务级别，并且可以根据需要自定义它们。
+对于 LangChain 代理，您必须实现更多功能才能获得类似的服务级别，并且可以根据需要自定义它们。
 
 ## 跟踪代理调用
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T106⟧](/langsmith/create-an-agent#use-an-environment-project)。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T110⟧](/langsmith/create-an-agent#use-an-environment-project)。
 
 您使用LangChain构建的最有趣的代理会多次调用LLM。随着这些代理变得越来越复杂，能够检查代理内部到底发生了什么变得很重要。最好的方法是使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart)。注册一个 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-quickstart) 帐户并设置这些以开始记录跟踪：
 
@@ -884,7 +934,7 @@ export LANGSMITH_API_KEY="..."
 
 * **理解上下文**并记住对话
 * **明智地使用工具**
-* **以一致的格式提供结构化回复**
+* **以一致的格式提供结构化响应**
 * **通过上下文处理用户特定信息**
 * **在交互过程中保持对话状态**
 * **计划、研究和综合**（仅限深度代理）
@@ -893,7 +943,7 @@ export LANGSMITH_API_KEY="..."
 
 * **LangChain代理**：[Add and manage memory](/oss/python/langgraph/add-memory#manage-short-term-memory)、[deploy to production](/oss/python/langgraph/deploy)
 * **Deep Agents**：[Customization options](/oss/python/deepagents/customization)、[persistent memory](/oss/python/deepagents/memory)、[deploy to production](/oss/python/langgraph/deploy)
-* **工作室布局**：[LangSmith Studio](/oss/python/langchain/studio) 为 `src/agent` + `langgraph.json` 布局
+* **工作室布局**：[LangSmith Studio](/oss/python/langchain/studio) 适用于 `src/agent` + `langgraph.json` 布局
 
 ***
 

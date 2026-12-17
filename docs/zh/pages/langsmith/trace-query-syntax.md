@@ -39,7 +39,7 @@ LangSmith 支持使用过滤器查询语言的过滤功能，以允许在获取�
 | - | - | - |
 | `eq` |等于 | `eq(run_type, "llm")` |
 | `neq` |不等于 | `neq(status, "error")` |
-| `gt` |大于| `gt(latency, "5s")` |
+| `gt` |大于 | `gt(latency, "5s")` |
 | `gte` |大于或等于| `gte(latency, 1.5)` |
 | `lt` |小于| `lt(start_time, "2024-01-01T00:00:00Z")` |
 | `lte` |小于或等于 | `lte(feedback_score, 0.5)` |
@@ -70,20 +70,20 @@ and(eq(run_type, "llm"), gt(latency, "2s"))
 or(eq(status, "error"), and(eq(feedback_key, "score"), lt(feedback_score, 0.5)))
 ```
 
-### 可过滤字段|领域 |类型 |笔记|
+### 可过滤字段|领域|类型 |笔记|
 | - | - | - |
 | `id` |字符串（UUID）|运行 ID |
 | `name` |字符串|运行名称 |
 | `run_type` |字符串| `llm`、`chain`、`tool`、`retriever`、`embedding`、`prompt`、`parser` 之一 |
-| `status` |字符串| `"success"`、`"error"` 或 `"pending"`。使用它来过滤错误与成功的运行。 |
+| `status` |字符串| `"success"`、`"error"`、`"cancelled"`、`"interrupted"` 或 `"pending"`。使用它来过滤错误与成功的运行。参见[Run status](/langsmith/ls-metadata-parameters#run-status-cancelled-and-interrupted)。 |
 | `start_time` | ISO 8601 字符串 |例如`"2024-01-15T00:00:00Z"` |
 | `end_time` | ISO 8601 字符串 | |
 | `latency` |持续时间字符串或数字|秒，例如`"5s"`、`"1.5s"` 或 `1.5`。仅支持 `s` 后缀。 |
-| `tags` |字符串列表 |使用`has(tags, "value")` |
+| `tags` |字符串列表 |使用`has(tags, "value")`|
 | `metadata_key` |字符串|输入运行的元数据字典 |
 | `metadata_value` |字符串|运行元数据字典中的值 |
 | `feedback_key` |字符串|反馈分数名称 |
-| `feedback_score` |数量 |反馈分数的数值|
+| `feedback_score` |数量 |反馈分数的数值 |
 
 ### 值格式
 
@@ -100,7 +100,7 @@ or(eq(status, "error"), and(eq(feedback_key, "score"), lt(feedback_score, 0.5)))
 |不是 | `-name:value` | `neq(name, "value")` |
 |通配符 | `name:*value*` | `like(name, "%value%")`。将每个 `*` 替换为 `%`。 |
 |比赛| `input:~value` | `like(inputs, "%value%")`。也适用于 `outputs` 和 `error`。 |
-|不匹配| `-input:~value` | `notlike(inputs, "%value%")` |
+|不匹配 | `-input:~value` | `notlike(inputs, "%value%")` |
 |比较| `latency:>5` | `gt(latency, 5)`。将 `gte`、`lt` 和 `lte` 用于 `>=`、`<` 和 `<=`。 |
 |存在 | `metadata.env:*` | `eq(metadata_key, "env")` |
 
@@ -241,6 +241,6 @@ eq(name, "ExpandQuery")
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/trace-query-syntax.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

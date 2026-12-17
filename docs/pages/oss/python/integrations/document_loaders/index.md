@@ -231,6 +231,7 @@ The below document loaders allow you to load data from common data formats.
 | [`OxidizePdfLoader`](https://github.com/bzsanti/oxidize-pdf-integrations/tree/main/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-oxidize-pdf/month)](https://pypi.org/project/langchain-oxidize-pdf/) |
 | [`Google el carro for Oracle workloads`](https://github.com/googleapis/langchain-google-el-carro-python/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-el-carro/month)](https://pypi.org/project/langchain-google-el-carro/) |
 | [`CapslaneLoader`](https://capslane.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/capslane/month)](https://pypi.org/project/capslane/) |
+| [`PaperPilotLoader`](https://github.com/KrushnaVardhanReddy/PaperPilot/tree/main/integrations/langchain-paperpilot#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-paperpilot/month)](https://pypi.org/project/langchain-paperpilot/) |
 | [`PowerScaleDocumentLoader`](/oss/python/integrations/document_loaders/powerscale) | [  ![Downloads per month](https://static.pepy.tech/badge/powerscale-rag-connector/month)](https://pypi.org/project/powerscale-rag-connector/) |
 | [`Web2MDLoader`](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/web2md-client/month)](https://pypi.org/project/web2md-client/) |
 | [`LangSmithLoader`](/oss/python/integrations/document_loaders/langsmith) | N/A |

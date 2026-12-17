@@ -170,6 +170,7 @@ Certain model providers offer endpoints that are compatible with OpenAI's [Chat 
 | [`ChatKalibr`](https://github.com/kalibr-ai/langchain-kalibr) | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-kalibr/month)](https://pypi.org/project/langchain-kalibr/) |
 | [`ChatNeuralwatt`](https://neuralwatt.com) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-neuralwatt/month)](https://pypi.org/project/langchain-neuralwatt/) |
 | [`ChatVerda`](https://github.com/verda-cloud/langchain-verda/blob/main/README.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-verda/month)](https://pypi.org/project/langchain-verda/) |
+| [`ChatOtari`](https://docs.otari.ai/guides/integrations/langchain) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-otari/month)](https://pypi.org/project/langchain-otari/) |
 | [`1Claw`](https://docs.1claw.xyz) | ✅ | ✅ | ✅ | ❌ | N/A |
 | [`API-Route`](https://www.api-route.com/docs/overview) | | | | | N/A |
 | [`Auxen`](https://auxen.ai) | ✅ | ✅ | ✅ | ❌ | N/A |

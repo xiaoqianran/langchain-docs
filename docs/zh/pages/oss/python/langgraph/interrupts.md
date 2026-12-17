@@ -69,7 +69,7 @@ print(result.interrupts)
 resumed = graph.invoke(Command(resume=True), config=config, version="v2")
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/d852b0de-f1f3-413e-a644-951b363c14a3/r)
+> [卡][View example trace](https://smith.langchain.com/public/e1f77a37-1042-40af-95df-74229da16161/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -155,7 +155,7 @@ Studio 将中断响应架构呈现为键入的输入字段而不是 JSON 编辑�
 
 ### 具有人机交互 (HITL) 中断的流
 
-在构建具有人机循环工作流程的交互式代理时，您可以流式传输消息块以实现实时反馈并在同一循环中处理中断。直播直到运行暂停，询问用户，然后再次直播并恢复`Command`。重复此操作，直至运行结束且不间断。
+在构建具有人机循环工作流程的交互式代理时，您可以流式传输消息块以实现实时反馈并在同一循环中处理中断。直播直到运行暂停，询问用户，然后再次直播并恢复`Command`。重复此操作，直至运行完成且不间断。
 
 使用 `"messages"` 和 `"values"` 流模式，如果图有子图，则使用 `subgraphs=True`：
 
@@ -188,7 +188,7 @@ while True:
     stream_input = Command(resume=user_response)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/2989c7ee-e76f-420f-90a6-1aa416a13a69/r)
+> [卡][View example trace](https://smith.langchain.com/public/d9c7132e-1b79-497a-a842-a8751821a24d/r)
 >
 > 为此示例打开公共 LangSmith 运行。* **`version="v2"`**：所有块都是带有 `type`、`ns` 和 `data` 键的 `StreamPart` 字典。 `"values"` 部件还带有 `chunk["interrupts"]` 上的待处理中断。
 * **`chunk["type"]`**：缩小流模式（`"messages"`、`"values"`等）的类型推断
@@ -254,7 +254,7 @@ print("Final state:", result.value)
 # Final state: {'vals': ['a:answer for question_a', 'b:answer for question_b']}
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/f3b6dc4a-40f2-4f55-9edd-d8209f641ad8/r)
+> [卡][View example trace](https://smith.langchain.com/public/a5fcddff-2ff1-4c50-aa7f-aad857792f71/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -349,7 +349,7 @@ graph.invoke(Command(resume=False), config=config, version="v2")
 > print(resumed.value["status"])
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/8c291315-dc32-4b0b-b8a0-478fd91595bb/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/7b654d4b-c773-4183-8b00-ca0457104e9f/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -427,7 +427,7 @@ graph.invoke(
 > print(final_state.value["generated_text"])  # -> "Improved draft after review"
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/064614fb-e203-4435-b1e4-46cd11db898b/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/d7dff951-4b3d-4945-ac71-61fa4b130f81/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -828,7 +828,7 @@ def node_a(state: State):
 
 * ✅ 在[⟦T144⟧](https://reference.langchain.com/python/langgraph/types/interrupt)之前使用幂等操作
 * ✅ 在 [⟦T145⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 调用之后放置副作用
-* ✅ 如果可能，将副作用分离到单独的节点中
+* ✅尽可能将副作用分离到单独的节点中
 * ✅ 在长时间中断后，在变异副作用发生之前重新读取外部状态（价格、库存、政策）。不要假设暂停前的世界仍然有效。
 
 在下面的批准后示例中，副作用仅在批准成功时运行。如果节点在提交副作用后但完成之前失败，重试该节点可以重复该效果。在外部系统中使用幂等操作或重复写入。
@@ -917,7 +917,7 @@ def node_a(state: State):
 * 如果权限在暂停期间可能发生变化，请在执行批准的操作之前确认该权限仍然被授予。如果撤销必须立即生效，请在提交效果的位置强制执行该检查。
 * 如果请求发生变化，请提交新的受管作业，而不是通过恢复有效负载重写原始作业。
 
-## 与称为函数的子图一起使用当调用节点内的子图时，父图将从调用子图并触发[⟦T148⟧](https://reference.langchain.com/python/langgraph/types/interrupt)的**节点**开始处恢复执行。同样，**子图**也将从调用 [⟦T149⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 的节点的开头开始恢复。
+## 与称为函数的子图一起使用当调用节点内的子图时，父图将从调用子图并触发[⟦T148⟧](https://reference.langchain.com/python/langgraph/types/interrupt)的**节点**开始处恢复执行。同样，**子图**也会从调用 [⟦T149⟧](https://reference.langchain.com/python/langgraph/types/interrupt) 的节点的开头开始恢复。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 def node_in_parent_graph(state: State):
@@ -935,7 +935,7 @@ def node_in_subgraph(state: State):
 
 ## 使用中断进行调试
 
-要调试和测试图表，您可以使用静态中断作为断点，一次单步执行一个节点的图表执行。静态中断在节点执行之前或之后的定义点触发。您可以在编译图表时通过指定 `interrupt_before` 和 `interrupt_after` 来设置这些。
+要调试和测试图形，您可以使用静态中断作为断点，一次单步执行一个节点的图形执行。静态中断在节点执行之前或之后的定义点触发。您可以在编译图表时通过指定 `interrupt_before` 和 `interrupt_after` 来设置这些。
 
 > [!注意]
 >

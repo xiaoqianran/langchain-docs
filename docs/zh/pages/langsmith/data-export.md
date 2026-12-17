@@ -22,7 +22,7 @@ LangSmith 的批量数据导出功能可让您将跟踪数据从特定代理环�
 
 ## 开始之前
 
-导出可能需要一些时间，具体取决于数据量，并且LangSmith限制了可以同时运行的导出数量。批量导出有 72 小时的运行时超时。详情请参阅[Automatic retry behavior](/langsmith/data-export-monitor#automatic-retry-behavior)。启动后，LangSmith 会自动处理编排，[resilience of the export process](/langsmith/data-export-monitor#failure-modes-and-retry-policy) 会自动处理。
+根据数据量，导出可能需要一些时间，并且LangSmith限制了可以同时运行的导出数量。批量导出有 72 小时的运行时超时。详情请参阅[Automatic retry behavior](/langsmith/data-export-monitor#automatic-retry-behavior)。启动后，LangSmith 会自动处理编排，[resilience of the export process](/langsmith/data-export-monitor#failure-modes-and-retry-policy) 会自动处理。
 
 ## 1. 创建目的地目的地告诉 LangSmith 将导出的数据写入何处。在提出此请求之前，您需要：
 
@@ -104,9 +104,9 @@ LangSmith 在创建导出时检查过滤器，并拒绝无效的过滤器并显�
 
 ### 导出所有实验
 
-要导出工作区中的每个实验，而不是使用 `session_id` 定位单个代理环境，请设置 `all_experiments: true`。每次针对数据集运行评估时，LangSmith都会创建一个实验。
+要导出工作区中的每个实验而不是使用 `session_id` 定位单个代理环境，请设置 `all_experiments: true`。每次针对数据集运行评估时，LangSmith都会创建一个实验。
 
-`all_experiments` 和 `session_id` 是互斥的 — 正好设置为 1。
+`all_experiments` 和 `session_id` 互斥 — 设置为 1。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request POST \
@@ -142,7 +142,7 @@ curl --request POST \
 >
 > 需要 LangSmith Helm 版本 `0.10.42` 或更高版本（应用程序版本 `0.10.109` 或更高版本）
 
-计划导出收集定期运行并导出到配置的目标。要创建计划导出，请包含 `interval_hours` 并省略 `end_time`：
+计划导出定期运行收集并导出到配置的目标。要创建计划导出，请包含 `interval_hours` 并省略 `end_time`：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request POST \
@@ -229,7 +229,7 @@ curl --request POST \
 
 **标识符和层次结构：**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `id` |运行 ID |
 | `tenant_id` |工作区/租户 ID |
@@ -241,18 +241,18 @@ curl --request POST \
 
 **基本元数据：**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `name` |运行名称|
 | `run_type` |运行类型（例如“链”、“llm”、“工具”）|
 | `start_time` |开始时间戳 (UTC) |
 | `end_time` |结束时间戳 (UTC) |
-| `status` |运行状态（例如“成功”、“错误”）|
+| `status` |运行状态（例如“成功”、“错误”、“取消”、“中断”）|
 | `is_root` |这是否是根级别运行 |
 | `dotted_order` |分层排序字符串 |
 | `trace_tier` |跟踪层/保留级别 |
 
-**运行数据：**|领域 |描述 |
+**运行数据：**|领域|描述 |
 | - | - |
 | `inputs` |运行输入 (JSON) |
 | `outputs` |运行输出 (JSON) |
@@ -262,7 +262,7 @@ curl --request POST \
 
 **标签和反馈：**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `tags` |标签列表 |
 | `feedback_stats` |反馈统计（JSON）。有关聚合限制，请参阅以下注释。 |
@@ -276,7 +276,7 @@ curl --request POST \
 
 **代币使用和成本：**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `total_tokens` |代币总数 |
 | `prompt_tokens` |提示令牌计数 |

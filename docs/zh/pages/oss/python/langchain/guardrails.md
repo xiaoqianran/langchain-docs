@@ -42,12 +42,14 @@ PII 中间件支持多种处理检测到的 PII 的策略：
 
 |战略|描述 |示例|
 | - | - | - |
-| `redact` |替换为`[REDACTED_{PII_TYPE}]`| `[REDACTED_EMAIL]` |
+| `redact` |替换为`[REDACTED_{PII_TYPE}]` | `[REDACTED_EMAIL]` |
 | `mask` |部分模糊（例如最后 4 位数字）| `****-****-****-1234` |
 | `hash` |替换为确定性哈希 | `a8f5f167...` |
 | `block` |检测到时引发异常 |抛出错误 |> [!注意]
 >
-> 使用 `apply_to_output=True`，`PIIMiddleware` 检查每次模型调用后的最后一条 AI 消息，并在代理状态下将策略应用于该消息，因此最终结果和后续模型调用会看到经过编辑的文本。 `stream()` 的输出未经过编辑：`messages` 流模式下的模型标记、`updates` 流模式下的模型步骤条目以及检查前拍摄的 `values` 快照仍包含原始文本。
+> 对于 `apply_to_output=True`，`PIIMiddleware` 在代理将其写入状态之前将策略应用于每个模型回复，因此只有经过编辑的文本才会到达 `stream()` 输出、检查点、最终结果和稍后的模型调用。该模型的令牌不流式传输：回复作为一条消息以 `messages` 流模式到达。中间件不检查工具调用参数或状态推理或`stream()`输出。痕迹和`astream_events()`与`version="v1"`或`"v2"`仍然记录原始回复。此行为需要`langchain>=1.7.0`。
+>
+> 早期版本会在每次模型调用后检查最后一条 AI 消息，并在代理状态下对其应用策略，因此最终结果和以后的模型调用会看到经过编辑的文本。 `stream()` 的输出未经过编辑：`messages` 流模式下的模型标记、`updates` 流模式下的模型步骤条目、检查前拍摄的 `values` 快照以及模型调用后保存的检查点仍然包含原始文本。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -84,9 +86,7 @@ agent = create_agent(
 result = agent.invoke({
     "messages": [{"role": "user", "content": "My email is john.doe@example.com and card is 5105-1051-0510-5100"}]
 })
-```
-
-> [accordion] 内置 PII 类型和配置
+```> [accordion] 内置 PII 类型和配置
 >
 > **内置 PII 类型：**
 >
@@ -98,20 +98,20 @@ result = agent.invoke({
 >
 > **配置选项：**
 >
-> |参数|描述 |默认|
+> |参数|描述 |默认 |
 > | - | - | - |
 > | `pii_type` |要检测的 PII 类型（内置或自定义）|必填 |
 > | `strategy` |如何处理检测到的 PII（`"block"`、`"redact"`、`"mask"`、`"hash"`）| `"redact"` |
 > | `detector` |自定义检测器函数或正则表达式模式 | `None`（使用内置）|
 > | `apply_to_input` |模型调用前查看用户消息 | `True` |
 > | `apply_to_output` |模型调用后查看AI消息 | `False` |
-> | `apply_to_tool_results` |执行后检查工具结果消息 | `False` |有关 PII 检测功能的完整详细信息，请参阅 [middleware documentation](/oss/python/langchain/middleware#pii-detection)。
+> | `apply_to_tool_results` |执行后检查工具结果消息 | `False` |
+
+有关 PII 检测功能的完整详细信息，请参阅 [middleware documentation](/oss/python/langchain/middleware#pii-detection)。
 
 ### 人机交互
 
-LangChain 提供内置中间件，在执行敏感操作之前需要人工批准。这是高风险决策最有效的护栏之一。
-
-人机交互中间件对于金融交易和转账、删除或修改生产数据、向外部各方发送通信以及任何具有重大业务影响的操作等情况很有帮助。
+LangChain 提供内置中间件，在执行敏感操作之前需要人工批准。这是高风险决策最有效的护栏之一。人机交互中间件对于金融交易和转账、删除或修改生产数据、向外部各方发送通信以及任何具有重大业务影响的操作等情况很有帮助。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -273,7 +273,9 @@ result = agent.invoke({
 })
 ```
 
-### 特工护栏后使用“after agent”挂钩在返回给用户之前验证最终输出一次。这对于基于模型的安全检查、质量验证或对完整代理响应的最终合规性扫描非常有用。
+### 特工护栏后
+
+在返回给用户之前，使用“after agent”挂钩验证最终输出一次。这对于基于模型的安全检查、质量验证或对完整代理响应的最终合规性扫描非常有用。
 
 ```python title="Class syntax" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents.middleware import AgentMiddleware, AgentState, hook_config
@@ -373,9 +375,7 @@ result = agent.invoke({
 })
 ```
 
-### 组合多个护栏
-
-您可以通过将多个护栏添加到中间件数组来堆叠它们。它们按顺序执行，允许您构建分层保护：
+### 组合多个护栏您可以通过将多个护栏添加到中间件数组来堆叠它们。它们按顺序执行，允许您构建分层保护：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent

@@ -6,13 +6,13 @@
 
 用于规划、子代理和文件系统上下文的代理工具，可作为 LangSmith 托管代理或 Deep Agents SDK 使用
 
-Deep Agents 是用于复杂、多步骤工作的 [agent harness](/oss/python/concepts/products#agent-harnesses-like-the-deep-agents-sdk)。它在 LangChain 和 LangGraph 之上添加了规划、用于上下文的虚拟文件系统、子代理生成和长期内存。在流行的基准测试中，Deep Agents 与每个前沿模型的原生线束具有竞争力，而且通常成本更低。有关结果，请参阅[Benchmarks](/oss/python/deepagents/benchmarks)。
+Deep Agents 是[agent harness](/oss/python/concepts/products#agent-harnesses-like-the-deep-agents-sdk)，适用于复杂、多步骤的工作。它在 LangChain 和 LangGraph 之上添加了规划、用于上下文的虚拟文件系统、子代理生成和长期内存。在流行的基准测试中，Deep Agents 与每个前沿模型的原生线束具有竞争力，而且通常成本更低。有关结果，请参阅[Benchmarks](/oss/python/deepagents/benchmarks)。
 
-从 [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
+从[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
 
 > [!提示]
 >
-> [⟦T17⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择，并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+> [⟦T19⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 选择如何运行Deep Agents
 
@@ -25,13 +25,13 @@ Deep Agents 是用于复杂、多步骤工作的 [agent harness](/oss/python/con
 Deep Agents 包括以下功能：
 
 * **在环境中采取行动**：通过工具采取行动，读写文件，执行代码
-* **连接到您的数据**：在适当的时刻加载记忆、技能和领域知识
+* **连接到您的数据**：在正确的时刻加载记忆、技能和领域知识
 * **管理不断增长的环境**：总结历史并在长期运行中卸载大量结果
 * **并行化任务**：委托给在隔离上下文窗口中运行的通用或专用子代理
 * **留在循环中**：在关键决策点暂停以供人工批准
 * **随着时间的推移而改进**：根据实际使用情况更新记忆、技能和提示
 
-当您的用例需要时，[task planning](#task-planning)和[skills](#skills)等可选功能可扩展线束。有关每个组件的完整详细信息，请参阅[Core capabilities](#core-capabilities)。
+[task planning](#task-planning) 和 [skills](#skills) 等可选功能可在您的用例需要时扩展线束。有关每个组件的完整详细信息，请参阅[Core capabilities](#core-capabilities)。
 
 ## 使用 SDK 自托管
 
@@ -41,7 +41,7 @@ Deep Agents 包括以下功能：
 
 ### 快速入门
 
-```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 
@@ -62,7 +62,7 @@ agent.invoke(
 )
 ```
 
-```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 
@@ -83,7 +83,7 @@ agent.invoke(
 )
 ```
 
-```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 
@@ -102,7 +102,7 @@ agent = create_deep_agent(
 agent.invoke(
     {"messages": [{"role": "user", "content": "what is the weather in sf"}]}
 )
-``````python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+``````python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 
@@ -123,7 +123,7 @@ agent.invoke(
 )
 ```
 
-```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 
@@ -144,7 +144,7 @@ agent.invoke(
 )
 ```
 
-```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 
@@ -165,7 +165,7 @@ agent.invoke(
 )
 ```
 
-```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 
@@ -176,6 +176,36 @@ def get_weather(city: str) -> str:
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[get_weather],
+    system_prompt="You are a helpful assistant",
+)
+
+# Run the agent
+agent.invoke(
+    {"messages": [{"role": "user", "content": "what is the weather in sf"}]}
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+
+agent = create_deep_agent(
+    model=gateway_model,
     tools=[get_weather],
     system_prompt="You are a helpful assistant",
 )
@@ -218,17 +248,17 @@ Deep Agents 是["agent harness"](/oss/python/concepts/products#agent-harnesses-l
 >
 > 人机交互批准和中断
 
-[⟦T18⟧](https://pypi.org/project/deepagents/) 是一个独立的库，构建在 [LangChain](/oss/python/langchain/) 的代理核心构建块之上。它使用 [LangGraph](/oss/python/langgraph/) 运行时来实现持久执行、流式传输、人机交互和其他功能。
+[⟦T20⟧](https://pypi.org/project/deepagents/) 是一个独立的库，构建在 [LangChain](/oss/python/langchain/) 的代理核心构建块之上。它使用 [LangGraph](/oss/python/langgraph/) 运行时来实现持久执行、流式传输、人机交互和其他功能。
 
 [LangChain](/oss/python/langchain/) 是为您的代理提供核心构建块的框架。
-要了解有关 LangChain、LangGraph 和 Deep Agents 之间差异的更多信息，请参阅 [Frameworks, runtimes, and harnesses](/oss/python/concepts/products)。有关与 Anthropic 安全带的并排比较，请参阅 [Deep Agents vs. Claude Agent SDK](/oss/python/deepagents/comparison)。要构建没有这些内置功能的自定义代理，请考虑使用 LangChain 的 [⟦T19⟧](/oss/python/langchain/agents) 或构建自定义 [LangGraph](/oss/python/langgraph/overview) 工作流程。
+要了解有关 LangChain、LangGraph 和 Deep Agents 之间差异的更多信息，请参阅 [Frameworks, runtimes, and harnesses](/oss/python/concepts/products)。有关与 Anthropic 安全带的并排比较，请参阅 [Deep Agents vs. Claude Agent SDK](/oss/python/deepagents/comparison)。要构建没有这些内置功能的自定义代理，请考虑使用 LangChain 的 [⟦T21⟧](/oss/python/langchain/agents) 或构建自定义 [LangGraph](/oss/python/langgraph/overview) 工作流程。
 
 ## 执行环境
 
 执行环境是代理执行操作的地方。它有四层：
 
 * **[Tools](#tools-and-mcp)**：代理可以调用的自定义函数、API 和数据库
-* **[Virtual filesystem](#virtual-filesystem-access)**：由可插入后端支持的文件工具
+* **[Virtual filesystem](#virtual-filesystem-access)**：由可插拔后端支持的文件工具
 * **[Filesystem permissions](#filesystem-permissions)**：代理可以读取或写入的路径的声明性访问控制
 * **[Code execution](#code-execution)**：沙盒 shell 执行和进程内 JavaScript 解释器
 
@@ -238,7 +268,7 @@ Deep Agents 是["agent harness"](/oss/python/concepts/products#agent-harnesses-l
 
 使用 `tools=` 参数传递自定义函数、LangChain 工具或来自任何 [MCP server](/oss/python/deepagents/tools#mcp-tools) 的工具。 Deep Agents 完全支持[Model Context Protocol (MCP)](/oss/python/langchain/mcp)，让您通过标准接口连接到数据库、API、文件系统等。
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
@@ -261,7 +291,7 @@ agent = create_deep_agent(
 | `edit_file` |在文件中执行精确的字符串替换（使用全局替换模式）|
 | `delete` |递归删除文件或目录及其内容 |
 | `glob` |查找匹配模式的文件（例如，`**/*.py`）|
-| `grep` |使用多种输出模式搜索文件内容（仅文件、带有上下文的内容或计数）|
+| `grep` |使用多种输出模式搜索文件内容（仅文件、带有上下文的内容或计数）。通过`ignore_case`（`deepagents>=0.7.47`）支持不区分大小写的匹配。 |
 | `execute` |在环境中运行 shell 命令（仅适用于[sandbox backends](/oss/python/deepagents/sandboxes)）|> [!注意]
 >
 > `delete` 工具需要 `deepagents>=0.7`。不支持删除的后端会自动从模型中隐藏该工具。
@@ -279,7 +309,7 @@ agent = create_deep_agent(
 >
 > 要从模型中隐藏上面列出的文件系统工具，请使用 `excluded_tools` 注册 [harness profile](/oss/python/deepagents/profiles#harness-profiles)：
 >
-> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import HarnessProfile, register_harness_profile
 >
 > register_harness_profile(
@@ -292,13 +322,13 @@ agent = create_deep_agent(
 > )
 > ```
 >
-> 通过 `excluded_middleware` 移除 [⟦T59⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 本身被故意拒绝——[Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack) 中需要脚手架。使用 `excluded_tools` 仅隐藏模型可见的工具表面并将中间件保留在适当的位置。要删除 `task` 工具，请参阅[Running without subagents](/oss/python/deepagents/subagents#running-without-subagents)。> [accordion] 限制文件系统工具
+> 通过 `excluded_middleware` 移除 [⟦T63⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 本身被故意拒绝——它需要 [Deep Agents stack](/oss/python/deepagents/customization#deep-agents-stack) 中的脚手架。使用 `excluded_tools` 仅隐藏模型可见的工具表面并将中间件保留在适当的位置。要删除 `task` 工具，请参阅[Running without subagents](/oss/python/deepagents/subagents#running-without-subagents)。> [accordion] 限制文件系统工具
 >
 >> [!注意]
 >>
->> `FilesystemMiddleware` 上的 `tools` 允许列表需要 `deepagents>=0.7`。
+>> `FilesystemMiddleware` 上的 `tools` 允许名单需要 `deepagents>=0.7`。
 >
-> 要仅公开上面列出的文件系统工具的子集，而不是将它们全部隐藏，请将 `tools` 允许列表传递给 [⟦T67⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 并通过 `middleware=` 提供实例。列表中未列出的任何内置文件系统工具都将从模型的工具列表中删除。
+> 要仅公开上面列出的文件系统工具的子集，而不是将它们全部隐藏，请将 `tools` 允许列表传递给 [⟦T71⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 并通过 `middleware=` 提供实例。列表中未列出的任何内置文件系统工具都会从模型的工具列表中删除。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -315,7 +345,7 @@ agent = create_deep_agent(
 >
 > `read_file` 必须始终包含在列表中 - 忽略它会在创建代理时引发 `ValueError`。当配置的后端不支持`execute`和`delete`工具时，无论您是否将它们包含在`tools`中，它们也会从工具表面删除。您通过 `create_deep_agent` 自己的 `tools=` 参数添加的自定义工具永远不会受到此白名单的影响。
 >
-> 以这种方式传递您自己的 [⟦T76⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例将替换主代理的默认实例，并且通用子代理继承相同的限制。请参阅[Override a default middleware instance](/oss/python/deepagents/customization#override-a-default-middleware-instance)了解更多信息。声明性子代理不会继承它：在该子代理自己的 `middleware` 字段中包含一个 `FilesystemMiddleware(tools=...)` 实例以独立限制它。虚拟文件系统由其他几个工具功能使用，例如技能、内存、代码执行和上下文管理。
+> 以这种方式传递您自己的 [⟦T80⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例将替换主代理的默认实例，并且通用子代理继承相同的限制。请参阅[Override a default middleware instance](/oss/python/deepagents/customization#override-a-default-middleware-instance)了解更多信息。声明性子代理不会继承它：在该子代理自己的 `middleware` 字段中包含一个 `FilesystemMiddleware(tools=...)` 实例以独立限制它。虚拟文件系统由其他几个工具功能使用，例如技能、内存、代码执行和上下文管理。
 您还可以在为 Deep Agents 构建自定义工具和中间件时使用文件系统。
 
 有关更多信息，请参阅[backends](/oss/python/deepagents/backends)。要生成代理可以从文件系统读取的持久存储库 wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
@@ -347,7 +377,7 @@ Deep Agents支持两种方式执行代码：
 
 当代理需要轻量级可编程层用于循环、批处理、确定性数据转换或编程工具调用时，请使用解释器。解释器不提供 shell 访问、软件包安装或文件系统和网络访问。
 
-有关沙箱设置、提供程序和文件传输 API，请参阅 [Sandboxes](/oss/python/deepagents/sandboxes)。关于QuickJS运行时和编程工具调用，请参见[Interpreters](/oss/python/deepagents/interpreters)。
+有关沙箱设置、提供程序和文件传输 API，请参阅 [Sandboxes](/oss/python/deepagents/sandboxes)。对于 QuickJS 运行时和编程工具调用，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
 
 ### 流媒体[Streaming](/oss/python/deepagents/streaming) 代理在发生时运行：每个步骤后的状态更新、LLM 令牌和自定义事件。打开子图流后，每个事件还带有一个命名空间，告诉您是主代理还是委托子代理生成了该事件。
 
@@ -364,19 +394,19 @@ Deep Agents支持两种方式执行代码：
 
 技能包为您的深度代理提供专门的工作流程、领域知识和自定义说明。
 
-每个技能都遵循 [Agent Skills standard](https://agentskills.io/) 并位于带有 `SKILL.md` 文件的目录中。技能还可以包括脚本、模板、参考文档和其他支持资源。Deep Agents 以渐进式披露方式加载技能：代理在启动时读取`SKILL.md` frontmatter，然后仅在任务需要时才读取完整技能内容。这使得启动上下文保持紧凑，同时仍然可以按需提供丰富的功能。
+每个技能都遵循 [Agent Skills standard](https://agentskills.io/) 并位于带有 `SKILL.md` 文件的目录中。技能还可以包括脚本、模板、参考文档和其他支持资源。Deep Agents 以渐进式披露的方式加载技能：代理在启动时读取`SKILL.md` frontmatter，然后仅在任务需要时才读取完整的技能内容。这使得启动上下文保持紧凑，同时仍然可以按需提供丰富的功能。
 
-有关更多信息，请参阅[Skills](/oss/python/deepagents/skills)。
+欲了解更多信息，请参阅[Skills](/oss/python/deepagents/skills)。
 
 ### 内存
 
 记忆为您的深层代理提供跨对话的持久上下文，例如编码风格、偏好、约定和项目指南。
 
-内存使用您在创建代理时通过 `memory` 参数传递的[⟦T97⟧ files](https://agents.md/)。与技能不同的是，内存文件总是被加载，内容存储在配置的后端（`StateBackend`、`StoreBackend`或`FilesystemBackend`）。
+内存使用您在创建代理时通过 `memory` 参数传递的[⟦T101⟧ files](https://agents.md/)。与技能不同的是，内存文件总是被加载，内容存储在配置的后端（`StateBackend`、`StoreBackend`或`FilesystemBackend`）。
 
 代理还可以根据交互和反馈更新记忆，因此偏好和模式可以继续下去，而无需在每个线程中重述它们。
 
-有关配置详细信息和示例，请参阅[Memory](/oss/python/deepagents/customization#memory)。要生成编码代理通过`AGENTS.md`发现的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
+配置详情和示例请参见[Memory](/oss/python/deepagents/customization#memory)。要生成编码代理通过`AGENTS.md`发现的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
 
 ### 总结和上下文卸载
 
@@ -393,11 +423,11 @@ Deep Agents支持两种方式执行代码：
 
 ### 提示缓存
 
-对于 Anthropic 和 Amazon Bedrock 模型，`create_deep_agent` 自动将提示缓存应用于系统提示的静态部分 - 每回合重复的基本代理指令、内存和技能内容。这避免了在调用之间重新处理相同的令牌，从而减少了长时间运行的代理的延迟和成本。
+对于 Anthropic 和 Amazon Bedrock 型号，`create_deep_agent` 自动将提示缓存应用于系统提示的静态部分 - 每回合重复的基本代理指令、内存和技能内容。这避免了在调用之间重新处理相同的令牌，从而减少了长时间运行的代理的延迟和成本。
 
-当模型是 `ChatAnthropic` 实例时，例如从 `anthropic:` 模型字符串创建的模型或基岩模型（Claude 或 Nova），默认情况下会启用提示缓存。无需配置。[LLM Gateway](/langsmith/llm-gateway) 的 `langsmith:anthropic/...` 模型字符串创建一个 `ChatOpenAI` 实例，因此此缓存不适用。要保留它，请将 `anthropic:` 型号字符串与网关的 [⟦T109⟧ environment variable](/langsmith/llm-gateway-direct-model-access#configure-langchain-and-deep-agents) 一起使用。其他选项请参见[Use prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching)。
+当模型是 `ChatAnthropic` 实例时，例如从 `anthropic:` 模型字符串创建的模型或基岩模型（Claude 或 Nova），默认情况下会启用提示缓存。无需配置。通过 `deepagents>=0.7.50` 和 `langchain-openai>=1.8.10`，Deep Agents 还可以为 `langsmith:anthropic/...` 模型启用提示缓存，这些模型在 `https://gateway.smith.langchain.com` 处调用 [LLM Gateway](/langsmith/llm-gateway) 响应端点。对于旧版本和其他网关主机，请参阅[Use prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching)。
 
-对于其他提供商，请参阅 [Middleware integrations](/oss/python/integrations/middleware) 了解可用的特定于提供商的缓存中间件。
+对于其他提供程序，请参阅 [Middleware integrations](/oss/python/integrations/middleware) 了解可用的特定于提供程序的缓存中间件。
 
 ## 代表团
 
@@ -418,9 +448,9 @@ Deep Agents支持两种方式执行代码：
 * 能力较差的模型受益于明确的问责工具
 * 从代理状态传输进度的 UI（参见 [Todo list](/oss/python/deepagents/frontend/todo-list)）
 
-将 [⟦T111⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) 传递给中间件参数，为代理提供一个 `write_todos` 工具，用于在执行期间维护结构化任务列表。
+将 [⟦T115⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) 传递给中间件参数，为代理提供一个 `write_todos` 工具，用于在执行期间维护结构化任务列表。
 
-```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
@@ -430,7 +460,7 @@ agent = create_deep_agent(
 )
 ```
 
-```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
@@ -440,7 +470,7 @@ agent = create_deep_agent(
 )
 ```
 
-```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
@@ -450,7 +480,7 @@ agent = create_deep_agent(
 )
 ```
 
-```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
@@ -460,7 +490,7 @@ agent = create_deep_agent(
 )
 ```
 
-```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
@@ -470,7 +500,7 @@ agent = create_deep_agent(
 )
 ```
 
-```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
@@ -480,12 +510,31 @@ agent = create_deep_agent(
 )
 ```
 
-```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    middleware=[TodoListMiddleware()],
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain.agents.middleware import TodoListMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     middleware=[TodoListMiddleware()],
 )
 ```任务支持状态跟踪（`'pending'`、`'in_progress'`、`'completed'`）并保留在代理状态。这为代理提供了一个轻量级的规划层，用于组织长期运行和多步骤的工作。
@@ -495,12 +544,12 @@ agent = create_deep_agent(
 ### 子代理
 
 该工具包括一个内置的`task`工具，可让主代理为隔离、长时间运行、多步骤或并行任务创建临时子代理。
-有两种子代理类型可用：同步子代理（默认）阻止主管，直到它们返回单个报告，并且[async subagents](/oss/python/deepagents/async-subagents)并行运行并通过启动、检查、更新和取消工具支持飞行中控制。
+有两种子代理类型可用：同步子代理（默认）阻止主管直到它们返回单个报告，并且 [async subagents](/oss/python/deepagents/async-subagents) 并行运行并通过启动、检查、更新和取消工具支持飞行中控制。
 
-子代理执行提供：* **隔离或继承的上下文**：默认情况下，每次调用都会创建一个具有自己的上下文的新代理实例（`mode: "isolated"`）。使用 `mode: "fork"` 继承父级的完整对话历史记录。参见[Forked subagents](/oss/python/deepagents/subagents#forked-subagents)。
+子代理执行提供：* **隔离或继承的上下文**：默认情况下，每次调用都会创建一个具有自己的上下文（`mode: "isolated"`）的新代理实例。使用 `mode: "fork"` 继承父级的完整对话历史记录。参见[Forked subagents](/oss/python/deepagents/subagents#forked-subagents)。
 * **自主执行**：子代理独立运行直到完成。
 * **单次切换**：它将一份最终报告返回给主代理。
-* **可配置策略**：使用[default ⟦T119⟧ subagent](/oss/python/deepagents/subagents#default-subagent)（默认启用）或定义[custom subagents](/oss/python/deepagents/subagents#custom-subagents)。
+* **可配置策略**：使用[default ⟦T123⟧ subagent](/oss/python/deepagents/subagents#default-subagent)（默认启用）或定义[custom subagents](/oss/python/deepagents/subagents#custom-subagents)。
 * **无状态消息传送**：子代理是无状态的，不能发回多条消息。
 * **上下文和令牌效率**：繁重的子任务工作保持隔离并被压缩为紧凑的结果。
 
@@ -516,7 +565,7 @@ Deep Agents 与 LangGraph 中断集成，以便您可以暂停敏感工具调用
 
 这为您提供了一个运行时安全和控制层，用于破坏性操作、昂贵的 API 调用和交互式调试。
 
-欲了解更多信息，请参阅[Human-in-the-loop](/oss/python/deepagents/human-in-the-loop)。
+有关更多信息，请参阅[Human-in-the-loop](/oss/python/deepagents/human-in-the-loop)。
 
 ## 开始吧
 
@@ -536,16 +585,16 @@ Deep Agents 与 LangGraph 中断集成，以便您可以暂停敏感工具调用
 >
 > 使用Deep Agents代码
 
-> [卡][ACP](/oss/python/deepagents/acp)
+> [卡] [ACP](/oss/python/deepagents/acp)
 >
 > 通过 ACP 在代码编辑器中使用深度代理
 
 > [卡][Reference](https://reference.langchain.com/python/deepagents/)
 >
-> 请参阅`deepagents` API 参考
+> 请参阅 `deepagents` API 参考
 
 ***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/overview.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/overview.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -4,7 +4,7 @@
 
 # 定义和更新状态
 
-在 LangGraph Graph API 中定义图状态模式、reducers、消息和私有状态。
+在 LangGraph Graph API 中定义图状态模式、reducer、消息和私有状态。
 
 [State](/oss/python/langgraph/graph-api#state)是节点读写的共享模式。 [Reducers](/oss/python/langgraph/graph-api#reducers) 控制每次更新如何合并到当前值。此页面涵盖：
 
@@ -48,7 +48,7 @@ def node(state: State):
     return {"messages": messages + [new_message], "extra_field": 10}
 ```
 
-该节点通过连接返回值（还没有减速器）来附加消息并设置 `extra_field`。
+该节点通过连接返回值（还没有减速器）来附加消息并设置`extra_field`。
 
 > [!警告]
 >
@@ -122,7 +122,7 @@ Hello!
 
 对于`TypedDict`状态模式，通过使用reducer函数注释字段来定义reducers。
 
-在前面的示例中，节点通过返回完整的串联列表来更新 `"messages"`。添加一个减速器，以便自动附加更新：
+在前面的示例中，节点通过返回完整的串联列表来更新`"messages"`。添加一个减速器，以便自动附加更新：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from typing_extensions import Annotated
@@ -504,7 +504,7 @@ graph.invoke({"user_input": "My"})
 # {'graph_output': 'My name is Lance'}
 ```
 
-> [卡片][View example trace](https://smith.langchain.com/public/062f4bae-f835-464d-9326-4e8ea662d62b/r)
+> [卡片][View example trace](https://smith.langchain.com/public/41f85ed0-ee89-4948-9681-6f6dbc843829/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -519,7 +519,7 @@ for chunk in graph.stream({"user_input": "My"}, stream_mode="values", version="v
 # {'foo': 'My name', 'user_input': 'My', 'graph_output': 'My name is Lance', 'bar': 'My name is'}
 ```
 
-> [卡片][View example trace](https://smith.langchain.com/public/bc695f27-6b08-4227-9449-9b3c21e2ff9a/r)
+> [卡片][View example trace](https://smith.langchain.com/public/2dc9199f-8d0b-464e-9b16-8b9553d1ffd3/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 

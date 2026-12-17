@@ -21,7 +21,7 @@
 * [Choosing what a filter matches](#choose-what-a-filter-matches) 带瞄准镜
 * [Query syntax](#query-syntax) 和 [fields](#fields) 可用于过滤
 * [Examples](#examples) 复制和改编
-* [Filtering in one click](#filter-with-shortcuts) 来自 **快捷方式** 面板
+* 来自 **快捷方式** 面板的 [Filtering in one click](#filter-with-shortcuts)
 * [Saving a filter](#save-a-filter) 作为视图
 * [Filtering the runs inside a trace](#filter-the-runs-in-a-trace)
 * [Searching with AI](#search-with-ai) 采用自然语言而不是字段值（测试版）
@@ -54,7 +54,7 @@ status:error
 
 对于值 LangSmith 索引的字段（例如运行名称和标签），建议列表提供代理环境中最常见的值。
 
-每个完成的条款都成为酒吧中的一个筹码。单击芯片进行编辑，或单击其删除图标将其删除。继续在一个芯片后输入以添加另一个子句。搜索栏外部的两个控件也会影响结果：
+每个完成的条款都成为酒吧中的一个筹码。单击芯片以对其进行编辑，或单击其删除图标以将其删除。继续在一个芯片后输入以添加另一个子句。搜索栏外部的两个控件也会影响结果：
 
 * **时间范围控制**与查询一起应用。结果必须在时间范围内并且与查询匹配。
 * **线程、跟踪和运行选择** 设置表中每一行代表的内容，并且还确定查询可以使用哪个 [scopes](#choose-what-a-filter-matches)。
@@ -80,9 +80,9 @@ status:error
 
 |餐桌选择|默认范围 |可用范围 |
 | - | - | - |
-| **话题** |任意运行|线程、根运行、任意运行 |
+| **话题** |任意运行 |线程、根运行、任意运行 |
 | **痕迹** |根运行|根运行，任意运行 |
-| **运行** |单跑 |单次运行、根运行、任意运行|
+| **运行** |单跑|单次运行、根运行、任意运行|
 
 要以简单的语言描述您想要的内容而不是编写查询语法，请使用 [AI search](#search-with-ai)。
 
@@ -97,7 +97,7 @@ status:error
 |范围 |查询 |
 | - | - |
 |主题 | `turn_count:>20` |
-|任意运行| `run_type:tool AND status:error` |
+|任意运行 | `run_type:tool AND status:error` |
 
 ![Two filter rows in the search bar. The first is scoped to 'in thread' with a turn_count greater than 20 clause, and ends with the AI search icon. The second, labeled AND, is scoped to 'in any run' with run_type tool AND status error, and ends with the Add filter scope icon. Below the bar, the Threads selection is active](https://mintcdn.com/langchain-5e9cc07a/Y2pGSOoQY1-mM7bz/langsmith/images/filter-multiple-scopes-light.png?fit=max\&auto=format\&n=Y2pGSOoQY1-mM7bz\&q=85\&s=88e8c40858fe0476193550eb93c343be)
 
@@ -114,8 +114,8 @@ status:error
 |是 | `field:value` |值的精确匹配。 |
 |不是 | `-field:value` |除了完全匹配之外的一切。 |
 |比赛| `field:~value` |该领域的全文搜索。引用该值以搜索短语。 |
-|不匹配| `-field:~value` |全文搜索不匹配的所有内容。 |
-|通配符| `field:value*` |一种模式，其中 `*` 代表任意字符序列。 |
+|不匹配 | `-field:~value` |全文搜索不匹配的所有内容。 |
+|通配符 | `field:value*` |一种模式，其中 `*` 代表任意字符序列。 |
 |存在 | `field:*` |记录设置字段的位置。 |
 |不存在 | `-field:*` |记录未设置该字段的情况。 |
 |比较| `field:>value` |高于给定值的值。还接受 `>=`、`<` 和 `<=`。 |
@@ -155,7 +155,7 @@ tags:"env:prod"
 
 ### 不命名字段的搜索
 
-在 **单次运行**、**根运行** 和 **任何运行** 范围中，一个裸术语搜索每个 [indexed field](#full-text-search-indexing)：
+在 **单次运行**、**根运行** 和 **任何运行** 范围中，裸术语搜索每个 [indexed field](#full-text-search-indexing)：
 
 ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 "capital of France"
@@ -173,14 +173,14 @@ tags:"env:prod"
 
 **运行属性**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `name` |运行名称。支持通配符。 |
-| `status` |运行状态：`pending`、`success`、`error`或`interrupted`。 |
+| `status` |运行状态：`pending`、`success`、`error`、`cancelled` 或 `interrupted`。参见[Run status](/langsmith/ls-metadata-parameters#run-status-cancelled-and-interrupted)。 |
 | `run_type` | [type of run](/langsmith/run-data-format#run-types)，例如 `llm`、`chain`、`tool` 或 `retriever`。 |
 | `tags` |运行标签。如果运行中的任何标记匹配，则子句匹配。 |
 
-**内容**|领域 |描述 |
+**内容**|领域|描述 |
 | - | - |
 | `input` |运行输入。使用 `~` 搜索文本，或使用 `input.<key>` 匹配 JSON 键。 |
 | `output` |运行输出。使用 `~` 搜索文本，或使用 `output.<key>` 匹配 JSON 键。 |
@@ -190,15 +190,15 @@ tags:"env:prod"
 
 **身份**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `id`、`trace_id`、`thread_id`、`parent_run_id` |按 ID 匹配特定运行、跟踪、线程或父运行。 |
 | `user_id` |应用程序的最终用户，`metadata.user_id` 的简写。参见[Track users](/langsmith/users)。 |
-| `ls_user_id` |运行归因于 LangSmith 用户。 |
+| `ls_user_id` |运行归属于 LangSmith 用户。 |
 
 **性能**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `latency` |运行持续时间（以秒为单位）。 |
 | `first_token_time` |当第一个代币产生时。 |
@@ -209,7 +209,7 @@ tags:"env:prod"
 
 **反馈**
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `feedback` |跑步反馈。请参阅[Filter on feedback](#filter-on-feedback)。 |元数据和标签通常是最高效的过滤字段，因为您可以控制其中的内容。参见[Add metadata and tags to traces](/langsmith/add-metadata-tags)。
 
@@ -217,7 +217,7 @@ tags:"env:prod"
 
 **Thread** 范围对整个线程的属性进行过滤，因此它支持一组不同的字段。建议列表标记组**线程属性**。
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `thread_id` |线程 ID。 |
 | `turn_count` |旋入螺纹。 |
@@ -231,7 +231,7 @@ tags:"env:prod"
 
 > [!注意]
 >
-> `name`、`status` 和 `input` 等运行字段在 **Thread** 范围内不可用。要按线程包含的运行的属性过滤线程，请在 **任何运行** 范围中添加第二个过滤器行。请参阅[Combine scopes](#combine-scopes)。
+> `name`、`status` 和 `input` 等运行字段在 **Thread** 范围内不可用。要按线程包含的运行的属性过滤线程，请在 **任何运行** 范围中添加第二个过滤器行。参见[Combine scopes](#combine-scopes)。
 
 ### 匹配 JSON 键
 
@@ -325,7 +325,7 @@ total_cost:>0.5
 2. 单击**保存视图**。
 3. 输入名称和描述，然后保存。
 
-然后，该视图将显示在 **视图** 下拉列表中与 **默认视图** 一起。每个条目都会列出其过滤器使用的范围，一目了然地显示它是否适用于当前的表选择。
+然后，该视图将与 **默认视图** 一起显示在 **视图** 下拉列表中。每个条目都会列出其过滤器使用的范围，一目了然地显示它是否适用于当前的表选择。
 
 要更新已保存的视图，请选择它，更改查询，然后单击“**保存视图**”。要重命名或删除视图，请在 **视图** 下拉列表中单击该视图旁边的图标。
 
@@ -335,7 +335,7 @@ total_cost:>0.5
 
 在此过滤体验发布之前保存的视图将继续有效。选择一个会将其过滤器转换为本页上的语法，并且LangSmith会提示您保存翻译后的视图。
 
-## 过滤跟踪中的运行在开放跟踪内进行过滤会突出显示匹配的运行，这就是您在大型跟踪中找到重要运行的方法。打开线程或跟踪以到达[Details view](/langsmith/view-traces#details-view)，然后使用运行列表上方的**过滤运行**。
+## 过滤跟踪中的运行在打开的跟踪内进行过滤会突出显示匹配的运行，这就是您如何在大型跟踪中找到重要的运行。打开线程或跟踪以到达[Details view](/langsmith/view-traces#details-view)，然后使用运行列表上方的**过滤运行**。
 
 匹配的运行会在适当的位置突出显示，并且跟踪的其余部分在它们周围保持可见，因此匹配会保留解释它的上下文。在 **任何运行** 范围中应用的过滤器会自动延续，因此从表中打开线程或跟踪会突出显示与其匹配的运行。
 
@@ -351,11 +351,11 @@ total_cost:>0.5
 * `llm calls that errored in the last 2 days`
 * `threads where agent didn't complete the task and spent more than $1`
 
-描述可以将 [query syntax](#query-syntax) 表达的条件（例如状态、成本、延迟或回合计数）与取决于消息含义的条件（例如用户是否感到沮丧或代理是否完成了任务）结合起来。
+描述可以将 [query syntax](#query-syntax) 表达的条件（例如状态、成本、延迟或回合数）与取决于消息含义的条件（例如用户是否感到沮丧或代理是否完成了任务）结合起来。
 
 > [!注意]
 >
-> AI 搜索位于 [beta](/langsmith/release-stages) 中，并且可在所有 [LangSmith Cloud](/langsmith/cloud) SaaS 实例上使用。一旦组织管理员启用它，它就可以在 **线程**、**跟踪** 和 **运行** 选项中运行。请参阅[Enable AI search](#enable-ai-search)。
+> AI 搜索位于 [beta](/langsmith/release-stages) 中，并且可在所有 [LangSmith Cloud](/langsmith/cloud) SaaS 实例上使用。一旦组织管理员启用它，它就可以在**线程**、**跟踪**和**运行**选项中工作。请参阅[Enable AI search](#enable-ai-search)。
 
 使用 AI 进行搜索：
 
@@ -366,13 +366,13 @@ total_cost:>0.5
 
    如果已应用过滤器，LangSmith 将在字段中填充过滤器的描述，以便您可以对其进行优化。
 2. 描述您正在寻找什么。虽然该字段为空，但其下方的提示提供了示例。选择示例即可填充字段而无需搜索，因此您可以先对其进行编辑。
-3. 按`Enter`，或点击**搜索**按钮。
+3. 按`Enter`，或单击**搜索**按钮。
 
 当您搜索时，LangSmith 会解释描述并应用结果：* **过滤器**：结构化条件成为匹配[scopes](#choose-what-a-filter-matches)中的过滤器。关于对话含义的条件，例如`the user got confused`，成为与每个[trajectory](#what-ai-search-matches)匹配的AI条件。
 * **表选择**：LangSmith 切换到符合描述的 **线程**、**跟踪** 或 **运行** 选择。
 * **时间范围**：描述中的时间段，如`in the last 2 days`，更新时间范围控制。
 
-在搜索栏下方，**显示结果：**列出了 LangSmith 在每个范围中应用的内容，因此您可以检查它如何读取描述。如果描述不明确，LangSmith 会显示 **您是说吗？** 并提供可供选择的选项，而不是进行搜索。
+在搜索栏下方，**显示结果：**列出了 LangSmith 在每个范围中应用的内容，因此您可以检查它如何读取描述。如果描述不明确，LangSmith 会显示 **您是说吗？** 并提供可供选择而不是搜索的选项。
 
 输入新的描述不会清除表格，因此当前结果保持可见，直到您再次搜索。要编写新描述，请单击 **清除 AI 搜索**。
 
@@ -437,7 +437,7 @@ SDK 流式查询方法接受运行、跟踪和线程的`ai_search`。 LangSmith 
 
 `query_v2_items` / `queryV2Items` 和 `query_items` / `queryItems` 方法遵循分页游标并返回组装的运行、跟踪或线程。较低级别的 `query_v2` / `queryV2` 和 `query` 方法返回服务器发送的包含 JSON 补丁的事件。
 
-AI搜索需要`Accept: text/event-stream`，这是流媒体方法自动设置的。将 `ai_search` 传递给非流式查询会返回 HTTP `406`。将查询路由到旧版 v1 后端的部署返回 HTTP `501`。
+AI搜索需要`Accept: text/event-stream`，这是流媒体方法自动设置的。将 `ai_search` 传递给非流式查询将返回 HTTP `406`。将查询路由到旧版 v1 后端的部署返回 HTTP `501`。
 
 终端使用请参见[Search with AI using the CLI](/langsmith/langsmith-cli#search-with-ai)。
 
@@ -455,7 +455,7 @@ AI搜索需要`Accept: text/event-stream`，这是流媒体方法自动设置的
 
 ### AI 搜索匹配什么
 
-搜索的 AI 条件在 [trajectory](/langsmith/observability-concepts#trajectories) 上运行：LangSmith 根据跟踪构建的人类、AI 和工具消息的有序列表。它将描述的对话部分与每个轨迹进行匹配，然后返回关联轨迹匹配的线程、跟踪或运行。LangSmith 从 LLM 运行构建轨迹消息，因此超过运行的 AI 条件仅返回 LLM 运行。针对另一种运行类型（例如具有 **单次运行** 范围的 `run_type:tool`）的运行本身的过滤器不会返回任何结果。 **任何运行** 过滤器仍然有效，因为它与跟踪中的其他运行相匹配。
+搜索的 AI 条件在 [trajectory](/langsmith/observability-concepts#trajectories) 上运行：LangSmith 根据跟踪构建的人类、AI 和工具消息的有序列表。它将描述的对话部分与每个轨迹进行匹配，然后返回关联轨迹匹配的线程、跟踪或运行。LangSmith 从 LLM 运行构建轨迹消息，因此超过运行的 AI 条件仅返回 LLM 运行。针对另一种运行类型（例如具有**单次运行**范围的 `run_type:tool`）的运行本身的过滤器不会返回任何结果。 **任何运行** 过滤器仍然有效，因为它与跟踪中的其他运行相匹配。
 
 AI 条件仅读取轨迹。轨迹不包含的条件，例如运行状态、成本、延迟或转弯计数，将变为 [structured filters](#edit-the-applied-filters)。检查 **显示结果：** 以确认条件已应用为过滤器；如果不是，则[write it as a query](#build-a-query)，例如`status:error`或`name:docs_agent`。
 
@@ -492,16 +492,16 @@ AI 条件读取主要代理的对话。它不读取子代理、中间件或压�
 
 这些限制仅管理搜索索引。运行数据被完整存储，因此索引遗漏的值在跟踪本身中仍然可见。
 
-元数据和关键路径单独索引。键路径过滤不受全文令牌限制的约束，并且 LangSmith 目前未发布单独的限制。诸如 `input.<key>` 或 `metadata.<key>` 之类的过滤器会在特定路径中查找值，因此它仍然可以匹配全文索引省略的值。请参阅[Match a JSON key](#match-a-json-key)。
+元数据和关键路径单独索引。键路径过滤不受全文令牌限制的约束，并且 LangSmith 目前未发布单独的限制。诸如 `input.<key>` 或 `metadata.<key>` 之类的过滤器会在特定路径中查找值，因此它仍然可以匹配全文索引省略的值。参见[Match a JSON key](#match-a-json-key)。
 
 ## 查询故障排除**搜索栏将查询标记为无效。** 搜索栏会在您键入时进行验证，并内联命名问题，包括未知的字段名称、不平衡的引号或括号以及用空格与其冒号分隔的运算符。修正它指向的子句。
 
 **查询有效，但没有匹配任何内容。** 按顺序完成这些操作：
 
 1. **检查时间范围。** 它与查询一起应用，因此如果匹配运行落在窗口之外，正确的过滤器仍然不会返回任何内容。
-2. **检查范围。** 针对错误的层次结构级别测试的子句是最常见的原因。在 **Root run** 范围内过滤 `run_type:llm` 上的跟踪仅匹配其条目运行是 LLM 调用的跟踪，这很少是您想要的。将该行切换到 **任意运行**。
+2. **检查范围。** 针对错误的层次结构级别进行测试的子句是最常见的原因。在 **Root run** 范围内过滤 `run_type:llm` 上的跟踪仅匹配其条目运行是 LLM 调用的跟踪，这很少是您想要的。将该行切换到 **任意运行**。
 3. **检查“未应用”标志。** 当前表选择不支持的范围内的行将被保留，但不会应用。
-4. **检查该值是否已编入索引。** 全文搜索会跳过 URL、停用词、纯数字标记以及非常短或非常长的标记。相反，过滤[JSON key](#match-a-json-key)，不受这些限制。
+4. **检查该值是否已编入索引。** 全文搜索会跳过 URL、停用词、纯数字标记以及非常短或非常长的标记。而是使用 [JSON key](#match-a-json-key) 进行过滤，它不受这些限制的约束。
 
 ## 另请参阅
 

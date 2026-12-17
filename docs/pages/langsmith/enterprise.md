@@ -14,11 +14,11 @@ Choose how to host LangSmith to match your infrastructure and data residency req
 
 > [card] [Cloud](/langsmith/cloud)
 >
-> Host LangSmith in LangSmith's managed cloud with US or EU data residency.
+> Use fully managed LangSmith in the US, EU, or APAC.
 
-> [card] [Hybrid](/langsmith/hybrid)
+> [card] [BYOC](/langsmith/byoc)
 >
-> Run the control plane in LangSmith's cloud and your data plane in your own VPC for full data isolation.
+> Run the LangSmith data plane in your own cloud environment, while LangChain operates the infrastructure.
 
 > [card] [Self-hosted](/langsmith/self-hosted)
 >
@@ -66,11 +66,11 @@ Control who can access what within your organization.
 
 ## Data privacy and PII
 
-Control how sensitive data is stored and accessed.
+Review how LangSmith protects stored data and restrict access to sensitive data.
 
-> [card] [Data storage & privacy](/langsmith/data-storage-and-privacy)
+> [card] [Data protection](/langsmith/security-overview#data-protection)
 >
-> Understand what LangSmith stores, how encryption works, and how to opt out of telemetry and tracing.
+> Review encryption in transit and at rest, retention and deletion, and controls for sensitive data in traces.
 
 > [card] [PII controls with ABAC](/langsmith/abac)
 >
@@ -114,7 +114,7 @@ Review LangSmith's security posture and compliance certifications.
 
 > [card] [Scalability & resilience](/langsmith/scalability-and-resilience)
 >
-> Review SLA guarantees, disaster recovery strategies, and high availability configurations.
+> Learn how Agent Server and its queues scale and handle failures in Postgres and Redis.
 
 ***
 

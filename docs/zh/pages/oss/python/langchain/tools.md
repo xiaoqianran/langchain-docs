@@ -20,7 +20,7 @@
 
 ### 基本工具定义
 
-创建工具最简单的方法是使用 [⟦T37⟧](https://reference.langchain.com/python/langchain-core/tools/convert/tool) 装饰器。默认情况下，函数的文档字符串成为工具的描述，帮助模型理解何时使用它：
+创建工具最简单的方法是使用 [⟦T38⟧](https://reference.langchain.com/python/langchain-core/tools/convert/tool) 装饰器。默认情况下，函数的文档字符串成为工具的描述，帮助模型理解何时使用它：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool
@@ -42,7 +42,7 @@ def search_database(query: str, limit: int = 10) -> str:
 
 > [!警告]
 >
-> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。一些模型提供者对包含空格或特殊字符的名称有问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
+> 优选使用 `snake_case` 作为工具名称（例如，`web_search` 而不是 `Web Search`）。某些模型提供者对包含空格或特殊字符的名称存在问题或拒绝包含错误的名称。坚持使用字母数字字符、下划线和连字符有助于提高提供商之间的兼容性。
 
 ### 包装现有应用程序
 
@@ -161,7 +161,7 @@ def get_weather(location: str, units: str = "celsius", include_forecast: bool = 
 | `config` |保留用于将 `RunnableConfig` 传递给内部工具 |
 | `runtime` |为`ToolRuntime`参数保留（访问状态、上下文、存储）|
 
-要访问运行时信息，请使用 [⟦T45⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime) 参数，而不是命名您自己的参数 `config` 或 `runtime`。
+要访问运行时信息，请使用 [⟦T46⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime) 参数，而不是命名您自己的参数 `config` 或 `runtime`。
 
 如果您使用 `InjectedState`、`InjectedStore`、`get_runtime()` 或 `InjectedToolCallId`，请参阅 [Migrate from older injection patterns](#migrate-from-older-injection-patterns)。
 
@@ -169,15 +169,15 @@ def get_weather(location: str, units: str = "celsius", include_forecast: bool = 
 
 当工具可以访问运行时信息（例如对话历史记录、用户数据和持久内存）时，它们是最强大的。本节介绍如何从您的工具中访问和更新此信息。
 
-工具可以通过[⟦T52⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime)参数访问运行时信息，该参数提供：|组件|描述 |使用案例 |
+工具可以通过[⟦T53⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime)参数访问运行时信息，该参数提供：|组件|描述 |使用案例 |
 | - | - | - |
 | **状态** |短期记忆 - 当前对话中存在的可变数据（消息、计数器、自定义字段）|访问对话历史记录、跟踪工具调用计数 |
 | **背景** |调用时传递的不可变配置（用户 ID、会话信息）|根据用户身份个性化响应 |
-| **商店** |长期记忆 - 在对话中保存的持久数据 |保存用户偏好，维护知识库|
+| **商店** |长期记忆 - 在对话中保存的持久数据 |保存用户偏好，维护知识库 |
 | **流作家** |在工具执行期间发出实时更新 |显示长时间运行的操作的进度 |
 | **执行信息** |当前执行的标识和重试信息（线程 ID、运行 ID、尝试次数）|访问线程/运行 ID，根据重试状态调整行为 |
 | **服务器信息** |在 LangSmith 代理服务器上运行时的服务器特定元数据（助理 ID、图形 ID、经过身份验证的用户）|访问助手 ID、图形 ID 或经过身份验证的用户信息 |
-| **配置** | [⟦T53⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 执行 |访问回调、标签和元数据 |
+| **配置** | [⟦T54⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 执行 |访问回调、标签和元数据 |
 | **工具调用 ID** |当前工具调用的唯一标识符 |将日志和模型调用的工具调用关联起来```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
     %% Runtime Context
@@ -233,7 +233,7 @@ graph LR
 
 #### 访问状态
 
-将 `runtime: ToolRuntime` 添加到您的工具签名中以访问状态。调用时，[⟦T55⟧](https://reference.langchain.com/python/langgraph/agents/#langgraph.prebuilt.tool_node.ToolNode)自动注入值；该参数不包含在发送到模型的工具架构中。使用`runtime.state`读取当前对话状态：
+将 `runtime: ToolRuntime` 添加到您的工具签名中以访问状态。调用时，[⟦T56⟧](https://reference.langchain.com/python/langgraph/agents/#langgraph.prebuilt.tool_node.ToolNode)自动注入值；该参数不包含在发送到模型的工具架构中。使用`runtime.state`读取当前对话状态：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool, ToolRuntime
@@ -268,7 +268,7 @@ def get_user_preference(
 
 #### 更新状态
 
-使用[⟦T59⟧](https://reference.langchain.com/python/langgraph/types/Command)更新代理的状态。这对于需要更新自定义状态字段的工具非常有用。
+使用[⟦T60⟧](https://reference.langchain.com/python/langgraph/types/Command)更新代理的状态。这对于需要更新自定义状态字段的工具非常有用。
 在更新中包含 `ToolMessage`，以便模型可以看到工具调用的结果：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -298,7 +298,7 @@ def set_user_name(new_name: str, runtime: ToolRuntime[None, CustomState]) -> Com
     )
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/26387724-2be8-4c5a-94e1-d7e292c68648/r)
+> [卡][View example trace](https://smith.langchain.com/public/0f8bd246-67e2-4f45-8186-2bfa5879c514/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -388,19 +388,19 @@ result = agent.invoke(
 print(result["messages"][-1].content_blocks)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/0acb5865-ba79-4434-8623-57927638d445/r)
+> [卡][View example trace](https://smith.langchain.com/public/9d13add1-c4af-48ad-be27-7d88f70758a4/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 ### 长期记忆（存储）
 
-[⟦T69⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 提供可在对话中保存的持久存储。与状态（短期记忆）不同，保存到存储中的数据在未来的会话中仍然可用。
+[⟦T70⟧](https://reference.langchain.com/python/langchain-core/stores/BaseStore) 提供可在对话中保存的持久存储。与状态（短期记忆）不同，保存到存储中的数据在未来的会话中仍然可用。
 
 通过`runtime.store`进入商店。存储使用名称空间/键模式来组织数据：
 
 > [!提示]
 >
-> 对于生产部署，请使用持久存储实现，例如 [⟦T71⟧](https://reference.langchain.com/python/langgraph/store/#langgraph.store.postgres.PostgresStore)、`MongoDBStore` 或 `RedisStore`，而不是 `InMemoryStore`。有关设置详细信息，请参阅[memory documentation](/oss/python/langgraph/add-memory)。
+> 对于生产部署，请使用持久存储实现，例如 [⟦T72⟧](https://reference.langchain.com/python/langgraph/store/#langgraph.store.postgres.PostgresStore)、`MongoDBStore` 或 `RedisStore`，而不是 `InMemoryStore`。有关设置详细信息，请参阅[memory documentation](/oss/python/langgraph/add-memory)。
 
 ```python expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.store.memory import InMemoryStore
@@ -519,7 +519,7 @@ def get_assistant_scoped_data(runtime: ToolRuntime) -> str:
 
 通过 `runtime.config` 访问当前工具执行的回调、标签和元数据。
 
-对于线程 ID 和运行 ID，请改用 [⟦T86⟧](#execution-info)。
+对于线程 ID 和运行 ID，请改用 [⟦T87⟧](#execution-info)。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool, ToolRuntime
@@ -540,7 +540,7 @@ agent.invoke(
 )
 ```> [accordion] 从旧的注入模式迁移
 >
-> 较旧的示例使用 `InjectedState`、`InjectedStore`、`get_runtime()` 或 `InjectedToolCallId`。使用 [⟦T93⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime) 来代替状态、上下文、存储和执行元数据的显式接口。
+> 较旧的示例使用 `InjectedState`、`InjectedStore`、`get_runtime()` 或 `InjectedToolCallId`。使用 [⟦T94⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime) 来代替状态、上下文、存储和执行元数据的显式接口。
 >
 > #### 之前的模式
 >
@@ -570,9 +570,9 @@ agent.invoke(
 
 ## 工具执行
 
-在LangChain中，工具由代理使用（例如通过[⟦T95⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)），工具错误处理通过[middleware](/oss/python/langchain/middleware)配置。
+在LangChain中，工具由代理使用（例如通过[⟦T96⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)），工具错误处理通过[middleware](/oss/python/langchain/middleware)配置。
 
-对于LangGraph工作流程，工具执行由[⟦T96⟧](https://reference.langchain.com/python/langgraph/agents/#langgraph.prebuilt.tool_node.ToolNode)处理。请参阅[ToolNode](/oss/python/langgraph/workflows-agents#toolnode)了解图形 API 的使用，包括工具如何访问当前图形状态和运行范围的上下文。
+对于LangGraph工作流程，工具执行由[⟦T97⟧](https://reference.langchain.com/python/langgraph/agents/#langgraph.prebuilt.tool_node.ToolNode)处理。请参阅[ToolNode](/oss/python/langgraph/workflows-agents#toolnode)了解图形 API 的使用，包括工具如何访问当前图形状态和运行范围的上下文。
 
 ### 工具返回值
 
@@ -596,7 +596,7 @@ def get_weather(city: str) -> str:
     return f"It is currently sunny in {city}."
 ```
 
-> [卡片][View example trace](https://smith.langchain.com/public/05c87d5d-fe68-4f4e-8c29-05c4fc0966d4/r)
+> [卡片][View example trace](https://smith.langchain.com/public/f9f29a68-9d9f-4daf-8370-a2388a64b77f/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -624,7 +624,7 @@ def get_weather_data(city: str) -> dict:
     }
 ```
 
-> [卡片][View example trace](https://smith.langchain.com/public/2bc4b3d2-af5c-428d-bbbd-58be361d7fee/r)
+> [卡片][View example trace](https://smith.langchain.com/public/36ded0d3-cb5a-41cc-97a8-686e110e73ab/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -663,11 +663,11 @@ def capture_screenshot() -> list[dict]:
 
 #### 返回命令
 
-当工具需要更新图形状态（例如，设置用户首选项或应用程序状态）时，返回[⟦T105⟧](https://reference.langchain.com/python/langgraph/types/Command)。
+当工具需要更新图形状态（例如，设置用户首选项或应用程序状态）时，返回[⟦T106⟧](https://reference.langchain.com/python/langgraph/types/Command)。
 当 `Command` 定位当前图形时，请在更新中包含 `ToolMessage`，其工具调用 ID 与当前工具调用匹配。
 消息历史记录中的每个工具调用都必须有对应的`ToolMessage`。
 
-使用 `runtime.tool_call_id` 作为 `tool_call_id` 参数。 `ToolNode`强制执行此要求：如果更新没有与工具调用匹配的`ToolMessage`，则会引发`ValueError`。
+使用 `runtime.tool_call_id` 作为 `tool_call_id` 参数。 `ToolNode` 强制执行此要求：如果更新没有 `ToolMessage` 与工具调用匹配，则会引发 `ValueError`。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import ToolMessage
@@ -732,7 +732,7 @@ result = agent.invoke({
 
 行为：
 
-* 该工具正常执行，其输出包含在 `ToolMessage` 中。
+* 该工具正常执行，其输出包装在 `ToolMessage` 中。
 * 代理停止循环并返回工具的输出作为最终响应，绕过任何其他模型调用。
 * **多个并行工具调用：** 当模型一步调用多个工具时，所有工具都会首先执行。所有工具完成后，仅当该批次中的**每个**工具都有 `return_direct=True` 时，代理才会路由到 `END`。最终响应包括该步骤中调用的每个工具的 `ToolMessage` 输出。
 
@@ -750,7 +750,7 @@ result = agent.invoke({
 
 #### 使用 return_direct 返回命令
 
-具有 `return_direct=True` 的工具还可以返回 [⟦T126⟧](https://reference.langchain.com/python/langgraph/types/Command) 以在代理退出之前更新图形状态。与普通返回值不同，`Command` 不会自动转换为 `ToolMessage`。当 `Command` 以当前图形为目标时（`graph` 未设置或为 `None`），请在 `Command.update` 中包含与工具调用的 `tool_call_id` 匹配的 `ToolMessage`。省略它会导致`ToolNode`引发`ValueError`，因为每个`AIMessage`工具调用都必须在消息历史记录中具有相应的`ToolMessage`。
+具有 `return_direct=True` 的工具还可以返回 [⟦T127⟧](https://reference.langchain.com/python/langgraph/types/Command) 以在代理退出之前更新图形状态。与普通返回值不同，`Command`不会自动转换为`ToolMessage`。当 `Command` 以当前图形为目标时（`graph` 未设置或为 `None`），请在 `Command.update` 中包含与工具调用的 `tool_call_id` 匹配的 `ToolMessage`。省略它会导致`ToolNode`引发`ValueError`，因为每个`AIMessage`工具调用都必须在消息历史记录中具有相应的`ToolMessage`。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import ToolMessage
@@ -776,7 +776,7 @@ def fetch_and_store_order(order_id: str, runtime: ToolRuntime) -> Command:
     )
 ```
 
-要写入父图，请设置 `graph=Command.PARENT`。在这种情况下，`ToolMessage` 要求被取消，因为执行完全离开当前图。### 错误处理
+要写入父图，请设置 `graph=Command.PARENT`。在这种情况下，`ToolMessage`要求被解除，因为执行完全离开当前图。### 错误处理
 
 使用 LangChain 代理 [middleware](/oss/python/langchain/middleware) 处理工具错误，以重试失败的工具调用或返回自定义错误消息：
 
@@ -997,9 +997,49 @@ agent = create_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from collections.abc import Callable
+
+from langchain.agents import create_agent
+from langchain.agents.middleware import wrap_tool_call
+from langchain.messages import ToolMessage
+from langchain.tools.tool_node import ToolCallRequest
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@wrap_tool_call
+def handle_tool_errors(
+    request: ToolCallRequest,
+    handler: Callable[[ToolCallRequest], ToolMessage],
+) -> ToolMessage:
+    """Convert tool exceptions into ToolMessages the model can handle."""
+    try:
+        return handler(request)
+    except Exception as e:
+        return ToolMessage(
+            content=f"Tool error: Please check your input and try again. ({e})",
+            tool_call_id=request.tool_call["id"],
+        )
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    middleware=[handle_tool_errors],
+)
+```
+
 ### 状态注入
 
-工具通过[⟦T141⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime)访问图状态。请参阅 [Access context](#access-context) 了解状态、上下文、存储和流 API。
+工具通过[⟦T142⟧](https://reference.langchain.com/python/langchain/tools/#langchain.tools.ToolRuntime)访问图状态。请参阅 [Access context](#access-context) 了解状态、上下文、存储和流 API。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool, ToolRuntime
@@ -1238,11 +1278,11 @@ def get_message_count(runtime: ToolRuntime) -> str:
 * **浏览器 API：** 地理定位、IndexedDB、剪贴板、Canvas 2D、文件选择器、电池 API 等。
 * **隐私和局部性：** 数据保留在设备上（例如，IndexedDB 中的本地“内存”）。
 * **延迟：** 纯本地操作无需额外的服务器往返。
-* **结构化、安全的效果：** 更喜欢许多小型的类型化工具（例如每个画布基元一个工具），而不是向 `eval` 发送任意代码。
+* **结构化、安全的效果：** 更喜欢许多小型的类型化工具（例如每个画布图元一个工具），而不是向 `eval` 发送任意代码。
 
 ### 该模式如何运作
 
-在这两个运行时中，模型都会看到它可以调用的普通工具，但实际执行发生在服务器进程之外。1. **定义**一个带有 `tool(name=..., description=..., args_schema=...)` 和 `langchain.tools` 的无头工具。无头工具仅具有模式，没有进程内实现。
+在这两个运行时中，模型都会看到它可以调用的普通工具，但实际执行发生在服务器进程之外。1. **定义**带有`tool(name=..., description=..., args_schema=...)`和`langchain.tools`的无头工具。无头工具仅具有模式，没有进程内实现。
 2. **使用`create_agent`或您的LangGraph图注册**该工具，以便模型可以正常调用它。
 3. 调用该工具时**处理**中断负载。该图不是在本地运行，而是以形状类似 `{"type": "tool", "tool_call": {"id", "name", "args"}}` 的有效负载暂停。
 4. **在您的应用程序、其他服务或人工步骤执行操作后恢复**图表。对于基于浏览器的流程，您可以在前端镜像架构并在那里附加 `.implement(...)`。
@@ -1267,7 +1307,7 @@ LangChain 提供了大量预构建工具和工具包，用于执行 Web 搜索�
 
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io) 是一种开放协议，它标准化了应用程序如何向语言模型公开工具。您无需手动编写工具，而是连接到 MCP 服务器并将其广告的工具改编为LangChain 工具，准备好像任何其他工具一样传递给代理。
 
-[⟦T165⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 发现服务器的工具并将其转换为LangChain 工具。打开适配器，调用`list_tools()`，并将结果交给[⟦T167⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
+[⟦T166⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) 发现服务器的工具并将其转换为LangChain 工具。打开适配器，调用`list_tools()`，并将结果交给[⟦T168⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -1292,4 +1332,4 @@ async with MCPAdapter("https://example.com/mcp") as adapter:
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/tools.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/tools.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

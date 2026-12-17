@@ -4,7 +4,7 @@
 
 # 评分标准
 
-法学硕士作为法官对代理人进行评分，迭代一个标题直到完成
+法学硕士作为法官对代理人进行评分，不断迭代直至完成
 
 > [!注意]
 >
@@ -156,16 +156,41 @@ agent = create_deep_agent(
 )
 ```
 
-|论证|必填 |默认|描述 |
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import RubricMiddleware, create_deep_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[
+        RubricMiddleware(
+            model="anthropic:claude-haiku-4-5",
+            max_iterations=3,
+        ),
+    ],
+    checkpointer=InMemorySaver(),
+)
+```
+
+|论证|必填 |默认 |描述 |
 | - | - | - | - |
 | `model` |是的 | `None` | LLM 作为评委评分员子代理使用的聊天模型。接受 `"provider:model-id"` 字符串或 `BaseChatModel` 实例。通常是比深度代理的工作模型更小或更便宜的模型。 |
 | `system_prompt` |没有 |内置评分器提示|自定义分级说明。退回到默认系统提示，向评分者传授判决格式以及可以使用的工具。 |
-| `tools` |没有 | `None` |评分者在做出结论之前可以调用工具来收集证据（运行测试、计数标记、读取文件）。如果没有，评分者仅根据成绩单进行推理。 || `max_iterations` |没有 | `3` |每个评分标准尝试的最大评分者迭代次数；必须是正整数。当达到上限但没有 `satisfied` 判决时，代理将以状态 `max_iterations_reached` 终止。 |
+| `tools` |没有 | `None` |评分者在做出结论之前可以调用工具来收集证据（运行测试、计数标记、读取文件）。如果没有，评分者仅根据成绩单进行推理。 || `max_iterations` |没有 | `3` |每个评分标准尝试的最大评分者迭代次数；必须是正整数。当达到上限而没有 `satisfied` 判决时，代理将以状态 `max_iterations_reached` 终止。 |
 | `on_evaluation` |没有 | `None` |每次评分迭代后，无论您使用 `invoke()` 还是 `stream()`，都会调用每个 `RubricEvaluation` 的可选回调。对于日志记录、自定义指标、评估数据集或 UI 更新很有用。 |
 
 ## 在调用时传递标题
 
-在调用状态上传递 `rubric` 字符串以启动自评估循环。使用 `invoke()` 进行单个阻塞调用，或使用 [⟦T62⟧ with ⟦T63⟧](/oss/python/langchain/streaming#custom-updates) 接收发生的评分事件：
+在调用状态上传递 `rubric` 字符串以启动自评估循环。使用 `invoke()` 进行单个阻塞调用，或使用 [⟦T66⟧ with ⟦T67⟧](/oss/python/langchain/streaming#custom-updates) 接收发生的评分事件：
 
 > [选项卡] 调用()
 >
@@ -482,17 +507,61 @@ agent.invoke(
 )
 ```
 
-中间件在每个 [grader pass](#grader-pass-events) 之后使用 `RubricEvaluation` 字典调用您的函数。 `RubricEvaluation`字典包含：|领域 |类型 |描述 |
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import RubricMiddleware, create_deep_agent
+from deepagents.middleware.rubric import RubricEvaluation
+from langchain.messages import HumanMessage
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def log_evaluation(ev: RubricEvaluation) -> None:
+    print(f"iteration {ev['iteration']}: {ev['result']} — {ev['explanation']}")
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[
+        RubricMiddleware(
+            model=gateway_model,
+            on_evaluation=log_evaluation,
+        ),
+    ],
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": "rubric-eval-session"}}
+agent.invoke(
+    {
+        "messages": [HumanMessage("Write a one-sentence summary of photosynthesis.")],
+        "rubric": (
+            "- The answer is one sentence\n"
+            "- The answer mentions light and chlorophyll"
+        ),
+    },
+    config=config,
+)
+```
+
+中间件在每个 [grader pass](#grader-pass-events) 之后使用 `RubricEvaluation` 字典调用您的函数。 `RubricEvaluation`字典包含：|领域|类型 |描述 |
 | - | - | - |
 | `grading_run_id` | `str` |一次评估尝试中的每个评估共享的标识符。当调用者提供不同的`rubric`，或者在最终判决后再次调用相同的`rubric`时，新的运行开始。 |
 | `iteration` | `int` |当前评分者在该运行中通过的从零开始的索引。 |
-| `result` | `str` |本次通过的评分者判定：`satisfied`、`needs_revision`、`failed` 或 `grader_error`。 |
+| `result` | `str` |此关卡的评分者判定：`satisfied`、`needs_revision`、`failed` 或 `grader_error`。 |
 | `explanation` | `str` |评分者的自由形式摘要。对于基础设施故障，这包括异常类型和消息。 |
 | `criteria` | `list` |按标准做出的判决。每个条目都是`{name, passed: true}` 或`{name, passed: false, gap}`，其中`gap` 是失败标准的可操作反馈。 |
 
 ### 分级师通行证事件|活动 |描述 |
 | - | - |
-| **成功评分** |每次传递触发一次，包括中间 `needs_revision` 判决和最终 `satisfied` 或 `failed` 判决。  当评分者返回`needs_revision`但已达到`max_iterations`时，回调仍会收到`result: "needs_revision"`（评分者的结论）。运行的终端状态是私有状态 `_rubric_status` 上的 `max_iterations_reached`，而不是在评估记录中。在 `invoke` 完成后检查 `_rubric_status`，或者与 `_rubric_iterations` 一起读取 `_rubric_evaluations` 中的最后一个条目，以在上限耗尽时进行分支。 |
+| **成功评分** |每次传递触发一次，包括中间 `needs_revision` 判决和最终 `satisfied` 或 `failed` 判决。  当评分者返回`needs_revision`但已达到`max_iterations`时，回调仍会收到`result: "needs_revision"`（评分者的结论）。运行的终端状态是私有状态 `_rubric_status` 上的 `max_iterations_reached`，而不是评估记录中。在 `invoke` 完成后检查 `_rubric_status`，或与 `_rubric_iterations` 一起读取 `_rubric_evaluations` 中的最后一个条目，以在上限耗尽时进行分支。 |
 | **评分者例外** |触发 `result: "grader_error"`、从异常派生的解释以及空的 `criteria` 列表。 |
 | **您的回调中出现错误** |异常情况会被记录并抑制。评分循环继续进行。不要使用 `on_evaluation` 来强制控制流（例如，引发以停止代理）。 |
 
@@ -820,6 +889,59 @@ rubric_middleware = RubricMiddleware(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import RubricMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def run_test_suite(code: str) -> dict:
+    """Run the find_duplicates test suite against Python source code."""
+    namespace: dict = {"__builtins__": __builtins__}
+    try:
+        exec(code, namespace)
+    except Exception as exc:
+        return {"ok": False, "failures": [f"Failed to execute code: {exc}"]}
+
+    find_duplicates = namespace.get("find_duplicates")
+    if find_duplicates is None:
+        return {"ok": False, "failures": ["Function find_duplicates is not defined"]}
+
+    tests = [
+        ("test_basic", [1, 2, 2, 3, 1], [2, 1]),
+        ("test_empty", [], []),
+        ("test_no_duplicates", [1, 2, 3], []),
+        ("test_unhashable", [[1], [1], 2], [[1]]),
+    ]
+    failures: list[str] = []
+    for name, args, expected in tests:
+        try:
+            actual = find_duplicates(args)
+            if actual != expected:
+                failures.append(f"{name}: expected {expected}, got {actual}")
+        except Exception as exc:
+            failures.append(f"{name}: {exc}")
+
+    return {"ok": not failures, "failures": failures}
+
+
+rubric_middleware = RubricMiddleware(
+    model=gateway_model,
+    system_prompt="You are a code reviewer grading generated code against a rubric.",
+    tools=[run_test_suite],
+    max_iterations=5,
+)
+```
+
 **2.将其传递给深度代理**
 
 代理的`system_prompt`告诉它如何做工作，而评分则告诉评分者如何判断工作。
@@ -920,6 +1042,30 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    system_prompt=(
+        "You are a careful Python engineer. Write correct, readable code. "
+        "Follow the user's instructions exactly."
+    ),
+    middleware=[rubric_middleware],
+    checkpointer=InMemorySaver(),
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     system_prompt=(
         "You are a careful Python engineer. Write correct, readable code. "
         "Follow the user's instructions exactly."

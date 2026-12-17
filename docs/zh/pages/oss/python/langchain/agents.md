@@ -18,7 +18,7 @@
 >
 > 线束的工作：为给定任务在正确的时间为模型提供正确的上下文。
 
-[⟦T112⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 是一款高度可配置的安全带。最简单的是，您可以使用以下命令创建一个：
+[⟦T127⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 是一款高度可配置的安全带。最简单的是，您可以使用以下命令创建一个：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -60,6 +60,21 @@ agent = create_agent(model="baseten:zai-org/GLM-5.2", tools=tools)
 from langchain.agents import create_agent
 
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(model=gateway_model, tools=tools)
 ```
 
 在此基础上，您可以直接使用 `model=`、`tools=` 和 `system_prompt=` 参数配置基础知识。如需更高级的功能，请使用 [middleware](#configure-the-harness) 延长线束。
@@ -114,6 +129,21 @@ agent = create_agent(model="baseten:zai-org/GLM-5.2", tools=tools)
 from langchain.agents import create_agent
 
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(model=gateway_model, tools=tools)
 ```
 
 ### 工具
@@ -218,6 +248,29 @@ def search(query: str) -> str:
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=[search])
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def search(query: str) -> str:
+    """Search for information."""
+    return f"Results for: {query}"
+
+
+agent = create_agent(model=gateway_model, tools=[search])
+```
+
 ###系统提示
 
 塑造代理处理任务的方式。系统提示参数接受字符串或`SystemMessage`。对于运行时的动态提示，请使用[middleware](/oss/python/langchain/middleware)。
@@ -278,9 +331,27 @@ agent = create_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(
+    model=gateway_model,
+    tools=tools,
+    system_prompt="You are a helpful assistant. Be concise and accurate.",
+)
+```
+
 ### 结构化输出
 
-使用`response_format=`从代理返回经过验证的模式。有关策略和示例，请参阅[Structured output](/oss/python/langchain/structured-output)。
+使用 `response_format=` 从代理返回经过验证的架构。有关策略和示例，请参阅[Structured output](/oss/python/langchain/structured-output)。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from pydantic import BaseModel
@@ -387,11 +458,35 @@ result = agent.invoke({"messages": [{"role": "user", "content": "Summarize AI tr
 result["structured_response"]  # Answer(summary=..., confidence=...)
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+class Answer(BaseModel):
+    summary: str
+    confidence: float
+
+
+agent = create_agent(model=gateway_model, tools=tools, response_format=Answer)
+result = agent.invoke({"messages": [{"role": "user", "content": "Summarize AI trends"}]})
+result["structured_response"]  # Answer(summary=..., confidence=...)
+```
+
 ### 代理状态
 
-每个代理都通过 [⟦T121⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 管理其执行上下文，这是一个类型化字典，其中保存当前对话历史记录以及您的工具和中间件所需的任何自定义字段。
+每个代理都通过 [⟦T136⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 管理其执行上下文，这是一个类型化字典，其中保存当前对话历史记录以及您的工具和中间件所需的任何自定义字段。
 
-内置字段是：|领域 |类型 |描述 |
+内置字段是：|领域|类型 |描述 |
 | - | - | - |
 | `messages` | `list[BaseMessage]` |当前线程的完整对话历史记录。仅追加：添加新消息，永不替换。 |
 
@@ -511,15 +606,40 @@ agent = create_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import AgentState, create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+class MyState(AgentState):
+    user_id: str
+    call_count: int
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    state_schema=MyState,  # [!code highlight]
+)
+```
+
 有关完整的详细信息、示例和中间件级状态模式，请参阅[Short-term memory](/oss/python/langchain/short-term-memory#customizing-agent-memory)和[Custom middleware](/oss/python/langchain/middleware/custom#state-updates)。
 
 ## 调用
 
 > [!提示]
 >
-> 跟踪此循环的每个步骤，调试工具调用，并使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-agents) 评估代理输出。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
+> 跟踪此循环的每个步骤，调试工具调用，并使用 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-agents) 评估代理输出。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
 
-您可以使用消息调用代理。在幕后将更新传递给代理的[⟦T131⟧](/oss/python/langgraph/graph-api#state)。所有代理在其所在州都包含[sequence of messages](/oss/python/langgraph/graph-api-state#messagesstate)；要调用代理，请传递一条新消息以及 `thread_id`，以便代理可以保留并恢复对话历史记录：
+您可以使用消息调用代理。在幕后将更新传递给代理的[⟦T146⟧](/oss/python/langgraph/graph-api#state)。所有代理在其所在州都包含[sequence of messages](/oss/python/langgraph/graph-api-state#messagesstate)；要调用代理，请传递一条新消息以及 `thread_id`，以便代理可以保留并恢复对话历史记录：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -694,7 +814,41 @@ result = agent.invoke(
     {"messages": [{"role": "user", "content": "What about tomorrow?"}]},
     config=config,
 )
-```> [卡][View example trace](https://smith.langchain.com/public/772193b7-44db-4560-844d-a6c4ce54b034/r)
+``````python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": str(uuid7())}}
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]},
+    config=config,
+)
+
+# A follow-up turn on the same conversation: reuse the same thread_id to keep history
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What about tomorrow?"}]},
+    config=config,
+)
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/16e3e496-8e7c-4c9d-a82f-b8e403576206/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -893,7 +1047,43 @@ result = agent.invoke(
 )
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/319f5abe-c9ae-4ae8-8025-8ababe86d8a1/r)
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from dataclasses import dataclass
+
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@dataclass
+class Context:
+    user_id: str
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    context_schema=Context,
+    checkpointer=InMemorySaver(),
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]},
+    config={"configurable": {"thread_id": str(uuid7())}},
+    context=Context(user_id="user-123"),
+)
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/c5b27b4b-cb13-49b8-b248-9b6e5eaeaab4/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -923,7 +1113,7 @@ for chunk in agent.stream(
         print(f"Calling tools: {[tc['name'] for tc in latest_message.tool_calls]}")
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/ccaf67d7-3b9c-4086-81a8-1e14c418d8b3/r)
+> [卡][View example trace](https://smith.langchain.com/public/71e18478-8e05-40d7-ad11-3c66170a8ca4/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [!提示]
 >
@@ -939,33 +1129,33 @@ for chunk in agent.stream(
 
 当代理承担复杂的工作时，他们需要几个关键领域的支持。中间件生态系统提供：
 
-> [卡][Execution environment](#execution-environment)
+> [卡片][Execution environment](#execution-environment)
 >
 > 工具、文件系统、沙箱和代码执行
 
-> [卡][Context management](#context-management)
+> [卡片][Context management](#context-management)
 >
 > 总结、记忆、技巧、提示缓存
 
-> [卡][Planning and delegation](#planning-and-delegation)
+> [卡片][Planning and delegation](#planning-and-delegation)
 >
 > 用于并行、独立工作的待办事项列表和子代理
 
-> [卡][Fault tolerance](#fault-tolerance)
+> [卡片][Fault tolerance](#fault-tolerance)
 >
 > 重试、回退和调用限制
 
-> [卡][Guardrails](#guardrails)
+> [卡片][Guardrails](#guardrails)
 >
 > PII 检测和内容控制
 
-> [卡][Steering](#steering)
+> [卡片][Steering](#steering)
 >
 > 在采取高影响力行动之前进行人机交互批准
 
 > [!提示]
 >
-> `create_deep_agent` 为长时间运行的编码和研究任务预先组装此堆栈（默认情况下包括文件系统、摘要、子代理和提示缓存）。请参阅[Deep Agents](/oss/python/deepagents/harness)了解完整的预制线束。### 执行环境
+> `create_deep_agent` 为长时间运行的编码和研究任务预先组装此堆栈（默认情况下包括文件系统、摘要、子代理和提示缓存）。有关完整的预制线束，请参阅[Deep Agents](/oss/python/deepagents/harness)。### 执行环境
 
 当代理可以采取行动而不仅仅是生成文本时，它们特别有用。执行环境为代理提供了一个工作空间：它可以调用的工具、用于跨轮读写文件的文件系统以及用于运行脚本或 shell 命令的代码执行。
 
@@ -1053,7 +1243,28 @@ agent = create_agent(
 )
 ```
 
-参见[⟦T144⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)、[Sandboxes](/oss/python/deepagents/sandboxes)、[Interpreters](/oss/python/deepagents/interpreters)。
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from deepagents.backends import StateBackend
+from deepagents.middleware import FilesystemMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[FilesystemMiddleware(backend=StateBackend())],
+)
+```
+
+请参阅[⟦T159⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)、[Sandboxes](/oss/python/deepagents/sandboxes)、[Interpreters](/oss/python/deepagents/interpreters)。
 
 > [!注意]
 >
@@ -1204,7 +1415,35 @@ agent = create_agent(
 )
 ```
 
-请参阅[⟦T146⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)、[⟦T147⟧](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware)、[Skills](/oss/python/langchain/multi-agent/skills)、[Context engineering](/oss/python/deepagents/context-engineering)。
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents.backends import StateBackend
+from deepagents.middleware import FilesystemMiddleware, MemoryMiddleware, SkillsMiddleware, SummarizationMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+backend = StateBackend()
+model = gateway_model
+
+agent = create_agent(
+    model=model,
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        SummarizationMiddleware(model=model, backend=backend),
+        MemoryMiddleware(backend=backend, sources=["./AGENTS.md"]),
+        SkillsMiddleware(backend=backend, sources=["./skills/"]),
+    ],
+)
+```
+
+请参阅[⟦T161⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)、[⟦T162⟧](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware)、[Skills](/oss/python/langchain/multi-agent/skills)、[Context engineering](/oss/python/deepagents/context-engineering)。
 
 > [!注意]
 >
@@ -1500,6 +1739,55 @@ agent = create_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents.backends import StateBackend
+from deepagents.middleware import FilesystemMiddleware
+from deepagents.middleware.subagents import SubAgentMiddleware
+from langchain.agents import create_agent
+from langchain.agents.middleware import TodoListMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+
+backend = StateBackend()
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        TodoListMiddleware(),
+        SubAgentMiddleware(
+            backend=backend,
+            subagents=[
+                {
+                    "name": "researcher",
+                    "description": "Searches and returns a structured summary.",
+                    "system_prompt": "Use the search tool to research the question and summarize key points.",
+                    "tools": [search],
+                    "model": "anthropic:claude-sonnet-4-6",
+                    "middleware": [],
+                }
+            ],
+        ),
+    ],
+)
+```
+
 参见[Subagents](/oss/python/langchain/multi-agent/subagents)。
 
 > [!注意]
@@ -1516,7 +1804,7 @@ agent = create_agent(
 
 ### 命名您的代理人
 
-可以选择使用代理的标识符。当将代理作为子图嵌入到[multi-agent](/oss/python/langchain/multi-agent)系统中时，这特别有用。
+可以选择使用代理的标识符。当将代理作为子图嵌入到 [multi-agent](/oss/python/langchain/multi-agent) 系统中时，这特别有用。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_agent(model="google_genai:gemini-4-hydrogen", tools=tools, name="research_assistant")
@@ -1544,6 +1832,20 @@ agent = create_agent(model="baseten:zai-org/GLM-5.2", tools=tools, name="researc
 
 ```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools, name="research_assistant")
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(model=gateway_model, tools=tools, name="research_assistant")
 ```
 
 ### 容错
@@ -1704,7 +2006,38 @@ agent = create_agent(
 )
 ```
 
-参见[⟦T150⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware)、[⟦T151⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware)、[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。如果没有其他限制，持续调用工具的代理只会在其递归限制处停止。 `create_agent` 将限制设置为 9,999 步。对于生产代理，请在调用配置中传递较低的 `recursion_limit`，或使用 [⟦T154⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_call_limit/ModelCallLimitMiddleware) 限制模型调用。
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.middleware import ModelRetryMiddleware, ToolRetryMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[
+        ModelRetryMiddleware(max_retries=3),
+        ToolRetryMiddleware(max_retries=2),
+    ],
+)
+```
+
+请参阅[⟦T165⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware)、[⟦T166⟧](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware)、[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。如果没有其他限制，持续调用工具的代理只会在其递归限制处停止。 `create_agent` 将限制设置为 9,999 步。对于生产代理，请在调用配置中传递较低的 `recursion_limit`，或使用 [⟦T169⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_call_limit/ModelCallLimitMiddleware) 限制模型调用。
 
 ### 护栏
 
@@ -1843,7 +2176,35 @@ agent = create_agent(
 )
 ```
 
-参见[⟦T155⟧](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware)、[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.middleware import PIIMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[PIIMiddleware("email")],
+)
+```
+
+参见[⟦T170⟧](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware)、[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。
 
 ### 转向
 
@@ -1982,7 +2343,35 @@ agent = create_agent(
 )
 ```
 
-参见[⟦T156⟧](https://reference.langchain.com/python/langchain/agents/middleware/human_in_the_loop/HumanInTheLoopMiddleware)、[Human-in-the-loop](/oss/python/langchain/human-in-the-loop)。
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[HumanInTheLoopMiddleware(interrupt_on={"write_file": True})],
+)
+```
+
+参见[⟦T171⟧](https://reference.langchain.com/python/langchain/agents/middleware/human_in_the_loop/HumanInTheLoopMiddleware)、[Human-in-the-loop](/oss/python/langchain/human-in-the-loop)。
 
 ### 中间件资源
 
@@ -1992,7 +2381,7 @@ agent = create_agent(
 
 > [卡][Prebuilt middleware](/oss/python/langchain/middleware/built-in)
 >
-> 带有配置示例的完整参考> [卡][Custom middleware](/oss/python/langchain/middleware/custom)
+> 带有配置示例的完整参考> [卡] [Custom middleware](/oss/python/langchain/middleware/custom)
 >
 > 编写您自己的业务逻辑、PII 清理等挂钩
 

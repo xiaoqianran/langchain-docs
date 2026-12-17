@@ -46,7 +46,7 @@ LangSmith 可以在任何符合要求的 Kubernetes 集群上运行。它已经�
 
   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   openssl rand -base64 32
-  ```* **Insights 和 Engine 聊天加密密钥**：Insights 和 Engine 聊天（以前称为 LangSmith Chat 和 Polly）在 Helm Chart 0.15.1 或更高版本中默认启用。每个在安装时都需要 Fernet 加密密钥。 Fernet 密钥是采用 URL 安全的 base64 编码的 32 个随机字节。为每个功能生成单独的密钥：
+  ```* **Insights 和 Engine 聊天加密密钥**：Insights 和 Engine 聊天（以前称为 LangSmith Chat 和 Polly）在 Helm 图表版本 0.15.1 或更高版本中默认启用。每个在安装时都需要 Fernet 加密密钥。 Fernet 密钥是采用 URL 安全的 base64 编码的 32 个随机字节。为每个功能生成单独的密钥：
 
   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   openssl rand -base64 32 | tr '+/' '-_'
@@ -76,7 +76,7 @@ LangSmith 可以在任何符合要求的 Kubernetes 集群上运行。它已经�
 
 2. 集群上可用的有效动态 PV 配置程序或 PV（仅当您在集群内运行数据存储时才需要）。
 
-   * 为了实现持久性，LangSmith 尝试为集群中运行的任何数据存储提供卷。
+   * 为了实现持久性，LangSmith 尝试为集群中运行的任何数据存储配置卷。
    * 如果您在集群中使用 PV，请在生产环境中设置备份。
    * **使用 SSD 支持的存储类别以获得更好的性能。 LangChain 建议 7000 IOPS 和 1000 MiB/s 吞吐量。**
    * 在 EKS 上，您可能需要安装和配置 `ebs-csi-driver` 进行动态配置。更多信息请参阅[EBS CSI Driver documentation](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html)。
@@ -337,12 +337,14 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
 
 4. 与您的基础设施管理员合作：
 
-   * 为您的 LangSmith 实例设置 DNS 以方便访问。
+   * 为您的 LangSmith 实例设置 DNS，以便更轻松地访问。
    * 配置 SSL 以确保提交到LangSmith 的跟踪数据在传输过程中加密。
    * 使用 [Single Sign-On](/langsmith/self-host-sso) 配置 LangSmith 以保护您的 LangSmith 实例。
    * 设置[blob storage](/langsmith/self-host-blob-storage)来存储大文件。
 
 5. 可选：添加沙箱、引擎、队列或代理服务器托管。仅遵循 [Configure additional self-hosted features](/langsmith/self-host-additional-features) 中您的用例所需的设置指南。
+
+6. 可选：使用集群内控制台[Mission Control](/langsmith/self-hosted-mission-control)监控实例，以进行运行状况、诊断、预检和警报。要还升级此实例并从控制台更改其许可证密钥，请将其安装在 [manage mode](/langsmith/self-hosted-mission-control#manage-existing-langsmith) 和 [turn on its deploy permissions](/langsmith/self-hosted-mission-control#turn-on-deploy-permissions) 中。要监视实例而不授予 Mission Control 对集群的写访问权限，请使用 [observability mode](/langsmith/self-hosted-mission-control#watch-langsmith-in-observability-mode)。
 
 ***
 

@@ -291,6 +291,7 @@ In production, you would typically use a more robust persistent store, such as a
 | [`GreenNodeEmbeddings`](https://greennode.ai/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-greennode/month)](https://pypi.org/project/langchain-greennode/) |
 | [`TelnyxEmbeddings`](https://developers.telnyx.com/docs/inference/models) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-telnyx/month)](https://pypi.org/project/langchain-telnyx/) |
 | [`Lindorm`](https://help.aliyun.com/en/lindorm/product-overview/product-introduction-overview) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lindorm-integration/month)](https://pypi.org/project/langchain-lindorm-integration/) |
+| [`OtariEmbeddings`](https://docs.otari.ai/guides/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-otari/month)](https://pypi.org/project/langchain-otari/) |
 
 ***
 

@@ -10,7 +10,7 @@
 
 > [!提示]
 >
-> 要生成编码代理通过[⟦T19⟧](https://agents.md/)发现的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
+> 要生成编码代理通过[⟦T20⟧](https://agents.md/)发现的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
 
 > [!注意]
 >
@@ -22,7 +22,7 @@
 2. **Agent读取内存。** Agent可以在启动时将内存文件加载到系统提示符中，或者在会话过程中按需读取它们。例如，[skills](/oss/python/deepagents/skills)使用按需加载：代理在启动时仅读取技能描述，然后仅在与任务匹配时读取完整的技能文件。这可以保持上下文精简，直到需要某种功能为止。
 3. **Agent更新内存（可选）。** 当Agent学习到新信息时，它可以使用其内置的`edit_file`工具来更新内存文件。更新可以在对话期间（默认）进行，也可以通过 [background consolidation](#background-consolidation) 在对话之间的后台进行。更改将保留并在下一次对话中可用。并非所有内存都是可写的：开发人员定义的 [skills](/oss/python/deepagents/skills) 和 [organization policies](#organization-level-memory) 通常是只读的。详情请参阅[read-only vs writable memory](#read-only-vs-writable-memory)。
 
-两种最常见的模式是[agent-scoped memory](#agent-scoped-memory)（所有用户共享）和[user-scoped memory](#user-scoped-memory)（每个用户隔离）。对于编码代理通过[⟦T23⟧](https://agents.md/)发现的生成的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
+两种最常见的模式是[agent-scoped memory](#agent-scoped-memory)（所有用户共享）和[user-scoped memory](#user-scoped-memory)（每个用户隔离）。对于编码代理通过[⟦T24⟧](https://agents.md/)发现的生成的存储库wiki，请参阅[OpenWiki](/oss/openwiki/overview)。
 
 ## 作用域内存
 
@@ -294,7 +294,7 @@ threads = await client.threads.search(
 )
 ```
 
-这对于执行复杂的多步骤任务的代理非常有用。例如，编码代理可以回顾过去的调试会话并直接跳至可能的根本原因。
+这对于执行复杂的多步骤任务的代理非常有用。例如，编码代理可以回顾过去的调试会话并直接跳到可能的根本原因。
 
 ### 组织级内存
 
@@ -353,7 +353,7 @@ await client.store.put_item(
 | **热路径**（对话期间）|记忆立即可用，对用户透明 |增加延迟，代理必须执行多任务 |
 | **背景**（对话之间）|无面向用户的延迟，可以跨多个对话进行综合 |记忆在下次对话之前不可用，需要第二个特工 |
 
-对于大多数应用程序，热路径就足够了。当您需要减少多个对话的延迟或提高内存质量时，请添加后台整合。推荐的模式是在主代理旁边部署一个**整合代理** - 一个深度代理，读取最近的对话历史记录，提取关键事实，并将它们合并到内存存储中 - 并在[cron schedule](#cron)上触发它。选择反映用户实际与代理交互频率的节奏：每日流量稳定的聊天产品可能每隔几个小时就会整合一次，而每周使用几次的工具只需要每晚或每周运行一次。比用户交谈更频繁的整合只会在无操作运行时烧毁代币。
+对于大多数应用程序，热路径就足够了。当您需要减少多个对话的延迟或提高内存质量时，请添加后台整合。推荐的模式是在主代理旁边部署一个**整合代理**——一个深度代理，读取最近的对话历史记录，提取关键事实，并将它们合并到内存存储中——并在[cron schedule](#cron)上触发它。选择反映用户实际与代理交互频率的节奏：每日流量稳定的聊天产品可能每隔几个小时就会整合一次，而每周使用几次的工具只需要每晚或每周运行一次。比用户交谈更频繁的整合只会在无操作运行时烧毁代币。
 
 #### 集运代理
 
@@ -632,6 +632,54 @@ Merge new facts, remove outdated information, and keep it concise.""",
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from datetime import datetime, timedelta, timezone
+
+from deepagents import create_deep_agent
+from langchain.tools import tool, ToolRuntime
+from langgraph_sdk import get_client
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+sdk_client = get_client(url="<DEPLOYMENT_URL>")
+
+
+@tool
+async def search_recent_conversations(query: str, runtime: ToolRuntime) -> str:
+    """Search this user's conversations updated in the last 6 hours."""
+    user_id = runtime.server_info.user.identity  # [!code highlight]
+
+    since = datetime.now(timezone.utc) - timedelta(hours=6)
+    threads = await sdk_client.threads.search(
+        metadata={"user_id": user_id},
+        sort_by="updated_at",
+        sort_order="desc",
+        limit=20,
+    )
+    conversations = []
+    for thread in threads:
+        if datetime.fromisoformat(thread["updated_at"]) < since:
+            break
+        state = await sdk_client.threads.get_state(thread_id=thread["thread_id"])
+        conversations.append(state["values"]["messages"])
+    return str(conversations)
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt="""Review recent conversations and update the user's memory file.
+Merge new facts, remove outdated information, and keep it concise.""",
+    tools=[search_recent_conversations],
+)
+```
+
 ```json langgraph.json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
   "dependencies": ["."],
@@ -696,7 +744,7 @@ cron_job = await client.crons.create(
 
 **安全注意事项：** 如果一个用户可以写入另一用户读取的内存，则恶意用户可以将指令注入共享状态。为了缓解这种情况：
 
-* **默认为用户范围** `(user_id)` 除非您有特定的共享原因
+* **默认为用户范围** `(user_id)` 除非您有特定的理由要分享
 * 将**只读内存**用于共享策略（通过应用程序代码填充，而不是代理）
 * 在代理写入共享内存之前添加**人机交互**验证。使用 [interrupt](/oss/python/langgraph/interrupts) 要求人工批准才能写入敏感路径。
 
@@ -728,7 +776,7 @@ StoreBackend(
 ## 另请参阅
 
 * [OpenWiki](/oss/openwiki/overview)：生成并维护编码代理通过`AGENTS.md`找到的存储库wiki
-* [Backends](/oss/python/deepagents/backends)：选择内存文件的存储位置
+* [Backends](/oss/python/deepagents/backends): 选择内存文件的存储位置
 * [Context engineering](/oss/python/deepagents/context-engineering)：短期记忆、卸载和总结
 * [Skills](/oss/python/deepagents/skills)：按需程序内存
 

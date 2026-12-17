@@ -12,12 +12,11 @@
 * **跟踪模型配置**，如温度、最大令牌和其他参数以进行实验比较。
 * **按提供商或配置设置过滤和分析跟踪**
 * **为自定义代理检测自定义轨迹视图渲染**。
-* **标记中断的错误**，以便 LangSmith 可以将中断的运行与其他错误分开渲染。
 * **通过准确记录每次运行使用的模型设置来改进调试**。
 
 ## 基本使用示例
 
-最常见的用例是启用自定义模型包装器的成本跟踪。为此，您需要提供两个关键信息：提供商名称 (`ls_provider`) 和模型名称 (`ls_model_name`)。这些一起工作以匹配 LangSmith 的定价数据库。
+最常见的用例是启用自定义模型包装器的成本跟踪。为此，您需要提供两个关键信息：提供商名称 (`ls_provider`) 和型号名称 (`ls_model_name`)。这些一起工作以匹配 LangSmith 的定价数据库。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import traceable
@@ -91,7 +90,7 @@ val myCustomLlm =
     )
 ```
 
-这个最小的设置告诉LangSmith您正在使用什么模型，如果定价数据库中存在该模型或者您有[configured custom pricing](/langsmith/cost-tracking#llm-calls-automatically-track-costs-based-on-token-counts)，则可以自动计算成本。
+这个最小的设置告诉LangSmith您正在使用什么模型，如果模型存在于定价数据库中或者您有[configured custom pricing](/langsmith/cost-tracking#llm-calls-automatically-track-costs-based-on-token-counts)，则可以自动计算成本。
 
 为了进行更全面的跟踪，您可以包含其他配置参数。这在 [running experiments](/langsmith/evaluation-quickstart) 或比较不同模型设置时特别有用：
 
@@ -112,7 +111,9 @@ val myCustomLlm =
 )
 def my_configured_llm(messages: list):
     return call_llm(messages)
-``````typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const myConfiguredLlm = traceable(
   async (messages: Array<any>) => {
     return callLlm(messages);
@@ -187,9 +188,7 @@ val myConfiguredLlm =
             )
             .build(),
     )
-```
-
-通过此设置，您可以稍后按温度过滤迹线，比较不同最大令牌设置的运行，或分析哪些配置参数产生最佳结果。除了成本跟踪所需的 `ls_provider` 和 `ls_model_name` 对之外，所有这些参数都是可选的。
+```通过此设置，您可以稍后按温度过滤迹线，比较不同最大令牌设置的运行，或分析哪些配置参数产生最佳结果。除了成本跟踪所需的 `ls_provider` 和 `ls_model_name` 对之外，所有这些参数都是可选的。
 
 ## 所有参数
 
@@ -197,39 +196,39 @@ val myConfiguredLlm =
 
 |参数|类型 |必填 |描述 |
 | - | - | - | - |
-| [⟦T29⟧](#ls_provider) | `string` |是\* |用于成本跟踪的 LLM 提供商名称 |
-| [⟦T31⟧](#ls_model_name) | `string` |是\* |用于成本跟踪的型号标识符 |
-| [⟦T33⟧](#ls_temperature) | `number` |没有 |使用的温度参数|
-| [⟦T35⟧](#ls_max_tokens) | `number` |没有 |使用的最大令牌参数 |
-| [⟦T37⟧](#ls_stop) | `string[]` |没有 |使用的停止序列 |
-| [⟦T39⟧](#ls_invocation_params) | `object` |没有 |附加调用参数|
-| [⟦T41⟧](#ls_agent_type) | `string` |没有 |控制代理运行在轨迹视图中的显示方式：`"root"`、`"subagent"` 或 `"middleware"` |
-| [⟦T46⟧](#ls_message_view_exclude) | `boolean` |没有 |从轨迹视图中隐藏运行 |
-| [⟦T48⟧](#ls_is_error_interrupt) | `boolean` |没有 |当设置为 `true` 时，将错误运行标记为中断 |
+| [⟦T31⟧](#ls_provider) | `string` |是\* |用于成本跟踪的 LLM 提供商名称 |
+| [⟦T33⟧](#ls_model_name) | `string` |是\* |用于成本跟踪的型号标识符 |
+| [⟦T35⟧](#ls_temperature) | `number` |没有 |使用的温度参数|
+| [⟦T37⟧](#ls_max_tokens) | `number` |没有 |使用的最大令牌参数 |
+| [⟦T39⟧](#ls_stop) | `string[]` |没有 |使用的停止序列 |
+| [⟦T41⟧](#ls_invocation_params) | `object` |没有 |附加调用参数 |
+| [⟦T43⟧](#ls_agent_type) | `string` |没有 |控制代理运行在轨迹视图中的显示方式：`"root"`、`"subagent"` 或 `"middleware"` |
+| [⟦T48⟧](#ls_message_view_exclude) | `boolean` |没有 |从轨迹视图中隐藏运行 |
+| [⟦T50⟧](#ls_is_error_interrupt) | `boolean` |没有 |已弃用。当设置为 `true` 时，将错误运行标记为中断。改为发送运行 [⟦T53⟧](#run-status-cancelled-and-interrupted) |
 
 \* `ls_provider` 和 `ls_model_name` 必须一起提供以进行成本跟踪
 
 ### 系统生成的参数|参数|类型 |描述 |
 | - | - | - |
-| [⟦T53⟧](#ls_run_depth) | `integer` |跟踪树的深度（0=根，1=子，等等）- 自动计算 |
-| [⟦T55⟧](#ls_method) | `string` |使用的跟踪方法（例如“可跟踪”）- 由 SDK 设置 |
+| [⟦T56⟧](#ls_run_depth) | `integer` |跟踪树中的深度（0=根，1=子等）- 自动计算 |
+| [⟦T58⟧](#ls_method) | `string` |使用的跟踪方法（例如“可跟踪”）- 由 SDK 设置 |
 
-### Experiment parameters
+### 实验参数
 
 |参数|类型 |描述 |
 | - | - | - |
-| [⟦T57⟧](#ls_example_) | `any` |前缀为 `ls_example_` 的示例元数据 - 在实验期间添加 |
-| [⟦T60⟧](#ls_experiment_id) | `string`（UUID）|唯一的实验标识符 - 在实验期间添加 |
+| [⟦T60⟧](#ls_example_) | `any` |前缀为 `ls_example_` 的示例元数据 - 在实验期间添加 |
+| [⟦T63⟧](#ls_experiment_id) | `string`（UUID）|唯一的实验标识符 - 在实验期间添加 |
 
 ## 参数详细信息
 
 ### `ls_provider`
 
 * **类型：** `string`
-* **Required:** Yes (with [⟦T64⟧](#ls_model_name))
+* **必填：** 是（使用 [⟦T67⟧](#ls_model_name)）
 
 **它的作用：**
-Identifies the LLM provider.与`ls_model_name`结合，可通过与[LangSmith's model pricing database](https://smith.langchain.com/settings/workspaces/models)匹配来自动计算成本。
+标识 LLM 提供者。与`ls_model_name`结合，可通过与[LangSmith's model pricing database](https://smith.langchain.com/settings/workspaces/models)匹配来自动计算成本。
 
 **共同价值观：**
 
@@ -263,14 +262,14 @@ def my_llm_call(prompt: str):
 
 **关系：**
 
-* **需要** [⟦T75⟧](#ls_model_name) 才能进行成本跟踪。
+* **需要** [⟦T78⟧](#ls_model_name) 才能进行成本跟踪。
 * 使用代币使用数据来计算成本。
 
 ### `ls_model_name`
 
 * **类型：** `string`
-* **Required:** Yes (with `ls_provider`)**它的作用：**
-标识具体型号。结合`ls_provider`，与定价数据库匹配，自动计算成本。
+* **必填：** 是（使用`ls_provider`）**它的作用：**
+标识具体型号。结合`ls_provider`，匹配定价数据库，自动计算成本。
 
 **共同价值观：**
 
@@ -279,7 +278,7 @@ def my_llm_call(prompt: str):
 * 自定义：任何型号标识符
 
 **何时使用：**
-当您需要自动识别 [cost tracking](/langsmith/cost-tracking) 并在 [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-ls-metadata-parameters) 中识别型号时。
+当您需要自动识别[cost tracking](/langsmith/cost-tracking)并在[UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-ls-metadata-parameters)中识别型号时。
 
 **示例：**
 
@@ -297,7 +296,7 @@ def my_claude_call(messages: list):
 
 **关系：**
 
-* **需要** [⟦T84⟧](#ls_provider) 才能进行成本跟踪。
+* **需要** [⟦T87⟧](#ls_provider) 才能进行成本跟踪。
 * 使用代币使用数据来计算成本。
 
 ### `ls_temperature`
@@ -461,20 +460,27 @@ def classify_intent(query: str) -> str:
 **关系：**
 
 * 独立于模型识别和成本跟踪元数据。
-* 补充[⟦T116⟧](#ls_agent_type)，它按角色路由消息而不是完全隐藏运行。
+* 补充[⟦T119⟧](#ls_agent_type)，它按角色路由消息而不是完全隐藏运行。
 
 ### `ls_is_error_interrupt`
+
+> [!警告]
+>
+> **已弃用。** 保留 `ls_is_error_interrupt` 是为了向后兼容，LangSmith 计划删除它。改为发送 `cancelled` 或 `interrupted` 的显式运行 `status`。参见[Run status: cancelled and interrupted](#run-status-cancelled-and-interrupted)。
 
 * **类型：** `boolean`
 * **必填：** 否
 
 **它的作用：**
-当运行出现错误时设置为 `true` 时，将运行状态标记为已中断而不是错误。
+当在以错误结束的运行中设置为 `true` 时，LangSmith 将运行状态存储为 `interrupted` 而不是 `error`。它对没有错误的运行没有影响。**何时使用：**
+只是为了保持现有仪器的工作。该标志无法区分暂停和停止，因此对于新仪器：
 
-**何时使用：**
-当您的仪器可以识别出错误代表运行中断时，例如用户中断或人机交互中断，并且您希望 LangSmith 将其与其他错误分开呈现。
+* 如果运行是故意停止的，例如用户停止，请发送 `cancelled`。
+* 如果运行暂停等待输入，例如人机循环暂停，请发送 `interrupted`。
 
-**例子：**```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+**示例：**
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 metadata={
     "ls_is_error_interrupt": True
 }
@@ -483,6 +489,7 @@ metadata={
 **关系：**
 
 * 仅影响包含错误的运行。
+* 显式的 `cancelled` 或 `interrupted` 状态优先于该标志。
 * 独立于模型识别和成本跟踪元数据。
 
 ### `ls_run_depth`
@@ -519,9 +526,7 @@ metadata_key = 'ls_run_depth' AND metadata_value = 0
 * **设置者：** SDK（自动）
 
 **它的作用：**
-指示哪个 SDK 方法创建了跟踪（通常为 `@traceable` 装饰器使用 `"traceable"`）。
-
-**使用时：**
+指示哪个 SDK 方法创建了跟踪（对于 `@traceable` 装饰器，通常为 `"traceable"`）。**使用时：**
 由跟踪SDK自动设置。用于调试和分析。
 
 **关系：**
@@ -533,7 +538,9 @@ metadata_key = 'ls_run_depth' AND metadata_value = 0
 
 * **类型：** 任何（取决于示例元数据）
 * **图案：** `ls_example_{original_key}`
-* **设置方式：** LangSmith实验系统（自动）**它的作用：**
+* **设定者：** LangSmith 实验系统（自动）
+
+**它的作用：**
 运行 [experiments on datasets](/langsmith/evaluation-quickstart) 时，示例中的元数据会自动添加 `ls_example_` 前缀并添加到跟踪中。
 
 **特殊参数：**
@@ -564,7 +571,7 @@ metadata_key = 'ls_run_depth' AND metadata_value = 0
 ### `ls_experiment_id`
 
 * **类型：** `string` (UUID)
-* **设置方式：** LangSmith 实验系统（自动）
+* **设定者：** LangSmith 实验系统（自动）
 
 **它的作用：**
 实验运行的唯一标识符。
@@ -577,15 +584,15 @@ metadata_key = 'ls_run_depth' AND metadata_value = 0
 * 运行特定实验的链接。
 * 无法手动设置。
 
-## 参数关系
-
-### 成本跟踪依赖项
+## 参数关系### 成本跟踪依赖项
 
 为了让LangSmith自动计算成本，多个参数必须协同工作。这是需要的：
 
-**主要要求：** [⟦T136⟧](#ls_provider) + [⟦T137⟧](#ls_model_name)* 两者都应存在以进行自动成本计算。
-* 如果[⟦T138⟧](#ls_model_name)缺失，系统将回退到检查[⟦T139⟧](#ls_invocation_params)的型号名称。
-* [⟦T140⟧](#ls_provider) 必须与 [pricing database](https://smith.langchain.com/settings/workspaces/models) 中的提供商匹配（或使用自定义定价）。
+**主要要求：** [⟦T149⟧](#ls_provider) + [⟦T150⟧](#ls_model_name)
+
+* 两者都应存在以进行自动成本计算。
+* 如果[⟦T151⟧](#ls_model_name)缺失，系统将回退到检查[⟦T152⟧](#ls_invocation_params)的型号名称。
+* [⟦T153⟧](#ls_provider) 必须与 [pricing database](https://smith.langchain.com/settings/workspaces/models) 中的提供商匹配（或使用自定义定价）。
 
 **附加要求：**
 
@@ -594,35 +601,84 @@ metadata_key = 'ls_run_depth' AND metadata_value = 0
 * 型号必须存在于定价数据库中或具有[custom pricing configured](/langsmith/cost-tracking#llm-calls-automatically-track-costs-based-on-token-counts)。
 
 **回退行为：**
-如果 [⟦T142⟧](#ls_model_name) 不在元数据中，系统会在放弃成本跟踪之前检查 [⟦T143⟧](#ls_invocation_params) 中是否有像 `"model"` 这样的模型标识符。
+如果 [⟦T155⟧](#ls_model_name) 不在元数据中，系统会在放弃成本跟踪之前检查 [⟦T156⟧](#ls_invocation_params) 中是否有像 `"model"` 这样的模型标识符。
 
 ### 配置跟踪组
 
 这些参数可帮助您跟踪模型设置，但不会影响LangSmith的核心功能：
 
-**可选，独立工作：** [⟦T145⟧](#ls_temperature)、[⟦T146⟧](#ls_max_tokens)、[⟦T147⟧](#ls_stop)
+**可选，独立工作：** [⟦T158⟧](#ls_temperature)、[⟦T159⟧](#ls_max_tokens)、[⟦T160⟧](#ls_stop)
 
 * 这些用于跟踪/显示。
 * 不影响LangSmith行为或成本计算。
 * 用于实验比较和调试。
 
-### 中断渲染
+### 运行状态：取消和中断默认情况下，运行以 `success` 或 `error` 结束。生产者还可以在已结束的运行中发送显式顶级`status`，因此LangSmith可以区分两个不是失败的结果：
 
-当运行错误应呈现为中断而不是错误时，将 [⟦T148⟧](#ls_is_error_interrupt) 设置为 `true`。此参数仅影响包含错误的运行。
+|状态 |意义|示例|
+| - | - | - |
+| `cancelled` |跑步是故意结束的并且不会恢复。 |用户停止运行，更新的消息取代它，或者回滚丢弃它。 |
+| `interrupted` |运行暂停等待输入，预计会恢复。 |人机交互暂停，或 LangGraph `interrupt()`。 |
 
-### 调用参数特殊情况
+未标记为预期的超时、关闭和取消将保留 `error`。 LangSmith 接受 `success`、`error`、`cancelled` 和 `interrupted`（不区分大小写）并忽略任何其他值。客户端发送的状态仅在运行结束后适用；仍在运行的运行保持为`pending`。 `cancelled` 或 `interrupted` 运行不会被计为错误，因此它不会提高错误率 [alerts](/langsmith/alerts) 并且与 [trace filters](/langsmith/filter-traces) 中的 `status:error` 不匹配。> [!注意]
+>
+> 发送显式 `status` 需要以下版本或更高版本：
+>
+> * `langsmith` 对于 Python：0.16.3。
+> * `langsmith` 对于 JavaScript：0.14.1。
+> * `langchain-core`：1.9.1，以及 `langsmith` 0.16.3 或更高版本。
+> * `@langchain/core`：1.5.4。
+> * `@langchain/langgraph`：1.8.1，将LangGraph中断报告为`interrupted`。
+> * 自托管LangSmith：v0.19 或更高版本，用于存储状态。早期版本会忽略它并从错误中获取状态。
+>
+> 较旧的 LangChain 跟踪器忽略状态并继续报告 `error`。较旧的 `langsmith` SDK 不接受 `RunTree.end` 上的 `status` 参数。在删除已弃用的标志和错误文本匹配之前，LangSmith 仍将运行标记为有错误，并将 `ls_is_error_interrupt: true` 标记为 `interrupted`，并在客户端未发送状态时回退到匹配错误文本中的 `GraphInterrupt`。
 
-`ls_invocation_params`参数具有跟踪字段和后备机制的双重作用：**[⟦T151⟧](#ls_invocation_params)**;部分独立并具有后备角色：
+发送状态：
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langsmith import RunTree
+
+run = RunTree(name="my_run", run_type="chain", inputs={"question": "..."})
+run.post()
+# The user stopped the run.
+run.end(error="Stopped by user", status="cancelled")
+# Or: the run is waiting for human input.
+# run.end(error="Waiting for approval", status="interrupted")
+run.patch()
+```
+
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { RunTree } from "langsmith";
+
+const run = new RunTree({ name: "my_run", run_type: "chain", inputs: { question: "..." } });
+await run.postRun();
+// The user stopped the run.
+await run.end(undefined, "Stopped by user", undefined, undefined, "cancelled");
+// Or: the run is waiting for human input.
+// await run.end(undefined, "Waiting for approval", undefined, undefined, "interrupted");
+await run.patchRun();
+```
+
+当您使用 LangChain 或 LangGraph 时，跟踪器会为您发送状态：
+
+* 由 LangGraph.js `interrupt()` 引发的 `GraphInterrupt` 作为 `interrupted` 发送。
+* 要将停靠点标记为 `cancelled`，请使用 `ExpectedCancellation` 标记取消。在 Python 中，将其作为取消消息传递：`task.cancel(msg=ExpectedCancellation("user interrupt"))`。在 JavaScript 中，将其作为中止原因传递：`controller.abort(new ExpectedCancellation("user interrupt"))`。从 `langchain_core.exceptions` (Python) 或 `@langchain/core/errors` (JavaScript) 导入。
+
+对于 [OpenTelemetry](/langsmith/trace-with-opentelemetry)，将 `langsmith.metadata.ls_run_status` span 属性设置为 `cancelled` 或 `interrupted`。### 调用参数特殊情况
+
+`ls_invocation_params`参数具有跟踪字段和后备机制的双重作用：
+
+**[⟦T204⟧](#ls_invocation_params)**;部分独立并具有后备角色：
 
 * 主要存储用于跟踪的任意配置。
-* **如果缺少 [⟦T152⟧](#ls_model_name)，可以作为成本跟踪的后备**。
-* 当[⟦T153⟧](#ls_model_name)存在时，不会直接影响成本计算。
+* **如果缺少 [⟦T205⟧](#ls_model_name)，可以作为成本跟踪的后备**。
+* 当[⟦T206⟧](#ls_model_name)存在时，不会直接影响成本计算。
 
 ###系统参数
 
 这些参数由LangSmith自动生成，无法手动设置：
 
-**不能由用户设置：** [⟦T154⟧](#ls_run_depth)、[⟦T155⟧](#ls_method)、[⟦T156⟧](#ls_example_)、[⟦T157⟧](#ls_experiment_id)
+**不能由用户设置：** [⟦T207⟧](#ls_run_depth)、[⟦T208⟧](#ls_method)、[⟦T209⟧](#ls_example_)、[⟦T210⟧](#ls_experiment_id)
 
 * 由系统自动设置。
 * 用于过滤、分析和系统跟踪。
@@ -631,9 +687,9 @@ metadata_key = 'ls_run_depth' AND metadata_value = 0
 
 将 `ls_` 元数据参数添加到跟踪后，您可以使用它们通过 [API](/langsmith/smith-api/run/query-runs) 以编程方式或在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-ls-metadata-parameters) 中以交互方式过滤和搜索跟踪。这使您可以按模型、提供程序、配置设置或跟踪深度缩小跟踪范围。
 
-### 使用 API
+### 使用 API使用 [⟦T212⟧](https://reference.langchain.com/python/langsmith/client/Client) 类和 `client.runs.query()` 方法根据元数据值查询跟踪。 [Resolve the agent environment](/langsmith/resolve-an-agent)，并将返回的`session_id`传入`project_ids`。除非您通过 `min_start_time`，否则查询会回溯 1 天。 [filter syntax](/langsmith/trace-query-syntax) 支持相等检查、比较和逻辑运算符。有关更多示例，请参阅[Query traces using the SDK](/langsmith/export-traces)。
 
-使用 [⟦T159⟧](https://reference.langchain.com/python/langsmith/client/Client) 类和 `client.runs.query()` 方法根据元数据值查询跟踪。 [Resolve the agent environment](/langsmith/resolve-an-agent)，并将返回的`session_id`传入`project_ids`。除非您通过 `min_start_time`，否则查询会回溯 1 天。 [filter syntax](/langsmith/trace-query-syntax) 支持相等检查、比较和逻辑运算符。有关更多示例，请参阅[Query traces using the SDK](/langsmith/export-traces)。> [!注意]
+> [!注意]
 >
 > 解析代理环境需要最新的 SDK 和LangSmith 版本，并且在 BYOC 数据平面上不可用。有关要求和 BYOC 替代方案，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。
 
@@ -723,9 +779,7 @@ metadata_key = 'ls_model_name' AND metadata_value = 'gpt-6.1-sol'
 metadata_key = 'ls_run_depth' AND metadata_value = 0
 ```
 
-## 相关
-
-* [Cost tracking guide](/langsmith/cost-tracking)：了解如何在LangSmith中跟踪和分析LLM成本。
+## 相关* [Cost tracking guide](/langsmith/cost-tracking)：了解如何在LangSmith中跟踪和分析LLM成本。
 * [Log LLM traces](/langsmith/log-llm-trace)：使用适当的令牌跟踪记录 LLM 调用的格式要求。
 * [Trace query syntax](/langsmith/trace-query-syntax)：过滤和搜索痕迹的完整参考。
 * [Evaluation quickstart](/langsmith/evaluation-quickstart)：在数据集上运行实验以比较模型配置。

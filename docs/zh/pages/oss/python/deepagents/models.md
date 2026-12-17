@@ -23,7 +23,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/python/langchain/models#tool-
 | [Google](/oss/python/integrations/providers/google) | `gemini-3.1-pro-preview`、`gemini-4-hydrogen` |
 | [OpenAI](/oss/python/integrations/providers/openai) | `gpt-5.5`、`gpt-5.4` |
 | [Anthropic](/oss/python/integrations/providers/anthropic) | `claude-opus-4-8`、`claude-opus-4-7`、`claude-opus-4-6` |
-|自由重量 | `GLM-5.2`、`Kimi-K2.7 Code`、`MiniMax-M3` |开放重量模型可通过 [Baseten](/oss/python/integrations/providers/baseten)、[Fireworks](/oss/python/integrations/chat/fireworks)、[OpenRouter](/oss/python/integrations/providers/openrouter) 和 [Ollama](/oss/python/integrations/providers/ollama) 等提供商获得。
+|自由重量 | `GLM-5.2`、`Kimi-K2.7 Code`、`MiniMax-M3` |开放重量模型可通过 [Baseten](/oss/python/integrations/providers/baseten)、[Fireworks](/oss/python/integrations/chat/fireworks)、[OpenRouter](/oss/python/integrations/providers/openrouter)、[Ollama](/oss/python/integrations/providers/ollama) 和 [Vercel AI Gateway](/oss/python/integrations/providers/vercel-ai-gateway) 等提供商获得。
 
 ### 模型评估
 
@@ -44,7 +44,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/python/langchain/models#tool-
 | openrouter：minimax/minimax-m2.7 | [80%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | [92%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535)** | [89%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | — | [43%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) | [60%](https://github.com/langchain-ai/deepagents/actions/runs/25455998535) |
 |开放路由器：z-ai/glm-5.1 | **[89%](https://github.com/langchain-ai/deepagents/actions/runs/25387853856)** | [92%](https://github.com/langchain-ai/deepagents/actions/runs/25234719085) | **[100%](https://github.com/langchain-ai/deepagents/actions/runs/25234686782)** | [89%](https://github.com/langchain-ai/deepagents/actions/runs/25387853856) | — | [33%](https://github.com/langchain-ai/deepagents/actions/runs/25225620506) | [80%](https://github.com/langchain-ai/deepagents/actions/runs/25235579950) |
 
-有关更多信息，请参阅[Eval runs](https://github.com/langchain-ai/deepagents/actions/workflows/evals.yml)。
+欲了解更多信息，请参阅[Eval runs](https://github.com/langchain-ai/deepagents/actions/workflows/evals.yml)。
 
 要了解 Deep Agents 与相同型号的其他安全带的比较，请参阅 [Benchmarks](/oss/python/deepagents/benchmarks)。
 
@@ -52,7 +52,7 @@ Deep Agents 可与任何支持 [tool calling](/oss/python/langchain/models#tool-
 
 以 `provider:model` 格式将模型字符串传递给 [⟦T26⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent)，或传递已配置的模型实例以实现完全控制。在底层，模型字符串通过 [⟦T28⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 解析。
 
-要配置特定于模型的参数，请使用[⟦T29⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)或直接实例化提供程序模型类：
+要配置特定于模型的参数，请使用[⟦T29⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)或直接实例化提供者模型类：
 
 ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -82,7 +82,7 @@ agent = create_deep_agent(model=model)
 
 ### 提供商简介
 
-[⟦T30⟧](/oss/python/deepagents/profiles#provider-profiles) 封装了在创建深度代理时提供 `provider:model` 字符串时应用的初始化参数。当您通过[⟦T32⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)传递预配置模型时，它不适用。
+[⟦T30⟧](/oss/python/deepagents/profiles#provider-profiles) 封装了在创建深度代理时提供 `provider:model` 字符串时应用的初始化参数。当您传递带有 [⟦T32⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 的预配置模型时，它不适用。
 
 您可以在两个级别上注册，并且两者可以共存：* **提供商级别**：像 `"openai"` 这样的裸提供商密钥适用于 `openai` 提供商的每个模型。
 * **模型级别**：像 `"openai:gpt-5.4"` 这样的 `provider:model` 键仅适用于该特定模型，并合并在任何匹配的提供商级别配置文件之上。
@@ -230,13 +230,13 @@ result = agent.invoke(
 )
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/347d9f96-2010-47dd-b08f-44a39818eb21/r)
+> [卡][View example trace](https://smith.langchain.com/public/0fb135cc-2bf4-4065-833b-a99a2cfa3bb2/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 > [!提示]
 >
-> 有关更多动态模型模式（例如，基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/python/langchain/models#dynamic-model-selection)。
+> 有关更多动态模型模式（例如基于对话复杂性或成本优化的路由），请参阅LangChain 代理指南中的[Dynamic model](/oss/python/langchain/models#dynamic-model-selection)。
 
 ## 了解更多
 

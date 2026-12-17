@@ -4,53 +4,53 @@
 
 # 型号
 
-Initialize and configure chat models, the reasoning engine of LangChain agents, with support for tool calling, structured output, and multimodal inputs.
+初始化和配置聊天模型，即LangChain代理的推理引擎，支持工具调用、结构化输出和多模态输入。
 
-[LLMs](https://en.wikipedia.org/wiki/Large_language_model)是强大的人工智能工具，可以像人类一样解释和生成文本。 They're versatile enough to write content, translate languages, summarize, and answer questions without needing specialized training for each task.
+[LLMs](https://en.wikipedia.org/wiki/Large_language_model)是强大的人工智能工具，可以像人类一样解释和生成文本。他们用途广泛，足以编写内容、翻译语言、总结和回答问题，而无需针对每项任务进行专门培训。
 
 除了文本生成之外，许多模型还支持：
 
-* [Tool calling](#tool-calling) - 调用外部工具（例如数据库查询或 API 调用）并在其响应中使用结果。
+* [Tool calling](#tool-calling) - 调用外部工具（如数据库查询或 API 调用）并在其响应中使用结果。
 * [Structured output](#structured-output) - 模型的响应被限制为遵循定义的格式。
 * [Multimodality](#multimodal) - 处理并返回文本以外的数据，例如图像、音频和视频。
 * [Reasoning](#reasoning) - 模型执行多步骤推理以得出结论。
 
-模型是[agents](/oss/python/langchain/agents)的推理引擎。它们驱动代理的决策过程，确定调用哪些工具、如何解释结果以及何时提供最终答案。The quality and capabilities of the model you choose directly impact your agent's baseline reliability and performance.不同的模型擅长不同的任务——一些模型更擅长遵循复杂的指令，另一些模型更擅长结构化推理，还有一些模型支持更大的上下文窗口来处理更多信息。
+模型是[agents](/oss/python/langchain/agents)的推理引擎。它们驱动代理的决策过程，确定调用哪些工具、如何解释结果以及何时提供最终答案。您选择的模型的质量和功能直接影响代理的基线可靠性和性能。不同的模型擅长不同的任务——一些模型更擅长遵循复杂的指令，另一些模型更擅长结构化推理，还有一些模型支持更大的上下文窗口来处理更多信息。
 
 LangChain 的标准模型接口使您可以访问许多不同的提供商集成，这使得您可以轻松地试验模型并在模型之间切换，以找到最适合您的用例的模型。
 
-For provider-specific integration information and capabilities, see the provider's [chat model page](/oss/python/integrations/chat).
+有关特定于提供商的集成信息和功能，请参阅提供商的 [chat model page](/oss/python/integrations/chat)。
 
 > [!提示]
 >
-> [LangSmith](/langsmith/observability) traces each model call so you can compare providers, inspect tool routing, and debug failures.按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
+> [LangSmith](/langsmith/observability) 跟踪每个模型调用，以便您可以比较提供程序、检查工具路由和调试故障。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
 >
-> We recommend you also set up [LangSmith Engine](/langsmith/engine) which monitors your traces, detects issues, and proposes fixes.
+> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
 
 ## 基本用法
 
 模型可以通过两种方式使用：
 
-1. **With agents** - Models can be dynamically specified when creating an [agent](/oss/python/langchain/agents#model).
+1. **使用代理** - 创建[agent](/oss/python/langchain/agents#model)时可以动态指定模型。
 2. **独立** - 可以直接调用模型（在代理循环之外）来执行文本生成、分类或提取等任务，无需代理框架。相同的模型界面适用于两种上下文，这使您可以灵活地从简单开始并根据需要扩展到更复杂的基于代理的工作流程。
 
 ### 初始化模型
 
-使用 [⟦T91⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 从工厂支持的提供者处初始化独立聊天模型：
+使用 [⟦T95⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 从工厂支持的提供者处初始化独立聊天模型：
 
 > [标签] OpenAI
 >
 > 👉 阅读[OpenAI chat model integration docs](/oss/python/integrations/chat/openai/)
 >
-> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[openai]"
 > ```
 >
-> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv add "langchain[openai]"
 > ```
 >
-> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain.chat_models import init_chat_model
 >
@@ -59,7 +59,7 @@ For provider-specific integration information and capabilities, see the provider
 > model = init_chat_model("gpt-6.1-sol")
 > ```
 >
-> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain_openai import ChatOpenAI
 >
@@ -72,15 +72,15 @@ For provider-specific integration information and capabilities, see the provider
 >
 > 👉 阅读[Anthropic chat model integration docs](/oss/python/integrations/chat/anthropic/)
 >
-> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[anthropic]"
 > ```
 >
-> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv add "langchain[anthropic]"
 > ```
 >
-> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain.chat_models import init_chat_model
 >
@@ -89,7 +89,7 @@ For provider-specific integration information and capabilities, see the provider
 > model = init_chat_model("claude-sonnet-4-6")
 > ```
 >
-> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain_anthropic import ChatAnthropic
 >
@@ -102,15 +102,15 @@ For provider-specific integration information and capabilities, see the provider
 >
 > 👉 阅读[Azure chat model integration docs](/oss/python/integrations/chat/azure_chat_openai/)
 >
-> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[openai]"
 > ```
 >
-> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv add "langchain[openai]"
 > ```
 >
-> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain.chat_models import init_chat_model
 >
@@ -124,7 +124,7 @@ For provider-specific integration information and capabilities, see the provider
 > )
 > ```
 >
-> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain_openai import AzureChatOpenAI
 >
@@ -142,15 +142,15 @@ For provider-specific integration information and capabilities, see the provider
 >
 > 👉 阅读[Google GenAI chat model integration docs](/oss/python/integrations/chat/google_generative_ai/)
 >
-> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[google-genai]"
 > ```
 >
-> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv add "langchain[google-genai]"
 > ```
 >
-> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain.chat_models import init_chat_model
 >
@@ -159,7 +159,7 @@ For provider-specific integration information and capabilities, see the provider
 > model = init_chat_model("google_genai:gemini-4-hydrogen")
 > ```
 >
-> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain_google_genai import ChatGoogleGenerativeAI
 >
@@ -172,15 +172,15 @@ For provider-specific integration information and capabilities, see the provider
 >
 > 👉 阅读[AWS Bedrock chat model integration docs](/oss/python/integrations/chat/bedrock/)
 >
-> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[aws]"
 > ```
 >
-> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv add "langchain[aws]"
 > ```
 >
-> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.chat_models import init_chat_model
 >
 > # Follow the steps here to configure your credentials:
@@ -192,7 +192,7 @@ For provider-specific integration information and capabilities, see the provider
 > )
 > ```
 >
-> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain_aws import ChatBedrock
 >
 > model = ChatBedrock(model="us.anthropic.claude-sonnet-4-6")
@@ -202,15 +202,15 @@ For provider-specific integration information and capabilities, see the provider
 >
 > 👉 阅读[HuggingFace chat model integration docs](/oss/python/integrations/chat/huggingface/)
 >
-> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[huggingface]"
 > ```
 >
-> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv add "langchain[huggingface]"
 > ```
 >
-> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain.chat_models import init_chat_model
 >
@@ -224,7 +224,7 @@ For provider-specific integration information and capabilities, see the provider
 > )
 > ```
 >
-> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 >
@@ -242,15 +242,15 @@ For provider-specific integration information and capabilities, see the provider
 >
 > 👉 阅读[OpenRouter chat model integration docs](/oss/python/integrations/chat/openrouter/)
 >
-> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain-openrouter"
 > ```
 >
-> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv add "langchain-openrouter"
 > ```
 >
-> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain.chat_models import init_chat_model
 >
@@ -262,7 +262,7 @@ For provider-specific integration information and capabilities, see the provider
 > )
 > ```
 >
-> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from langchain_openrouter import ChatOpenRouter
 >
@@ -271,11 +271,49 @@ For provider-specific integration information and capabilities, see the provider
 > model = ChatOpenRouter(model="auto")
 > ```
 
+> [选项卡] Vercel AI 网关
+>
+> 👉 阅读[Vercel AI Gateway chat model integration docs](/oss/python/integrations/chat/vercel-ai-gateway/)
+>
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> pip install -U "langchain[openai]"
+> ```
+>
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> uv add "langchain[openai]"
+> ```
+>
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+>
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 response = model.invoke("Why do parrots talk?")
 ```
 
-有关更多详细信息，请参阅[⟦T92⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)，包括有关如何传递模型[parameters](#parameters)的信息。
+有关更多详细信息，请参阅[⟦T96⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)，包括有关如何传递模型[parameters](#parameters)的信息。
 
 ### 支持的提供商和模型LangChain 通过专用集成包支持所有主要模型提供商。每个提供程序包都实现相同的标准接口，因此您可以交换提供程序而无需重写应用程序逻辑。新模型名称立即生效 - 无需 LangChain 更新 - 因为提供程序包将模型名称直接传递到提供程序的 API。
 
@@ -283,7 +321,7 @@ response = model.invoke("Why do parrots talk?")
 
 ### 关键方法
 
-> [卡][Invoke](#invoke)
+> [卡] [Invoke](#invoke)
 >
 > 模型将消息作为输入，并在生成完整响应后输出消息。
 
@@ -323,7 +361,7 @@ response = model.invoke("Why do parrots talk?")
 
 **最大重试次数** `number`（默认值：6）如果由于网络超时或速率限制等问题导致请求失败，系统将尝试重新发送请求的最大次数。重试使用带有抖动的指数退避。网络错误、速率限制 (429) 和服务器错误 (5xx) 会自动重试。不会重试 401（未经授权）或 404 等客户端错误。对于不可靠网络上长时间运行的 [agent](/oss/python/deepagents/overview) 任务，请考虑将其增加到 10-15。
 
-使用 [⟦T99⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)，将这些参数作为内联 `**kwargs` 传递（任意关键字参数）：
+使用 [⟦T103⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)，将这些参数作为内联 `**kwargs` 传递（任意关键字参数）：
 
 ```python Initialize using model parameters theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 model = init_chat_model(
@@ -338,7 +376,7 @@ model = init_chat_model(
 
 ### 连接弹性
 
-大多数LangChain聊天模型集成会通过指数退避自动重试失败的 API 请求。它们重试网络错误、速率限制 (429) 和服务器错误 (5xx)。不会重试 401（未经授权）或 404 等客户端错误。
+大多数 LangChain 聊天模型集成会通过指数退避自动重试失败的 API 请求。它们重试网络错误、速率限制 (429) 和服务器错误 (5xx)。不会重试 401（未经授权）或 404 等客户端错误。
 
 模型默认重试的次数取决于其集成。例如，`ChatOpenAI`和`ChatAnthropic`最多重试**2次**，`ChatGoogleGenerativeAI`最多**6次**，而`ChatOllama`不重试。
 
@@ -360,7 +398,7 @@ model = init_chat_model(
 >
 > 每个聊天模型集成可能具有用于控制特定于提供商的功能的附加参数。
 >
-> 例如，[⟦T110⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) 有 `use_responses_api` 来指示是否使用 OpenAI 响应或完成 API。
+> 例如，[⟦T114⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) 有 `use_responses_api` 来指示是否使用 OpenAI 响应或完成 API。
 >
 > 要查找给定聊天模型支持的所有参数，请前往 [chat model integrations](/oss/python/integrations/chat) 页面。
 
@@ -372,7 +410,7 @@ model = init_chat_model(
 
 ### 调用
 
-调用模型最直接的方法是将 [⟦T112⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/invoke) 与单个消息或消息列表一起使用。
+调用模型最直接的方法是将 [⟦T116⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/invoke) 与单个消息或消息列表一起使用。
 
 ```python Single message theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 response = model.invoke("Why do parrots have colorful feathers?")
@@ -381,7 +419,7 @@ print(response)
 
 可以向聊天模型提供消息列表来表示对话历史记录。每条消息都有一个角色，模型使用该角色来指示对话中消息的发送者。
 
-有关角色、类型和内容的更多详细信息，请参阅 [messages](/oss/python/langchain/messages) 指南。
+有关角色、类型和内容的更多详细信息，请参阅[messages](/oss/python/langchain/messages)指南。
 
 ```python Dictionary format theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 conversation = [
@@ -409,13 +447,13 @@ response = model.invoke(conversation)
 print(response)  # AIMessage("J'adore créer des applications.")
 ```> [!注意]
 >
-> 如果您的调用的返回类型是字符串，请确保您使用的是聊天模型而不是 LLM。传统的文本完成法学硕士直接返回字符串。 LangChain 聊天模型以“Chat”为前缀，例如 [⟦T113⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI)(/oss/integrations/chat/openai)。
+> 如果您的调用的返回类型是字符串，请确保您使用的是聊天模型而不是 LLM。传统的文本完成法学硕士直接返回字符串。 LangChain 聊天模型以“Chat”为前缀，例如 [⟦T117⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI)(/oss/integrations/chat/openai)。
 
 ### 流
 
 大多数模型可以在生成输出内容时流式传输。通过逐步显示输出，流式传输显着改善了用户体验，特别是对于较长的响应。
 
-调用 [⟦T114⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/stream) 返回一个迭代器（按顺序逐步提供对集合中每个项目的访问的对象。），该迭代器在生成输出块时生成输出块。您可以使用循环来实时处理每个块：
+调用 [⟦T118⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/stream) 返回一个迭代器（按顺序逐步提供对集合中每个项目的访问的对象。），该迭代器在生成输出块时生成输出块。您可以使用循环来实时处理每个块：
 
 ```python Basic text streaming theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 for chunk in model.stream("Why do parrots have colorful feathers?"):
@@ -435,7 +473,7 @@ for chunk in model.stream("What color is the sky?"):
             ...
 ```
 
-与 [⟦T115⟧](#invoke) 不同，[⟦T115⟧](#invoke) 在模型完成生成完整响应后返回单个 [⟦T116⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage)，`stream()` 返回多个 [⟦T118⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessageChunk) 对象，每个对象包含输出文本的一部分。重要的是，流中的每个块都被设计为通过求和收集成完整的消息：
+与 [⟦T119⟧](#invoke) 不同，[⟦T119⟧](#invoke) 在模型完成生成完整响应后返回单个 [⟦T120⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage)，`stream()` 返回多个 [⟦T122⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessageChunk) 对象，每个对象包含输出文本的一部分。重要的是，流中的每个块都被设计为通过求和收集成完整的消息：
 
 ```python Construct an AIMessage theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 full = None  # None | AIMessageChunk
@@ -452,7 +490,7 @@ for chunk in model.stream("What color is the sky?"):
 
 print(full.content_blocks)
 # [{"type": "text", "text": "The sky is typically blue..."}]
-```生成的消息可以被视为与使用[⟦T119⟧](#invoke)生成的消息相同，例如，它可以聚合到消息历史记录中并作为会话上下文传递回模型。
+```生成的消息可以被视为与使用[⟦T123⟧](#invoke)生成的消息相同，例如，它可以聚合到消息历史记录中并作为会话上下文传递回模型。
 
 > [!警告]
 >
@@ -496,7 +534,7 @@ print(full.content_blocks)
 >>
 >>> [!提示]
 >>>
-> > > 有关事件类型和其他详细信息，请参阅[⟦T121⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.astream_events) 参考。
+> > > 有关事件类型和其他详细信息，请参阅[⟦T125⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.astream_events) 参考。
 >
 >> [手风琴]“自动直播”聊天模式
 >>>> LangChain 通过在某些情况下自动启用流模式来简化聊天模型的流，即使您没有显式调用流方法也是如此。当您使用非流式调用方法但仍希望流式传输整个应用程序（包括聊天模型的中间结果）时，这特别有用。
@@ -505,7 +543,7 @@ print(full.content_blocks)
 >>
 >> #### 它是如何工作的
 >>
-> > 当您使用`invoke()`聊天模式时，如果LangChain检测到您正在尝试流式传输整个应用程序，它将自动切换到内部流式传输模式。就使用 invoke 的代码而言，调用的结果将是相同的；然而，当聊天模型被流式传输时，LangChain将负责调用LangChain回调系统中的[⟦T124⟧](https://reference.langchain.com/python/langchain-core/callbacks/base/AsyncCallbackHandler/on_llm_new_token)事件。
+> > 当您使用`invoke()`聊天模式时，如果LangChain检测到您正在尝试流式传输整个应用程序，它将自动切换到内部流式传输模式。就使用 invoke 的代码而言，调用的结果将是相同的；然而，当聊天模型正在流式传输时，LangChain将负责调用LangChain回调系统中的[⟦T128⟧](https://reference.langchain.com/python/langchain-core/callbacks/base/AsyncCallbackHandler/on_llm_new_token)事件。
 >>
 >> 回调事件允许 LangGraph `stream()` 和 `astream_events()` 实时显示聊天模型的输出。
 
@@ -523,11 +561,11 @@ for response in responses:
     print(response)
 ```> [!注意]
 >
-> 本节介绍聊天模型方法[⟦T127⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)，它可以并行化客户端模型调用。
+> 本节介绍聊天模型方法[⟦T131⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)，它可以并行化模型调用客户端。
 >
 > 它与推理提供程序支持的批处理 API **不同**，例如 [OpenAI](https://platform.openai.com/docs/guides/batch) 或 [Anthropic](https://platform.claude.com/docs/en/build-with-claude/batch-processing#message-batches-api)。
 
-默认情况下，[⟦T128⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)只会返回整个批次的最终输出。如果您想在每个单独的输入完成生成后接收其输出，您可以使用 [⟦T129⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed) 流式传输结果：
+默认情况下，[⟦T132⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)只会返回整个批次的最终输出。如果您想在每个单独的输入完成生成后接收其输出，您可以使用 [⟦T133⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed) 流式传输结果：
 
 ```python Yield batch responses upon completion theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 for response in model.batch_as_completed([
@@ -540,11 +578,11 @@ for response in model.batch_as_completed([
 
 > [!注意]
 >
-> 使用[⟦T130⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed)时，结果可能会乱序。每个都包含用于匹配的输入索引，以根据需要重建原始顺序。
+> 使用[⟦T134⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed)时，结果可能会乱序。每个都包含用于匹配的输入索引，以根据需要重建原始顺序。
 
 > [!提示]
 >
-> 使用[⟦T131⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)或[⟦T132⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed)处理大量输入时，您可能需要控制最大并行调用数。这可以通过在 [⟦T134⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 字典中设置 [⟦T133⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 属性来完成。
+> 使用[⟦T135⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)或[⟦T136⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed)处理大量输入时，您可能需要控制最大并行调用数。这可以通过在 [⟦T138⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 字典中设置 [⟦T137⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 属性来完成。
 >
 > ```python Batch with max concurrency theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > model.batch(
@@ -555,7 +593,7 @@ for response in model.batch_as_completed([
 > )
 > ```
 >
-> 有关受支持属性的完整列表，请参阅 [⟦T135⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 参考。
+> 有关受支持属性的完整列表，请参阅 [⟦T139⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 参考。
 
 有关批处理的更多详细信息，请参阅[reference](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)。
 
@@ -595,9 +633,9 @@ sequenceDiagram
     M->>U: "SF: 72°F sunny, NYC: 68°F cloudy"
 ```
 
-要使您定义的工具可供模型使用，您必须使用 [⟦T136⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/bind_tools) 绑定它们。在后续调用中，模型可以根据需要选择调用任何绑定的工具。
+要使您定义的工具可供模型使用，您必须使用 [⟦T140⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/bind_tools) 绑定它们。在后续调用中，模型可以根据需要选择调用任何绑定的工具。
 
-一些模型提供程序提供内置工具（在服务器端执行的工具，例如网络搜索和代码解释器），可以通过模型或调用参数（例如[⟦T137⟧](/oss/python/integrations/chat/openai)、[⟦T138⟧](/oss/python/integrations/chat/anthropic)）启用。详情请查看相应的[provider reference](/oss/python/integrations/providers/overview)。
+一些模型提供程序提供内置工具（在服务器端执行的工具，例如网络搜索和代码解释器），可以通过模型或调用参数（例如[⟦T141⟧](/oss/python/integrations/chat/openai)、[⟦T142⟧](/oss/python/integrations/chat/anthropic)）启用。详情请查看相应的[provider reference](/oss/python/integrations/providers/overview)。
 
 > [!提示]
 >
@@ -625,7 +663,7 @@ for tool_call in response.tool_calls:
 
 > [accordion] 工具执行循环
 >
-> 当模型返回工具调用时，您需要执行工具并将结果传递回模型。这会创建一个对话循环，模型可以在其中使用工具结果生成最终响应。 LangChain 包括为您处理此编排的 [agent](/oss/python/langchain/agents) 抽象。
+> 当模型返回工具调用时，您需要执行工具并将结果传递回模型。这会创建一个对话循环，模型可以在其中使用工具结果生成最终响应。 LangChain 包括 [agent](/oss/python/langchain/agents) 为您处理此编排的抽象。
 >
 > 以下是如何执行此操作的简单示例：
 >
@@ -653,7 +691,7 @@ for tool_call in response.tool_calls:
 > # "The current weather in Boston is 72°F and sunny."
 > ```
 >
-> 该工具返回的每个[⟦T139⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)都包含一个与原始工具调用匹配的`tool_call_id`，帮助模型将结果与请求关联起来。> [手风琴] 强制工具调用
+> 该工具返回的每个[⟦T143⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)都包含一个与原始工具调用匹配的`tool_call_id`，帮助模型将结果与请求关联起来。> [手风琴] 强制工具调用
 >
 > 默认情况下，模型可以根据用户的输入自由选择要使用的绑定工具。但是，您可能想要强制选择一个工具，确保模型使用特定工具或给定列表中的**任何**工具：
 >
@@ -704,13 +742,13 @@ for tool_call in response.tool_calls:
 >> 大多数支持工具调用的机型默认启用并行工具调用。
 >> 有些（包括[OpenAI](/oss/python/integrations/chat/openai)和[Anthropic](/oss/python/integrations/chat/anthropic)）允许您禁用此功能。为此，请设置 `parallel_tool_calls=False`：
 >>
->> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > model.bind_tools([get_weather], parallel_tool_calls=False)
 > > ```
 
 > [手风琴] 流媒体工具调用
 >
-> 当流响应时，工具调用通过[⟦T142⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolCallChunk)逐步构建。这使您可以在工具调用生成时查看它们，而不是等待完整的响应。
+> 当流响应时，工具调用通过[⟦T146⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolCallChunk)逐步构建。这使您可以在工具调用生成时查看它们，而不是等待完整的响应。
 >
 > ```python Streaming tool calls theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > for chunk in model_with_tools.stream(
@@ -847,12 +885,12 @@ for tool_call in response.tool_calls:
 > * `'json_mode'`：某些提供商提供的 `'json_schema'` 的前身。生成有效的 JSON，但必须在提示中描述架构。
 > * **包含原始**：设置`include_raw=True`以获取解析的输出和原始AI消息。
 > * **验证**：Pydantic 模型提供自动验证。 `TypedDict` 和 JSON Schema 需要手动验证。
-> * **拒绝**：如果模型拒绝，结构化输出将提高 `ModelRefusalError`。参见[Handle a model refusal](#handle-a-model-refusal)和[Structured output](/oss/python/langchain/structured-output#model-refusal)。
+> * **拒绝**：如果模型拒绝，结构化输出将提高 `ModelRefusalError`。请参阅[Handle a model refusal](#handle-a-model-refusal)和[Structured output](/oss/python/langchain/structured-output#model-refusal)。
 >> 请参阅您的 [provider's integration page](/oss/python/integrations/providers/overview) 了解支持的方法和配置选项。
 
 > [accordion] 示例：消息输出以及已解析的结构
 >
-> 返回原始 [⟦T151⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 对象以及解析后的表示以访问响应元数据（例如 [token counts](#token-usage)）可能很有用。为此，请在调用 [⟦T153⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/with_structured_output) 时设置 [⟦T152⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/with_structured_output)：
+> 返回原始 [⟦T155⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 对象以及解析后的表示以访问响应元数据（例如 [token counts](#token-usage)）可能很有用。为此，请在调用 [⟦T157⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/with_structured_output) 时设置 [⟦T156⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/with_structured_output)：
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from pydantic import BaseModel, Field
@@ -914,7 +952,7 @@ for tool_call in response.tool_calls:
 
 ### 处理模型拒绝
 
-提供商将拒绝（例如安全策略拒绝）报告为成功响应而不是错误。普通模型调用返回带有 [⟦T154⟧ content block](/oss/python/langchain/messages#content-block-reference) 的消息。 `with_structured_output` 从 `langchain_core.exceptions` 引发 [⟦T156⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)，而不是解析错误。错误的 `raw_message` 包含拒绝的响应。消息的`response_metadata["normalized_finish_reason"]`是`"refusal"`；参见[Finish reason](/oss/python/langchain/messages#finish-reason)。
+提供商将拒绝（例如安全策略拒绝）报告为成功响应而不是错误。普通模型调用返回带有 [⟦T158⟧ content block](/oss/python/langchain/messages#content-block-reference) 的消息。 `with_structured_output` 从 `langchain_core.exceptions` 引发 [⟦T160⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError) 而不是解析错误。错误的 `raw_message` 包含拒绝的响应。消息的`response_metadata["normalized_finish_reason"]`是`"refusal"`；参见[Finish reason](/oss/python/langchain/messages#finish-reason)。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_core.exceptions import ModelRefusalError
@@ -937,7 +975,7 @@ if isinstance(response["parsing_error"], ModelRefusalError):
     refused = response["raw"]
 ```
 
-LangChain 检测来自 OpenAI、Anthropic 和 Gemini 型号的拒绝。对于代理，当您添加[⟦T167⟧](/oss/python/langchain/middleware/built-in#model-refusal)时，`create_agent`中的`response_format`会引发`ModelRefusalError`；参见[Structured output](/oss/python/langchain/structured-output#model-refusal)和[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)。> [!注意]
+LangChain 检测来自 OpenAI、Anthropic 和 Gemini 型号的拒绝。对于代理，当您添加[⟦T171⟧](/oss/python/langchain/middleware/built-in#model-refusal)时，`create_agent`中的`response_format`将提高`ModelRefusalError`；参见[Structured output](/oss/python/langchain/structured-output#model-refusal)和[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)。> [!注意]
 >
 > 拒绝处理需要`langchain-core>=1.7.5`，双子座需要`langchain-google-genai>=4.4.3`。如果您将`langchain-core`升级到1.7.5或更高版本，也请升级到`langchain-openai>=1.7.4`。早期版本针对响应 API 结构化输出拒绝提出通用 `ValueError` 而不是 `OpenAIRefusalError`。
 
@@ -946,10 +984,6 @@ LangChain 检测来自 OpenAI、Anthropic 和 Gemini 型号的拒绝。对于代
 ## 高级主题
 
 ### 模型简介
-
-> [!注意]
->
-> 型号配置文件需要`langchain>=1.1`。
 
 LangChain 聊天模型可以通过 `profile` 属性公开支持的特性和功能的字典：
 
@@ -968,10 +1002,10 @@ model.profile
 
 大部分模型配置文件数据均由 [models.dev](https://github.com/sst/models.dev) 项目提供支持，这是一个提供模型功能数据的开源计划。这些数据通过附加字段进行了扩充，以便与 LangChain 一起使用。随着上游项目的发展，这些增强功能与上游项目保持一致。
 
-模型配置文件数据允许应用程序动态地处理模型功能。例如：1. [Summarization middleware](/oss/python/langchain/middleware/built-in#summarization)可以根据模型的上下文窗口大小触发摘要。
+模型配置文件数据允许应用程序动态地处理模型功能。例如：1. [Summarization middleware](/oss/python/langchain/middleware/built-in#summarization) 可以根据模型的上下文窗口大小触发摘要。
 2. `create_agent`中的[Structured output](/oss/python/langchain/structured-output)策略可以自动推断（例如，通过检查对本机结构化输出功能的支持）。
 3. 模型输入可以根据支持的[modalities](#multimodal)和最大输入令牌进行门控。
-4. [Deep Agents Code](/oss/deepagents/code) 将 [interactive model switcher](/oss/deepagents/code/providers#which-models-appear-in-the-switcher) 过滤到配置文件报告 `tool_calling` 支持和文本 I/O 的模型，并在选择器详细视图中显示上下文窗口大小和功能标志。
+4. [Deep Agents Code](/oss/deepagents/code) 将 [interactive model switcher](/oss/deepagents/code/providers#which-models-appear-in-the-switcher) 过滤到其配置文件报告 `tool_calling` 支持和文本 I/O 的模型，并在选择器详细视图中显示上下文窗口大小和功能标志。
 
 > [accordion] 更新或覆盖配置文件数据
 >
@@ -1003,9 +1037,9 @@ model.profile
 > 数据的主要来源是[models.dev](https://models.dev/) 项目。此数据与 LangChain [integration packages](/oss/python/integrations/providers/overview) 中的其他字段和覆盖合并，并随这些包一起提供。
 >
 > 模型配置文件数据可以通过以下过程更新：
->> 1.（如果需要）通过拉取请求将[models.dev](https://models.dev/)处的源数据更新到其[repository on GitHub](https://github.com/sst/models.dev)。
+>> 1.（如果需要）通过拉取请求将[models.dev](https://models.dev/)的源数据更新到[repository on GitHub](https://github.com/sst/models.dev)。
 > 2.（如果需要）通过向 LangChain [integration package](/oss/python/integrations/providers/overview)\` 发出拉取请求来更新 `langchain_<package>/data/profile_augmentations.toml` 中的其他字段和覆盖。
-> 3. 使用 [⟦T182⟧](https://pypi.org/project/langchain-model-profiles/) CLI 工具从 [models.dev](https://models.dev/) 提取最新数据，合并增量并更新配置文件数据：
+> 3. 使用 [⟦T185⟧](https://pypi.org/project/langchain-model-profiles/) CLI 工具从 [models.dev](https://models.dev/) 提取最新数据，合并增量并更新配置文件数据：
 >
 > ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U langchain-model-profiles
@@ -1025,7 +1059,7 @@ model.profile
 > * 将`profile_augmentations.toml`的增强合并到`<data_dir>`
 > * 将合并的配置文件写入`<data_dir>`中的`_profiles.py`
 >
-> 例如：从[⟦T188⟧](https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic)到[LangChain monorepo](https://github.com/langchain-ai/langchain)：
+> 例如：从[⟦T191⟧](https://github.com/langchain-ai/langchain/tree/master/libs/partners/anthropic)到[LangChain monorepo](https://github.com/langchain-ai/langchain)：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv run --with langchain-model-profiles langchain-profiles refresh --provider anthropic --data-dir langchain_anthropic/data
@@ -1047,7 +1081,7 @@ model.profile
 > 2. OpenAI [chat completions](https://platform.openai.com/docs/api-reference/chat) 格式
 > 3. 该特定提供商原生的任何格式（例如，Anthropic 模型接受 Anthropic 原生格式）
 
-详情请参阅消息指南[multimodal section](/oss/python/langchain/messages#multimodal)。某些模型（并非所有法学硕士都是一样的！）可以返回多模式数据作为其响应的一部分。如果调用这样做，生成的 [⟦T189⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 将具有多模式类型的内容块。
+有关详细信息，请参阅消息指南的[multimodal section](/oss/python/langchain/messages#multimodal)。某些模型（并非所有法学硕士都是一样的！）可以返回多模式数据作为其响应的一部分。如果调用这样做，生成的 [⟦T192⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 将具有多模式类型的内容块。
 
 ```python Multimodal output theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 response = model.invoke("Create a picture of a cat")
@@ -1082,7 +1116,7 @@ print(" ".join(step["reasoning"] for step in reasoning_steps))
 
 > [!注意]
 >
-> `reasoning_effort` 作为标准参数需要`langchain-core>=1.5.2`，加上相应的合作伙伴包版本：`langchain-anthropic>=1.5.3`、`langchain-openai>=1.4.1`、`langchain-fireworks>=1.5.2`、`langchain-xai>=1.3.0`、`langchain-google-genai>=4.3.1` 或`langchain-aws>=1.7.0`。[⟦T200⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI)、[⟦T201⟧](https://reference.langchain.com/python/langchain-anthropic/chat_models/ChatAnthropic)、[⟦T202⟧](https://reference.langchain.com/python/langchain-fireworks/chat_models/ChatFireworks)、[⟦T203⟧](https://reference.langchain.com/python/langchain-xai/chat_models/ChatXAI)、[⟦T204⟧](https://reference.langchain.com/python/langchain-google-genai/chat_models/ChatGoogleGenerativeAI)和[⟦T205⟧](https://reference.langchain.com/python/langchain-aws/chat_models/bedrock_converse/ChatBedrockConverse)支持标准`reasoning_effort`参数。与`temperature`一样，它可以在模型构造时或每次调用时设置，并且每个提供者将其转换为自己的API格式：
+> `reasoning_effort` 作为标准参数需要`langchain-core>=1.5.2`，加上相应的合作伙伴包版本：`langchain-anthropic>=1.5.3`、`langchain-openai>=1.4.1`、`langchain-fireworks>=1.5.2`、`langchain-xai>=1.3.0`、`langchain-google-genai>=4.3.1` 或`langchain-aws>=1.7.0`。[⟦T203⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI)、[⟦T204⟧](https://reference.langchain.com/python/langchain-anthropic/chat_models/ChatAnthropic)、[⟦T205⟧](https://reference.langchain.com/python/langchain-fireworks/chat_models/ChatFireworks)、[⟦T206⟧](https://reference.langchain.com/python/langchain-xai/chat_models/ChatXAI)、[⟦T207⟧](https://reference.langchain.com/python/langchain-google-genai/chat_models/ChatGoogleGenerativeAI)和[⟦T208⟧](https://reference.langchain.com/python/langchain-aws/chat_models/bedrock_converse/ChatBedrockConverse)支持标准`reasoning_effort`参数。与`temperature`一样，它可以在模型构建时或每次调用时设置，并且每个提供者将其转换为自己的API格式：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_anthropic import ChatAnthropic
@@ -1115,13 +1149,13 @@ LangChain 支持在您自己的硬件上本地运行模型。这对于以下场�
 
 许多提供商提供即时缓存功能，以减少重复处理相同令牌的延迟和成本。您可以在三个级别上使用缓存：* **隐式提供程序缓存：** 如果请求命中缓存，提供程序会自动传递成本节省，无需配置。示例：[OpenAI](/oss/python/integrations/chat/openai) 和 [Gemini](/oss/python/integrations/chat/google_generative_ai)。
 * **提供程序级显式控制：** 提供程序允许您手动指示缓存点，以实现更好的控制或保证节省成本。这些反映了底层提供者/API 行为。示例：
-  * [⟦T213⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI)（通过`prompt_cache_key`）
-  * Anthropic 内容块 [⟦T215⟧](/oss/python/integrations/chat/anthropic#prompt-caching)
+  * [⟦T216⟧](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI)（经`prompt_cache_key`）
+  * Anthropic 内容块 [⟦T218⟧](/oss/python/integrations/chat/anthropic#prompt-caching)
   * [Gemini](https://reference.langchain.com/python/langchain-google-genai)。
-  * AWS Bedrock [⟦T216⟧](/oss/python/integrations/chat/bedrock#prompt-caching) 块
+  * AWS Bedrock [⟦T219⟧](/oss/python/integrations/chat/bedrock#prompt-caching) 块
 * **LangChain中间件：**对于代理，中间件让LangChain优化稳定系统提示和工具内容的缓存。示例：
-  * Anthropic 的 [⟦T217⟧](/oss/python/integrations/middleware/anthropic#prompt-caching)
-  * AWS Bedrock 的 [⟦T218⟧](/oss/python/integrations/middleware/aws#prompt-caching)
+  * Anthropic 的 [⟦T220⟧](/oss/python/integrations/middleware/anthropic#prompt-caching)
+  * AWS Bedrock 的 [⟦T221⟧](/oss/python/integrations/middleware/aws#prompt-caching)
 
 > [!警告]
 >
@@ -1131,7 +1165,7 @@ LangChain 支持在您自己的硬件上本地运行模型。这对于以下场�
 
 ### 服务器端工具使用
 
-一些提供商支持服务器端[tool-calling](#tool-calling)循环：模型可以与网络搜索、代码解释器和其他工具交互，并在单个对话轮中分析结果。如果模型调用服务器端工具，则响应消息的内容将包括表示工具的调用和结果的内容。访问响应的[content blocks](/oss/python/langchain/messages#standard-content-blocks)将返回服务器端工具调用并以与提供者无关的格式返回结果：
+一些提供商支持服务器端[tool-calling](#tool-calling)循环：模型可以与网络搜索、代码解释器和其他工具交互，并在单个对话轮中分析结果。如果模型调用服务器端工具，则响应消息的内容将包括表示工具的调用和结果的内容。访问响应的 [content blocks](/oss/python/langchain/messages#standard-content-blocks) 将返回服务器端工具调用并以与提供者无关的格式返回结果：
 
 ```python Invoke with server-side tool use theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -1177,13 +1211,13 @@ print(response.content_blocks)
 ]
 ```
 
-这代表一个对话轮次；没有像客户端[tool-calling](#tool-calling)那样需要传入关联的[ToolMessage](/oss/python/langchain/messages#tool-message)对象。
+这代表一个对话轮次；没有像客户端[tool-calling](#tool-calling)那样需要传入关联的[ToolMessage](/oss/python/langchain/messages#tool-message)​​对象。
 
 请参阅您给定提供商的[integration page](/oss/python/integrations/chat)，了解可用工具和使用详细信息。
 
 ### 模型异常
 
-主要集成包针对常见模型故障（例如身份验证错误、速率限制和超时）从`langchain_core.exceptions`提出了标准异常类型。这些异常继承自 LangChain 基本类型和提供者 SDK 自己的异常类型，因此您可以捕获其中之一：
+主要集成包针对常见模型故障（例如身份验证错误、速率限制和超时）从`langchain_core.exceptions`提出了标准异常类型。这些异常继承自 LangChain 基本类型和提供程序 SDK 自己的异常类型，因此您可以捕获其中之一：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -1199,15 +1233,16 @@ except ModelTimeoutError:
 
 每个类型都带有 [retry middleware](/oss/python/langchain/middleware/built-in#model-retry) 默认遵循的 `is_retryable` 属性。> [手风琴] 异常类型
 >
-> * [⟦T221⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelAuthenticationError) — API 密钥丢失、无效或过期（不可重试）
-> * [⟦T222⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelPermissionDeniedError) — 凭证缺乏权限（不可重试）
-> * [⟦T223⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelInvalidRequestError) — 提供商拒绝请求（不可重试）
-> * [⟦T224⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelNotFoundError) — 未找到请求的模型（不可重试）
-> * [⟦T225⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRateLimitError) — 超出提供商速率限制（可重试）
-> * [⟦T226⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelAPIError) — 提供商服务器故障（可重试）
-> * [⟦T227⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelConnectionError) — 无法联系提供者（可重试）
-> * [⟦T228⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelTimeoutError) — 请求超时（可重试）
-> * [⟦T229⟧](https://reference.langchain.com/python/langchain-core/exceptions/ContextOverflowError) — 输入超出模型上下文限制（不可重试）
+> * [⟦T224⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelAuthenticationError) — API 密钥缺失、无效或过期（不可重试）
+> * [⟦T225⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelPermissionDeniedError) — 凭证缺乏权限（不可重试）
+> * [⟦T226⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelInvalidRequestError) — 提供商拒绝请求（不可重试）
+> * [⟦T227⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelNotFoundError) — 未找到请求的模型（不可重试）
+> * [⟦T228⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRateLimitError) — 超出提供商速率限制（可重试）
+> * [⟦T229⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelAPIError) — 提供商服务器故障（可重试）
+> * [⟦T230⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelConnectionError) — 无法联系提供者（可重试）
+> * [⟦T231⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelTimeoutError) — 请求超时（可重试）
+> * [⟦T232⟧](https://reference.langchain.com/python/langchain-core/exceptions/ContextOverflowError) — 输入超出模型上下文限制（不可重试）
+> * [⟦T233⟧](https://reference.langchain.com/python/langchain-core/exceptions/IncompleteStreamError) — 流式响应结束时没有结束原因，因此可能会被切断（可重试）。参见[Incomplete streams](/oss/python/langchain/messages#incomplete-streams)。
 
 ### 速率限制
 
@@ -1215,7 +1250,7 @@ except ModelTimeoutError:
 
 为了帮助管理速率限制，聊天模型集成接受可在初始化期间提供的 `rate_limiter` 参数，以控制发出请求的速率。> [accordion] 初始化并使用速率限制器
 >
-> LangChain 配有（可选）内置 [⟦T231⟧](https://reference.langchain.com/python/langchain-core/rate_limiters/InMemoryRateLimiter)。该限制器是线程安全的，可以由同一进程中的多个线程共享。
+> LangChain 配有（可选）内置 [⟦T235⟧](https://reference.langchain.com/python/langchain-core/rate_limiters/InMemoryRateLimiter)。该限制器是线程安全的，可以由同一进程中的多个线程共享。
 >
 > ```python Define a rate limiter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.rate_limiters import InMemoryRateLimiter
@@ -1247,12 +1282,12 @@ except ModelTimeoutError:
 >
 > 对于 OpenRouter 和 LiteLLM，更喜欢专用集成：
 >
-> * [OpenRouter via ⟦T234⟧](/oss/python/integrations/chat/openrouter) (`langchain-openrouter`)
-> * [LiteLLM via ⟦T236⟧ / ⟦T237⟧](/oss/python/integrations/chat) (`langchain-litellm`)
-
-> [accordion] 自定义基本 URL
+> * [OpenRouter via ⟦T238⟧](/oss/python/integrations/chat/openrouter) (`langchain-openrouter`)
+> * [LiteLLM via ⟦T240⟧ / ⟦T241⟧](/oss/python/integrations/chat) (`langchain-litellm`)
 >
-> 许多模型提供商提供OpenAI兼容的API（例如[Together AI](https://www.together.ai/)、[vLLM](https://github.com/vllm-project/vllm)）。您可以通过指定适当的 `base_url` 参数来将 [⟦T239⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 与这些提供程序一起使用：
+> Vercel AI Gateway 没有专门的集成。要通过`ChatOpenAI`连接，请参阅[Vercel AI Gateway](/oss/python/integrations/chat/vercel-ai-gateway)。> [accordion] 自定义基本 URL
+>
+> 许多模型提供商提供OpenAI兼容的API（例如[Together AI](https://www.together.ai/)、[vLLM](https://github.com/vllm-project/vllm)）。您可以通过指定适当的 `base_url` 参数来将 [⟦T244⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 与这些提供程序一起使用：
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > model = init_chat_model(
@@ -1265,7 +1300,9 @@ except ModelTimeoutError:
 >
 >> [!注意]
 >>
->> 使用直接聊天模型类实例化时，参数名称可能因提供商而异。详情请查看相应的[reference](/oss/python/integrations/providers/overview)。> [手风琴] HTTP 代理配置
+>> 使用直接聊天模型类实例化时，参数名称可能因提供商而异。详情请查看相应的[reference](/oss/python/integrations/providers/overview)。
+
+> [手风琴] HTTP 代理配置
 >
 > 对于需要 HTTP 代理的部署，某些模型集成支持代理配置：
 >
@@ -1280,7 +1317,7 @@ except ModelTimeoutError:
 >
 >> [!注意]
 >>
->> 代理支持因集成而异。检查特定模型提供商的 [reference](/oss/python/integrations/providers/overview) 以获取代理配置选项。
+>> 代理支持因集成而异。检查特定模型提供商的 [reference](/oss/python/integrations/providers/overview) 的代理配置选项。
 
 ### 对数概率
 
@@ -1298,9 +1335,7 @@ print(response.response_metadata["logprobs"])
 
 ### 代币使用
 
-许多模型提供程序返回令牌使用信息作为调用响应的一部分。如果可用，此信息将包含在相应模型生成的 [⟦T242⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 对象中。有关更多详细信息，请参阅[messages](/oss/python/langchain/messages)指南。
-
-> [!注意]
+许多模型提供程序返回令牌使用信息作为调用响应的一部分。如果可用，此信息将包含在相应模型生成的 [⟦T247⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 对象中。有关更多详细信息，请参阅[messages](/oss/python/langchain/messages)指南。> [!注意]
 >
 > 一些提供商 API，特别是 OpenAI 和 Azure OpenAI 聊天完成，要求用户选择在流上下文中接收令牌使用数据。有关详细信息，请参阅集成指南的[streaming usage metadata](/oss/python/integrations/chat/openai#streaming-usage-metadata)部分。
 
@@ -1370,9 +1405,11 @@ print(response.response_metadata["logprobs"])
 >         'input_token_details': {'cache_read': 0, 'cache_creation': 0}
 >     }
 > }
-> ```### 调用配置
+> ```
 
-调用模型时，您可以使用 [⟦T244⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 字典通过 `config` 参数传递其他配置。这提供了对执行行为、回调和元数据跟踪的运行时控制。
+### 调用配置
+
+调用模型时，您可以使用 [⟦T249⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 字典通过 `config` 参数传递其他配置。这提供了对执行行为、回调和元数据跟踪的运行时控制。
 
 常见的配置选项包括：
 
@@ -1409,7 +1446,7 @@ response = model.invoke(
 >
 > **最大并发** `number`
 >
-> 控制使用[⟦T249⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)或[⟦T250⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed)时的最大并行调用数。
+> 控制使用[⟦T254⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch)或[⟦T255⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.batch_as_completed)时的最大并行调用数。
 >
 > **回调** `array`
 >
@@ -1421,11 +1458,11 @@ response = model.invoke(
 
 > [!提示]
 >
-> 有关所有支持的属性，请参阅完整的 [⟦T253⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 参考。
+> 有关所有支持的属性，请参阅完整的 [⟦T258⟧](https://reference.langchain.com/python/langchain-core/runnables/config/RunnableConfig) 参考。
 
 ### 可配置模型
 
-您还可以通过指定 [⟦T254⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.configurable_fields) 创建运行时可配置模型。如果您不指定型号值，则默认情况下可以配置`'model'`和`'model_provider'`。
+您还可以通过指定 [⟦T259⟧](https://reference.langchain.com/python/langchain_core/language_models/#langchain_core.language_models.chat_models.BaseChatModel.configurable_fields) 创建运行时可配置模型。如果您不指定型号值，则默认情况下可以配置`'model'`和`'model_provider'`。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.chat_models import init_chat_model
@@ -1468,11 +1505,11 @@ configurable_model.invoke(
 > )
 > ```
 >
-> 有关 `configurable_fields` 和 `config_prefix` 的更多详细信息，请参阅 [⟦T257⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 参考。
+> 有关 `configurable_fields` 和 `config_prefix` 的更多详细信息，请参阅 [⟦T262⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) 参考。
 
 > [accordion] 以声明方式使用可配置模型
 >
-> 我们可以在可配置模型上调用 `bind_tools`、`with_structured_output`、`with_configurable` 等声明性操作，并以与定期实例化聊天模型对象相同的方式链接可配置模型。
+> 我们可以在可配置模型上调用`bind_tools`、`with_structured_output`、`with_configurable`等声明性操作，并以与定期实例化聊天模型对象相同的方式链接可配置模型。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from pydantic import BaseModel, Field
@@ -1541,7 +1578,7 @@ configurable_model.invoke(
 
 ### 动态模型选择动态模型是在运行时（代理的执行环境，包含在代理执行过程中持续存在的不可变配置和上下文数据（例如，用户 ID、会话详细信息或应用程序特定配置）。）基于当前状态（流经代理执行的数据，包括消息、自定义字段以及在处理过程中需要跟踪和可能修改的任何信息（例如，用户首选项或工具使用统计信息）。）和上下文进行选择。这可以实现复杂的路由逻辑和成本优化。
 
-要使用动态模型，请使用 [⟦T263⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/wrap_model_call) 装饰器创建中间件，该装饰器会修改请求中的模型：
+要使用动态模型，请使用 [⟦T268⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/wrap_model_call) 装饰器创建中间件，该装饰器会修改请求中的模型：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_openai import ChatOpenAI
@@ -1574,7 +1611,7 @@ agent = create_agent(
 
 > [!警告]
 >
-> 使用结构化输出时，不支持预绑定模型（已调用[⟦T264⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/bind_tools)的模型）。如果您需要具有结构化输出的动态模型选择，请确保传递给中间件的模型没有预先绑定。
+> 使用结构化输出时，不支持预绑定模型（已调用[⟦T269⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel/bind_tools)的模型）。如果您需要具有结构化输出的动态模型选择，请确保传递给中间件的模型没有预先绑定。
 
 > [!提示]
 >

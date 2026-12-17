@@ -297,7 +297,30 @@ if (response.response_metadata.normalized_finish_reason === "length") {
 }
 ```
 
-The provider integration sets these keys, so they are absent when the integration doesn't map finish reasons or the provider doesn't report one. Messages from `invoke` and from event streaming carry them; individual chunks from `stream` do not.
+The provider integration sets these keys, so they are absent when the integration does not map finish reasons or the provider does not report one. Messages from `invoke` and from event streaming carry them; individual chunks from `stream` do not.
+
+#### Incomplete streams
+
+> [!NOTE]
+>
+> Requires `@langchain/core>=1.5.4`.
+
+A provider can close a stream early without sending an error, for example when a connection drops partway through a response. The chunks received so far then look like a complete message, and an agent can mistake a cut-off reply for a final answer.
+
+To catch this, chat models can throw [`IncompleteStreamError`](https://reference.langchain.com/javascript/langchain-core/errors/IncompleteStreamError) when a stream ends and no chunk carried a finish reason (`finish_reason`, `normalized_finish_reason`, or `finish_state`). The error is retryable, and its `rawMessage` holds the partial response.
+
+Integrations whose APIs always end a stream with a finish reason turn the check on by default. To set it yourself, use `requireFinishSignal`:
+
+```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { initChatModel } from "langchain";
+
+// Turn the check off, for example for a server that does not send a finish reason
+const model = await initChatModel("openai:gpt-6.1-sol", { requireFinishSignal: false });
+```
+
+> [!WARNING]
+>
+> Only turn the check on for models that always send a finish reason. If a model does not send one, every stream fails.
 
 #### Streaming and chunks
 
@@ -529,7 +552,7 @@ For base64 image and PDF inputs, set `mimeType` to match the file format.
 When you send an inline PDF to OpenAI, set `metadata.filename` on the file block.
 See [PDFs with ChatOpenAI](/oss/javascript/integrations/chat/openai#pdf-input).
 
-```ts Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -570,7 +593,7 @@ const fileIdMessage = new HumanMessage({
 >
 > Open a public LangSmith run for this example.
 
-```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -613,7 +636,7 @@ const fileIdMessage = new HumanMessage({
 >
 > Open a public LangSmith run for this example.
 
-```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -1076,7 +1099,7 @@ An agent harness sometimes adds a human message that the user did not type, such
 
 `addNotificationMetadata` returns a copy of a `HumanMessage` or `ToolMessage` with a `source` that names the feature that added it, and optional `data` with that feature's fields:
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage, addNotificationMetadata } from "@langchain/core/messages";
 
 const notification = addNotificationMetadata(
@@ -1087,7 +1110,7 @@ const notification = addNotificationMetadata(
 
 `getNotificationMetadata` returns the `source` and `data` of a notification, or `undefined` for any other message:
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { getNotificationMetadata } from "@langchain/core/messages";
 
 for (const message of messages) {
@@ -1121,7 +1144,7 @@ Deep Agents notification sources include:
 
 You can serialize messages to plain objects for storage and deserialize back to message instances. This is useful for persisting conversation history and resuming sessions.
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage } from "@langchain/core/messages";
 import { load } from "@langchain/core/load";
 

@@ -9,7 +9,7 @@
 
 它通过根据可配置策略检查每个工具调用来实现此目的。如果需要干预，中间件会发出 [interrupt](https://reference.langchain.com/python/langgraph/types/interrupt) 来停止执行。图状态使用LangGraph的[persistence layer](/oss/python/langgraph/persistence)保存，因此执行可以安全地暂停并稍后恢复。
 
-然后，人类的决定决定接下来会发生什么：该操作可以按原样批准 (`approve`)、在运行前修改 (`edit`)、拒绝反馈 (`reject`) 或直接响应 (`respond`)“询问用户”风格的工具。
+然后，人类的决定决定接下来会发生什么：该操作可以按原样批准（`approve`），在运行前修改（`edit`），拒绝反馈（`reject`），或者直接响应（`respond`）“询问用户”风格的工具。
 
 ## 中断决策类型
 
@@ -75,9 +75,9 @@ agent = create_agent(
 > [!注意]
 >
 > 您必须配置一个检查指针以跨中断保持图形状态。
-> 在生产中，使用持久检查指针，例如 [⟦T57⟧](https://reference.langchain.com/python/langgraph/checkpoints/#langgraph.checkpoint.postgres.aio.AsyncPostgresSaver) 或 [⟦T58⟧](https://pypi.org/project/langgraph-checkpoint-mongodb/)。对于测试或原型设计，请使用[⟦T59⟧](https://reference.langchain.com/python/langgraph/checkpoints/#langgraph.checkpoint.memory.InMemorySaver)。
+> 在生产中，使用持久检查指针，例如 [⟦T58⟧](https://reference.langchain.com/python/langgraph/checkpoints/#langgraph.checkpoint.postgres.aio.AsyncPostgresSaver) 或 [⟦T59⟧](https://pypi.org/project/langgraph-checkpoint-mongodb/)。对于测试或原型设计，请使用[⟦T60⟧](https://reference.langchain.com/python/langgraph/checkpoints/#langgraph.checkpoint.memory.InMemorySaver)。
 >
-> 调用代理时，传递包含 **线程 ID** 的 `config` 将执行与会话线程关联起来。
+> 调用代理时，传递包含 **线程 ID** 的 `config`，以将执行与会话线程关联起来。
 > 详情请参阅[LangGraph interrupts documentation](/oss/python/langgraph/interrupts)。
 
 > [手风琴] 配置选项
@@ -92,7 +92,7 @@ agent = create_agent(
 >
 > **中断模式** `string`（默认：批量）
 >
-> 代理如何暂停以进行审查。 `"batched"` 每个模型回合都会引发一个中断，并以有序列表进行响应。 `"per_call"` 每个门控调用产生一个中断，由中断 ID 应答。 `"per_call"` 需要`langchain>=1.4.6`。参见[Set the interrupt mode](#set-the-interrupt-mode)。
+> 代理如何暂停以进行审查。 `"batched"` 每个模型回合都会引发一个中断，并以有序列表进行响应。 `"per_call"` 每个门控调用引发一个中断，由中断 ID 应答。 `"per_call"` 需要 `langchain>=1.4.6`。参见[Set the interrupt mode](#set-the-interrupt-mode)。
 >
 > **编辑_通知** `string | None`
 >> 在调用结果之前添加文本，审阅者将其替换为 `edit` 决策，以便模型知道调用已更改。默认为人工审阅者替换了呼叫的注释。通过 `None` 不添加任何内容。
@@ -113,7 +113,7 @@ agent = create_agent(
 
 ## 条件中断
 
-默认情况下，`interrupt_on` 中列出的每个工具调用都会暂停以供审核。要仅暂停某些调用，请将 `when` 谓词添加到工具的 `InterruptOnConfig`。该谓词接收 `ToolCallRequest` 并返回 `True` 以中断或返回 `False` 以自动批准，因此您可以控制工具的参数。
+默认情况下，`interrupt_on` 中列出的每个工具调用都会暂停以供审核。要仅暂停某些调用，请将 `when` 谓词添加到工具的 `InterruptOnConfig`。该谓词接收 `ToolCallRequest` 并返回 `True` 进行中断或 `False` 进行自动批准，因此您可以控制工具的参数。
 
 > [!注意]
 >
@@ -156,15 +156,15 @@ agent = create_agent(
     ],
     checkpointer=InMemorySaver(),
 )
-```当 `when` 谓词返回 `False` 时，调用将不间断地运行。当它返回 `True` 时，或者当您省略 `when` 时，呼叫将照常暂停。评估为 `False` 的调用永远不会暂停，因此审阅者只能看到需要做出决定的操作。
+```当 `when` 谓词返回 `False` 时，调用将不间断地运行。当它返回 `True` 时，或者当您省略 `when` 时，呼叫将照常暂停。计算结果为 `False` 的调用永远不会暂停，因此审阅者只能看到需要做出决定的操作。
 
-当代理恢复时，谓词再次运行，因此它必须为同一调用返回相同的结果。如果它在简历中返回`False`，则该工具将运行并且审阅者的答案将被忽略，即使是`reject`。在批处理模式下，如果仅部分调用的结果发生变化，中间件会引发 `ValueError`。
+当代理恢复时，谓词再次运行，因此它必须为同一调用返回相同的结果。如果它在简历中返回`False`，则该工具将运行并且审阅者的答案将被忽略，即使是`reject`。在批处理模式下，如果仅部分调用的结果发生变化，中间件将引发 `ValueError`。
 
 ## 设置中断模式
 
 中间件以两种模式之一暂停，使用 `interrupt_mode` 设置：
 
-* **`"per_call"`**：每个需要审查的工具调用在启动时都会引发自己的中断。每个中断都携带它接受的答案的[⟦T102⟧](/oss/python/langgraph/interrupts#define-an-interrupt-response-schema)。您可以通过一个决定来回答它，并以中断 ID 为关键。
+* **`"per_call"`**：每个需要审查的工具调用在启动时都会引发自己的中断。每个中断都携带它接受的答案的[⟦T103⟧](/oss/python/langgraph/interrupts#define-an-interrupt-response-schema)。您可以通过一个决定来回答它，并以中断 ID 为关键。
 * **`"batched"`**（默认）：每个模型回合一个中断会列出每个需要审核的调用。您以相同顺序列出一系列决定来回答。
 
 对新代理使用每次呼叫模式。 LangChain 计划在下一个主要版本中将其设为默认值。有关并排比较和每次调用模式解决的问题，请参阅[human-in-the-loop overview](/oss/python/concepts/human-in-the-loop)。
@@ -173,7 +173,7 @@ agent = create_agent(
 >
 > 每次调用中断需要`langchain>=1.4.6`。
 
-设置 `interrupt_mode="per_call"` 来单独查看每个工具调用。该代理对`write_file`和`execute_sql`进行门控，并让`read_data`无需审查即可运行：
+设置 `interrupt_mode="per_call"` 来单独查看每个工具调用。该代理对 `write_file` 和 `execute_sql` 进行门控，并让 `read_data` 无需审核即可运行：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -469,9 +469,60 @@ agent = create_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain.tools import tool
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def write_file(path: str, content: str) -> str:
+    """Write content to a file."""
+    return f"Wrote {len(content)} characters to {path}"
+
+
+@tool
+def execute_sql(query: str) -> str:
+    """Run a SQL query."""
+    return "Deleted 42 rows"
+
+
+@tool
+def read_data(table: str) -> str:
+    """Read rows from a table."""
+    return f"3 rows from {table}"
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[write_file, execute_sql, read_data],
+    middleware=[
+        HumanInTheLoopMiddleware(
+            interrupt_on={
+                "write_file": True,
+                "execute_sql": {"allowed_decisions": ["approve", "reject"]},
+                "read_data": False,
+            },
+            interrupt_mode="per_call",  # [!code highlight]
+        ),
+    ],
+    checkpointer=InMemorySaver(),
+)
+```
+
 ### 读取中断
 
-当模型一次调用所有三个工具时，`read_data` 会立即运行。这两个门控调用各自引发一个中断：
+当模型一次调用所有三个工具时，`read_data` 立即运行。这两个门控调用各自引发一个中断：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 config = {"configurable": {"thread_id": "1"}}
@@ -512,7 +563,7 @@ for interrupt in result.interrupts:
 > Wrote 14 characters to orders_archive.csv
 > ```> [选项卡] 编辑
 >
-> 使用新参数运行调用。 `edited_action.name` 必须保留 `write_file`，并且 `edited_action.args` 必须匹配 `write_file` 的参数模式。工具未声明的参数将被忽略，就像模型发送它们时一样。
+> 使用新参数运行调用。 `edited_action.name` 必须保持 `write_file`，并且 `edited_action.args` 必须匹配 `write_file` 的参数模式。工具未声明的参数将被忽略，就像模型发送它们时一样。
 >
 > ```json Schema branch theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > {
@@ -649,11 +700,11 @@ result = agent.invoke(
 
 在每次调用模式下，审查在工具调用开始时在工具调用中间件链内进行：* 在工具重试或错误处理中间件之前列出`HumanInTheLoopMiddleware`，例如[ToolRetryMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware)和[ToolErrorMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_error/ToolErrorMiddleware)，因此它将它们包装起来。否则，重试的调用会再次询问审阅者，并且会重试无效的答案或将其作为工具错误返回给模型。
 * 当代理恢复时，`HumanInTheLoopMiddleware`之前列出的中间件将再次运行直到暂停，因此在调用其处理程序之前它不能有副作用。该工具仅在回答后运行。
-* 每次调用开始时都会运行 [⟦T142⟧ predicate](#conditional-interrupts)，因此它收到的 [ToolCallRequest](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolCallRequest) 包含该工具。
+* 每次调用开始时都会运行 [⟦T143⟧ predicate](#conditional-interrupts)，因此它收到的 [ToolCallRequest](https://reference.langchain.com/python/langgraph.prebuilt/tool_node/ToolCallRequest) 包含该工具。
 
 ## 响应中断
 
-当您调用代理时，它会一直运行，直到完成或引发中断。当工具调用与您在`interrupt_on`中配置的策略匹配时，会触发中断。使用 `version="v2"`，结果是 `GraphOutput`，其 `interrupts` 属性包含需要审核的操作。然后，您可以将这些操作呈现给审阅者，并在做出决定后恢复执行。
+当您调用代理时，它会一直运行，直到完成或引发中断。当工具调用与您在`interrupt_on`中配置的策略匹配时，将触发中断。使用 `version="v2"`，结果是 `GraphOutput`，其 `interrupts` 属性包含需要审核的操作。然后，您可以将这些操作呈现给审阅者，并在做出决定后恢复执行。
 
 本节中的示例和下面的决策类型使用默认的批处理模式。对于每次调用模式，请参阅[Pause once per tool call](#pause-once-per-tool-call)。
 
@@ -796,7 +847,7 @@ agent.invoke(
 > )
 > ```
 >
-> `message` 作为反馈添加到对话中，以帮助代理了解操作被拒绝的原因以及应该做什么。当您省略 `message` 时，中间件将使用默认拒绝消息，告诉模型该工具尚未执行，并且除非用户要求，否则不要重试相同的工具调用。对于副作用工具，提供特定于域的消息，明确说明代理是否应该放弃操作、提出后续问题或尝试更安全的替代方案。> [选项卡] 回复
+> `message` 作为反馈添加到对话中，以帮助代理了解操作被拒绝的原因以及应该做什么。当您省略 `message` 时，中间件将使用默认拒绝消息，告诉模型该工具未执行，并且除非用户要求，否则不要重试相同的工具调用。对于副作用工具，提供特定于域的消息，明确说明代理是否应该放弃操作、提出后续问题或尝试更安全的替代方案。> [选项卡] 回复
 >
 > 使用 `respond` 作为“询问用户”风格的工具，该工具的真正实现是人类的回复。 `message`内容直接作为工具结果返回；该工具本身不被执行。
 >
@@ -825,7 +876,7 @@ agent.invoke(
 
 ***
 
-### 多项决策
+### 多项决定
 
 当审查多个操作时，请按照中断中出现的顺序为每个操作提供决策：
 
@@ -924,7 +975,7 @@ for chunk in agent.stream(
 2. 中间件检查工具调用的响应。
 3. 如果任何调用需要人工输入，中间件将使用 `action_requests` 和 `review_configs` 构建 [HITLRequest](https://reference.langchain.com/python/langchain/agents/middleware/human_in_the_loop/HITLRequest) 并调用 [interrupt](https://reference.langchain.com/python/langgraph/types/interrupt)。
 4. 代理等待人类的决定。
-5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，合成被拒绝的调用的[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，直接返回人工回复作为`respond`决策的[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，并恢复执行。
+5. 根据`HITLResponse`决策，中间件执行批准或编辑的调用，合成被拒绝的调用的[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，直接返回人工答复作为`respond`决策的[ToolMessage](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，并恢复执行。
 
 在 [per-call mode](#pause-once-per-tool-call) 中，`after_model` 钩子不执行任何操作。相反，中间件会在每个门控调用运行时暂停它，每次调用一个 [interrupt](https://reference.langchain.com/python/langgraph/types/interrupt)，并在调用决策到达后运行该工具。
 

@@ -52,7 +52,7 @@ flowchart TD
 * **有效扩展** - 添加数十或数百项技能，而无需压倒上下文
 * **简化对话历史记录** - 单个代理具有一个对话线程
 
-**什么是技能：** 正如克劳德·代码 (Claude Code) 所推广的那样，技能主要是基于提示的：针对特定业务任务的专门指令的独立单元。在 Claude Code 中，技能被公开为文件系统上包含文件的目录，通过文件操作发现。技能通过提示指导行为，并可以提供有关工具使用情况的信息或包括供编码代理执行的示例代码。
+**什么是技能：** 正如克劳德·代码 (Claude Code) 所推广的那样，技能主要是基于提示的：针对特定业务任务的专门指令的独立单元。在 Claude Code 中，技能被公开为文件系统上包含文件的目录，通过文件操作发现。技能通过提示指导行为，并可以提供有关工具使用的信息或包括供编码代理执行的示例代码。
 
 > [!提示]
 >
@@ -344,6 +344,44 @@ os.environ["LANGSMITH_API_KEY"] = getpass.getpass()
 > os.environ["OPENROUTER_API_KEY"] = "sk-..."
 >
 > model = ChatOpenRouter(model="auto")
+> ```
+
+> [选项卡] Vercel AI 网关
+>
+> 👉 阅读[Vercel AI Gateway chat model integration docs](/oss/python/integrations/chat/vercel-ai-gateway/)
+>
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> pip install -U "langchain[openai]"
+> ```
+>
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> uv add "langchain[openai]"
+> ```
+>
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+>
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
 > ```
 
 ## 1. 定义技能
@@ -1102,7 +1140,7 @@ This query:
 > * `load_skill` 按需加载工具
 > * `SkillMiddleware` 将技能描述注入系统提示符中
 > * 使用中间件和检查点创建代理
-> * 示例用法显示代理如何加载技能并编写 SQL 查询
+> * 示例用法显示代理如何加载技能和编写 SQL 查询
 >
 > 要运行此程序，您需要：
 >
@@ -1124,7 +1162,7 @@ This query:
 >
 > * **系统提示列表**：系统提示中的技能说明（本教程中使用）
 > * **基于文件**：通过扫描目录发现技能（克劳德代码方法）
-> * **基于注册表**：查询技能注册表服务或 API 以获取可用技能
+> * **基于注册表**：查询技能注册表服务或 API 以获得可用技能
 > * **动态查找**：通过工具调用列出可用技能
 >
 > **渐进式披露策略**（技能内容如何加载）：
@@ -1133,7 +1171,7 @@ This query:
 > * **基于搜索**：在特定技能的内容中搜索相关部分（例如，对技能文件使用 grep/read 操作）
 > * **分层**：首先加载技能概述，然后深入到特定的小节
 >
-> **尺寸考虑因素**（未校准的心智模型 - 针对您的系统进行优化）：
+> **尺寸注意事项**（未校准的心智模型 - 针对您的系统进行优化）：
 >
 > * **小技能** (\< 1K tokens / \~750 words): Can be included directly in system prompt and cached with prompt caching for cost savings and faster responses
 > * **中等技能** (1-10K 令牌/\~750-7.5K 单词)：受益于按需加载以避免上下文开销（本教程）
@@ -1166,7 +1204,7 @@ This query:
 * 探索管理代理上下文的[context engineering](/oss/python/langchain/context-engineering)技术
 * 探索 [handoffs pattern](/oss/python/langchain/multi-agent/handoffs-customer-support) 的顺序工作流程
 * 阅读[subagents pattern](/oss/python/langchain/multi-agent/subagents-personal-assistant)了解并行任务路由
-* 有关专业代理的其他方法，请参阅[multi-agent patterns](/oss/python/langchain/multi-agent)
+* 请参阅[multi-agent patterns](/oss/python/langchain/multi-agent)了解专业代理的其他方法
 * 使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-multi-agent-skills-sql-assistant)调试和监控技能加载
 
 ***

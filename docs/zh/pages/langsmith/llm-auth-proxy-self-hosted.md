@@ -56,7 +56,7 @@ config:
   llmAuthProxyIssuer: "langsmith"
 ````config.llmAuthProxyIssuer` 在签名的 JWT 中设置 `iss` 声明。使用 `langsmith` 匹配 SaaS 默认值，或使用 `langsmith:self-hosted:<short_identifier>` 等自定义标识符来区分您的安装。该值必须与 [Step 4](#4-install-the-auth-proxy-helm-chart) 中的身份验证代理图表中的 `jwtIssuer` 匹配。
 
-## 2. 为您的组织启用 LLM Auth 代理
+## 2. 为您的组织启用 LLM 身份验证代理
 
 > [选项卡] 自托管
 >
@@ -88,7 +88,7 @@ config:
 
 > [选项卡] SaaS
 >
-> 通过 [Support Portal](https://support.langchain.com) 联系技术支持，为您的组织启用 LLM Auth 代理。
+> 通过 [Support Portal](https://support.langchain.com) 联系技术支持，为您的组织启用 LLM 身份验证代理。
 
 ## 3. 在LangSmith中配置组织设置
 
@@ -167,7 +167,7 @@ authProxy:
 
 您的 `ext_authz` 服务可以通过两种方式运行：
 
-* **Sidecar：** 在与代理相同的 pod 中运行服务。在 `authProxy.deployment.sidecars` 下添加容器，并在 `values.yaml` 中的 `authProxy.deployment.volumes` 下添加任何所需卷。使用 `localhost` URL，例如 `http://localhost:10002`。
+* **Sidecar：** 在与代理相同的 pod 中运行服务。在`authProxy.deployment.sidecars`下添加容器，并在`values.yaml`中的`authProxy.deployment.volumes`下添加任何所需的卷。使用 `localhost` URL，例如 `http://localhost:10002`。
 * **单独部署：**独立部署服务并指向`extAuthz.serviceUrl`。使用集群内 DNS 名称，例如 `http://my-auth-service.my-namespace.svc.cluster.local:8080`，或者如果服务有自己的入口，则使用外部 HTTPS URL。
 
 ### 示例部署

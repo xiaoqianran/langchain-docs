@@ -324,6 +324,44 @@ os.environ["LANGSMITH_API_KEY"] = getpass.getpass()
 > model = ChatOpenRouter(model="auto")
 > ```
 
+> [选项卡] Vercel AI 网关
+>
+> 👉 阅读[Vercel AI Gateway chat model integration docs](/oss/python/integrations/chat/vercel-ai-gateway/)
+>
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> pip install -U "langchain[openai]"
+> ```
+>
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> uv add "langchain[openai]"
+> ```
+>
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+>
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+
 ## 1.定义自定义状态
 
 首先，定义一个自定义状态模式来跟踪当前处于活动状态的步骤：
@@ -341,9 +379,9 @@ class SupportState(AgentState):  # [!code highlight]
     current_step: NotRequired[SupportStep]  # [!code highlight]
     warranty_status: NotRequired[Literal["in_warranty", "out_of_warranty"]]
     issue_type: NotRequired[Literal["hardware", "software"]]
-```
+````current_step` 字段是状态机模式的核心 - 它决定每轮加载哪个配置（提示+工具）。
 
-`current_step` 字段是状态机模式的核心 - 它决定每轮加载哪个配置（提示+工具）。## 2. 创建管理工作流程状态的工具
+## 2. 创建管理工作流程状态的工具
 
 创建更新工作流程状态的工具。这些工具允许代理记录信息并过渡到下一步。
 
@@ -407,7 +445,7 @@ def provide_solution(solution: str) -> str:
     return f"Solution provided: {solution}"
 ```
 
-请注意`record_warranty_status`和`record_issue_type`如何返回更新数据（`warranty_status`、`issue_type`）和`current_step`的`Command`对象。这就是状态机的工作原理 - 工具控制工作流程的进展。
+请注意 `record_warranty_status` 和 `record_issue_type` 如何返回更新数据（`warranty_status`、`issue_type`）和 `current_step` 的 `Command` 对象。这就是状态机的工作原理 - 工具控制工作流程的进展。
 
 ## 3. 定义步骤配置
 
@@ -484,9 +522,7 @@ STEP_CONFIG = {
 * 了解工作流依赖关系（`requires`字段）
 * 使用带有状态变量的提示模板（例如，`{warranty_status}`）
 
-## 4. 创建基于步骤的中间件
-
-创建从状态读取 `current_step` 并应用适当配置的中间件。我们将使用 `@wrap_model_call` 装饰器来实现干净的实现：
+## 4. 创建基于步骤的中间件创建从状态读取 `current_step` 并应用适当配置的中间件。我们将使用 `@wrap_model_call` 装饰器来实现干净的实现：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents.middleware import wrap_model_call, ModelRequest, ModelResponse
@@ -522,10 +558,12 @@ def apply_step_config(
     return handler(request)
 ```
 
-这个中间件：1. **读取当前步骤**：从状态获取`current_step`（默认为“warranty_collector”）。
+这个中间件：
+
+1. **读取当前步骤**：从状态获取`current_step`（默认为“warranty_collector”）。
 2. **查找配置**：在`STEP_CONFIG`中查找匹配条目。
 3. **验证依赖关系**：确保所需的状态字段存在。
-4. **格式化提示**：将状态值插入提示模板中。
+4. **格式化提示**：将状态值注入到提示模板中。
 5. **应用配置**：覆盖系统提示和可用工具。
 
 `request.override()` 方法是关键 - 它允许我们根据状态动态更改代理的行为，而无需创建单独的代理实例。
@@ -611,15 +649,15 @@ for msg in result['messages']:
     msg.pretty_print()
 ```
 
-预期流量：
-
-1. **保修验证步骤**：询问保修状态
+预期流量：1. **保修验证步骤**：询问保修状态
 2. **问题分类步骤**：询问问题，确定其硬件
 3. **解决步骤**：提供保修维修说明
 
 ## 7. 理解状态转换
 
-让我们追踪一下每个回合会发生什么：### 第 1 回合：初始消息
+让我们追踪一下每个回合会发生什么：
+
+### 第 1 回合：初始消息
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -1001,6 +1039,4 @@ if __name__ == "__main__":
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
-
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/multi-agent/handoffs-customer-support.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/multi-agent/handoffs-customer-support.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

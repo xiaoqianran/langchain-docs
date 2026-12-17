@@ -1197,12 +1197,6 @@
           "rel": "langsmith/data-purging-compliance.md"
         }
       ],
-      "data-storage-and-privacy": [
-        {
-          "title": "Data storage and privacy",
-          "rel": "langsmith/data-storage-and-privacy.md"
-        }
-      ],
       "dataset-json-types": [
         {
           "title": "Dataset prebuilt JSON schema types",
@@ -3005,7 +2999,7 @@
       ],
       "self-hosted-mission-control": [
         {
-          "title": "Install Mission Control",
+          "title": "Mission Control",
           "rel": "langsmith/self-hosted-mission-control.md"
         }
       ],
@@ -3199,6 +3193,12 @@
         {
           "title": "How to define a summary evaluator",
           "rel": "langsmith/summary.md"
+        }
+      ],
+      "telemetry-and-local-data": [
+        {
+          "title": "Telemetry and local data",
+          "rel": "langsmith/telemetry-and-local-data.md"
         }
       ],
       "test-from-playground": [

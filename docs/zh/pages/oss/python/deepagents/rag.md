@@ -12,7 +12,7 @@ Deep Agents 的 RAG 模式，包括技能引导检索、标题分级以及索引
 
 [Deep Agents](/oss/python/deepagents/overview) 为您提供 RAG 的原语：自定义检索工具、[filesystem backend](/oss/python/deepagents/backends)、[subagents](/oss/python/deepagents/subagents)、[skills](/oss/python/deepagents/skills) 和 [grading rubrics](/oss/python/deepagents/rubric)。您可以根据您的语料库大小、延迟要求以及答案必须以源数据为基础的严格程度，以不同的方式组合它们。
 
-本指南介绍了几种 RAG 模式，并介绍了一个端到端示例：一个文档问答代理，它对 [docs.langchain.com](https://docs.langchain.com) 的子集进行索引，在查询时检索相关块，将它们卸载到文件系统，并将分析委托给子代理，以便协调器上下文保持干净。
+本指南介绍了几种 RAG 模式并介绍了一个端到端示例：一个文档问答代理，它对 [docs.langchain.com](https://docs.langchain.com) 的子集进行索引，在查询时检索相关块，将它们卸载到文件系统，并将分析委托给子代理，以便协调器上下文保持干净。
 
 ## RAG 图案Deep Agents 允许您以多种方式协调检索、分析和综合：
 
@@ -190,7 +190,38 @@ result = baseline_agent.invoke(
 print(result["messages"][-1].text)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/336e11e6-9055-453f-8bfa-6c8e35da8075/r)
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain.messages import HumanMessage
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+EXAMPLE_QUERY = "How do I stream intermediate tool results from a subagent?"
+
+baseline_agent = create_deep_agent(
+    model=gateway_model,
+    tools=[],
+    system_prompt=(
+        "You are a helpful LangChain documentation assistant. "
+        "Answer questions about LangChain APIs and patterns."
+    ),
+)
+
+result = baseline_agent.invoke(
+    {"messages": [HumanMessage(content=EXAMPLE_QUERY)]}
+)
+
+print(result["messages"][-1].text)
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/2cfc75f0-0b35-4c97-8167-8c6625a8d365/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -237,6 +268,7 @@ uv sync
 export OPENAI_API_KEY="your_openai_api_key"
 export ANTHROPIC_API_KEY="your_anthropic_api_key"   # If using Claude
 export GOOGLE_API_KEY="your_google_api_key"         # If using Gemini
+export AI_GATEWAY_API_KEY="your_ai_gateway_api_key" # If using Vercel AI Gateway
 ```
 
 对于任何其他提供商，请参阅相应的 [chat model](/oss/python/integrations/chat) 文档。
@@ -269,12 +301,12 @@ os.environ["LANGSMITH_API_KEY"] = getpass.getpass()
 
 索引通常分四个步骤进行：
 
-1. **[Load](#load-documents)**：将数据源加载到[⟦T88⟧](https://reference.langchain.com/python/langchain-core/documents/base/Document)对象中。
+1. **[Load](#load-documents)**：将数据源加载到[⟦T90⟧](https://reference.langchain.com/python/langchain-core/documents/base/Document)对象中。
 2. **[Split](#split-documents)**：使用[text splitters](/oss/python/integrations/splitters)将大的`Document`分解成更小的块。这对于索引数据并将其传递给模型都很有用，因为大块更难搜索，并且要么不适合模型的有限上下文窗口，要么使用比必要的更多的标记。
 3. **[Embed](#select-an-embeddings-model)**：[Embeddings](/oss/python/integrations/embeddings)模型将每个块转换为捕获其含义的数字向量，从而实现对内容的相似性搜索。
 4. **[Store](#store-chunks-and-embeddings-in-vectorstore)**：使用[VectorStore](/oss/python/integrations/vectorstores)来索引块及其嵌入以进行检索。
 
-![index_diagram](https://mintcdn.com/langchain-5e9cc07a/I6RpA28iE233vhYX/images/rag_indexing.png?fit=max\&auto=format\&n=I6RpA28iE233vhYX\&q=85\&s=21403ce0d0c772da84dcc5b75cff4451)在索引步骤中，获取文档页面，将它们分成块，嵌入块，并将它们存储在`VectorStore`中。代理在运行时搜索该索引；它不会重新获取每个问题的完整网站。
+![index_diagram](https://mintcdn.com/langchain-5e9cc07a/I6RpA28iE233vhYX/images/rag_indexing.png?fit=max\&auto=format\&n=I6RpA28iE233vhYX\&q=85\&s=21403ce0d0c772da84dcc5b75cff4451)在索引步骤中，获取文档页面，将它们分成块，嵌入块，并将它们存储在`VectorStore`中。代理在运行时搜索该索引；它不会重新获取每个问题的完整站点。
 
 LangChain 在 `https://docs.langchain.com/{path}.md` 发布降价。本教程对开源文档路径的精选列表进行索引。您可以扩展 `DOC_PATHS` 或解析 [llms.txt](https://docs.langchain.com/llms.txt) 中的 URL 以覆盖更多页面。
 
@@ -367,7 +399,7 @@ Total characters: 589579
 ### 分割文档加载的文档很长，总共超过 100k 个标记，这使得它太大而无法适应许多模型的上下文窗口。
 即使对于那些可以在其上下文窗口中容纳完整语料库的模型，模型也可能很难在很长的输入中找到信息。对大量内容使用上下文窗口也不是令牌有效的。
 
-为了便于使用，将 [⟦T97⟧](https://reference.langchain.com/python/langchain-core/documents/base/Document) 对象分割成块。这些块将在接下来的步骤中用于嵌入和向量存储。
+为了便于使用，将 [⟦T99⟧](https://reference.langchain.com/python/langchain-core/documents/base/Document) 对象分割成块。这些块将在接下来的步骤中用于嵌入和向量存储。
 
 使用 `RecursiveCharacterTextSplitter` 使用常见分隔符（例如换行符）递归拆分文档，直到每个块的大小合适。
 对于通用文本用例，推荐使用 `RecursiveCharacterTextSplitter` `TextSplitter`。
@@ -382,7 +414,7 @@ print(f"Split documentation into {len(all_splits)} chunks.")
 Split documentation into 782 chunks.
 ```
 
-如果您想了解有关文本拆分器的更多信息，请查看 [⟦T101⟧ interface](https://reference.langchain.com/python/langchain-text-splitters/base/TextSplitter) 和 [text splitter integrations](/oss/python/integrations/splitters/)。有关选择块大小和拆分策略的指南，请参阅[Chunk documents for retrieval](/oss/python/langchain/chunking)。
+如果您想了解有关文本拆分器的更多信息，请查看 [⟦T103⟧ interface](https://reference.langchain.com/python/langchain-text-splitters/base/TextSplitter) 和 [text splitter integrations](/oss/python/integrations/splitters/)。有关选择块大小和拆分策略的指南，请参阅[Chunk documents for retrieval](/oss/python/langchain/chunking)。
 
 ### 选择嵌入模型
 
@@ -485,7 +517,7 @@ Split documentation into 782 chunks.
 > )
 > ```
 
-> [标签] 奥拉玛
+> [标签] 奥拉马
 >
 > ```shell theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -qU langchain-ollama
@@ -643,7 +675,7 @@ Split documentation into 782 chunks.
 >
 > 在索引文档和查询文档时，使用具有兼容向量维度的相同嵌入模型。如果您更改嵌入模型，请重新嵌入文档并重新索引。
 
-### 在 VectorStore 中存储块和嵌入[⟦T102⟧](/oss/python/integrations/vectorstores) 保留文档块及其嵌入，使相似性搜索能够在用户提出问题时检索相关部分。
+### 在 VectorStore 中存储块和嵌入[⟦T104⟧](/oss/python/integrations/vectorstores) 保留文档块及其嵌入，使相似性搜索能够在用户提出问题时检索相关部分。
 您可以从许多不同的[vector store integrations](/oss/python/integrations/vectorstores/)中进行选择，它们都使用相同的[Interface](https://reference.langchain.com/python/langchain-core/vectorstores/base/VectorStore)。
 使用您在上一步中选择的嵌入模型来配置您的 `VectorStore`：
 
@@ -967,7 +999,6 @@ Your role is to coordinate chunk analysis by delegating to the chunk-analyst sub
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -990,10 +1021,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="google_genai:gemini-4-hydrogen")
-
 agent = create_deep_agent(
-    model=model,
+    model="google_genai:gemini-4-hydrogen",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1003,7 +1032,6 @@ agent = create_deep_agent(
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1026,10 +1054,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="openai:gpt-6.1-sol")
-
 agent = create_deep_agent(
-    model=model,
+    model="openai:gpt-6.1-sol",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1039,7 +1065,6 @@ agent = create_deep_agent(
 
 ```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1062,10 +1087,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="anthropic:claude-sonnet-5")
-
 agent = create_deep_agent(
-    model=model,
+    model="anthropic:claude-sonnet-5",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1075,7 +1098,6 @@ agent = create_deep_agent(
 
 ```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1098,10 +1120,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="openrouter:z-ai/glm-5.2")
-
 agent = create_deep_agent(
-    model=model,
+    model="openrouter:z-ai/glm-5.2",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1111,7 +1131,6 @@ agent = create_deep_agent(
 
 ```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1134,10 +1153,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="fireworks:accounts/fireworks/models/glm-5p2")
-
 agent = create_deep_agent(
-    model=model,
+    model="fireworks:accounts/fireworks/models/glm-5p2",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1147,7 +1164,6 @@ agent = create_deep_agent(
 
 ```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1170,10 +1186,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="baseten:zai-org/GLM-5.2")
-
 agent = create_deep_agent(
-    model=model,
+    model="baseten:zai-org/GLM-5.2",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1183,7 +1197,6 @@ agent = create_deep_agent(
 
 ```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1206,10 +1219,50 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="ollama:north-mini-code-1.0")
+agent = create_deep_agent(
+    model="ollama:north-mini-code-1.0",
+    tools=[search_documentation],
+    backend=backend,
+    system_prompt=INSTRUCTIONS,
+    subagents=[chunk_analyst_subagent],
+)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+max_concurrent_analysts = 3
+
+INSTRUCTIONS = (
+    RAG_WORKFLOW_INSTRUCTIONS
+    + "\n\n"
+    + "=" * 80
+    + "\n\n"
+    + SUBAGENT_DELEGATION_INSTRUCTIONS.format(
+        max_concurrent_analysts=max_concurrent_analysts,
+    )
+)
+
+chunk_analyst_subagent = {
+    "name": "chunk-analyst",
+    "description": (
+        "Analyze one retrieved documentation chunk file. "
+        "Pass the user question and a single file path under /retrieved/."
+    ),
+    "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
+}
 
 agent = create_deep_agent(
-    model=model,
+    model=gateway_model,
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1443,13 +1496,13 @@ if __name__ == "__main__":
             print(msg.text)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/271a39b5-4e81-4f82-a034-d5f3817a2393/r)
+> [卡][View example trace](https://smith.langchain.com/public/ef5886ba-170f-4ce3-9933-d25f1bda4cdb/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
 ## 后续步骤
 
-您使用 [⟦T123⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 实现了一种 RAG 模式。将其与其他 Deep Agents 功能相结合，或尝试与 [RAG patterns](#rag-patterns) 不同的模式：* 将 [Skills](/oss/python/deepagents/skills) 添加到包检索工作流程和特定领域的搜索指南
+您使用 [⟦T125⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 实现了一种 RAG 模式。将其与其他 Deep Agents 功能相结合，或尝试与 [RAG patterns](#rag-patterns) 不同的模式：* 将 [Skills](/oss/python/deepagents/skills) 添加到包检索工作流程和特定领域的搜索指南
 * [Evaluate a RAG application](/langsmith/evaluate-rag-tutorial) 与 LangSmith 数据集和评估器
 * [Chunk documents for retrieval](/oss/python/langchain/chunking) 提高检索质量
 * 阅读 [Context engineering](/oss/python/deepagents/context-engineering) 了解卸载和子代理隔离策略
@@ -1458,6 +1511,6 @@ if __name__ == "__main__":
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/rag.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -18,7 +18,7 @@ LangChain 流媒体可以实现什么：
 
 * [**Stream agent progress**](#agent-progress)——在每个代理步骤之后获取状态更新。
 * [**Stream LLM tokens**](#llm-tokens)—生成时流式传输语言模型标记。
-* [**Stream thinking / reasoning tokens**](#streaming-thinking-/-reasoning-tokens)—生成的表面模型推理。
+* [**Stream thinking / reasoning tokens**](#streaming-thinking-/-reasoning-tokens)—生成时的表面模型推理。
 * [**Stream custom updates**](#custom-updates)—发出用户定义的信号（例如，`"Fetched 10/100 records"`）。
 * [**Stream multiple modes**](#stream-multiple-modes)—从`updates`（代理进度）、`messages`（LLM 代币+元数据）或`custom`（任意用户数据）中进行选择。
 
@@ -26,7 +26,7 @@ LangChain 流媒体可以实现什么：
 
 ## 支持的流模式
 
-将以下一种或多种流模式作为列表传递给 [⟦T46⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.stream) 或 [⟦T47⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.astream) 方法：|模式|描述 |
+将以下一种或多种流模式作为列表传递给 [⟦T48⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.stream) 或 [⟦T49⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.astream) 方法：|模式|描述 |
 | - | - |
 | `updates` |每个代理步骤后流状态更新。如果在同一步骤中进行多个更新（例如，运行多个节点），则这些更新将单独进行流式传输。 |
 | `messages` |从调用 LLM 的任何图形节点流式传输 `(token, metadata)` 的元组。 |
@@ -34,12 +34,12 @@ LangChain 流媒体可以实现什么：
 
 ## 代理进度
 
-要流式传输代理进度，请使用 [⟦T52⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.stream) 或 [⟦T53⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.astream) 方法与 `stream_mode="updates"`。这会在每个代理步骤之后发出一个事件。
+要流式传输代理进度，请使用 [⟦T54⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.stream) 或 [⟦T55⟧](https://reference.langchain.com/python/langgraph/graphs/#langgraph.graph.state.CompiledStateGraph.astream) 方法与 `stream_mode="updates"`。这会在每个代理步骤之后发出一个事件。
 
 例如，如果您有一个代理调用一次工具，您应该会看到以下更新：
 
-* **LLM 节点**：[⟦T55⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 带有工具调用请求
-* **工具节点**：[⟦T56⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)及执行结果
+* **LLM 节点**：[⟦T57⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 带有工具调用请求
+* **工具节点**：[⟦T58⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)及执行结果
 * **LLM节点**：最终AI响应
 
 通过 `config` 传递 `thread_id`，因此对话会被检查点，后续回合可以恢复相同的历史记录。 `thread_id` 独立于`stream_mode`；您还可以将 `context` 与其一起传递，以获取工具从 `runtime.context` 读取的每次运行数据。
@@ -233,7 +233,43 @@ for chunk in agent.stream(  # [!code highlight]
             print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/d03fd07d-595e-403a-9ac0-9aed4b9d5e6d/r)
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[get_weather],
+    checkpointer=InMemorySaver()
+)
+config = {"configurable": {"thread_id": str(uuid7())}}
+for chunk in agent.stream(  # [!code highlight]
+    {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
+    config=config,
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/e8df27e5-4ab1-4755-aa81-0aa98c6cc185/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -376,11 +412,11 @@ content: [{'type': 'text', 'text': '!"\n\n'}]
 
 > [!注意]
 >
-> **将代理包装为父级 `StateGraph` 中的节点？** [⟦T68⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 返回已编译的图，因此将其用作节点使其成为子图。父图上的 `stream_mode="messages"` 不会从内部代理的 LLM 调用中发出令牌块，除非您传递 `subgraphs=True`。参见[Subgraph outputs](/oss/python/langgraph/streaming#subgraph-outputs)。
+> **将代理包装为父级 `StateGraph` 中的节点？** [⟦T70⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 返回已编译的图，因此将其用作节点使其成为子图。父图上的 `stream_mode="messages"` 不会从内部代理的 LLM 调用中发出令牌块，除非您传递 `subgraphs=True`。参见[Subgraph outputs](/oss/python/langgraph/streaming#subgraph-outputs)。
 
 ## 自定义更新
 
-要在工具执行时流式传输更新，您可以使用 [⟦T71⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer)。
+要在工具执行时流式传输更新，您可以使用 [⟦T73⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer)。
 
 ```python title="Streaming custom updates" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -416,7 +452,7 @@ Acquired data for city: San Francisco
 
 > [!注意]
 >
-> 如果您在工具中添加 [⟦T72⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer)，您将无法在 LangGraph 执行上下文之外调用该工具。
+> 如果您在工具中添加 [⟦T74⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer)，您将无法在 LangGraph 执行上下文之外调用该工具。
 
 ## 多种流模式
 
@@ -527,7 +563,7 @@ for chunk in agent.stream(
         print(text[0]["text"], end="")
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/bd79ab0d-e2eb-4775-838a-7404d3c8a453/r)
+> [卡][View example trace](https://smith.langchain.com/public/9cfa7a90-17ef-4d08-a147-074b48230295/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -538,11 +574,11 @@ for chunk in agent.stream(
 The weather in San Francisco is: It's always sunny in San Francisco!
 ```
 
-无论模型提供者如何，这都以相同的方式工作 - LangChain 通过 [⟦T86⟧](/oss/python/langchain/messages#standard-content-blocks) 属性将特定于提供者的格式（Anthropic `thinking` 块、OpenAI `reasoning` 摘要等）标准化为标准 `"reasoning"` 内容块类型。
+无论模型提供者如何，这都以相同的方式工作 - LangChain 通过 [⟦T88⟧](/oss/python/langchain/messages#standard-content-blocks) 属性将特定于提供者的格式（Anthropic `thinking` 块、OpenAI `reasoning` 摘要等）标准化为标准 `"reasoning"` 内容块类型。
 
 要直接从聊天模型流式传输推理令牌（无需代理），请参阅[streaming with chat models](/oss/python/langchain/models#reasoning)。
 
-### 流结构化输出使用最终的代理状态来读取经过验证的[structured output](/oss/python/langchain/structured-output)。使用[tool calling strategy](/oss/python/langchain/structured-output#tool-calling-strategy)，您还可以在模型生成工具调用参数块时对其进行流式传输。块可能只包含 JSON 片段，而不是独立的 JSON 对象。消息流可以包含其他工具调用，因此不要使用它来标识最终响应。
+### 流结构化输出使用最终的代理状态来读取经过验证的[structured output](/oss/python/langchain/structured-output)。使用 [tool calling strategy](/oss/python/langchain/structured-output#tool-calling-strategy)，您还可以在模型生成工具调用参数块时对其进行流式传输。块可能只包含 JSON 片段，而不是独立的 JSON 对象。消息流可以包含其他工具调用，因此不要使用它来标识最终响应。
 
 以下示例使用配置有工具调用策略的代理。它们从 `messages` 流模式记录参数块，然后从 `values` 流模式读取结构化响应。 `values` 流式传输完整状态快照；详情请参阅[LangGraph streaming](/oss/python/langgraph/streaming)。
 
@@ -854,6 +890,63 @@ for chunk in agent.stream(
 print(structured_response)
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/8dd3fd60-0068-4fff-ab35-ebbb2ec7c7ed/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 使用[provider strategy](/oss/python/langchain/structured-output#provider-strategy)，从最终状态读取相同的字段。此策略不使用工具调用来返回结构化响应。
 
 ### 流工具调用
@@ -863,7 +956,7 @@ print(structured_response)
 1. 生成部分JSON为[tool calls](/oss/python/langchain/models#tool-calling)
 2. 执行的已完成、已解析的工具调用
 
-指定 [⟦T90⟧](#llm-tokens) 将流式传输代理中所有 LLM 调用生成的增量 [message chunks](/oss/python/langchain/messages#streaming-and-chunks)。要使用已解析的工具调用访问已完成的消息：1. 如果这些消息在[state](/oss/python/langchain/short-term-memory)（如[⟦T91⟧](/oss/python/langchain/agents)的模型节点）中跟踪，则使用`stream_mode=["messages", "updates"]`通过[state updates](#agent-progress)访问已完成的消息（如下所示）。
+指定 [⟦T92⟧](#llm-tokens) 将流式传输代理中所有 LLM 调用生成的增量 [message chunks](/oss/python/langchain/messages#streaming-and-chunks)。要使用已解析的工具调用访问已完成的消息：1. 如果这些消息在[state](/oss/python/langchain/short-term-memory)（如[⟦T93⟧](/oss/python/langchain/agents)的模型节点）中跟踪，则使用`stream_mode=["messages", "updates"]`通过[state updates](#agent-progress)访问已完成的消息（如下所示）。
 2. 如果状态中未跟踪这些消息，请使用 [custom updates](#custom-updates) 或在流循环期间聚合块 ([next section](#accessing-completed-messages))。
 
 > [!注意]
@@ -1274,11 +1367,11 @@ Tool response: [{'type': 'text', 'text': "It's always sunny in San Francisco!"}]
 
 当代理中的任何点存在多个 LLM 时，通常需要在生成消息时消除消息来源的歧义。
 
-为此，请在创建代理时将 [⟦T95⟧](https://reference.langchain.com/python/langchain/agents/create_agent) 传递给每个代理。当在 `"messages"` 模式下进行流式传输时，可以通过 `lc_agent_name` 键在元数据中使用该名称。
+为此，请在创建每个代理时将 [⟦T97⟧](https://reference.langchain.com/python/langchain/agents/create_agent) 传递给它。当在 `"messages"` 模式下进行流式传输时，可以通过 `lc_agent_name` 键在元数据中使用该名称。
 
 下面，我们更新[streaming tool calls](#streaming-tool-calls)示例：1. 我们用内部调用代理的`call_weather_agent`工具替换我们的工具
 2. 我们为每个代理添加一个`name`
-3. 我们在创建流时指定[⟦T100⟧](/oss/python/langgraph/use-subgraphs#stream-subgraph-outputs)
+3. 我们在创建流时指定[⟦T102⟧](/oss/python/langgraph/use-subgraphs#stream-subgraph-outputs)
 4. 我们的流处理与之前相同，但我们添加了逻辑来使用 `create_agent` 的 `name` 参数来跟踪哪个代理处于活动状态
 
 > [!提示]
@@ -1466,7 +1559,7 @@ print(result.interrupts)  # tuple of Interrupt objects (empty if none)
 
 有关 v2 格式的更多详细信息，请参阅 [LangGraph streaming docs](/oss/python/langgraph/streaming#stream-output-format-v2)，包括类型缩小、Pydantic/数据类强制和子图流。
 
-＃＃ 有关的* [Frontend streaming](/oss/python/langchain/frontend/overview)—使用 [⟦T120⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 构建 React UI 以实现实时代理交互
+＃＃ 有关的* [Frontend streaming](/oss/python/langchain/frontend/overview)—使用 [⟦T122⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 构建 React UI 以实现实时代理交互
 * [Streaming with chat models](/oss/python/langchain/models#stream)—直接从聊天模型流式传输令牌，无需使用代理或图
 * [Reasoning with chat models](/oss/python/langchain/models#reasoning)—配置和访问聊天模型的推理输出
 * [Standard content blocks](/oss/python/langchain/messages#standard-content-blocks)—了解用于推理、文本和其他内容类型的标准化内容块格式

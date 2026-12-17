@@ -20,7 +20,7 @@ Deployments use the newest `stable` version by default and are automatically upd
 
 ## v0.21
 
-Latest version: `0.21.0rc5`
+Latest version: `0.21.0rc6`
 
 This minor line is still a release candidate. The last stable release is `0.20.4`.
 
@@ -65,6 +65,7 @@ This minor line is still a release candidate. The last stable release is `0.20.4
 * Fixed Agent Server startup failures when BYOC or self-hosted deployments use an organization-scoped LangSmith API key.
 * Fixes "database is locked" errors when two local dev servers share one SQLite file on Windows
 * Updates the thread event streaming deprecation warning: apps on `@langchain/vue`, `@langchain/svelte` or `@langchain/angular` 1.x now move to `client.runs.stream` from `@langchain/langgraph-sdk`, since those packages are no longer maintained.
+* Shows a readable message and a stable error code instead of "An internal error occurred" when a model provider rejects a request, such as an invalid API key or a rate limit. Applies to provider packages that raise langchain-core's model errors (langchain-core 1.6.0 or later).
 
 #### Security
 
@@ -80,6 +81,14 @@ This minor line is still a release candidate. The last stable release is `0.20.4
 * Deprecates the thread event streaming endpoints (`POST /threads/{thread_id}/stream/events`, its WebSocket, and `POST /threads/{thread_id}/commands`), which now send `Deprecation` and `Link` headers and log a warning. Use `POST /threads/{thread_id}/runs/stream` and `GET /threads/{thread_id}/stream` instead, or upgrade `@langchain/react` to 2.0.
 
 > [accordion] v0.21 releases
+>
+> **2026-12-16**
+>
+> ## v0.21.0rc6
+>
+> ### Fixes
+>
+> * Shows a readable message and a stable error code instead of "An internal error occurred" when a model provider rejects a request, such as an invalid API key or a rate limit. Applies to provider packages that raise langchain-core's model errors (langchain-core 1.6.0 or later).
 >
 > **2026-12-15**
 >

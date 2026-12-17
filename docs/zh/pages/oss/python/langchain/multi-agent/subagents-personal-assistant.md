@@ -15,9 +15,9 @@
 
 > [!注意]
 >
-> 如果您要从 [⟦T55⟧](https://github.com/langchain-ai/langgraph-supervisor-py) 软件包迁移，请参阅 [Migrate from langgraph-supervisor](/oss/python/migrate/langgraph-supervisor) 了解前后模式，包括中断和恢复流程。
+> 如果您要从 [⟦T59⟧](https://github.com/langchain-ai/langgraph-supervisor-py) 软件包迁移，请参阅 [Migrate from langgraph-supervisor](/oss/python/migrate/langgraph-supervisor) 了解前后模式，包括中断和恢复流程。
 
-### 为什么要使用主管？多代理架构允许您在工作人员之间划分 [tools](/oss/python/langchain/tools)，每个工作人员都有自己单独的提示或说明。考虑一个可以直接访问所有日历和电子邮件 API 的代理：它必须从许多类似的工具中进行选择，了解每个 API 的确切格式，并同时处理多个域。如果性能下降，将相关工具和关联提示分成逻辑组可能会有所帮助（部分是为了管理迭代改进）。
+### 为什么要使用主管？多代理架构允许您在工作人员之间划分[tools](/oss/python/langchain/tools)，每个工作人员都有自己单独的提示或说明。考虑一个可以直接访问所有日历和电子邮件 API 的代理：它必须从许多类似的工具中进行选择，了解每个 API 的确切格式，并同时处理多个域。如果性能下降，将相关工具和关联提示分成逻辑组可能会有所帮助（部分是为了管理迭代改进）。
 
 ### 概念
 
@@ -93,7 +93,7 @@ os.environ["LANGSMITH_API_KEY"] = getpass.getpass()
 > model = ChatOpenAI(model="gpt-6.1-sol")
 > ```
 
-> [标签] Anthropic
+> [选项卡] Anthropic
 >
 > 👉 阅读[Anthropic chat model integration docs](/oss/python/integrations/chat/anthropic/)
 >
@@ -292,6 +292,44 @@ os.environ["LANGSMITH_API_KEY"] = getpass.getpass()
 > os.environ["OPENROUTER_API_KEY"] = "sk-..."
 >
 > model = ChatOpenRouter(model="auto")
+> ```
+
+> [选项卡] Vercel AI 网关
+>
+> 👉 阅读[Vercel AI Gateway chat model integration docs](/oss/python/integrations/chat/vercel-ai-gateway/)
+>
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> pip install -U "langchain[openai]"
+> ```
+>
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> uv add "langchain[openai]"
+> ```
+>
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+>
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
 > ```
 
 ## 1. 定义工具
@@ -624,7 +662,7 @@ Let me know if you'd like to add more details to the meeting or include addition
 
 主管认识到这需要日历和电子邮件操作，因此致电 `schedule_event` 召开会议，然后致电 `manage_email` 进行提醒。每个子代理完成其任务，主管将两个结果合成为连贯的响应。> [!注意]
 >
-> 默认情况下，主管将任务按顺序分配给子代理。每个工具调用都会在下一个工具调用开始之前完成。然而，许多 LLM 将在单个响应中发出多个工具调用（如上面的跟踪所示，其中 `schedule_event` 和 `manage_email` 一起调用），运行时并行执行。您还可以配置显式并行调度。详情请参阅[⟦T64⟧ reference docs](https://reference.langchain.com/python/langgraph-supervisor/supervisor/create_supervisor)。
+> 默认情况下，主管将任务按顺序分配给子代理。每个工具调用都会在下一个工具调用开始之前完成。但是，许多 LLM 将在单个响应中发出多个工具调用（如上面的跟踪所示，其中 `schedule_event` 和 `manage_email` 一起调用），运行时并行执行。您还可以配置显式并行调度。详情请参阅[⟦T68⟧ reference docs](https://reference.langchain.com/python/langgraph-supervisor/supervisor/create_supervisor)。
 
 > [!提示]
 >
@@ -803,7 +841,7 @@ if __name__ == "__main__":
 
 ## 6. 添加人工参与审核
 
-谨慎的做法是纳入 [human-in-the-loop review](/oss/python/langchain/human-in-the-loop) 敏感操作。 LangChain 包括 [built-in middleware](/oss/python/langchain/human-in-the-loop#configuring-interrupts) 用于审查工具调用，在本例中为子代理调用的工具。
+谨慎地纳入 [human-in-the-loop review](/oss/python/langchain/human-in-the-loop) 敏感操作。 LangChain 包括 [built-in middleware](/oss/python/langchain/human-in-the-loop#configuring-interrupts) 用于审查工具调用，在本例中为子代理调用的工具。
 
 让我们为两个子代理添加人机交互审核：
 
@@ -915,7 +953,7 @@ Tool: send_email
 Args: {'to': ['designteam@example.com'], 'subject': 'Reminder: Review New Mockups Before Meeting Next Tuesday at 2pm', 'body': "Hello Team,\n\nThis is a reminder to review the new mockups ahead of our meeting scheduled for next Tuesday at 2pm. Your feedback and insights will be valuable for our discussion and next steps.\n\nPlease ensure you've gone through the designs and are ready to share your thoughts during the meeting.\n\nThank you!\n\nBest regards,\n[Your Name]"}
 ```
 
-中断 ID 在每次运行时都会发生变化，因此在选择决策时匹配操作请求的工具名称，然后在发送 [⟦T70⟧](https://reference.langchain.com/python/langgraph/types/Command) 时通过中断 ID 键入恢复映射。有关更多详细信息，请参阅[human-in-the-loop guide](/oss/python/langchain/human-in-the-loop)。出于演示目的，这里我们将接受日历事件，但编辑出站电子邮件的主题：
+中断 ID 在每次运行时都会发生变化，因此在选择决策时匹配操作请求的工具名称，然后在发送 [⟦T74⟧](https://reference.langchain.com/python/langgraph/types/Command) 时通过中断 ID 键入恢复映射。有关更多详细信息，请参阅[human-in-the-loop guide](/oss/python/langchain/human-in-the-loop)。出于演示目的，这里我们将接受日历事件，但编辑出站电子邮件的主题：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.types import Command # [!code highlight]

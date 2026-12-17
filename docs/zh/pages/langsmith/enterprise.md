@@ -8,7 +8,7 @@
 
 此页面是企业团队的参考中心，包含对您的组织重要的功能的信息，例如 [hosting options](#hosting-options)、[access control](#access-control)、[data privacy](#data-privacy-and-pii) 和 [cost controls](#cost-controls-and-usage)。
 
-有关 Enterprise [pricing](/langsmith/pricing-plans) 或入门的问题，请[contact our sales team](https://www.langchain.com/contact-sales)。
+有关 Enterprise [pricing](/langsmith/pricing-plans) 或入门的问题，[contact our sales team](https://www.langchain.com/contact-sales)。
 
 ## 托管选项
 
@@ -16,11 +16,11 @@
 
 > [卡][Cloud](/langsmith/cloud)
 >
-> 在 LangSmith 的托管云中托管 LangSmith，并驻留美国或欧盟数据。
+> 在美国、欧盟或亚太地区使用完全托管的 LangSmith。
 
-> [卡][Hybrid](/langsmith/hybrid)
+> [卡][BYOC](/langsmith/byoc)
 >
-> 在LangSmith的云中运行控制平面，在您自己的VPC中运行数据平面，以实现完全数据隔离。
+> 在您自己的云环境中运行 LangSmith 数据平面，而 LangChain 运行基础设施。
 
 > [卡][Self-hosted](/langsmith/self-hosted)
 >
@@ -38,7 +38,7 @@
 >
 > 为您的身份提供商配置 SAML 或 OIDC 单点登录和即时用户配置。
 
-> [卡片] [Organization setup](/langsmith/set-up-hierarchy)
+> [卡片][Organization setup](/langsmith/set-up-hierarchy)
 >
 > 在企业内创建和配置组织、工作区和用户层次结构。> [卡][Manage by API](/langsmith/manage-organization-by-api)
 >
@@ -66,11 +66,11 @@
 
 ## 数据隐私和 PII
 
-控制敏感数据的存储和访问方式。
+查看 LangSmith 如何保护存储的数据并限制对敏感数据的访问。
 
-> [卡][Data storage & privacy](/langsmith/data-storage-and-privacy)
+> [卡][Data protection](/langsmith/security-overview#data-protection)
 >
-> 了解 LangSmith 存储什么、加密的工作原理以及如何选择退出遥测和跟踪。
+> 检查传输中和静止时的加密、保留和删除以及对跟踪中敏感数据的控制。
 
 > [卡][PII controls with ABAC](/langsmith/abac)
 >
@@ -96,7 +96,7 @@
 
 > [卡][Granular usage reporting](/langsmith/granular-usage)
 >
-> 按工作区、项目、用户或 API 密钥细分跟踪使用情况，以归因跨团队的成本。
+> 按工作区、项目、用户或 API 密钥细分跟踪使用情况，以归因各个团队的成本。
 
 ## 安全与合规性
 
@@ -112,7 +112,7 @@
 
 > [卡][Scalability & resilience](/langsmith/scalability-and-resilience)
 >
-> 查看 SLA 保证、灾难恢复策略和高可用性配置。
+> 了解 Agent Server 及其队列如何扩展以及处理 Postgres 和 Redis 中的故障。
 
 ***
 

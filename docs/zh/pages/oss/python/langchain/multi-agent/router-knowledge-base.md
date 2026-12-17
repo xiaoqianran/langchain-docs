@@ -324,6 +324,44 @@ os.environ["LANGSMITH_API_KEY"] = getpass.getpass()
 > model = ChatOpenRouter(model="auto")
 > ```
 
+> [选项卡] Vercel AI 网关
+>
+> 👉 阅读[Vercel AI Gateway chat model integration docs](/oss/python/integrations/chat/vercel-ai-gateway/)
+>
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> pip install -U "langchain[openai]"
+> ```
+>
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> uv add "langchain[openai]"
+> ```
+>
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+>
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+
 ## 1. 定义状态
 
 首先，定义状态模式。我们使用三种类型：
@@ -587,7 +625,7 @@ workflow = (
 
 `add_conditional_edges` 调用通过 `route_to_agents` 函数将分类节点连接到代理节点。当`route_to_agents`返回多个`Send`对象时，这些节点并行执行。
 
-## 6. 使用路由器
+## 6.使用路由器
 
 使用跨越多个知识领域的查询来测试您的路由器：
 
@@ -997,7 +1035,7 @@ print(result["messages"][-1].content)
 当您满足以下条件时，路由器模式会表现出色：
 
 * **不同的垂直领域**：独立的知识领域，每个领域都需要专门的工具和提示
-* **并行查询需求**：受益于同时查询多个源的问题
+* **并行查询需求**：从同时查询多个源中受益的问题
 * **综合要求**：来自多个来源的结果需要组合成一致的响应
 
 该模式分为三个阶段：**分解**（分析查询并生成目标子问题）、**路由**（并行执行查询）和**合成**（组合结果）。> [!提示]
@@ -1006,12 +1044,12 @@ print(result["messages"][-1].content)
 >
 > 当您有多个独立的知识源、需要低延迟并行查询并希望对路由逻辑进行显式控制时，请使用路由器模式。
 >
-> 对于具有动态刀具选择的简单情况，请考虑[subagents pattern](/oss/python/langchain/multi-agent/subagents)。对于代理需要按顺序与用户对话的工作流程，请考虑[handoffs](/oss/python/langchain/multi-agent/handoffs)。
+> 对于具有动态刀具选择的更简单的情况，请考虑[subagents pattern](/oss/python/langchain/multi-agent/subagents)。对于代理需要按顺序与用户对话的工作流程，请考虑[handoffs](/oss/python/langchain/multi-agent/handoffs)。
 
 ## 后续步骤
 
-* 了解用于座席间对话的[handoffs](/oss/python/langchain/multi-agent/handoffs)
-* 探索用于集中编排的[subagents pattern](/oss/python/langchain/multi-agent/subagents-personal-assistant)
+* 了解 [handoffs](/oss/python/langchain/multi-agent/handoffs) 用于座席间对话
+* 探索[subagents pattern](/oss/python/langchain/multi-agent/subagents-personal-assistant)进行集中编排
 * 阅读[multi-agent overview](/oss/python/langchain/multi-agent)来比较不同的模式
 * 使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-multi-agent-router-knowledge-base)调试和监控您的路由器
 

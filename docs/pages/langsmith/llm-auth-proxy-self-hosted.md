@@ -60,7 +60,7 @@ config:
 
 `config.llmAuthProxyIssuer` sets the `iss` claim in signed JWTs. Use `langsmith` to match the SaaS default, or a custom identifier like `langsmith:self-hosted:<short_identifier>` to distinguish your installation. The value must match `jwtIssuer` in the auth proxy chart in [Step 4](#4-install-the-auth-proxy-helm-chart).
 
-## 2. Enable LLM Auth Proxy for your organization
+## 2. Enable LLM auth proxy for your organization
 
 > [tab] Self-hosted
 >
@@ -92,7 +92,7 @@ config:
 
 > [tab] SaaS
 >
-> Contact technical support via the [Support Portal](https://support.langchain.com) to enable LLM Auth Proxy for your organization.
+> Contact technical support via the [Support Portal](https://support.langchain.com) to enable the LLM auth proxy for your organization.
 
 ## 3. Configure organization settings in LangSmith
 

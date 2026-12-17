@@ -171,36 +171,37 @@ The response contains contract and billing data only. It does not contain traces
 
 ## Operational telemetry
 
-As of version **0.11**, LangSmith deployments send operational telemetry by default. This telemetry helps the LangChain team provide proactive support and faster troubleshooting for self-hosted instances.
-
-> [!NOTE]
->
-> Operational telemetry is **separate from** billing telemetry. You can disable operational telemetry while billing telemetry remains active.
+Starting with v0.11, online self-hosted LangSmith installations send metrics, traces, and logs to `https://beacon.langchain.com` by default. You can turn off each signal independently without affecting [required billing telemetry](#billing-telemetry).
 
 ### What it does
 
-* Enables proactive support and faster troubleshooting of self-hosted instances
-* Assists with performance tuning
-* Helps prioritize improvements based on real-world usage patterns
+LangChain support uses these signals to troubleshoot your installation. For example, if traces appear late, queue depth can reveal a backlog, operational traces can show which processing step took longest, and logs can identify a database timeout.
+
+| Signal | What your instance sends | Helm setting |
+| - | - | - |
+| [Metrics](#operational-metrics) | Request counts, sizes, latency, queue depth, and datastore performance | `config.telemetry.metrics` |
+| [Traces](#operational-traces) | Internal service operations, timings, and error status | `config.telemetry.traces` |
+| [Logs](#operational-log-messages) | Service messages, including warnings and errors, with timestamps and diagnostic attributes | `config.telemetry.logs` |
 
 ### What we collect
 
-* **Request metadata**: Anonymized request counts, sizes, and durations
-* **Database metrics**: Query durations, error rates, and performance counters
-* **Operational traces**: Timing and error information for high-latency or failed requests (these are **not** customer traces — they are traces about the functioning of the LangSmith instance itself)
-* **Log messages**: Warning and error log messages only
+Your instance sends these signals over HTTPS using the OpenTelemetry Protocol (OTLP). The payload can include the service name and environment. In LangSmith v0.19 and later, it also includes the installation ID and, if you set `config.installationName`, the installation name. In v0.18 and earlier, it includes `customer.id` and `customer.name` from your license in all three signals.
+
+LangChain's collector uses your license to identify your organization and filters data **after receipt**:
+
+* **Metrics:** The collector keeps only the [listed metrics and attributes](/langsmith/self-host-telemetry-metrics). For example, a request path can leave your environment even though the collector drops it.
+* **Traces:** The collector samples traces of LangSmith's internal operations, including slow or failed requests. Operational traces describe how LangSmith processes requests, not the prompts and completions in your application's LLM traces.
+* **Logs:** By default, the collector keeps logs at warning level or above, including errors.
 
 > [!NOTE]
 >
 > We do not collect actual payload contents, database records, or any data that can identify your end users or customers. All telemetry data is associated with an organization and deployment, but never identified with individual users. We **do not collect PII** (personally identifiable information) in any form.
 
-For every metric LangChain keeps and the attributes kept with it, see the [operational telemetry metrics reference](/langsmith/self-host-telemetry-metrics).
-
 ### How to disable
 
-You can disable operational telemetry by setting the following values in your `langsmith_config.yaml` file:
+In your Helm values file (`langsmith_config.yaml`), set each signal you want to stop sending to `false`. Choose the configuration that matches your egress policy:
 
-```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```yaml Disable all operational telemetry theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 config:
   telemetry:
     logs: false
@@ -208,11 +209,23 @@ config:
     traces: false
 ```
 
-You can also disable individual telemetry types by setting only specific values to `false`.
+```yaml Metrics only theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+config:
+  telemetry:
+    logs: false
+    metrics: true
+    traces: false
+```
 
-> [!WARNING]
->
-> Disabling operational telemetry stops exporting the logs, metrics, and traces described in this section. It does **not** disable billing telemetry (license verification and subscription/usage reporting).
+```yaml Metrics and traces only theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+config:
+  telemetry:
+    logs: false
+    metrics: true
+    traces: true
+```
+
+Keep egress to `beacon.langchain.com` open for license verification and billing even if you turn off all three signals.
 
 ### Disable metrics for one datastore
 
@@ -237,244 +250,172 @@ LangSmith services keep sending their own metrics. To stop all metrics, set `con
 
 ### Example payloads
 
+The LangSmith v0.18 Python backend sends binary Protobuf over HTTPS. These examples show the same OTLP data as JSON before collector filtering. They use illustrative values and omit some attributes and exception details.
+
 #### Operational metrics
 
 **Endpoint:** `POST beacon.langchain.com/v1/beacon/v1/metrics`
 
-The following abridged request shows two metrics. Values are illustrative, and default OpenTelemetry SDK resource attributes are omitted. LangChain's collector drops any metric and attribute that is not in the [operational telemetry metrics reference](/langsmith/self-host-telemetry-metrics), such as the `path` attribute below.
+The backend returned HTTP `200` for 456 `GET /sessions` requests in one minute. The count covers that minute only (`aggregationTemporality: 1`, or delta).
 
-**Request:**
-
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-{
-  "resourceMetrics": [
-    {
-      "resource": {
-        "attributes": [
-          { "key": "env", "value": { "stringValue": "ls_self_hosted" } },
-          { "key": "customer.id", "value": { "stringValue": "<CUSTOMER_ID_FROM_LICENSE>" } },
-          { "key": "customer.name", "value": { "stringValue": "<CUSTOMER_NAME_FROM_LICENSE>" } }
-        ]
-      },
-      "scopeMetrics": [
-        {
-          "scope": { "name": "langsmith.self_hosted" },
-          "metrics": [
-            {
-              "name": "self_hosted_langsmith_http_responses_total",
-              "description": "Total count of responses by method, path and status codes.",
-              "sum": {
-                "dataPoints": [
-                  {
-                    "asInt": "456",
-                    "startTimeUnixNano": "1678886400000000000",
-                    "timeUnixNano": "1678886460000000000",
-                    "attributes": [
-                      { "key": "method", "value": { "stringValue": "GET" } },
-                      { "key": "path", "value": { "stringValue": "/sessions" } },
-                      { "key": "status_code", "value": { "stringValue": "200" } },
-                      { "key": "app_name", "value": { "stringValue": "backend" } }
-                    ]
-                  }
-                ],
-                "aggregationTemporality": 1,
-                "isMonotonic": true
-              }
-            }
-          ]
-        },
-        {
-          "scope": { "name": "self_hosted.postgres" },
-          "metrics": [
-            {
-              "name": "self_hosted_pg_stat_activity_count",
-              "description": "Number of connections in this state",
-              "gauge": {
-                "dataPoints": [
-                  {
-                    "asDouble": 12,
-                    "timeUnixNano": "1678886460000000000",
-                    "attributes": [
-                      { "key": "state", "value": { "stringValue": "active" } }
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
+> [accordion] View operational metrics request
+>
+> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> {
+>   "resourceMetrics": [
+>     {
+>       "resource": {
+>         "attributes": [
+>           {"key": "env", "value": {"stringValue": "ls_self_hosted"}},
+>           {"key": "customer.id", "value": {"stringValue": "<CUSTOMER_ID_FROM_LICENSE>"}},
+>           {"key": "customer.name", "value": {"stringValue": "<CUSTOMER_NAME_FROM_LICENSE>"}}
+>         ]
+>       },
+>       "scopeMetrics": [
+>         {
+>           "scope": {"name": "langsmith.self_hosted"},
+>           "metrics": [
+>             {
+>               "name": "self_hosted_langsmith_http_responses_total",
+>               "description": "Total count of responses by method, path and status codes.",
+>               "sum": {
+>                 "dataPoints": [
+>                   {
+>                     "asInt": "456",
+>                     "startTimeUnixNano": "1796126400000000000",
+>                     "timeUnixNano": "1796126460000000000",
+>                     "attributes": [
+>                       {"key": "method", "value": {"stringValue": "GET"}},
+>                       {"key": "path", "value": {"stringValue": "/sessions"}},
+>                       {"key": "status_code", "value": {"intValue": "200"}},
+>                       {"key": "app_name", "value": {"stringValue": "backend"}},
+>                       {"key": "team", "value": {"stringValue": "langsmith-obs"}}
+>                     ]
+>                   }
+>                 ],
+>                 "aggregationTemporality": 1,
+>                 "isMonotonic": true
+>               }
+>             }
+>           ]
+>         }
+>       ]
+>     }
+>   ]
+> }
+> ```
 
 #### Operational traces
 
 **Endpoint:** `POST beacon.langchain.com/v1/beacon/v1/traces`
 
-**Request:**
+The backend handled a `GET /sessions` request in 120 ms. The server span (`kind: 2`) includes a 40 ms PostgreSQL query. The client span (`kind: 3`) points to the server span through `parentSpanId`.
 
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-{
-  "resourceSpans": [
-    {
-      "resource": {
-        "attributes": [
-          {
-            "key": "env",
-            "value": {
-              "stringValue": "ls_self_hosted"
-            }
-          },
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "langsmith_backend"
-            }
-          }
-        ]
-      },
-      "scopeSpans": [
-        {
-          "scope": {},
-          "spans": [
-            {
-              "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
-              "spanId": "3c191d03fa8be0",
-              "parentSpanId": "",
-              "name": "receive_request",
-              "startTimeUnixNano": "1581452772000000321",
-              "endTimeUnixNano": "1581452773000000789",
-              "droppedAttributesCount": 1,
-              "events": [
-                {
-                  "timeUnixNano": "1581452773000000123",
-                  "name": "parse_request",
-                  "attributes": [
-                    {
-                      "key": "request_size",
-                      "value": {
-                        "stringValue": "100"
-                      }
-                    }
-                  ],
-                  "droppedAttributesCount": 2
-                },
-                {
-                  "timeUnixNano": "1581452773000000123",
-                  "name": "event",
-                  "droppedAttributesCount": 2
-                }
-              ],
-              "droppedEventsCount": 1,
-              "status": {
-                "message": "status-cancelled",
-                "code": 2
-              }
-            },
-            {
-              "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
-              "spanId": "0932ksdka12345",
-              "parentSpanId": "3c191d03fa8be0",
-              "name": "process_request",
-              "startTimeUnixNano": "1581452772000000321",
-              "endTimeUnixNano": "1581452773000000789",
-              "links": [],
-              "droppedLinksCount": 3,
-              "status": {}
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
+> [accordion] View operational traces request
+>
+> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> {
+>   "resourceSpans": [
+>     {
+>       "resource": {
+>         "attributes": [
+>           {"key": "service.name", "value": {"stringValue": "langsmith-backend"}},
+>           {"key": "env", "value": {"stringValue": "ls_self_hosted"}},
+>           {"key": "customer.id", "value": {"stringValue": "<CUSTOMER_ID_FROM_LICENSE>"}},
+>           {"key": "customer.name", "value": {"stringValue": "<CUSTOMER_NAME_FROM_LICENSE>"}}
+>         ]
+>       },
+>       "scopeSpans": [
+>         {
+>           "scope": {"name": "opentelemetry.instrumentation.fastapi"},
+>           "spans": [
+>             {
+>               "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
+>               "spanId": "3c191d03fa8be001",
+>               "name": "GET /sessions",
+>               "kind": 2,
+>               "startTimeUnixNano": "1796126415000000000",
+>               "endTimeUnixNano": "1796126415120000000",
+>               "attributes": [
+>                 {"key": "http.route", "value": {"stringValue": "/sessions"}}
+>               ]
+>             }
+>           ]
+>         },
+>         {
+>           "scope": {"name": "opentelemetry.instrumentation.asyncpg"},
+>           "spans": [
+>             {
+>               "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
+>               "spanId": "0932abcd12345678",
+>               "parentSpanId": "3c191d03fa8be001",
+>               "name": "SELECT",
+>               "kind": 3,
+>               "startTimeUnixNano": "1796126415030000000",
+>               "endTimeUnixNano": "1796126415070000000"
+>             }
+>           ]
+>         }
+>       ]
+>     }
+>   ]
+> }
+> ```
 
 #### Operational log messages
 
-We only export error log messages from self-hosted LangSmith instances. This allows the LangChain team to troubleshoot application errors without requiring back-and-forth communication with your team.
-
 **Endpoint:** `POST beacon.langchain.com/v1/beacon/v1/logs`
 
-**Request:**
+The cache warning shares the `traceId` and `spanId` of the server span above. The error comes from a separate request. The backend formats each log message as a JSON string in `body.stringValue`.
 
-```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-{
-  "resourceLogs": [
-    {
-      "resource": {
-        "attributes": [
-          {
-            "key": "service.name",
-            "value": {
-              "stringValue": "langsmith_backend"
-            }
-          }
-        ]
-      },
-      "scopeLogs": [
-        {
-          "scope": {},
-          "logRecords": [
-            {
-              "timeUnixNano": "1581452773000009875",
-              "severityNumber": 13,
-              "severityText": "Warning",
-              "body": {
-                "stringValue": "Database connection pool approaching capacity"
-              },
-              "attributes": [
-                {
-                  "key": "component",
-                  "value": {
-                    "stringValue": "langsmith_backend"
-                  }
-                },
-                {
-                  "key": "pool_size",
-                  "value": {
-                    "intValue": "95"
-                  }
-                }
-              ],
-              "droppedAttributesCount": 0,
-              "traceId": "08040201000000000000000000000000",
-              "spanId": "0102040800000000"
-            },
-            {
-              "timeUnixNano": "1581452773000000789",
-              "severityNumber": 17,
-              "severityText": "Error",
-              "body": {
-                "stringValue": "Failed to process trace batch"
-              },
-              "attributes": [
-                {
-                  "key": "component",
-                  "value": {
-                    "stringValue": "langsmith_queue_worker"
-                  }
-                },
-                {
-                  "key": "error_type",
-                  "value": {
-                    "stringValue": "timeout"
-                  }
-                }
-              ],
-              "droppedAttributesCount": 0,
-              "traceId": "",
-              "spanId": ""
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
+> [accordion] View operational log messages request
+>
+> ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> {
+>   "resourceLogs": [
+>     {
+>       "resource": {
+>         "attributes": [
+>           {"key": "service.name", "value": {"stringValue": "langsmith-backend"}},
+>           {"key": "env", "value": {"stringValue": "ls_self_hosted"}},
+>           {"key": "customer.id", "value": {"stringValue": "<CUSTOMER_ID_FROM_LICENSE>"}},
+>           {"key": "customer.name", "value": {"stringValue": "<CUSTOMER_NAME_FROM_LICENSE>"}}
+>         ]
+>       },
+>       "scopeLogs": [
+>         {
+>           "scope": {"name": "app.memoize"},
+>           "logRecords": [
+>             {
+>               "timeUnixNano": "1796126415010000000",
+>               "severityNumber": 13,
+>               "severityText": "WARN",
+>               "body": {
+>                 "stringValue": "{\"level\": \"warning\", \"message\": \"Failed to get cached result\"}"
+>               },
+>               "traceId": "71699b6fe85982c7c8995ea3d9c95df2",
+>               "spanId": "3c191d03fa8be001"
+>             }
+>           ]
+>         },
+>         {
+>           "scope": {"name": "app.main"},
+>           "logRecords": [
+>             {
+>               "timeUnixNano": "1796126420000000000",
+>               "severityNumber": 17,
+>               "severityText": "ERROR",
+>               "body": {
+>                 "stringValue": "{\"level\": \"error\", \"message\": \"Exception in request\"}"
+>               }
+>             }
+>           ]
+>         }
+>       ]
+>     }
+>   ]
+> }
+> ```
 
 ## Usage telemetry
 
@@ -660,7 +601,7 @@ For the complete data flow and model-provider commitments, see [Engine on Self-h
 
 ## Our commitment
 
-The following commitments apply to the billing, operational, and usage telemetry described on this page. LangChain will not store sensitive information other than the security contact email addresses described above in that telemetry or share the telemetry with a third party. Log messages are filtered to only include error severity levels, and we do not capture log messages that could contain sensitive application data. Engine's use of LangSmith Intelligence is a separate data flow described in [Engine on Self-hosted](/langsmith/engine-self-hosted). If you have any concerns about the data being sent, disable optional telemetry or [contact our sales team](https://www.langchain.com/contact-sales).
+The following commitments apply to the billing, operational, and usage telemetry described on this page. LangChain will not store sensitive information other than the security contact email addresses described above in that telemetry or share the telemetry with a third party. By default, the collector keeps operational logs at warning level or above, including errors. LangChain does not capture log messages that could contain sensitive application data. Engine's use of LangSmith Intelligence is a separate data flow described in [Engine on Self-hosted](/langsmith/engine-self-hosted). If you have any concerns about the data being sent, disable optional telemetry or [contact our sales team](https://www.langchain.com/contact-sales).
 
 ***
 

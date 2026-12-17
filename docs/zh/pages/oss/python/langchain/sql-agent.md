@@ -27,7 +27,7 @@
 
 * [Tools](/oss/python/langchain/tools) 用于从 SQL 数据库读取
 *LangChain[agents](/oss/python/langchain/agents)
-* [Human-in-the-loop](/oss/python/langchain/human-in-the-loop)工艺
+* [Human-in-the-loop](/oss/python/langchain/human-in-the-loop)流程
 
 ## 设置
 
@@ -283,16 +283,53 @@ export LANGSMITH_API_KEY="..."
 > model = ChatOpenRouter(model="auto")
 > ```
 
+> [选项卡] Vercel AI 网关
+>
+> 👉 阅读[Vercel AI Gateway chat model integration docs](/oss/python/integrations/chat/vercel-ai-gateway/)
+>
+> ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> pip install -U "langchain[openai]"
+> ```
+>
+> ```bash uv theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> uv add "langchain[openai]"
+> ```
+>
+> ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+>
+> ```python Model Class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+> ```
+
 以下示例中显示的输出使用OpenAI。
 
 **2.配置数据库**
 
-您将为本教程创建一个 [SQLite database](https://www.sqlitetutorial.net/sqlite-sample-database/)。 SQLite 是一个轻量级数据库，易于设置和使用。我们将加载 `chinook` 数据库，这是代表数字媒体商店的示例数据库。
-
-为了方便起见，我们将数据库 (`Chinook.db`) 托管在公共 GCS 存储桶上。
+您将为本教程创建一个 [SQLite database](https://www.sqlitetutorial.net/sqlite-sample-database/)。 SQLite 是一个轻量级数据库，易于设置和使用。我们将加载 `chinook` 数据库，这是代表数字媒体商店的示例数据库。为了方便起见，我们将数据库 (`Chinook.db`) 托管在公共 GCS 存储桶上。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import pathlib
+
 import requests
 
 url = "https://storage.googleapis.com/benchmarks-artifacts/chinook/Chinook.db"
@@ -307,7 +344,9 @@ else:
         print(f"File downloaded and saved as {local_path}")
     else:
         print(f"Failed to download the file. Status code: {response.status_code}")
-```我们将使用Python内置的`sqlite3`模块与数据库交互：
+```
+
+我们将使用Python内置的`sqlite3`模块与数据库交互：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import sqlite3
@@ -342,6 +381,7 @@ Sample output: [(1, 'AC/DC'), (2, 'Accept'), (3, 'Aerosmith'), (4, 'Alanis Moris
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import sqlite3
+
 from langchain.tools import tool
 
 # Below are minimal tools for demonstration purposes.
@@ -363,7 +403,8 @@ def sql_db_list_tables() -> str:
 def sql_db_schema(table_names: str) -> str:
     """Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables.
     Be sure that the tables actually exist by calling sql_db_list_tables first!
-    Example Input: table1, table2, table3"""
+    Example Input: table1, table2, table3
+    """
     con = sqlite3.connect("Chinook.db")
     try:
         cursor = con.cursor()
@@ -403,7 +444,8 @@ def sql_db_query(query: str) -> str:
     """Input to this tool is a detailed and correct SQL query, output is a result from the database.
     If the query is not correct, an error message will be returned.
     If an error is returned, rewrite the query, check the query, and try again.
-    If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields."""
+    If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields.
+    """
     con = sqlite3.connect("Chinook.db")
     try:
         cursor = con.cursor()
@@ -418,8 +460,9 @@ def sql_db_query(query: str) -> str:
 @tool
 def sql_db_query_checker(query: str) -> str:
     """Use this tool to double check if your query is correct before executing it.
-    Always use this tool before executing a query with sql_db_query!"""
-    trigger_prompt = """{query}
+    Always use this tool before executing a query with sql_db_query!
+    """
+    trigger_prompt = f"""{query}
 Double check the sqlite query above for common mistakes, including:
 - Using NOT IN with NULL values
 - Using UNION when UNION ALL should have been used
@@ -434,7 +477,7 @@ If there are any of the above mistakes, rewrite the query. If there are no mista
 
 Output the final SQL query only.
 
-SQL Query: """.format(query=query)
+SQL Query: """
 
     response = model.invoke(trigger_prompt)
     return response.text.strip()
@@ -464,9 +507,7 @@ sql_db_query_checker: Use this tool to double check if your query is correct bef
 
 **4.创建代理**
 
-使用 [⟦T52⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 以最少的代码构建 [ReAct agent](https://arxiv.org/pdf/2210.03629)。代理将解释请求并生成 SQL 命令，工具将执行该命令。如果命令有错误，错误消息将返回给模型。然后，该模型可以检查原始请求和新的错误消息并生成新命令。这可以继续，直到 LLM 成功生成命令或达到结束计数。这种为模型提供反馈（本例中为错误消息）的模式非常强大。
-
-使用描述性系统提示初始化代理以自定义其行为：
+使用 [⟦T56⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 以最少的代码构建 [ReAct agent](https://arxiv.org/pdf/2210.03629)。代理将解释请求并生成 SQL 命令，工具将执行该命令。如果命令有错误，错误消息将返回给模型。然后，该模型可以检查原始请求和新的错误消息并生成新命令。这可以继续，直到 LLM 成功生成命令或达到结束计数。这种为模型提供反馈（本例中为错误消息）的模式非常强大。使用描述性系统提示初始化代理以自定义其行为：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 system_prompt = """
@@ -501,13 +542,14 @@ Then you should query the schema of the most relevant tables.
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 
-
 agent = create_agent(
     model,
     tools,
     system_prompt=system_prompt,
 )
-```**5.运行代理**
+```
+
+**5.运行代理**
 
 对示例查询运行代理并观察其行为：
 
@@ -521,6 +563,10 @@ for step in agent.stream(
 ):
     step["data"]["messages"][-1].pretty_print()
 ```
+
+> [卡][View example trace](https://smith.langchain.com/public/fa76965e-9cb1-49c0-93a6-1ff78fd9b044/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
 ```
 ================================ Human Message =================================
@@ -610,10 +656,6 @@ On average, the genre with the longest tracks is "Sci Fi & Fantasy" with an aver
 
 代理正确地编写了一个查询，检查了该查询，然后运行它以告知其最终响应。
 
-> [!注意]
->
-> 您可以检查上述运行的各个方面，包括采取的步骤、调用的工具、LLM 看到的提示以及[LangSmith trace](https://smith.langchain.com/public/cd2ce887-388a-4bb1-a29d-48208ce50d15/r) 中的更多信息。
-
 **6。 （可选）使用 Studio**
 
 [Studio](/langsmith/studio) 提供“客户端”循环以及内存，因此您可以将其作为聊天界面运行并查询数据库。您可以提出诸如“告诉我数据库的方案”或“显示前 5 位客户的发票”之类的问题。您将看到生成的 SQL 命令和结果输出。下面详细介绍了如何开始。
@@ -686,7 +728,8 @@ On average, the genre with the longest tracks is "Sci Fi & Fantasy" with an aver
 > def sql_db_schema(table_names: str) -> str:
 >     """Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables.
 >     Be sure that the tables actually exist by calling sql_db_list_tables first!
->     Example Input: table1, table2, table3"""
+>     Example Input: table1, table2, table3
+>     """
 >     con = sqlite3.connect("Chinook.db")
 >     try:
 >         cursor = con.cursor()
@@ -726,7 +769,8 @@ On average, the genre with the longest tracks is "Sci Fi & Fantasy" with an aver
 >     """Input to this tool is a detailed and correct SQL query, output is a result from the database.
 >     If the query is not correct, an error message will be returned.
 >     If an error is returned, rewrite the query, check the query, and try again.
->     If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields."""
+>     If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields.
+>     """
 >     con = sqlite3.connect("Chinook.db")
 >     try:
 >         cursor = con.cursor()
@@ -741,8 +785,9 @@ On average, the genre with the longest tracks is "Sci Fi & Fantasy" with an aver
 > @tool
 > def sql_db_query_checker(query: str) -> str:
 >     """Use this tool to double check if your query is correct before executing it.
->     Always use this tool before executing a query with sql_db_query!"""
->     trigger_prompt = """{query}
+>     Always use this tool before executing a query with sql_db_query!
+>     """
+>     trigger_prompt = f"""{query}
 > Double check the sqlite query above for common mistakes, including:
 > - Using NOT IN with NULL values
 > - Using UNION when UNION ALL should have been used
@@ -757,7 +802,7 @@ On average, the genre with the longest tracks is "Sci Fi & Fantasy" with an aver
 >
 > Output the final SQL query only.
 >
-> SQL Query: """.format(query=query)
+> SQL Query: """
 >
 >     response = model.invoke(trigger_prompt)
 >     return response.text.strip()
@@ -801,16 +846,19 @@ On average, the genre with the longest tracks is "Sci Fi & Fantasy" with an aver
 >     system_prompt=system_prompt,
 > )
 > ```
+>
+>>【卡牌】[View example trace](https://smith.langchain.com/public/ba53fab6-cf60-407d-99c6-a80e3fd2ba3a/r)
+>>
+>> 为此示例打开公共 LangSmith 运行。
 
-**7.实施人机交互审核**
+**7.实施人机交互审核**在执行代理的 SQL 查询之前检查是否存在任何意外操作或效率低下，这可能是谨慎的做法。
 
-在执行代理的 SQL 查询之前检查是否存在任何意外操作或效率低下，这可能是谨慎的做法。LangChain 代理支持内置 [human-in-the-loop middleware](/oss/python/langchain/human-in-the-loop)，以添加对代理工具调用的监督。让我们将代理配置为在调用 `sql_db_query` 工具时暂停以供人工审核：
+LangChain 代理支持内置 [human-in-the-loop middleware](/oss/python/langchain/human-in-the-loop)，以添加对代理工具调用的监督。让我们将代理配置为在调用 `sql_db_query` 工具时暂停以供人工审核：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
-from langchain.agents.middleware import HumanInTheLoopMiddleware # [!code highlight]
-from langgraph.checkpoint.memory import InMemorySaver # [!code highlight]
-
+from langchain.agents.middleware import HumanInTheLoopMiddleware  # [!code highlight]
+from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
 agent = create_agent(
     model,
@@ -825,6 +873,10 @@ agent = create_agent(
     checkpointer=InMemorySaver(), # [!code highlight]
 )
 ```
+
+> [卡][View example trace](https://smith.langchain.com/public/3321ab9d-d516-4257-ac11-5178df6f0ffe/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
 > [!注意]
 >
@@ -851,6 +903,10 @@ for step in agent.stream(
         step["data"]["messages"][-1].pretty_print()
 ```
 
+> [卡][View example trace](https://smith.langchain.com/public/5a25369a-e236-48c3-9bf5-63bce1308cef/r)
+>
+> 为此示例打开公共 LangSmith 运行。
+
 ```
 ...
 
@@ -864,7 +920,7 @@ Args: {'query': 'SELECT g.Name AS Genre, AVG(t.Milliseconds) AS AvgTrackLength F
 我们可以恢复执行，在本例中使用 [Command](/oss/python/langgraph/graph-api-send-command#combine-control-flow-and-state-updates-with-command) 接受查询：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langgraph.types import Command # [!code highlight]
+from langgraph.types import Command  # [!code highlight]
 
 for step in agent.stream(
     Command(resume={"decisions": [{"type": "approve"}]}), # [!code highlight]
@@ -880,6 +936,10 @@ for step in agent.stream(
     else:
         step["data"]["messages"][-1].pretty_print()
 ```
+
+> [卡][View example trace](https://smith.langchain.com/public/d88ed5e5-b304-45be-9024-01a59803dd12/r)
+>
+> 为此示例打开公共 LangSmith 运行。
 
 ```
 ================================== Ai Message ==================================

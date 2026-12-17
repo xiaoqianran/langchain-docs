@@ -12,6 +12,10 @@ Upgrade a self-hosted LangSmith installation to a newer Helm chart version.
 
 Upgrading to v0.18 moves your existing tracing projects to agents and environments, and changes how SCIM and SSO Groups Sync resolve custom roles. Before you upgrade, read [What changes in LangSmith v0.18](/langsmith/self-host-agent-migration) and [Upgrade from v17 to v18](#upgrade-from-v17-to-v18).
 
+> [!TIP]
+>
+> If you installed LangSmith with [Mission Control](/langsmith/self-hosted-mission-control) and have not handed the release over to Helm, or you run Mission Control in [manage mode](/langsmith/self-hosted-mission-control#manage-existing-langsmith) with [deploy permissions](/langsmith/self-hosted-mission-control#turn-on-deploy-permissions) turned on against an existing install, upgrade from the **License & upgrades** page in the console instead. It upgrades one release line at a time and checks that LangSmith is healthy between steps. See [Upgrade LangSmith and change its license](/langsmith/self-hosted-mission-control#upgrade-langsmith-and-change-its-license).
+
 If you don't have the repo added, run the following command to add it:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}

@@ -102,6 +102,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Run WebLLM models locally with WebGPU through LangChain, LangGraph, and Deep Agents.
 
+> [card] [CLōD](https://app.clod.io/docs)
+>
+> OpenAI-compatible API (`https://api.clod.io/v1`) for text, image and video models with one key and a free tier, used via `ChatOpenAI`.
+
 > [card] [Cloudflare Workers AI](/oss/javascript/integrations/chat/cloudflare_workersai)
 >
 > Run AI models on Cloudflare's edge computing platform.
@@ -177,6 +181,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Tuning Engines](https://www.tuningengines.com/)
 >
 > Governed OpenAI-compatible endpoint for model access, policy checks, and usage accounting.
+
+> [card] [Uttapen](https://uttapen.ir/en/docs/integrations)
+>
+> OpenAI-compatible gateway (`https://api.uttapen.ir/v1`) to 400+ models from OpenAI, Anthropic, Google, DeepSeek and more with one API key, via `ChatOpenAI`.
 
 > [card] [Vercel AI Gateway](/oss/javascript/integrations/providers/vercel-ai-gateway)
 >
@@ -431,6 +439,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > Rerank and compress documents using MixedBread AI.
 
 ## Tools
+
+> [card] [AgentCoffeeBreak](https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin/tree/main/templates/langchain-js-agent-with-waiting)
+>
+> Hosted wake/watch tools for LangChain.js agents: durable timers, condition watches and scheduled reports, delegated instead of polling.
 
 > [card] [AgentForge](https://github.com/acarchidi/agentforge-tools#langchain-js)
 >
@@ -716,6 +728,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Retrieve status and results of a research task using its request ID.
 
+> [card] [TimotheiaToolkit](https://api.timotheia.com/developers)
+>
+> Agent-to-agent settlement tools: escrow, milestones and conditions across chains, built from the Timotheia MCP server
+
 > [card] [VerictoSqlToolkit](https://vericto.com/docs/langchain)
 >
 > Database guardrails for AI agents: checks each SQL statement against deterministic AST rules (such as DELETE without WHERE) before it runs.
@@ -727,6 +743,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [WebExtract](https://webextract.dev/docs/langchain)
 >
 > Web page extraction API returning clean Markdown plus fixed-schema JSON for article metadata, product prices and tables.
+
+> [card] [WikiVectors Tools](https://wikivectors.com/docs/frameworks#langchain-js)
+>
+> Five Wikipedia agent tools (search, pages, cited answers, batch claim checks, infobox facts) updated within the hour.
 
 > [card] [x402checkToolkit](https://x402check.dev)
 >

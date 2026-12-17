@@ -14,7 +14,7 @@
 
 对话历史是短期记忆最常见的形式。长时间的对话对当今的法学硕士提出了挑战；完整的历史记录可能不适合法学硕士的上下文窗口，从而导致上下文丢失或错误。
 
-即使您的模型支持完整的上下文长度，大多数法学硕士在长上下文中仍然表现不佳。他们会被陈旧或偏离主题的内容“分散注意力”，同时还要承受响应时间较慢和成本较高的问题。聊天模型使用[messages](/oss/python/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，导致消息列表随着时间的推移而变长。由于上下文窗口是有限的，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
+即使您的模型支持完整的上下文长度，大多数法学硕士在长上下文中仍然表现不佳。他们会被陈旧或偏离主题的内容“分散注意力”，同时还要承受响应时间较慢和成本较高的问题。聊天模型使用[messages](/oss/python/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，从而导致消息列表随着时间的推移而变长。由于上下文窗口有限，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
 
 > [!提示]
 >
@@ -256,7 +256,48 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/1e462c1f-f8ae-47be-b667-242686a90211/r)
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def get_user_info() -> str:
+    """Look up information about the current user."""
+    return "No user profile on file."
+
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[get_user_info],
+    checkpointer=InMemorySaver(),  # [!code highlight]
+)
+
+thread_config = {"configurable": {"thread_id": "1"}}
+response = agent.invoke(
+    {"messages": [{"role": "user", "content": "Hi! My name is Bob."}]},
+    thread_config,  # [!code highlight]
+)["messages"][-1].content
+
+print(response)  # "Hi Bob! Nice to see you here. How are you doing?"
+
+response = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's my name?"}]},
+    thread_config,  # [!code highlight]
+)["messages"][-1].content
+
+print(response)  # "You are Bob!"
+```
+
+> [卡][View example trace](https://smith.langchain.com/public/0ef3450f-b19a-4407-91fa-cc4f16da89a3/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -300,7 +341,7 @@ with PostgresSaver.from_conn_string(DB_URI) as checkpointer:
 
 ## 定制代理内存
 
-默认情况下，代理使用 [⟦T29⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 来管理短期记忆，特别是通过 `messages` 键管理对话历史记录。您可以扩展 [⟦T31⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 以添加其他字段。自定义状态模式使用 [⟦T33⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 参数传递到 [⟦T32⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)。
+默认情况下，代理使用 [⟦T30⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 来管理短期记忆，特别是通过 `messages` 键管理对话历史记录。您可以扩展 [⟦T32⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 以添加其他字段。自定义状态模式使用 [⟦T34⟧](https://reference.langchain.com/python/langchain/middleware/#langchain.agents.middleware.AgentMiddleware.state_schema) 参数传递到 [⟦T33⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent, AgentState
@@ -354,9 +395,9 @@ result = agent.invoke(
 
 大多数法学硕士都有最大支持的上下文窗口（以令牌计价）。
 
-决定何时截断消息的一种方法是计算消息历史记录中的标记，并在接近该限制时进行截断。如果您使用 LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的 `strategy`（例如，保留最后一个 `max_tokens`）。
+决定何时截断消息的一种方法是计算消息历史记录中的标记，并在接近该限制时进行截断。如果您使用LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的`strategy`（例如，保留最后一个`max_tokens`）。
 
-要修剪代理中的消息历史记录，请使用 [⟦T36⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model) 中间件装饰器：
+要修剪代理中的消息历史记录，请使用 [⟦T37⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model) 中间件装饰器：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import RemoveMessage
@@ -415,11 +456,11 @@ If you'd like me to call you a nickname or use a different name, just say the wo
 
 当您想要删除特定消息或清除整个消息历史记录时，这非常有用。
 
-要从图形状态中删除消息，您可以使用`RemoveMessage`。
+要从图状态中删除消息，您可以使用`RemoveMessage`。
 
-为了使 `RemoveMessage` 工作，您需要将状态密钥与 [⟦T39⟧](https://reference.langchain.com/python/langgraph/graph/message/add_messages) [reducer](/oss/python/langgraph/graph-api#reducers) 一起使用。
+要使 `RemoveMessage` 工作，您需要将状态密钥与 [⟦T40⟧](https://reference.langchain.com/python/langgraph/graph/message/add_messages) [reducer](/oss/python/langgraph/graph-api#reducers) 一起使用。
 
-默认的 [⟦T40⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 提供了这一点。
+默认的 [⟦T41⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) 提供了这一点。
 
 要删除特定消息：
 
@@ -521,7 +562,7 @@ for event in agent.stream(
 
 ![Summary](https://mintcdn.com/langchain-5e9cc07a/ybiAaBfoBvFquMDz/oss/images/summary.png?fit=max\&auto=format\&n=ybiAaBfoBvFquMDz\&q=85\&s=c8ed3facdccd4ef5c7e52902c72ba938)
 
-要汇总代理中的消息历史记录，请使用内置的 [⟦T44⟧](/oss/python/langchain/middleware#summarization)：
+要汇总代理中的消息历史记录，请使用内置的 [⟦T45⟧](/oss/python/langchain/middleware#summarization)：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -559,7 +600,7 @@ Your name is Bob!
 """
 ```
 
-更多配置选项请参见[⟦T45⟧](/oss/python/langchain/middleware#summarization)。## 访问内存
+更多配置选项请参见[⟦T46⟧](/oss/python/langchain/middleware#summarization)。## 访问内存
 
 您可以通过多种方式访问和修改代理的短期记忆（状态）：
 
@@ -733,7 +774,7 @@ Hi John Smith, the weather in San Francisco is always sunny!
 
 ### 模型之前
 
-访问[⟦T49⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model)中间件中的短期内存（状态）以在模型调用之前处理消息。
+访问[⟦T50⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model)中间件中的短期内存（状态）以在模型调用之前处理消息。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 %%{
@@ -818,7 +859,7 @@ If you'd like me to call you a nickname or use a different name, just say the wo
 
 ### 模型后
 
-访问[⟦T50⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/after_model)中间件中的短期内存（状态）以在模型调用后处理消息。
+访问[⟦T51⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/after_model)中间件中的短期内存（状态）以在模型调用后处理消息。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 %%{

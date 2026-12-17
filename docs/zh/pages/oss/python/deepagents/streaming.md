@@ -6,18 +6,18 @@
 
 从深度代理运行和子代理执行中传输实时更新
 
-Deep Agents 构建于 LangGraph 的流基础架构之上，为子代理流提供一流的支持。当深度代理将工作委托给子代理时，您可以独立地传输来自每个子代理的更新 - 实时跟踪进度、LLM 令牌和工具调用。
+Deep Agents 构建在 LangGraph 的流基础架构上，为子代理流提供一流的支持。当深度代理将工作委托给子代理时，您可以独立地传输来自每个子代理的更新 - 实时跟踪进度、LLM 令牌和工具调用。
 
 深度代理流可以实现什么：
 
-* [**Stream subagent progress**](#subagent-progress)—跟踪每个子代理并行运行时的执行情况。
-* [**Stream LLM tokens**](#llm-tokens)—来自主代理和每个子代理的流令牌。
+* [**Stream subagent progress**](#subagent-progress)—跟踪每个并行运行的子代理的执行情况。
+* [**Stream LLM tokens**](#llm-tokens)——来自主代理和每个子代理的流令牌。
 * [**Stream tool calls**](#tool-calls)—查看子代理执行中的工具调用和结果。
 * [**Stream custom updates**](#custom-updates)—从内部子代理节点发出用户定义的信号。
 
 ## 启用子图流
 
-Deep Agents 使用 LangGraph 的子图流来处理来自子代理执行的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
+Deep Agents 使用LangGraph 的子图流来处理来自子代理执行的表面事件。要接收子代理事件，请在流式传输时启用 `stream_subgraphs`。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -210,6 +210,46 @@ from deepagents import create_deep_agent
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    system_prompt="You are a helpful research assistant",
+    subagents=[
+        {
+            "name": "researcher",
+            "description": "Researches a topic in depth",
+            "system_prompt": "You are a thorough researcher.",
+        },
+    ],
+)
+
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Research quantum computing advances"}]},
+    stream_mode="updates",
+    subgraphs=True,  # [!code highlight]
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":
+        if chunk["ns"]:
+            # Subagent event - namespace identifies the source
+            print(f"[subagent: {chunk['ns']}]")
+        else:
+            # Main agent event
+            print("[main agent]")
+        print(chunk["data"])
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     system_prompt="You are a helpful research assistant",
     subagents=[
         {
@@ -633,6 +673,63 @@ for chunk in agent.stream(
                 print(f"  [{chunk['ns'][0]}] step: {node_name}")
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt=(
+        "You are a project coordinator with no research knowledge. "
+        "For every user request, you must call the task() tool with "
+        "subagent_type set to researcher. Never answer research questions yourself. "
+        "Keep your final response to one sentence."
+    ),
+    subagents=[
+        {
+            "name": "researcher",
+            "description": "Researches topics thoroughly",
+            "system_prompt": (
+                "You are a thorough researcher. Research the given topic "
+                "and provide a concise summary in 2-3 sentences."
+            ),
+        },
+    ],
+)
+
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Write a short summary about AI safety"}]},
+    stream_mode="updates",
+    subgraphs=True,
+    version="v2",
+):
+    if chunk["type"] == "updates":
+        # Main agent updates (empty namespace)
+        if not chunk["ns"]:
+            for node_name, data in chunk["data"].items():
+                if node_name == "tools":
+                    # Subagent results returned to main agent
+                    for msg in data.get("messages", []):
+                        if msg.type == "tool":
+                            print(f"\nSubagent complete: {msg.name}")
+                            print(f"  Result: {str(msg.content)[:200]}...")
+                else:
+                    print(f"[main agent] step: {node_name}")
+
+        # Subagent updates (non-empty namespace)
+        else:
+            for node_name, data in chunk["data"].items():
+                print(f"  [{chunk['ns'][0]}] step: {node_name}")
+```
+
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [main agent] step: PatchToolCallsMiddleware.before_agent
 [main agent] step: model
@@ -733,7 +830,7 @@ print()
 
 ## 自定义更新
 
-在子代理工具中使用 [⟦T57⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer) 来发出自定义进度事件：
+在子代理工具中使用 [⟦T60⟧](https://reference.langchain.com/python/langgraph/config/get_stream_writer) 来发出自定义进度事件：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import time
@@ -1204,6 +1301,82 @@ for chunk in agent.stream(
             print("[main]", chunk["data"])
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+import time
+from langchain.tools import tool
+from langgraph.config import get_stream_writer
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def analyze_data(topic: str) -> str:
+    """Run a data analysis on a given topic.
+
+    This tool performs the actual analysis and emits progress updates.
+    You MUST call this tool for any analysis request.
+    """
+    writer = get_stream_writer()
+
+    writer({"status": "starting", "topic": topic, "progress": 0})
+    time.sleep(0.5)
+
+    writer({"status": "analyzing", "progress": 50})
+    time.sleep(0.5)
+
+    writer({"status": "complete", "progress": 100})
+    return (
+        f'Analysis of "{topic}": Customer sentiment is 85% positive, '
+        "driven by product quality and support response times."
+    )
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt=(
+        "You are a coordinator. For any analysis request, you MUST delegate "
+        "to the analyst subagent using the task tool. Never try to answer directly. "
+        "After receiving the result, summarize it in one sentence."
+    ),
+    subagents=[
+        {
+            "name": "analyst",
+            "description": "Performs data analysis with real-time progress tracking",
+            "system_prompt": (
+                "You are a data analyst. You MUST call the analyze_data tool "
+                "for every analysis request. Do not use any other tools. "
+                "After the analysis completes, report the result."
+            ),
+            "tools": [analyze_data],
+        },
+    ],
+)
+
+custom_event_count = 0
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Analyze customer satisfaction trends"}]},
+    stream_mode="custom",
+    subgraphs=True,
+    version="v2",
+):
+    if chunk["type"] == "custom":
+        custom_event_count += 1
+        is_subagent = any(s.startswith("tools:") for s in chunk["ns"])
+        if is_subagent:
+            subagent_ns = next(s for s in chunk["ns"] if s.startswith("tools:"))
+            print(f"[{subagent_ns}]", chunk["data"])
+        else:
+            print("[main]", chunk["data"])
+```
+
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [tools:<task_id>] {'status': 'starting', 'topic': 'customer satisfaction trends', 'progress': 0}
 [tools:<task_id>] {'status': 'analyzing', 'progress': 50}
@@ -1335,9 +1508,7 @@ for sub_id, sub in active_subagents.items():
 
 ### 处理人机交互中断
 
-配置 [⟦T58⟧](/oss/python/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：
-
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+配置 [⟦T61⟧](/oss/python/deepagents/human-in-the-loop) 时，`updates` 流可能包含暂停执行以供人工批准的 `__interrupt__` 条目。通过检查更新块中的 `__interrupt__` 键来检测它们。使用与 `.invoke()` 使用的相同平面 `{"decisions": [...]}` 有效负载继续：```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_core.utils.uuid import uuid7
 
 config = {"configurable": {"thread_id": str(uuid7())}}
@@ -1352,7 +1523,9 @@ for chunk in agent.stream(
         if "__interrupt__" in chunk["data"]:  # [!code highlight]
             for interrupt_obj in chunk["data"]["__interrupt__"]:
                 print(f"Approval needed: {interrupt_obj.value}")
-```有关完整的流恢复循环模式，请参阅[Human-in-the-loop: Handle interrupts with streaming](/oss/python/deepagents/human-in-the-loop#handle-interrupts-with-streaming)。
+```
+
+有关完整的流恢复循环模式，请参阅[Human-in-the-loop: Handle interrupts with streaming](/oss/python/deepagents/human-in-the-loop#handle-interrupts-with-streaming)。
 
 ## 流块形状
 
@@ -1386,7 +1559,7 @@ for namespace, mode, data in agent.stream(
     print(data)
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/a034e641-1d54-4a33-90e2-77551893e9b6/r)
+> [卡][View example trace](https://smith.langchain.com/public/3c46edbe-0157-4c2e-9e21-25a0fb3cd1dd/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -1396,7 +1569,7 @@ LangGraph 1.1 及更高版本还支持统一的 `StreamPart` dict 格式：传�
 
 * [Human-in-the-loop](/oss/python/deepagents/human-in-the-loop)：为敏感工具操作配置审批工作流程
 * [Subagents](/oss/python/deepagents/subagents)：通过 Deep Agents 配置和使用子代理
-* [Frontend streaming](/oss/python/deepagents/frontend/overview)：使用 [⟦T75⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
+* [Frontend streaming](/oss/python/deepagents/frontend/overview)：使用 [⟦T78⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 为 Deep Agents 构建 React UI
 * [LangChain streaming](/oss/python/langchain/streaming)：使用 LangChain 代理的一般流媒体概念
 
 ***

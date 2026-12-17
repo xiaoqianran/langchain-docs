@@ -62,9 +62,9 @@ graph LR
   class API orangeHighlight;
 ```## 沙箱生命周期
 
-在连接前端之前，选择沙箱的生存时间以及共享沙箱的人员。
+在连接前端之前选择沙箱的生存时间以及共享沙箱的人员。
 请参阅 [Sandbox lifecycle](/oss/python/deepagents/going-to-production#lifecycle) 了解线程范围
-与助手范围的沙箱相比，异步 [graph factory](/langsmith/graph-rebuild)
+与助手范围的沙箱，异步 [graph factory](/langsmith/graph-rebuild)
 设置、TTL 行为和 SDK 调用示例。
 
 本指南默认使用**线程范围的沙箱**。前端和
@@ -341,6 +341,47 @@ def agent():
     )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from langgraph.config import get_config
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+def get_or_create_sandbox_for_thread(thread_id: str) -> LangSmithSandbox:
+    if not thread_id:
+        raise ValueError("thread_id is required")
+    # Look up sandbox_id from thread metadata, create if missing, and seed files.
+    raise NotImplementedError(
+        "Implement sandbox lookup and creation for your deployment environment."
+    )
+
+
+def get_thread_id_from_config() -> str:
+    configurable = get_config().get("configurable", {})
+    thread_id = configurable.get("thread_id")
+    if not thread_id:
+        raise ValueError("No thread_id, agent must run on a thread")
+    return thread_id
+
+
+def agent():
+    return create_deep_agent(
+        model=gateway_model,
+        backend=lambda _runtime: get_or_create_sandbox_for_thread(
+            get_thread_id_from_config()
+        ),
+    )
+```
+
 > [!注意]
 >
 > 与[Going to production](/oss/python/deepagents/going-to-production#lifecycle)中的例子类似，
@@ -361,7 +402,7 @@ def agent():
 > [!提示]
 >
 > 上传后运行`sandbox.execute("cd /app && npm install")`
-> `package.json` 因此依赖关系在第一个代理轮流之前就已准备好。
+> `package.json` 因此依赖项在第一个代理轮流之前就已准备好。
 
 ## 添加文件浏览API代理可以读写文件，但前端也需要直接访问
 浏览沙箱文件系统。添加自定义 [FastAPI](https://fastapi.tiangolo.com) API 服务器
@@ -371,7 +412,7 @@ def agent():
 
 沙箱 API 端点使用线程 ID 作为 URL 路径参数。这个
 确保前端始终访问当前的正确沙箱
-对话，使用与 相同的 `get_or_create_sandbox_for_thread` 函数
+对话，使用与 `get_or_create_sandbox_for_thread` 相同的功能
 代理后台：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -451,7 +492,7 @@ async def read_file(
 ## 构建前端
 
 前端具有三个面板：文件树侧边栏、代码/差异查看器和
-聊天面板。它使用 [⟦T46⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
+聊天面板。它使用 [⟦T47⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 进行代理对话和自定义 API
 文件浏览的端点。
 
 对于生产部署，请将 `apiUrl` 指向您的
@@ -464,7 +505,7 @@ async def read_file(
 
 ### 线程创建
 
-页面加载时创建一个LangGraph线程，并将其ID持久化在
+页面加载时创建一个LangGraph线程并将其ID保存在
 `sessionStorage` 因此页面重新加载重新连接到同一个沙箱：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -536,7 +577,7 @@ async function fetchFile(threadId: string, path: string): Promise<string | null>
 ```
 
 ### 实时文件同步IDE 体验的关键是在代理工作时更新文件，而不是
-完成后。观察 `ToolMessage` 实例的流消息
+完成后。观看 `ToolMessage` 实例的流消息
 来自文件变异工具。当`write_file`或`edit_file`工具调用时
 完成后，刷新该特定文件。当`execute`完成后，刷新
 一切（因为 shell 命令可以修改任何文件）：
@@ -614,7 +655,7 @@ function detectChanges(
 ### 显示差异
 
 使用 diff 库来呈现统一的 diff。本示例使用
-[⟦T56⟧](https://diffs.com)，其 `<FileDiff>` 组件渲染
+[⟦T57⟧](https://diffs.com)，其 `<FileDiff>` 组件渲染
 `parseDiffFromFile`的结果：
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -638,7 +679,7 @@ function DiffPanel({ original, current, fileName }) {
 
 ### 更改文件摘要
 
-显示所有已修改文件的摘要以及行级添加/删除计数。
+显示所有修改文件的摘要以及行级添加/删除计数。
 这使用户可以快速了解代理的影响，类似于“git”
 状态`：
 
@@ -684,7 +725,7 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 * **将 `threadId` 保留在 `sessionStorage`** 中，以便页面重新加载并重新连接到
   相同的线程和沙箱，而不是创建新的。
 
-* **在每个相关工具调用时同步文件**，而不仅仅是在运行完成时同步。留意 `write_file`、`edit_file`、`delete` 和 `execute`
+* **在每个相关工具调用时同步文件**，而不仅仅是在运行完成时同步。请注意 `write_file`、`edit_file`、`delete` 和 `execute`
   工具消息并立即刷新。
 
 * **默认为已更改文件的差异视图**。当用户单击一个文件时
@@ -722,7 +763,7 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 >
 > 沙箱提供程序、安全模型和文件传输 API。
 
-> [卡片][Frontend overview](/oss/python/deepagents/frontend/overview)
+> [卡][Frontend overview](/oss/python/deepagents/frontend/overview)
 >
 > 其他深层代理 UI 模式：子代理流、待办事项列表和自定义状态。
 
@@ -730,7 +771,7 @@ function ChangedFilesSummary({ changedFiles, files, originalFiles, onSelect }) {
 >
 > 完整的 `langgraph.json` 参考，包括自定义 `http.app` 路线。
 
-## 相关LangChain指南沙箱 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
+## 相关LangChain指南沙盒 IDE 基于核心 LangChain 前端模式构建。这些指南涵盖
 本页面使用相同的 `useStream` 原语：
 
 > [卡][Tool calling](/oss/python/langchain/frontend/tool-calling)

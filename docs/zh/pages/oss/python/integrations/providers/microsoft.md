@@ -74,7 +74,7 @@ model.invoke("Tell me a joke and include some emojis.").pretty_print()
 
 > [卡][Microsoft Foundry Agent Service](https://github.com/langchain-ai/langchain-azure/blob/main/libs/azure-ai/README.md#microsoft-foundry-agent-service)
 >
-> 使用 `langchain-azure-ai` 调用 Foundry Agent Service 代理作为LangGraph 工作流程中的节点。
+> 使用 `langchain-azure-ai` 调用 Foundry Agent Service 代理作为 LangGraph 工作流程中的节点。
 
 #### 使用现有的 Foundry 代理
 
@@ -108,7 +108,7 @@ result["messages"][-1].pretty_print()
 
 [Microsoft Foundry hosted agents](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents) 在托管基础设施上运行您的 LangGraph 代码。 Foundry 管理计算、会话生命周期和扩展。响应托管选项可以启用后台执行、进程中断后的故障恢复、流重播、新用户输入的引导以及响应分支。这些选项默认处于关闭状态。
 
-通过具有自定义 JSON 输入和输出的 OpenAI 兼容响应端点或调用端点公开您的代理。 LangGraph 托管适配器处理请求转换、响应映射和流式传输。响应还提供托管对话历史记录。托管代理可以使用专用的 Microsoft Entra 代理身份调用 Foundry 模型和 Toolbox 工具。 Foundry 还支持 RBAC、专用网络和内容安全护栏。 Application Insights 跟踪有助于调查故障。
+通过 OpenAI 兼容的响应端点或具有自定义 JSON 输入和输出的调用端点公开您的代理。 LangGraph 托管适配器处理请求转换、响应映射和流式传输。响应还提供托管对话历史记录。托管代理可以使用专用的 Microsoft Entra 代理身份调用 Foundry 模型和 Toolbox 工具。 Foundry 还支持 RBAC、专用网络和内容安全护栏。 Application Insights 跟踪有助于调查故障。
 
 > [卡][Microsoft Foundry hosted agents](/oss/python/integrations/providers/azure_ai#microsoft-foundry-hosted-agents)
 >
@@ -192,11 +192,15 @@ azd deploy
 >
 > 将 Deep Agents 工作区文件保留在 Azure Blob 存储中。
 
-### 猎犬
-
-> [卡][Azure AI Search](/oss/python/integrations/retrievers/azure_ai_search)
+> [卡][Azure Files](/oss/python/integrations/providers/azure_ai#azure-files)
 >
-> 从现有的 Azure AI 搜索索引中检索文档。> [卡][Microsoft Foundry memory](/oss/python/integrations/providers/azure_ai#microsoft-foundry-memory)
+> 为每个 Deep Agent 提供一个带有 Azure 文件的持久文件系统。
+
+### 猎犬> [卡][Azure AI Search](/oss/python/integrations/retrievers/azure_ai_search)
+>
+> 从现有的 Azure AI 搜索索引中检索文档。
+
+> [卡][Microsoft Foundry memory](/oss/python/integrations/providers/azure_ai#microsoft-foundry-memory)
 >
 > 使用`AzureAIMemoryRetriever`查询长期用户和对话记忆。
 
@@ -246,13 +250,13 @@ azd deploy
 >
 > 使用同步和异步检查指针在 Azure Cosmos DB 中保留 LangGraph 图形状态。
 
-### 聊天消息历史记录
-
-> [卡][Azure Cosmos DB (chat message history)](/oss/python/integrations/providers/azure_ai#azure-cosmos-db-chat-message-history)
+### 聊天消息历史记录> [卡][Azure Cosmos DB (chat message history)](/oss/python/integrations/providers/azure_ai#azure-cosmos-db-chat-message-history)
 >
 > 在 Azure Cosmos DB 中保留和检索对话消息。
 
-### 缓存> [卡][Azure Cosmos DB (semantic cache)](/oss/python/integrations/providers/azure_ai#azure-cosmos-db-semantic-cache)
+### 缓存
+
+> [卡][Azure Cosmos DB (semantic cache)](/oss/python/integrations/providers/azure_ai#azure-cosmos-db-semantic-cache)
 >
 > 通过 Azure Cosmos DB 重复使用缓存的模型响应来获得语义相似的提示。
 

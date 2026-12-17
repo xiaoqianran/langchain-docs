@@ -300,7 +300,30 @@ if response.response_metadata.get("normalized_finish_reason") == "length":
     ...  # Retry with a higher token limit, or continue the answer
 ```
 
-The provider integration sets these keys, so they are absent when the integration doesn't map finish reasons or the provider doesn't report one. Messages from `invoke` and from event streaming carry them; individual chunks from `stream` do not.
+The provider integration sets these keys, so they are absent when the integration does not map finish reasons or the provider does not report one. Messages from `invoke` and from event streaming carry them; individual chunks from `stream` do not.
+
+#### Incomplete streams
+
+> [!NOTE]
+>
+> Requires `langchain-core>=1.9.3`.
+
+A provider can close a stream early without sending an error, for example when a connection drops partway through a response. The chunks received so far then look like a complete message, and an agent can mistake a cut-off reply for a final answer.
+
+To catch this, chat models can raise [`IncompleteStreamError`](https://reference.langchain.com/python/langchain-core/exceptions/IncompleteStreamError) when a stream ends and no chunk carried a finish reason (`finish_reason`, `normalized_finish_reason`, or `finish_state`). The error is retryable, so [retry middleware](/oss/python/langchain/middleware/built-in#model-retry) retries it by default. Its `raw_message` holds the partial response.
+
+Integrations whose APIs always end a stream with a finish reason turn the check on by default. To set it yourself, use `require_finish_signal`:
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain.chat_models import init_chat_model
+
+# Turn the check off, for example for a server that does not send a finish reason
+model = init_chat_model("openai:gpt-6.1-sol", require_finish_signal=False)
+```
+
+> [!WARNING]
+>
+> Only turn the check on for models that always send a finish reason. If a model does not send one, every stream fails.
 
 #### Streaming and chunks
 
@@ -1049,7 +1072,7 @@ An agent harness sometimes adds a human message that the user did not type, such
 
 `add_notification_metadata` returns a copy of a `HumanMessage` or `ToolMessage` with a `source` that names the feature that added it, and optional `data` with that feature's fields:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import HumanMessage
 from langchain_core.messages import add_notification_metadata
 
@@ -1062,7 +1085,7 @@ notification = add_notification_metadata(
 
 `get_notification_metadata` returns the `source` and `data` of a notification, or `None` for any other message:
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_core.messages import get_notification_metadata
 
 for message in messages:
@@ -1096,7 +1119,7 @@ Deep Agents notification sources include:
 
 You can serialize messages to plain objects for storage and deserialize back to message instances. This is useful for persisting conversation history and resuming sessions.
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import HumanMessage
 from langchain_core.load import dumpd, load
 

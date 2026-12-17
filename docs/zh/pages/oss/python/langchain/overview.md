@@ -10,17 +10,17 @@ LangChain 提供 create_agent：一个最小的、高度可配置的代理工具
 >
 > **LangChain 与 LangGraph 与 Deep Agents**
 >
-> 当您想要运行生产代理而无需管理基础设施时，请从 [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 开始使用包含电池的工具（上下文压缩、虚拟文件系统、子代理）。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/python/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。 Deep Agents 是在LangChain [agents](/oss/python/langchain/agents/) 的基础上构建的，您也可以直接使用。
+> 当您想要运行生产代理而无需管理基础设施时，请从 [LangSmith Managed Agents](/langsmith/python/managed-agents-overview) 开始使用包含电池的工具（上下文压缩、虚拟文件系统、子代理）。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](/oss/python/deepagents/overview#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。 Deep Agents 是在 LangChain [agents](/oss/python/langchain/agents/) 的基础上构建的，您也可以直接使用。
 >
 > 使用 [LangChain](/oss/python/langchain/agents) (`create_agent`) 打造高度可定制的线束，轻松根据您的用例和数据进行定制。
 >
 > 使用我们的低级编排框架[LangGraph](/oss/python/langgraph/overview)来满足结合确定性和代理工作流程的高级需求。
 >
-> 使用 [LangSmith](/langsmith/observability) 跟踪、调试和评估使用任何这些框架构建的代理。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
+> 使用 [LangSmith](/langsmith/observability) 跟踪、调试和评估使用任何这些框架构建的代理。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
 
 > [!提示]
 >
-> [⟦T12⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+> [⟦T13⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 创建代理
 
@@ -231,6 +231,33 @@ result = agent.invoke(
     {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]}
 )
 print(result["messages"][-1].content_blocks)
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+# pip install -qU langchain "langchain[openai]"
+import os
+from langchain.agents import create_agent
+from langchain.chat_models import init_chat_model
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+model = init_chat_model(
+    "openai:anthropic/claude-sonnet-4-6",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+agent = create_agent(
+    model=model,
+    tools=[get_weather],
+    system_prompt="You are a helpful assistant",
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]}
+)
+print(result["messages"][-1].content_blocks)
 ```请参阅 [Installation instructions](/oss/python/langchain/install) 和 [Quickstart guide](/oss/python/langchain/quickstart) 开始使用 LangChain 构建您自己的代理和应用程序。
 
 > [!提示]
@@ -239,11 +266,11 @@ print(result["messages"][-1].content_blocks)
 
 ## 核心优势
 
-> [卡][Standard model interface](/oss/python/langchain/models)
+> [卡片][Standard model interface](/oss/python/langchain/models)
 >
 > 跨提供商使用一个界面来实现聊天模型、嵌入等。只需最少的代码更改即可切换模型，并随着需求的变化保持应用程序的可移植性。
 
-> [卡片][Highly configurable harness](/oss/python/langchain/agents)
+> [卡][Highly configurable harness](/oss/python/langchain/agents)
 >
 > 从 `create_agent` 作为最小的工具开始，并通过中间件逐步添加功能。仅编写您的用例所需的内容，从护栏和重试到路由和自定义工具策略。
 

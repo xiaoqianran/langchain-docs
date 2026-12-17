@@ -118,7 +118,8 @@ Mastra
 
 ![](https://mintcdn.com/langchain-5e9cc07a/ZPKed1feKJ8F6LVo/images/providers/light/microsoft.svg?fit=max\&auto=format\&n=ZPKed1feKJ8F6LVo\&q=85\&s=9189910834f230f7f94115d88e7ec4bf)
 
-Microsoft Agent Framework
+Microsoft Agent \
+Framework
 
 [Open](/langsmith/trace-with-microsoft-agent-framework)
 

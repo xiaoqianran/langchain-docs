@@ -6,7 +6,7 @@
 
 在几分钟内构建您的第一个深度代理
 
-本指南将引导您使用 Deep Agents SDK 创建第一个深度代理。使用 SDK 以获得最大的灵活性并自行托管代理或运行自定义 [Agent Server](/langsmith/agent-server)。要在生产环境中运行代理而无需管理基础设施，请参阅 [LangSmith Managed Agents quickstart](/langsmith/python/managed-agents-quickstart)。
+本指南将引导您使用 Deep Agents SDK 创建您的第一个深度代理。使用 SDK 以获得最大的灵活性并自行托管代理或运行自定义 [Agent Server](/langsmith/agent-server)。要在生产环境中运行代理而无需管理基础设施，请参阅 [LangSmith Managed Agents quickstart](/langsmith/python/managed-agents-quickstart)。
 
 您将建立一个可以进行研究和撰写报告的研究代理。
 
@@ -32,7 +32,7 @@
 按顺序执行快速入门步骤：
 
 1. 创建互联网搜索工具（当所选型号支持时，最好使用提供商内置的搜索工具；否则使用Tavily）。
-2. 使用搜索工具调用`create_deep_agent`，指南中的`provider:model`字符串（或初始化模型），以及页面上显示的研究系统提示。
+2. 使用搜索工具、指南中的`provider:model`字符串（或初始化模型）以及页面上显示的研究系统提示来调用`create_deep_agent`（TypeScript中为`createDeepAgent`）。
 3. 对于可选的LangSmith追踪，请按照[https://docs.langchain.com/langsmith/create-an-agent](https://docs.langchain.com/langsmith/create-an-agent)注册代理。请用户自行设置`LANGSMITH_AGENT_ID`、`LANGSMITH_AGENT_ENVIRONMENT`、`LANGSMITH_TRACING=true`、`LANGSMITH_API_KEY`。
 4. 根据指南中的示例研究查询运行代理并打印最终响应。
 
@@ -57,8 +57,8 @@
 >
 > 检测我正在使用的代理或编辑器（Claude Code、Cursor、Codex CLI、Claude Desktop、Deep Agents Code、VS Code、Antigravity 或其他 MCP 兼容客户端）。使用 [https://docs.langchain.com/use-these-docs.md](https://docs.langchain.com/use-these-docs.md) 中的匹配设置：
 >
-> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下是项目范围；仅当我要求全局访问时才使用`--scope user`）。
-> * Codex CLI：`codex mcp add` 以及每个服务器 URL。> * 光标、Deep Agents 代码、VS 代码或反重力：使用该页面上为我的客户显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
+> * Claude 代码：`claude mcp add --transport http` 对于每个服务器（默认情况下项目范围；仅当我要求全局访问时才使用`--scope user`）。
+> * Codex CLI：`codex mcp add` 以及每个服务器 URL。> * 光标、Deep Agents 代码、VS 代码或反重力：使用我的客户页面上显示的字段名称将两个条目合并到 MCP 设置 JSON 中。
 > * Claude Desktop：在“设置”>“连接器”下添加两个 URL。
 >
 > 不要发明备用 MCP URL。配置后，确认两台服务器均已列出并且可访问。
@@ -66,7 +66,7 @@
 >
 > 安装LangChain技能
 >
-> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
+> 为我的编码代理安装 LangChain 技能，以便它可以在 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务上表现更好。
 >
 > 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
 >
@@ -107,7 +107,7 @@ uv sync
 
 > [!注意]
 >
-> Google、OpenAI 和Anthropic 都提供内置网络搜索工具：无需额外的软件包或 API 密钥。如果您使用不同的提供商或更喜欢使用 [Tavily](https://tavily.com/) 进行搜索，请同时安装 Tavily 软件包：
+> Google、OpenAI 和 Anthropic 都提供内置网络搜索工具：无需额外的软件包或 API 密钥。如果您使用不同的提供商或更喜欢使用 [Tavily](https://tavily.com/) 进行搜索，请同时安装 Tavily 软件包：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install tavily-python
@@ -154,14 +154,21 @@ uv sync
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
 
-> [标签] 奥拉玛
+> [标签] 奥拉马
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Local: Ollama must be running on your machine
 > # Cloud: Set your Ollama API key for hosted inference
 > export OLLAMA_API_KEY="your-api-key"
 > export TAVILY_API_KEY="your-tavily-api-key"
+> ```> [选项卡] Vercel AI 网关
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> export AI_GATEWAY_API_KEY="your-api-key"
+> export TAVILY_API_KEY="your-tavily-api-key"
 > ```
+>
+> 使用网关，安装`langchain-openai`并使用步骤3中的Tavily搜索工具而不是提供商的内置搜索。
 
 > [选项卡] 其他
 >
@@ -171,7 +178,9 @@ uv sync
 > export TAVILY_API_KEY="your-tavily-api-key"
 > ```
 >
-> Deep Agents 可与任何 [LangChain chat model](/oss/python/deepagents/models#supported-models) 配合使用。为您的提供商设置 API 密钥。> [!提示]
+> Deep Agents 可与任何 [LangChain chat model](/oss/python/deepagents/models#supported-models) 配合使用。为您的提供商设置 API 密钥。
+
+> [!提示]
 >
 > 如果您使用 LangSmith [LLM Gateway](/langsmith/llm-gateway)，则流向提供商的流量将通过 LangSmith 路由。请改用网关密钥作为 API 密钥。
 
@@ -359,13 +368,39 @@ agent = create_deep_agent(
 )
 ```
 
-## 步骤 5：设置 LangSmith 追踪
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+# System prompt to steer the agent to be an expert researcher
+research_instructions = """You are an expert researcher. Your job is to conduct thorough research and then write a polished report.
+
+You have access to an internet search tool as your primary means of gathering information.
+
+## `internet_search`
+
+Use this to run an internet search for a given query. You can specify the max number of results to return, the topic, and whether raw content should be included.
+"""
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[internet_search],
+    system_prompt=research_instructions,
+)
+```
+
+## 步骤 5：设置 LangSmith 跟踪
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T58⟧](/langsmith/create-an-agent#use-an-environment-project)。
-
-[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-quickstart) 为您提供代理执行的可见性，允许您查看工具调用、子代理委托和 LLM 响应。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T62⟧](/langsmith/create-an-agent#use-an-environment-project)。[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-quickstart) 为您提供代理执行的可见性，允许您查看工具调用、子代理委托和 LLM 响应。
 
 在 [smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-quickstart) 注册，创建 API 密钥，并设置以下环境变量：
 
@@ -387,12 +422,14 @@ print(result["messages"][-1].content)
 
 ## 它是如何工作的？
 
-您的深度代理会自动：1. **通过调用`internet_search`工具收集信息进行研究**。
-2. **通过使用文件系统工具（[⟦T60⟧](/oss/python/deepagents/overview#virtual-filesystem-access)、[⟦T61⟧](/oss/python/deepagents/overview#virtual-filesystem-access)）管理上下文**以卸载大型搜索结果。
+您的深度代理会自动：
+
+1. **通过调用`internet_search`工具收集信息进行研究**。
+2. **通过使用文件系统工具（[⟦T64⟧](/oss/python/deepagents/overview#virtual-filesystem-access)、[⟦T65⟧](/oss/python/deepagents/overview#virtual-filesystem-access)）管理上下文**以卸载大型搜索结果。
 3. **根据需要生成子代理**，将复杂的子任务委托给专门的子代理。
 4. **综合报告**，将调查结果汇编成连贯的回应。
 
-要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T63⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)。参见[Task planning](/oss/python/deepagents/overview#task-planning)。
+要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T67⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)。参见[Task planning](/oss/python/deepagents/overview#task-planning)。
 
 ## 示例
 
@@ -400,18 +437,18 @@ print(result["messages"][-1].content)
 
 ## 流媒体
 
-Deep Agents 内置 [streaming](/oss/python/deepagents/streaming)，用于使用 LangGraph 从代理执行中进行实时更新。
+Deep Agents 内置 [streaming](/oss/python/deepagents/streaming)，用于使用 LangGraph 进行代理执行的实时更新。
 这使您可以逐步观察输出并检查和调试代理和子代理的工作，例如工具调用、工具结果和 LLM 响应。
 
 ## 后续步骤
 
-现在您已经构建了第一个深度代理：
-
-* **自定义您的代理**：了解[customization options](/oss/python/deepagents/customization)，包括自定义系统提示、工具和子代理。
+现在您已经构建了第一个深度代理：* **自定义您的代理**：了解[customization options](/oss/python/deepagents/customization)，包括自定义系统提示、工具和子代理。
 * **添加长期记忆**：跨对话启用[persistent memory](/oss/python/deepagents/memory)。
-* **部署到生产**：使用[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)在LangSmith中创建、运行和操作深度代理。
-* **测试和评估**：使用 [LangSmith evaluation](/langsmith/evaluation-quickstart) 运行自动化测试并根据数据集衡量代理的性能。
+* **部署到生产环境**：使用[LangSmith Managed Agents](/langsmith/python/managed-agents-overview)在LangSmith中创建、运行和操作深度代理。
+* **测试和评估**：使用[LangSmith evaluation](/langsmith/evaluation-quickstart)运行自动化测试并根据数据集衡量代理的性能。
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/quickstart.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

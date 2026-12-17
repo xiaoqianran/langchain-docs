@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Customize Deep Agents | https://docs.langchain.com/oss/python/deepagents/customization -->
 
-# 自定义Deep Agents
+# 定制Deep Agents
 
 了解如何使用系统提示、工具、子代理等自定义 Deep Agents
 
@@ -92,20 +92,41 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt="You are a helpful assistant.",
+    tools=[search, fetch_url],
+    memory=["./AGENTS.md"],
+    skills=["./skills/"],
+)
+```
+
 |参数|它有什么作用 |
 | - | - |
-| [⟦T190⟧](#model) |使用哪种型号 |
-| [⟦T191⟧](#system-prompt) |代理定制说明 |
-| [⟦T192⟧](#tools) |代理可以调用​​的领域工具 |
-| [⟦T193⟧](#memory) |启动时加载的 AGENTS.md 文件 |
-| [⟦T194⟧](#skills) |按需知识的技能目录 |
-| [⟦T195⟧](#backends) |文件系统后端（默认为 StateBackend）|
-| [⟦T196⟧](/oss/python/deepagents/permissions) |文件系统的路径级访问控制|
-| [⟦T197⟧](#subagents) |用于委派任务的自定义子代理 |
-| [⟦T198⟧](#middleware) |额外的中间件合并到[Deep Agents stack](#deep-agents-stack)； `.name` 与内置条目匹配的实例会就地替换它，其他任何内容都会在最后一个核心中间件条目之后、配置文件、提示缓存和内存之前落地 |
-| [⟦T200⟧](#human-in-the-loop) |在工具请求人工批准之前暂停 |
-| [⟦T201⟧](#structured-output) |结构化输出模式|
-| [⟦T202⟧](/oss/python/deepagents/context-engineering#custom-state-schema) |自定义图状态模式 || [⟦T203⟧](/oss/python/deepagents/context-engineering#runtime-context) |每次运行的运行时上下文架构（用户 ID、API 密钥、功能标志）|
+| [⟦T206⟧](#model) |使用哪种型号 |
+| [⟦T207⟧](#system-prompt) |代理定制说明 |
+| [⟦T208⟧](#tools) |代理可以调用​​的领域工具 |
+| [⟦T209⟧](#memory) |启动时加载的 AGENTS.md 文件 |
+| [⟦T210⟧](#skills) |按需知识的技能目录 |
+| [⟦T211⟧](#backends) |文件系统后端（默认为 StateBackend） |
+| [⟦T212⟧](/oss/python/deepagents/permissions) |文件系统的路径级访问控制|
+| [⟦T213⟧](#subagents) |用于委派任务的自定义子代理 |
+| [⟦T214⟧](#middleware) |额外的中间件合并到[Deep Agents stack](#deep-agents-stack)； `.name` 与内置条目匹配的实例会将其替换到位，其他任何内容都会在最后一个核心中间件条目之后、配置文件、提示缓存和内存之前落地 |
+| [⟦T216⟧](#human-in-the-loop) |在工具请求人工批准之前暂停 |
+| [⟦T217⟧](#structured-output) |结构化输出模式|
+| [⟦T218⟧](/oss/python/deepagents/context-engineering#custom-state-schema) |自定义图状态模式 || [⟦T219⟧](/oss/python/deepagents/context-engineering#runtime-context) |每次运行的运行时上下文架构（用户 ID、API 密钥、功能标志）|
 | [profiles](#profiles) |每个模型默认为可重复使用的捆绑包 |
 
 > [手风琴] 全功能签名
@@ -134,7 +155,7 @@ agent = create_deep_agent(
 > ) -> CompiledStateGraph[AgentState[ResponseT], ContextT, InputAgentState, OutputAgentState[ResponseT]]
 > ```
 
-有关完整参数列表，请参阅 [⟦T204⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) API 参考。要从头开始构建完全自定义的线束，请参阅 [Configure the harness](/oss/python/langchain/agents#configure-the-harness) 或按照分步 [Build a deep agent from scratch](/oss/python/langchain/deep-agent-from-scratch) 指南进行操作。
+有关完整参数列表，请参阅 [⟦T220⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) API 参考。要从头开始构建完全自定义的线束，请参阅 [Configure the harness](/oss/python/langchain/agents#configure-the-harness) 或按照分步 [Build a deep agent from scratch](/oss/python/langchain/deep-agent-from-scratch) 指南进行操作。
 
 > [!提示]
 >
@@ -144,7 +165,7 @@ agent = create_deep_agent(
 
 ## 型号
 
-传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。请参阅 [supported models](/oss/python/deepagents/models#supported-models) 了解所有提供商，并参阅 [suggested models](/oss/python/deepagents/models#suggested-models) 了解经过测试的建议。
+传递 `provider:model` 格式的 `model` 字符串，或初始化的模型实例。请参阅[supported models](/oss/python/deepagents/models#supported-models)了解所有提供商，并参阅[suggested models](/oss/python/deepagents/models#suggested-models)了解经过测试的建议。
 
 > [!提示]
 >
@@ -358,10 +379,7 @@ agent = create_deep_agent(
 > # Follow the steps here to configure your credentials:
 > # https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html
 >
-> agent = create_deep_agent(
->     model="anthropic.claude-sonnet-4-6",
->     model_provider="bedrock_converse",
-> )
+> agent = create_deep_agent(model="bedrock_converse:anthropic.claude-sonnet-4-6")
 > # this calls init_chat_model for the specified model with default parameters
 > # to use specific model parameters, use init_chat_model directly
 > ```
@@ -391,9 +409,12 @@ agent = create_deep_agent(
 > agent = create_deep_agent(model=model)
 > ```
 
-> [选项卡] 拥抱脸
+> [标签] Hugging Face
 >
-> 👉 阅读[HuggingFace chat model integration docs](/oss/python/integrations/chat/huggingface/)
+> 阅读[Hugging Face chat model integration docs](/oss/python/integrations/chat/huggingface)。
+>
+> 将 `HUGGINGFACEHUB_API_TOKEN` 设置为具有 **调用推理提供程序** 权限的令牌。
+> 使用 `backend="endpoint"` 通过 Hugging Face 推理提供程序运行模型，而不是在本地加载。
 >
 > ```bash pip theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > pip install -U "langchain[huggingface]"
@@ -403,51 +424,20 @@ agent = create_deep_agent(
 > uv add "langchain[huggingface]"
 > ```
 >
-> ```python default parameters theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import os
-> from deepagents import create_deep_agent
->
-> os.environ["HUGGINGFACEHUB_API_TOKEN"] = "hf_..."
->
-> agent = create_deep_agent(
->     model="microsoft/Phi-3-mini-4k-instruct",
->     model_provider="huggingface",
->     temperature=0.7,
->     max_tokens=1024,
-> )
-> # this calls init_chat_model for the specified model with default parameters
-> # to use specific model parameters, use init_chat_model directly
-> ```
->
 > ```python init_chat_model theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import os
-> from langchain.chat_models import init_chat_model
 > from deepagents import create_deep_agent
+> from langchain.chat_models import init_chat_model
 >
-> os.environ["HUGGINGFACEHUB_API_TOKEN"] = "hf_..."
->
-> model = init_chat_model(
->     model="microsoft/Phi-3-mini-4k-instruct",
->     model_provider="huggingface",
->     temperature=0.7,
->     max_tokens=1024,
-> )
+> model = init_chat_model("huggingface:openai/gpt-oss-20b", backend="endpoint")
 > agent = create_deep_agent(model=model)
 > ```
 >
 > ```python model class theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import os
-> from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 > from deepagents import create_deep_agent
+> from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 >
-> os.environ["HUGGINGFACEHUB_API_TOKEN"] = "hf_..."
->
-> llm = HuggingFaceEndpoint(
->     repo_id="microsoft/Phi-3-mini-4k-instruct",
->     temperature=0.7,
->     max_length=1024,
-> )
-> model = ChatHuggingFace(llm=llm)
+> llm = HuggingFaceEndpoint(repo_id="openai/gpt-oss-20b")
+> model = ChatHuggingFace(llm=llm, temperature=0.7, max_tokens=1024)
 > agent = create_deep_agent(model=model)
 > ```
 
@@ -707,6 +697,43 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_openai import ChatOpenAI
+import os
+from typing import Literal
+from tavily import TavilyClient
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+tavily_client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
+
+
+def internet_search(
+    query: str,
+    max_results: int = 5,
+    topic: Literal["general", "news", "finance"] = "general",
+    include_raw_content: bool = False,
+):
+    """Run a web search"""
+    return tavily_client.search(
+        query,
+        max_results=max_results,
+        include_raw_content=include_raw_content,
+        topic=topic,
+    )
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[internet_search],
+)
+```
+
 ### MCP 工具
 
 > [!提示]
@@ -894,7 +921,39 @@ async def main():
         )
 ```
 
-有关详细的配置选项，包括 stdio 服务器、OAuth 身份验证、工具过滤和有状态会话，请参阅完整的 [MCP guide](/oss/python/langchain/mcp)。
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+import asyncio
+
+from deepagents import create_deep_agent
+from langchain.mcp import MCPAdapter
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+async def main():
+    config = {"mcpServers": {"my_server": {"url": "http://localhost:8000/mcp"}}}
+    async with MCPAdapter(config) as adapter:
+        tools = await adapter.list_tools()
+        agent = create_deep_agent(
+            model=gateway_model,
+            tools=tools,
+        )
+        await agent.ainvoke(
+            {
+                "messages": [
+                    {"role": "user", "content": "Use the MCP server to help me."}
+                ]
+            },
+            config={"configurable": {"thread_id": "1"}},
+        )
+```有关详细的配置选项，包括 stdio 服务器、OAuth 身份验证、工具过滤和有状态会话，请参阅完整的 [MCP guide](/oss/python/langchain/mcp)。
 
 ## 系统提示
 
@@ -926,7 +985,9 @@ agent = create_deep_agent(
     model="openai:gpt-6.1-sol",
     system_prompt=research_instructions,
 )
-``````python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```
+
+```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 research_instructions = """\
@@ -996,15 +1057,36 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+research_instructions = """\
+You are an expert researcher. Your job is to conduct \
+thorough research, and then write a polished report. \
+"""
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt=research_instructions,
+)
+```
+
 > [!注意]
 >
-> 除了字符串之外，主代理还接受具有结构化[content blocks](/oss/python/langchain/messages#standard-content-blocks)的[⟦T214⟧](https://reference.langchain.com/python/langchain-core/messages/system/SystemMessage)； Deep Agents 保留这些块（[subagent](/oss/python/deepagents/subagents) 字典规范保留字符串）。
+> 除了字符串之外，主代理还接受带有结构化[content blocks](/oss/python/langchain/messages#standard-content-blocks)的[⟦T232⟧](https://reference.langchain.com/python/langchain-core/messages/system/SystemMessage)； Deep Agents 保留这些块（[subagent](/oss/python/deepagents/subagents) 字典规范保留字符串）。
 
 > [手风琴] 子代理提示
 >
-> 声明式 [subagents](/oss/python/deepagents/subagents) 根据自己的模型解析配置文件覆盖，然后将解析的配置文件的 `base_system_prompt` / `system_prompt_suffix` 应用到子代理编写的 `system_prompt`。仅附带 `system_prompt_suffix`（内置 Anthropic / OpenAI 配置文件的常见情况）的配置文件会附加到编写的提示中。设置 `base_system_prompt` 的配置文件会完全取代它。
-
-> [accordion] 通用子代理提示符
+> 声明式 [subagents](/oss/python/deepagents/subagents) 根据自己的模型解析配置文件覆盖，然后将解析的配置文件的 `base_system_prompt` / `system_prompt_suffix` 应用到子代理编写的 `system_prompt`。仅附带 `system_prompt_suffix`（内置 Anthropic / OpenAI 配置文件的常见情况）的配置文件会附加到编写的提示中。设置 `base_system_prompt` 的配置文件会直接替换它。> [accordion] 通用子代理提示符
 >
 > 自动添加的 [general-purpose subagent](/oss/python/deepagents/subagents#the-general-purpose-subagent) 将其基本提示解析为 **`general_purpose_subagent.system_prompt`（如果设置）-> `HarnessProfile.base_system_prompt`（如果设置）-> SDK 通用默认**，配置文件后缀位于顶部。当两个覆盖字段都被设置时，通用特定的字段获胜，因此调整这两个字段的调用者永远不会看到他们的 GP 覆盖被默默地丢弃：
 >
@@ -1032,45 +1114,47 @@ agent = create_deep_agent(
 > |主代理| `"You are ACME's support orchestrator." + SUFFIX` |
 > | GP 子代理 | `"You are a research subagent. Cite sources." + SUFFIX` |
 
-＃＃ 中间件Deep Agents 支持任何 [middleware](/oss/python/langchain/middleware/overview)，包括下面列出的内置中间件、来自 LangChain 的预构建中间件、特定于提供商的中间件以及您自己编写的自定义中间件。
+## 中间件
 
-将中间件传递给 `create_deep_agent` 的 `middleware` 参数。每个实例都会通过将其 `.name` 与堆栈中已有的内置条目进行匹配来合并到 [Deep Agents stack](#deep-agents-stack) 中：匹配会替换该实例，任何不匹配的内容都会插入到 [⟦T227⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware) 之后。参见[Override a default middleware instance](#override-a-default-middleware-instance)。
+Deep Agents 支持任何 [middleware](/oss/python/langchain/middleware/overview)，包括下面列出的内置中间件、来自 LangChain 的预构建中间件、特定于提供商的中间件以及您自己编写的自定义中间件。
 
-### Deep Agents 堆栈
+将中间件传递给 `create_deep_agent` 的 `middleware` 参数。每个实例都会通过将其 `.name` 与堆栈中已有的内置条目进行匹配来合并到 [Deep Agents stack](#deep-agents-stack) 中：匹配会替换该实例，任何不匹配的内容都会插入到 [⟦T245⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware) 之后。参见[Override a default middleware instance](#override-a-default-middleware-instance)。
 
-`create_deep_agent` 以固定的顺序构建中间件。 [bare stack](#bare-stack)​​ 只需一个型号即可获得。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/python/deepagents/profiles) 贡献它们时才出现的槽。
+### Deep Agents堆栈`create_deep_agent` 以固定的顺序构建中间件。 [bare stack](#bare-stack) 只需一个模型即可获得。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/python/deepagents/profiles) 提供它们时才出现的槽。
 
 #### 裸栈
 
-只有一个`model`（没有其他可选参数），主代理通常包括：1.[⟦T230⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)
-2. [⟦T231⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)（因为 [general-purpose subagent](/oss/python/deepagents/subagents#default-subagent) 是自动添加的，除非线束配置文件禁用它）
-3.[⟦T232⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)
-4.[⟦T233⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)
-5. **提示缓存**中间件（始终注册；每个条目在它不支持的型号上无操作）
+只有一个`model`（没有其他可选参数），主代理通常包括：
+
+1.[⟦T248⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)
+2. [⟦T249⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)（因为 [general-purpose subagent](/oss/python/deepagents/subagents#default-subagent) 是自动添加的，除非线束配置文件禁用它）
+3.[⟦T250⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)
+4.[⟦T251⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)
+5. **提示缓存**中间件（在不支持的型号上无操作）
 6. **线束配置文件附加**，如果解析的模型配置文件定义了它们
-7. [⟦T234⟧](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)
-8. [⟦T235⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)
+7. [⟦T252⟧](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)
+8.[⟦T253⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)
 9. **排除工具过滤**，如果解析的模型配置文件定义了它们
 
 #### 全栈
 
 从第一个到最后一个：
 
-1. [⟦T236⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)：处理文件系统操作，例如读取、写入和导航目录。当您通过`permissions`时，文件系统权限强制执行包含在此处，因此它可以评估代理可能调用的每个工具。
+1. [⟦T254⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)：处理文件系统操作，例如读取、写入和导航目录。当您通过`permissions`时，文件系统权限强制执行包含在此处，因此它可以评估代理可能调用的每个工具。2. [⟦T256⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)：仅当至少有一个同步子代理可用时。生成并协调子代理来委派任务。包含在[bare stack](#bare-stack)中，因为默认情况下会自动添加通用子代理；通过禁用该子代理并不传递同步`subagents`来省略它。参见[Running without subagents](/oss/python/deepagents/subagents#running-without-subagents)。
 
-2. [⟦T238⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)：仅当至少有一个同步子代理可用时。生成并协调子代理来委派任务。包含在[bare stack](#bare-stack)中，因为默认情况下会自动添加通用子代理；通过禁用该子代理并不传递同步`subagents`来省略它。参见[Running without subagents](/oss/python/deepagents/subagents#running-without-subagents)。
+3. [⟦T258⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)：当对话变长时，压缩消息历史记录以保持在上下文限制内（通过[create_summarization_middleware](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_middleware)）。
 
-3. [⟦T240⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)：当对话变长时，压缩消息历史记录以保持在上下文限制内（通过[create_summarization_middleware](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_middleware)）。4. [⟦T241⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)：当运行在中断后恢复或收到格式错误的工具调用参数时，修复消息历史记录中悬空的工具调用。 **在** Anthropic 提示符缓存和下面的尾堆栈之前运行。
+4. [⟦T259⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)：当运行在中断后恢复或收到格式错误的工具调用参数时，修复消息历史记录中悬空的工具调用。 **在** Anthropic 提示符缓存和下面的尾堆栈之前运行。
 
-5. [⟦T242⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgentMiddleware)：仅当您配置异步子代理时。
+5. [⟦T260⟧](https://reference.langchain.com/python/deepagents/middleware/async_subagents/AsyncSubAgentMiddleware)：仅当您配置异步子代理时。
 
-6. **您的中间件参数**：作为 `middleware` 参数传递的可选中间件在 Patch 之后、堆栈的其余部分之前合并。 `.name` 与上述内置条目之一匹配的实例会就地替换该实例，而不是复制它；其他任何东西都会降落在这里。参见[Override a default middleware instance](#override-a-default-middleware-instance)。
+6. **您的中间件参数**：作为 `middleware` 参数传递的可选中间件在 Patch 之后、堆栈的其余部分之前合并。 `.name` 与上述内置条目之一匹配的实例将替换该实例，而不是复制它；其他任何东西都会降落在这里。参见[Override a default middleware instance](#override-a-default-middleware-instance)。
 
-7. **利用配置文件附加**：来自解析的模型配置文件的特定于提供商的中间件（如果有）。
+7. **利用配置文件附加**：来自解析的模型配置文件的特定于提供商的中间件（如果有）。8. [⟦T263⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware)：仅当您通过`skills`时。在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。传递一个名为 `SkillsMiddleware` 的中间件就地替换它。
 
-8. [⟦T245⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware)：仅当您通过`skills`时。在中间件之后、提示缓存之前运行，因此它可以看到汇总的对话和实际调用的模型。传递一个名为 `SkillsMiddleware` 的中间件会就地替换它。9. **提示缓存**（[⟦T248⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware)和[⟦T249⟧](https://reference.langchain.com/python/langchain-aws/middleware/prompt_caching/BedrockPromptCachingMiddleware)）：两者始终在**补丁之后和中间件之后注册并运行，以便缓存的前缀与实际发送到模型的内容相匹配。它不支持的模型上的每个无操作 (`unsupported_model_behavior="ignore"`)，因此 Anthropic 中间件适用于 `ChatAnthropic` 模型，而 Bedrock 中间件适用于具有缓存支持的 AWS Bedrock 模型。
+9. **提示缓存**：在补丁和中间件之后运行。 [⟦T266⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware) 适用于`ChatAnthropic` 型号。安装相关集成后，Deep Agents 还会在 [LLM Gateway Responses endpoint](/langsmith/llm-gateway-api-formats#use-prompt-caching) 的 `https://gateway.smith.langchain.com` 上添加适用于 Amazon Bedrock、Fireworks 和 Anthropic 型号的缓存中间件。
 
-10. [⟦T252⟧](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware)：仅当您通过`memory`时。
+10. [⟦T269⟧](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware)：仅当您通过`memory`时。
 
     > [!注意]
     >
@@ -1078,23 +1162,23 @@ agent = create_deep_agent(
 
 11. `HumanInTheLoopMiddleware`：仅当您通过`interrupt_on`时。在配置的工具调用时暂停以供人工批准或输入。
 
-12. [⟦T258⟧](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
+12. [⟦T275⟧](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)：使用文本占位符重写请求中不支持的多模式内容。
 
-13. [⟦T259⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)：当模型拒绝时提高[⟦T260⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T261⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)了解应对方法。
+13. [⟦T276⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)：当模型拒绝时提高[⟦T277⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)。它在您的中间件之后运行，因此您传递的 [⟦T278⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先会在下一个模型上重试请求。请参阅[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)了解回应方式。14. **排除工具过滤**：当线束配置文件列出排除工具时，中间件将从代理中删除这些工具。
 
-14. **排除工具过滤**：当线束配置文件列出排除工具时，中间件将从代理中删除这些工具。> [!注意]
+> [!注意]
 >
 > 内置Deep Agents中间件将`trace_policy`设置为`TracePolicy(process_inputs=omit_payload)`，因此LangSmith记录生命周期挂钩跨度的空输入，而不是完整的代理状态。仍会跟踪挂钩输出、模型调用和工具调用。 `langchain` 中未设置自己策略的中间件（例如人机交互）不受影响。需要`deepagents>=0.7.9`。
 
 ### 同步子代理堆栈
 
-内置的**通用**子代理和每个声明性同步`SubAgent`图使用`create_deep_agent`在代码中构建的堆栈。它与主要代理在广义上匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T268⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)（只有父代理公开`task`工具）。
+内置的**通用**子代理和每个声明性同步`SubAgent`图使用`create_deep_agent`在代码中构建的堆栈。它与大体上的主代理匹配（文件系统、摘要、补丁、配置文件附加、技能、Anthropic和基岩缓存、可选权限），除了子代理图中**没有**[⟦T285⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware)（只有父代理公开`task`工具）。
 
 当声明性子代理设置 `interrupt_on` 时，该值将转发到子代理的 `create_agent`，从而为已配置的工具调用连接人机交互处理。
 
-### 预构建中间件
+### 预构建中间件LangChain 公开了额外的预构建中间件，让您可以添加各种功能，例如重试、回退或 PII 检测。更多信息请参见[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。
 
-LangChain 公开了额外的预构建中间件，让您可以添加各种功能，例如重试、回退或 PII 检测。更多信息请参见[Prebuilt middleware](/oss/python/langchain/middleware/built-in)。`deepagents` 库还公开了 [⟦T273⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware)，使代理能够在适当的时间（例如在任务之间）触发汇总，而不是按照固定的令牌间隔。欲了解更多详情，请参阅[Summarization](/oss/python/deepagents/context-engineering#summarization)。
+`deepagents` 库还公开了 [⟦T290⟧](https://reference.langchain.com/python/deepagents/middleware/summarization/create_summarization_tool_middleware)，使代理能够在适当的时间（例如在任务之间）触发汇总，而不是按照固定的令牌间隔。欲了解更多详情，请参阅[Summarization](/oss/python/deepagents/context-engineering#summarization)。
 
 ### 特定于提供商的中间件
 
@@ -1382,6 +1466,55 @@ agent = create_deep_agent(
     tools=[get_weather],
     middleware=[log_tool_calls],
 )
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents.middleware import wrap_tool_call
+from langchain.tools import tool
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def get_weather(city: str) -> str:
+    """Get the weather in a city."""
+    return f"The weather in {city} is sunny."
+
+
+call_count = [0]  # Use list to allow modification in nested function
+
+
+@wrap_tool_call
+def log_tool_calls(request, handler):
+    """Intercept and log every tool call - demonstrates cross-cutting concern."""
+    call_count[0] += 1
+    tool_name = request.name if hasattr(request, "name") else str(request)
+
+    print(f"[Middleware] Tool call #{call_count[0]}: {tool_name}")
+    print(f"[Middleware] Arguments: {request.args if hasattr(request, 'args') else 'N/A'}")
+
+    # Execute the tool call
+    result = handler(request)
+
+    # Log the result
+    print(f"[Middleware] Tool call #{call_count[0]} completed")
+
+    return result
+
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[get_weather],
+    middleware=[log_tool_calls],
+)
 ```> [!警告]
 >
 > **初始化后不要改变属性**
@@ -1424,7 +1557,7 @@ agent = create_deep_agent(
 
 > [!注意]
 >
-> 通过匹配 `.name` 来覆盖默认中间件需要 `deepagents>=0.7`。传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T279⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
+> 通过匹配 `.name` 覆盖默认中间件需要 `deepagents>=0.7`。传递一个中间件实例，其 `.name` 与 [Deep Agents stack](#deep-agents-stack) 中的条目匹配，例如 [⟦T296⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以就地替换该内置实例，而不是附加重复项。您传递的任何中间件，其 `.name` **不** 匹配内置条目，都不会被替换，它位于最后一个核心中间件条目之后、配置文件、提示缓存和内存之前。完整订购请参见[Full stack](#full-stack)。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -1448,15 +1581,15 @@ agent = create_deep_agent(
 
 > [!注意]
 >
-> 覆盖 **替换** 默认中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递到您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T288⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
+> 覆盖**替换**默认的中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T305⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
 
-Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents=`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T290⟧](/oss/python/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，与 `middleware=` 与主代理的匹配方式相同。
+Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents=`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T307⟧](/oss/python/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，就像 `middleware=` 与主要代理的匹配一样。
 
 #### 示例
 
 > [手风琴] 汇总触发时调整
 >
-> 使用自定义 `trigger` 和 `keep` 阈值覆盖 [⟦T292⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以早于或晚于默认值压缩对话历史记录，并控制每次压缩后有多少条最新消息。
+> 使用自定义 `trigger` 和 `keep` 阈值覆盖 [⟦T309⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)，以早于或晚于默认值压缩对话历史记录，并控制每次压缩后有多少条最新消息。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1479,7 +1612,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > )
 > ```
 >
-> `trigger` 还接受 `("fraction", ...)` 作为模型上下文窗口的百分比，并且阈值列表将它们与 OR 语义结合起来。有关全套选项，请参阅[⟦T297⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 参考。
+> `trigger` 还接受 `("fraction", ...)` 作为模型上下文窗口的百分比，并且阈值列表将它们与 OR 语义结合起来。有关全套选项，请参阅[⟦T314⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 参考。
 
 > [手风琴] 用更便宜的型号总结一下
 >
@@ -1487,9 +1620,9 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 >>
 >> `summarizer` 参数需要`deepagents>=0.7.26`。
 >
-> 使用 `summarizer=` 覆盖 [⟦T300⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 以生成具有不同模型或自定义可调用的摘要。主`model`仍然提供配置文件和令牌计数。
+> 使用 `summarizer=` 覆盖 [⟦T317⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 以生成具有不同模型或自定义可调用的摘要。主`model`仍然提供配置文件和令牌计数。
 >
-> 传递模型名称字符串或 `BaseChatModel` 实例，以使用 `summary_prompt` 对该模型进行汇总。传递一个`Runnable`或者callable直接生成摘要文本；未使用`summary_prompt`。
+> 传递模型名称字符串或 `BaseChatModel` 实例，以使用 `summary_prompt` 对该模型进行汇总。传递一个`Runnable`或者callable直接生成摘要文本；不使用`summary_prompt`。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1511,7 +1644,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > )
 > ```> [手风琴] 更新提示缓存TTL
 >
-> 覆盖 [⟦T307⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware) 以将缓存生命周期延长到默认的 `5m` TTL 之外，这对于轮次间隔较长的代理很有用。请参阅 [Prompt caching](/oss/python/deepagents/overview#prompt-caching) 了解默认情况下如何应用缓存。
+> 覆盖 [⟦T324⟧](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware) 以将缓存生命周期延长到默认的 `5m` TTL 之外，这对于轮次间隔较长的代理很有用。请参阅 [Prompt caching](/oss/python/deepagents/overview#prompt-caching) 了解默认情况下如何应用缓存。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1529,9 +1662,9 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 >
 >> [!注意]
 >>
->> `FilesystemMiddleware` 上的 `tools` 允许列表需要 `deepagents>=0.7`。
+>> `FilesystemMiddleware` 上的`tools` 允许列表需要 `deepagents>=0.7`。
 >
-> 使用 `tools` 白名单覆盖 [⟦T312⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)，以仅向模型公开文件系统工具的子集，而不是完整的默认集。
+> 使用 `tools` 白名单覆盖 [⟦T329⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)，以仅向模型公开文件系统工具的子集，而不是完整的默认集。
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1552,7 +1685,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 >
 > 更多详情请参阅[Restricting filesystem tools](/oss/python/deepagents/overview#virtual-filesystem-access)。> [手风琴] 自定义技能目录在系统提示中的显示方式
 >
-> 使用自定义 `system_prompt=` 模板覆盖 [⟦T314⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来控制如何
+> 使用自定义 `system_prompt=` 模板覆盖 [⟦T331⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来控制如何
 > 自动生成的技能目录被框架起来——例如，添加周围的上下文，
 > 重新排序部分，或将路由提示（优先级、类别偏差）放在同一部分中
 > 块作为目录。模板必须包含`{skills_locations}`，
@@ -1599,7 +1732,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > 已拥有 `backend` 和 `sources`。任何缺失的插槽（`{skills_locations}`，
 > `{skills_list}`、`{skills_load_warnings}`) 在构建时提高 `ValueError`。> [手风琴] 抑制自动生成的技能目录
 >
-> 使用 `system_prompt=None` 覆盖 [⟦T327⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来加载技能，无需
+> 使用 `system_prompt=None` 覆盖 [⟦T344⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来加载技能，无需
 > 在系统提示中添加技能部分。技能保留在
 > `state["skills_metadata"]` 和技能文件通过文件系统保持可访问
 > 工具，因此喜欢编写自己的描述块的调用者（例如，
@@ -1633,7 +1766,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > ```
 >
 > `create_deep_agent`的`system_prompt`中的技能名称、路径和任何手写提示
-> 呼叫者有责任在技能发生变化时保持同步。
+> 当技能发生变化时，呼叫者有责任保持同步。
 
 ### 口译员
 
@@ -1709,6 +1842,25 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[CodeInterpreterMiddleware()],
+)
+```
+
 有关设置、编程工具调用、子代理编排和限制，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
 
 ## 子代理
@@ -1757,13 +1909,13 @@ agent = create_deep_agent(
 
 有关更多信息，请参阅[Subagents](/oss/python/deepagents/subagents)。
 
-## 后端深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T334⟧](https://reference.langchain.com/python/deepagents/backends/state/StateBackend)。
+## 后端深度代理工具可以利用虚拟文件系统来存储、访问和编辑文件。默认情况下，深度代理使用[⟦T351⟧](https://reference.langchain.com/python/deepagents/backends/state/StateBackend)。
 
 如果您使用[skills](#skills)或[memory](#memory)，则必须在创建代理之前将所需的技能或内存文件添加到后端。
 
 > [选项卡] 状态后端
 >
-> 存储在`langgraph`状态的线程范围文件系统后端。
+> 存储在 `langgraph` 状态的线程范围文件系统后端。
 >
 > 文件在线程内持续存在（通过检查点），并且不会跨线程共享。
 >
@@ -1864,6 +2016,29 @@ agent = create_deep_agent(
 >     backend=StateBackend(),
 > )
 > ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import StateBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> # By default we provide a StateBackend
+> agent = create_deep_agent(model=gateway_model)
+>
+> # Under the hood, it looks like
+> agent2 = create_deep_agent(
+>     model=gateway_model,
+>     backend=StateBackend(),
+> )
+> ```
 
 > [选项卡] 文件系统后端
 >
@@ -1873,7 +2048,7 @@ agent = create_deep_agent(
 >>
 >> 该后端授予代理直接文件系统读/写访问权限。
 >> 请谨慎使用，并且仅在适当的环境中使用。
->> 更多信息，请参阅[⟦T336⟧](/oss/python/deepagents/backends#filesystembackend-local-disk)。
+>> 更多信息，请参阅[⟦T353⟧](/oss/python/deepagents/backends#filesystembackend-local-disk)。
 >
 > ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -1941,6 +2116,25 @@ agent = create_deep_agent(
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=FilesystemBackend(root_dir=".", virtual_mode=True),
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import FilesystemBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=FilesystemBackend(root_dir=".", virtual_mode=True),
 > )
 > ```
@@ -1955,7 +2149,7 @@ agent = create_deep_agent(
 >>
 >> 该后端授予代理直接文件系统读/写访问权限**和**在您的主机上不受限制的 shell 执行。
 >> 请极其谨慎地使用，并且仅在适当的环境中使用。
->> 更多信息请参见[⟦T340⟧](/oss/python/deepagents/backends#localshellbackend-local-shell)。
+>> 更多信息，请参阅[⟦T357⟧](/oss/python/deepagents/backends#localshellbackend-local-shell)。
 >
 > ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -2023,6 +2217,25 @@ agent = create_deep_agent(
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=LocalShellBackend(root_dir=".", virtual_mode=True, env={"PATH": "/usr/bin:/bin"}),
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import LocalShellBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=LocalShellBackend(root_dir=".", virtual_mode=True, env={"PATH": "/usr/bin:/bin"}),
 > )
 > ```
@@ -2129,6 +2342,29 @@ agent = create_deep_agent(
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import StoreBackend
+> from langgraph.store.memory import InMemoryStore
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=StoreBackend(
+>         namespace=lambda rt: (rt.server_info.user.identity,),
+>     ),
+>     store=InMemoryStore(),  # Good for local dev; omit for LangSmith Agent Server
+> )
+> ```
+>
 >> [!注意]
 >>
 >> 部署到[LangSmith Agent Server](/langsmith/agent-server#persistence)时，省略`store`参数。平台自动为您的代理商提供商店。
@@ -2211,7 +2447,26 @@ agent = create_deep_agent(
 > )
 > ```
 >
-> 欲了解更多详情，请参阅[⟦T343⟧](/oss/python/deepagents/backends#contexthubbackend)。> [选项卡] 复合后端
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import ContextHubBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=ContextHubBackend("my-agent"),
+> )
+> ```
+>
+> 欲了解更多详情，请参阅[⟦T360⟧](/oss/python/deepagents/backends#contexthubbackend)。> [选项卡] 复合后端
 >
 > 灵活的后端，您可以在文件系统中指定不同的路由以指向不同的后端。
 >
@@ -2324,6 +2579,32 @@ agent = create_deep_agent(
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=CompositeBackend(
+>         default=StateBackend(),
+>         routes={
+>             "/memories/": StoreBackend(namespace=lambda _rt: ("memories",)),
+>         },
+>     ),
+>     store=InMemoryStore(),  # Store passed to create_deep_agent, not backend
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
+> from langgraph.store.memory import InMemoryStore
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=CompositeBackend(
 >         default=StateBackend(),
 >         routes={
@@ -2587,7 +2868,7 @@ agent = create_deep_agent(
 >     sandbox.stop()
 > ```
 
-有关更多信息，请参阅[Sandboxes](/oss/python/deepagents/sandboxes)。
+欲了解更多信息，请参阅[Sandboxes](/oss/python/deepagents/sandboxes)。
 
 ## 人机交互
 
@@ -2787,9 +3068,7 @@ agent = create_deep_agent(
     },
     checkpointer=checkpointer,  # Required!
 )
-```
-
-```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+``````python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool
 from deepagents import create_deep_agent
 from langgraph.checkpoint.memory import MemorySaver
@@ -2826,7 +3105,9 @@ agent = create_deep_agent(
     },
     checkpointer=checkpointer,  # Required!
 )
-``````python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```
+
+```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool
 from deepagents import create_deep_agent
 from langgraph.checkpoint.memory import MemorySaver
@@ -2865,7 +3146,55 @@ agent = create_deep_agent(
 )
 ```
 
-您可以在工具调用时以及工具调用内部为代理和子代理配置中断。
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.tools import tool
+from deepagents import create_deep_agent
+from langgraph.checkpoint.memory import MemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+
+@tool
+def remove_file(path: str) -> str:
+    """Delete a file from the filesystem."""
+    return f"Deleted {path}"
+
+
+@tool
+def fetch_file(path: str) -> str:
+    """Read a file from the filesystem."""
+    return f"Contents of {path}"
+
+
+@tool
+def notify_email(to: str, subject: str, body: str) -> str:
+    """Send an email."""
+    return f"Sent email to {to}"
+
+
+# Checkpointer is REQUIRED for human-in-the-loop
+checkpointer = MemorySaver()
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[remove_file, fetch_file, notify_email],
+    interrupt_on={
+        "remove_file": True,  # Default: approve, edit, reject, respond
+        "fetch_file": False,  # No interrupts needed
+        "notify_email": {"allowed_decisions": ["approve", "reject"]},  # No editing
+    },
+    checkpointer=checkpointer,  # Required!
+)
+```
+
+您可以在工具调用时以及工具调用内为代理和子代理配置中断。
 有关更多信息，请参阅[Human-in-the-loop](/oss/python/deepagents/human-in-the-loop)。
 
 ## 技能
@@ -3125,6 +3454,50 @@ agent = create_deep_agent(
 >     config={"configurable": {"thread_id": "12345"}},
 > )
 > ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from urllib.request import urlopen
+> from deepagents import create_deep_agent
+> from deepagents.backends import StateBackend
+> from deepagents.backends.utils import create_file_data
+> from langgraph.checkpoint.memory import MemorySaver
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> checkpointer = MemorySaver()
+> backend = StateBackend()
+>
+> skill_url = "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/libs/code/examples/skills/langgraph-docs/SKILL.md"
+> with urlopen(skill_url) as response:
+>     skill_content = response.read().decode('utf-8')
+>
+> skills_files = {
+>     "/skills/langgraph-docs/SKILL.md": create_file_data(skill_content),
+> }
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=backend,
+>     skills=["/skills/"],
+>     checkpointer=checkpointer,
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [{"role": "user", "content": "What is langgraph?"}],
+>         # Seed the default StateBackend's in-state filesystem (virtual paths must start with "/").
+>         "files": skills_files,
+>     },
+>     config={"configurable": {"thread_id": "12345"}},
+> )
+> ```
 
 > [选项卡] 商店后端
 >
@@ -3201,7 +3574,7 @@ agent = create_deep_agent(
 
 ## 内存
 
-使用 [⟦T347⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
+使用 [⟦T364⟧ files](https://agents.md/) 为您的深度代理提供额外的上下文。
 
 > [!提示]
 >
@@ -3460,6 +3833,51 @@ agent = create_deep_agent(
 >     config={"configurable": {"thread_id": "123456"}},
 > )
 > ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from urllib.request import urlopen
+>
+> from deepagents import create_deep_agent
+> from deepagents.backends.utils import create_file_data
+> from langgraph.checkpoint.memory import MemorySaver
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> with urlopen(
+>     "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md"
+> ) as response:
+>     agents_md = response.read().decode("utf-8")
+> checkpointer = MemorySaver()
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     memory=[
+>         "/AGENTS.md"
+>     ],
+>     checkpointer=checkpointer,
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [
+>             {
+>                 "role": "user",
+>                 "content": "Please tell me what's in your memory files.",
+>             }
+>         ],
+>         # Seed the default StateBackend's in-state filesystem (virtual paths must start with "/").
+>         "files": {"/AGENTS.md": create_file_data(agents_md)},
+>     },
+>     config={"configurable": {"thread_id": "123456"}},
+> )
+> ```
 
 > [选项卡] 商店后端
 >
@@ -3763,6 +4181,58 @@ agent = create_deep_agent(
 >     config={"configurable": {"thread_id": "12345"}},
 > )
 > ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from urllib.request import urlopen
+>
+> from deepagents import create_deep_agent
+> from deepagents.backends import StoreBackend
+> from deepagents.backends.utils import create_file_data
+> from langgraph.store.memory import InMemoryStore
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> with urlopen(
+>     "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md"
+> ) as response:
+>     agents_md = response.read().decode("utf-8")
+>
+> # Create the store and add the file to it
+> store = InMemoryStore()
+> file_data = create_file_data(agents_md)
+> store.put(
+>     namespace=("filesystem",),
+>     key="/AGENTS.md",
+>     value=file_data,
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=StoreBackend(namespace=lambda _rt: ("filesystem",)),
+>     store=store,
+>     memory=["/AGENTS.md"],
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [
+>             {
+>                 "role": "user",
+>                 "content": "Please tell me what's in your memory files.",
+>             }
+>         ],
+>         "files": {"/AGENTS.md": create_file_data(agents_md)},
+>     },
+>     config={"configurable": {"thread_id": "12345"}},
+> )
+> ```
 
 > [选项卡] 文件系统后端
 >
@@ -4010,6 +4480,50 @@ agent = create_deep_agent(
 >     config={"configurable": {"thread_id": "12345"}},
 > )
 > ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import FilesystemBackend
+> from langgraph.checkpoint.memory import MemorySaver
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> # Checkpointer is REQUIRED for human-in-the-loop
+> checkpointer = MemorySaver()
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=FilesystemBackend(root_dir="/Users/user/{project}"),
+>     memory=[
+>         "./AGENTS.md"
+>     ],
+>     interrupt_on={
+>         "write_file": True,  # Default: approve, edit, reject
+>         "read_file": False,  # No interrupts needed
+>         "edit_file": True,   # Default: approve, edit, reject
+>     },
+>     checkpointer=checkpointer,  # Required!
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [
+>             {
+>                 "role": "user",
+>                 "content": "Please tell me what's in your memory files.",
+>             }
+>         ],
+>     },
+>     config={"configurable": {"thread_id": "12345"}},
+> )
+> ```
 
 ## 个人资料
 
@@ -4093,7 +4607,7 @@ print(result["structured_response"])
 # location='San Francisco, California' temperature=18.3 condition='Sunny' humidity=48 wind_speed=7.6 forecast='Pleasant sunny conditions expected to continue with temperatures around 64°F (18°C) during the day, dropping to around 52°F (11°C) at night. Clear skies with minimal precipitation expected.'
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/23bf51d1-28fa-45fc-b329-6fb32a1104f5/r)
+> [卡][View example trace](https://smith.langchain.com/public/7913039e-4ca3-4686-a5d6-f0736968c8a9/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -4101,7 +4615,7 @@ print(result["structured_response"])
 
 ## 高级
 
-`create_deep_agent` 在[⟦T356⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 之上预组装中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/python/langchain/agents#configure-the-harness)。
+`create_deep_agent` 在[⟦T373⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 之上预组装中间件堆栈。要构建完全自定义的代理（准确选择要包含的功能），请参阅[Configure the harness](/oss/python/langchain/agents#configure-the-harness)。
 
 ***
 

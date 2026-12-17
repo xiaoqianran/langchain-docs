@@ -4,26 +4,26 @@
 
 # 待办事项列表
 
-通过与座席状态同步的实时待办事项列表来跟踪座席进度
+通过从座席状态同步的实时待办事项列表来跟踪座席进度
 
 并非每个代理交互都是聊天。有时代理正在执行
 多步骤计划，显示进度的最佳方式是**待办事项列表**
 实时更新。深度代理待办事项列表模式读取 `todos` 数组
-直接从代理的状态，将每个项目的当前状态渲染为
+直接来自代理的状态，将每个项目的当前状态渲染为
 代理人按照其计划行事。这是一个基于相同内容构建的进度仪表板
 `useStream` 用于聊天的钩子。它表明代理状态可以为任何 UI 提供支持，
 不仅仅是消息泡沫。
 
 ## 它是如何工作的
 
-当您选择加入 [⟦T17⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) 时，深度代理可以公开 **`todos` 状态** 通道。该中间件添加了 `write_todos` 工具，并在代理执行其计划时保留任务进度。当代理执行时，它会更新每个
-todo的状态从`"pending"`到`"in_progress"`再到`"completed"`。的
-[⟦T22⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子通过 `stream.values.todos` 公开此状态，并且您的 UI
+当您选择加入 [⟦T18⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) 时，深度代理可以公开 **`todos` 状态** 通道。该中间件添加了 `write_todos` 工具，并在代理执行其计划时保留任务进度。当代理执行时，它会更新每个
+待办事项的状态从`"pending"`到`"in_progress"`再到`"completed"`。的
+[⟦T23⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 钩子通过 `stream.values.todos` 公开此状态，并且您的 UI
 反应性地渲染它。
 
 > [!注意]
 >
-> 任务计划是可选择的。如果没有 [⟦T24⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)，则不存在 `stream.values.todos`。参见[Task planning](/oss/python/deepagents/overview#task-planning)。
+> 任务计划是可选择的。如果没有 [⟦T25⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)，则不存在 `stream.values.todos`。参见[Task planning](/oss/python/deepagents/overview#task-planning)。
 
 流程如下所示：1. 用户提交请求
 2. Agent 创建计划并在其状态中填充 `todos`
@@ -34,7 +34,7 @@ todo的状态从`"pending"`到`"in_progress"`再到`"completed"`。的
 
 ## 设置`useStream`
 
-在代理上启用[⟦T32⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)。
+在代理上启用[⟦T33⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)。
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -106,7 +106,26 @@ agent = create_deep_agent(
 )
 ```
 
-然后将 [⟦T33⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 指向该代理并
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain.agents.middleware import TodoListMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[TodoListMiddleware()],
+)
+```
+
+然后将 [⟦T34⟧](https://reference.langchain.com/javascript/langchain-react/index/useStream) 指向该代理并
 从`stream.values`读取`todos`。
 
 > [!注意]
@@ -236,7 +255,7 @@ function TodoItem({ todo }: { todo: Todo }) {
 }
 ```
 
-`in_progress` 图标使用 `animate-pulse` 来引起人们对当前的关注
+`in_progress` 图标使用 `animate-pulse` 来提醒人们注意当前
 主动任务。
 
 ## 计算进度

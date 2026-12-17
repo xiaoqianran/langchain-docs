@@ -32,9 +32,9 @@ const response = await model.invoke(messages);  // Returns AIMessage
 
 > [!提示]
 >
-> 多轮[agents](/oss/javascript/langchain/agents)积累长消息历史。 [LangSmith](/langsmith/observability) 记录每个回合、工具结果和模型响应，以便您可以检查完整的对话。按照[tracing quickstart](/langsmith/trace-with-langchain)启用跟踪。
+> 多轮[agents](/oss/javascript/langchain/agents)累积长消息历史。 [LangSmith](/langsmith/observability) 记录每个回合、工具结果和模型响应，以便您可以检查完整的对话。按照[tracing quickstart](/langsmith/trace-with-langchain)启用跟踪。
 >
-> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
+> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
 
 ### 文字提示文本提示是字符串 - 非常适合不需要保留对话历史记录的简单生成任务。
 
@@ -89,7 +89,7 @@ const response = await model.invoke(messages);
 * [AI message](#ai-message) - 模型生成的响应，包括文本内容、工具调用和元数据
 * [Tool message](#tool-message) - 代表[tool calls](/oss/javascript/langchain/models#tool-calling)的输出
 
-###系统消息[⟦T36⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) 表示启动模型行为的一组初始指令。您可以使用系统消息来定调、定义模型的角色并建立响应指南。
+###系统消息[⟦T37⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) 表示启动模型行为的一组初始指令。您可以使用系统消息来定调、定义模型的角色并建立响应指南。
 
 ```typescript Basic instructions theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { SystemMessage, HumanMessage, AIMessage } from "langchain";
@@ -123,7 +123,7 @@ const response = await model.invoke(messages);
 
 ### 人类讯息
 
-[⟦T37⟧](https://reference.langchain.com/javascript/langchain-core/messages/HumanMessage) 代表用户输入和交互。它们可以包含文本、图像、音频、文件和任何其他数量的多模式[content](#message-content)。
+[⟦T38⟧](https://reference.langchain.com/javascript/langchain-core/messages/HumanMessage) 代表用户输入和交互。它们可以包含文本、图像、音频、文件和任何其他数量的多模式[content](#message-content)。
 
 当代理添加用户未键入的人工消息（例如对话摘要）时，它可以使用 [notification metadata](#notifications) 标记该消息。
 
@@ -157,14 +157,14 @@ const humanMsg = new HumanMessage({
 
 ###人工智能消息
 
-[⟦T39⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 表示模型调用的输出。它们可以包括多模式数据、工具调用以及您稍后可以访问的特定于提供商的元数据。
+[⟦T40⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 表示模型调用的输出。它们可以包括多模式数据、工具调用以及您稍后可以访问的特定于提供商的元数据。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const response = await model.invoke("Explain AI");
 console.log(typeof response);  // AIMessage
 ```
 
-模型在调用时返回[⟦T40⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)对象，其中包含响应中的所有关联元数据。提供者以不同的方式权衡/上下文化消息类型，这意味着手动创建新的 [⟦T41⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 对象并将其插入消息历史记录中有时会很有帮助，就像它来自模型一样。
+模型在调用时返回[⟦T41⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)对象，其中包含响应中的所有关联元数据。提供者以不同的方式权衡/上下文化消息类型，这意味着手动创建新的 [⟦T42⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 对象并将其插入消息历史记录中有时会很有帮助，就像它来自模型一样。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessage, SystemMessage, HumanMessage } from "langchain";
@@ -205,9 +205,9 @@ const response = await model.invoke(messages);
 >
 > 消息的唯一标识符（由 LangChain 自动生成或在提供商响应中返回）
 >
-> **使用元数据** `UsageMetadata | None`
+> **使用_元数据** `UsageMetadata | None`
 >
-> 消息的使用元数据，其中可以包含令牌计数（如果可用）。参见[⟦T48⟧](https://reference.langchain.com/javascript/langchain-core/messages/UsageMetadata)。
+> 消息的使用元数据，其中可以包含令牌计数（如果可用）。参见[⟦T49⟧](https://reference.langchain.com/javascript/langchain-core/messages/UsageMetadata)。
 >
 > **响应元数据** `ResponseMetadata | None`
 >
@@ -215,7 +215,7 @@ const response = await model.invoke(messages);
 
 #### 工具调用
 
-当模型制作[tool calls](/oss/javascript/langchain/models#tool-calling)时，它们包含在[⟦T50⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)中：
+当模型制作[tool calls](/oss/javascript/langchain/models#tool-calling)时，它们包含在[⟦T51⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)中：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const modelWithTools = model.bindTools([getWeather]);
@@ -232,7 +232,7 @@ for (const toolCall of response.tool_calls) {
 
 #### 代币使用
 
-[⟦T51⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 可以在其 [⟦T52⟧](https://reference.langchain.com/javascript/langchain-core/messages/UsageMetadata) 字段中保存令牌计数和其他使用元数据：
+[⟦T52⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 可以在其 [⟦T53⟧](https://reference.langchain.com/javascript/langchain-core/messages/UsageMetadata) 字段中保存令牌计数和其他使用元数据：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain";
@@ -257,13 +257,13 @@ console.log(response.usage_metadata);
 }
 ```
 
-详情请参阅[⟦T53⟧](https://reference.langchain.com/javascript/langchain-core/messages/UsageMetadata)。#### 完成原因
+详情请参阅[⟦T54⟧](https://reference.langchain.com/javascript/langchain-core/messages/UsageMetadata)。#### 完成原因
 
 > [!注意]
 >
 > 完成原因字段需要 `@langchain/core>=1.5.0` 以及映射完成原因的集成，例如 `@langchain/openai>=1.8.5`、`@langchain/anthropic>=1.6.6`、`@langchain/google-genai>=2.3.7` 或 `@langchain/aws>=1.5.3`。
 
-[⟦T59⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 记录模型为何在`response_metadata` 停止：
+[⟦T60⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 记录了模型为何在`response_metadata` 停止：
 
 |关键|价值|
 | - | - |
@@ -278,11 +278,11 @@ console.log(response.usage_metadata);
 | `context_exceeded` |对话达到上下文窗口限制。 |
 | `tool_call` |该模型正在请求工具调用。 |
 | `content_filter` |提供商安全或策略过滤器阻止了输出。 |
-| `refusal` |该模特拒绝回答。该消息还有一个[⟦T76⟧ content block](#content-block-reference)。 |
+| `refusal` |该模特拒绝回答。该消息还有一个[⟦T77⟧ content block](#content-block-reference)。 |
 | `error` |响应以错误状态结束，但仍返回输出。 |
 | `other` | LangChain 没有提供者值的映射。检查`finish_reason`。 |
 
-使用 `normalized_finish_reason` 处理跨提供者的相同结果，并在需要提供者的精确值时使用 `finish_reason`：
+使用 `normalized_finish_reason` 处理不同提供者的相同结果，并在需要提供者的精确值时使用 `finish_reason`：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const response = await model.invoke("Hello!");
@@ -291,9 +291,32 @@ if (response.response_metadata.normalized_finish_reason === "length") {
 }
 ```提供商集成设置了这些键，因此当集成未映射完成原因或提供商未报告原因时，它们不存在。来自`invoke`和事件流的消息携带它们； `stream` 中的各个块则不然。
 
+#### 不完整的流
+
+> [!注意]
+>
+> 需要`@langchain/core>=1.5.4`。
+
+提供者可以提前关闭流而不发送错误，例如当连接在响应中途断开时。到目前为止收到的数据块看起来像是一条完整的消息，代理可能会将中断回复误认为是最终答案。
+
+为了解决这个问题，当流结束并且没有块携带结束原因（`finish_reason`、`normalized_finish_reason`或`finish_state`）时，聊天模型可以抛出[⟦T86⟧](https://reference.langchain.com/javascript/langchain-core/errors/IncompleteStreamError)。该错误是可重试的，并且其 `rawMessage` 保存部分响应。
+
+默认情况下，其 API 始终以完成原因结束流的集成会打开该检查。要自行设置，请使用`requireFinishSignal`：
+
+```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { initChatModel } from "langchain";
+
+// Turn the check off, for example for a server that does not send a finish reason
+const model = await initChatModel("openai:gpt-6.1-sol", { requireFinishSignal: false });
+```
+
+> [!警告]
+>
+> 仅对始终发送完成原因的模型启用此检查。如果模型不发送，则每个流都会失败。
+
 #### 流和块
 
-在流式传输期间，您将收到 [⟦T84⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessageChunk) 对象，这些对象可以组合成完整的消息对象：
+在流式传输期间，您将收到 [⟦T92⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessageChunk) 对象，这些对象可以组合成完整的消息对象：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { AIMessageChunk } from "langchain";
@@ -311,13 +334,11 @@ for (const chunk of chunks) {
 > * [Streaming tokens from chat models](/oss/javascript/langchain/models#stream)
 > * [Streaming tokens and/or steps from agents](/oss/javascript/langchain/streaming)
 
-***
+***### 工具消息
 
-### 工具消息
+对于支持[tool calling](/oss/javascript/langchain/models#tool-calling)的模型，AI消息可以包含工具调用。工具消息用于将单个工具执行的结果传递回模型。
 
-对于支持[tool calling](/oss/javascript/langchain/models#tool-calling)的型号，AI消息可以包含工具调用。工具消息用于将单个工具执行的结果传递回模型。
-
-[Tools](/oss/javascript/langchain/tools)可以直接生成[⟦T85⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)对象。下面，我们展示一个简单的例子。阅读[tools guide](/oss/javascript/langchain/tools)了解更多信息。
+[Tools](/oss/javascript/langchain/tools)可以直接生成[⟦T93⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)对象。下面，我们展示一个简单的例子。阅读[tools guide](/oss/javascript/langchain/tools)了解更多信息。
 
 当中间件创建工具消息而不是运行该工具时，它可以用[notification metadata](#notifications)标记该消息。例如，[human-in-the-loop middleware](/oss/javascript/langchain/human-in-the-loop#interrupt-decision-types) 标记`reject` 或`respond` 决策的工具消息。
 
@@ -345,7 +366,9 @@ const messages = [
 ];
 
 const response = await model.invoke(messages);  // Model processes the result
-```> [手风琴] 属性
+```
+
+> [手风琴] 属性
 >
 > **内容** `string` *必填*
 >
@@ -353,7 +376,7 @@ const response = await model.invoke(messages);  // Model processes the result
 >
 > **tool_call_id** `string` *必填*
 >
-> 此消息正在响应的工具调用的 ID。必须与[⟦T90⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)中工具调用的ID匹配。
+> 此消息正在响应的工具调用的 ID。必须与[⟦T98⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)中工具调用的ID匹配。
 >
 > **姓名** `string` *必填*
 >
@@ -361,9 +384,7 @@ const response = await model.invoke(messages);  // Model processes the result
 >
 > **神器** `dict`
 >
-> 其他数据未发送到模型，但可以通过编程方式访问。
-
-> [!注意]
+> 其他数据未发送到模型，但可以通过编程方式访问。> [!注意]
 >
 > `artifact` 字段存储不会发送到模型但可以通过编程方式访问的补充数据。这对于存储原始结果、调试信息或下游处理数据非常有用，而不会扰乱模型的上下文。
 >
@@ -389,9 +410,9 @@ const response = await model.invoke(messages);  // Model processes the result
 
 ***
 
-## 留言内容您可以将消息的内容视为发送到模型的数据的有效负载。消息具有松散类型的`content`属性，支持字符串和非类型化对象列表（例如字典）。这允许直接在LangChain聊天模型中支持提供者本机结构，例如[multimodal](#multimodal)内容和其他数据。
+## 留言内容
 
-另外，LangChain为文本、推理、引文、多模态数据、服务器端工具调用和其他消息内容提供专用内容类型。请参阅下面的[content blocks](#standard-content-blocks)。
+您可以将消息的内容视为发送到模型的数据的有效负载。消息具有松散类型的`content`属性，支持字符串和非类型化对象列表（例如字典）。这允许直接在LangChain聊天模型中支持提供者本机结构，例如[multimodal](#multimodal)内容和其他数据。另外，LangChain为文本、推理、引文、多模态数据、服务器端工具调用和其他消息内容提供专用内容类型。请参阅下面的[content blocks](#standard-content-blocks)。
 
 LangChain 聊天模型接受 `content` 属性中的消息内容。
 
@@ -433,7 +454,9 @@ const humanMessage = new HumanMessage({
 
 LangChain 为跨提供商的消息内容提供标准表示。
 
-消息对象实现一个 `contentBlocks` 属性，它将延迟地将 `content` 属性解析为标准的、类型安全的表示形式。例如，从[⟦T100⟧](/oss/javascript/integrations/chat/anthropic)或[⟦T101⟧](/oss/javascript/integrations/chat/openai)生成的消息将包含相应提供者格式的`thinking`或`reasoning`块，但可以延迟解析为一致的[⟦T104⟧](#content-block-reference)表示：> [标签] Anthropic
+消息对象实现一个 `contentBlocks` 属性，它将延迟地将 `content` 属性解析为标准的、类型安全的表示形式。例如，从[⟦T108⟧](/oss/javascript/integrations/chat/anthropic)或[⟦T109⟧](/oss/javascript/integrations/chat/openai)生成的消息将包含相应提供者格式的`thinking`或`reasoning`块，但可以延迟解析为一致的[⟦T112⟧](#content-block-reference)表示：
+
+> [标签] Anthropic
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { AIMessage } from "@langchain/core/messages";
@@ -481,9 +504,7 @@ LangChain 为跨提供商的消息内容提供标准表示。
 > ```
 
 请参阅 [integrations guides](/oss/javascript/integrations/providers/overview) 开始使用
-您选择的推理提供者。
-
-> [!注意]
+您选择的推理提供者。> [!注意]
 >
 > **序列化标准内容**
 >
@@ -515,7 +536,7 @@ LangChain 为跨提供商的消息内容提供标准表示。
 当您将内联 PDF 发送到 OpenAI 时，请在文件块上设置 `metadata.filename`。
 参见[PDFs with ChatOpenAI](/oss/javascript/integrations/chat/openai#pdf-input)。
 
-```ts Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -552,11 +573,11 @@ const fileIdMessage = new HumanMessage({
 });
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/4571f2ab-e2a2-41f7-8a0a-697773a115e1/r)
+> [卡] [View example trace](https://smith.langchain.com/public/4571f2ab-e2a2-41f7-8a0a-697773a115e1/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
-```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -599,7 +620,7 @@ const fileIdMessage = new HumanMessage({
 >
 > 为此示例打开公共 LangSmith 运行。
 
-```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -627,7 +648,9 @@ const fileIdMessage = new HumanMessage({
 
 > [卡][View example trace](https://smith.langchain.com/public/cd0dc765-2710-4dd5-a627-45407af6e3ed/r)
 >
-> 为此示例打开公共 LangSmith 运行。```typescript Video input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> 为此示例打开公共 LangSmith 运行。
+
+```typescript Video input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -651,9 +674,7 @@ const fileIdMessage = new HumanMessage({
     { type: "video", fileId: "file-abc123" },
   ],
 });
-```
-
-> [!警告]
+```> [!警告]
 >
 > 并非所有型号都支持所有文件类型。检查模型提供商的[reference](https://reference.langchain.com/python/integrations/)以了解支持的格式和大小限制。
 
@@ -669,7 +690,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **类型** `string` *必填*
 >>
->> 永远`"text"`
+>> 始终`"text"`
 >>
 >> **文字** `string` *必填*
 >>
@@ -753,11 +774,11 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **文件ID** `string`
 >>
->> 引用外部文件存储系统中的图像（例如OpenAI或Anthropic的文件API）。
+>> 引用外部文件存储系统中的图像（例如，OpenAI或Anthropic的文件API）。
 >>
 >> **mimeType** `string`
 >>
->> 图片 [MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image)（例如，`image/jpeg`、`image/png`）。对于 Base64 数据是必需的。
+>> 图片[MIME type](https://www.iana.org/assignments/media-types/media-types.xhtml#image)（例如，`image/jpeg`、`image/png`）。对于 Base64 数据是必需的。
 >
 >> [手风琴] ContentBlock.Multimodal.Audio
 >>
@@ -777,7 +798,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **文件ID** `string`
 >>
->> 引用外部文件存储系统中的音频文件（例如，OpenAI或Anthropic的文件API）。
+>> 引用外部文件存储系统中的音频文件（例如OpenAI或Anthropic的文件API）。
 >>
 >> **mimeType** `string`
 >>
@@ -812,7 +833,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **类型** `string` *必填*
 >>
->> 永远`"file"`
+>> 始终`"file"`
 >>
 >> **网址** `string`
 >>
@@ -824,7 +845,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **文件ID** `string`
 >>
->> 对外部文件存储系统中文件的引用（例如，OpenAI或Anthropic的文件API）。
+>> 引用外部文件存储系统中的文件（例如OpenAI或Anthropic的文件API）。
 >>
 >> **mimeType** `string`
 >>
@@ -1003,7 +1024,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> **类型** `string` *必填*
 >>
->> 永远`"non_standard"`
+>> 始终`"non_standard"`
 >>
 >> **值** `object` *必填*
 >>
@@ -1013,7 +1034,7 @@ const fileIdMessage = new HumanMessage({
 >
 > 其他特定于提供商的内容类型可以在每个模型提供商的[reference documentation](/oss/javascript/integrations/providers/overview) 中找到。
 
-在导入 [⟦T204⟧](https://reference.langchain.com/javascript/langchain-core/messages/ContentBlock) 类型时，上述每个内容块都可以作为类型单独寻址。
+在导入 [⟦T212⟧](https://reference.langchain.com/javascript/langchain-core/messages/ContentBlock) 类型时，上述每个内容块都可以作为类型单独寻址。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ContentBlock } from "langchain";
@@ -1034,11 +1055,11 @@ const imageBlock: ContentBlock.Multimodal.Image = {
 
 > [!提示]
 >
-> 查看[API reference](https://reference.langchain.com/javascript/langchain-core/messages) 中的规范类型定义。> [!注意]
+> 查看[API reference](https://reference.langchain.com/javascript/langchain-core/messages)中的规范类型定义。> [!注意]
 >
 > 内容块作为 LangChain v1 中消息的新属性引入，以标准化跨提供商的内容格式，同时保持与现有代码的向后兼容性。
 >
-> 内容块并不是 [⟦T205⟧](https://reference.langchain.com/javascript/langchain-core/messages/BaseMessage) 属性的替代品，而是一个可用于以标准化格式访问消息内容的新属性。
+> 内容块并不是 [⟦T213⟧](https://reference.langchain.com/javascript/langchain-core/messages/BaseMessage) 属性的替代品，而是一个可用于以标准化格式访问消息内容的新属性。
 
 ## 通知
 
@@ -1050,7 +1071,7 @@ const imageBlock: ContentBlock.Multimodal.Image = {
 
 `addNotificationMetadata` 返回 `HumanMessage` 或 `ToolMessage` 的副本，其中 `source` 命名添加它的功能，以及带有该功能字段的可选 `data`：
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage, addNotificationMetadata } from "@langchain/core/messages";
 
 const notification = addNotificationMetadata(
@@ -1061,7 +1082,7 @@ const notification = addNotificationMetadata(
 
 `getNotificationMetadata` 返回通知的 `source` 和 `data`，或任何其他消息的 `undefined`：
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { getNotificationMetadata } from "@langchain/core/messages";
 
 for (const message of messages) {
@@ -1091,7 +1112,7 @@ Deep Agents通知来源包括：
 
 ## 序列化您可以将消息序列化为普通对象进行存储，然后反序列化回消息实例。这对于保留对话历史记录和恢复会话非常有用。
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage } from "@langchain/core/messages";
 import { load } from "@langchain/core/load";
 
@@ -1106,11 +1127,11 @@ const restored = await load<HumanMessage>(JSON.stringify(serialized));
 
 > [!警告]
 >
-> **`load()` 通过实例化类并调用构造函数来反序列化数据。切勿对不受信任或用户提供的输入调用 `load()`。** 仅反序列化源自您控制的源（例如您自己的数据库）的数据。
+> **`load()` 通过实例化类和调用构造函数来反序列化数据。切勿对不受信任或用户提供的输入调用 `load()`。** 仅反序列化源自您控制的源（例如您自己的数据库）的数据。
 
 ## 与聊天模型一起使用
 
-[Chat models](/oss/javascript/langchain/models) 接受一系列消息对象作为输入并返回 [⟦T230⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 作为输出。交互通常是无状态的，因此简单的对话循环涉及调用具有不断增长的消息列表的模型。
+[Chat models](/oss/javascript/langchain/models) 接受一系列消息对象作为输入并返回 [⟦T238⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 作为输出。交互通常是无状态的，因此简单的对话循环涉及调用具有不断增长的消息列表的模型。
 
 请参阅以下指南以了解更多信息：
 

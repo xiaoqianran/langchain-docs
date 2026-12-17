@@ -6,6 +6,14 @@ Log of updates and improvements to our Python packages
 
 **Subscribe**: Our changelog includes an [RSS feed](https://docs.langchain.com/oss/python/releases/changelog/rss.xml) that can integrate with [Slack](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack), [email](https://zapier.com/apps/email/integrations/rss/1441/send-new-rss-feed-entries-via-email), Discord bots like [Readybot](https://readybot.io/) or [RSS Feeds to Discord Bot](https://rss.app/en/bots/rssfeeds-discord-bot), and other subscription tools.
 
+**Dec 15, 2026**
+
+## `langchain` v1.7.0
+
+* **[PIIMiddleware output redaction before streaming](/oss/python/langchain/middleware/built-in#pii-detection)**: With `apply_to_output=True`, `PIIMiddleware` redacts the model reply before it is written to state or emitted by `stream()`. Tokens no longer stream; the reply arrives as one message. Traces and `astream_events` v1/v2 still see the raw reply. Earlier versions redacted agent state after the model call but left `stream()` output unchanged.
+* **[Deprecated agent v3 event streaming hooks](/oss/python/migrate/event-streaming)**: The `transformers` parameter on `create_agent` and `AgentMiddleware.transformers` are deprecated and will be removed in 2.0.0. `internal_call_metadata()` and `InternalCallTransformer` are deprecated and will be removed in 1.8.0. These APIs only apply to `stream_events(version="v3")`, which is itself deprecated. Write custom data with `get_stream_writer()` and read it with `stream_mode="custom"` instead.
+* **Middleware trace input performance**: When a middleware trace policy omits inputs (`omit_payload`), the agent skips preparing those inputs for the span, reducing overhead on middleware-heavy agents.
+
 **Dec 10, 2026**
 
 ## `langchain` v1.6.0

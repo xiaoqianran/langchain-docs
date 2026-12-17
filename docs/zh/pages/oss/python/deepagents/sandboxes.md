@@ -2,13 +2,13 @@
 
 <!-- langchain-docs: Sandboxes | https://docs.langchain.com/oss/python/deepagents/sandboxes -->
 
-# 沙箱
+# 沙盒
 
 在具有沙箱后端的隔离环境中执行代码
 
 代理生成代码、与文件系统交互并运行 shell 命令。由于您无法预测代理可能会做什么，因此隔离其环境非常重要，这样它就无法访问凭据、文件或网络。沙箱通过在代理的执行环境和主机系统之间创建边界来提供这种隔离。
 
-在Deep Agents中，**沙箱是[backends](/oss/python/deepagents/backends)**，定义代理运行的环境。与仅公开文件操作的其他后端（状态、文件系统、存储）不同，沙箱后端还为代理提供了用于运行 shell 命令的`execute` 工具。当您配置沙箱后端时，代理将获取：
+在Deep Agents中，**沙箱是[backends](/oss/python/deepagents/backends)**，定义代理运行的环境。与仅公开文件操作的其他后端（状态、文件系统、存储）不同，沙箱后端还为代理提供了用于运行 shell 命令的`execute`工具。当您配置沙箱后端时，代理将获取：
 
 * 所有标准文件系统工具（`ls`、`read_file`、`write_file`、`edit_file`、`delete`、`glob`、`grep`）
 
@@ -97,7 +97,7 @@ graph LR
 >     client.delete_sandbox(ls_sandbox.name)
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/cfde5f3f-3896-4398-90f1-241c8fa89216/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/b56cf23a-226f-425c-8909-8ddc9a5776dd/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -141,7 +141,7 @@ graph LR
 >     sandbox.stop()
 > ```
 >
->>【卡】[View example trace](https://smith.langchain.com/public/214ce86b-6ea5-443e-8024-4ab084cc9c2a/r)
+>>【卡】[View example trace](https://smith.langchain.com/public/cc8448f9-cd26-4bbe-8d40-b77e0bf2fe12/r)
 >>
 >> 为此示例打开公共 LangSmith 运行。
 
@@ -315,13 +315,13 @@ graph LR
 
 > [!提示]
 >
-> [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-sandboxes) 跟踪显示哪些 shell 命令在沙箱内运行以及代理如何使用文件系统工具。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。对于托管沙盒托管，请参阅[LangSmith Sandboxes](/langsmith/sandboxes)。
+> [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-sandboxes) 跟踪显示哪些 shell 命令在沙箱内运行以及代理如何使用文件系统工具。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。对于托管沙箱托管，请参阅[LangSmith Sandboxes](/langsmith/sandboxes)。
 >
 > 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
 ## 可用的提供商
 
-有关特定于提供商的设置、身份验证和生命周期详细信息，请参阅 [sandbox integrations](/oss/python/integrations/sandboxes)。
+有关提供商特定的设置、身份验证和生命周期详细信息，请参阅 [sandbox integrations](/oss/python/integrations/sandboxes)。
 
 ## 生命周期和范围大多数应用程序为每个[thread](/langsmith/use-threads)（线程范围）选择一个沙箱，或者为同一[assistant](/langsmith/assistants)（助理范围）上的每个线程选择一个共享沙箱。
 
@@ -547,6 +547,45 @@ async def agent(config: RunnableConfig):
     )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from langchain_core.runnables import RunnableConfig
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+client = SandboxClient()
+
+
+async def agent(config: RunnableConfig):
+    thread_id = config["configurable"]["thread_id"]  # [!code highlight]
+    sandbox_name = f"thread-{thread_id}"
+    existing = [
+        sb
+        for sb in client.list_sandboxes()
+        if getattr(sb, "name", None) == sandbox_name
+    ]
+    if existing:
+        ls_sandbox = existing[0]
+    else:
+        ls_sandbox = client.create_sandbox(
+            name=sandbox_name,
+            idle_ttl_seconds=3600,  # TTL: clean up when idle
+        )
+    return create_deep_agent(
+        model=gateway_model,
+        backend=LangSmithSandbox(sandbox=ls_sandbox),
+    )
+```
+
 ### 助理范围
 
 同一助手上的每个线程都重复使用一个沙箱。文件、已安装的包和克隆的存储库在对话中保留。> [!警告]
@@ -738,6 +777,42 @@ async def agent(config: RunnableConfig):
         ls_sandbox = client.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="ollama:north-mini-code-1.0",
+        backend=LangSmithSandbox(sandbox=ls_sandbox),
+    )
+```
+
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from langchain_core.runnables import RunnableConfig
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+client = SandboxClient()
+
+
+async def agent(config: RunnableConfig):
+    assistant_id = config["configurable"]["assistant_id"]  # [!code highlight]
+    sandbox_name = f"assistant-{assistant_id}"
+    existing = [
+        sb
+        for sb in client.list_sandboxes()
+        if getattr(sb, "name", None) == sandbox_name
+    ]
+    if existing:
+        ls_sandbox = existing[0]
+    else:
+        ls_sandbox = client.create_sandbox(name=sandbox_name)
+    return create_deep_agent(
+        model=gateway_model,
         backend=LangSmithSandbox(sandbox=ls_sandbox),
     )
 ```
@@ -1005,6 +1080,46 @@ finally:
     client.delete_sandbox(ls_sandbox.name)
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+client = SandboxClient()
+ls_sandbox = client.create_sandbox()
+backend = LangSmithSandbox(sandbox=ls_sandbox)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    backend=backend,
+    system_prompt="You are a coding assistant with sandbox access. You can create and run code in the sandbox.",
+)
+
+try:
+    result = agent.invoke(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "Create a hello world Python script and run it",
+                }
+            ]
+        }
+    )
+    print(result["messages"][-1].content)
+finally:
+    client.delete_sandbox(ls_sandbox.name)
+```
+
 > [卡][View example trace](https://smith.langchain.com/public/a722282b-a800-462d-93d6-cf4065826b1c/r)
 >
 > 为此示例打开公共 LangSmith 运行。本文档中的示例使用沙箱作为工具模式。
@@ -1022,9 +1137,9 @@ finally:
 
 请参阅[security considerations](#security-considerations)了解如何处理秘密并减轻这些风险。
 
-### `execute` 方法沙箱后端有一个简单的架构：提供者必须实现的唯一方法是`execute()`，它运行 shell 命令并返回其输出。
+### `execute` 方法沙箱后端具有简单的架构：提供者必须实现的唯一方法是`execute()`，它运行 shell 命令并返回其输出。
 
-所有其他文件系统操作（`read`、`write`、`edit`、`delete`、`ls`、`glob`、`grep`）均构建在 `execute()` 之上[⟦T134⟧](https://reference.langchain.com/python/deepagents/backends/sandbox/BaseSandbox)基类，它构造脚本并通过`execute()`在沙箱内运行它们。
+所有其他文件系统操作（`read`、`write`、`edit`、`delete`、`ls`、`glob`、`grep`）均构建在 `execute()` 之上[⟦T137⟧](https://reference.langchain.com/python/deepagents/backends/sandbox/BaseSandbox)基类，它构造脚本并通过`execute()`在沙箱内运行它们。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph TB
@@ -1049,7 +1164,7 @@ graph TB
 这个设计的意思是：
 
 * **添加新的提供程序非常简单。** 实现 `execute()` — 基类处理其他所有事情。
-* **`execute` 工具有条件可用。** 在每次模型调用时，线束都会检查后端是否实现 [⟦T138⟧](https://reference.langchain.com/python/deepagents/backends/protocol/SandboxBackendProtocol)。如果没有，该工具将被过滤掉，代理永远不会看到它。
+* **`execute` 工具有条件可用。** 在每次模型调用时，线束都会检查后端是否实现 [⟦T141⟧](https://reference.langchain.com/python/deepagents/backends/protocol/SandboxBackendProtocol)。如果没有，该工具将被过滤掉，代理永远不会看到它。
 
 当代理调用 `execute` 工具时，它会提供 `command` 字符串，并返回组合的 stdout/stderr、退出代码以及输出太大时的截断通知。
 
@@ -1274,7 +1389,7 @@ bash: foobar: command not found
 
 文件移入和移出沙箱有两种不同的方式，了解何时使用每种方式非常重要：
 
-**代理文件系统工具**：`read_file`、`write_file`、`edit_file`、`delete`、`ls`、`glob`、`grep`、`execute`是LLM在执行过程中调用的工具。这些通过沙箱内的`execute()`。代理使用它们来读取代码、写入文件和运行命令作为其任务的一部分。
+**代理文件系统工具**：`read_file`、`write_file`、`edit_file`、`delete`、`ls`、`glob`、`grep`、`execute`是LLM在执行期间调用的工具。这些通过沙箱内的`execute()`。代理使用它们来读取代码、写入文件和运行命令作为其任务的一部分。
 
 **文件传输 API**：应用程序代码调用的 `uploadFiles()` 和 `downloadFiles()` 方法。它们使用提供商的本机文件传输 API（不是 shell 命令），旨在在主机环境和沙箱之间移动文件。使用它们可以：* **在代理运行之前使用源代码、配置或数据为沙箱播种**
 * **在代理完成后检索工件**（生成的代码、构建输出、报告）
@@ -1744,7 +1859,7 @@ deepagents 沙箱后端支持文件传输 API，用于在应用程序和沙箱�
 
 1. **在沙箱外部的工具中保守秘密。** 定义在主机环境（而不是沙箱内部）中运行的工具并在那里处理身份验证。代理通过名称调用这些工具，但从未看到凭据。这是推荐的方法。
 
-2. **使用注入凭据的网络代理。** 某些沙箱提供程序支持代理拦截来自沙箱的传出 HTTP 请求并在转发之前附加凭据（例如，`Authorization` 标头）。代理永远不会看到秘密——它只是向 URL 发出简单的请求。这种方法尚未在提供商之间广泛使用。> [!警告]
+2. **使用注入凭据的网络代理。** 某些沙箱提供程序支持代理拦截来自沙箱的传出 HTTP 请求并在转发凭据之前附加凭据（例如，`Authorization` 标头）。代理永远不会看到秘密——它只是向 URL 发出简单的请求。这种方法尚未在提供商之间广泛使用。> [!警告]
 >
 > 如果必须将机密注入沙箱（不推荐），请采取以下预防措施：
 >

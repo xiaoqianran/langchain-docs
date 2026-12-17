@@ -6,7 +6,7 @@
 
 使用解释器从代码中调度和编排 Deep Agents 子代理
 
-动态子代理让代理从解释器代码中分派[subagents](/oss/python/deepagents/subagents)。代理可以使用 JavaScript 循环、分支和并行批处理来跨配置的子代理路由工作并综合结果，而不是要求模型一次选择一个子代理调用。
+动态子代理让代理从解释器代码中分派 [subagents](/oss/python/deepagents/subagents)。代理可以使用 JavaScript 循环、分支和并行批处理来跨配置的子代理路由工作并综合结果，而不是要求模型一次选择一个子代理调用。
 
 当工作跨越许多独立单元、需要多个视角或受益于递归分析时，请使用此模式。对于一般解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters)。
 
@@ -123,6 +123,30 @@ agent = create_deep_agent(
 )
 ```
 
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    subagents=[{
+        "name": "reviewer",
+        "description": "Reviews code for security issues, citing lines and severity",
+        "system_prompt": "You are a security-focused code reviewer. Report issues with line numbers and severity.",
+    }],
+    middleware=[CodeInterpreterMiddleware()],
+)
+```
+
 有关安装步骤和解释器设置，请参阅[Interpreters](/oss/python/deepagents/interpreters#quickstart)。
 
 对于专门工作，请使用自己的名称、描述和系统提示配置自定义 [subagents](/oss/python/deepagents/subagents)。子代理的名称和描述作为代理评估要达到哪个角色的信息。
@@ -135,7 +159,7 @@ result = agent.invoke({
 })
 ```> [!提示]
 >
-> **“工作流”一词是一个有用的触发器。** 解释器系统提示将“工作流”视为通过解释器组织工作的信号，从代码中使用 `task()` 分派子代理，而不是一次遍历一个模型选择的工具调用的项目。将请求表述为“工作流”是一个有意的杠杆，您可以选择动态编排。对于单一的直接授权，请清楚地表达请求。
+> **“工作流”一词是一个有用的触发器。** 解释器系统提示将“工作流”视为通过解释器组织工作的信号，从代码中使用 `task()` 分派子代理，而不是一次磨练一个模型选择的工具调用的项目。将请求表述为“工作流”是一个有意的杠杆，您可以选择动态编排。对于单一的直接授权，请清楚地表达请求。
 
 > [!注意]
 >
@@ -391,6 +415,42 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[
+>         {
+>             "name": "bug-fixer",
+>             "description": "Investigates bug reports and provides reproduction steps",
+>             "system_prompt": "You are a bug triage specialist. Investigate each bug report and provide clear reproduction steps.",
+>         },
+>         {
+>             "name": "feature-analyst",
+>             "description": "Evaluates feature requests for feasibility and effort",
+>             "system_prompt": "You are a product analyst. Evaluate each feature request for technical feasibility, estimated effort, and potential impact.",
+>         },
+>         {
+>             "name": "support-agent",
+>             "description": "Answers user questions based on documentation",
+>             "system_prompt": "You are a support specialist. Answer user questions clearly based on the available documentation.",
+>         },
+>     ],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **代理人写的内容**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -527,6 +587,30 @@ graph LR
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     subagents=[{
+>         "name": "reviewer",
+>         "description": "Reviews code for security issues, citing lines and severity",
+>         "system_prompt": "You are a security-focused code reviewer. Read the file carefully and report any authentication or authorization issues with line numbers and severity.",
+>     }],
+>     middleware=[CodeInterpreterMiddleware(ptc=["glob"])],
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     subagents=[{
 >         "name": "reviewer",
 >         "description": "Reviews code for security issues, citing lines and severity",
@@ -736,6 +820,37 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[
+>         {
+>             "name": "reviewer",
+>             "description": "Finds potential security vulnerabilities in code",
+>             "system_prompt": "You are a security auditor. Find potential vulnerabilities and report each with file, line, and description.",
+>         },
+>         {
+>             "name": "verifier",
+>             "description": "Independently verifies whether a reported vulnerability is real",
+>             "system_prompt": "You are a security verification specialist. Given a reported vulnerability, independently verify whether it is exploitable. Be skeptical. Only confirm real issues.",
+>         },
+>     ],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **代理人写的内容**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -759,9 +874,9 @@ graph LR
 > const confirmed = findings.filter((_, i) => verdicts[i]?.confirmed);
 > // ... report only the confirmed vulnerabilities
 > confirmed;
-> ```
+> ```### 生成并过滤
 
-### 生成并过滤多个子代理针对同一问题生成独立的解决方案。代理在代码中对结果进行比较、评分和过滤，只保留最好的。
+多个子代理针对同一问题生成独立的解决方案。代理在代码中对结果进行比较、评分和过滤，只保留最好的。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph LR
@@ -876,6 +991,30 @@ graph LR
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     subagents=[{
+>         "name": "architect",
+>         "description": "Proposes a database schema design with tradeoff analysis",
+>         "system_prompt": "You are a database architect. Propose a schema design for the given requirements. Include tradeoffs, migration considerations, and a clear rationale.",
+>     }],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     subagents=[{
 >         "name": "architect",
 >         "description": "Proposes a database schema design with tradeoff analysis",
@@ -1079,6 +1218,37 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[
+>         {
+>             "name": "writer",
+>             "description": "Rewrites a function with a focus on readability and clarity",
+>             "system_prompt": "You are an expert programmer focused on clean code. Rewrite the given function to maximize readability. Explain your choices.",
+>         },
+>         {
+>             "name": "judge",
+>             "description": "Compares two code implementations and picks the more readable one",
+>             "system_prompt": "You are a code quality judge. Compare two implementations and pick the more readable one. Justify your choice with specific criteria.",
+>         },
+>     ],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **代理人写的内容**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1225,6 +1395,30 @@ graph LR
 > )
 > ```
 >
+> ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from langchain_quickjs import CodeInterpreterMiddleware
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     subagents=[{
+>         "name": "analyzer",
+>         "description": "Analyzes code for unused exports, functions, and dead code paths",
+>         "system_prompt": "You are a code analyst specializing in dead code detection. Find unused exports, unreachable functions, and orphaned modules. Report each with file path and evidence.",
+>     }],
+>     middleware=[CodeInterpreterMiddleware()],
+> )
+> ```
+>
 > **代理人写的内容**
 >
 > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1247,7 +1441,7 @@ graph LR
 
 > [!警告]
 >
-> `task()` 从已运行的 `eval` 调用内部调度。它不经过正常的工具调用路径，因此每次调度时不会强制执行父代理上的 `interrupt_on` 批准工作流程。如果您在子代理编排运行之前需要批准，请控制`eval`工具本身。
+> `task()` 从已经运行的 `eval` 调用内部调度。它不经过正常的工具调用路径，因此每次调度时不会强制执行父代理上的 `interrupt_on` 批准工作流。如果您在子代理编排运行之前需要批准，请控制`eval`工具本身。
 
 ## 禁用动态子代理
 
@@ -1330,12 +1524,32 @@ agent = create_deep_agent(
 )
 ```
 
-## 另请参阅
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import os
 
-* [Interpreters](/oss/python/deepagents/interpreters)：QuickJS 设置、编程工具调用、持久性、安全性和中间件配置
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    subagents=[{"name": "reviewer", "description": "Reviews code", "system_prompt": "Review code."}],
+    middleware=[CodeInterpreterMiddleware(subagents=False)],
+)
+```
+
+## 另请参阅* [Interpreters](/oss/python/deepagents/interpreters)：QuickJS 设置、编程工具调用、持久性、安全性和中间件配置
 * [Subagents](/oss/python/deepagents/subagents)：配置子代理名称、描述和系统提示
 * [Streaming](/oss/python/deepagents/streaming)：从协调器和委托子代理流式传输更新
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/dynamic-subagents.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/dynamic-subagents.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

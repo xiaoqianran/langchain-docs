@@ -32,7 +32,7 @@
 按顺序执行快速入门步骤：
 
 1. 创建互联网搜索工具（当所选型号支持时，最好使用提供商内置的搜索工具；否则使用Tavily）。
-2. 使用搜索工具调用`create_deep_agent`，指南中的`provider:model`字符串（或初始化模型），以及页面上显示的研究系统提示。
+2. 使用搜索工具、指南中的`provider:model`字符串（或初始化模型）以及页面上显示的研究系统提示来调用`create_deep_agent`（TypeScript中为`createDeepAgent`）。
 3. 对于可选的LangSmith追踪，请按照[https://docs.langchain.com/langsmith/create-an-agent](https://docs.langchain.com/langsmith/create-an-agent)注册代理。请用户自行设置`LANGSMITH_AGENT_ID`、`LANGSMITH_AGENT_ENVIRONMENT`、`LANGSMITH_TRACING=true`、`LANGSMITH_API_KEY`。
 4. 根据指南中的示例研究查询运行代理并打印最终响应。
 
@@ -66,7 +66,7 @@
 >
 > 安装LangChain技能
 >
-> 为我的编码代理安装 LangChain 技能，以便它可以在 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务上表现更好。
+> 为我的编码代理安装 LangChain 技能，以便它可以更好地执行 LangChain、LangGraph、Deep Agents 和 LangSmith 跟踪和评估任务。
 >
 > 检测我正在使用的编码代理，然后从[https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills)安装。
 >
@@ -188,7 +188,7 @@ pnpm add deepagents langchain @langchain/core
 
 ## 第三步：创建搜索工具
 
-Google、OpenAI 和 Anthropic 提供在服务器端运行的内置网络搜索工具：无需额外的软件包或 API 密钥。将提供者工具字典直接传递给`create_deep_agent`。
+Google、OpenAI 和 Anthropic 提供在服务器端运行的内置网络搜索工具：无需额外的软件包或 API 密钥。将提供者工具对象直接传递给`createDeepAgent`。
 
 > [选项卡] 提供商搜索（推荐）
 >
@@ -267,7 +267,7 @@ Google、OpenAI 和 Anthropic 提供在服务器端运行的内置网络搜索�
 
 ## 步骤 4：创建深度代理
 
-将您的搜索工具和型号传递给`create_deep_agent`。传递 `provider:model` 格式的 `model` 字符串，或 [initialized model instance](/oss/javascript/deepagents/models#configure-model-parameters)。请参阅[supported models](/oss/javascript/deepagents/models#supported-models)了解所有提供商，并参阅[suggested models](/oss/javascript/deepagents/models#suggested-models)了解经过测试的建议。
+将您的搜索工具和型号传递给`createDeepAgent`。传递 `provider:model` 格式的 `model` 字符串，或 [initialized model instance](/oss/javascript/deepagents/models#configure-model-parameters)。请参阅[supported models](/oss/javascript/deepagents/models#supported-models)了解所有提供商，并参阅[suggested models](/oss/javascript/deepagents/models#suggested-models)了解经过测试的建议。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -442,7 +442,7 @@ const agent = createDeepAgent({
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T62⟧](/langsmith/create-an-agent#use-an-environment-project)。[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-quickstart) 为您提供代理执行的可见性，允许您查看工具调用、子代理委托和 LLM 响应。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T63⟧](/langsmith/create-an-agent#use-an-environment-project)。[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-quickstart) 为您提供代理执行的可见性，允许您查看工具调用、子代理委托和 LLM 响应。
 
 在 [smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-quickstart) 注册，创建 API 密钥，并设置以下环境变量：
 
@@ -469,11 +469,11 @@ console.log(result.messages[result.messages.length - 1].content);
 您的深度代理会自动：
 
 1. **通过调用`internet_search`工具收集信息进行研究**。
-2. **通过使用文件系统工具（[⟦T64⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)、[⟦T65⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)）管理上下文**以卸载大型搜索结果。
+2. **通过使用文件系统工具（[⟦T65⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)、[⟦T66⟧](/oss/javascript/deepagents/overview#virtual-filesystem-access)）管理上下文**以卸载大型搜索结果。
 3. **根据需要生成子代理**，将复杂的子任务委托给专门的子代理。
 4. **综合报告**，将调查结果汇编成连贯的回应。
 
-要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T67⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
+要使用 `write_todos` 添加结构化任务计划，请选择使用 [⟦T68⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware)。参见[Task planning](/oss/javascript/deepagents/overview#task-planning)。
 
 ## 示例
 
@@ -481,7 +481,7 @@ console.log(result.messages[result.messages.length - 1].content);
 
 ## 流媒体
 
-Deep Agents 内置 [streaming](/oss/javascript/deepagents/streaming)，用于使用 LangGraph 进行代理执行的实时更新。
+Deep Agents 内置 [streaming](/oss/javascript/deepagents/streaming)，用于使用 LangGraph 从代理执行中进行实时更新。
 这使您可以逐步观察输出并检查和调试代理和子代理的工作，例如工具调用、工具结果和 LLM 响应。
 
 ## 后续步骤
