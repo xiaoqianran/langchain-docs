@@ -17,7 +17,7 @@
 >
 > 要配置在线评估，请访问[online evaluations](/langsmith/online-evaluations-llm-as-judge)页面。> [!注意]
 >
-> 当为该规则启用保留扩展时，自动化规则可以将匹配跟踪升级到 [extended data retention](/langsmith/usage-and-billing#data-retention-auto-upgrades)。这可确保保留符合自动化标准的跟踪（通常是对分析最有价值的跟踪）以供调查。 [workspace retention restriction](/langsmith/data-purging-compliance#disable-extended-trace-retention) 会覆盖这些设置，而不更改已保存的规则首选项。每种动作类型都有自己的默认值，详细信息请参阅[action-level retention settings](#configure-retention-for-rule-actions)。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+> 当为该规则启用保留扩展时，自动化规则可以将匹配跟踪升级到 [extended data retention](/langsmith/usage-and-billing#data-retention-auto-upgrades)。这可确保保留符合自动化标准的跟踪（通常是对分析最有价值的跟踪）以供调查。 [organization or workspace retention restriction](/langsmith/data-purging-compliance#disable-extended-trace-retention) 会覆盖这些设置，而不更改已保存的规则首选项。每种动作类型都有自己的默认值，详细信息请参阅[action-level retention settings](#configure-retention-for-rule-actions)。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 ## 自动化规则如何执行
 
@@ -35,7 +35,7 @@
 
 如果您的工作流程要求在另一条规则触发时显示一条规则生成的数据（例如，您希望 Webhook 包含评估分数），请使用下游规则上的过滤器来显式创建该依赖项。例如，请参阅[Ensuring evaluations complete before the webhook fires](/langsmith/webhooks#ensuring-evaluations-complete-before-the-webhook-fires)。## 将项目类型设置为运行或线程
 
-**项目类型**控件确定规则匹配的内容。将其设置为 **Runs**，规则会在每个匹配运行到达时对其进行评估。将其设置为**线程**，规则将等待对话完成，然后将其操作一次应用于整个线程。当您要查看或导出的单元是完整对话而不是单个回合时，请选择 **话题**。
+**项目类型**控件确定规则匹配的内容。将其设置为 **Runs**，规则会在每个匹配运行到达时对其进行评估。将其设置为**线程**，规则将等待对话完成，然后将其操作应用于整个线程一次。当您要查看或导出的单元是完整对话而不是单个回合时，请选择 **话题**。
 
 在 [search bar filtering experience](#filter-with-the-search-bar) 中，**Trigger On** 下的 **Threads**、**Traces** 和 **Runs** 选项卡替换了 **Item Type** 控件。 **线程**按照本节中的描述工作。 **Traces** 和 **Runs** 都创建运行规则：**Traces** 仅匹配根运行，而 **Runs** 匹配任何运行，包括子运行。
 
@@ -74,14 +74,14 @@
 > * **您可以在其中键入查询的搜索栏，通常左侧有范围选择器**：请参阅[Filter traces](/langsmith/filter-traces)。
 > * **构建滤波器芯片的添加滤波器按钮**：参考[Filter traces (ClickHouse)](/langsmith/filter-traces-in-application)。在规则表单中，搜索栏体验显示 **Trigger On** 部分，其中包含 **Threads**、**Traces** 和 **Runs** 选项卡。过滤器生成器体验在 **运行过滤器** 或 **线程过滤器** 上方显示 **项目类型** 控件。
 
-在搜索栏体验中，选择“触发”下的“线程”、“跟踪”或“运行”，然后单击“+ 过滤器”打开搜索栏。 The scope selector to the left of the search bar sets which runs or threads a query matches, and the scopes it offers depend on the selected tab.查询语法参见[Query syntax](/langsmith/filter-traces#query-syntax)。对于每个范围匹配的内容，请参阅[Choose what a filter matches](/langsmith/filter-traces#choose-what-a-filter-matches)。
+在搜索栏体验中，选择“触发”下的“线程”、“跟踪”或“运行”，然后单击“+ 过滤器”打开搜索栏。搜索栏左侧的范围选择器设置运行或线程匹配的查询，它提供的范围取决于所选的选项卡。查询语法参见[Query syntax](/langsmith/filter-traces#query-syntax)。对于每个范围匹配的内容，请参阅[Choose what a filter matches](/langsmith/filter-traces#choose-what-a-filter-matches)。
 
 选项卡旁边还有两个控件：
 
 * **保存的过滤器**：应用代理环境中的[saved filter](/langsmith/filter-traces#save-a-filter)。选择一个将替换规则的过滤器，并切换到与已保存过滤器范围匹配的选项卡。
 * **清除**：删除规则的过滤器。
 
-当您从代理环境的运行表创建规则时，表单以当前应用于该表的过滤器开始。使用过滤器构建器创建的规则将打开，其过滤器将转换为搜索栏语法。如果无法翻译过滤器，表单将显示**更新旧版过滤器**，并且在您在搜索栏语法中重写该过滤器之前，您无法保存规则。
+当您从代理环境的运行表创建规则时，表单以当前应用于该表的过滤器开始。使用过滤器生成器创建的规则将打开，其过滤器将转换为搜索栏语法。如果无法翻译过滤器，表单将显示**更新旧版过滤器**，并且在您在搜索栏语法中重写该过滤器之前，您无法保存规则。
 
 在使用过滤器生成器的工作区中，使用搜索栏过滤器保存的规则显示这些过滤器为只读。您仍然可以编辑规则的其他设置。
 
@@ -103,7 +103,7 @@
 
    > [!注意]
    >
-   > 回填作为后台作业运行，因此结果不会立即显示。要跟踪其进度，[view the logs for your automations](#view-logs-for-your-automations)。7. 选择规则执行的操作。 **运行** 项目类型的规则支持以下每个操作。具有**线程**项目类型的规则仅支持**添加到注释队列**、**添加到数据集**和**触发 Webhooks**。
+   > 回填作为后台作业运行，因此结果不会立即显示。要跟踪其进度，[view the logs for your automations](#view-logs-for-your-automations)。7. 选择规则执行的操作。 **运行** 项目类型的规则支持下面的每个操作。具有**线程**项目类型的规则仅支持**添加到注释队列**、**添加到数据集**和**触发 Webhooks**。
 
    * **添加到注释队列**：将匹配的运行或跟踪添加到 [annotation queue](/langsmith/annotation-queues) 作为运行项。相反，话题规则将整个对话添加为话题项。如需手动添加螺纹，请参阅[Assign runs and threads](/langsmith/annotation-queues#assign-runs-and-threads-to-a-single-run-queue)。
    * **添加到数据集**：运行规则将跟踪的输入和输出添加到[dataset](/langsmith/evaluation-concepts#datasets)。线程规则为每个匹配线程创建一个示例。每个示例都包含该线程的完整对话。
@@ -124,7 +124,7 @@
 
 对于线程规则，启用的切换会升级匹配线程中的每个跟踪。欲了解更多信息，请参阅[Extend data retention for a thread](#extend-data-retention-for-a-thread)。
 
-如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则没有任何操作升级跟踪，并且保存的切换保持不变。当限制处于活动状态时，UI 不允许您使用 **扩展数据保留** 操作创建新规则。
+如果组织或工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则没有任何操作升级跟踪，并且保存的切换保持不变。当限制处于活动状态时，UI 不允许您使用 **扩展数据保留** 操作创建新规则。
 
 ## 查看自动化日志日志显示您的规则是否按预期运行。要查看它们，请在 **跟踪** 页面上打开代理环境的 **自动化** 选项卡，然后单击规则行中的 **日志**。
 

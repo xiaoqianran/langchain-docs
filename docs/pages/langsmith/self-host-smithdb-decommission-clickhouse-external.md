@@ -113,7 +113,7 @@ After the [rollback window](/langsmith/self-host-smithdb-decommission-clickhouse
 3. Remove the ClickHouse cluster resources and wait until their pods are gone.
 4. If a Kubernetes operator manages ClickHouse, remove the operator last. If you remove the operator first, the cluster resources can get stuck on their finalizers.
 5. If your StorageClass uses `reclaimPolicy: Retain`, the disks remain after the PVCs are deleted. Delete the disks, backups, and credentials Secret when you no longer need a way back.
-6. Remove the `CLICKHOUSE_QUERY_ENABLED` entry from `commonEnv` and apply the release. With ClickHouse disabled, the chart sets it to `false`.
+6. If your top-level `commonEnv` list has a `CLICKHOUSE_QUERY_ENABLED` entry, remove it, keep the other entries, and apply the release.
 
 ## Roll back
 
@@ -128,11 +128,13 @@ If you already completed [Step 7](#step-7-delete-the-clickhouse-data), first res
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    clickhouse:
      enabled: true
+     query:
+       enabled: false
      external:
        enabled: true
    ```
 
-   Keep the `CLICKHOUSE_QUERY_ENABLED` entry in `commonEnv`, so queries stay on SmithDB. If you removed it in [Step 7](#step-7-delete-the-clickhouse-data), add it back to your top-level `commonEnv` list. Keep the existing entries, because Helm replaces a list rather than merging it.
+   Keep `clickhouse.query.enabled` set to `false`, so nothing reads ClickHouse.
 
 3. Within 10 minutes, confirm that the `ch-migrations` Job completed. The chart deletes the Job 10 minutes after it finishes. If you missed it, apply the release again.
 

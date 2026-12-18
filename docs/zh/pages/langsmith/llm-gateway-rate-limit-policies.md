@@ -10,29 +10,29 @@
 >
 > LLM 网关位于[beta](/langsmith/release-stages)。
 
-速率限制策略限制主体在短滚动时间窗口内可以通过[LLM Gateway](/langsmith/llm-gateway)消耗多少**请求**或**令牌**。网关实时强制执行限制，并阻止任何将主题推过它的请求，返回带有 `Retry-After` 标头和命名阻止策略的正文的 `429` 响应：
+速率限制策略限制主体在一分钟或一小时的固定时间窗口内可以通过[LLM Gateway](/langsmith/llm-gateway)消耗多少**请求**或**令牌**。网关实时强制执行限制，并阻止任何将主体推过限制的请求。被阻止的请求返回一个 `429` 响应，其中包含 `Retry-After` 标头和指定阻止策略的正文：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {"type":"error","error":{"message":"request blocked by gateway policies: <POLICY_NAME>"}}
 ```
 
-`Retry-After` 值是当前窗口重置之前的秒数。客户端应尊重此标头并在重试之前退出。
+Windows 在每个 UTC 分钟或小时的顶部启动。 `Retry-After` 值是当前窗口重置之前的秒数。当请求超过多个限制时，这是他们等待的最长时间。客户端应尊重此标头并在重试之前退出。
 
-被阻止的请求永远不会到达提供者，因此它不会触发 [fallback chain](/langsmith/llm-gateway-fallbacks)，即使 `429` 是默认的后备触发器。
+即使网关阻止请求，请求也会计入 `requests` 限制，因此不等待而重试的客户端将保持阻塞状态，直到窗口重置。请求完成后记录令牌使用情况。超过`tokens`限制的请求仍然会成功，并且窗口中的后续请求将被阻止。被阻止的请求永远不会到达提供者，因此它不会触发 [fallback chain](/langsmith/llm-gateway-fallbacks)，即使 `429` 是默认的后备触发器。当链运行时，网关会再次检查每次回退尝试的速率限制，并且每次尝试都算作一次请求。速率限制阻止的回退会将 `429` 返回到链，如果 `429` 是链的触发器之一（默认情况下），则该链将移至下一个模型。
 
 > [!提示]
 >
-> 速率限制策略和[spend cap policies](/langsmith/llm-gateway-spend-policies)是互补的，可以一起应用：成本控制的支出上限、吞吐量和流量控制的速率限制。
+> 速率限制策略和[spend policies](/langsmith/llm-gateway-spend-policies)是互补的，可以一起应用：成本控制的支出上限、吞吐量和流量控制的速率限制。
 
 ## 政策维度
 
 针对每个传入请求评估速率限制策略。|主题 |它限制了什么 |示例|
 | - | - | - |
 | **组织** |组织中所有工作区的请求或令牌 | “整个组织每分钟发送的请求数不能超过 5,000 个”|
-| **用户组** |来自 [user group](/langsmith/user-groups) | 成员的组合请求或令牌成员分享团体的请求或代币津贴 |
-| **工作区** |单个 [workspace](/langsmith/administration-overview#workspaces) 或一组工作区中的请求或令牌 | “研发工作空间每小时不能超过 1,000,000 个代币” |
+| **用户组** |来自[user group](/langsmith/user-groups) | 成员的组合请求或令牌成员分享团体的请求或代币津贴 |
+| **工作区** |单个 [workspace](/langsmith/administration-overview#workspaces) 或一组工作区中的请求或令牌 | “研发工作空间每小时不能超过 1,000,000 个代币”|
 | **用户** |来自单个用户或用户组的请求或令牌（从 API 密钥的身份解析）| “单个开发者每分钟发送的请求数不能超过 100 个”|
-| **API 密钥** |来自单个 [API key](/langsmith/create-account-api-key) 或一组 API 密钥的请求或令牌 | “客户支持代理密钥每分钟共享 200 个请求的限制” |
+| **API 密钥** |来自单个 [API key](/langsmith/create-account-api-key) 或一组 API 密钥的请求或令牌 | “客户支持代理密钥每分钟共享 200 个请求的限制”|
 
 ### 默认值与细化策略
 
@@ -47,7 +47,7 @@
 
 单个速率限制策略可以**同时实施多个限制**。例如，一项策略可以同时强制执行每分钟 100 个请求和每小时 1,000,000 个令牌。
 
-每个限制包含三个字段：|领域|允许值 |
+每个限制包含三个字段：|领域 |允许值 |
 | - | - |
 | **价值** |正整数（上限）|
 | **公制** | `requests` 或 `tokens`（提供商报告的代币总数）|
@@ -77,7 +77,8 @@
 
 * [Spend policies](/langsmith/llm-gateway-spend-policies)：设置成本上限和速率限制。
 * [Header-based policies](/langsmith/llm-gateway-header-policies)：通过自定义请求标头分割限制，以便每个标头值都有自己的限额。
-* [Data policies](/langsmith/llm-gateway-data-policy)：添加数据策略。
+* [Model access policies](/langsmith/llm-gateway-model-access-policies)：控制每个主体可以调用哪些提供者和模型。
+* [Data policies](/langsmith/llm-gateway-data-policy)：编辑敏感数据并控制跟踪内容。
 
 ***
 

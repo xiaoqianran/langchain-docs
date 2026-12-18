@@ -281,7 +281,11 @@ Run run = client.runs().retrieveV2(
 
 ## Use filter query language
 
-For more complex queries, you can use the filter query language. The following examples cover the most common patterns. For the full operator and field reference, including all comparators, filterable fields, value formatting rules, and a quick-reference example table, refer to [Trace query syntax: filter query language](/langsmith/trace-query-syntax#filter-query-language).
+The examples below use [v2 filter syntax](/langsmith/trace-query-syntax#v2-filter-syntax). For example, `run_type:llm` matches LLM runs.
+
+> [!NOTE]
+>
+> **Self-hosted LangSmith using ClickHouse.** Pass a [legacy function-style filter](/langsmith/trace-query-syntax#filter-query-language) to the same method. For example, `eq(run_type, "llm")` matches LLM runs.
 
 ### List all root runs in a conversational thread
 
@@ -290,7 +294,7 @@ Threads are grouped by setting a shared thread ID. The LangSmith UI lets you use
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 group_key = "<your_thread_id>"
-filter_string = f'and(in(metadata_key, ["session_id","thread_id"]), eq(metadata_value, "{group_key}"))'
+filter_string = f'metadata.session_id:"{group_key}" OR metadata.thread_id:"{group_key}"'
 thread_runs = client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
@@ -301,7 +305,7 @@ thread_runs = client.runs.query(
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const groupKey = "<your_thread_id>";
-const filterString = `and(in(metadata_key, ["session_id","thread_id"]), eq(metadata_value, "${groupKey}"))`;
+const filterString = `metadata.session_id:"${groupKey}" OR metadata.thread_id:"${groupKey}"`;
 const threadRuns = client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
@@ -314,7 +318,7 @@ const threadRuns = client.runs.query({
 String groupKey = "<your_thread_id>";
 
 String filterString = String.format(
-    "and(in(metadata_key, [\"session_id\",\"thread_id\"]), eq(metadata_value, \"%s\"))",
+    "metadata.session_id:\"%1$s\" OR metadata.thread_id:\"%1$s\"",
     groupKey
 );
 
@@ -332,8 +336,8 @@ RunQueryV2Params threadRuns = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='eq(name, "extractor")',
-    trace_filter='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
+    filter='name:extractor',
+    trace_filter='feedback.user_score.score:1',
 )
 ```
 
@@ -341,8 +345,8 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'eq(name, "extractor")',
-  trace_filter: 'and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
+  filter: 'name:extractor',
+  trace_filter: 'feedback.user_score.score:1',
 });
 ```
 
@@ -350,8 +354,8 @@ client.runs.query({
 RunQueryV2Params extractorRuns = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("eq(name, \"extractor\")")
-    .traceFilter("and(eq(feedback_key, \"user_score\"), eq(feedback_score, 1))")
+    .filter("name:extractor")
+    .traceFilter("feedback.user_score.score:1")
     .build();
 ```
 
@@ -361,7 +365,7 @@ RunQueryV2Params extractorRuns = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='and(eq(feedback_key, "star_rating"), gt(feedback_score, 4))',
+    filter='feedback.star_rating.score:>4',
 )
 ```
 
@@ -369,7 +373,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'and(eq(feedback_key, "star_rating"), gt(feedback_score, 4))',
+  filter: 'feedback.star_rating.score:>4',
 });
 ```
 
@@ -377,7 +381,7 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(feedback_key, \"star_rating\"), gt(feedback_score, 4))")
+    .filter("feedback.star_rating.score:>4")
     .build();
 ```
 
@@ -386,36 +390,36 @@ RunQueryV2Params runs = RunQueryV2Params.builder()
 Pass the latency as a number of seconds.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter="gt(latency, 5)")
+client.runs.query(project_ids=[project_id], min_start_time=since, filter="latency:>5")
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: "gt(latency, 5)" });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: "latency:>5" });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("gt(latency, 5)")
+    .filter("latency:>5")
     .build();
 ```
 
 ### List all runs where status is not "error"
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter='neq(status, "error")')
+client.runs.query(project_ids=[project_id], min_start_time=since, filter='NOT status:error')
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'neq(status, "error")' });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'NOT status:error' });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("neq(status, \"error\")")
+    .filter("NOT status:error")
     .build();
 ```
 
@@ -427,7 +431,7 @@ To bound the time window itself, prefer the `min_start_time` and `max_start_time
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='gt(start_time, "2023-07-15T12:34:56Z")',
+    filter='start_time:>"2023-07-15T12:34:56Z"',
 )
 ```
 
@@ -435,7 +439,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'gt(start_time, "2023-07-15T12:34:56Z")',
+  filter: 'start_time:>"2023-07-15T12:34:56Z"',
 });
 ```
 
@@ -443,55 +447,57 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("gt(start_time, \"2023-07-15T12:34:56Z\")")
+    .filter("start_time:>\"2023-07-15T12:34:56Z\"")
     .build();
 ```
 
-### List all runs that contain the string "substring"
+### Find runs containing a search term
+
+V2 text search matches indexed tokens. For example, the query below matches the token `substring` in indexed content.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter='search("substring")')
+client.runs.query(project_ids=[project_id], min_start_time=since, filter='substring')
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'search("substring")' });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'substring' });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("search(\"substring\")")
+    .filter("substring")
     .build();
 ```
 
 ### List all runs that are tagged with the git hash "2aa1cf4"
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter='has(tags, "2aa1cf4")')
+client.runs.query(project_ids=[project_id], min_start_time=since, filter='tags:2aa1cf4')
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'has(tags, "2aa1cf4")' });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'tags:2aa1cf4' });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("has(tags, \"2aa1cf4\")")
+    .filter("tags:2aa1cf4")
     .build();
 ```
 
-### List all runs that started after a specific timestamp and either have a non-error status or a "Correctness" feedback score equal to 0
+### List all runs that started after a specific timestamp and either have a non-error status or are LLM runs
 
-Pass the timestamp as `min_start_time` and keep the `or` condition in `filter`.
+Pass the timestamp as `min_start_time` and keep the `OR` condition in `filter`.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 client.runs.query(
     project_ids=[project_id],
     min_start_time=datetime(2026, 7, 15, 12, 34, 56, tzinfo=timezone.utc),
-    filter='or(neq(status, "error"), and(eq(feedback_key, "Correctness"), eq(feedback_score, 0.0)))',
+    filter='NOT status:error OR run_type:llm',
 )
 ```
 
@@ -499,7 +505,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: "2026-07-15T12:34:56Z",
-  filter: 'or(neq(status, "error"), and(eq(feedback_key, "Correctness"), eq(feedback_score, 0.0)))',
+  filter: 'NOT status:error OR run_type:llm',
 });
 ```
 
@@ -507,7 +513,7 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(OffsetDateTime.parse("2026-07-15T12:34:56Z"))
-    .filter("or(neq(status, \"error\"), and(eq(feedback_key, \"Correctness\"), eq(feedback_score, 0.0)))")
+    .filter("NOT status:error OR run_type:llm")
     .build();
 ```
 
@@ -517,7 +523,7 @@ RunQueryV2Params runs = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='and(or(has(tags, "experimental"), has(tags, "beta")), gt(latency, 2))',
+    filter='(tags:experimental OR tags:beta) AND latency:>2',
 )
 ```
 
@@ -525,7 +531,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'and(or(has(tags, "experimental"), has(tags, "beta")), gt(latency, 2))',
+  filter: '(tags:experimental OR tags:beta) AND latency:>2',
 });
 ```
 
@@ -533,19 +539,19 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(or(has(tags, 'experimental'), has(tags, 'beta')), gt(latency, 2))")
+    .filter("(tags:experimental OR tags:beta) AND latency:>2")
     .build();
 ```
 
 ### Search trace trees by full text
 
-You can use the `search()` function without any specific field to do a full text search across all string fields in a run. This allows you to quickly find traces that match a search term.
+Use a bare term to search across indexed fields in a run. Quote multiple words to search for a phrase.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='search("image classification")',
+    filter='"image classification"',
 )
 ```
 
@@ -553,7 +559,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'search("image classification")',
+  filter: '"image classification"',
 });
 ```
 
@@ -561,26 +567,26 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("search(\"image classification\")")
+    .filter("\"image classification\"")
     .build();
 ```
 
 ### Check for presence of metadata
 
-If you want to check for the presence of metadata, you can use the `eq` operator, optionally with an `and` statement to match by value. This is useful if you want to log more structured information about your runs.
+Use `metadata.<key>:*` to check whether a metadata key exists. Use `metadata.<key>:<value>` to match a specific value.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Check for any run with the "user_id" metadata key
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="eq(metadata_key, 'user_id')",
+    filter="metadata.user_id:*",
 )
 # Check for runs with user_id=4070f233-f61e-44eb-bff1-da3c163895a3
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(metadata_key, 'user_id'), eq(metadata_value, '4070f233-f61e-44eb-bff1-da3c163895a3'))",
+    filter="metadata.user_id:\"4070f233-f61e-44eb-bff1-da3c163895a3\"",
 )
 ```
 
@@ -589,13 +595,13 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `eq(metadata_key, 'user_id')`,
+  filter: `metadata.user_id:*`,
 });
 // Check for runs with user_id=4070f233-f61e-44eb-bff1-da3c163895a3
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(metadata_key, 'user_id'), eq(metadata_value, '4070f233-f61e-44eb-bff1-da3c163895a3'))`,
+  filter: `metadata.user_id:"4070f233-f61e-44eb-bff1-da3c163895a3"`,
 });
 ```
 
@@ -603,13 +609,13 @@ client.runs.query({
 RunQueryV2Params runsWithUserId = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("eq(metadata_key, 'user_id')")
+    .filter("metadata.user_id:*")
     .build();
 
 RunQueryV2Params runsForUser = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(metadata_key, 'user_id'), eq(metadata_value, '4070f233-f61e-44eb-bff1-da3c163895a3'))")
+    .filter("metadata.user_id:\"4070f233-f61e-44eb-bff1-da3c163895a3\"")
     .build();
 ```
 
@@ -621,7 +627,7 @@ A common pattern is to add environment information to your traces via metadata. 
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(metadata_key, 'environment'), eq(metadata_value, 'production'))",
+    filter="metadata.environment:production",
 )
 ```
 
@@ -629,7 +635,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(metadata_key, 'environment'), eq(metadata_value, 'production'))`,
+  filter: `metadata.environment:production`,
 });
 ```
 
@@ -637,7 +643,7 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(metadata_key, 'environment'), eq(metadata_value, 'production'))")
+    .filter("metadata.environment:production")
     .build();
 ```
 
@@ -649,7 +655,7 @@ A common way to associate traces in the same conversation is by using a shared t
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
+    filter="metadata.thread_id:\"a1b2c3d4-e5f6-7890\"",
 )
 ```
 
@@ -657,7 +663,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
+  filter: `metadata.thread_id:"a1b2c3d4-e5f6-7890"`,
 });
 ```
 
@@ -665,113 +671,23 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
+    .filter("metadata.thread_id:\"a1b2c3d4-e5f6-7890\"")
     .build();
 ```
 
-### Negative filtering on key-value pairs
+### Exclude a metadata key or value
 
-You can use negative filtering on metadata, input, and output key-value pairs to exclude specific runs from your results. Here are some examples for metadata key-value pairs but the same logic applies to input and output key-value pairs.
-
-```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-# Find all runs where the metadata does not contain a "thread_id" key
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(neq(metadata_key, 'thread_id'))",
-)
-
-# Find all runs where the thread_id in metadata is not "a1b2c3d4-e5f6-7890"
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(eq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
-)
-
-# Find all runs where there is no "thread_id" metadata key and the "a1b2c3d4-e5f6-7890" value is not present
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(neq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
-)
-
-# Find all runs where the thread_id metadata key is not present but the "a1b2c3d4-e5f6-7890" value is present
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(neq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
-)
-```
-
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-// Find all runs where the metadata does not contain a "thread_id" key
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(neq(metadata_key, 'thread_id'))`,
-});
-
-// Find all runs where the thread_id in metadata is not "a1b2c3d4-e5f6-7890"
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(eq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
-});
-
-// Find all runs where there is no "thread_id" metadata key and the "a1b2c3d4-e5f6-7890" value is not present
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(neq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
-});
-
-// Find all runs where the thread_id metadata key is not present but the "a1b2c3d4-e5f6-7890" value is present
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(neq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
-});
-```
-
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-// Find all runs where the metadata does not contain a "thread_id" key
-RunQueryV2Params runsWithoutThreadId = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(neq(metadata_key, 'thread_id'))")
-    .build();
-
-// Find all runs where the thread_id in metadata is not "a1b2c3d4-e5f6-7890"
-RunQueryV2Params runsWithOtherThreadId = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(eq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
-    .build();
-
-// Find all runs where there is no "thread_id" metadata key and the "a1b2c3d4-e5f6-7890" value is not present
-RunQueryV2Params runsWithoutThreadIdOrValue = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(neq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
-    .build();
-
-// Find all runs where the thread_id metadata key is not present but the "a1b2c3d4-e5f6-7890" value is present
-RunQueryV2Params runsWithValueNotThreadId = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(neq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
-    .build();
-```
+Use `NOT metadata.thread_id:*` to match runs that lack the `thread_id` key. To require the key and exclude one value, use `metadata.thread_id:* AND NOT metadata.thread_id:"a1b2c3d4-e5f6-7890"`.
 
 ### Combine multiple filters
 
-If you want to combine multiple conditions to refine your search, you can use the `and` operator along with other filtering functions. Here's how you can search for runs named "ChatOpenAI" that also have a specific `thread_id` in their metadata:
+Use `AND` to require multiple conditions. The following examples match runs named `ChatOpenAI` with a specific `thread_id` in their metadata.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(name, 'ChatOpenAI'), eq(metadata_key, 'thread_id'), eq(metadata_value, '69b12c91-b1e2-46ce-91de-794c077e8151'))",
+    filter="name:ChatOpenAI AND metadata.thread_id:\"69b12c91-b1e2-46ce-91de-794c077e8151\"",
 )
 ```
 
@@ -779,7 +695,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(name, 'ChatOpenAI'), eq(metadata_key, 'thread_id'), eq(metadata_value, '69b12c91-b1e2-46ce-91de-794c077e8151'))`,
+  filter: `name:ChatOpenAI AND metadata.thread_id:"69b12c91-b1e2-46ce-91de-794c077e8151"`,
 });
 ```
 
@@ -787,7 +703,7 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(name, 'ChatOpenAI'), eq(metadata_key, 'thread_id'), eq(metadata_value, '69b12c91-b1e2-46ce-91de-794c077e8151'))")
+    .filter("name:ChatOpenAI AND metadata.thread_id:\"69b12c91-b1e2-46ce-91de-794c077e8151\"")
     .build();
 ```
 
@@ -801,9 +717,9 @@ This type of query is useful if you want to extract a specific run conditional o
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='eq(name, "RetrieveDocs")',
-    trace_filter='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-    tree_filter='eq(name, "ExpandQuery")',
+    filter='name:RetrieveDocs',
+    trace_filter='feedback.user_score.score:1',
+    tree_filter='name:ExpandQuery',
 )
 ```
 
@@ -811,9 +727,9 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'eq(name, "RetrieveDocs")',
-  trace_filter: 'and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-  tree_filter: 'eq(name, "ExpandQuery")',
+  filter: 'name:RetrieveDocs',
+  trace_filter: 'feedback.user_score.score:1',
+  tree_filter: 'name:ExpandQuery',
 });
 ```
 
@@ -821,9 +737,9 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("eq(name, \"RetrieveDocs\")")
-    .traceFilter("and(eq(feedback_key, 'user_score'), eq(feedback_score, 1))")
-    .treeFilter("eq(name, 'ExpandQuery')")
+    .filter("name:RetrieveDocs")
+    .traceFilter("feedback.user_score.score:1")
+    .treeFilter("name:ExpandQuery")
     .build();
 ```
 
@@ -854,7 +770,7 @@ async def main():
         project_ids=[project_id],
         min_start_time=datetime.now(timezone.utc) - timedelta(days=7),
         is_root=True,
-        tree_filter='and(eq(run_type, "tool"), eq(name, "<tool_name>"))',
+        tree_filter='run_type:tool AND name:"<tool_name>"',
         selects=["TRACE_ID"],
     ):
         response = await client.traces.list_runs(
@@ -886,7 +802,7 @@ for await (const candidate of client.runs.query({
   project_ids: [projectId],
   min_start_time: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
   is_root: true,
-  tree_filter: 'and(eq(run_type, "tool"), eq(name, "<tool_name>"))',
+  tree_filter: 'run_type:tool AND name:"<tool_name>"',
   selects: ["TRACE_ID"],
 })) {
   const response = await client.traces.listRuns(candidate.trace_id!, {
@@ -1005,7 +921,7 @@ async def main():
         # This time we do want to fetch the inputs and outputs, since they
         # may be adjusted by query expansion steps.
         selects=["TRACE_ID", "INPUTS", "OUTPUTS"],
-        trace_filter='eq(feedback_key, "user_score")',
+        trace_filter='feedback.user_score:*',
     ):
         for k, v in (run.inputs or {}).items():
             retriever_data[str(run.trace_id)][f"retriever.inputs.{k}"].append(v)

@@ -671,7 +671,7 @@ var examples = client.examples().list(listParams);
 
 ### List examples by structured filter
 
-Similar to how you can use the structured filter query language to [fetch runs](/langsmith/export-traces#use-filter-query-language), you can use it to fetch examples.
+Use function-style filter syntax to select dataset examples.
 
 > [!NOTE]
 >

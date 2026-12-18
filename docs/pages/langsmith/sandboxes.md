@@ -24,6 +24,10 @@ If you need unrestricted egress, [file a support ticket](https://support.langcha
 
 ## Get started
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](/langsmith/sandbox-sdk#migrate-from-sandboxclient).
+
 ### 1. Install the SDK
 
 ```bash Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -47,20 +51,20 @@ export LANGSMITH_API_KEY="<your-api-key>"
 ### 3. Create and run a sandbox
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-with client.sandbox() as sb:
+with sandboxes.sandbox() as sb:
     result = sb.run("python3 -c 'print(2 + 2)'")
     print(result.stdout)  # "4\n"
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox();
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox();
 const result = await sandbox.run("node -e 'console.log(2 + 2)'");
 console.log(result.stdout); // "4\n"
 await sandbox.delete();

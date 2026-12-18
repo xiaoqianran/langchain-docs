@@ -10,6 +10,10 @@ The auth proxy lets sandbox code call external APIs (OpenAI, Anthropic, GitHub, 
 >
 > You must configure your secrets (e.g., `OPENAI_API_KEY`) in your LangSmith [workspace](/langsmith/administration-overview#workspaces) settings before creating a sandbox that references them.
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](/langsmith/sandbox-sdk#migrate-from-sandboxclient).
+
 ## Delegate LangSmith access
 
 Access delegation lets sandbox code call the LangSmith API without an API key inside the sandbox. The auth proxy injects credentials for requests to your LangSmith API host.
@@ -144,11 +148,11 @@ The connection to `db.example.com:5432` is passed through at the TCP layer with 
 ### Configure via SDK
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="db-sandbox",
     proxy_config={
         "access_control": {
@@ -159,11 +163,11 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "db-sandbox",
   proxyConfig: {
     access_control: {
@@ -486,15 +490,15 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.sandbox import (
-    SandboxClient,
+    Sandboxes,
     aws_auth,
     proxy_config,
     workspace_secret,
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="aws-sandbox",
     proxy_config=proxy_config(
         rules=[
@@ -508,16 +512,16 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { Client } from "langsmith";
 import {
-  SandboxClient,
   awsAuth,
   proxyConfig,
   workspaceSecret,
 } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "aws-sandbox",
   proxyConfig: proxyConfig({
     rules: [
@@ -549,11 +553,11 @@ This option requires deployment support for AWS proxy role authentication. ECR r
 To configure a role without mounts, pass it in the proxy configuration:
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient, aws_auth, proxy_config
+from langsmith.sandbox import Sandboxes, aws_auth, proxy_config
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-sandbox = client.create_sandbox(
+sandbox = sandboxes.create_sandbox(
     name="aws-role-sandbox",
     proxy_config=proxy_config(
         rules=[
@@ -564,11 +568,12 @@ sandbox = client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient, awsAuth, proxyConfig } from "langsmith/sandbox";
+import { Client } from "langsmith";
+import { awsAuth, proxyConfig } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-const sandbox = await client.createSandbox({
+const sandbox = await sandboxes.createSandbox({
   name: "aws-role-sandbox",
   proxyConfig: proxyConfig({
     rules: [
@@ -658,15 +663,15 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.sandbox import (
-    SandboxClient,
+    Sandboxes,
     gcp_auth,
     proxy_config,
     workspace_secret,
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="gcp-sandbox",
     proxy_config=proxy_config(
         rules=[
@@ -680,16 +685,16 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { Client } from "langsmith";
 import {
-  SandboxClient,
   gcpAuth,
   proxyConfig,
   workspaceSecret,
 } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "gcp-sandbox",
   proxyConfig: proxyConfig({
     rules: [
@@ -879,11 +884,11 @@ The placeholder never leaves the sandbox. The proxy injects the real `Authorizat
 ## Configure via SDK
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="openai-sandbox",
     proxy_config={
         "rules": [
@@ -904,11 +909,11 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "openai-sandbox",
   proxyConfig: {
     rules: [
@@ -1048,11 +1053,11 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
 ### Configure via SDK
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="callback-sandbox",
     proxy_config={
         "callbacks": [
@@ -1074,11 +1079,11 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "callback-sandbox",
   proxyConfig: {
     callbacks: [

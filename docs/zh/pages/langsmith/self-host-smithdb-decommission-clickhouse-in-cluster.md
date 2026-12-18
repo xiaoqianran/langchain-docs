@@ -8,7 +8,7 @@
 
 本指南删除了 LangSmith Helm 图表在集群中运行的 ClickHouse StatefulSet。对于LangSmith管理或自管理的外部ClickHouse，请参阅[Identify your ClickHouse deployment](/langsmith/self-host-smithdb-decommission-clickhouse#identify-your-clickhouse-deployment)。
 
-在开始 [Step 4](#step-4-find-the-clickhouse-resources) 之前，请确保您已在 Decommission ClickHouse 中完成 [Steps 1 to 3](/langsmith/self-host-smithdb-decommission-clickhouse#prepare-every-deployment)。 **设置** > **基础设施** > **实例** 的 **ClickHouse** 部分必须显示 **安全关闭**。在生产前将每个更改应用于暂存安装。
+在开始 [Step 4](#step-4-find-the-clickhouse-resources) 之前，请确保您已在 Decommission ClickHouse 中完成 [Steps 1 to 3](/langsmith/self-host-smithdb-decommission-clickhouse#prepare-every-deployment)。 **设置** > **基础设施** > **实例** 的 **ClickHouse** 部分必须显示 **安全关闭**。在生产之前将每个更改应用到暂存安装。
 
 ## 步骤 4. 找到 ClickHouse 资源
 
@@ -39,7 +39,7 @@ kubectl get secret,pvc -n NAMESPACE | grep clickhouse
      > clickhouse-secret.json
    ```
 
-2. 使用云提供商的卷快照工具创建快照 `CLICKHOUSE_PVC_NAME`。在 [Step 6](#step-6-disable-clickhouse) 之前拍摄快照，因为 ClickHouse 在此之前一直接收写入。
+2. 使用云提供商的卷快照工具创建快照 `CLICKHOUSE_PVC_NAME`。在 [Step 6](#step-6-disable-clickhouse) 之前拍摄快照，因为 ClickHouse 在此之前会一直接收写入。
 
 3. 等待您的提供商报告快照已准备就绪。直到它出现为止，不要继续。
 
@@ -91,7 +91,7 @@ smithdb:
 
    第一个命令未列出 pod。第二个列出了`CLICKHOUSE_PVC_NAME`。如果 PVC 丢失，请保留快照：它现在是 ClickHouse 数据的唯一副本。
 
-3. 确认LangSmith UI 中出现新轨迹。
+3. 确认LangSmith UI 中出现新跟踪。
 
 ## 步骤8.删除ClickHouse数据
 
@@ -103,11 +103,11 @@ smithdb:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl delete pvc CLICKHOUSE_PVC_NAME -n NAMESPACE
-```然后，从 `commonEnv` 中删除 `CLICKHOUSE_QUERY_ENABLED` 条目并应用该版本。禁用 ClickHouse 后，图表将其设置为 `false`。
+```如果您的顶级 `commonEnv` 列表有一个 `CLICKHOUSE_QUERY_ENABLED` 条目，请将其删除，保留其他条目，然后应用该版本。
 
 ## 回滚
 
-您可以回滚，直到完成[Step 8](#step-8-delete-the-clickhouse-data)。回滚重新启用 ClickHouse，但保留 SmithDB 上的查询。禁用 ClickHouse 时摄取的跟踪仅存在于 SmithDB 中。
+您可以回滚直到完成[Step 8](#step-8-delete-the-clickhouse-data)。回滚重新启用 ClickHouse，但保留 SmithDB 上的查询。禁用 ClickHouse 时摄取的跟踪仅存在于 SmithDB 中。
 
 如果`CLICKHOUSE_PVC_NAME`不再存在，请先从快照中恢复它，并使用相同的名称和相同的命名空间。 StatefulSet 通过名称绑定到 PVC。
 
@@ -116,9 +116,11 @@ kubectl delete pvc CLICKHOUSE_PVC_NAME -n NAMESPACE
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 clickhouse:
   enabled: true
+  query:
+    enabled: false
 ```
 
-将 `CLICKHOUSE_QUERY_ENABLED` 条目保留在 `commonEnv` 中，以便查询保留在 SmithDB 上。> [选项卡] 普通头盔
+将 `clickhouse.query.enabled` 设置为 `false`，这样 ClickHouse 就不会被读取。> [选项卡] 普通头盔
 >
 > Helm 在创建 ClickHouse Secret 和 StatefulSet 之前运行图表的升级前作业。这些作业需要 Secret，ClickHouse 迁移作业也需要正在运行的 ClickHouse。要解决此问题，请手动恢复 Secret 并跳过 ClickHouse 迁移进行一次升级：
 >

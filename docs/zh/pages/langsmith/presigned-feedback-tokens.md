@@ -82,7 +82,7 @@ const token = await client.createPresignedFeedbackToken(runId, "user_score", {
 
 ### 约束反馈值
 
-通过 `feedback_config` 来限制客户端可以提交的值。这对于执行特定的反馈模式非常有用（例如，赞成/反对、1-5 颗星或分类标签）：
+通过 `feedback_config` 来限制客户端可以提交的值。这对于实施特定的反馈模式非常有用（例如，赞成/反对、1-5 颗星或分类标签）：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import Client
@@ -142,7 +142,7 @@ for token in tokens:
 
 一旦您拥有预签名的 URL，您的前端代码或电子邮件客户端就会通过向其发送 `POST` 或 `GET` 请求来提交反馈。 URL 不需要 API 密钥或身份验证，因为令牌提供授权。
 
-默认情况下，预签名 URL 反馈将基本保留跟踪扩展到扩展保留。预签名 URL 没有每个请求的退出参数。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，反馈仍然有效，但不会延长保留时间。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+默认情况下，预签名 URL 反馈将基本保留跟踪扩展到扩展保留。预签名 URL 没有每个请求的退出参数。如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，反馈仍然有效，但不会延长保留时间。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 ### POST 请求
 

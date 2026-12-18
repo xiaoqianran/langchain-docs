@@ -548,20 +548,20 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 >
 > ```typescript src/agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, LangSmithSandbox } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 > import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 >
-> const client = new SandboxClient();
+> const { sandboxes } = new Client();
 >
 > export async function agent(config: LangGraphRunnableConfig) {
 >   const threadId = config.configurable?.thread_id as string;  // [!code highlight]
 >   const sandboxName = `thread-${threadId}`;
->   const existing = (await client.listSandboxes()).filter(
+>   const existing = (await sandboxes.listSandboxes()).filter(
 >     (sb) => sb.name === sandboxName,
 >   );
 >   const lsSandbox =
 >     existing[0] ??
->     (await client.createSandbox({
+>     (await sandboxes.createSandbox({
 >       name: sandboxName,
 >       idleTtlSeconds: 3600, // TTL: clean up when idle
 >     }));
@@ -578,20 +578,20 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 >
 > ```typescript src/agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, LangSmithSandbox } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 > import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 >
-> const client = new SandboxClient();
+> const { sandboxes } = new Client();
 >
 > export async function agent(config: LangGraphRunnableConfig) {
 >   const assistantId = config.configurable?.assistant_id as string;  // [!code highlight]
 >   const sandboxName = `assistant-${assistantId}`;
->   const existing = (await client.listSandboxes()).filter(
+>   const existing = (await sandboxes.listSandboxes()).filter(
 >     (sb) => sb.name === sandboxName,
 >   );
 >   const lsSandbox =
 >     existing[0] ??
->     (await client.createSandbox({
+>     (await sandboxes.createSandbox({
 >       name: sandboxName,
 >     }));
 >   return createDeepAgent({
@@ -699,7 +699,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -755,8 +755,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -783,7 +783,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -839,8 +839,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -867,7 +867,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -923,8 +923,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -951,7 +951,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -1007,8 +1007,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1035,7 +1035,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -1091,8 +1091,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1119,7 +1119,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -1175,8 +1175,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1203,7 +1203,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -1259,8 +1259,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1288,7 +1288,7 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > const gatewayModel = new ChatOpenAI({
 >   model: "anthropic/claude-sonnet-5",
@@ -1352,8 +1352,8 @@ For provider-specific file transfer examples, see [working with files](/oss/java
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {

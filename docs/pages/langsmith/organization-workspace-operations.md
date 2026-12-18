@@ -60,6 +60,7 @@ On self-hosted LangSmith, the action-specific administration permissions on this
 | View company info | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:read` |
 | Set company info | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:billing:manage` |
 | Update sharing, API key expiry, IP, or model-provider policies | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:security-policy:manage` |
+| [Allow or block PAT access for a workspace](/langsmith/administration-overview#control-pat-access-by-workspace) | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:security-policy:manage` |
 | View audit logs | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:audit-logs:read` |
 
 ### Workspaces
@@ -206,7 +207,7 @@ Dashboard definitions use organization permissions. Rendering also requires acce
 | View workspace trace retention settings | ✓ | ✓ | ✓ | ✓ | ✗ | `organization:read` |
 | Set workspace default trace tier (base/extended) | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:retention:manage` |
 | Set workspace extended retention duration (Enterprise) | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:retention:manage` |
-| [Disable extended trace retention for a workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention) | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:retention:manage` |
+| [Disable extended trace retention for an organization or workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention) | ✓ | ✓ | ✗ | ✗ | ✗ | `organization:retention:manage` |
 
 ## Workspace-level operations
 

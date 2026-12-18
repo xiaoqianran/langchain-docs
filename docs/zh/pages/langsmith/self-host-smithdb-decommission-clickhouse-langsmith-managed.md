@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Decommission LangSmith-managed ClickHouse | https://docs.langchain.com/langsmith/self-host-smithdb-decommission-clickhouse-langsmith-managed -->
 
-# 停用 LangSmith 管理的 ClickHouse
+# 停用LangSmith管理的ClickHouse
 
 停用 LangSmith 管理的 ClickHouse 服务以及 LangChain 支持，这会保留回滚备份并删除服务。
 
@@ -16,11 +16,11 @@ LangChain 运行您的 [LangSmith-managed ClickHouse](/langsmith/langsmith-manag
 | [Step 8](#step-8-delete-the-clickhouse-data) |告诉LangChain您不再需要ClickHouse，然后删除凭证Secret。 |删除托管服务及其数据。 |
 | [Roll back](#roll-back) |恢复 Helm 值。 |确认数据完好无损，或从备份中恢复。 |
 
-在生产前将每个更改应用于暂存安装。
+在生产之前将每个更改应用到暂存安装。
 
 ## 步骤4.联系LangChain并确认备份
 
-通过 [Support Portal](https://support.langchain.com/) 提出请求，并与 LangChain 商定时间表和 [rollback window](/langsmith/self-host-smithdb-decommission-clickhouse#before-you-begin)。您可以在[Step 3](/langsmith/self-host-smithdb-decommission-clickhouse#step-3-wait-for-7-days-with-no-reads)的7天等待期间打开它。当步骤 1 到 3 完成并且 **设置** > **基础设施** > **实例** 的 **ClickHouse** 部分显示 **安全关闭**时，通过您的请求告诉 LangChain 您已准备好禁用 ClickHouse。 LangChain 每天备份托管服务。
+通过[Support Portal](https://support.langchain.com/)提出请求，并与LangChain商定时间表和[rollback window](/langsmith/self-host-smithdb-decommission-clickhouse#before-you-begin)。您可以在[Step 3](/langsmith/self-host-smithdb-decommission-clickhouse#step-3-wait-for-7-days-with-no-reads)的7天等待期间打开它。当步骤 1 到 3 完成并且 **设置** > **基础设施** > **实例** 的 **ClickHouse** 部分显示 **安全关闭**时，通过您的请求告诉 LangChain 您已准备好禁用 ClickHouse。 LangChain 每天备份托管服务。
 
 在 LangChain 确认以下两项之前不要继续：
 
@@ -111,15 +111,15 @@ LangChain 运行您的 [LangSmith-managed ClickHouse](/langsmith/langsmith-manag
    kubectl get secret CLICKHOUSE_SECRET_NAME -n NAMESPACE
    ```
 
-   该命令列出 `CLICKHOUSE_SECRET_NAME`。如果丢失，请通过 [Support Portal](https://support.langchain.com/) 联系 LangChain 获取凭据，并在继续之前重新创建它，因为回滚需要它。
+   该命令列出 `CLICKHOUSE_SECRET_NAME`。如果丢失，请通过 [Support Portal](https://support.langchain.com/) 联系 LangChain 获取凭据并在继续之前重新创建它，因为回滚需要它。
 
-3. 确认LangSmith UI 中出现新轨迹。
+3. 确认LangSmith UI 中出现新跟踪。
 
 ## 步骤8.删除ClickHouse数据
 
 > [!警告]
 >
-> 此步骤**永久**删除 ClickHouse 数据。之后您无法回滚。回滚窗口结束后，通过[Support Portal](https://support.langchain.com/)告诉LangChain，你不再需要ClickHouse了。 LangChain 删除托管服务及其数据，并告诉您是否还有任何备份。然后，删除`CLICKHOUSE_SECRET_NAME` Secret。最后，从 `commonEnv` 中删除 `CLICKHOUSE_QUERY_ENABLED` 条目并应用该版本。禁用 ClickHouse 后，图表将其设置为 `false`。
+> 此步骤**永久**删除 ClickHouse 数据。之后您无法回滚。回滚窗口结束后，通过[Support Portal](https://support.langchain.com/)告诉LangChain，你不再需要ClickHouse了。 LangChain 删除托管服务及其数据，并告诉您是否还有任何备份。然后，删除`CLICKHOUSE_SECRET_NAME` Secret。如果您的顶级 `commonEnv` 列表有一个 `CLICKHOUSE_QUERY_ENABLED` 条目，请将其删除，保留其他条目，然后应用该版本。
 
 ## 回滚
 
@@ -131,18 +131,20 @@ LangChain 运行您的 [LangSmith-managed ClickHouse](/langsmith/langsmith-manag
    kubectl get secret CLICKHOUSE_SECRET_NAME -n NAMESPACE
    ```
 
-2.通过[Support Portal](https://support.langchain.com/)联系LangChain，确认托管的ClickHouse数据完好，或者从最新的备份中恢复。恢复会创建一个新的 ClickHouse 服务。如果其主机或密码发生更改，请使用新值更新`CLICKHOUSE_SECRET_NAME`，并确保您的集群可以通过其 IP 访问列表或专用端点访问新服务。
+2.通过[Support Portal](https://support.langchain.com/)联系LangChain，确认托管的ClickHouse数据完好，或者从最新的备份中恢复。恢复会创建一个新的 ClickHouse 服务。如果其主机或密码发生更改，请使用新值更新 `CLICKHOUSE_SECRET_NAME` 并确保您的集群可以通过其 IP 访问列表或专用端点访问新服务。
 
-3. 设置这些 Helm 值，保持 `existingSecretName` 和 [Step 6](#step-6-disable-clickhouse) 中的 SmithDB 设置不变，然后应用版本：
+3. 设置这些 Helm 值，保持 `existingSecretName` 和 [Step 6](#step-6-disable-clickhouse) 中的 SmithDB 设置不变，然后应用发布：
 
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    clickhouse:
      enabled: true
+     query:
+       enabled: false
      external:
        enabled: true
    ```
 
-   将 `CLICKHOUSE_QUERY_ENABLED` 条目保留在 `commonEnv` 中，以便查询保留在 SmithDB 上。4. 10 分钟内，确认`ch-migrations` 作业已完成。该图表会在作业完成 10 分钟后将其删除。如果您错过了，请再次应用该版本。
+   将 `clickhouse.query.enabled` 设置为 `false`，这样 ClickHouse 就不会被读取。4. 10 分钟内，确认`ch-migrations` 作业已完成。该图表会在作业完成 10 分钟后将其删除。如果您错过了，请再次应用该版本。
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    kubectl get jobs -n NAMESPACE | grep ch-migrations

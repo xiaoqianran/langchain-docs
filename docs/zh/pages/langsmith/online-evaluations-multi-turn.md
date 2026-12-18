@@ -20,13 +20,13 @@
 
 > [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
 
 ## 它是如何工作的
 
 多轮在线评估器遵循以下评估生命周期：1. **跟踪摄取**：对话中的每个轮次都作为单独的运行进行跟踪，并使用共享线程 ID 与线程关联。
 2. **空闲时间检测**：在线程中的最后一个跟踪被摄取后，LangSmith等待配置的空闲时间过去。此空闲期表示对话已完成并准备好进行评估。
-3. **消息组装**：LangSmith从线程中的每个跟踪中收集`messages`并将它们组装成单个对话历史记录。如果每个跟踪仅包含最新消息，则 LangSmith 将各轮消息缝合在一起。如果每个跟踪包含完整的历史记录，LangSmith 会直接使用它。由于线程中的连续跟踪经常重新发送先前的历史记录，因此 LangSmith 会删除重叠消息，因此每个消息仅出现一次。结果是 OpenAI 聊天格式 (`{"role": ..., "content": ...}`) 的单个消息列表，这就是提示中的 `all_messages` 变量解析的结果。
+3. **消息组装**：LangSmith从线程中的每个跟踪中收集`messages`并将它们组装成单个对话历史记录。如果每个跟踪仅包含最新消息，则 LangSmith 将各轮消息缝合在一起。如果每个跟踪包含完整的历史记录，LangSmith 会直接使用它。由于线程中的连续跟踪经常重新发送先前的历史记录，因此 LangSmith 会删除重叠消息，因此每个消息仅出现一次。结果是 OpenAI 聊天格式 (`{"role": ..., "content": ...}`) 的单个消息列表，这就是提示中的 `all_messages` 变量解析的内容。
 4. **LLM 作为法官评估**：组装的对话将传递到您配置的 LLM 作为法官提示。评估者根据您的标准对整个线程进行评分：语义意图、结果或轨迹。5. **反馈记录**：评估者使用您配置的与线程关联的反馈键将反馈写入LangSmith。
 
 此生命周期意味着多轮评估器每个完成的线程运行一次，而不是每个跟踪运行一次。如果您想要每条迹线评估，请使用[run-level online evaluators](/langsmith/online-evaluations-llm-as-judge)。
@@ -75,7 +75,7 @@
 
 ### 配置你的模型
 
-为您的评估者选择提供商和型号。线程往往会变长，因此使用具有较大上下文窗口的模型以避免遇到限制。例如，OpenAI的GPT-5.4 mini和Gemini 2.5 Flash都有1M+ token上下文窗口。
+为您的评估者选择提供商和型号。线程往往会变长，因此使用具有大上下文窗口的模型以避免遇到限制。例如，OpenAI的GPT-5.4 mini和Gemini 2.5 Flash都有1M+ token上下文窗口。
 
 ### 配置您的 LLM 法官提示
 
@@ -93,7 +93,7 @@
 
 ### 使用搜索栏过滤线程
 
-当 **Threads** 显示搜索栏时，每个过滤条件适用于您在范围选择器中选择的 [scope](/langsmith/filter-traces#choose-what-a-filter-matches)。这种情况发生在轨迹评估器不可用的情况下，以及[LangChain Tuned Evaluators](/langsmith/tuned-evaluators)。搜索栏提供三个范围：* **线程**：匹配线程整体的属性，如`turn_count`、`total_tokens`、`total_cost`、`thread_duration`、`num_errored_turns`。完整列表请参阅[Thread fields](/langsmith/filter-traces#thread-fields)。
+当 **Threads** 显示搜索栏时，每个过滤条件适用于您在范围选择器中选择的 [scope](/langsmith/filter-traces#choose-what-a-filter-matches)。这种情况发生在轨迹评估器不可用的情况下，以及[LangChain Tuned Evaluators](/langsmith/tuned-evaluators)。搜索栏提供三个范围：* **线程**：匹配线程整体的属性，如`turn_count`、`total_tokens`、`total_cost`、`thread_duration`、`num_errored_turns`等。完整列表请参阅[Thread fields](/langsmith/filter-traces#thread-fields)。
 * **Root run**：匹配线程中每个trace的入口run。
 * **任何运行**：匹配线程中的任何运行。
 
@@ -129,7 +129,7 @@
 
 仅当您尚未编辑默认提示时，在 **运行** 和 **线程** 之间切换 **触发器打开** 才会重新设定默认提示。编辑提示后，您的版本将被保留，并且您可以自己映射变量。
 
-`{{trajectory}}` 不能与 `{{all_messages}}`、`{{human_ai_pairs}}` 或 `{{first_human_last_ai}}` 一起出现。映射轨迹源后，变量源下拉列表中的其他源将被禁用，并且一旦映射其他源之一，轨迹源将被禁用。无论哪种方式，下拉列表都解释了轨迹变量和非轨迹变量不能一起使用。保存混合它们的评估器也会以同样的方式失败。当评估器完成时，LangSmith 在您配置的反馈键下将反馈写入线程中最近的根运行，并将该反馈与线程相关联。稍后要找到它，请参阅[View feedback](/langsmith/threads#view-feedback)。
+`{{trajectory}}` 不能与 `{{all_messages}}`、`{{human_ai_pairs}}` 或 `{{first_human_last_ai}}` 一起出现。映射轨迹源后，变量源下拉列表中的其他源将被禁用，并且一旦映射其他源之一，轨迹源将被禁用。无论哪种方式，下拉列表都解释了轨迹变量和非轨迹变量不能一起使用。保存混合它们的评估器也会以同样的方式失败。当评估器完成时，LangSmith 在您配置的反馈键下将反馈写入线程中最近的根运行，并将该反馈与线程关联。稍后要找到它，请参阅[View feedback](/langsmith/threads#view-feedback)。
 
 有关您可以改编的完整提示，请参阅[Example with trajectory context](/langsmith/prompt-template-format#example-with-trajectory-context)。
 

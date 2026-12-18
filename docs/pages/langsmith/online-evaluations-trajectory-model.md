@@ -18,7 +18,7 @@ Use a trajectory model evaluator to evaluate long agent trajectories at scale. [
 
 > [!NOTE]
 >
-> Online evaluators extend trace retention by default. You can [opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention) when the agent environment uses base retention. Other actions can still extend those traces. If [extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention), evaluations continue without new retention upgrades, regardless of saved environment defaults.
+> Online evaluators extend trace retention by default. You can [opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention) when the agent environment uses base retention. Other actions can still extend those traces. If [extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention), evaluations continue without new retention upgrades, regardless of saved environment defaults.
 
 ## Trajectory models
 

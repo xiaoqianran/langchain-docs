@@ -1622,7 +1622,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Flight, hotel and car rental search tools that compare prices across airlines, booking sites and rental companies.
 
-> [card] [Kubernetes](https://gitlab.com/bitkaio/langchain/kubernetes-sandbox)
+> [card] [Kubernetes](https://gitlab.com/bitkaio/langchain/deepagents-kubernetes-sandbox)
 >
 > Kubernetes sandbox provider for deepagents.
 
@@ -2725,6 +2725,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ScrapingRabbitToolkit](https://github.com/scrapingrabbit/langchain-scrapingrabbit#readme)
 >
 > Web data API returning YouTube transcripts, social profiles, product pages, search results and SEO metrics as JSON.
+
+> [card] [Scrokroad](https://scrokroad.com/docs/quickstart)
+>
+> OpenAI-compatible gateway (`https://api.scrokroad.com/v1`) for open-weight models and uncensored variants, billed from prepaid USD credits, via `ChatOpenAI`.
 
 > [card] [ScoutWyze Compute](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md)
 >

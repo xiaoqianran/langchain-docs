@@ -70,7 +70,7 @@ Fleet 使用以下 AI 方法：
 
 > [!注意]
 >
-> **Fleet 的自托管功能在 [beta](/langsmith/release-stages) 中可用。** 有关更多信息，请参阅 [Enable Fleet](/langsmith/enable-self-hosted-fleet)。
+> **舰队可在具有企业计划的自托管 LangSmith** 上使用。设置请参见[Enable Fleet](/langsmith/enable-self-hosted-fleet)。
 
 ***
 

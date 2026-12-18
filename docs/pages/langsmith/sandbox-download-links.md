@@ -8,14 +8,18 @@ A download link hands one sandbox file to something that cannot carry a LangSmit
 
 The link carries its own token. Reading a file with the SDK's `read()` needs a workspace API key on every request; a download link needs nothing beyond the URL itself.
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](/langsmith/sandbox-sdk#migrate-from-sandboxclient).
+
 ## Quick start
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-with client.sandbox() as sb:
+with sandboxes.sandbox() as sb:
     sb.run("python -c \"open('/app/report.csv','w').write('a,b\\n1,2\\n')\"")
 
     link = sb.generate_download_url("/app/report.csv")
@@ -79,14 +83,14 @@ console.log(link.download_url);
 console.log(link.expires_at); // null when the link never expires
 ```
 
-Call it on the client instead of a sandbox instance to mint a link by sandbox name:
+Call it on `sandboxes` instead of a sandbox instance to mint a link by sandbox name:
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-link = client.generate_download_url("my-sandbox", "/app/report.csv")
+link = sandboxes.generate_download_url("my-sandbox", "/app/report.csv")
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const link = await client.generateDownloadURL("my-sandbox", "/app/report.csv");
+const link = await sandboxes.generateDownloadURL("my-sandbox", "/app/report.csv");
 ```
 
 ### Options

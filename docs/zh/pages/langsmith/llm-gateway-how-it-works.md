@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: How the LLM Gateway works | https://docs.langchain.com/langsmith/llm-gateway-how-it-works -->
 
-# LLM 网关如何工作
+# LLM Gateway 的工作原理
 
 了解 LLM 网关对每个请求执行的操作、如何解析上游凭据以及网关在何处可用。
 
@@ -15,7 +15,7 @@ LLM Gateway 位于您的应用程序和工作区已配置的模型提供程序�
 ## 通过网关跟踪请求
 
 网关对发送到标准端点的每个请求执行这些步骤。它应用的提供者密钥、权限和策略来自[setting up the gateway](/langsmith/llm-gateway-admin-setup)。1. **通过LangSmith API密钥对调用者进行身份验证和授权**，包括`gateway:invoke`权限检查。详情请参见[Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)。
-2. **从端点和模型 ID 解析路由**，包括任何配置的 [fallback candidates](/langsmith/llm-gateway-fallbacks)。
+2. **从端点和模型 ID 解析路由**，包括任何配置的 [model route](/langsmith/llm-gateway-fallbacks)。
 3. **加载上游凭证**，例如工作区提供者密钥或[Gateway Credits](/langsmith/llm-gateway-credits)凭证。详情请参见[Provider authentication](/langsmith/llm-gateway-provider-authentication)。
 4. **评估预请求策略。** [Spend](/langsmith/llm-gateway-spend-policies)、[rate](/langsmith/llm-gateway-rate-limit-policies) 和 [model access](/langsmith/llm-gateway-model-access-policies) 限制可能会阻止请求。 [Data protection policies](/langsmith/llm-gateway-data-policy) 针对请求正文运行并在配置时对其进行编辑。
 5. **当所选提供商使用不同的 API 格式时，翻译请求**。详情请参见[Understand translation behavior](/langsmith/llm-gateway-api-formats#understand-translation-behavior)。
@@ -29,12 +29,12 @@ LLM Gateway 位于您的应用程序和工作区已配置的模型提供程序�
 
 ## 了解工作区范围
 
-请求使用其 API 密钥所属工作区的设置。网关设置的范围有所不同：
+请求使用其 API 密钥所属工作区的设置。每个网关设置都有其自己的范围：
 
-* **提供者密钥**：工作区秘密。每个调用提供程序的工作区都需要自己的密钥。
-* **后备链**：在一个工作区中创建，它们适用于来自该工作区的 API 密钥的请求。参见[Model fallbacks](/langsmith/llm-gateway-fallbacks)。
+* **提供者密钥**：存储为工作区机密。每个调用提供程序的工作区都需要自己的密钥副本。
+* **模型路线**：每个工作区配置。 [model route](/langsmith/llm-gateway-fallbacks)（包括模型别名）仅适用于来自配置它的工作区中的 API 密钥的请求。
 * **痕迹**：记录在发出请求的 API 密钥的工作区中。
-* **模型配置**：工作区或组织范围。组织范围的配置读取组织机密。参见[Custom model configurations](/langsmith/llm-gateway-model-configurations)。
+* **模型配置**：在工作区或为整个组织创建。组织范围的配置从组织机密中读取提供程序密钥。参见[Custom model configurations](/langsmith/llm-gateway-model-configurations)。
 * **策略**：每个 [spend limit](/langsmith/llm-gateway-spend-policies)、[rate limit](/langsmith/llm-gateway-rate-limit-policies)、[model access policy](/langsmith/llm-gateway-model-access-policies) 和 [data policy](/langsmith/llm-gateway-data-policy) 适用于整个组织、一个工作区、一名用户或一个 API 密钥。
 
 ## 检查可用性
@@ -64,7 +64,7 @@ LLM Gateway 位于您的应用程序和工作区已配置的模型提供程序�
 
 在 BYOC 上，将网关主机名替换为您的 [data plane endpoint](/langsmith/byoc-usage#find-your-data-plane-endpoint) 并使用 `/gateway` 作为路径前缀：
 
-| API格式 |基本网址 |提示端点 |
+| API格式|基本网址 |提示端点|
 | - | - | - |
 | OpenAI 聊天完成 | `https://<data_plane_host>/gateway/v1` | `POST /chat/completions` |
 | Anthropic 留言 | `https://<data_plane_host>/gateway` | `POST /v1/messages` |
@@ -76,9 +76,9 @@ LLM Gateway 位于您的应用程序和工作区已配置的模型提供程序�
 
 ### 使用自托管安装
 
-在自托管 LangSmith 上，首先是管理员 [enables the gateway in the Helm chart](/langsmith/llm-gateway-self-hosted)。然后将网关主机名替换为您的 LangSmith 主机名，并在路径前添加 `/gateway`：
+在自托管 LangSmith 上，首先是管理员 [enables the gateway in the Helm chart](/langsmith/llm-gateway-self-hosted)。然后将网关主机名替换为您的 LangSmith 主机名，并使用 `/gateway` 为路径添加前缀：
 
-| API格式 |基本网址 |提示端点 |
+| API格式|基本网址 |提示端点|
 | - | - | - |
 | OpenAI 聊天完成 | `https://<your-hostname>/gateway/v1` | `POST /chat/completions` |
 | Anthropic 留言 | `https://<your-hostname>/gateway` | `POST /v1/messages` |

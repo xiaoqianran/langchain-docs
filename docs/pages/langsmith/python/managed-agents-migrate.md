@@ -147,7 +147,7 @@ from managed_deepagents import define_deep_agent
 from tools.search import internet_search
 
 agent = define_deep_agent(
-    name="research-assistant",
+    name="persistent-agent",
     model="openai:gpt-5.5",
     tools=[internet_search],
 )
@@ -255,7 +255,7 @@ See [Deploy](/langsmith/python/managed-agents-deploy).
 > Starting a new agent rather than moving one? Scaffold the whole project, including the identity, sandbox, `.env`, and `.gitignore` files above:
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> mda init research-assistant
+> mda init persistent-agent
 > ```
 >
 > The install channel selects the authoring language: the npm package scaffolds TypeScript, and the PyPI package scaffolds Python. The command creates a new directory and does not run in place, so it suits a greenfield project rather than a migration. See the [quickstart](/langsmith/python/managed-agents-quickstart).

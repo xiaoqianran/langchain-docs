@@ -29,7 +29,7 @@ my-agent/
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model: "openai:gpt-6.1-sol",
 });
 ```
@@ -38,7 +38,7 @@ export const agent = defineDeepAgent({
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model: "anthropic:claude-sonnet-4-6",
 });
 ```
@@ -47,7 +47,7 @@ export const agent = defineDeepAgent({
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model: "google:gemini-4-hydrogen",
 });
 ```
@@ -66,7 +66,7 @@ const model = new ChatOpenAI({
 });
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model,
 });
 ```
@@ -77,7 +77,7 @@ export const agent = defineDeepAgent({
 
 ＃＃ 参数|参数|它有什么作用 |
 | - | - |
-| `name` |必需的。设置代理和默认部署名称。传递以字母开头且仅包含字母、数字、下划线或连字符的静态字符串，例如`"research-assistant"`。  托管代理使用该名称作为代理的图形 ID 和默认的 LangSmith 部署名称，客户端在调用部署时将其作为 `assistantId` 传递。您可以使用 `mda deploy --name` 覆盖部署名称，而无需更改代理定义。 |
+| `name` |必需的。设置代理和默认部署名称。传递以字母开头且仅包含字母、数字、下划线或连字符的静态字符串，例如`"persistent-agent"`。  托管代理使用该名称作为代理的图形 ID 和默认的 LangSmith 部署名称，客户端在调用部署时将其作为 `assistantId` 传递。您可以使用 `mda deploy --name` 覆盖部署名称，而无需更改代理定义。 |
 | `model` |设置代理使用的聊天模型。最简单的选项是 `provider:model` 字符串。将提供商的 API 密钥添加到 `.env`，以便模型在本地和部署中运行。  当您需要在代码中配置模型参数时，请传递LangChain聊天模型实例。有关型号选项和支持的提供商，请参阅[Models](/oss/javascript/deepagents/models)。  要连接到 LLM Gateway，请参阅[Use LLM Gateway](#use-llm-gateway)。 |
 | `tools` |添加代理可以调用​​的工具。在 `tools` 数组中传递工具，以便代理可以调用​​应用程序逻辑或外部服务。  在本地模块中定义工具，将它们导入到代理条目中，并将它们添加到定义中。参见[Custom tools](/langsmith/javascript/managed-agents-tools)。要从远程 MCP 服务器添加工具而不将其导入代理条目，请使用 [MCP connectors](/langsmith/javascript/managed-agents-mcp-connectors)。 || `middleware` |添加围绕模型调用、工具调用和代理生命周期的行为。在 `middleware` 数组中传递中间件。中间件按数组顺序运行。参见[Custom middleware](/langsmith/javascript/managed-agents-middleware)。 |
 | `subagents` |为委派的任务定义专门的代理。当代理应委派专门或上下文繁重的工作时，传递子代理定义。每个子代理可以有自己的提示、模型和工具。请参阅[Subagents](/langsmith/javascript/managed-agents-subagents)，包括如何在后台运行子代理。 |
@@ -101,7 +101,7 @@ import { StoreBackend } from "deepagents";
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   routes: {
     "/documents/": new StoreBackend({ namespace: ["documents"] }),
   },
@@ -157,7 +157,7 @@ await client.runs.create(threadId, "open-swe", {
 
 ### 选择托管资源
 
-工厂还可以选择静态代理从项目文件中读取的资源。省略字段会保留项目的配置。提供一个值来替换该运行：|领域 |省略|已选择 |已清除 |
+工厂还可以选择静态代理从项目文件中读取的资源。省略字段会保留项目的配置。提供一个值来替换该运行：|领域 |省略 |已选择 |已清除 |
 | - | - | - | - |
 | `instructions` |使用`instructions.md`。 |使用提供的提示。 | `""` 删除编写的指令。 |
 | `skills` |展示所有项目技能。 |仅公开选定的技能。 | `[]`没有暴露任何技能。 |

@@ -23,15 +23,15 @@
 ## 总结
 
 下表概述了不同负载模式（读/写）的不同 LangSmith 配置的比较：| | **[Low / low](#low-reads-low-writes)** | **[Low / high](#low-reads-high-writes)** | **[High / low](#high-reads-low-writes)** | **[Medium / medium](#medium-reads-medium-writes)** | **[High / high](#high-reads-high-writes)** | **[High / very high](#high-reads-very-high-writes)** |
-| :- | :- | :- | :- | :- | :- | :- |
+| :- | :- | :-| :- | :-| :-| :- |
 |并发前端用户（在前端主动查看跟踪的用户数量）| 5 | 5 | 50 | 50 20 | 50 | 50 50 | 50
 |每秒提交的运行次数（通过 SDK 或 API 端点摄取的运行次数）| 10 | 10 1,000 | 10 | 10 100 | 100 1,000 | 10,000 |
 | **前端副本**（500m CPU，每个副本请求 1 Gi）| 1（默认）| 4 | 2 | 2 | 4 | 4 |
 | **平台后端副本**（1 个 CPU，每个副本请求 2 Gi）| 3（默认）| 20 | 3（默认）| 3（默认）| 20 | 30|
 | **摄取队列副本**（1 个 CPU，每个副本请求 2 Gi）| 3（默认）| 24 | 3（默认）| 6 | 24 | 80（2 个 CPU，每个副本请求 2 Gi）|
-| **后端副本**（每个副本请求 1 个 CPU、2 Gi）| 2（默认）| 5 | 40 | 40 16 | 16 50 | 50 50 | 50
+| **后端副本**（每个副本请求 1 个 CPU、2 Gi）| 2（默认）| 5 | 40| 16 | 16 50 | 50 50 | 50
 | **Redis 资源** | 8 Gi（默认）| 26 Gi 外部 | 8 Gi（默认）| 13 Gi 外部 | 26 Gi 外部 | 4 分片 [Redis cluster](/langsmith/self-host-external-redis#redis-cluster)，240+ GB，外部 |
-| **ClickHouse 资源** | 4 CPU 16 Gi（默认）| 10 CPU 32 Gi 内存 |每个副本 8 个 CPU 16 Gi | 16 CPU 24 Gi 内存 |每个副本 14 个 CPU 24 Gi |没用过。参见[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale#baseline-tiers)。 || **ClickHouse 设置** |单实例 |单实例 | 3 节点复制集群（建议用于高读取负载，以防止性能下降。另一个选择是 [managed clickhouse](/langsmith/self-host-external-clickhouse#langsmith-managed-clickhouse)。） |单实例 | 3 节点复制集群（建议用于高读取负载，以防止性能下降。另一个选择是[managed clickhouse](/langsmith/self-host-external-clickhouse#langsmith-managed-clickhouse)。）未使用（SmithDB）|
+| **ClickHouse 资源** | 4 CPU 16 Gi（默认）| 10 CPU 32 Gi 内存 |每个副本 8 个 CPU 16 Gi | 16 CPU 24 Gi 内存 |每个副本 14 个 CPU 24 Gi |没用过。参见[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale#baseline-tiers)。 || **ClickHouse 设置** |单实例 |单实例| 3 节点复制集群（建议用于高读取负载，以防止性能下降。另一个选择是 [managed clickhouse](/langsmith/self-host-external-clickhouse#langsmith-managed-clickhouse)。） |单实例 | 3 节点复制集群（建议用于高读取负载，以防止性能下降。另一个选择是[managed clickhouse](/langsmith/self-host-external-clickhouse#langsmith-managed-clickhouse)。）未使用（SmithDB）|
 | Postgres 资源（我们建议使用外部实例并启用磁盘自动扩展来处理不断增长的数据需求。） 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）| 2 CPU 8 GB 内存 10 GB 存储（外部）|
 | **Blob 存储** |集群内 RustFS（默认）|外部|外部|外部|外部|外部|> [!注意]
 >
@@ -40,7 +40,7 @@
 > [Default resource requests and limits](#default-resource-requests-and-limits)。
 >
 > 超过其内存限制的容器将被 OOM 杀死，超过其 CPU 限制的容器将被 OOM-killed
-> 节流。在未对结果进行负载测试的情况下，请勿将任一值降低到低于出厂默认值。
+> 节流。在不对结果进行负载测试的情况下，请勿将其降低到低于出厂默认值。
 
 下面我们将详细介绍读写路径，并提供一个 `values.yaml` 代码片段，供您开始构建自托管 LangSmith 实例。
 
@@ -56,7 +56,7 @@ Helm 图表为 LangSmith 应用程序服务提供这些请求和限制。的
 | `ingestQueue` | 1000m / 2Gi | 2000米/4Gi | 3 |
 | `queue` | 1000m / 2Gi | 2000米/4Gi | 1 |
 | `playground` | 500m / 1Gi | 1000m / 8Gi | 1 |
-| `aceBackend` | 1000m / 2000Mi | 2000米/4000米| 1 |
+| `aceBackend` | 1000m / 2000Mi | 2000米/4000米 | 1 |
 | `hostBackend` | 200m / 1000Mi | 1000m / 2Gi | 1 |
 | `listener` | 1000m / 2Gi | 2000米/4Gi | 1 |
 | `operator` | 1000m / 2Gi | 2000米/4Gi | 1 |
@@ -100,7 +100,7 @@ HPA 密钥为 `minReplicas` 和 `maxReplicas`； KEDA 等效项是 `minReplicaCo
 > 发货的最大值是通用起点，而不是与负载模式匹配的值
 > [summary table](#summary)。 [High reads, high writes](#high-reads-high-writes) 呼吁
 > 50 个 `backend` 副本、24 个 `ingestQueue` 和 20 个 `platformBackend`，相对于发货的最大值
-> 6、10 和 10。针对该负载调整部署大小，然后切换到自动缩放，运行速度为
+> 6、10 和 10。针对该负载确定部署大小，然后切换到自动缩放，运行速度为
 > 您配置的容量的一部分。将 `maxReplicas` 设置为等于或高于负载模式的副本计数，并将 `minReplicas` 设置为
 您想要保持的稳态计数。的
 [example configurations](#example-langsmith-configurations-for-scale) 给两者一个固定的
@@ -176,16 +176,16 @@ done
 
 * 前端用户查看代理环境或个人痕迹
 * 用于查询跟踪信息的脚本
-* 点击 `/runs/query` 或 `/runs/<run-id>` api 端点
+* 调用运行查询或检索API。在 SmithDB 支持的部署中，使用 [Query runs](/langsmith/smith-api/runs/query-runs) 或 [Get a single run](/langsmith/smith-api/runs/get-a-single-run)。以下尺寸示例参考旧版 `/runs/query` 和 `/runs/<run-id>` 路线。
 
-在查询跟踪中发挥重要作用的服务：
+在查询跟踪中发挥重要作用的服务：* 后端服务：接收请求并向ClickHouse提交查询，然后响应请求
+* ClickHouse：痕迹的持久存储。这是请求跟踪信息时查询的主数据库。
 
-* 后端服务：接收请求并向ClickHouse提交查询，然后响应请求
-* ClickHouse：痕迹的持久存储。这是请求跟踪信息时查询的主数据库。当扩展读取路径（跟踪查询）时，监视上面列出的两个服务/资源会很有帮助。以下是一些有助于提高跟踪查询性能的典型更改：
+当扩展读取路径（跟踪查询）时，监视上面列出的两个服务/资源会很有帮助。以下是一些有助于提高跟踪查询性能的典型更改：
 
 * 增加后端服务pod的数量。如果后端服务 Pod 达到 1 核 CPU 使用率，这将是最有影响的。
 * 给ClickHouse更多的资源（CPU或内存）。 ClickHouse 可能会占用大量资源，但它应该会带来更好的性能。
-* 移动到[replicated ClickHouse cluster](/langsmith/self-host-external-clickhouse#ha-replicated-clickhouse-cluster)。添加 ClickHouse 副本有助于提高读取性能，但我们建议将副本数量保持在 5 个以下（从 3 个开始）。
+* 移至[replicated ClickHouse cluster](/langsmith/self-host-external-clickhouse#ha-replicated-clickhouse-cluster)。添加 ClickHouse 副本有助于提高读取性能，但我们建议将副本数量保持在 5 个以下（从 3 个开始）。
 
 有关如何将其转换为舵图值的更精确指导，请参阅以下示例[section](#example-langsmith-configurations-for-scale)。如果您不确定为什么您的 LangSmith 实例无法处理特定负载模式，请联系 LangChain 团队。
 
@@ -193,9 +193,9 @@ done
 
 > [!注意]
 >
-> 适用于 LangSmith v0.13.0 及更高版本。
+> 适用于 LangSmith v0.13.0 及更高版本。我们强烈建议您在集群上安装 KEDA。 KEDA 使 `queue` 和 `ingest-queue` 服务能够根据队列积压大小以及 CPU 和内存自动扩展。这可以提高资源利用率并更好地处理流量峰值。
 
-我们强烈建议您在集群上安装 KEDA。 KEDA 使 `queue` 和 `ingest-queue` 服务能够根据队列积压大小以及 CPU 和内存自动扩展。这可以提高资源利用率并更好地处理流量峰值。### 安装科达
+### 安装科达
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 helm repo add kedacore https://kedacore.github.io/charts
@@ -218,7 +218,7 @@ ingestQueue:
       enabled: true
 ```
 
-启用 KEDA 后，队列服务将在积压增加时自动扩展，并在处理积压时自动缩小。这对于在不过度配置资源的情况下处理可变跟踪摄取负载特别有用。
+启用 KEDA 后，队列服务将在积压增加时自动扩展，并在处理积压时自动缩小。这对于处理可变跟踪摄取负载而无需过度配置资源特别有用。
 
 > [!注意]
 >
@@ -228,20 +228,20 @@ ingestQueue:
 
 下面我们提供一些基于预期读写负载的 LangSmith 配置示例。
 
-对于读取负载（跟踪查询）：
-
-* 低意味着大约 5 个用户同时查看跟踪（每秒大约 10 个请求）
+对于读取负载（跟踪查询）：* 低意味着大约 5 个用户同时查看跟踪（每秒大约 10 个请求）
 * 中意味着大约 20 个用户同时查看跟踪（每秒大约 40 个请求）
 * 高意味着大约 50 个用户同时查看跟踪（每秒大约 100 个请求）
 
-对于写入负载（跟踪摄取）：* 低意味着每秒最多提交 10 次运行
+对于写入负载（跟踪摄取）：
+
+* 低意味着每秒最多提交 10 次运行
 * 中意味着每秒最多提交 100 次运行
 * 高意味着每秒最多提交 1,000 次运行
 * 非常高意味着每秒提交最多 10,000 次运行
 
 > [!注意]
 >
-> 确切的最佳配置取决于您的使用情况和跟踪负载。使用以下示例并结合上述信息和您的具体用法来更新您认为合适的 LangSmith 配置。如果您有任何疑问，请联系LangChain团队。
+> 确切的最佳配置取决于您的使用情况和跟踪负载。使用以下示例并结合上述信息和您的具体用途来更新您认为合适的 LangSmith 配置。如果您有任何疑问，请联系LangChain团队。
 
 ### 低读取，低写入 
 
@@ -327,9 +327,9 @@ commonEnv:
     value: "0"
 ```
 
-### 高读取，低写入 
+### 高读取，低写入您的跟踪摄取规模相对较低，但许多前端用户查询跟踪和/或拥有频繁命中 `/runs/query` 或 `/runs/<run-id>` 端点的脚本。
 
-您的跟踪摄取规模相对较低，但许多前端用户查询跟踪和/或拥有频繁命中 `/runs/query` 或 `/runs/<run-id>` 端点的脚本。**为此，我们强烈建议设置复制 ClickHouse 集群，以低延迟实现高读取规模。** 有关如何设置复制 ClickHouse 集群的更多指导，请参阅我们的 [external ClickHouse doc](/langsmith/self-host-external-clickhouse#ha-replicated-clickhouse-cluster)。对于此负载模式，我们建议使用 3 节点复制设置，其中集群中的每个副本应具有 8 个以上核心和 16 GB 以上内存的资源请求，以及 12 个核心和 32 GB 内存的资源限制。
+**为此，我们强烈建议设置复制 ClickHouse 集群，以低延迟实现高读取规模。** 有关如何设置复制 ClickHouse 集群的更多指导，请参阅我们的 [external ClickHouse doc](/langsmith/self-host-external-clickhouse#ha-replicated-clickhouse-cluster)。对于此负载模式，我们建议使用 3 节点复制设置，其中集群中的每个副本应具有 8 个以上核心和 16 GB 以上内存的资源请求，以及 12 个核心和 32 GB 内存的资源限制。
 
 为此，我们推荐这样的配置：
 
@@ -378,7 +378,7 @@ clickhouse:
 
 ### 中等读取，中等写入 
 
-这是一个很好的全方位配置，应该能够处理 LangSmith 的大多数使用模式。在内部测试中，此配置允许我们扩展到每秒摄取 100 次运行和每秒 40 次读取请求。
+这是一个很好的全面配置，应该能够处理 LangSmith 的大多数使用模式。在内部测试中，此配置允许我们扩展到每秒摄取 100 次运行和每秒 40 次读取请求。
 
 为此，我们推荐这样的配置：
 
@@ -448,9 +448,9 @@ commonEnv:
 >
 > 如果您仍然发现上述配置读取速度慢，我们建议您改用[replicated Clickhouse cluster setup](/langsmith/self-host-external-clickhouse#ha-replicated-clickhouse-cluster)
 
-### 高读取，高写入 
+### 高读取，高写入您的跟踪摄取率非常高（接近每秒提交 1,000 次运行），并且还有许多用户在前端查询跟踪（超过 50 个用户）和/或脚本持续向 `/runs/query` 或 `/runs/<run-id>` 端点发出请求。
 
-您的跟踪摄取率非常高（接近每秒提交 1,000 次运行），并且还有许多用户在前端查询跟踪（超过 50 个用户）和/或脚本持续向 `/runs/query` 或 `/runs/<run-id>` 端点发出请求。**为此，我们强烈建议设置复制 ClickHouse 集群，以防止高写入规模下读取性能下降。** 有关如何设置复制 ClickHouse 集群的更多指导，请参阅我们的 [external ClickHouse doc](/langsmith/self-host-external-clickhouse#ha-replicated-clickhouse-cluster)。对于此负载模式，我们建议使用 3 节点复制设置，其中集群中的每个副本应具有 14 个以上核心和 24 GB 以上内存的资源请求，以及 20 个核心和 48 GB 内存的资源限制。我们还建议 ClickHouse 的每个节点/实例为您启用的每天 TTL 提供 600 Gi 的卷存储（根据下面的配置）。
+**为此，我们强烈建议设置复制 ClickHouse 集群，以防止高写入规模下读取性能下降。** 有关如何设置复制 ClickHouse 集群的更多指导，请参阅我们的 [external ClickHouse doc](/langsmith/self-host-external-clickhouse#ha-replicated-clickhouse-cluster)。对于此负载模式，我们建议使用 3 节点复制设置，其中集群中的每个副本应具有 14 个以上核心和 24 GB 以上内存的资源请求，以及 20 个核心和 48 GB 内存的资源限制。我们还建议 ClickHouse 的每个节点/实例为您启用的每天 TTL 提供 600 Gi 的卷存储（根据下面的配置）。
 
 总的来说，我们推荐这样的配置：
 
@@ -532,9 +532,9 @@ commonEnv:
 
 > [!注意]
 >
-> 此配置需要 Helm Chart 0.18.0 或更高版本，并使用 SmithDB 作为唯一的跟踪存储。
+> 此配置需要 Helm Chart 0.18.0 或更高版本，并使用 SmithDB 作为唯一的跟踪存储。您每秒摄取多达 10,000 次运行，并且有许多用户在前端查询跟踪（大约 50 个用户），或者定期调用 `/runs/query` 或 `/runs/<run-id>` 端点的脚本。
 
-您每秒摄取多达 10,000 次运行，并且有许多用户在前端查询跟踪（大约 50 个用户），或者定期调用 `/runs/query` 或 `/runs/<run-id>` 端点的脚本。此配置使用 [SmithDB](/langsmith/self-host-smithdb) 作为唯一的跟踪存储。对于新安装，请设置 [without ClickHouse](/langsmith/self-host-smithdb-install#install-without-clickhouse) (`clickhouse.enabled: false`)。在现有安装中，请勿禁用 ClickHouse：这会丢失数据。使用 [Install LangSmith with SmithDB](/langsmith/self-host-smithdb-install) 迁移到 SmithDB，它与 ClickHouse 一起运行 SmithDB，然后将查询切换到它，如果需要，还可以使用 [migrate ClickHouse history](/langsmith/self-host-smithdb-migrate)。之后退役 ClickHouse 是一个单独的过程；首先通过[Support Portal](https://support.langchain.com/)联系LangChain。使用 [Configure SmithDB for scale](/langsmith/self-host-smithdb-scale#baseline-tiers) 中的大型层调整 SmithDB 的大小。将 Redis 作为具有 4 个分片的外部 [Redis cluster](/langsmith/self-host-external-redis#redis-cluster) 运行，并将 [partition the ingestion queue](#partition-the-ingestion-queue) 运行到 4 个分区中。
+此配置使用 [SmithDB](/langsmith/self-host-smithdb) 作为唯一的跟踪存储。对于新安装，请设置 [without ClickHouse](/langsmith/self-host-smithdb-install#install-without-clickhouse) (`clickhouse.enabled: false`)。在现有安装中，请勿禁用 ClickHouse：这会丢失数据。使用 [Install LangSmith with SmithDB](/langsmith/self-host-smithdb-install) 迁移到 SmithDB，它与 ClickHouse 一起运行 SmithDB，然后将查询切换到它，如果需要，还可以使用 [migrate ClickHouse history](/langsmith/self-host-smithdb-migrate)。之后退役 ClickHouse 是一个单独的过程；首先通过[Support Portal](https://support.langchain.com/)联系LangChain。使用 [Configure SmithDB for scale](/langsmith/self-host-smithdb-scale#baseline-tiers) 中的大型层调整 SmithDB 的大小。将 Redis 作为具有 4 个分片的外部 [Redis cluster](/langsmith/self-host-external-redis#redis-cluster) 运行，并将 [partition the ingestion queue](#partition-the-ingestion-queue) 运行到 4 个分区中。
 
 将以下副本计数视为最小值。该示例将 `redisRunsExpirySeconds` 设置为 `7200`（2 小时；图表默认值为 6 小时）。较短的值会降低 Redis 所需的内存，但也会限制单次运行的持续时间。监控[queue latency](/langsmith/self-host-smithdb-metrics#langsmith_asynq_queue_latency_seconds)并在其达到该值之前发出警报。
 

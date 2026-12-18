@@ -6,6 +6,12 @@ Migrate the LangSmith SDK trace methods to their SmithDB-backed equivalents.
 
 These methods query traces and list the runs inside a trace. For deprecation dates, minimum SDK versions, and the agent prompt that applies to every method, see [Migrate to SmithDB-backed APIs](/langsmith/smithdb-sdk-migration).
 
+The **After** examples use v2 filter syntax.
+
+> [!NOTE]
+>
+> **Self-hosted LangSmith using ClickHouse.** For supported filters on this backend, see the [legacy syntax reference](/langsmith/trace-query-syntax#filter-query-language).
+
 ## Traces: query
 
 Returns a list of traces (root runs) for a single tracing project. Each item carries the trace's root run plus optional trace-wide aggregates (`total_tokens`, `total_cost`, `first_token_time`) under `trace_aggregates`, so clients never have to merge by `trace_id`.
@@ -67,7 +73,7 @@ Supports filters (`trace_filter`, `tree_filter`) and field projection (`selects`
 > * `session` (a list of project UUIDs) becomes `project_id`, a single UUID; `traces.query` scopes to exactly one project per call.
 > * `is_root` is removed: `traces.query` is always scoped to root runs implicitly.
 > * The generic `filter` (evaluated against any run) has no direct equivalent; use `trace_filter` or `tree_filter` instead.
-> * `trace_filter` and `tree_filter` carry over unchanged; both already existed on `list_runs`.
+> * `trace_filter` and `tree_filter` carry over from `list_runs` and support v2 filter syntax on SmithDB-backed deployments.
 > * `trace_ids` is new: a fast-path restriction to a known set of trace UUIDs, more efficient at scale than an equivalent `trace_filter`.
 > * `start_time` (no default) becomes `min_start_time`, which defaults to 24 hours ago when omitted.
 > * `max_start_time` is new, defaulting to the request time; `list_runs`'s `end_time` filtered by a run's own end timestamp, not a scan-window bound.
@@ -764,7 +770,7 @@ Filter traces by status (for example, errored) with `trace_filter`, or skip filt
 > >         project_id=str(project.id),
 > >         min_start_time=datetime.now(timezone.utc) - timedelta(days=30),
 > >         max_start_time=datetime.now(timezone.utc),
-> >         trace_filter='eq(status, "error")',
+> >         trace_filter='status:error',
 > >     ):
 > >         print(trace.root_run.trace_id)
 > >         count += 1
@@ -821,7 +827,7 @@ Filter traces by status (for example, errored) with `trace_filter`, or skip filt
 > >   project_id: project.id,
 > >   min_start_time: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
 > >   max_start_time: new Date().toISOString(),
-> >   trace_filter: 'eq(status, "error")',
+> >   trace_filter: 'status:error',
 > > })) {
 > >   console.log(trace.root_run?.trace_id);
 > >   count += 1;
@@ -896,7 +902,7 @@ Filter traces by status (for example, errored) with `trace_filter`, or skip filt
 > >         .projectId(project.id())
 > >         .minStartTime(minStart)
 > >         .maxStartTime(maxStart)
-> >         .traceFilter("eq(status, \"error\")")
+> >         .traceFilter("status:error")
 > >         .build()
 > > ).items().take(5)
 > > for (trace in errorTraces) {
@@ -996,7 +1002,7 @@ Filter traces by status (for example, errored) with `trace_filter`, or skip filt
 > > 		ProjectID:    langsmith.F(projectID),
 > > 		MinStartTime: langsmith.F(minStart),
 > > 		MaxStartTime: langsmith.F(maxStart),
-> > 		TraceFilter:  langsmith.F(`eq(status, "error")`),
+> > 		TraceFilter:  langsmith.F(`status:error`),
 > > 	})
 > > 	count := 0
 > > 	for iter.Next() {
@@ -1064,7 +1070,7 @@ Filter traces by status (for example, errored) with `trace_filter`, or skip filt
 > >     "min_start_time": $min,
 > >     "max_start_time": $max,
 > >     "page_size": 5,
-> >     "trace_filter": "eq(status, \"error\")"
+> >     "trace_filter": "status:error"
 > >   }')" | jq '.items | map(.root_run.trace_id)'
 > >
 > > # trace_ids is a fast-path when you already know which traces you want.
@@ -1136,7 +1142,7 @@ Returns runs for a trace ID within min/max start time. Optional `filter`; repeat
 >
 > * `trace_id`/`trace` moves from a query param to a path param.
 > * `project_id` is new and **required** (the SmithDB partition key); `list_runs(trace_id=...)` did not need it.
-> * `filter` is unchanged.
+> * `filter` supports v2 syntax on SmithDB-backed deployments.
 > * `min_start_time`/`max_start_time` are new. Unlike `traces.query`, neither has a default: omit both and runs are not filtered by time at all. They are individually optional but must be passed together if either is set.
 > * `select` is renamed `selects`, using the same 44-value enum as `traces.query`.
 
@@ -1144,7 +1150,7 @@ Returns runs for a trace ID within min/max start time. Optional `filter`; repeat
 >
 > * `traceId`/`trace` moves from a query param to a path param.
 > * `project_id` is new and **required** (the SmithDB partition key); `listRuns({ traceId })` did not need it.
-> * `filter` is unchanged.
+> * `filter` supports v2 syntax on SmithDB-backed deployments.
 > * `min_start_time`/`max_start_time` are new. Unlike `traces.query`, neither has a default: omit both and runs are not filtered by time at all. They are individually optional but must be passed together if either is set.
 > * `select` is renamed `selects`, using the same 44-value enum as `traces.query`.
 
@@ -1152,7 +1158,7 @@ Returns runs for a trace ID within min/max start time. Optional `filter`; repeat
 >
 > * `traceId` moves from a query param (`.trace(traceId)`) to a positional path param.
 > * `projectId` is new and **required** (the SmithDB partition key); the generic `runs().query()` did not need it.
-> * `filter` is unchanged.
+> * `filter` supports v2 syntax on SmithDB-backed deployments.
 > * `minStartTime`/`maxStartTime` are new. Unlike `traces().query()`, neither has a default: omit both and runs are not filtered by time at all. They are individually optional but must be passed together if either is set.
 > * `select` is renamed `selects` (44-value enum).
 
@@ -1168,7 +1174,7 @@ Returns runs for a trace ID within min/max start time. Optional `filter`; repeat
 >
 > * `trace` moves from a body field to a path segment, `{trace_id}`.
 > * `project_id` is new and **required** (the SmithDB partition key); `POST /api/v1/runs/query` did not need it.
-> * `filter` is unchanged.
+> * `filter` supports v2 syntax on SmithDB-backed deployments.
 > * `min_start_time`/`max_start_time` are new. Unlike `traces.query`, neither has a default: omit both and runs are not filtered by time at all. They are individually optional but must be passed together if either is set.
 > * `select` is renamed `selects`.
 
@@ -1494,7 +1500,7 @@ Narrow a trace's runs down to a specific run type, for example just the LLM call
 > >     response = await client.traces.list_runs(
 > >         trace_id,
 > >         project_id=str(project.id),
-> >         filter='eq(run_type, "llm")',
+> >         filter='run_type:llm',
 > >         selects=["NAME", "STATUS"],
 > >     )
 > >     llm_runs = response.items
@@ -1533,7 +1539,7 @@ Narrow a trace's runs down to a specific run type, for example just the LLM call
 > > let traceId = "<trace-id>";
 > > const response = await client.traces.listRuns(traceId, {
 > >   project_id: project.id,
-> >   filter: 'eq(run_type, "llm")',
+> >   filter: 'run_type:llm',
 > >   selects: ["NAME", "STATUS"],
 > > });
 > > const llmRuns = response.items ?? [];
@@ -1589,7 +1595,7 @@ Narrow a trace's runs down to a specific run type, for example just the LLM call
 > >     traceId,
 > >     TraceListRunsParams.builder()
 > >         .projectId(project.id())
-> >         .filter("eq(run_type, \"llm\")")
+> >         .filter("run_type:llm")
 > >         .addSelect(TraceListRunsParams.Select.NAME)
 > >         .addSelect(TraceListRunsParams.Select.STATUS)
 > >         .build()
@@ -1662,7 +1668,7 @@ Narrow a trace's runs down to a specific run type, for example just the LLM call
 > >
 > > 	_, err = client.Traces.ListRuns(ctx, traceID, langsmith.TraceListRunsParams{
 > > 		ProjectID: langsmith.F(projectID),
-> > 		Filter:    langsmith.F(`eq(run_type, "llm")`),
+> > 		Filter:    langsmith.F(`run_type:llm`),
 > > 		Selects: langsmith.F([]langsmith.TraceListRunsParamsSelect{
 > > 			langsmith.TraceListRunsParamsSelectName,
 > > 			langsmith.TraceListRunsParamsSelectStatus,
@@ -1700,7 +1706,7 @@ Narrow a trace's runs down to a specific run type, for example just the LLM call
 > > curl -G "https://api.smith.langchain.com/api/v2/traces/$TRACE_ID/runs" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
 > >   --data-urlencode "project_id=$PROJECT_ID" \
-> >   --data-urlencode "filter=eq(run_type, \"llm\")" \
+> >   --data-urlencode "filter=run_type:llm" \
 > >   --data-urlencode "selects=NAME" \
 > >   --data-urlencode "selects=STATUS"
 > > ```

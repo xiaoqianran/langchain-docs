@@ -6,6 +6,12 @@ Migrate the LangSmith SDK thread methods to their SmithDB-backed equivalents.
 
 These methods query threads and list the traces inside a thread. For deprecation dates, minimum SDK versions, and the agent prompt that applies to every method, see [Migrate to SmithDB-backed APIs](/langsmith/smithdb-sdk-migration).
 
+The **After** examples use v2 filter syntax.
+
+> [!NOTE]
+>
+> **Self-hosted LangSmith using ClickHouse.** For supported filters on this backend, see the [legacy syntax reference](/langsmith/trace-query-syntax#filter-query-language).
+
 ## Threads: query
 
 Query threads within a project, with cursor-based pagination. Returns threads matching the given time range and optional filter.
@@ -77,7 +83,7 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | `project_id` XOR `project_name` | `project_id` | the new method takes only the UUID; resolve a name via `aread_project()` first, same pattern as `Runs: query` |
 > | `start_time` (defaults to 1 day ago) | `min_start_time` + `max_start_time` | Optional; default to a 1-day window ending now, same as `start_time` |
 > | `offset` + `limit` | `cursor` + `page_size` | Offset pagination replaced by cursor pagination |
-> | `filter` (evaluated against runs) | `filter` | Same syntax; now evaluated against each thread's root run |
+> | `filter` (evaluated against runs) | `filter` | Supports v2 syntax and is evaluated against each thread's root run |
 
 > [tab] TypeScript
 >
@@ -86,7 +92,7 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | `projectId` XOR `projectName` | `project_id` | the new method takes only the UUID; resolve a name via `readProject()` first |
 > | `startTime` (defaults to 1 day ago) | `min_start_time` + `max_start_time` | Optional; default to a 1-day window ending now, same as `startTime` |
 > | `offset` + `limit` | `cursor` + `page_size` | Offset pagination replaced by cursor pagination |
-> | `filter` | `filter` | Same syntax; now evaluated against each thread's root run |
+> | `filter` | `filter` | Supports v2 syntax and is evaluated against each thread's root run |
 >
 > If you called `listGroupRuns()`, which calls `POST /api/v1/runs/group`, map its parameters like this:
 >
@@ -96,7 +102,7 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | `groupBy: "conversation"` | *(removed)* | The method always groups by thread |
 > | `startTime` + `endTime` | `min_start_time` + `max_start_time` | ISO 8601 strings instead of `Date` objects; optional, default to a 1-day window ending now |
 > | `offset` + `limit` | `cursor` + `page_size` | `listGroupRuns()` paged with offsets for you; `threads.query()` follows the cursor for you |
-> | `filter` (run fields, such as `eq(status, "error")`) | `tree_filter` | Same syntax. Keeps a thread if any run in it matches, like `listGroupRuns()`. `filter` only matches each thread's root run |
+> | `filter` (run fields, such as `eq(status, "error")`) | `tree_filter` | Supports v2 syntax. Keeps a thread if any run in it matches, like `listGroupRuns()`. `filter` only matches each thread's root run |
 > | `filter` (thread fields, such as run count) | `thread_filter` | Evaluated against the thread summary |
 >
 > `tree_filter` and `thread_filter` need LangSmith v0.17 or later on self-hosted; older deployments return 501.
@@ -121,7 +127,7 @@ Query threads within a project, with cursor-based pagination. Returns threads ma
 > | `group_by: "conversation"` | *(removed)* | The endpoint always groups by thread |
 > | `start_time` + `end_time` | `min_start_time` + `max_start_time` | Optional; default to a 1-day window ending now |
 > | `offset` + `limit` | `cursor` + `page_size` | Offset pagination replaced by cursor pagination |
-> | `filter` (run fields, such as `eq(status, "error")`) | `tree_filter` | Same syntax. Keeps a thread if any run in it matches, like v1. `filter` only matches each thread's root run |
+> | `filter` (run fields, such as `eq(status, "error")`) | `tree_filter` | Supports v2 syntax. Keeps a thread if any run in it matches, like v1. `filter` only matches each thread's root run |
 > | `filter` (thread fields, such as run count) | `thread_filter` | Evaluated against the thread summary |
 >
 > `tree_filter` and `thread_filter` need LangSmith v0.17 or later on self-hosted; older deployments return 501.
@@ -529,7 +535,7 @@ Find threads that had a turn end in an error.
 > >         project_id=str(project.id),
 > >         min_start_time=datetime.now(timezone.utc) - timedelta(days=30),
 > >         max_start_time=datetime.now(timezone.utc),
-> >         filter='eq(status, "error")',
+> >         filter='status:error',
 > >     ):
 > >         print(thread.thread_id, thread.last_error)
 > >
@@ -565,7 +571,7 @@ Find threads that had a turn end in an error.
 > >   project_id: project.id,
 > >   min_start_time: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
 > >   max_start_time: new Date().toISOString(),
-> >   filter: 'eq(status, "error")',
+> >   filter: 'status:error',
 > > })) {
 > >   console.log(thread.thread_id, thread.last_error);
 > > }
@@ -622,7 +628,7 @@ Find threads that had a turn end in an error.
 > >         .projectId(project.id())
 > >         .minStartTime(OffsetDateTime.now().minusMonths(1))
 > >         .maxStartTime(OffsetDateTime.now())
-> >         .filter("eq(status, \"error\")")
+> >         .filter("status:error")
 > >         .build()
 > > ).items()
 > > for (thread in threads) {
@@ -715,7 +721,7 @@ Find threads that had a turn end in an error.
 > > 		ProjectID:    langsmith.F(projectID),
 > > 		MinStartTime: langsmith.F(minStart),
 > > 		MaxStartTime: langsmith.F(maxStart),
-> > 		Filter:       langsmith.F(`eq(status, "error")`),
+> > 		Filter:       langsmith.F(`status:error`),
 > > 	})
 > > 	for iter.Next() {
 > > 		thread := iter.Current()
@@ -757,7 +763,7 @@ Find threads that had a turn end in an error.
 > >     "project_id": $pid,
 > >     "min_start_time": $min,
 > >     "max_start_time": $max,
-> >     "filter": "eq(status, \"error\")"
+> >     "filter": "status:error"
 > >   }')"
 > > ```
 
@@ -796,7 +802,7 @@ Find threads with an error in any of their runs, the way `listGroupRuns()` and `
 > >   project_id: project.id,
 > >   min_start_time: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
 > >   max_start_time: new Date().toISOString(),
-> >   tree_filter: 'eq(status, "error")',
+> >   tree_filter: 'status:error',
 > > })) {
 > >   console.log(thread.thread_id, thread.count);
 > > }
@@ -841,7 +847,7 @@ Find threads with an error in any of their runs, the way `listGroupRuns()` and `
 > >     "project_id": $pid,
 > >     "min_start_time": $min,
 > >     "max_start_time": $max,
-> >     "tree_filter": "eq(status, \"error\")",
+> >     "tree_filter": "status:error",
 > >     "page_size": 100
 > >   }')"
 > > ```

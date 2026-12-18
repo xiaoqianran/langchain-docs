@@ -10,7 +10,7 @@
 
 > [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估将继续，无需新的保留升级，无论保存的环境默认值如何。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
 
 ## 查看在线评估器
 
@@ -27,7 +27,7 @@
 ### 2. 配置复合求值器
 
 1. 指定您的评估员。
-2. 选择聚合方法：**平均** 或 **求和**。
+2. 选择一种聚合方法，**平均** 或 **求和**。
    * **平均**： Σ(体重\*分数) / Σ(体重)。
    * **总和**：Σ(体重\*分数)。
 3. 添加您想要包含在综合乐谱中的反馈键。

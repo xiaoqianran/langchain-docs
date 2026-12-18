@@ -18,7 +18,7 @@
 >
 > 轨迹模型评估器位于 **[beta](/langsmith/release-stages)**。 raven-1 在 UTC 时间 2027 年 1 月 1 日 00:00 之前免费。有关LangSmith基本费率，请参阅[LangSmith pricing](https://www.langchain.com/pricing)。> [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
 
 ## 轨迹模型
 

@@ -181,20 +181,24 @@ Replace `QA_START_COMMAND` with your app's start command. The examples expect it
 
 The code starts the app, waits for it to respond, and opens the browser. The agent then interacts with the UI through `execute`. Download screenshots before cleanup: deleting the sandbox deletes its files.
 
-Install the host-side packages. The LangSmith version range matches this Deep Agents backend; `ws` supports nonblocking app startup:
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](/langsmith/sandbox-sdk#migrate-from-sandboxclient).
+
+Install the host-side packages. The LangSmith version range provides `client.sandboxes` and satisfies the Deep Agents peer dependency; `ws` supports nonblocking app startup:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npm install deepagents@^1.15.1 langsmith@^0.9.0 @langchain/openai ws
+npm install deepagents@^1.15.1 langsmith@^0.16.0 @langchain/openai ws
 ```
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { writeFile } from "node:fs/promises";
 
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox(process.env.QA_SNAPSHOT_ID!);
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox(process.env.QA_SNAPSHOT_ID!);
 const backend = new LangSmithSandbox({ sandbox });
 
 try {
@@ -238,7 +242,7 @@ try {
 }
 ```
 
-`backend.close()` deletes the wrapped JavaScript sandbox, so no additional `client.deleteSandbox()` call is needed.
+`backend.close()` deletes the wrapped JavaScript sandbox, so no additional `sandboxes.deleteSandbox()` call is needed.
 
 The examples disable Chrome's internal sandbox with `--no-sandbox` for root-run sandbox images. The disposable LangSmith sandbox supplies the outer isolation boundary. For images that support Chrome's internal sandbox, omit that flag.
 

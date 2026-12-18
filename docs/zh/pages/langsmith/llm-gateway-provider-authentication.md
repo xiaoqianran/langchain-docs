@@ -2,13 +2,13 @@
 
 <!-- langchain-docs: Provider authentication | https://docs.langchain.com/langsmith/llm-gateway-provider-authentication -->
 
-# Provider authentication
+# 提供者身份验证
 
 选择 LLM 网关如何对每个模型提供程序进行身份验证、添加提供程序密钥作为工作区机密以及修复提供程序凭据错误。
 
 > [!注意]
 >
-> The LLM Gateway is in [beta](/langsmith/release-stages).
+> LLM Gateway 位于[beta](/langsmith/release-stages)。
 
 提供者身份验证是[LLM Gateway](/langsmith/llm-gateway)用来代表您调用模型提供者的凭证。由于 LangSmith 持有该凭证，因此开发人员和代理永远不需要提供者密钥的副本。
 
@@ -17,11 +17,11 @@
 * 调用者 [authenticates to the gateway](/langsmith/llm-gateway-authentication) 具有 LangSmith API 密钥。
 * 然后，网关使用本页讨论的凭证源之一向提供商进行身份验证。
 
-## Choose a credential source
+## 选择凭证来源
 
-每个请求都使用这些凭证源之一。 Each source has a different billing owner:|来源 |谁持有该凭证|谁来计费 |设置|
+每个请求都使用这些凭证源之一。每个来源都有不同的计费所有者：|来源 |谁持有该凭证|谁来计费 |设置|
 | - | - | - | - |
-|您的提供商密钥 | LangSmith，作为工作空间秘密 |提供商，在您的帐户上 | [Add a provider key](#add-a-provider-key) |
+|您的提供商密钥 | LangSmith，作为工作空间的秘密 |提供商，在您的帐户上 | [Add a provider key](#add-a-provider-key) |
 | [Model configuration](/langsmith/llm-gateway-model-configurations) (`custom/<name>`) | LangSmith，作为配置名称的秘密 |提供商，在您的帐户上 |创建配置 |
 | [Gateway Credits](/langsmith/llm-gateway-credits) | LangChain | LangSmith，在您的 LangSmith 帐户上 |没有提供者凭证 |
 | [Claude subscription](/langsmith/llm-gateway-coding-agents#use-claude-subscription-oauth) |用户的 Claude 代码登录信息，随每个请求一起发送 | Anthropic，关于用户的订阅 |仅克劳德代码 |
@@ -31,9 +31,9 @@
 * **型号 ID**：`<provider>/<model>` ID，例如 `anthropic/claude-opus-5`，使用该提供商的提供商密钥。 `custom/<name>` ID 使用配置的秘密。 [Gateway Credits](/langsmith/llm-gateway-credits#available-models) 上列出的托管模型 ID（例如 `moonshotai/kimi-k3`）使用网关积分。
 * **Claude 订阅**：当请求携带Anthropic OAuth 令牌时，网关会将其转发到Anthropic，并且不会加载工作区的`ANTHROPIC_API_KEY`。
 
-## 添加提供商密钥网关从调用者的 API 密钥所属的工作区的机密中读取提供程序密钥。每个调用提供程序的工作区都需要该提供程序密钥的自己的副本。对于 `<provider>/<model>` 呼叫，网关不会回退到组织机密。组织机密仅适用于[organization-scoped model configurations](/langsmith/llm-gateway-model-configurations)。
+## 添加提供商密钥网关从调用者的 API 密钥所属的工作区的机密中读取提供程序密钥。每个调用提供程序的工作区都需要该提供程序密钥的自己的副本。对于 `<provider>/<model>` 呼叫，网关不会回退到组织机密。组织秘密仅适用于[organization-scoped model configurations](/langsmith/llm-gateway-model-configurations)。
 
-添加提供程序密钥需要该工作区中的 [permission to manage secrets](/langsmith/workspace-secrets#required-permission)。 [Add a workspace secret](/langsmith/workspace-secrets#add-a-secret) 并在 **Provider** 下选择提供商，填写下表中的秘密名称。
+添加提供程序密钥需要该工作区中的[permission to manage secrets](/langsmith/workspace-secrets#required-permission)。 [Add a workspace secret](/langsmith/workspace-secrets#add-a-secret) 并在**Provider**下选择提供商，填写秘密名称。
 
 网关读取这些秘密名称：
 
@@ -43,9 +43,12 @@
 | AWS 基岩 | `AWS_IAM_ROLE_ARN`、访问键或`AWS_BEARER_TOKEN_BEDROCK`。参见[Configure Amazon Bedrock](#configure-amazon-bedrock)。 |
 | Azure 铸造厂 | `AZURE_FOUNDRY_API_KEY` 和 `AZURE_FOUNDRY_RESOURCE_NAME`。对于 Entra ID，请参阅[Configure Azure Foundry](#configure-azure-foundry)。 |
 |巴斯坦| `BASETEN_API_KEY` |
+|深度搜索 | `DEEPSEEK_API_KEY` |
 |烟花| `FIREWORKS_API_KEY` |
 | Gemini企业代理平台 | `GOOGLE_VERTEX_AI_WEB_CREDENTIALS`。参见[Configure Gemini Enterprise Agent Platform](#configure-gemini-enterprise-agent-platform)。 |
 |谷歌双子座 | `GOOGLE_API_KEY` |
+|格罗克 | `GROQ_API_KEY` |
+|米斯特拉尔| `MISTRAL_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
 |缩小| `SCALEDOWN_API_KEY` |
 |类型安全 | `TYPESAFE_API_KEY` |
@@ -63,7 +66,7 @@
 
 在自托管 LangSmith 上，当工作区没有 Bedrock 密钥时，网关还可以使用其自己 pod 的 AWS 凭证，例如 `agent-gateway` 服务账户的 IAM 角色。在 Helm 值的 `agentGateway.serviceAccount.annotations` 中设置角色注释。
 
-如果工作区具有多个方法的机密，则网关将按以下顺序使用它找到的第一个：不记名令牌、IAM 角色、AWS 凭证，然后在自托管上使用 Pod 的凭证。
+如果工作区具有多个方法的机密，网关将按以下顺序使用它找到的第一个：不记名令牌、IAM 角色、AWS 凭证，然后在自托管上使用 Pod 的凭证。
 
 每个方法还读取可选的 `AWS_BEDROCK_REGION`，默认为 `us-east-1`。将其设置为纯区域名称，而不是 URL。当未设置且模型 ID 为 [cross-Region inference profile](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)（例如以 `eu.` 开头）时，网关将使用该配置文件地理位置中的区域。### 使用 IAM 角色
 
@@ -99,7 +102,7 @@
 
 3. 在 **提供商** 下，选择 **Amazon Bedrock**，然后选择 **IAM 角色** 方法。输入角色 ARN 和 AWS 区域（可选）。4. 复制表单显示的示例信任策略，并将其添加到 AWS 中的角色。在 LangSmith 云上，策略允许 LangSmith 的 AWS 账户承担该角色。在 BYOC AWS 数据平面上，它让您的数据平面角色代入该角色。在这两种情况下，策略都需要您的工作区 ID 作为外部 ID。
 
-5. 单击**保存**。
+5. 单击“**保存**”。
 
 网关将每个会话限制为基岩操作，即使角色允许更多操作。会话持续一小时，网关会自动续订。在 AWS CloudTrail 中，会话名称为 `langsmith-gw-`，后跟工作区 ID。
 
@@ -127,7 +130,7 @@
 
 3. [Add a client secret](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials) 到应用程序注册。记录秘密的值，而不是其 ID。
 
-4. 在 Foundry 资源上，而不是其中的项目，[assign the app's service principal](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry) `Foundry User` 角色（以前为 `Azure AI User`）。通用 `Owner`、`Contributor` 和 `Reader` 角色不具有 [grant permission to call models](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry#permissions-for-each-built-in-role)。
+4. 在 Foundry 资源上，而不是其中的项目，[assign the app's service principal](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry) `Foundry User` 角色（以前的 `Azure AI User`）。通用 `Owner`、`Contributor` 和 `Reader` 角色不具有 [grant permission to call models](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry#permissions-for-each-built-in-role)。
 
 5. 在 LangSmith 中，打开路由 Azure 请求的工作区的 [secrets page](/langsmith/workspace-secrets#open-the-secrets-page)，并将以下各项添加为自定义密钥：|秘密名字|价值|
    | - | - |
@@ -142,7 +145,7 @@
 
 所有三个 Entra ID 密码都是必需的。网关自动获取并刷新 Azure 访问令牌。用户继续使用其 LangSmith API 密钥（而不是 Azure 凭据）对网关进行身份验证。
 
-此方法使用客户端机密。它不使用托管身份或工作负载身份联合。客户端密钥会过期，因此当您在 Entra ID 中轮换密钥时请更新 `AZURE_CLIENT_SECRET`。
+此方法使用客户端机密。它不使用托管身份或工作负载身份联合。客户端机密会过期，因此当您在 Entra ID 中轮换机密时请更新 `AZURE_CLIENT_SECRET`。
 
 ### 验证设置
 
@@ -158,7 +161,7 @@ curl https://gateway.smith.langchain.com/azure/v1/chat/completions \
   }'
 ```
 
-`chat.completion` 响应确认设置。对于其他云区域，请将主机名替换为您的 [regional gateway](/langsmith/llm-gateway-how-it-works#use-a-regional-gateway)。如果 Azure 返回 `PermissionDenied`，请确认 `Foundry User` 角色是在 Foundry 资源上分配的，而不是在项目上分配的。新的角色分配需要[up to 10 minutes](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting#symptom---role-assignment-changes-are-not-being-detected)才能生效。
+`chat.completion` 响应确认设置。对于其他云区域，请将主机名替换为您的 [regional gateway](/langsmith/llm-gateway-how-it-works#use-a-regional-gateway)。如果 Azure 返回 `PermissionDenied`，请确认 `Foundry User` 角色是在 Foundry 资源上分配的，而不是在项目上分配的。新的角色分配可能需要[up to 10 minutes](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting#symptom---role-assignment-changes-are-not-being-detected)才能生效。
 
 ## 配置Gemini企业代理平台
 
@@ -173,15 +176,15 @@ Gemini Enterprise Agent Platform 在提供商表单中列为 **Google Vertex AI*
 该表单将密钥保存为 `GOOGLE_VERTEX_AI_WEB_CREDENTIALS`，与 [Playground](/langsmith/managing-model-configurations) 使用相同的秘密。网关还读取`VERTEX_SERVICE_ACCOUNT_JSON`，并在两者都设置时首先使用它。
 
 网关读取两个可选的自定义机密：* **`VERTEX_PROJECT`**：要调用的 Google Cloud 项目。默认为密钥中的`project_id`。
-* **`VERTEX_LOCATION`**：`global` 或 Google Cloud 区域，例如 `us-central1`。默认为`global`。
+* **`VERTEX_LOCATION`**：`global` 或 Google Cloud 区域，例如 `us-central1`。默认为 `global`。
 
 在自托管 LangSmith 上，[GKE workload identity](/langsmith/self-host-gke-vertex-ai-workload-identity) 不覆盖网关。网关仍然需要服务帐户密钥。
 
 ## 修复提供商凭证错误
 
-网关将提供者错误传递给调用者，因此大多数凭据问题显示为提供者自己的状态代码和错误正文。 [⟦T78⟧](/langsmith/llm-gateway-api-formats#read-response-metadata) 响应标头区分了两者：对于提供者错误，它包括 `"outcome":"upstream_error"` 和 `"upstream_error_source":"provider_response"`，提供者的状态为 `upstream_status_code`。
+网关将提供者错误传递给调用者，因此大多数凭据问题显示为提供者自己的状态代码和错误正文。 [⟦T81⟧](/langsmith/llm-gateway-api-formats#read-response-metadata) 响应标头区分了两者：对于提供者错误，它包括 `"outcome":"upstream_error"` 和 `"upstream_error_source":"provider_response"`，提供者的状态为 `upstream_status_code`。
 
-要查看调用者的工作区可以访问哪些提供者，请调用 [⟦T82⟧](/langsmith/llm-gateway-api-formats#list-models)。它仅列出在该工作区中拥有密钥的提供者的 `<provider>/<model>` ID。|现状和回应|原因 |修复|
+要查看调用者的工作区可以访问哪些提供者，请调用 [⟦T85⟧](/langsmith/llm-gateway-api-formats#list-models)。它仅列出在该工作区中拥有密钥的提供者的 `<provider>/<model>` ID。|现状和回应|原因 |修复 |
 | - | - | - |
 | `424` 与 `Required workspace secret "<SECRET_NAME>" is missing.` |调用者的 API 密钥所属的工作区在模型 ID 中没有提供者的密钥。 | [Add the provider key](#add-a-provider-key) 到该工作区，或使用具有 API 密钥的工作区中的 API 密钥。 |
 |来自提供商的 API 密钥错误，例如 OpenAI 的 `Incorrect API key provided: sk-...`，或来自 xAI 的 `400` 和 `Incorrect API key provided.` | LangSmith 中存储的提供商密钥无效或已撤销。 |替换存储的提供商密钥。 |
@@ -189,7 +192,7 @@ Gemini Enterprise Agent Platform 在提供商表单中列为 **Google Vertex AI*
 
 Amazon Bedrock 和 Gemini Enterprise Agent Platform 返回 `400` 命名缺失的凭证，而不是 `424`。参见[Verify the Bedrock setup](#verify-the-bedrock-setup)。
 
-对于来自调用方的 LangSmith API 密钥（例如 `401` 和 `403`）的错误，或来自绕过网关的客户端的 `invalid x-api-key`，请参阅 [Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。
+对于来自调用者的 LangSmith API 密钥的错误，例如 `401` 和 `403`，或来自绕过网关的客户端的 `invalid x-api-key`，请参阅 [Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。
 
 ## 另请参阅
 
@@ -200,4 +203,4 @@ Amazon Bedrock 和 Gemini Enterprise Agent Platform 返回 `400` 命名缺失的
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/llm-gateway-provider-authentication.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/llm-gateway-provider-authentication.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

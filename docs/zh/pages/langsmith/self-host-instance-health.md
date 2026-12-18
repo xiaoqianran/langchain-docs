@@ -2,11 +2,11 @@
 
 <!-- langchain-docs: Built-in observability | https://docs.langchain.com/langsmith/self-host-instance-health -->
 
-# 内置可观测性
+# 内置可观察性
 
 从内置实例设置页面监控自托管 LangSmith 安装，该页面可供实例管理员使用。
 
-内置 **实例** 页面位于 **设置** > **基础设施** > **实例** 下，绘制了自托管 LangSmith 安装的运行状况图表：[SmithDB](/langsmith/self-host-smithdb)、跟踪摄取和读取、ClickHouse、Redis 和 Postgres。使用它可以在没有外部监控堆栈的情况下检查安装，或者下载支持包以支持 LangChain。
+内置 **实例** 页面位于 **设置** > **基础设施** > **实例**，绘制了自托管 LangSmith 安装的运行状况图表：[SmithDB](/langsmith/self-host-smithdb)、跟踪摄取和读取、ClickHouse、Redis 和 Postgres。使用它可以在没有外部监控堆栈的情况下检查安装，或下载支持包以支持 LangChain。
 
 数据保留在您的安装中，不会发送到LangChain。对于长期监控和警报，请使用您自己的堆栈与 [observability dashboards](/langsmith/self-host-observability-dashboards)。
 
@@ -26,11 +26,15 @@
       - admin@example.com
   ```
 
-* 您在所登录的组织中拥有 `organization:installation-operations:manage` 权限。 [Organization Admin](/langsmith/rbac#organization-admin)和[Organization Operator](/langsmith/rbac#organization-operator)包含它，并且[custom role](/langsmith/rbac#custom-roles)可以授予它。
+* 您在所登录的组织中拥有 `organization:installation-operations:manage` 权限。 [Organization Admin](/langsmith/rbac#organization-admin)和[Organization Operator](/langsmith/rbac#organization-operator)包括它，并且[custom role](/langsmith/rbac#custom-roles)可以授予它。
 
 该页面显示整个安装，而不仅仅是您的组织。每个实例管理员都会看到相同的数据。
 
-## 页面显示的内容图表按服务分组。仅当安装运行该服务并且 LangSmith 在选定的时间范围内为其收集数据时，才会出现一个部分。
+## 页面显示的内容使用**服务**来过滤图表并选择时间范围。例如，将过去一小时内的摄取请求率与错误和延迟进行比较。
+
+![Instance page showing SmithDB pod status and ingestion charts for the last hour](https://mintcdn.com/langchain-5e9cc07a/ZY67E9Ub2oaVStSy/images/self-host-instance-ingestion.png?fit=max\&auto=format\&n=ZY67E9Ub2oaVStSy\&q=85\&s=7a5352be7a63069ac325a3ac7ad91629)
+
+图表按服务分组。仅当安装运行该服务并且 LangSmith 在选定的时间范围内为其收集数据时，才会出现一个部分。
 
 |部分|它显示了什么 |
 | - | - |
@@ -39,8 +43,8 @@
 | **查询** |跟踪通过 LangSmith API 读取速率和延迟。还有 SmithDB 查询请求、准入队列和查询内存。 |
 | **压实** |按级别压缩队列长度和寿命、作业失败和延迟、工作人员容量和存储段。 |
 | **协调** | SmithDB 集群管理器的请求、错误、延迟和内存，用于协调其他 SmithDB 服务。 |
-| **迁移** | [ClickHouse to SmithDB migration](/langsmith/self-host-smithdb-migrate) 的进度、吞吐量和故障。在迁移 Pod 运行时显示。 |
-| **点击屋** | LangSmith 仍然读取 ClickHouse 的频率，以及 ClickHouse 是否可以关闭。请参阅[Check ClickHouse reads](#check-clickhouse-reads)。 || **数据存储** | Redis 命令、连接、拒绝的连接、内存、驱逐和 CPU。 Postgres 将大小和连接估计为 `max_connections` 的份额。 |
+| **迁移** | [ClickHouse to SmithDB migration](/langsmith/self-host-smithdb-migrate) 的进度、吞吐量和故障。在迁移 Pod 运行时显示。 || **点击屋** | LangSmith 仍然读取 ClickHouse 的频率，以及是否可以关闭 ClickHouse。参考[Check ClickHouse reads](#check-clickhouse-reads)。 |
+| **数据存储** | Redis 命令、连接、拒绝的连接、内存、驱逐和 CPU。 Postgres 将大小和连接估计为 `max_connections` 的份额。 |
 
 标题还显示每个 SmithDB 组件有多少个 pod 已启动。有关图表背后的 SmithDB 指标，请参阅[Essential SmithDB metrics](/langsmith/self-host-smithdb-metrics)。
 

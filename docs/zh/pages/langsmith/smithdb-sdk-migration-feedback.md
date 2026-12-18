@@ -22,23 +22,23 @@
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.add_runs_to_annotation_queue()` | `client.annotation_queues.items.create()`（异步）|
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.addRunsToAnnotationQueue()` | `client.annotationQueues.items.create()` |
 
 > [选项卡] Java
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.annotationQueues().runs().create()` | `client.annotationQueues().items().create()` |> [选项卡] 前往
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.AnnotationQueues.Runs.New()` | `client.AnnotationQueues.Items.New()` |
 >
@@ -46,7 +46,7 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `POST /api/v1/annotation-queues/{queue_id}/runs` | `POST /api/v1/platform/annotation-queues/{queue_id}/items` |
 
@@ -61,28 +61,28 @@
 | `project_id` |运行的项目 UUID（从 `runs.query` 运行时的`project_id`；`session_id` 也可以作为别名接受）|
 | `start_time` |运行的开始时间 (RFC3339) |
 
-`extend_trace_retention` 不变。它仍然是一个可选的查询参数，默认为`false`。如果省略，添加运行不会改变它们的保留。将其设置为`true`，将添加运行的跟踪从基本保留升级到扩展保留，如[Data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)中所述。线程项目不会升级。如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则添加运行而不升级其跟踪。
+`extend_trace_retention` 不变。它仍然是一个可选的查询参数，默认为`false`。如果省略，添加运行不会改变它们的保留。将其设置为`true`，将添加运行的跟踪从基本保留升级到扩展保留，如[Data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)中所述。线程项目不会升级。如果组织或工作空间[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则添加运行而不升级其跟踪。
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `run_ids=[...]` 或 `runs=[RunKey, ...]` | `items=[{"item_type": "RUN", "run_id", "project_id", "start_time"}, ...]` |
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
-> | `string[]` 或 `RunKey[]`（第二个参数）| `{ items: [{ item_type: "RUN", run_id, project_id, start_time }] }` |
-
-> [选项卡] Java
+> | `string[]` 或 `RunKey[]`（第二个参数）| `{ items: [{ item_type: "RUN", run_id, project_id, start_time }] }` |> [选项卡] Java
 >
 > |之前 (`RunCreateParams`) |之后(`ItemCreateParams`) |
 > | - | - |
 > | `.bodyOfRunsUuidArray(List<String>)` | `.addItem(ItemCreateParams.Item)` 与 `itemType(RUN)`、`runId`、`projectId`、`startTime` |
-> | `.queueId(String)` | `.queueId(String)` |> [选项卡] 前往
+> | `.queueId(String)` | `.queueId(String)` |
+
+> [选项卡] 前往
 >
-> |之前 (`AnnotationQueueRunNewParams`) |之后(`AnnotationQueueItemNewParams`)|
+> |之前 (`AnnotationQueueRunNewParams`) |之后(`AnnotationQueueItemNewParams`) |
 > | - | - |
 > | `Body: AnnotationQueueRunNewParamsBodyRunsUuidArray` | `Items: []AnnotationQueueItemNewParamsItem` 与 `ItemType`、`RunID`、`ProjectID`、`StartTime` |
 
@@ -94,7 +94,7 @@
 
 #### 回应
 
-items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id`、`queue_id`、`item_type`、`run_id`、`project_id`、`start_time`、`added_at`、`last_reviewed_time`）。将项目`id`与其他项目端点（更新、删除、状态）一起使用。旧版 Python 和 TypeScript 方法没有返回任何内容。
+items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id`、`queue_id`、`item_type`、`run_id`、`project_id`、`start_time`、`added_at`、`last_reviewed_time`）。将项目`id`与其他项目端点（更新、删除、状态）一起使用。旧版 Python 和 TypeScript 方法不返回任何内容。
 
 ### 示例
 
@@ -343,15 +343,13 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 > > _, err = client.AnnotationQueues.Items.New(ctx, queueID, langsmith.AnnotationQueueItemNewParams{
 > > 	Items: langsmith.F(items),
 > > })
-> > ```
-
-> [选项卡] 卷曲
+> > ```> [选项卡] 卷曲
 >
 > `POST /runs` 采用运行 ID 字符串数组。 `POST /items` 采用 `items` 对象数组。
 >
 >> [选项卡] 之前
 >>
->> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > QUEUE_ID="<queue-id>"
 > > RUN_ID="<run-id>"
 > >
@@ -363,7 +361,7 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 >
 >> [选项卡] 之后
 >>
->> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > QUEUE_ID="<queue-id>"
 > > RUN_ID="<run-id>"
 > > PROJECT_ID="<project-id>"
@@ -373,13 +371,15 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
 > >   -H "Content-Type: application/json" \
 > >   -d "{\"items\": [{\"item_type\": \"RUN\", \"run_id\": \"$RUN_ID\", \"project_id\": \"$PROJECT_ID\", \"start_time\": \"$START_TIME\"}]}"
-> > ```## 注释队列：读取运行
+> > ```
 
-列出注释队列中的运行并对其进行计数。旧版 `GET /api/v1/annotation-queues/{queue_id}/runs`、`GET /api/v1/annotation-queues/{queue_id}/run/{index}` 和 `GET /api/v1/annotation-queues/{queue_id}/size` 端点已弃用，`total_size` 和 `total_archived` 也是如此。请改用注释队列项目 API：列出或计数处于一个审阅状态的项目，然后使用其项目上的查找键获取每次运行。
+## 注释队列：读取运行
+
+列出注释队列中的运行并对其进行计数。 The legacy `GET /api/v1/annotation-queues/{queue_id}/runs`, `GET /api/v1/annotation-queues/{queue_id}/run/{index}`, and `GET /api/v1/annotation-queues/{queue_id}/size` endpoints are deprecated, as are `total_size` and `total_archived`. Use the annotation queue items API instead: list or count the items in one review status, then fetch each run with the lookup keys on its item.
 
 > [!注意]
 >
-> 在 Python 和 TypeScript 中，项目 API 位于新的客户端资源 (`client.annotation_queues.items` / `client.annotationQueues.items`) 上。 [Exceptions](/langsmith/smithdb-sdk-migration#exceptions) 表适用于它们。在自托管上，列出项目需要 LangSmith v0.16.17 或更高版本。 `retrieve_placement` 需要 v0.16.20 或更高版本。计数端点需要 v0.17.1 或更高版本。 0.16 版本中没有包含它。
+> In Python and TypeScript, the items API is on the new client resources (`client.annotation_queues.items` / `client.annotationQueues.items`). [Exceptions](/langsmith/smithdb-sdk-migration#exceptions) 表适用于它们。 On self-hosted, listing items needs LangSmith v0.16.17 or later. `retrieve_placement` 需要 v0.16.20 或更高版本。计数端点需要 v0.17.1 或更高版本。 0.16 版本中没有包含它。
 
 ### 主要变化
 
@@ -387,23 +387,21 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.list_runs_from_annotation_queue()` | `client.annotation_queues.items.list()`（异步迭代器）|
 > | `client.get_run_from_annotation_queue()` | `client.annotation_queues.items.list()` |
-> |无 | `client.annotation_queues.items.retrieve_count()`（异步）|
+> |无 | `client.annotation_queues.items.retrieve_count()` (async) |
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.listRunsFromAnnotationQueue()` | `client.annotationQueues.items.list()` |
 > | `client.getRunFromAnnotationQueue()` | `client.annotationQueues.items.list()` |
-> | `client.getSizeFromAnnotationQueue()` | `client.annotationQueues.items.retrieveCount()` |
-
-> [选项卡] Java
+> | `client.getSizeFromAnnotationQueue()` | `client.annotationQueues.items.retrieveCount()` |> [选项卡] Java
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.annotationQueues().runs().list()` | `client.annotationQueues().items().list()` |
 > | `client.annotationQueues().retrieveRun()` | `client.annotationQueues().items().list()` |
@@ -411,31 +409,33 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 
 > [选项卡] 前往
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.AnnotationQueues.Runs.List()` | `client.AnnotationQueues.Items.List()` 或 `ListAutoPaging()` |
 > | `client.AnnotationQueues.GetRun()` | `client.AnnotationQueues.Items.List()` |
-> | `client.AnnotationQueues.GetSize()`、`GetTotalSize()`、`GetTotalArchived()` | `client.AnnotationQueues.Items.GetCount()` |> [选项卡] 卷曲
+> | `client.AnnotationQueues.GetSize()`、`GetTotalSize()`、`GetTotalArchived()` | `client.AnnotationQueues.Items.GetCount()` |
+
+> [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `GET /api/v1/annotation-queues/{queue_id}/runs` | `GET /api/v1/platform/annotation-queues/{queue_id}/items` |
 > | `GET /api/v1/annotation-queues/{queue_id}/run/{index}` | `GET /api/v1/platform/annotation-queues/{queue_id}/items` |
 > | `GET /api/v1/annotation-queues/{queue_id}/size`、`/total_size`、`/total_archived` | `GET /api/v1/platform/annotation-queues/{queue_id}/items/count` |
 
-没有按索引查找。要读取某个位置的运行，请使用 `page_size` 和上一页的光标翻阅列表。要查找项目的位置，请使用 `retrieve_placement`。该方法在 TypeScript 和 Java 中为 `retrievePlacement`，在 Go 中为 `GetPlacement`，在 cURL 中为 `GET /api/v1/platform/annotation-queues/{queue_id}/items/{item_id}/placement`。它返回项目的审核状态 (`section`)、从零开始的 `position` 以及从该点开始列出的 `cursor`。游标将运行和线程一起计数并忽略开始时间界限。仅将其传递给不带 `item_type`、`min_start_time` 或 `max_start_time` 的列表请求。
+没有按索引查找。 To read the run at a position, page through the list with `page_size` and the cursor from the previous page.要查找项目的位置，请使用 `retrieve_placement`。 The method is `retrievePlacement` in TypeScript and Java, `GetPlacement` in Go, and `GET /api/v1/platform/annotation-queues/{queue_id}/items/{item_id}/placement` in cURL. It returns the item's review status (`section`), zero-based `position`, and a `cursor` for listing from that point. The cursor counts runs and threads together and ignores start-time bounds. Pass it only to a list request without `item_type`, `min_start_time`, or `max_start_time`.
 
-#### 审核状态
+#### Review status
 
-项目 API 需要 `status`。当您省略旧端点时，它默认为 `needs_my_review`。
-
-|之前 |之后 |包含 |
+项目 API 需要 `status`。 The legacy endpoints defaulted to `needs_my_review` when you omitted it.|之前 |之后|包含 |
 | - | - | - |
 | `needs_my_review`（或省略）| `needs_my_review` |您尚未评论的项目 |
 | `needs_others_review` | `needs_others_review` |您已审阅但仍需要其他审阅者的项目 |
 | `completed` | `archived` |符合队列审核要求的项目 |
 
-列表端点上的旧 `archived=true` 标志也映射到 `archived`。项目 API 不接受 `completed`。`needs_my_review` 和 `needs_others_review` 是相对于调用者的。个人访问令牌返回其所有者的分割。服务密钥返回其服务帐户的拆分，而不是任何人工审阅者。它们一起涵盖了仍在队列中的所有项目。
+列表端点上的旧 `archived=true` 标志也映射到 `archived`。项目 API 不接受 `completed`。
+
+`needs_my_review` 和 `needs_others_review` 是相对于调用者的。个人访问令牌返回其所有者的分割。服务密钥返回其服务帐户的拆分，而不是任何人工审阅者。它们一起涵盖了仍在队列中的所有项目。
 
 对于计数，旧总数映射为：
 
@@ -449,15 +449,15 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 
 items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列出运行，就像旧端点所做的那样。计数端点没有`item_type`过滤器，因此计数包括线程项。
 
-#### 回应
-
-每个项目都保存运行的查找键（`run_id`、`project_id`、`start_time`）和队列元数据（`id`、`added_at`、`last_reviewed_time`、`reserved_by`、`completed_by`），而不是运行本身。要读取运行的名称、输入或输出，请将这些键传递给[run retrieve method](/langsmith/smithdb-sdk-migration-runs#runs-retrieve)。该列表返回一个不透明的 `next_cursor` 用于分页。 SDK 会为您跨页面进行迭代。
+＃＃＃＃ 回复每个项目都保存运行的查找键（`run_id`、`project_id`、`start_time`）和队列元数据（`id`、`added_at`、`last_reviewed_time`、`reserved_by`、`completed_by`），而不是运行本身。要读取运行的名称、输入或输出，请将这些键传递给[run retrieve method](/langsmith/smithdb-sdk-migration-runs#runs-retrieve)。该列表返回一个不透明的 `next_cursor` 用于分页。 SDK 会为您跨页面进行迭代。
 
 计数端点返回`{"count": <n>}`而不是`{"size": <n>}`。
 
 ### 示例
 
-#### 列出并计数等待审核的运行> [选项卡] Python
+#### 列出并计数等待审核的运行
+
+> [选项卡] Python
 >
 > 旧版 Python 客户端没有大小方法，因此计数是新的。
 >
@@ -641,7 +641,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 > [选项卡] 前往
 >
-> `ListAutoPaging()` 在循环时获取更多页面。项目开始时间是 RFC3339 字符串，因此在将它们传递到 `GetV2` 之前解析它们。
+> `ListAutoPaging()` 在循环时获取更多页面。项目开始时间是 RFC3339 字符串，因此在将它们传递给 `GetV2` 之前解析它们。
 >
 >> [选项卡] 之前
 >>
@@ -737,9 +737,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 > > if err := iter.Err(); err != nil {
 > > 	panic(err.Error())
 > > }
-> > ```
-
-> [选项卡] 卷曲
+> > ```> [选项卡] 卷曲
 >
 > `GET /runs` 返回完整运行的数组。 `GET /items` 返回 `{"items": [...], "next_cursor": ...}`，每次运行都是一个单独的 `GET /api/v2/runs/{run_id}` 调用。
 >
@@ -785,11 +783,13 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 公共读取方法不需要 LangSmith API 密钥。将共享令牌视为秘密，因为拥有该令牌的任何人都可以读取共享跟踪。
 
-### 主要变化#### 方法名称
+### 主要变化
+
+#### 方法名称
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.share_run()` | `client.runs.share.create()` |
 > | `client.unshare_run()` | `client.runs.share.delete()` |
@@ -803,7 +803,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.shareRun()` | `client.runs.share.create()` |
 > | `client.unshareRun()` | `client.runs.share.delete()` |
@@ -811,9 +811,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 > | `client.listSharedRuns({ runIds: [...] })` | `client.public.runs.retrieve()` |
 > | `client.readRunSharedLink()` | `client.runs.retrieve({ selects: ["SHARE_URL"] })` |
 >
-> TypeScript 没有直接相当于 Python 的 `read_shared_run`。过滤后的`listSharedRuns`调用迁移到点读取方法。
-
-> [选项卡] Java
+> TypeScript 没有直接相当于 Python 的 `read_shared_run`。过滤后的`listSharedRuns`调用迁移到点读取方法。> [选项卡] Java
 >
 > Java SDK 没有传统的方便迁移方法。使用[⟦T230⟧](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/runs/ShareService.html)和公共[⟦T231⟧](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/public_/RunService.html)进行v2访问。 Kotlin 使用 Java SDK；没有单独的 Kotlin 参考站点。
 
@@ -823,23 +821,23 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 > [选项卡] 卷曲
 >
-> |运营|之前 |之后 |
+> |运营|之前 |之后|
 > | - | - | - |
 > |分享 | `PUT /api/v1/runs/{run_id}/share` | `POST /api/v2/runs/{run_id}/share` |
 > |取消分享 | `DELETE /api/v1/runs/{run_id}/share` | `DELETE /api/v2/runs/{trace_id}/share` |
-> |查询公开运行 | `POST /api/v1/public/{share_token}/runs/query` | `POST /api/v2/public/{share_token}/runs/query` |
+> |查询公开运行| `POST /api/v1/public/{share_token}/runs/query` | `POST /api/v2/public/{share_token}/runs/query` |
 > |检索公开运行 | `GET /api/v1/public/{share_token}/run/{run_id}` | `GET /api/v2/public/{share_token}/run/{run_id}` |
 > |阅读分享状态 | `GET /api/v1/runs/{run_id}/share` | `GET /api/v2/runs/{run_id}?selects=SHARE_URL` |
 >
-> 没有运行 ID 的旧版 `GET /api/v1/public/{share_token}/run` 端点没有直接的 v2 等效项。#### 共享和取消共享参数
+> 没有运行 ID 的旧版 `GET /api/v1/public/{share_token}/run` 端点没有直接的 v2 等效项。
+
+#### 共享和取消共享参数
 
 > [选项卡] Python
 >
 > * `runs.share.create` 将运行 ID 作为其位置参数。传递 `session_id`（跟踪项目 UUID）和 `trace_id`（根跟踪 UUID）。
 > * `runs.share.delete` 采用根跟踪 ID，而不是任意子运行 ID。将跟踪项目 UUID 作为 `session_id` 传递。
-> * `share_id` 已删除。服务器生成共享令牌。
-
-> [选项卡] TypeScript
+> * `share_id` 已删除。服务器生成共享令牌。> [选项卡] TypeScript
 >
 > * `runs.share.create` 将运行 ID 作为其位置参数。在选项对象中传递 `session_id` 和根 `trace_id`。
 > * `runs.share.delete` 采用根跟踪 ID 和包含 `session_id` 的选项对象。
@@ -862,11 +860,11 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 #### 回应
 
-|运营|之前 |之后 |
+|运营|之前 |之后|
 | - | - | - |
 |分享 |运行 ID、共享跟踪 ID 和共享令牌 | `share_token` |
 |取消分享 | `{"message": "Run unshared"}` | `204 No Content` |
-|查询公开运行 | `runs` 和 `cursors` | `items` |
+|查询公开运行| `runs` 和 `cursors` | `items` |
 |检索公开运行 |完整的传统运行|选择驱动运行对象|
 |阅读分享状态 |共享状态对象或 `null` |共享时使用 `share_url` 运行对象 |
 
@@ -1081,7 +1079,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >>
 >> `create_feedback` 现在需要 `session_id`，即拥有运行的项目（会话）的 UUID。以前它是可选的。
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | `session_id`（可选）| `session_id`（**必填**）|拥有运行的项目的 UUID；如果您还没有，请使用 `client.read_project()` 解决它 |
 > | `project_id`（可选）| `project_id`（可选）|仅用于对整个项目或实验的反馈。如果与 `run_id` 组合，则提高 `ValueError`；对于运行反馈，请将项目作为 `session_id` | 传递
@@ -1095,7 +1093,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >>
 >> `client.createFeedback` 现在需要 `sessionId`，即拥有运行的项目（会话）的 UUID。以前它是可选的。
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | `sessionId`（可选）| `sessionId`（**必填**）|拥有运行的项目的 UUID；如果您还没有，请使用 `client.readProject()` 解决它 |
 > | `startTime`（可选）| `startTime`（可选）|运行的开始时间。 v0.18 以下仅限 SmithDB 自托管所需 |
@@ -1110,7 +1108,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >>
 >> 现在需要`FeedbackCreateSchema.sessionId()`。以前它是可选的。
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | `sessionId()`（可选）| `sessionId()`（**必填**）|拥有运行的项目的 UUID；如果您还没有，请使用 `client.sessions().list()` 解决它 |
 > | `startTime()`（可选）| `startTime()`（可选）|运行的开始时间。 v0.18 以下仅限 SmithDB 自托管所需 |> [选项卡] 前往
@@ -1119,7 +1117,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >>
 >> 现在需要`FeedbackCreateSchemaParam.SessionID`。以前它是可选的。
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | `SessionID`（可选）| `SessionID`（**必填**）|拥有运行的项目的 UUID；如果您还没有，请使用 `client.Sessions.List()` 解决它 |
 > | `StartTime`（可选）| `StartTime`（可选）|运行的开始时间。 v0.18 以下仅限 SmithDB 自托管所需 |
@@ -1130,7 +1128,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >>
 >> `POST /api/v1/feedback` 现在要求请求正文中包含 `session_id` 字段。以前它是可选的。
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | `session_id`（可选）| `session_id`（**必填**）|拥有运行的项目的 UUID；如果您还没有，请使用 `GET /api/v1/sessions` 解决它 |
 > | `start_time`（可选）| `start_time`（可选）|运行的开始时间 (RFC3339)。 v0.18 以下仅限 SmithDB 自托管所需 |

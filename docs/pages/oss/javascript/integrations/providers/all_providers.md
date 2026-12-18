@@ -174,6 +174,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Tools for agents to search Recall memory, ask it a question about the user, and save a fact.
 
+> [card] [Scrokroad](https://scrokroad.com/docs/quickstart)
+>
+> OpenAI-compatible gateway (`https://api.scrokroad.com/v1`) for open-weight models and uncensored variants, billed from prepaid USD credits, via `ChatOpenAI`.
+
 > [card] [SCX](https://scx.ai/)
 >
 > Open-weight chat and multimodal models with image and video input over SCX's OpenAI-compatible API.

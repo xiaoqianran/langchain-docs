@@ -62,7 +62,7 @@ curl --request POST \
 ## 2. 创建导出作业
 
 导出作业针对代理环境（或工作区中的所有实验）和日期范围。您需要：* 从[previous step](#1-create-a-destination)到达目的地`id`。
-* 代理环境的 `tracer_session_id`，作为 `session_id` 或 `"all_experiments": true` 传递。要复制 ID，请选择您的代理，转至 **跟踪**，然后选择环境。单击环境名称旁边的 **ID** 徽章，然后复制 **跟踪项目 ID**。
+* 代理环境的 `tracer_session_id`，作为 `session_id` 或 `"all_experiments": true` 传递。要复制 ID，请选择您的代理，转至 **跟踪**，然后选择环境。单击环境名称旁边的 **ID** 徽章并复制 **跟踪项目 ID**。
 * UTC ISO 8601 格式的 `start_time` 和 `end_time`。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -80,23 +80,21 @@ curl --request POST \
   }'
 ```
 
-`start_time` 包含在内，`end_time` 包含在内。导出将包括 `run.start_time >= start_time` 和 `run.start_time < end_time` 的所有运行。
+`start_time` 包含在内，`end_time` 排除。导出将包括 `run.start_time >= start_time` 和 `run.start_time < end_time` 的所有运行。
 
 保存响应中的`id`以监控导出进度。
 
-您可以选择添加 `filter` 表达式来缩小导出的运行集。语法请参阅[filter query language](/langsmith/trace-query-syntax#filter-query-language)和[examples](/langsmith/export-traces#use-filter-query-language)。不设置 `filter` 字段将导出所有运行。
+使用 `filter` 中的 [v2 query syntax](/langsmith/filter-traces#query-syntax) 选择要导出的运行。例如，`run_type:llm AND status:error` 匹配有错误的 LLM 运行。省略 `filter` 以导出时间窗口中的所有运行。
 
-在从 SmithDB 读取的导出中，`filter` 还接受 [search bar query syntax](/langsmith/filter-traces#query-syntax)，例如 `run_type:llm AND status:error`。该过滤器匹配各个运行，例如**单次运行**范围。
-
-LangSmith 在创建导出时检查过滤器，并拒绝无效的过滤器并显示 `400` 错误。过滤器的长度最多为 5,000 个字符。> [!注意]
->
-> 批量导出过滤器中的搜索栏语法可在 LangSmith 云和自托管 LangSmith 以及 [SmithDB](/langsmith/self-host-smithdb-features)、Helm 版本 `0.18.0-rc.50` 或更高版本（应用程序版本 `0.18.19rc1` 或更高版本）上使用。其他安装仅接受[filter query language](/langsmith/trace-query-syntax#filter-query-language)。
+LangSmith 在创建导出时检查过滤器，并拒绝无效的过滤器并显示 `400` 错误。过滤器的长度最多为 5,000 个字符。
 
 > [!注意]
 >
+> **自托管 LangSmith。** V2 过滤器需要 [SmithDB](/langsmith/self-host-smithdb-features) 和 Helm 版本 `0.18.0-rc.50` 或更高版本（应用程序版本 `0.18.19rc1` 或更高版本）。在 ClickHouse 或更旧的安装中，使用 [legacy function-style syntax](/langsmith/trace-query-syntax#filter-query-language)，例如 `and(eq(run_type, "llm"), eq(status, "error"))`。> [!注意]
+>
 > **LangSmith 云限制：每个工作区每小时 250 个批量导出创建**
 >
-> 在[LangSmith cloud](/langsmith/cloud)上，每个工作区每小时最多可以创建250个批量导出。该预算包括一次性导出和由[scheduled bulk exports](#schedule-recurring-exports)生成的导出，因此具有许多活动计划的工作区会自动消耗部分每小时预算。
+> 在[LangSmith cloud](/langsmith/cloud)上，每个工作区每小时最多可以创建250个批量导出。该预算包括一次性导出和由 [scheduled bulk exports](#schedule-recurring-exports) 生成的导出，因此具有许多活动计划的工作区会自动消耗部分每小时预算。
 >
 > 如果您的工作空间达到限制，新的创建请求将被拒绝并返回 429，直到较早的创建时间超过滚动 60 分钟窗口为止。要提高限制，请通过[support.langchain.com](https://support.langchain.com)联系支持人员。
 >
@@ -121,11 +119,11 @@ curl --request POST \
     "end_time": "2024-02-01T00:00:00Z",
     "format_version": "v2_beta"
   }'
-```LangSmith 在运行时解析实验会话集，因此导出会拾取您在提交作业后但编排器开始处理之前创建的任何实验。
+```
 
-相同的 `all_experiments` 标志适用于 [scheduled exports](#schedule-recurring-exports) — 包括 `interval_hours` 并省略 `end_time`，而不是提供 `end_time`。
+LangSmith 在运行时解析实验会话集，因此导出会拾取您在提交作业后但编排器开始处理之前创建的任何实验。
 
-> [!注意]
+相同的 `all_experiments` 标志适用于 [scheduled exports](#schedule-recurring-exports) — 包括 `interval_hours` 并省略 `end_time`，而不是提供 `end_time`。> [!注意]
 >
 > **云限制：每次导出 250 个实验**
 >
@@ -170,7 +168,7 @@ curl --request POST \
 >
 > 一次性（非经常性）批量出口不受此限制。
 >
-> 如果您的工作空间达到限制，新计划的导出请求将被拒绝，并显示 `429`，直到您 [cancel](/langsmith/data-export-monitor#stop-an-export) 现有计划。要提高限制，请通过[support.langchain.com](https://support.langchain.com)联系支持人员。
+> 如果您的工作区达到限制，新计划的导出请求将被拒绝，并显示 `429`，直到您 [cancel](/langsmith/data-export-monitor#stop-an-export) 现有计划。要提高限制，请通过[support.langchain.com](https://support.langchain.com)联系支持人员。
 >
 > [Self-hosted LangSmith](/langsmith/self-hosted) 默认情况下不强制执行此限制。
 
@@ -229,7 +227,7 @@ curl --request POST \
 
 **标识符和层次结构：**
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `id` |运行 ID |
 | `tenant_id` |工作区/租户 ID |
@@ -241,7 +239,7 @@ curl --request POST \
 
 **基本元数据：**
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `name` |运行名称|
 | `run_type` |运行类型（例如“链”、“llm”、“工具”）|
@@ -252,7 +250,7 @@ curl --request POST \
 | `dotted_order` |分层排序字符串 |
 | `trace_tier` |跟踪层/保留级别 |
 
-**运行数据：**|领域|描述 |
+**运行数据：**|领域 |描述 |
 | - | - |
 | `inputs` |运行输入 (JSON) |
 | `outputs` |运行输出 (JSON) |
@@ -262,7 +260,7 @@ curl --request POST \
 
 **标签和反馈：**
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `tags` |标签列表 |
 | `feedback_stats` |反馈统计（JSON）。有关聚合限制，请参阅以下注释。 |
@@ -276,7 +274,7 @@ curl --request POST \
 
 **代币使用和成本：**
 
-|领域|描述 |
+|领域 |描述 |
 | - | - |
 | `total_tokens` |代币总数 |
 | `prompt_tokens` |提示令牌计数 |

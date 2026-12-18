@@ -41,12 +41,12 @@ A frontend needs two values.
 from managed_deepagents import define_deep_agent
 
 agent = define_deep_agent(
-    name="research-assistant",  # [!code highlight]
+    name="persistent-agent",  # [!code highlight]
     model="openai:gpt-6.1-sol",
 )
 ```
 
-Clients address an agent named `research-assistant` as `assistantId: "research-assistant"`. Renaming the agent changes the value clients send, so treat the name as part of the deployment's public interface.
+Clients address an agent named `persistent-agent` as `assistantId: "persistent-agent"`. Renaming the agent changes the value clients send, so treat the name as part of the deployment's public interface.
 
 ## Build a web frontend
 
@@ -68,7 +68,7 @@ export function Chat() {
   const [input, setInput] = useState("");
   const stream = useStream({
     apiUrl: import.meta.env.VITE_DEPLOYMENT_API_URL,
-    assistantId: "research-assistant",
+    assistantId: "persistent-agent",
     defaultHeaders: { Authorization: `Bearer ${accessToken}` },
   });
 
@@ -127,7 +127,7 @@ thread = client.threads.create()
 
 for chunk in client.runs.stream(
     thread["thread_id"],
-    "research-assistant",
+    "persistent-agent",
     input={"messages": [{"role": "user", "content": "Summarize this week's incidents."}]},
     stream_mode="messages",
 ):
@@ -150,7 +150,7 @@ import os
 import streamlit as st
 from langgraph_sdk import get_sync_client
 
-ASSISTANT_ID = "research-assistant"
+ASSISTANT_ID = "persistent-agent"
 
 
 @st.cache_resource

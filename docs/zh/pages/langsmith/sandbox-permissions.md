@@ -18,14 +18,14 @@
 
 “运行时操作”涵盖了创建后与正在运行的沙箱交互的四种方式：
 
-* **执行**命令（`langsmith sandbox exec`，`SandboxClient.exec`）
+* **执行**命令（`langsmith sandbox exec`，`sandbox.run()`）
 * **文件**操作（读、写、列出沙箱内的路径）
 * **通过隧道** TCP 端口返回您的计算机 (`langsmith sandbox tunnel`)
 * **代理**通过[service URL](/langsmith/sandbox-service-urls)请求生命周期操作（创建、列出、更新、删除沙箱）继续使用现有的 `sandboxes:create` / `sandboxes:read` / `sandboxes:update` / `sandboxes:delete` 权限。这些都没有改变。
 
 ## 拒绝请求
 
-当请求被拒绝时，沙箱将返回 `HTTP 403` ，其中包含命名触发规则的正文：
+当请求被拒绝时，沙箱会返回 `HTTP 403` ，其中包含一个命名触发规则的正文：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {

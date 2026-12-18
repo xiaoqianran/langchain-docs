@@ -124,7 +124,7 @@ import { defineDeepAgent } from "managed-deepagents";
 import { internetSearch } from "./tools/search.js";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model: "openai:gpt-5.5",
   tools: [internetSearch],
 });
@@ -228,10 +228,10 @@ mda deploy
 > 开始一名新代理人而不是更换一名代理人？搭建整个项目，包括上面的identity、sandbox、`.env`、`.gitignore`文件：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> npx managed-deepagents init research-assistant
+> npx managed-deepagents init persistent-agent
 > ```
 >
-> 安装通道选择创作语言：npm 包脚手架 TypeScript，PyPI 包脚手架 Python。该命令创建一个新目录并且不会就地运行，因此它适合绿地项目而不是迁移。请参阅[quickstart](/langsmith/javascript/managed-agents-quickstart)。
+> 安装通道选择创作语言：npm 包支架 TypeScript，PyPI 包支架 Python。该命令创建一个新目录并且不会就地运行，因此它适合绿地项目而不是迁移。请参阅[quickstart](/langsmith/javascript/managed-agents-quickstart)。
 
 ## 另请参阅
 

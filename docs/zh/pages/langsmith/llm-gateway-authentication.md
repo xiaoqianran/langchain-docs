@@ -10,7 +10,7 @@
 >
 > LLM 网关位于[beta](/langsmith/release-stages)。
 
-对 [LLM Gateway](/langsmith/llm-gateway) 的每个请求都使用 LangSmith API 密钥进行身份验证，而不是使用模型提供者的密钥进行身份验证。本页介绍了使用哪个密钥、它需要的权限以及每个客户端如何发送它。
+从您的代码到 [LLM Gateway](/langsmith/llm-gateway) 的请求使用 LangSmith API 密钥进行身份验证，而不是使用模型提供者的密钥。对于浏览器身份验证，请参阅[Run a request in the Simulator](/langsmith/llm-gateway-first-request#run-a-request-in-the-simulator)。本页介绍了使用哪个密钥、它需要的权限以及每个客户端如何发送它。
 
 ## 理解两层
 
@@ -45,7 +45,9 @@
 
 ## 使用工作区范围的键
 
-使用范围仅限于一个工作区的 LangSmith API 密钥。该工作区确定网关读取哪些提供商机密、应用哪些策略以及跟踪的位置。对于 PAT，这是密钥的默认工作区。在模拟器中创建的密钥属于您创建它时打开的工作区。网关请求不支持组织范围的密钥。
+使用范围仅限于一个工作区的 LangSmith API 密钥。该工作区确定网关读取哪些提供商机密、应用哪些策略以及跟踪的位置。对于 PAT，这是密钥的默认工作区。在模拟器中创建的密钥属于您创建它时打开的工作区。
+
+有权访问多个工作区且没有默认工作区的服务密钥必须在 `X-Tenant-ID` 标头中的每个请求上命名一个工作区。大多数 SDK 和编码代理仅发送 API 密钥，因此请使用工作区范围的密钥。
 
 ## 发送密钥
 
@@ -53,14 +55,14 @@
 
 * `Authorization: Bearer <key>`
 * `X-Api-Key: <key>`
-* `X-Goog-Api-Key: <key>`
+* `X-Goog-Api-Key: <key>`每个客户端都会在这些标头之一中发送其 API 密钥，因此您可以在客户端期望其提供者密钥的位置设置该密钥：
 
-每个客户端都会在这些标头之一中发送其 API 密钥，因此您可以在客户端期望其提供者密钥的位置设置该密钥：|客户|在哪里设置LangSmith API 密钥 | Header the client sends |
+|客户|在哪里设置LangSmith API 密钥 |客户端发送的标头 |
 | - | - | - |
-| cURL or any HTTP client |标题本身 | `Authorization: Bearer` |
-| OpenAI SDK，法典 | `api_key` 或 `OPENAI_API_KEY` | `Authorization: Bearer` |
+| cURL 或任何 HTTP 客户端 |标题本身 | `Authorization: Bearer` |
+| OpenAI SDK、法典 | `api_key` 或 `OPENAI_API_KEY` | `Authorization: Bearer` |
 | Anthropic SDK，克劳德代码 | `api_key` 或 `ANTHROPIC_API_KEY` | `X-Api-Key` |
-| Google Gen AI SDK, Gemini CLI | `api_key` 或 `GEMINI_API_KEY` | `X-Goog-Api-Key` |
+| Google Gen AI SDK、Gemini CLI | `api_key` 或 `GEMINI_API_KEY` | `X-Goog-Api-Key` |
 
 具有 [Claude subscription](/langsmith/llm-gateway-coding-agents#use-claude-subscription-oauth) 的 Claude Code 是例外：其 `Authorization` 标头携带 Anthropic OAuth 令牌，因此它通过 `ANTHROPIC_CUSTOM_HEADERS` 发送 `X-Api-Key` 中的 LangSmith API 密钥。
 
@@ -71,26 +73,27 @@
 [LangChain](/oss/python/langchain/overview)聊天模型和[Deep Agents](/oss/python/deepagents/overview)从环境中读取密钥：
 
 * `LANGSMITH_API_KEY`：LangSmith API 密钥，也用于跟踪。
-* `LANGSMITH_GATEWAY`：设置为`true`，通过网关发送支持的聊天模型。 For details, see [Direct model access](/langsmith/llm-gateway-direct-model-access#configure-langchain-and-deep-agents).
+* `LANGSMITH_GATEWAY`：设置为`true`，通过网关发送支持的聊天模型。详情请参见[Direct model access](/langsmith/llm-gateway-direct-model-access#configure-langchain-and-deep-agents)。
 * `LANGSMITH_GATEWAY_API_KEY`：当网关请求需要与 `LANGSMITH_API_KEY` 不同的密钥时，可以覆盖网关请求。它必须满足相同的要求：工作空间范围，具有 `gateway:invoke`。
 
 [Deep Agents Code](/oss/deepagents/code/overview) 需要 `LANGSMITH_GATEWAY_API_KEY`，即使它拥有与 `LANGSMITH_API_KEY` 相同的密钥。仅设置 `LANGSMITH_API_KEY` 时，它会在启动时以`No credentials found for provider` 停止。
 
-## Fix authentication errors|现状和回应|原因 |修复|
+## 修复身份验证错误|现状和回应|原因 |修复 |
 | - | - | - |
 | `401` 与 `{"error":"Unauthorized"}` |请求到达网关时没有 LangSmith API 密钥，例如使用提供商密钥 (`sk-...`) 代替。 |发送您的 LangSmith API 密钥来代替提供商密钥。 |
 |来自提供商的`401`，例如OpenAI的`Incorrect API key provided: lsv2_pt_***`或Anthropic的`invalid x-api-key` |客户端将您的 LangSmith API 密钥直接发送给提供商，因为它没有使用网关基本 URL。 |将客户端的基本 URL 设置为网关。 |
 | `403` 与 `{"error":"Forbidden"}` | LangSmith API 密钥无效。 |检查您是否复制了整个密钥，或创建一个新密钥。 |
 | `403` 与 `{"error":"API key has expired"}` | LangSmith API 密钥已过期。 |创建一个新密钥。 |
-| `403` 与 `missing permission gateway:invoke` |钥匙的角色缺少`gateway:invoke`。 |向管理员询问[grant the permission](#grant-permission-to-call-the-gateway)。 |
-
-对于 `424`（显示屏蔽的提供程序密钥的错误），或当您的基本 URL 已指向网关时的 Anthropic `invalid x-api-key`，问题在于存储在 LangSmith 中的提供程序密钥，而不是您的 API 密钥。参见[Fix provider credential errors](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors)。
+| `403` 与 `missing permission gateway:invoke` |钥匙的作用缺少`gateway:invoke`。 |向管理员询问[grant the permission](#grant-permission-to-call-the-gateway)。 |
+| `403` 与 `org_scoped_key_requires_workspace` |该密钥是一个服务密钥，可以访问多个工作区，并且没有默认工作区，因此网关无法判断要使用哪个工作区。 |使用 [workspace-scoped key](#use-a-workspace-scoped-key)，例如 PAT 或范围仅限于一个工作区的服务密钥。如果您的客户端可以发送自定义标头，您可以将 `X-Tenant-ID: <workspace-id>` 与请求一起发送。 |对于 `424`（显示屏蔽的提供程序密钥的错误），或当您的基本 URL 已指向网关时的 Anthropic `invalid x-api-key`，问题在于存储在 LangSmith 中的提供程序密钥，而不是您的 API 密钥。参见[Fix provider credential errors](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors)。
 
 请求策略阻止针对 [spend limit](/langsmith/llm-gateway-spend-policies) 返回 `402`，针对 [rate limit](/langsmith/llm-gateway-rate-limit-policies) 返回 `429`。响应正文为策略命名，例如 `{"type":"error","error":{"message":"request blocked by gateway policies: <POLICY_NAME>"}}`。
 
-## 另请参阅* [Provider authentication](/langsmith/llm-gateway-provider-authentication)：存储网关用于调用每个提供商的凭据。
+## 另请参阅
+
+* [Provider authentication](/langsmith/llm-gateway-provider-authentication)：存储网关用于调用每个提供商的凭据。
 * [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：为您的组织设置提供商密钥、权限和策略。
-* [Create a LangSmith API key](/langsmith/create-account-api-key): create a PAT or service key.
+* [Create a LangSmith API key](/langsmith/create-account-api-key)：创建 PAT 或服务密钥。
 
 ***
 

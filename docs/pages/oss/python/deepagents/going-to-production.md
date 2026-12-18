@@ -615,9 +615,9 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 > from deepagents import create_deep_agent
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain_core.runnables import RunnableConfig
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
+> sandboxes = Sandboxes()
 >
 >
 > async def agent(config: RunnableConfig):
@@ -625,13 +625,13 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 >     sandbox_name = f"thread-{thread_id}"
 >     existing = [
 >         sb
->         for sb in client.list_sandboxes()
+>         for sb in sandboxes.list_sandboxes()
 >         if getattr(sb, "name", None) == sandbox_name
 >     ]
 >     if existing:
 >         ls_sandbox = existing[0]
 >     else:
->         ls_sandbox = client.create_sandbox(
+>         ls_sandbox = sandboxes.create_sandbox(
 >             name=sandbox_name,
 >             idle_ttl_seconds=3600,  # TTL: clean up when idle
 >         )
@@ -649,9 +649,9 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 > from deepagents import create_deep_agent
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain_core.runnables import RunnableConfig
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
+> sandboxes = Sandboxes()
 >
 >
 > async def agent(config: RunnableConfig):
@@ -659,13 +659,13 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 >     sandbox_name = f"assistant-{assistant_id}"
 >     existing = [
 >         sb
->         for sb in client.list_sandboxes()
+>         for sb in sandboxes.list_sandboxes()
 >         if getattr(sb, "name", None) == sandbox_name
 >     ]
 >     if existing:
 >         ls_sandbox = existing[0]
 >     else:
->         ls_sandbox = client.create_sandbox(name=sandbox_name)
+>         ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
 >     return create_deep_agent(
 >         model="google_genai:gemini-4-hydrogen",
 >         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -768,7 +768,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -821,8 +821,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -850,7 +850,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -903,8 +903,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -932,7 +932,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -985,8 +985,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1014,7 +1014,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1067,8 +1067,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1096,7 +1096,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1149,8 +1149,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1178,7 +1178,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1231,8 +1231,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1260,7 +1260,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1313,8 +1313,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1345,7 +1345,7 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 > gateway_model = ChatOpenAI(
 >     model="anthropic/claude-sonnet-5",
@@ -1404,8 +1404,8 @@ For provider-specific file transfer examples, see [working with files](/oss/pyth
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(

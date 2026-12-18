@@ -22,9 +22,9 @@ This page describes setting up and managing your LangSmith [*organization*](/lan
 
 When you log into the [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-set-up-hierarchy) for the first time, LangSmith will create a personal organization for you automatically. If you'd like to collaborate with others, you can create a separate organization and invite your colleagues to join.
 
-1. Open the **Organizations** drawer by clicking your profile icon in the bottom left
-2. Select the organization profile dropdown at the top of the menu.
-3. Click **+ Create organization**.
+1. Open the workspace switcher in the LangSmith header. If it is not in the header, open the organization and workspace menu in the sidebar.
+2. In a shared organization, select the organization name to open the organization list.
+3. Select **Create organization**.
 
 Shared organizations require a credit card before you can use them. You will need to [set up billing](/langsmith/billing#set-up-billing-for-your-account) to proceed.
 
@@ -46,7 +46,9 @@ For self-hosted instances, see [Usage telemetry](/langsmith/self-host-egress#usa
 
 ### Manage and navigate workspaces
 
-Once you've subscribed to a [plan](/langsmith/pricing-plans) that allows for multiple users per organization, you can set up [workspaces](/langsmith/administration-overview#workspaces) to collaborate more effectively and isolate LangSmith resources between different groups of users. To navigate between workspaces and access the resources within each workspace (trace projects, annotation queues, etc.), select the desired workspace from the picker in the bottom left of the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-set-up-hierarchy).
+On a [plan](/langsmith/pricing-plans) that supports multiple users per organization, use [workspaces](/langsmith/administration-overview#workspaces) to keep each group's LangSmith resources separate.
+
+To switch workspaces, select the current workspace name in the [LangSmith header](/langsmith/navigate-agents#find-controls-in-the-header), then search for and select a workspace. If the switcher is not in the header, find the organization and workspace menu in the sidebar.
 
 ### Manage users
 

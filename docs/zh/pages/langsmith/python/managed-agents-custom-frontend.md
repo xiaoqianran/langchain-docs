@@ -16,7 +16,7 @@ LangSmith 托管代理部署在 [LangSmith Agent Server](/langsmith/agent-server
 
 ## 选择身份模式
 
-前端代码的运行位置决定了它可以使用哪种 [identity](/langsmith/python/managed-agents-identity) 模式。 LangSmith API 密钥授予对整个工作区的访问权限，因此它绝不能到达浏览器。|前端 |凭证存在于 |身份模式|
+前端代码的运行位置决定了它可以使用哪种 [identity](/langsmith/python/managed-agents-identity) 模式。 LangSmith API 密钥授予对整个工作区的访问权限，因此它绝不能到达浏览器。|前端 |凭证存在于 |身份模式 |
 | - | - | - |
 |浏览器应用程序（例如 React 应用程序）|用户的浏览器 | [Supabase](/langsmith/python/managed-agents-identity#configure-identity-with-supabase) |
 |转发浏览器请求的服务器路由或代理 |您的服务器 | [LangSmith API key](/langsmith/python/managed-agents-identity#configure-identity-with-a-langsmith-api-key) 或 [your own backend](/langsmith/python/managed-agents-identity#configure-identity-with-your-own-backend) |
@@ -39,12 +39,12 @@ LangSmith 托管代理部署在 [LangSmith Agent Server](/langsmith/agent-server
 from managed_deepagents import define_deep_agent
 
 agent = define_deep_agent(
-    name="research-assistant",  # [!code highlight]
+    name="persistent-agent",  # [!code highlight]
     model="openai:gpt-6.1-sol",
 )
 ```
 
-客户将名为 `research-assistant` 的代理地址称为 `assistantId: "research-assistant"`。重命名代理会更改客户端发送的值，因此请将名称视为部署公共接口的一部分。
+客户将名为 `persistent-agent` 的代理地址称为 `assistantId: "persistent-agent"`。重命名代理会更改客户端发送的值，因此请将名称视为部署公共接口的一部分。
 
 ## 构建一个 Web 前端
 
@@ -66,7 +66,7 @@ export function Chat() {
   const [input, setInput] = useState("");
   const stream = useStream({
     apiUrl: import.meta.env.VITE_DEPLOYMENT_API_URL,
-    assistantId: "research-assistant",
+    assistantId: "persistent-agent",
     defaultHeaders: { Authorization: `Bearer ${accessToken}` },
   });
 
@@ -123,7 +123,7 @@ thread = client.threads.create()
 
 for chunk in client.runs.stream(
     thread["thread_id"],
-    "research-assistant",
+    "persistent-agent",
     input={"messages": [{"role": "user", "content": "Summarize this week's incidents."}]},
     stream_mode="messages",
 ):
@@ -144,7 +144,7 @@ import os
 import streamlit as st
 from langgraph_sdk import get_sync_client
 
-ASSISTANT_ID = "research-assistant"
+ASSISTANT_ID = "persistent-agent"
 
 
 @st.cache_resource

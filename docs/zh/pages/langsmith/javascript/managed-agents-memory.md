@@ -30,7 +30,7 @@ my-agent/
 
 ## 选择一个图层
 
-层命名代理读取和写入其内存的层。每个启用的层都会在代理文件系统中安装自己的读/写树。|层|安装|属于|用于 |
+层命名代理读取和写入其内存的层。每个启用的层都会在代理文件系统中安装自己的读/写树。|层 |安装|属于|用于 |
 | - | - | - | - |
 | **代理** | `/memories/agent/` |部署，由每个调用者共享 |适合每个人的知识，例如团队惯例和可重用程序 |
 | **助理** | `/memories/assistant/` |部署中的一名助手，由调用者共享 |应该与其他助手分开的知识 |
@@ -40,17 +40,17 @@ my-agent/
 
 **当每个调用者受益于相同的知识时，**单独使用代理内存**：学习升级路径的支持代理、了解团队信任的来源的研究代理、学习存储库约定的构建代理。
 
-**当每个[assistant](/langsmith/assistants)需要跨线程拥有自己的知识时，单独使用辅助内存**。该层由该助理的调用者共享，而不是由部署中的每个助理共享。**当代理为多人提供服务并适应每个人时，仅使用用户记忆**：一名助理可以了解一个人的办公室、他们喜欢的答案格式或他们工作的产品领域。 User memory requires a deployment that authenticates callers as people.
+**当每个[assistant](/langsmith/assistants)需要跨线程拥有自己的知识时，单独使用辅助内存**。该层由该助理的调用者共享，而不是由部署中的每个助理共享。**当代理为多人提供服务并适应每个人时，仅使用用户记忆**：一名助理可以了解一个人的办公室、他们喜欢的答案格式或他们工作的产品领域。用户内存需要部署来验证调用者的身份。
 
-**当代理保留两种知识时，将共享记忆和用户记忆结合起来：团队助理可以学习共享约定和每个人的偏好。 The agent picks a mount on every save, guided by the runtime. To review that choice before a write is stored, see [Require approval before a memory write](#require-approval-before-a-memory-write). To mount one layer at a time instead, see [Select layers for each run](#select-layers-for-each-run).
+**当代理保留两种知识时，将共享记忆和用户记忆结合起来：团队助理可以学习共享约定和每个人的偏好。代理会在运行时的指导下在每次保存时选择一个装载。要在存储写入之前查看该选择，请参阅[Require approval before a memory write](#require-approval-before-a-memory-write)。要一次安装一层，请参阅[Select layers for each run](#select-layers-for-each-run)。
 
 > [!警告]
 >
 > **每个调用者都可以读取代理内存。** 在为多人提供服务的部署中，保存到 `/memories/agent/` 的特定于调用者的详细信息会向所有人公开。
 >
-> The runtime tells the agent not to save private or caller-specific information there. That instruction is guidance, and nothing enforces it.
+> 运行时告诉代理不要在那里保存私人或呼叫者特定的信息。该指示只是指导，没有任何强制措施。
 >
-> Declaring user memory alongside it gives the agent somewhere correct to put such a detail.仅特工记忆就让它无处可去。 Only a deployment that mounts user memory alone avoids the exposure outright.必须安装代理内存的位置，[require approval before a memory write](#require-approval-before-a-memory-write)。省略图层会禁用它。删除内存声明会关闭整个代理的持久内存。
+> 声明用户内存并为代理提供正确的位置来放置此类详细信息。仅特工记忆就让它无处可去。只有单独安装用户内存的部署才能彻底避免暴露。必须安装代理内存的位置，[require approval before a memory write](#require-approval-before-a-memory-write)。省略图层会禁用它。删除内存声明会关闭整个代理的持久内存。
 
 关闭内存不会删除任何内容。每层后面的 Context Hub 存储库保留其内容，代理无法再读取或写入它们。再次声明该层会安装相同的存储库，之前存储的所有内容仍然存在。运行时绝不会在层之间复制内容。
 
@@ -137,11 +137,11 @@ export const memory = defineMemory({ assistant: memoryLayer() });
 
 1.运行时解析调用者。除非呼叫者是经过身份验证的人，否则用户记忆将在此停止。
 2. 代理工厂选择该运行的层，或者当没有工厂选择它们时应用项目的声明。
-3. 通过挂载的层及其路径及其热内存负载。
+3. 通过挂载的层及其路径及其热内存加载。
 
 当没有选择运行的层时，LangSmith Managed Agents 应用以下默认值：
 
-|运行源码|代理内存|辅助记忆 |用户记忆|
+|运行源码|代理内存|辅助记忆|用户记忆 |
 | - | - | - | - |
 | Slack 一对一 DM |允许 |允许 |允许 |
 | Slack 频道或群组 DM |允许 |允许 |被拒绝 |
@@ -259,7 +259,7 @@ export const agent = defineDeepAgent({
 | - | - |
 |松弛|事件解析到的连接工作区中的人员 |
 | Studio 部署 |已登录的LangSmith用户 |
-| `mda dev` |您自己的 `langsmith-dev` 代理身份验证主体，通过您的个人 LangSmith API 密钥解析 |
+| `mda dev` |您自己的 `langsmith-dev` 代理身份验证主体，通过您的 LangSmith 登录（个人 API 密钥或浏览器登录）解析 |
 |直接API运行|无论您的 [identity](/langsmith/javascript/managed-agents-identity) 提供商以个人身份进行身份验证 |
 
 每个人的记忆都位于从部署和主体派生的单独 Context Hub 存储库中。因此，两个部署永远不会共享一个人的内存，即使是同一个人在同一个 Slack 工作区中也是如此。代理内存是用于存储知识的层，这些知识应该在一次部署中传达给每个人。
@@ -268,9 +268,9 @@ export const agent = defineDeepAgent({
 
 每个挂载都包含热内存和冷内存：
 
-|路径|使用|
+|路径|使用 |
 | - | - |
-| `AGENTS.md` 在坐骑根部 | **热记忆**用于紧凑、频繁相关的知识。它的内容被加载到每个模型调用中。 |
+| `AGENTS.md` 在坐骑根部 | **热记忆**用于紧凑、经常相关的知识。它的内容被加载到每个模型调用中。 |
 |挂载下的其他文件 | **冷记忆**详细知识，仅在代理打开文件时读取。 |
 
 保持热内存紧凑，因为它会在每次运行时消耗上下文。运行时不会对内存进行分层。编写的说明和技能决定要记住什么以及要编写哪个文件。如果没有该指导，模型可能会继续附加到`AGENTS.md`，并且以后的每次调用都会付出代价。为了在每次模型调用中保留详细材料，请命名要写入的冷文件，例如程序、决策日志和研究笔记，并告诉代理从`AGENTS.md`链接到它们。
@@ -290,7 +290,7 @@ Studio 是在没有 Slack 工作空间的情况下锻炼记忆的方法。经过
 Studio 写入的位置取决于您正在运行的内容：
 
 * **部署**：内存转到 Context Hub，以您登录的 LangSmith 用户为准。
-* **`mda dev`**：内存保留在磁盘上的 `.mda/__contexthub__` 下，以 CLI 从您的个人 LangSmith API 密钥解析的 `langsmith-dev` 代理身份验证主体为密钥。
+* **`mda dev`**：内存保留在磁盘上的 `.mda/__contexthub__` 下，以 CLI 从您的 LangSmith 登录（个人 API 密钥或浏览器登录）解析的 `langsmith-dev` 代理身份验证主体为密钥。
 
 本地内存和部署内存是单独的存储，因此您在 `mda dev` 下教导代理的事实在部署后不会出现。
 
@@ -304,9 +304,9 @@ Studio 写入的位置取决于您正在运行的内容：
 
 有关内存与 Context Hub 中部署拥有的指令和技能的关系，请参阅 [Context Hub](/langsmith/javascript/managed-agents-context-hub)。
 
-## 何时使用内存|概念|角色 |范围 |
+## 何时使用内存|概念 |角色 |范围 |
 | - | - | - |
-| **[Instructions](/langsmith/javascript/managed-agents-instructions) 和 [skills](/langsmith/javascript/managed-agents-skills)** |部署拥有的代理行为 |由部署共享并且对代理只读 |
+| **[Instructions](/langsmith/javascript/managed-agents-instructions) 和 [skills](/langsmith/javascript/managed-agents-skills)** |部署拥有的代理行为 |由部署共享并对代理只读 |
 | **线程状态** |对话连续性 |一根线 |
 | **代理内存** |在 Context Hub 中学习和保留的知识 |跨线程部署共享|
 | **辅助记忆** |在 Context Hub 中学习和保留的知识 |跨线程部署中的一名助手 |

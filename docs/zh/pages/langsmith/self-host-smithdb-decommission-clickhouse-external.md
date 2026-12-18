@@ -8,7 +8,7 @@
 
 本指南将 LangSmith 与您运行的外部 ClickHouse 部署（例如由 Kubernetes 操作员管理的部署或您自己的 ClickHouse 云服务）断开连接，然后将其删除。您可以使用自己的工具运行备份和删除。对于集群内或LangSmith管理的ClickHouse，请参阅[Identify your ClickHouse deployment](/langsmith/self-host-smithdb-decommission-clickhouse#identify-your-clickhouse-deployment)。
 
-在开始 [Step 4](#step-4-move-the-credentials-into-your-own-secret) 之前，请在 Decommission ClickHouse 中完成 [Steps 1 to 3](/langsmith/self-host-smithdb-decommission-clickhouse#prepare-every-deployment)。 **设置** > **基础设施** > **实例** 的 **ClickHouse** 部分必须显示 **安全关闭**。在生产前将每个更改应用于暂存安装。
+在开始 [Step 4](#step-4-move-the-credentials-into-your-own-secret) 之前，请在 Decommission ClickHouse 中完成 [Steps 1 to 3](/langsmith/self-host-smithdb-decommission-clickhouse#prepare-every-deployment)。 **设置** > **基础设施** > **实例** 的 **ClickHouse** 部分必须显示 **安全关闭**。在生产之前将每个更改应用到暂存安装。
 
 您的 ClickHouse 部署将持续运行直到 [Step 7](#step-7-delete-the-clickhouse-data)。在此之前，回滚只会更改 LangSmith Helm 值。
 
@@ -42,7 +42,7 @@
 
 4. 确认所有 LangSmith Pod 都在运行，并且新跟踪记录出现在 LangSmith UI 中。
 
-欲了解更多信息，请参阅[Use an existing secret](/langsmith/self-host-using-an-existing-secret)。
+有关更多信息，请参阅[Use an existing secret](/langsmith/self-host-using-an-existing-secret)。
 
 ## 步骤 5. 断开 LangSmith 与 ClickHouse 的连接
 
@@ -96,7 +96,7 @@
 
    该命令列出了`CLICKHOUSE_SECRET_NAME`。如果丢失，请在继续之前使用 ClickHouse 部署的凭据重新创建它，因为回滚需要它。
 
-3. 确认LangSmith UI 中出现新痕迹。
+3. 确认LangSmith UI 中出现新跟踪。
 
 ## 步骤7.删除ClickHouse数据
 
@@ -108,8 +108,8 @@
 2. 等待备份完成，并确认其可用。
 3. 删除 ClickHouse 集群资源并等待其 pod 消失。
 4. 如果 Kubernetes Operator 管理 ClickHouse，请最后删除该 Operator。如果您首先删除运算符，集群资源可能会卡在其终结器上。
-5. 如果您的 StorageClass 使用`reclaimPolicy: Retain`，则删除 PVC 后磁盘仍保留。当您不再需要返回时，删除磁盘、备份和 Secret 凭据。
-6. 从 `commonEnv` 中删除 `CLICKHOUSE_QUERY_ENABLED` 条目并应用该版本。禁用 ClickHouse 后，图表将其设置为 `false`。
+5. 如果您的 StorageClass 使用`reclaimPolicy: Retain`，则删除 PVC 后磁盘仍保留。当您不再需要返回时，删除磁盘、备份和 Secret 凭证。
+6. 如果您的顶级 `commonEnv` 列表有 `CLICKHOUSE_QUERY_ENABLED` 条目，请将其删除，保留其他条目，然后应用发布。
 
 ## 回滚
 
@@ -117,18 +117,20 @@
 
 1. 确认凭据 Secret 仍然存在。
 
-2. 设置这些 Helm 值，保持 `existingSecretName` 和 [Step 5](#step-5-disconnect-langsmith-from-clickhouse) 中的 SmithDB 设置不变，然后应用发布：
+2. 设置这些 Helm 值，保持 `existingSecretName` 和 [Step 5](#step-5-disconnect-langsmith-from-clickhouse) 中的 SmithDB 设置不变，然后应用版本：
 
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    clickhouse:
      enabled: true
+     query:
+       enabled: false
      external:
        enabled: true
    ```
 
-   将 `CLICKHOUSE_QUERY_ENABLED` 条目保留在 `commonEnv` 中，以便查询保留在 SmithDB 上。如果您在 [Step 7](#step-7-delete-the-clickhouse-data) 中删除了它，请将其添加回您的顶级 `commonEnv` 列表中。保留现有条目，因为 Helm 会替换列表而不是合并它。
+   将 `clickhouse.query.enabled` 设置为 `false`，这样 ClickHouse 就不会被读取。
 
-3. 10 分钟内，确认`ch-migrations` 作业已完成。该图表会在作业完成 10 分钟后将其删除。如果您错过了，请再次应用该版本。
+3. 10 分钟内，确认`ch-migrations` 作业完成。该图表会在作业完成 10 分钟后将其删除。如果您错过了，请再次应用该版本。
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    kubectl get jobs -n NAMESPACE | grep ch-migrations
@@ -151,7 +153,7 @@
    }
    ```
 
-5. 确认LangSmith UI 中出现新跟踪。
+5. 确认LangSmith UI 中出现新痕迹。
 
 ***
 

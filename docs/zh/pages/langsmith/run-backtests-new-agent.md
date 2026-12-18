@@ -124,7 +124,7 @@ agent.batch(
 
 第一步是根据生产*输入*生成数据集。然后复制所有迹线作为基线实验。
 
-### 选择要回测的运行您可以使用 `list_runs` 的 `filter` 参数选择要回测的运行。 `filter` 参数使用 LangSmith [trace query syntax](/langsmith/trace-query-syntax) 选择运行。
+### 选择要回测的运行对于此配方，请使用旧的 `list_runs` 方法。 `convert_runs_to_test` 帮助器获取该方法返回的运行对象。传递 [legacy function-style filter](/langsmith/trace-query-syntax#filter-query-language) 选择源运行。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -272,7 +272,7 @@ candidate_results = await client.aevaluate(
 1. GPT-4o 在遵循格式规则方面表现出改进的性能，始终包括所需数量的表情符号
 2. 然而，GPT-4o 在提供的搜索结果方面不太可靠
 
-为了说明接地问题：在 [this example run](https://smith.langchain.com/public/be060e19-0bc0-4798-94f5-c3d35719a5f6/r/07d43e7a-8632-479d-ae28-c7eac6e54da4) 中，GPT-4o 包含了有关 Abū Bakr Muhammad ibn Zakariyyā al-Rāzī 的医学贡献的事实，但这些事实未出现在搜索结果中。这展示了它如何从其内部知识中提取而不是严格使用所提供的信息。
+为了说明接地问题：在 [this example run](https://smith.langchain.com/public/be060e19-0bc0-4798-94f5-c3d35719a5f6/r/07d43e7a-8632-479d-ae28-c7eac6e54da4) 中，GPT-4o 包含了有关 Abu Bakr Muhammad ibn Zakariyyā al-Rāzī 的医学贡献的事实，但这些事实未出现在搜索结果中。这展示了它如何从其内部知识中提取而不是严格使用所提供的信息。
 
 这次回溯测试表明，虽然 GPT-4o 通常被认为是一个功能更强大的模型，但简单地升级到它并不能改善我们的推文撰写者。为了有效地使用 GPT-4o，我们需要：* 完善我们的提示，更加强调仅使用提供的信息
 * 或者修改我们的系统架构以更好地约束模型的输出

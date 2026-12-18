@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Sandbox snapshots | https://docs.langchain.com/langsmith/sandbox-snapshots -->
 
-# 沙盒快照
+# 沙箱快照
 
 为沙箱构建和捕获可重用的文件系统映像。
 
@@ -11,6 +11,10 @@
 您还可以从正在运行的沙箱捕获快照。安装软件包、写入数据文件或配置状态。然后对结果进行快照，并将其重新用作新的起点。
 
 ![Sandboxes snapshots page](https://mintcdn.com/langchain-5e9cc07a/5nd3ca6haxRbnJZj/images/langsmith/sandboxes/sb-snapshots.png?fit=max\&auto=format\&n=5nd3ca6haxRbnJZj\&q=85\&s=6f56db23342150d156d0c6d783a1ead7)
+
+> [!注意]
+>
+> 本页上的 LangSmith 沙箱示例需要 `langsmith>=0.18.0` (Python) 或 `langsmith>=0.16.0` (TypeScript)。要升级现有安装，请运行 `pip install -U langsmith` 或 `npm install langsmith@latest`。如果您的代码使用`SandboxClient`，请参阅[Migrate from ⟦T40⟧](/langsmith/sandbox-sdk#migrate-from-sandboxclient)。
 
 ## 了解系统快照
 
@@ -39,15 +43,15 @@
 | `system/custom-apps:latest` | [Custom apps](/langsmith/custom-apps) |默认文件系统加上准备好的应用程序启动器和`/workspace/app`中安装的依赖项。 |
 | `system/code-evaluators:latest` | Python 和 JavaScript [code evaluators](/langsmith/code-evaluator-ui) |默认文件系统加上 NumPy、pandas、jsonschema、SciPy、scikit-learn 以及 LangSmith Python 和 JavaScript SDK。 |
 | `system/prebuilt-voice-evaluator:latest` |托管[voice metrics evaluation](/langsmith/evaluators#voice-evaluation) |默认文件系统加上 `/opt/venv`、`ffmpeg`、`ffprobe` 中的 NumPy 以及 `/opt/langsmith_eval` 中的语音评估模块。 |
-| `system/taskset-runner:latest` |任务集执行 | Python 3.12 环境中的默认文件系统加上 Harbor 和 `smith-harbor`，位于 `/opt/smith-harbor/.venv`，其中 `langgraph-cli` 已缓存以供离线使用。 |
+| `system/taskset-runner:latest` |任务集执行| Python 3.12 环境中的默认文件系统加上 Harbor 和 `smith-harbor`，位于 `/opt/smith-harbor/.venv`，其中 `langgraph-cli` 已缓存以供离线使用。 |
 
-可用目录取决于您的LangSmith版本。在自托管部署中，它来自 LangSmith 版本中的 `sandbox-host` 映像；参见[self-hosted changelog](/langsmith/self-hosted-changelog)。
+可用目录取决于您的 LangSmith 版本。在自托管部署中，它来自 LangSmith 版本中的 `sandbox-host` 映像；参见[self-hosted changelog](/langsmith/self-hosted-changelog)。
 
 LangSmith可以更新`latest`后面的内容；现有沙箱保留其原始快照 ID。当您需要重用特定版本时，请使用快照 ID 而不是可变标记。
 
 ### 检查自托管部署中的默认快照文件系统在自托管部署中，LangSmith从嵌入沙箱运行时容器映像中的文件系统创建默认快照，`sandbox-host`：
 
-1. 在`sandbox-host`镜像构建过程中，LangSmith从`ubuntu:26.04`开始，并安装默认工具。
+1. 在`sandbox-host`镜像构建过程中，LangSmith以`ubuntu:26.04`开头，并安装默认工具。
 2. LangSmith 将该文件系统打包为`/opt/sandbox-host/bin/builder-base.ext4.gz` 处的压缩 16 GiB ext4 文件。
 3. 当`sandbox-host`启动时，LangSmith将嵌入式文件系统注册为系统快照。
 
@@ -59,7 +63,7 @@ LangSmith可以更新`latest`后面的内容；现有沙箱保留其原始快照
 >
 > 此过程验证默认快照文件系统。 LangSmith在沙箱启动时单独提供其他所需的运行时组件；它们不是快照的一部分。
 
-要独立检查默认快照，请使用 Helm 版本配置的确切 `sandbox-host` 容器映像。如果您镜像镜像，请使用您的私人注册表中的 `images.sandboxHostImage` 中的参考。
+要独立检查默认快照，请使用 Helm 版本配置的确切 `sandbox-host` 容器映像。如果您镜像镜像，请使用您的私人注册表中的`images.sandboxHostImage`中的参考。
 
 您需要：
 
@@ -110,11 +114,11 @@ debugfs \
 通过指向任何容器映像来构建快照。该调用会阻塞，直到快照准备好为止（默认超时为 60 秒；对于大图像，请提高超时时间）。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-snapshot = client.create_snapshot(
+snapshot = sandboxes.create_snapshot(
     "python",
     docker_image="python:3.12-slim",
     fs_capacity_bytes=1 * 1024**3,  # 1 GiB
@@ -124,11 +128,11 @@ print(snapshot.id)
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-const snapshot = await client.createSnapshot(
+const snapshot = await sandboxes.createSnapshot(
   "python",
   "python:3.12-slim",
   1_073_741_824, // 1 GiB
@@ -139,12 +143,12 @@ console.log(snapshot.id);
 
 ### 为 CPU 架构构建
 
-每个快照都是针对一种 CPU 架构（`amd64` (x86-64) 或 `arm64`）构建的，并且从它创建的沙箱在该架构上运行。设置`architecture`来选择它。省略时，LangSmith 为部署的默认架构构建快照，即LangSmith 云上的 `amd64`。在LangSmith云上，`arm64`快照只能在AWS美国区域构建（将`LANGSMITH_ENDPOINT`设置为`https://aws.api.smith.langchain.com`），BYOC数据平面仅构建`amd64`快照。在自托管部署中，可用的架构取决于您运行的沙箱主机。
+每个快照都是针对一种 CPU 架构（`amd64` (x86-64) 或 `arm64`）构建的，并且从中创建的沙箱在该架构上运行。设置`architecture`来选择它。省略时，LangSmith 为部署的默认架构构建快照，即 LangSmith 云上的 `amd64`。在LangSmith云上，`arm64`快照只能在AWS美国区域构建（将`LANGSMITH_ENDPOINT`设置为`https://aws.api.smith.langchain.com`），BYOC数据平面仅构建`amd64`快照。在自托管部署中，可用的架构取决于您运行的沙箱主机。
 
-容器镜像必须包含该架构的构建，就像`python:3.12-slim`这样的多平台镜像一样。 LangSmith 拒绝没有图像的图像。
+容器镜像必须包含该架构的构建，就像 `python:3.12-slim` 等多平台镜像一样。 LangSmith 拒绝没有图像的图像。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-snapshot = client.create_snapshot(
+snapshot = sandboxes.create_snapshot(
     "python-arm64",
     docker_image="python:3.12-slim",
     fs_capacity_bytes=1 * 1024**3,  # 1 GiB
@@ -153,7 +157,7 @@ snapshot = client.create_snapshot(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const snapshot = await client.createSnapshot(
+const snapshot = await sandboxes.createSnapshot(
   "python-arm64",
   "python:3.12-slim",
   1_073_741_824, // 1 GiB
@@ -195,14 +199,14 @@ LangSmith 在沙箱启动时单独提供其所需的运行时工具。它们不�
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import os
 
-registry = client.registries.create(
+registry = sandboxes.registries.create(
     name="internal",
     url="registry.example.com",
     username="me",
     password=os.environ["REGISTRY_PASSWORD"],
 )
 
-snapshot = client.create_snapshot(
+snapshot = sandboxes.create_snapshot(
     "internal-python",
     docker_image="registry.example.com/internal/python:3.12",
     fs_capacity_bytes=2 * 1024**3,
@@ -212,14 +216,14 @@ snapshot = client.create_snapshot(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const registry = await client.registries.create({
+const registry = await sandboxes.registries.create({
   name: "internal",
   url: "registry.example.com",
   username: "me",
   password: process.env.REGISTRY_PASSWORD,
 });
 
-const snapshot = await client.createSnapshot(
+const snapshot = await sandboxes.createSnapshot(
   "internal-python",
   "registry.example.com/internal/python:3.12",
   2_147_483_648,
@@ -230,7 +234,7 @@ const snapshot = await client.createSnapshot(
 );
 ```
 
-使用 `client.registries.list()`、`client.registries.retrieve(name)`、`client.registries.update(name, ...)` 和 `client.registries.delete(name)` 列出、检查、更新和删除注册表。
+使用 `sandboxes.registries.list()`、`sandboxes.registries.retrieve(name)`、`sandboxes.registries.update(name, ...)` 和 `sandboxes.registries.delete(name)` 列出、检查、更新和删除注册表。
 
 #### 使用 AWS IAM 角色对 ECR 进行身份验证AWS IAM 角色身份验证可避免将过期的 ECR 授权令牌存储在 LangSmith 中。它支持商业AWS分区中的私有ECR注册表。公共 ECR、AWS GovCloud、AWS China 和自定义 ECR 兼容域继续使用用户名和密码身份验证。
 
@@ -240,7 +244,7 @@ const snapshot = await client.createSnapshot(
 
 > [!注意]
 >
-> **BYOC 部署：** AWS IAM 角色身份验证适用于 [BYOC](/langsmith/byoc) AWS 数据平面，无需额外设置。请按照以下步骤操作。如果您的数据平面使用[bring your own IAM](/langsmith/byoc-byoiam-aws)，请先应用最新版本的[⟦T103⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byoiam)。它授予工作负载角色权限来承担您的 ECR 角色。
+> **BYOC 部署：** AWS IAM 角色身份验证适用于 [BYOC](/langsmith/byoc) AWS 数据平面，无需额外设置。请按照以下步骤操作。如果您的数据平面使用[bring your own IAM](/langsmith/byoc-byoiam-aws)，请先应用最新版本的[⟦T109⟧ Terraform module](https://github.com/langchain-ai/terraform/tree/main/modules/byoc/aws/byoiam)。它授予工作负载角色权限来承担您的 ECR 角色。
 
 注册 ECR 角色：
 
@@ -320,11 +324,11 @@ LangSmith 分别承担存储库发现、标签发现和每个快照构建尝试�
 该调用会阻塞，直到快照准备好为止（默认超时为 60 秒；对于大型或缓慢的构建，请提高该超时值）。 `fs_capacity_bytes` 必须足够大以容纳构建上下文、中间层和最终图像。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,  # 2 GiB
@@ -335,11 +339,11 @@ print(snapshot.id)
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648, // 2 GiB
@@ -358,7 +362,7 @@ console.log(snapshot.id);
 通过 `build_args` / `buildArgs` 设置 Docker `ARG` 值，并通过 `target` 在多阶段构建的特定阶段停止。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,
@@ -368,7 +372,7 @@ snapshot = client.create_snapshot_from_dockerfile(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648,
@@ -384,7 +388,7 @@ const snapshot = await client.createSnapshotFromDockerfile(
 将回调传递给 `on_build_log` / `onBuildLog` 以在构建运行时接收其 stdout 和 stderr，这对于显示进度或调试失败的构建很有用。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,
@@ -393,7 +397,7 @@ snapshot = client.create_snapshot_from_dockerfile(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648,
@@ -406,7 +410,7 @@ const snapshot = await client.createSnapshotFromDockerfile(
 `vcpus` / `vCpus` 和 `mem_bytes` / `memBytes` 调整临时构建器沙箱的大小。该构建运行 BuildKit 以及其中的本机快照程序的层副本，这些副本会争夺构建器的默认 0.5 vCPU，因此为构建器提供更多 CPU 可以大幅缩短冷构建的挂起时间。内存以每个 vCPU 4 GiB 与 CPU 绑定，并且必须保持在该目标的 50% 以内，因此 2-vCPU 构建器接受 4 到 12 GiB。省略记忆，它遵循比例。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,
@@ -417,7 +421,7 @@ snapshot = client.create_snapshot_from_dockerfile(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648,
@@ -431,12 +435,12 @@ const snapshot = await client.createSnapshotFromDockerfile(
 
 > [!提示]
 >
-> 同步 `SandboxClient` 和 `AsyncSandboxClient` 在异步客户端上使用相同的参数 — `await client.create_snapshot_from_dockerfile(...)` 公开此方法。
+> 同步 `Sandboxes` 和异步 `client.sandboxes` 都在异步接口上使用相同的参数 — `await client.sandboxes.create_snapshot_from_dockerfile(...)` 公开此方法。
 
 ## 从正在运行的沙箱捕获快照从现有快照启动沙箱，安装软件包或准备数据，然后捕获结果作为新快照。返回的快照将其 `source_sandbox_id` 设置为从中捕获它的沙箱，并且可以用作任何后续 `create_sandbox` 调用的 `snapshot_id`。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-sb = client.create_sandbox(snapshot_id=base_snapshot_id, name="setup-box")
+sb = sandboxes.create_sandbox(snapshot_id=base_snapshot_id, name="setup-box")
 sb.run("pip install numpy pandas scikit-learn", timeout=180)
 sb.write("/opt/config.yaml", "model: gpt-5\n")
 
@@ -447,13 +451,13 @@ print(snapshot.id, snapshot.source_sandbox_id)
 sb.delete()
 
 # Boot fresh sandboxes pre-loaded with those dependencies
-with client.sandbox(snapshot_id=snapshot.id) as sb:
+with sandboxes.sandbox(snapshot_id=snapshot.id) as sb:
     sb.run("python -c 'import numpy; print(numpy.__version__)'")
     assert sb.read("/opt/config.yaml") == b"model: gpt-5\n"
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const running = await client.createSandbox(baseSnapshotId, { name: "setup-box" });
+const running = await sandboxes.createSandbox(baseSnapshotId, { name: "setup-box" });
 await running.run("pip install numpy pandas scikit-learn", { timeout: 180 });
 await running.write("/opt/config.yaml", "model: gpt-5\n");
 
@@ -462,7 +466,7 @@ console.log(snapshot.id, snapshot.source_sandbox_id);
 
 await running.delete();
 
-const sandbox = await client.createSandbox(snapshot.id);
+const sandbox = await sandboxes.createSandbox(snapshot.id);
 try {
   await sandbox.run("python -c 'import numpy; print(numpy.__version__)'");
   const cfg = await sandbox.read("/opt/config.yaml");
@@ -474,18 +478,18 @@ try {
 
 > [!注意]
 >
-> 默认情况下，捕获仅保留**文件系统**。已安装的软件包（在`/usr/local`、`/root`、`/opt`、主目录等下）和写入这些位置的文件将被保留，就像`/tmp`一样。只有 `/dev/shm` 是 tmpfs，因此其他所有内容都位于沙箱的磁盘上。正在运行的进程、打开的套接字和内存中的状态都不会被保留：启动新的沙箱并再次启动您需要的进程，或者[capture memory too](#resume-from-memory)。
+> 默认情况下，捕获仅保留**文件系统**。已安装的软件包（在 `/usr/local`、`/root`、`/opt`、主目录等下）和写入这些位置的文件将被保留，`/tmp` 也是如此。只有 `/dev/shm` 是 tmpfs，因此其他所有内容都位于沙箱的磁盘上。正在运行的进程、打开的套接字和内存中的状态都不会被保留：启动新的沙箱并再次启动您需要的进程，或者[capture memory too](#resume-from-memory)。
 
 > [!提示]
 >
 > 您可以通过**名称**而不是 ID 从快照启动沙箱 - 当您知道捕获的人类可读标签时会很方便：
 >
 > ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> sb = client.create_sandbox(snapshot_name="ml-ready")
+> sb = sandboxes.create_sandbox(snapshot_name="ml-ready")
 > ```
 >
 > ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> const sb = await client.createSandbox({ snapshotName: "ml-ready" });
+> const sb = await sandboxes.createSandbox({ snapshotName: "ml-ready" });
 > ```
 >
 > 最多传递 `snapshot_id` / `snapshot_name` 之一（或 TypeScript 中的 `snapshotId` / `snapshotName`）。省略两者以使用`system/default:latest`。
@@ -520,7 +524,7 @@ curl -X POST \
 
 当内存被捕获时，响应报告`memory_snapshot_size_bytes`。 `include_memory` 需要一个正在运行或停止的沙箱，并且它不能与 `checkpoint` 或 `docker_image` 结合使用。
 
-一些沙箱在无法携带内存映像的覆盖文件系统运行时上运行。捕获一个会返回`include_memory is not supported for overlay-rootfs sandboxes`。 LangSmith 分配该运行时，因此它不是您为每个沙箱选择的东西。
+一些沙箱在无法携带内存映像的覆盖文件系统运行时上运行。捕获一个返回`include_memory is not supported for overlay-rootfs sandboxes`。 LangSmith 分配该运行时，因此它不是您为每个沙箱选择的东西。
 
 create 上的两个字段控制另一半：|领域 |它有什么作用 |
 | - | - |
@@ -545,26 +549,26 @@ curl -X POST "$LANGSMITH_ENDPOINT/api/v2/sandboxes/boxes" \
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # List all snapshots in the workspace
-snapshots = client.list_snapshots()
+snapshots = sandboxes.list_snapshots()
 for s in snapshots:
     print(s.id, s.name, s.status)
 
 # Fetch a single snapshot by ID
-snapshot = client.get_snapshot("550e8400-e29b-41d4-a716-446655440000")
+snapshot = sandboxes.get_snapshot("550e8400-e29b-41d4-a716-446655440000")
 
 # Delete a snapshot (fails if any sandbox still references it)
-client.delete_snapshot(snapshot.id)
+sandboxes.delete_snapshot(snapshot.id)
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const snapshots = await client.listSnapshots();
+const snapshots = await sandboxes.listSnapshots();
 for (const s of snapshots) {
   console.log(s.id, s.name, s.status);
 }
 
-const snapshot = await client.getSnapshot("550e8400-e29b-41d4-a716-446655440000");
+const snapshot = await sandboxes.getSnapshot("550e8400-e29b-41d4-a716-446655440000");
 
-await client.deleteSnapshot(snapshot.id);
+await sandboxes.deleteSnapshot(snapshot.id);
 ```
 
 > [!注意]
@@ -572,17 +576,17 @@ await client.deleteSnapshot(snapshot.id);
 > `list_snapshots` / `listSnapshots` 在服务器端分页（默认页面大小 50，最大 500）并接受可选过滤器：`name_contains` / `nameContains`（名称中不区分大小写的子字符串）、`limit` (1–500) 和 `offset` (≥ 0）。通过前进 `offset` 翻页结果。
 >
 > ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> page = client.list_snapshots(name_contains="ml", limit=100)
+> page = sandboxes.list_snapshots(name_contains="ml", limit=100)
 > ```
 >
 > ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> const page = await client.listSnapshots({ nameContains: "ml", limit: 100 });
+> const page = await sandboxes.listSnapshots({ nameContains: "ml", limit: 100 });
 > ```
 
 ## 停止沙箱停止的沙箱会保留其文件系统，下一个请求会自动唤醒它。您不需要自己启动它：发送您想要运行的命令，沙箱就会回来为其提供服务。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-sb = client.create_sandbox(snapshot_id=snapshot.id, name="my-vm")
+sb = sandboxes.create_sandbox(snapshot_id=snapshot.id, name="my-vm")
 sb.run("echo 'hello' > /tmp/state.txt")
 
 # Stop early to release resources. The idle timeout does this for you.
@@ -594,7 +598,7 @@ assert result.stdout.strip() == "hello"
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-const sb = await client.createSandbox(snapshot.id, { name: "my-vm" });
+const sb = await sandboxes.createSandbox(snapshot.id, { name: "my-vm" });
 await sb.run("echo 'hello' > /tmp/state.txt");
 
 await sb.stop();

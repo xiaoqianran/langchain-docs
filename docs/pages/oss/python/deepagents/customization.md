@@ -2671,10 +2671,10 @@ You configure sandboxes by passing a sandbox backend to `backend` when creating 
 > from deepagents import create_deep_agent
 > from deepagents.backends import LangSmithSandbox
 > from langchain_anthropic import ChatAnthropic
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > agent = create_deep_agent(
@@ -2694,7 +2694,7 @@ You configure sandboxes by passing a sandbox backend to `backend` when creating 
 >         }
 >     )
 > finally:
->     client.delete_sandbox(ls_sandbox.name)
+>     sandboxes.delete_sandbox(ls_sandbox.name)
 > ```
 
 > [tab] Daytona

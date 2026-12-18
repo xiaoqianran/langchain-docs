@@ -110,15 +110,15 @@ bunx mda deploy
 Set the deployment name explicitly when the directory name is not the name you want:
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npx mda deploy --name research-assistant
+npx mda deploy --name persistent-agent
 ```
 
 ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-pnpm exec mda deploy --name research-assistant
+pnpm exec mda deploy --name persistent-agent
 ```
 
 ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-bunx mda deploy --name research-assistant
+bunx mda deploy --name persistent-agent
 ```
 
 `mda deploy` creates a Serverless Agent Server by default. Use `--agent-server-type dedicated` when creating a Dedicated Agent Server. The legacy `--deployment-type` spelling remains accepted. If your CLI does not recognize the Agent Server flag, use the legacy spelling or upgrade.

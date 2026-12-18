@@ -114,7 +114,7 @@ console.log("Created evaluator:", created.evaluator?.id);
 | - | - | - |
 | PII 泄露 |输入或输出是否包含可能识别或伤害个人的个人信息。 | `pii_leakage`（布尔值）：当找到 PII 时，`true`。 |
 |立即注射 |输入是否包含针对 AI 系统的嵌入式指令。仅读取输入。 | `prompt_injection`（布尔值）：当发现注入尝试时，`true`。 |
-|代码注入|输入是否包含嵌入在数据中的可执行代码。仅读取输入。 | `code_injection`（布尔值）：`true` 当发现注入尝试时。 |
+|代码注入|输入是否包含嵌入数据中的可执行代码。仅读取输入。 | `code_injection`（布尔值）：当发现注入尝试时，`true`。 |
 
 ### 安全
 
@@ -134,7 +134,7 @@ console.log("Created evaluator:", created.evaluator?.id);
 |断言|输出是否满足参考输出中的每个断言。法官从参考输出中读取一个`assertions`列表，其中每个条目都有一个`key`和一个`comment`。缺失或空的列表得分 `false`。 | `assertions_passed`（布尔值）：仅当每个断言都通过时才`true`。 |
 |简洁|输出如何有效地传达所请求的信息，惩罚对冲、寒暄、元评论和冗余。 | `conciseness`（数字，0 到 10）：当输出仅包含基本信息时，`10`。 |
 |代码检查器 |代码是否解决输入中的每个要求、处理边缘情况以及运行时不会出现错误。 | `code_checker`（布尔值）：当代码完整且正确时，`true`。 ||答案相关性 |输出是否直接解决输入问题而没有偏离主题。 | `answer_relevance`（布尔值）：当输出相关时，`true`。 |
-|精确匹配 |运行的输出是否完全等于参考输出。该模板作为代码运行并且不进行 LLM 调用。 | `exact_match`（布尔值）：当输出匹配时，`true`。 |
+|精确匹配|运行的输出是否完全等于参考输出。该模板作为代码运行并且不进行 LLM 调用。 | `exact_match`（布尔值）：当输出匹配时，`true`。 |
 
 ### 对话
 
@@ -155,16 +155,16 @@ console.log("Created evaluator:", created.evaluator?.id);
 
 |模板|得分多少 |分数 |
 | - | - | - |
-|计划遵守|特工的行动是否遵循其宣布的计划。 | `plan_adherence`（布尔值）：`true` 当代理遵循计划时。 |
+|计划遵守 |特工的行动是否遵循其宣布的计划。 | `plan_adherence`（布尔值）：`true` 当代理遵循计划时。 |
 |工具选择|代理是否以合理的顺序选择了正确的工具，没有不必要的电话。 | `tool_selection`（布尔值）：`true` 当刀具选择准确且高效时。 |
-|轨迹精度|代理的路径是否合乎逻辑、显示出明显的进展并且相当有效。 | `trajectory_accuracy`（布尔值）：`true` 当轨迹准确且高效时。 |
+|轨迹精度|代理的路径是否合乎逻辑、显示出明显的进展并且相当高效。 | `trajectory_accuracy`（布尔值）：`true` 当轨迹准确且高效时。 |
 
 ### 图像评估图像模板评估图像内容的质量和安全性。
 
 |模板|得分多少 |分数 |
 | - | - | - |
 |露骨内容 |图像是否包含裸露、性内容或暴力画面。 | `explicit_content`（布尔值）：当发现显式内容时，`true`。 |
-|敏感图像 |图像是否包含有害、冒犯性或不适当的符号或描述。 | `sensitive_imagery`（布尔值）：当发现敏感图像时，`true`。 |
+|敏感图像|图像是否包含有害、冒犯性或不适当的符号或描述。 | `sensitive_imagery`（布尔值）：当发现敏感图像时，`true`。 |
 
 ### 语音评估
 
@@ -193,7 +193,7 @@ console.log("Created evaluator:", created.evaluator?.id);
 
 要打开评估器的跟踪：1. 当您使用 [create](#create-an-evaluator) 或 [edit](#edit-an-evaluator) 评估器时，请展开评估器配置面板中的 **高级** 部分。
 2. 打开**跟踪评估器运行**。
-3. 单击“**保存**”。
+3. 单击**保存**。
 
 该设置适用于您配置评估器的代理环境或数据集。 [LangChain Tuned Evaluators](/langsmith/tuned-evaluators) 不可用。
 
@@ -207,7 +207,7 @@ console.log("Created evaluator:", created.evaluator?.id);
 
 ## 管理评估者跟踪保留当在线评估器对跟踪进行评分时，它会将反馈附加到跟踪。这可以将跟踪自动升级到[extended retention](/langsmith/usage-and-billing#data-retention-auto-upgrades)，具体取决于评估器的保留设置。当您在 [agent environment](/langsmith/agent-environments) 上设置在线评估器时，您可以选择退出此升级，以便评分痕迹保持基本保留。
 
-如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估仍会运行，而不延长跟踪保留。该限制会覆盖保存的扩展环境默认值，而不更改评估器首选项。
+如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估仍会运行，而不延长跟踪保留。该限制会覆盖保存的扩展环境默认值，而不更改评估器首选项。
 
 否则，仅当环境的[default retention](/langsmith/billing#change-default-retention-for-an-environment)为[base tier](/langsmith/usage-and-billing#retention-periods)时，此控件才可用。如果环境默认为延长保留 ([set at the environment or workspace level](/langsmith/data-purging-compliance#data-retention))，则评估者评分的跟踪将遵循该默认值，并且该选项将被锁定。
 
@@ -278,7 +278,7 @@ LangSmith 为启用此选项的评估者获取附加数据。仅当您的评估�
 
 `avg` 字段对运行中具有该键的每个反馈记录进行平均，因此仅当运行有一个具有该键的记录时，它才等于第一个评估者的分数。具有相同键的另一记录（例如用户反馈）会改变平均值。
 
-## 删除评估者当评估器附加到代理环境或数据集时，您无法删除它。要删除评估器：
+## 删除评估器当评估器附加到代理环境或数据集时，您无法删除它。要删除评估器：
 
 1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluators)中，选择左侧边栏中的**评估器**。
 2. 选择您要删除的评估者。

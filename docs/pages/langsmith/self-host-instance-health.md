@@ -30,6 +30,10 @@ The page shows the whole installation, not only your organization. Every instanc
 
 ## What the page shows
 
+Use **Services** to filter the charts and select a time range. For example, compare ingestion request rates with errors and latency over the last hour.
+
+![Instance page showing SmithDB pod status and ingestion charts for the last hour](https://mintcdn.com/langchain-5e9cc07a/ZY67E9Ub2oaVStSy/images/self-host-instance-ingestion.png?fit=max\&auto=format\&n=ZY67E9Ub2oaVStSy\&q=85\&s=7a5352be7a63069ac325a3ac7ad91629)
+
 Charts are grouped by service. A section appears only when the installation runs that service and LangSmith collected data for it in the selected time range.
 
 | Section | What it shows |

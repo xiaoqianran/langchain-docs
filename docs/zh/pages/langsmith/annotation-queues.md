@@ -28,7 +28,7 @@ LangSmith支持两种队列样式：
 |评分标准反馈 |是的 |是的 |
 |审稿人笔记|是的 |没有 |
 |断言|仅限引擎建议的运行 |没有 |
-|添加到数据集|是的 |是的 |
+|添加到数据集 |是的 |是的 |
 |默认数据集 |是的 |没有 |
 |自动化规则 |是的 |是的 |
 
@@ -80,7 +80,7 @@ LangSmith支持两种队列样式：
 每个队列使用两种布局之一：* **默认视图**：在跑步的[trajectory](/langsmith/view-traces#trajectory-view)中打开跑步项目，滚动到正在评分的回合。审阅者按照跟踪中出现的方式阅读对话，而不是原始输入和输出。该视图是只读的。参考输出和附件移至运行的 [**Details**](/langsmith/view-traces#details-view) 面板。有关完整审核流程，请参阅[Review a single-run queue](#review-a-single-run-queue)。
 * **经典跟踪视图**：默认关闭。启用后，运行项目将以经典布局打开，审阅者可以在其中编辑运行的输入、输出和消息。启用它还会显示这些设置：
 
-  * 一个选择器，可隐藏运行输入和输出中选定的 JSON 路径。从样本运行构建的复选框中选择字段，或输入路径。保存队列后将出现选择器。
+  * 一个选择器，可隐藏运行输入和输出中选定的 JSON 路径。从示例运行构建的复选框中选择字段，或输入路径。保存队列后将出现选择器。
   * **显示反馈**：显示正在运行的反馈。
   * **显示元数据**：显示运行的元数据。
 
@@ -90,7 +90,7 @@ LangSmith支持两种队列样式：
 
 * **启用运行预订**：预订项目会将其锁定一段时间内供您审阅。当项目被保留时，其他审阅者可以查看它，但无法添加反馈或注释。如果所有工作区成员都查看每次运行，则预约将被禁用。
 
-  如果审阅者查看了某个项目然后离开而未将其标记为已完成，则预订将在指定的**预订长度**后过期。然后，该项目将被释放回队列中，并可由另一位审阅者保留。
+  如果审阅者查看了某个项目然后离开而未将其标记为已完成，则预订将在指定的**预订长度**后过期。然后，该项目被释放回队列中，并可以由另一位审阅者保留。
 
 * **每次运行的审阅者数量**：这决定了必须将项目标记为已完成才能从队列中删除的审阅者数量。
 
@@ -127,7 +127,7 @@ LangSmith支持两种队列样式：
 
 要复制标题：
 
-1. 在空白的 **反馈评分细则** 部分中，单击 **复制现有评分细则**。选择器列出了工作区的其他单次运行队列，最近更新的最先列出。使用 **搜索队列...** 来过滤列表。
+1. 在空白的**反馈评分细则**部分中，单击**复制现有评分细则**。选择器列出了工作区的其他单次运行队列，最近更新的最先列出。使用 **搜索队列...** 来过滤列表。
 2. 选择源队列。预览会列出每个项目的键、类型、要求和条件。
 3. 单击“**复制 *N* 个项目**”，其中 *N* 是要复制的项目数。
 
@@ -178,7 +178,7 @@ LangSmith支持两种队列样式：
 有多种方法可以用项目填充单次运行队列：
 
 * **从详细信息视图**：在[agent environment](/langsmith/agent-environments)的**跟踪**页面上，单击任意行以打开[Details view](/langsmith/view-traces#details-view)中的侧面板。该面板提供两个操作，每个操作都有固定的范围：* **添加到** ：在运行标题中，打开此菜单并选择 **添加到注释队列**。这会将您选择的运行添加为运行项目。
-  * **将线程添加到注释队列**：在 **轨迹**、**转弯** 和 **详细信息** 选项卡旁边，单击 图标。这会将整个线程添加为线程项。
+  * **将线程添加到注释队列** ：在 **轨迹**、**转弯** 和 **详细信息** 选项卡旁边，单击 图标。这会将整个线程添加为线程项。
 
   这两个操作都会打开一个弹出窗口，您可以在其中选择现有队列或创建新队列。
 
@@ -208,7 +208,7 @@ LangSmith支持两种队列样式：
 >
 > 您可以在单个操作中最多将 **100** 个运行或线程添加到注释队列。要排队更多，请以 100 或更少的批次重复添加流程。手动将运行或线程添加到队列中不会更改跟踪保留。每个跟踪都会保留为其项目配置的保留，除非另一个操作将其扩展。
 
-自动化规则的工作方式有所不同：**扩展数据保留**切换是[on by default](/langsmith/rules#configure-retention-for-rule-actions)，用于**添加到注释队列**操作。运行规则升级包含每个匹配运行的整个跟踪，线程规则升级匹配线程中的每个跟踪。如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，规则仍将项目添加到队列中，而不升级跟踪。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+自动化规则的工作方式有所不同：**扩展数据保留**切换是[on by default](/langsmith/rules#configure-retention-for-rule-actions)，用于**添加到注释队列**操作。运行规则升级包含每个匹配运行的整个跟踪，线程规则升级匹配线程中的每个跟踪。如果组织或工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，规则仍将项目添加到队列中，而不升级跟踪。对于完全保留模型，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 ### 查看单次运行队列
 
@@ -227,11 +227,11 @@ LangSmith支持两种队列样式：
 
    当您填写标题项目时：* 对于 [multi-select](/langsmith/set-up-feedback-criteria#allow-multiple-selections) 商品，请选择每个适用的类别。清除选择会删除该反馈。
    * 对于超过 10 个类别的项目，请在搜索框中键入以查找类别。
-   * 当您回答之前的项目时，带有 [conditions](#add-conditions-to-rubric-items) 的项目会出现或成为必填项目。如果对先前答案的更改隐藏了某个项目，LangSmith 会删除您对该项目的答案。
+   * 当您回答前面的项目时，带有 [conditions](#add-conditions-to-rubric-items) 的项目会出现或成为必填项。如果对先前答案的更改隐藏了某个项目，LangSmith 会删除您对该项目的答案。
    * 已回答的项目显示复选标记。必填项目显示红色星号。
    * 要完成该项目，请单击 **下一步（标记为已完成）**。在**需要审核**中的最后一项上，按钮显示**完成**。如果您在填写显示的每个必填项目之前单击它，LangSmith 会列出仍然缺少的项目。
 
-   要从所有工作区成员的队列中删除当前项目，请单击 **从队列中删除**（左侧面板中项目上的图标，或 <kbd>⌘ ⌫</kbd>），然后确认。当其他审阅者完全保留某个项目时，您无法删除该项目。
+   要从所有工作区成员的队列中删除当前项目，请单击 **从队列中删除**（左侧面板中项目上的图标，或 <kbd>⌘ ⌫</kbd>），然后确认。当其他审阅者已完全保留项目时，您无法删除该项目。
 
    > [!注意]
    >
@@ -251,7 +251,7 @@ LangSmith支持两种队列样式：
 
 ### 创建一个成对队列
 
-1. 转至 **数据集和实验**，打开数据集，然后选择您想要比较的**两个实验**。2. 单击**注释**。在弹出窗口中，选择 **添加到成对注释队列**。 （在恰好选择了两个实验之前，该按钮将被禁用。）
+1. 转到**数据集和实验**，打开数据集，然后选择**要比较的**两个实验**。2. 单击**注释**。在弹出窗口中，选择 **添加到成对注释队列**。 （在恰好选择了两个实验之前，该按钮将被禁用。）
 
    ![Popover showing the "Add to Pairwise Annotation Queue" card highlighted after two experiments are selected.](https://mintcdn.com/langchain-5e9cc07a/jimZt8pd1vc7LfPM/langsmith/images/pairwise-annotation-queue-popup.png?fit=max\&auto=format\&n=jimZt8pd1vc7LfPM\&q=85\&s=ef08b7166abce2d890ba4b9be8cae927)
 
@@ -292,7 +292,7 @@ PAQ 的主要区别：* **实验**：您必须预先提供两个实验会话。 
 
 ![Pairwise review screen showing runs side-by-side with the feedback pane containing A/B/Equal buttons and keyboard shortcuts.](https://mintcdn.com/langchain-5e9cc07a/jimZt8pd1vc7LfPM/langsmith/images/pairwise-annotation-queue-review-feedback-pane.png?fit=max\&auto=format\&n=jimZt8pd1vc7LfPM\&q=85\&s=b144d168c4f4fd1f624c1d0fd5ce7e3e)> [!提示]
 >
-> 考虑将已经有用户反馈（例如，反对）的运行路由到单运行队列中进行分类，并路由到成对队列中，以便与更强的基线进行头对头比较。这可以帮助您快速识别回归。要了解有关如何从 LLM 申请中获取用户反馈的更多信息，请按照 [attaching user feedback](/langsmith/attach-user-feedback) 上的指南进行操作。
+> 考虑将已经有用户反馈（例如，反对）的运行路由到单运行队列中进行分类，并路由到成对队列中，以便与更强的基线进行头对头比较。这可以帮助您快速识别回归。 To learn more about how to capture user feedback from your LLM application, follow the guide on [attaching user feedback](/langsmith/attach-user-feedback).
 
 ## 视频指南
 
@@ -300,6 +300,6 @@ PAQ 的主要区别：* **实验**：您必须预先提供两个实验会话。 
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/annotation-queues.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

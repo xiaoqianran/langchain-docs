@@ -104,7 +104,7 @@ LangSmith 根据[workspace](/langsmith/administration-overview#workspaces) 测�
 
 > [!注意]
 >
-> 对于**仅具有多个工作空间**的组织：为简单起见，LangSmith 将免费跟踪纳入**仅第一个工作空间**的成本计算中。实际上，任何工作空间都可以“消耗”免费跟踪。因此，尽管多工作空间组织的工作区级别支出限制是近似值，但组织级别支出限制是绝对的。
+> 对于**仅具有多个工作空间**的组织：为简单起见，LangSmith 将免费跟踪纳入**仅第一个工作空间**的成本计算中。实际上，任何工作空间都可以“消耗”免费跟踪。因此，虽然多工作空间组织的工作区级别支出限制是近似值，但组织级别支出限制是绝对的。
 
 ### 配置跟踪层分布
 
@@ -128,7 +128,7 @@ LangSmith 有两个跟踪层：基础跟踪层和扩展跟踪层。有关您的�
 
 您可以单独为每个[agent environment](/langsmith/agent-environments)设置默认保留层，选择基本或扩展。要为整个代理设置层，请在每个环境上设置它。要自定义延长的持续时间，请使用 [workspace-level configuration](/langsmith/data-purging-compliance#customize-extended-retention-policy)（仅限企业）。
 
-如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，新跟踪将使用基本保留，无论保存的环境默认值如何。当限制处于活动状态时，您无法将环境的默认值从基本环境更改为扩展环境。
+如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，新跟踪将使用基本保留，无论保存的环境默认值如何。当限制处于活动状态时，您无法将环境的默认值从基本环境更改为扩展环境。
 
 要更改环境的默认保留：
 
@@ -220,7 +220,7 @@ flowchart LR
 | - | - | - |
 |小| 0.8 个 vCPU/2 GiB | 0.072 路易斯安那州立大学 |
 |中等| 4 个 vCPU/4 GiB | 0.306 路易斯安那州立大学 |
-|大| 8 个 vCPU / 8 GiB | 0.612 路易斯安那州立大学 |专用部署始终按其最短运行时间及其数据库收费。此表假设数据库大小与计算大小匹配：
+|大| 8 个 vCPU / 8 GiB | 0.612 路易斯安那州立大学 |A Dedicated deployment is charged for its minimum runtime and its database at all times. This table assumes the database size matches the compute size:
 
 |专用尺寸|运行时+数据库|最低总数 |
 | - | - | - |
@@ -230,9 +230,9 @@ flowchart LR
 
 > [!注意]
 >
-> 专用最小运行时间为 2 个 API 服务器副本和 1 个队列工作线程。 [Autoscaling](/langsmith/cloud-platform-features#scaling) 添加 API 服务器或队列工作副本。每个添加的副本都会花费与其大小相应的添加副本速率。
+> The Dedicated minimum runtime is 2 API server replicas and 1 queue worker. [Autoscaling](/langsmith/cloud-platform-features#scaling) adds API server or queue worker replicas. Each added replica costs the added replica rate for its size.
 
-下表显示了每个专用大小的最短运行时间和添加的副本率：
+The following table shows the minimum runtime and the added replica rate for each Dedicated size:
 
 |专用尺寸|最短运行时间 |每个添加的副本 |
 | - | - | - |
@@ -240,9 +240,9 @@ flowchart LR
 |中等| 6 个 vCPU/12 GiB | +0.171 路易斯安那州立大学 |
 |大| 12 个 vCPU/24 GiB | +0.342 路易斯安那州立大学 |
 
-GCP 中LangSmith 云上的专用数据库容量为：
+Dedicated database capacity on LangSmith Cloud in GCP is:
 
-|数据库大小|产能 |每小时数据库成本|
+|数据库大小 |产能 |每小时数据库成本|
 | - | - | - |
 |小| 1 个 vCPU / 4 GiB | 0.277 路易斯安那州立大学 |
 |中等| 2 个 vCPU / 8 GiB | 0.554 路易斯安那州立大学 |
@@ -303,7 +303,7 @@ flowchart TB
 下表显示了两项更改的效果。每月费用使用 720 小时：
 
 * **更短的缩减时间**：无服务器小型部署每个工作日、每月 22 天接收 2 小时的请求。
-* **多个图表**：三个代理在 GCP 上的专用小型部署上运行。|改变|之前 |之后 |
+* **多个图表**：三个代理在 GCP 上的专用小型部署上运行。|改变 |之前 |之后|
 | - | - | - |
 |更短的缩减时间| `1 week`（默认）：720 小时正常运行时间，\~51.84 LSU 使用 | `1 hour`：\~66 小时的正常运行时间，\~4.75 LSU 使用量。节省约 47.09 LSU。 |
 |多个图表 | 3 次部署：\~1,152 LSU | 1 个部署，包含 3 个图表：\~384 LSU。节省约 768 LSU。 |

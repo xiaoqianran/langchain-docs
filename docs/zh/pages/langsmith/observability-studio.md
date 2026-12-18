@@ -148,7 +148,7 @@ Studio 允许您通过针对预定义的 LangSmith [dataset](/langsmith/evaluati
 
 > [!注意]
 >
-> Studio 实验遵循与其他实验相同的 [data retention](/langsmith/usage-and-billing#data-retention) 规则：默认情况下以延长保留时间创建运行。如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，实验运行将使用基本保留。更多详情请参考[How retention affects downstream features](/langsmith/usage-and-billing#how-retention-affects-downstream-features)。
+> Studio 实验遵循与其他实验相同的 [data retention](/langsmith/usage-and-billing#data-retention) 规则：默认情况下以延长保留时间创建运行。如果组织或工作空间[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，实验运行使用基础保留。更多详情请参考[How retention affects downstream features](/langsmith/usage-and-billing#how-retention-affects-downstream-features)。
 
 ### 实验设置1. 启动实验。单击 Studio 页面右上角的 **运行实验** 按钮。
 2. 选择您的数据集。在出现的模式中，选择要用于实验的数据集（或特定的数据集拆分），然后单击 **开始**。

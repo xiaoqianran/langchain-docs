@@ -8,7 +8,7 @@
 
 > [!注意]
 >
-> LLM 网关位于[beta](/langsmith/release-stages)。
+> LLM Gateway 位于[beta](/langsmith/release-stages)。
 
 数据策略控制通过 [LLM Gateway](/langsmith/llm-gateway) 的请求内容会发生什么情况：
 
@@ -47,7 +47,7 @@ PII 编辑需要单独的权利，默认情况下该权利处于关闭状态，�
 **模式匹配（即时）**下的类型与正则表达式匹配：|类别 |检测到的模式 |
 | - | - |
 | **电子邮件** |电子邮件地址模式 |
-| **美国电话号码** |常见的美国格式，例如 `415-555-1234` 和 `+1 (415) 555-1234`。裸露的10位数字不匹配|
+| **美国电话号码** |常见的美国格式，例如 `415-555-1234` 和 `+1 (415) 555-1234`。裸露的10位数字不匹配 |
 | **美国社会安全号码** |美国 SSN 模式，例如 `123-45-6789` |
 
 **模型检测（较慢）** 下的类型由 Presidio 匹配：
@@ -63,7 +63,7 @@ PII 编辑需要单独的权利，默认情况下该权利处于关闭状态，�
 **Redact Secrets** 选项检测常见的 API 密钥、令牌和凭据，并从请求中对它们进行编辑：|类别 |检测到的模式 |
 | - | - |
 | **LangSmith** |个人访问令牌、服务密钥、旧 API 密钥 |
-| **AWS** |访问令牌|
+| **AWS** |访问令牌 |
 | **GitHub** |个人访问令牌、细粒度 PAT、OAuth 令牌、应用程序令牌 |
 | **GitLab** |个人访问令牌 |
 | **人工智能提供商** | OpenAI API 密钥、Anthropic API 密钥 |
@@ -81,13 +81,13 @@ PII 编辑需要单独的权利，默认情况下该权利处于关闭状态，�
 
 ## 存储跟踪内容
 
-**存储跟踪内容**选项控制请求和响应正文是否存储在网关跟踪中。它对所有组织都是关闭的，并且数据策略会针对策略匹配的请求将其打开。要存储内容而不编辑任何内容，请创建一个仅选择 **存储跟踪内容** 的数据策略。当多个数据策略与一个请求匹配时，由最具体的范围决定。如果同一范围内的策略不一致，则不会存储内容。关闭内容后，跟踪仍会记录元数据，例如令牌使用情况、延迟、状态、模型信息和策略评估结果。有关网关跟踪出现的位置、它们携带哪些元数据以及跟踪内容如何影响计费，请参阅[View LLM Gateway traces](/langsmith/llm-gateway-traces)。
+**存储跟踪内容**选项控制请求和响应正文是否存储在网关跟踪中。它对所有组织都是关闭的，并且数据策略会针对策略匹配的请求将其打开。要存储内容而不编辑任何内容，请创建一个仅选择 **存储跟踪内容** 的数据策略。当多个数据策略与请求匹配时，由最具体的范围决定。如果同一范围内的策略不一致，则不会存储内容。关闭内容后，跟踪仍会记录元数据，例如令牌使用情况、延迟、状态、模型信息和策略评估结果。有关网关跟踪出现的位置、它们携带哪些元数据以及跟踪内容如何影响计费，请参阅[View LLM Gateway traces](/langsmith/llm-gateway-traces)。
 
 ## 创建数据策略
 
 > [!警告]
 >
-> 创建和管理策略需要 `organization:gateway:manage` 权限。选择用户组也需要`organization:user-groups:read`；有关可用性和设置，请参阅[User Groups](/langsmith/user-groups)。
+> 创建和管理策略需要 `organization:gateway:manage` 权限。组织管理员和组织操作员默认拥有它。有关每个组织角色可以执行的操作，请参阅[Organization roles](/langsmith/rbac#organization-roles)。选择用户组也需要`organization:user-groups:read`；有关可用性和设置，请参阅[User Groups](/langsmith/user-groups)。
 
 1. 转至 **LLM Gateway** 并选择 **策略** 选项卡。
 2. 单击**+ 策略**。
@@ -100,7 +100,7 @@ PII 编辑需要单独的权利，默认情况下该权利处于关闭状态，�
 
 数据策略适用于在其配置范围内通过网关的所有请求。它们立即生效。
 
-## 编辑内容如何显示当检测到 PII 或秘密时，发送给提供者的请求和 LangSmith 跟踪中的内容将被替换为占位符。例如：
+## 编辑内容如何显示当检测到 PII 或秘密时，发送给提供者的请求和LangSmith 跟踪中的内容将被替换为占位符。例如：
 
 **原始请求：**
 
@@ -120,9 +120,9 @@ Please process the refund for [SAFE_TO_USE:PERSON_kbqdjxyz], SSN [SAFE_TO_USE:US
 
 占位符遵循格式 `[SAFE_TO_USE:<CATEGORY>_<suffix>]`：
 
-* **SAFE_TO_USE:** 固定前缀，将值标记为经过编辑的占位符。
-* **\<CATEGORY>:** 检测到的类型。例如：`PERSON`、`LOCATION`、`US_SSN`、`US_PHONE_NUMBER`、`OPENAI_API_KEY`、`GITHUB_PAT`、`LANGSMITH_PERSONAL_TOKEN`。
-* **\<suffix>:** 8 个字符的标签。在一个请求中出现两次的值两次都会获得相同的占位符，并且标签无法在请求之间关联。
+* `SAFE_TO_USE`：一个固定前缀，将值标记为经过编辑的占位符。
+* `<CATEGORY>`：检测到的类型，例如`PERSON`、`LOCATION`、`US_SSN`、`US_PHONE_NUMBER`、`OPENAI_API_KEY`、`GITHUB_PAT`、`LANGSMITH_PERSONAL_TOKEN`。
+* `<suffix>`：8 个字符的标签。在一个请求中出现两次的值两次都会获得相同的占位符，并且标签无法在请求之间关联。
 
 LangSmith 中的跟踪显示了编辑版本以及指示发生了编辑以及检测到哪些类别的元数据。
 
@@ -137,7 +137,7 @@ Confirming John Smith's SSN as 123-45-6789. I will process the full refund.
 ## 修订涵盖哪些内容
 
 **它涵盖的内容：*** 出站请求内容（发送给 LLM 提供商的消息）在离开网关之前会被扫描和编辑。
-* 编辑后的版本出现在 LangSmith 痕迹中。
+* 编辑后的版本出现在LangSmith 痕迹中。
 * 成功的提供者响应（无论是否流式传输）中的占位符都会在响应到达调用方之前恢复为原始值。
 
 **它不包括什么：**
@@ -145,18 +145,19 @@ Confirming John Smith's SSN as 123-45-6789. I will process the full refund.
 * **来自 LLM 提供商的响应：** 如果模型在其响应中生成敏感数据，则不会扫描或编辑该内容。仅扫描请求。
 * **提供程序错误：** 当提供程序返回 400 或更高的状态时，网关将原封不动地传递正文，因此调用者看到的是占位符而不是原始值。
 * **网关外部的应用程序跟踪：**您的应用程序接收恢复的值，因此它自己的跟踪可以捕获它们。
-* **数据已在您的跟踪中：** 修订仅适用于流经网关的请求。不扫描直接写入LangSmith API（绕过网关）的跟踪。* **平台级摄取：** 如果您的要求是防止 PII 进入 LangSmith，无论其如何到达（例如，数据驻留合规性），仅网关编辑是不够的。这需要摄取级编辑，这是一项单独的功能。
+* **数据已在您的跟踪中：** 修订仅适用于流经网关的请求。不扫描直接写入LangSmith API（绕过网关）的跟踪。* **平台级摄取：** 如果您的要求是防止 PII 进入LangSmith，无论其如何到达（例如，数据驻留合规性），仅网关编辑是不够的。这需要摄取级编辑，这是一项单独的功能。
 * **系统和开发人员提示：** 这些都会被跳过，以及作为单个 JSON 字符串到达​​的辅助工具调用元数据和工具调用参数。扫描用户消息、工具结果和结构化工具调用参数。
 
 **扫描仪失败打开失败：**如果扫描仪无法访问或出现错误，则请求将继续向提供者发送该阶段生成的内容。只有扫描超时才能阻止请求，并且仅当策略的超时操作设置为 **阻止请求** 时。
 
 覆盖范围很重要。如果您的安全模型要求敏感数据永远不会到达任何系统（而不仅仅是 LLM 提供商），请确保您了解网关覆盖哪些表面以及哪些表面需要额外的控制。
 
-## 后续步骤
-
-* [View LLM Gateway traces](/langsmith/llm-gateway-traces)：查看网关追踪的位置以及谁可以读取它们。
+## 另请参阅* [View LLM Gateway traces](/langsmith/llm-gateway-traces)：查看网关痕迹落在何处以及谁可以读取它们。
 * [Spend policies](/langsmith/llm-gateway-spend-policies)：在数据保护的同时添加成本控制。
+* [Model access policies](/langsmith/llm-gateway-model-access-policies)：控制每个主体可以调用哪些提供者和模型。
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/llm-gateway-data-policy.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

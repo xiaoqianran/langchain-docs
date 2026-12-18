@@ -2,7 +2,7 @@
 
 <!-- langchain-docs: Agent platform comparison | https://docs.langchain.com/langsmith/fleet/comparison -->
 
-# 代理平台对比
+# Agent platform comparison
 
 将 LangSmith Fleet 与 Claude Cowork、Amazon Quick、Google Workspace Studio 和 Microsoft Copilot 进行比较，为您的团队选择合适的企业代理平台
 
@@ -25,16 +25,16 @@
 | **模型支持** |三个[managed tiers](/langsmith/fleet/essentials#models)（Fast、Pro 和 Max）；企业部署的定制模型|仅克劳德| ❓ |双子座3 |精选OpenAI + Anthropic 型号；通过 Microsoft Foundry 自带 |
 | **界面** | Web 应用程序、Slack 应用程序、Teams 应用程序、API |桌面、移动、Slack、M365 连接器 | Web、桌面、浏览器扩展、Slack、Teams | Web 应用程序、Gmail 和聊天侧边栏 | Teams、M365 应用程序、网络、移动、Windows、Copilot Studio |
 | **部署** |云 (LangSmith) 或自托管 |默认本地； Anthropic云端远程 |云 (AWS) |云（谷歌）|云（微软）|
-| **自托管** | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详细信息 | ❌ | ❌ | ❌ | ❌ || **代码导出** | ✅ [Export to Deep Agents](/langsmith/fleet/code) | ❌ | ❌ | ❌ | ❌ |
-| **可观察性** | LangSmith 大规模追踪和评估 | OpenTelemetry 到 SIEM | CloudTrail + 运行日志 |活动选项卡+审核日志|应用程序洞察 + 权限 |
+| **自托管** | ✅ [Enterprise plan](/langsmith/enable-self-hosted-fleet) | ❌ | ❌ | ❌ | ❌ |
+| **代码导出** | ✅ [Export to Deep Agents](/langsmith/fleet/code) | ❌ | ❌ | ❌ | ❌ || **可观察性** | LangSmith 大规模追踪和评估 | OpenTelemetry 到 SIEM | CloudTrail + 运行日志 |活动选项卡+审核日志|应用程序洞察 + 权限 |
 | **平台许可证** |专有|专有|专有|专有|专有|
 | **代码出口许可证** |麻省理工学院 ([Deep Agents](/oss/python/deepagents/overview)) |不适用 |不适用 |不适用 |不适用 |
 
 ### 目标用户
 
-**舰队**涵盖组织范围和个人用例。团队可以构建专门构建的代理以在整个组织中共享（例如，为整个运营组织提供服务的供应商接收代理，或为每个客户经理在周一早上节省三十分钟的每周报告代理），并且任何用户都可以通过 Fleet 的通用默认聊天使用任何工具获得任何任务的帮助。其他平台专注于个人生产力、特定于生态系统的自动化或两者，但没有一个平台将无代码代理构建与组织范围的共享和代码导出结合起来。**Fleet** 还允许您设置工具级审批要求，以便代理在执行敏感步骤之前与您进行核对，并使用 [centralized inbox](https://smith.langchain.com/agents/inbox) 来审核、编辑和批准操作。在此比较中，没有其他平台提供涵盖所有代理的单一集中审批收件箱。
+**舰队**涵盖组织范围和个人用例。团队可以构建专门构建的代理以在整个组织中共享（例如，为整个运营组织提供服务的供应商接收代理，或为每个客户经理在周一早上节省三十分钟的每周报告代理），并且任何用户都可以通过 Fleet 的通用默认聊天使用任何工具获得任何任务的帮助。其他平台专注于个人生产力、特定于生态系统的自动化或两者，但没有一个平台将无代码代理构建与组织范围的共享和代码导出结合起来。
 
-|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
+**Fleet** 还允许您设置工具级审批要求，以便代理在执行敏感步骤之前与您进行核对，并使用 [centralized inbox](https://smith.langchain.com/agents/inbox) 来审核、编辑和批准操作。在此比较中，没有其他平台提供涵盖所有代理的单一集中审批收件箱。|特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |通用聊天代理 | ✅ [Fleet chat](https://smith.langchain.com/agents?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-fleet-comparison) | ✅ | ✅ | ❌ | ✅ |
 |无代码代理构建器 | ✅ | ❌ | ✅ | ✅ | ✅ |
@@ -48,9 +48,9 @@
 |通过 MCP 和 A2A 呼叫代理 | ✅ [Call over MCP and A2A](/langsmith/fleet/mcp-a2a-endpoints) | ❓ | ❓ | ❓ | ✅（预览）|
 |网络搜索| ✅（通过 Exa、Tavily）| ✅ | ✅ | ✅ | ✅ |
 
-### 企业控制和访问**Fleet** 提供 RBAC、基于属性的访问控制和每个代理共享权限（克隆、运行和编辑）。在此处比较的平台中，只有 Fleet 记录了基于每个 MCP 服务器属性的访问控制。所有平台都提供某种形式的 RBAC，但粒度各不相同。
+### 企业控制和访问
 
-**队列**允许工作区管理员为工作区中的每个代理和每个用户设置每周支出限制，并覆盖单个代理或用户的该限制。对于企业计费选项，[contact our sales team](https://www.langchain.com/contact-sales)。
+**Fleet** 提供 RBAC、基于属性的访问控制和每个代理共享权限（克隆、运行和编辑）。在此处比较的平台中，只有 Fleet 记录了基于每个 MCP 服务器属性的访问控制。所有平台都提供某种形式的 RBAC，但粒度各不相同。**队列**允许工作区管理员为工作区中的每个代理和每个用户设置每周支出限制，并覆盖单个代理或用户的该限制。对于企业计费选项，[contact our sales team](https://www.langchain.com/contact-sales)。
 
 |特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
@@ -91,7 +91,7 @@
 |特色| **舰队** | **克劳德·科沃克** | **亚马逊快速** | **Google Workspace Studio** | **微软副驾驶** |
 | - | - | - | - | - | - |
 |云托管| ✅ | ⚠️ | ✅ | ✅ | ✅ |
-|自托管 | ✅ [beta](/langsmith/enable-self-hosted-fleet)、[contact our sales team](https://www.langchain.com/contact-sales) 了解生产准备详细信息 | ❌ | ❌ | ❌ | ❌ |
+|自托管 | ✅ [Enterprise plan](/langsmith/enable-self-hosted-fleet) | ❌ | ❌ | ❌ | ❌ |
 |定制型号| ⚠️ [Enterprise only](/langsmith/fleet/essentials#custom-models) | ❌ | ❌ | ⚠️ | ⚠️ |
 |从您的应用程序呼叫代理 | ✅ [API access](/langsmith/fleet/code) | ✅ | ⚠️ | ❌ | ✅ |
 |导出到代码 | ✅ [Export to Deep Agents](/langsmith/fleet/code) | ❌ | ❌ | ❌ | ❌ |

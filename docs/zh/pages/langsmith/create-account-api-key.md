@@ -8,7 +8,7 @@
 
 ## API 密钥
 
-LangSmith支持三种不同权限和生命周期的API密钥：
+LangSmith 支持三种不同权限和生命周期的 API 密钥：
 
 * [**Personal Access Tokens (PATs)**](/langsmith/administration-overview#personal-access-tokens-pats)继承创建它们的用户的权限。将 PAT 用于个人脚本或工具。
 * [**Service keys**](/langsmith/administration-overview#service-keys) 范围为特定[workspaces](/langsmith/administration-overview#workspaces) 或整个[organization](/langsmith/administration-overview#organizations)。将服务密钥用于代理和生产服务。
@@ -20,9 +20,11 @@ LangSmith支持三种不同权限和生命周期的API密钥：
 
 **1.打开 API 密钥设置**
 
-导航至 [**Settings** page](https://smith.langchain.com/settings) 并选择 **API 密钥** 部分。
+导航至 [**Settings** page](https://smith.langchain.com/settings) 并选择 **API Keys** 部分。
 
-**2.配置密钥类型**对于服务密钥，选择 **完整组织** 或 **特定工作空间**。对于 **特定工作空间**，选择工作空间并选择组织角色：**组织查看者**（默认）或 **组织受限**。 **完整组织** 密钥可以使用内置组织角色，并且在企业计划中，可以使用自定义组织角色，但须遵守 [role assignment restrictions](/langsmith/rbac#restrict-roles)。自定义组织角色本身并不授予对工作区资源的访问权限。
+**2.配置密钥类型**
+
+对于 PAT，您可以选择 **默认工作空间**，当请求省略 `X-Tenant-Id` 标头时，LangSmith 将使用该工作空间。您无法选择[blocks PATs](/langsmith/administration-overview#control-pat-access-by-workspace)的工作空间。如果将其留空，LangSmith 将选择您所属的允许 PAT 的工作区。如果没有人允许 PAT，则您无法在组织中创建 PAT。对于服务密钥，选择 **完整组织** 或 **特定工作空间**。对于 **特定工作空间**，选择工作空间并选择组织角色：**组织查看者**（默认）或 **组织受限**。 **完整组织** 密钥可以使用内置组织角色，并且在企业计划中，可以使用自定义组织角色，但须遵守 [role assignment restrictions](/langsmith/rbac#restrict-roles)。自定义组织角色本身并不授予对工作区资源的访问权限。
 
 [Enterprise](/langsmith/pricing-plans) 用户还可以 [assign specific workspace roles](/langsmith/administration-overview#workspace-roles) 服务密钥，这可以独立于任何用户调整其权限。
 
@@ -105,13 +107,13 @@ LangSmith支持三种不同权限和生命周期的API密钥：
 
 在 **设置** > **API 密钥**中，选择 **跟踪** 以查看密钥。要删除密钥，请选择其删除操作并输入其描述进行确认。仅当您有权删除该密钥时，才会出现删除操作。
 
-`GET /api/v1/orgs/current/tracing-keys` 列出经过身份验证的用户可见的密钥。它返回`items`和`next_cursor`。使用`page_size`每页请求1-100个密钥；默认值为 50。将 `next_cursor` 作为 `cursor` 传递以请求下一页。可选的 `workspace_ids` 过滤器将结果限制为匹配可见工作区。
+`GET /api/v1/orgs/current/tracing-keys` 列出经过身份验证的用户可见的密钥。它返回`items`和`next_cursor`。使用`page_size`每页请求1-100个key；默认值为 50。将 `next_cursor` 作为 `cursor` 传递以请求下一页。可选的 `workspace_ids` 过滤器将结果限制为匹配可见工作区。
 
-列出密钥并不一定授予删除它的权限。对于无法访问完整范围的调用者，隐藏的工作区 ID 和名称将被省略。检查`can_delete`删除权限。
+列出密钥并不一定授予删除它的权限。对于无法访问完整范围的调用者，隐藏的工作区 ID 和名称将被省略。检查`can_delete`是否有删除权限。
 
 `DELETE /api/v1/orgs/current/tracing-keys/{api_key_id}` 删除跟踪键。重复删除返回`204 No Content`。允许删除：* **创建者**：创建者必须仍然是活跃的组织成员。
 * **组织关键管理者**：使用 `organization:service-key:manage` 的调用者，包括服务帐户自动化。
-* **工作区密钥管理者**：在每个剩余的选定工作区中具有 `workspaces:manage-keys` 的活跃成员。
+* **工作区密钥管理器**：在每个剩余的选定工作区中具有 `workspaces:manage-keys` 的活跃成员。
 
 创建、列出和删除端点可通过 HTTP 实现。生成的 SDK 密钥管理方法不会公开它们。已发布的跟踪密钥可与 SDK 的跟踪 API 配合使用。
 

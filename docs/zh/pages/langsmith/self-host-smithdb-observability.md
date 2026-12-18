@@ -104,7 +104,7 @@ smithdb:
       value: "warn,smithdb_query=debug,vortex=warn"
 ```
 
-确认可以从 LangSmith 命名空间访问收集器，应用图表，然后确认遥测数据到达。要设置或调整收集器，请参阅[Configure your collector for LangSmith telemetry](/langsmith/langsmith-collector)。
+确认可以从 LangSmith 命名空间访问收集器，应用图表，然后确认遥测数据到达。有关设置说明，请参阅[Configure your collector](/langsmith/export-backend#configure-your-collector)。
 
 ## 另请参阅
 

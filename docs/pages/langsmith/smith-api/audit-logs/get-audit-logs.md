@@ -6,7 +6,8 @@
 Retrieve audit log records for the authenticated user's organization in OCSF format.
 
 Requires both start_time and end_time parameters to filter logs within a date range.
-Supports cursor-based pagination.
+Returns the newest logs first. A page carries next_cursor, which is the value to send
+back as cursor for the next page, and null once the last page has been read.
 
 Returns results in OCSF API Activity (Class UID: 6003) format,
 which is compatible with security monitoring and SIEM tools.

@@ -8,6 +8,12 @@
 
 运行查询是迁移中最大的表面积，因此它们有自己的页面。有关弃用日期、最低 SDK 版本、评估行为以及适用于每种方法的代理提示，请参阅 [Migrate to SmithDB-backed APIs](/langsmith/smithdb-sdk-migration)。
 
+**After** 示例使用 v2 过滤器语法。
+
+> [!注意]
+>
+> **使用 ClickHouse 自托管 LangSmith。** 有关此后端支持的过滤器，请参阅 [legacy syntax reference](/langsmith/trace-query-syntax#filter-query-language)。
+
 ## 运行：查询
 
 查询从具有可选过滤和字段投影的项目运行。返回分页结果集。
@@ -18,7 +24,7 @@
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.list_runs()` | `client.runs.query()`（别名为`client.runs.query_v2()`）|
 >
@@ -26,25 +32,25 @@
 >>
 >> `client.runs.query()` 现在是异步的并返回一个分页器。使用 `async for` 进行迭代以获取所有页面上的单独运行，或者使用 `await` 进行迭代以获取第一页。
 >
-> 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/runs/RunsResource/query_v2)。
+> 有关完整参数和字段列表，请参阅[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/runs/RunsResource/query_v2)。
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.listRuns()` | `client.runs.query()`（别名为`client.runs.queryV2()`）|
 >
-> 完整参数和字段列表请参见[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Runs/queryV2)。
-
-> [选项卡] Java
+> 有关完整参数和字段列表，请参阅[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Runs/queryV2)。> [选项卡] Java
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.runs().query()` | `client.runs().queryV2()` |
 >
-> 完整参数列表请参见[reference](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/RunService.html)。> [选项卡] 前往
+> 完整参数列表请参见[reference](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/RunService.html)。
+
+> [选项卡] 前往
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.Runs.Query()` | `client.Runs.QueryV2()` |
 >
@@ -52,7 +58,7 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `POST /api/v1/runs/query` | `POST /api/v2/runs/query` |
 >
@@ -68,17 +74,17 @@
 >
 >> [!警告]
 >>
->> `min_start_time` 省略时默认为 **1 天前**。 `list_runs` 没有 `start_time` 返回所有历史运行；没有 `min_start_time` 的 `runs.query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `min_start_time`。
+>> `min_start_time` 省略时默认为 **1 天前**。没有 `start_time` 的 `list_runs` 返回所有历史运行；没有 `min_start_time` 的 `runs.query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `min_start_time`。
 >
-> |之前 (`list_runs`) |之后(`runs.query`)|笔记|
+> |之前 (`list_runs`) |之后(`runs.query`) |笔记|
 > | - | - | - |
 > | `project_name` | *（已删除）* |将 `project_ids` 与 UUID 一起使用 - 请参阅上面的警告 |
 > | `project_id` | `project_ids` |现在拿出一个清单；与 `reference_dataset_id` 互斥 |
 > | `run_type` | `run_type` |值现在必须为大写：`"LLM"`、`"CHAIN"`、`"TOOL"`、`"RETRIEVER"`、`"EMBEDDING"`、`"PROMPT"`、`"PARSER"` |
-> | `trace_id` | `trace_id` |不变 |
-> | `reference_example_id` | `reference_examples` |现在获取 UUID 列表 |
+> | `trace_id` | `trace_id` |不变 |> | `reference_example_id` | `reference_examples` |现在获取 UUID 列表 |
 > | `query` | *（已删除）* |没有同等的 |
-> | `filter` | `filter` |语法不变 |> | `trace_filter` | `trace_filter` |不变 |
+> | `filter` | `filter` | SmithDB 支持的部署支持 V2 语法 |
+> | `trace_filter` | `trace_filter` |不变 |
 > | `tree_filter` | `tree_filter` |不变 |
 > | `is_root` | `is_root` |不变 |
 > | `parent_run_id` | *（已删除）* |没有同等的 |
@@ -108,7 +114,7 @@
 > | `traceId` | `trace_id` |更名为`snake_case` |
 > | `referenceExampleId` | `reference_examples` |更名为`snake_case`；现在获取 UUID 列表 |
 > | `query` | *（已删除）* |没有同等的 |
-> | `filter` | `filter` |语法不变 |
+> | `filter` | `filter` | SmithDB 支持的部署支持 V2 语法 |
 > | `traceFilter` | `trace_filter` |更名为`snake_case` |
 > | `treeFilter` | `tree_filter` |更名为`snake_case` |
 > | `isRoot` | `is_root` |更名为`snake_case` |
@@ -126,7 +132,7 @@
 >
 >> [!警告]
 >>
->> `minStartTime()` 省略时默认为 **1 天前**。没有 `startTime()` 的 `query()` 返回所有历史运行；没有 `minStartTime()` 的 `queryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `minStartTime()`。
+>> `minStartTime()` 省略时默认为 **1 天前**。没有 `startTime()` 的 `query()` 返回所有历史运行；不带 `minStartTime()` 的 `queryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `minStartTime()`。
 >
 > |之前 (`RunQueryParams`) |之后（`RunQueryV2Params`）|笔记|
 > | - | - | - |
@@ -135,7 +141,7 @@
 > | `trace()` | `traceId()` |更名|
 > | `referenceExample()` | `referenceExamples()` |重命名为复数 |
 > | `query()` | *（已删除）* |没有同等的 |
-> | `filter()` | `filter()` |语法不变 |
+> | `filter()` | `filter()` | SmithDB 支持的部署支持 V2 语法 |
 > | `traceFilter()` | `traceFilter()` |不变 |
 > | `treeFilter()` | `treeFilter()` |不变 |
 > | `isRoot()` | `isRoot()` |不变 |
@@ -144,9 +150,9 @@
 > | `error()` | `hasError()` |更名|
 > | `id()` | `ids()` |更名|
 > | `select()` | `selects()` |字段名称现在为大写 |
-> | `limit()` | *（已删除）* |使用`pageSize()`。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 运行后的 `break` 可以保持“最新 N”代码正常工作 |
-> | `order()` | *（已删除）* |没有同等的 |
-> | `executionOrder()` | *（已删除）* |没有同等的 |> | `cursor()` | `cursor()` |不变 |
+> | `limit()` | *（已删除）* |使用`pageSize()`。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 次运行后的 `break` 可以保持“最新的 N”代码正常工作 |
+> | `order()` | *（已删除）* |没有同等的 |> | `executionOrder()` | *（已删除）* |没有同等的 |
+> | `cursor()` | `cursor()` |不变 |
 > | *（不可用）* | `maxStartTime()` |开始时间的上限；默认为现在 |
 > | *（不可用）* | `pageSize()` |每个请求结果计数（默认 100，最大 1000）|
 > | *（不可用）* | `referenceDatasetId()` | `projectIds()` 的替代品 |
@@ -155,7 +161,7 @@
 >
 >> [!警告]
 >>
->> `MinStartTime` 省略时默认为 **1 天前**。没有 `StartTime` 的 `Query()` 返回所有历史运行；不带 `MinStartTime` 的 `QueryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `MinStartTime`。
+>> `MinStartTime` 省略时默认为 **1 天前**。没有 `StartTime` 的`Query()` 返回所有历史运行；不带 `MinStartTime` 的 `QueryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `MinStartTime`。
 >
 > |之前 (`RunQueryParams`) |之后（`RunQueryV2Params`）|笔记|
 > | - | - | - |
@@ -191,7 +197,7 @@
 > | `trace` | `trace_id` |更名|
 > | `reference_example` | `reference_examples` |重命名为复数；现在采用 UUID 数组 |
 > | `query` | *（已删除）* |没有同等的 |
-> | `filter` | `filter` |语法不变 |
+> | `filter` | `filter` | SmithDB 支持的部署支持 V2 语法 |
 > | `trace_filter` | `trace_filter` |不变 |
 > | `tree_filter` | `tree_filter` |不变 |
 > | `is_root` | `is_root` |不变 |
@@ -199,7 +205,7 @@
 > | `start_time` | `min_start_time` |更名；默认为 1 天前 - 请参阅上面的警告 |
 > | `error` | `has_error` |更名|
 > | `id` | `ids` |重命名为复数 |
-> | `select` | `selects` |字段名称现在为大写（`"NAME"`、`"STATUS"` 等）|> | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 次运行后的 `break` 可以保持“最新 N”代码正常工作 |
+> | `select` | `selects` |字段名称现在为大写（`"NAME"`、`"STATUS"` 等）|> | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 运行后的 `break` 可以保持“最新的 N”代码正常工作 |
 > | *（不可用）* | `max_start_time` | `start_time` 的上限；默认为现在 |
 > | *（不可用）* | `page_size` |每个请求结果计数（默认 100，最大 1000）|
 > | *（不可用）* | `reference_dataset_id` |替代`project_ids`；互斥|
@@ -259,7 +265,7 @@
 > | *（不可用）* | `run.reference_dataset_id` |新：参考示例的数据集 UUID |
 > | *（不可用）* | `run.share_url` |新功能：公共共享 URL（仅在共享运行时设置）|
 > | `run.prompt_token_details` | `run.prompt_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变） |
-> | `run.completion_token_details` | `run.completion_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变）|
+> | `run.completion_token_details` | `run.completion_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变） |
 > | `run.prompt_cost_details` | `run.prompt_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|
 > | `run.completion_cost_details` | `run.completion_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|> [选项卡] TypeScript
 >
@@ -301,7 +307,7 @@
 > | `run.childRuns` | *（已删除）* |没有同等的 |
 > | `run.serialized` | *（已删除）* |使用`run.manifest` |
 > | `run.manifestId` | *（已删除）* |使用`run.manifest` |
-> | `run.shareToken` | *（已删除）* |使用`run.share_url`（完整 URL，仅在共享运行时设置）|
+> | `run.shareToken` | *（已删除）* |使用`run.share_url`（完整URL，仅在共享运行时设置）|
 > | *（不可用）* | `run.is_root` |新 |> | *（不可用）* | `run.manifest` |新：完整清单对象（替换`serialized`和`manifestId`）|
 > | *（不可用）* | `run.error_preview` |新：截断的错误片段 |
 > | *（不可用）* | `run.inputs_preview` |新：截断的输入预览 |
@@ -473,8 +479,8 @@
 > | `prompt_token_details` | `prompt_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
 > | `prompt_tokens` | `prompt_tokens` |仅供自己使用；不再从子运行中求和|
 > | `completion_cost` | `completion_cost` |仅供自己使用；不再从子运行中求和|
-> | `completion_cost_details` | `completion_cost_details.raw` | Field 现在包裹了对象；阅读 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数值（是字符串）|
-> | `completion_token_details` | `completion_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变） |
+> | `completion_cost_details` | `completion_cost_details.raw` | Field 现在包裹了对象；阅读 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数值（是字符串） |
+> | `completion_token_details` | `completion_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
 > | `completion_tokens` | `completion_tokens` |仅供自己使用；不再从子运行中求和|
 > | `total_cost` | `total_cost` |仅供自己使用；不再从子运行中求和|
 > | `total_tokens` | `total_tokens` |仅供自己使用；不再从子运行中求和|
@@ -488,7 +494,7 @@
 > | `execution_order` | *（已删除）* |没有同等的 |
 > | `inputs_s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `last_queued_at` | *（已删除）* |没有同等的 |
-> | `manifest_id` | *（已删除）* |使用`manifest`|
+> | `manifest_id` | *（已删除）* |使用`manifest` |
 > | `manifest_s3_id` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `messages` | *（已删除）* |没有同等的 |
 > | `outputs_s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
@@ -727,7 +733,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] Python
 >
-> `list_runs` 返回一组默认字段，无需选择。默认情况下，`runs.query` 仅返回 `id`，请通过 `selects=[...]` 请求更多。字段名称现在为大写 (`"name"` → `"NAME"`)。
+> `list_runs` 返回一组默认字段，无需选择。默认情况下，`runs.query` 仅返回 `id` — 通过 `selects=[...]` 请求更多。字段名称现在为大写 (`"name"` → `"NAME"`)。
 >
 >> [选项卡] 之前
 >>
@@ -1958,9 +1964,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 #### 按元数据过滤
 
+使用 `metadata.user_id:*` 检查密钥或使用 `metadata.user_id:u_123` 匹配特定值。
+
 > [选项卡] Python
->
-> `filter` 字符串语法不变：`eq(metadata_key, ...)` 检查键是否存在，与 `eq(metadata_value, ...)` 结合以匹配特定值。
 >
 >> [选项卡] 之前
 >>
@@ -1982,7 +1988,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >
 > > async def main():
 > >     client = Client()
-> >     filter_str = 'and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))'
+> >     filter_str = 'metadata.user_id:u_123'
 > >     project = await client.aread_project(project_name="default")
 > >     runs = client.runs.query(project_ids=[str(project.id)], filter=filter_str)
 > >
@@ -1991,8 +1997,6 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > ```
 
 > [选项卡] TypeScript
->
-> `filter` 字符串语法不变：`eq(metadata_key, ...)` 检查键是否存在，与 `eq(metadata_value, ...)` 结合以匹配特定值。
 >
 >> [选项卡] 之前
 >>
@@ -2010,7 +2014,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > import { Client } from "langsmith";
 > >
 > > const client = new Client();
-> > const filterStr = 'and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))';
+> > const filterStr = 'metadata.user_id:u_123';
 > > const project = await client.readProject({ projectName: "default" });
 > > const runs = client.runs.query({
 > >   project_ids: [project.id],
@@ -2019,8 +2023,6 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > ```
 
 > [选项卡] Java
->
-> `.filter(...)` 字符串语法不变：`eq(metadata_key, ...)` 检查键是否存在，与 `eq(metadata_value, ...)` 结合以匹配特定值。
 >
 >> [选项卡] 之前
 >>
@@ -2054,15 +2056,13 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > val project = client.sessions().list(
 > >     SessionListParams.builder().name("default").limit(1L).build()
 > > ).items().first()
-> > val filterStr = "and(eq(metadata_key, \"user_id\"), eq(metadata_value, \"u_123\"))"
+> > val filterStr = "metadata.user_id:u_123"
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder().addProjectId(project.id()).filter(filterStr).build()
 > > ).items()
 > > ```
 
 > [选项卡] 前往
->
-> `Filter` 字符串语法保持不变：`eq(metadata_key, ...)` 检查键是否存在，与 `eq(metadata_value, ...)` 结合以匹配特定值。
 >
 >> [选项卡] 之前
 >>
@@ -2111,14 +2111,14 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > })
 > > project := sessions.Items[0]
 > >
-> > filterStr := `and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))`
+> > filterStr := `metadata.user_id:u_123`
 > > runs, err := client.Runs.QueryV2(ctx, langsmith.RunQueryV2Params{
 > > 	ProjectIDs: langsmith.F([]string{project.ID}),
 > > 	Filter:     langsmith.F(filterStr),
 > > })
-> > ```> [选项卡] 卷曲
->
-> `filter` 字符串语法不变：`eq(metadata_key, ...)` 检查键是否存在，与 `eq(metadata_value, ...)` 结合以匹配特定值。
+> > ```
+
+> [选项卡] 卷曲
 >
 >> [选项卡] 之前
 >>
@@ -2140,7 +2140,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
-> > FILTER='and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))'
+> > FILTER='metadata.user_id:u_123'
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -2150,7 +2150,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 #### 复杂布尔过滤器
 
-嵌套 `and()` / `or()` 过滤表达式仍然有效。将 `or()` 操作数保留在同一字段类型上：SmithDB 拒绝在一个表达式中跨运行字段和反馈字段进行 OR 运算（例如将 `status` 与 `feedback_key` 混合）。
+使用 `AND`、`OR` 和括号组合 v2 条件。 `OR` 组可以混合运行和反馈字段，如 `feedback.correctness:* OR run_type:retriever` 中。
 
 > [选项卡] Python
 >
@@ -2178,8 +2178,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > async def main():
 > >     client = Client()
 > >     filter_str = (
-> >         'and(gt(start_time, "2023-07-15T12:34:56Z"),'
-> >         ' or(eq(status, "error"), eq(run_type, "llm")))'
+> >         'start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)'
 > >     )
 > >     project = await client.aread_project(project_name="default")
 > >     runs = client.runs.query(project_ids=[str(project.id)], filter=filter_str)
@@ -2209,8 +2208,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >
 > > const client = new Client();
 > > const filterStr =
-> >   'and(gt(start_time, "2023-07-15T12:34:56Z"),' +
-> >   ' or(eq(status, "error"), eq(run_type, "llm")))';
+> >   'start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)';
 > > const project = await client.readProject({ projectName: "default" });
 > > const runs = client.runs.query({
 > >   project_ids: [project.id],
@@ -2253,14 +2251,11 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > val project = client.sessions().list(
 > >     SessionListParams.builder().name("default").limit(1L).build()
 > > ).items().first()
-> > val filterStr = "and(gt(start_time, \"2023-07-15T12:34:56Z\")," +
-> >     " or(eq(status, \"error\"), eq(run_type, \"llm\")))"
+> > val filterStr = "start_time:>\"2023-07-15T12:34:56Z\" AND (status:error OR run_type:llm)"
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder().addProjectId(project.id()).filter(filterStr).build()
 > > ).items()
-> > ```
-
-> [选项卡] 前往
+> > ```> [选项卡] 前往
 >
 >> [选项卡] 之前
 >>
@@ -2309,7 +2304,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > })
 > > project := sessions.Items[0]
 > >
-> > filterStr := `and(gt(start_time, "2023-07-15T12:34:56Z"), or(eq(status, "error"), eq(run_type, "llm")))`
+> > filterStr := `start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)`
 > > runs, err := client.Runs.QueryV2(ctx, langsmith.RunQueryV2Params{
 > > 	ProjectIDs: langsmith.F([]string{project.ID}),
 > > 	Filter:     langsmith.F(filterStr),
@@ -2338,7 +2333,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
-> > FILTER='and(gt(start_time, "2023-07-15T12:34:56Z"), or(eq(status, "error"), eq(run_type, "llm")))'
+> > FILTER='start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)'
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -2348,9 +2343,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 #### 作用域过滤器：filter、trace_filter、tree_filter
 
+使用 `filter` 匹配单个运行，使用 `trace_filter` 匹配根运行，使用 `tree_filter` 匹配跟踪中的任何运行。
+
 > [选项卡] Python
->
-> `filter`、`trace_filter` 和 `tree_filter` 保持不变。 `filter` 适用于匹配的运行，`trace_filter` 应用于其跟踪的根，`tree_filter` 应用于跟踪树中的其他运行（同级和子级）。
 >
 >> [选项卡] 之前
 >>
@@ -2379,16 +2374,16 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >     project = await client.aread_project(project_name="default")
 > >     runs = client.runs.query(
 > >         project_ids=[str(project.id)],
-> >         filter='eq(name, "RetrieveDocs")',
-> >         trace_filter='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-> >         tree_filter='eq(name, "ExpandQuery")',
+> >         filter='name:RetrieveDocs',
+> >         trace_filter='feedback.user_score.score:1',
+> >         tree_filter='name:ExpandQuery',
 > >     )
 > >
 > >
 > > asyncio.run(main())
-> > ```> [选项卡] TypeScript
->
-> `filter`、`trace_filter` 和 `tree_filter` 保持不变。 `filter` 适用于匹配的运行，`trace_filter` 应用于其跟踪的根，`tree_filter` 应用于跟踪树中的其他运行（同级和子级）。
+> > ```
+
+> [选项卡] TypeScript
 >
 >> [选项卡] 之前
 >>
@@ -2413,15 +2408,13 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > const project = await client.readProject({ projectName: "default" });
 > > const runs = client.runs.query({
 > >   project_ids: [project.id],
-> >   filter: 'eq(name, "RetrieveDocs")',
-> >   trace_filter: 'and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-> >   tree_filter: 'eq(name, "ExpandQuery")',
+> >   filter: 'name:RetrieveDocs',
+> >   trace_filter: 'feedback.user_score.score:1',
+> >   tree_filter: 'name:ExpandQuery',
 > > });
 > > ```
 
 > [选项卡] Java
->
-> `.filter()`、`.traceFilter()` 和 `.treeFilter()` 不变。 `filter` 适用于匹配的运行，`traceFilter` 应用于其跟踪的根，`treeFilter` 应用于跟踪树中的其他运行（同级和子级）。
 >
 >> [选项卡] 之前
 >>
@@ -2462,16 +2455,14 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder()
 > >         .addProjectId(project.id())
-> >         .filter("eq(name, \"RetrieveDocs\")")
-> >         .traceFilter("and(eq(feedback_key, \"user_score\"), eq(feedback_score, 1))")
-> >         .treeFilter("eq(name, \"ExpandQuery\")")
+> >         .filter("name:RetrieveDocs")
+> >         .traceFilter("feedback.user_score.score:1")
+> >         .treeFilter("name:ExpandQuery")
 > >         .build()
 > > ).items()
 > > ```
 
 > [选项卡] 前往
->
-> `Filter`、`TraceFilter` 和 `TreeFilter` 不变。 `Filter` 适用于匹配的运行，`TraceFilter` 应用于其跟踪的根，`TreeFilter` 应用于跟踪树中的其他运行（同级和子级）。
 >
 >> [选项卡] 之前
 >>
@@ -2523,15 +2514,13 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >
 > > runs, err := client.Runs.QueryV2(ctx, langsmith.RunQueryV2Params{
 > > 	ProjectIDs:  langsmith.F([]string{project.ID}),
-> > 	Filter:      langsmith.F(`eq(name, "RetrieveDocs")`),
-> > 	TraceFilter: langsmith.F(`and(eq(feedback_key, "user_score"), eq(feedback_score, 1))`),
-> > 	TreeFilter:  langsmith.F(`eq(name, "ExpandQuery")`),
+> > 	Filter:      langsmith.F(`name:RetrieveDocs`),
+> > 	TraceFilter: langsmith.F(`feedback.user_score.score:1`),
+> > 	TreeFilter:  langsmith.F(`name:ExpandQuery`),
 > > })
 > > ```
 
 > [选项卡] 卷曲
->
-> `filter`、`trace_filter` 和 `tree_filter` 不变。 `filter` 适用于匹配的运行，`trace_filter` 应用于其跟踪的根，`tree_filter` 应用于跟踪树中的其他运行（同级和子级）。
 >
 >> [选项卡] 之前
 >>
@@ -2560,9 +2549,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
-> > FILTER='eq(name, "RetrieveDocs")'
-> > TRACE_FILTER='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))'
-> > TREE_FILTER='eq(name, "ExpandQuery")'
+> > FILTER='name:RetrieveDocs'
+> > TRACE_FILTER='feedback.user_score.score:1'
+> > TREE_FILTER='name:ExpandQuery'
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -2584,4 +2573,6 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-query-runs.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-query-runs.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

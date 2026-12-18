@@ -18,7 +18,7 @@ Studio 是使用 [LangSmith Managed Agents](/langsmith/python/managed-agents-ove
 
 在LangSmith中，选择**所有代理**，单击左侧导航中的[**Studio**](https://smith.langchain.com/studio/connect)，然后单击**构建新代理**。
 
-您还可以从 [new agent menu](/langsmith/create-an-agent#start-from-the-new-agent-menu) 打开 **构建代理** 屏幕：在 **构建** 下，单击 **无代码**。
+您还可以从 [new agent menu](/langsmith/create-an-agent#start-from-the-new-agent-menu) 打开 **构建代理** 屏幕：单击 **构建新代理**。
 
 ![The Build an agent screen in Studio, with a prompt box that reads Build me an agent that, a model menu, a send icon, six template cards, and a Build in code button.](https://mintcdn.com/langchain-5e9cc07a/tGosUF7lrl5yN4aT/langsmith/images/studio-build-an-agent-light.png?fit=max\&auto=format\&n=tGosUF7lrl5yN4aT\&q=85\&s=bd96253e330d772b8676187a7f81615c)
 
@@ -93,7 +93,7 @@ Studio 仅使用 **Production** [environment](/langsmith/agent-environments) 创
 
 您还可以打开代理的概述，单击 **代理设置** 图标，然后单击 **编辑配置**。
 
-进行更改并单击 **完成**。 **取消**会丢弃它们并返回 Studio。如果您要求 Engine 从 LangSmith 中的其他位置更改代理，它会在 Studio 中打开配置并保持对话。
+进行更改并单击 **完成**。 **取消**会丢弃它们并返回 Studio。如果您要求引擎从 LangSmith 中的其他位置更改代理，它会在 Studio 中打开配置并保持对话。
 
 ## 另请参阅
 

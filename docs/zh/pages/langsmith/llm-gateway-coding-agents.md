@@ -33,7 +33,7 @@ export LANGSMITH_API_KEY="lsv2_..._....cbed3e"
 ## 克劳德代码 CLI
 
 Claude Code 始终使用您的 LangSmith API 密钥对网关进行身份验证。它支持网关对Anthropic进行身份验证的两种方式，每种方式都有不同的计费所有者。配置前选择一项：* **工作区提供者秘密**：组织通过存储在工作区秘密中的提供者密钥来管理计费和策略。将此方法用于组织管理的使用。
-* **Claude 订阅 OAuth**：Anthropic 将 LLM 调用计费到用户的个人 Claude Plus 或 Max 订阅，而不是工作区提供商密钥。 LangSmith 仍然强制执行网关权限、速率限制、模型访问和数据策略，并跟踪每个调用。支出限制不适用。当开发人员拥有自己的订阅时，请使用此方法。
+* **Claude 订阅 OAuth**：Anthropic 将 LLM 调用计费到用户的个人 Claude Pro 或 Max 订阅，而不是工作区提供商密钥。 LangSmith 仍然强制执行网关权限、速率限制、模型访问和数据策略，并跟踪每个调用。支出限制不适用 [by default](/langsmith/llm-gateway-spend-policies#count-anthropic-oauth-spend)。当开发人员拥有自己的订阅时，请使用此方法。
 
 ### 使用工作区提供者机密
 
@@ -94,21 +94,21 @@ Claude Code 始终使用您的 LangSmith API 密钥对网关进行身份验证�
 
 型号 ID 是示例。将每个层映射到工作区机密中配置的或通过 [Gateway Credits](/langsmith/llm-gateway-credits) 提供的任何模型；网关处理跨提供商的请求转换。详情请参阅[API formats](/langsmith/llm-gateway-api-formats#understand-translation-behavior)。> [!警告]
 >
-> Claude Code 默认使用[tool search](https://code.claude.com/docs/en/agent-sdk/tool-search)，网关无法将工具搜索转换为 Chat Completions 格式。映射到网关仅通过聊天完成才能到达的模型的层（例如 Google Gemini 模型或 OpenAI 兼容的 [custom configuration](/langsmith/llm-gateway-model-configurations)）会失败，并出现 `400` 错误，该错误在网关调用提供商之前提及 `deferred tools, tool search`。
+> Claude Code 默认使用[tool search](https://code.claude.com/docs/en/agent-sdk/tool-search)，网关无法将工具搜索转换为 Chat Completions 格式。映射到网关仅通过聊天完成才能到达的模型（例如 Google Gemini 模型或 OpenAI 兼容的 [custom configuration](/langsmith/llm-gateway-model-configurations)）的层会失败，并出现 `400` 错误，该错误在网关调用提供程序之前提及 `deferred tools, tool search`。
 >
 > 要避免该错误，请执行以下操作之一：
 >
 > * 将层映射到Anthropic、OpenAI 或 Fireworks 的模型，网关通过消息或响应格式到达该模型。
-> * 使用 Anthropic 兼容的配置，或为 Responses API 设置的 OpenAI 兼容的配置。
+> * 使用与 Anthropic 兼容的配置，或为 Responses API 设置的 OpenAI 兼容配置。
 > * 在您的设置文件或环境中设置`ENABLE_TOOL_SEARCH=false`。然后，克劳德代码每次都会将每个工具定义加载到上下文中，这会使用更多的输入标记。
 
 ### 使用 Claude 订阅 OAuth
 
 > [!注意]
 >
-> Claude 订阅 OAuth 需要有效的 Claude Code Plus 或 Max 订阅。如果您使用工作区 Anthropic API 密钥，请改用 [workspace provider secret](#use-a-workspace-provider-secret) 方法。
+> Claude 订阅 OAuth 需要有效的 Claude Pro 或 Max 订阅。如果您使用工作区 Anthropic API 密钥，请改用 [workspace provider secret](#use-a-workspace-provider-secret) 方法。
 
-Claude Code Plus 和 Max 用户可以通过网关发送其保存的 Anthropic OAuth 凭证。此模式不需要工作区提供者机密中的`ANTHROPIC_API_KEY`。使用您的订阅登录 Claude Code，然后配置网关。
+Claude Pro 和 Max 用户可以通过网关发送其保存的 Anthropic OAuth 凭证。此模式不需要工作区提供者机密中的`ANTHROPIC_API_KEY`。使用您的订阅登录 Claude Code，然后配置网关。
 
 > [tab] 设置文件（推荐）
 >
@@ -133,7 +133,7 @@ Claude Code Plus 和 Max 用户可以通过网关发送其保存的 Anthropic OA
 >
 > 将 `ANTHROPIC_CUSTOM_HEADERS` 值视为秘密：它嵌入了您的 LangSmith API 密钥，因此请将其排除在 shell 历史记录、点文件和共享配置之外。
 
-Claude Code 使用并刷新其保存的登录中的 OAuth 凭据，包括 `anthropic-beta` 标头中所需的 OAuth 功能。LangSmith API 密钥对网关请求进行身份验证，并始终受网关权限以及速率限制、模型访问和数据策略的约束。网关将 OAuth 承载转发到 Anthropic，因此 Anthropic 将对用户的 Claude 订阅而不是工作区提供者密钥的呼叫进行计费。 [Spend limits](/langsmith/llm-gateway-spend-policies) 不适用于这些通话，并且这些通话不计入支出总额。要确认呼叫路由通过网关，请检查`gateway` 跟踪项目中是否出现跟踪，如[Verify the setup](#verify-the-setup) 中所述。
+Claude Code 使用并刷新其保存的登录中的 OAuth 凭据，包括 `anthropic-beta` 标头中所需的 OAuth 功能。LangSmith API 密钥对网关请求进行身份验证，并始终受网关权限以及速率限制、模型访问和数据策略的约束。网关将 OAuth 承载转发到 Anthropic，因此 Anthropic 将对用户的 Claude 订阅而不是工作区提供者密钥的呼叫进行计费。对于按使用量计费的订阅，管理员可以[enable Anthropic OAuth spend tracking](/langsmith/llm-gateway-spend-policies#count-anthropic-oauth-spend)。要确认呼叫路由通过网关，请检查`gateway` 跟踪项目中是否出现跟踪，如[Verify the setup](#verify-the-setup) 中所述。
 
 > [!警告]
 >
@@ -169,9 +169,9 @@ codex
 
 > [!警告]
 >
-> 配置网关时，Codex Desktop 插件会中断。 TOML 配置强制通过网关进行身份验证，因此OpenAI 不再直接处理插件身份验证。## Gemini CLI
+> 配置网关时，Codex Desktop 插件会中断。 TOML 配置强制通过网关进行身份验证，因此OpenAI 不再直接处理插件身份验证。
 
-Gemini CLI 发送 Google 的本机生成内容请求，标准端点不会公开该请求。按照[Direct model access](/langsmith/llm-gateway-direct-model-access#configure-provider-sdks)配置`/gemini`路由，然后运行：
+## Gemini CLIGemini CLI 发送 Google 的本机生成内容请求，标准端点不会公开该请求。按照[Direct model access](/langsmith/llm-gateway-direct-model-access#configure-provider-sdks)配置`/gemini`路由，然后运行：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 gemini
@@ -225,7 +225,7 @@ dcode --model openai:moonshotai/kimi-k3
 1. 呼叫成功，座席收到响应。
 2. LangSmith 工作区中的`gateway` 跟踪项目中会出现一条跟踪。
 
-如果调用失败并显示 `401` 或 `403`，请参阅 [Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。如果自带密钥调用失败并出现 `424` 提及缺少提供程序密钥，请要求工作区管理员将提供程序的密钥添加到工作区机密中。详情请参见[Fix provider credential errors](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors)。
+如果调用失败并显示 `401` 或 `403`，请参阅 [Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。如果自带密钥调用失败并出现 `424` 提及缺少提供程序密钥，请要求工作区管理员将提供程序的密钥添加到工作区机密中。详情请参阅[Fix provider credential errors](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors)。
 
 ## 另请参阅
 

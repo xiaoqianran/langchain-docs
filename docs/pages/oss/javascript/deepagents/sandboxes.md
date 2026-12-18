@@ -62,10 +62,10 @@ These examples assume you have already created a sandbox/devbox using the provid
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
 import { ChatAnthropic } from "@langchain/anthropic";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const lsSandbox = await client.createSandbox();
+const { sandboxes } = new Client();
+const lsSandbox = await sandboxes.createSandbox();
 
 try {
   const agent = createDeepAgent({
@@ -84,7 +84,7 @@ try {
   });
   void result;
 } finally {
-  await client.deleteSandbox(lsSandbox.name);
+  await sandboxes.deleteSandbox(lsSandbox.name);
 }
 ```
 
@@ -120,20 +120,20 @@ Each conversation gets its own sandbox. The first run creates it; follow-up turn
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -146,20 +146,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -172,20 +172,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -198,20 +198,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -224,20 +224,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -250,20 +250,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -276,20 +276,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -303,7 +303,7 @@ export async function agent(config: LangGraphRunnableConfig) {
 ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
 const gatewayModel = new ChatOpenAI({
@@ -314,17 +314,17 @@ const gatewayModel = new ChatOpenAI({
   },
 });
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const threadId = config.configurable?.thread_id as string; // [!code highlight]
   const sandboxName = `thread-${threadId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
       idleTtlSeconds: 3600, // TTL: clean up when idle
     }));
@@ -345,20 +345,20 @@ Every thread on the same assistant reuses one sandbox. Files, installed packages
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -370,20 +370,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -395,20 +395,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -420,20 +420,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -445,20 +445,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -470,20 +470,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -495,20 +495,20 @@ export async function agent(config: LangGraphRunnableConfig) {
 
 ```ts Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -521,7 +521,7 @@ export async function agent(config: LangGraphRunnableConfig) {
 ```ts Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ChatOpenAI } from "@langchain/openai";
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 
 const gatewayModel = new ChatOpenAI({
@@ -532,17 +532,17 @@ const gatewayModel = new ChatOpenAI({
   },
 });
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 export async function agent(config: LangGraphRunnableConfig) {
   const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
   const sandboxName = `assistant-${assistantId}`;
-  const existing = (await client.listSandboxes()).filter(
+  const existing = (await sandboxes.listSandboxes()).filter(
     (sb) => sb.name === sandboxName,
   );
   const lsSandbox =
     existing[0] ??
-    (await client.createSandbox({
+    (await sandboxes.createSandbox({
       name: sandboxName,
     }));
   return createDeepAgent({
@@ -603,11 +603,11 @@ Trade-offs:
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import "dotenv/config";
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 // Can also do this with Deno, Daytona, E2B, Modal, or Runloop
-const client = new SandboxClient();
-const lsSandbox = await client.createSandbox();
+const { sandboxes } = new Client();
+const lsSandbox = await sandboxes.createSandbox();
 
 const agent = createDeepAgent({
   backend: new LangSmithSandbox({ sandbox: lsSandbox }),
@@ -631,7 +631,7 @@ try {
       : String(lastMessage.content),
   );
 } finally {
-  await client.deleteSandbox(lsSandbox.name);
+  await sandboxes.deleteSandbox(lsSandbox.name);
 }
 ```
 

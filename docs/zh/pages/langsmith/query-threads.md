@@ -12,10 +12,10 @@ SDK 公开了两种处理线程的方法：
 
 |方法|使用时 |
 | - | - |
-| `client.threads.query()` ([Python](https://reference.langchain.com/python/langsmith/resources/threads/threads/AsyncThreadsResource/query), [TypeScript](https://reference.langchain.com/javascript/langsmith/client/Langsmith/Threads/query)) |您想在代理环境中浏览线程 |
+| `client.threads.query()`（[Python](https://reference.langchain.com/python/langsmith/resources/threads/threads/AsyncThreadsResource/query)，[TypeScript](https://reference.langchain.com/javascript/langsmith/client/Langsmith/Threads/query)）|您想在代理环境中浏览线程 |
 | `client.threads.list_traces()` / `client.threads.listTraces()` ([Python](https://reference.langchain.com/python/langsmith/resources/threads/threads/AsyncThreadsResource/list_traces), [TypeScript](https://reference.langchain.com/javascript/langsmith/client/Langsmith/Threads/listTraces)) |您已经知道线程 ID 并且需要它的踪迹 |
 
-两种方法都采用`project_id`。下面的例子[resolve the agent environment](/langsmith/resolve-an-agent)就可以得到它。在 Python 中，这两种方法都是异步的。
+两种方法都采用`project_id`。下面的例子[resolve the agent environment](/langsmith/resolve-an-agent)来获取它。在 Python 中，这两种方法都是异步的。
 
 > [!注意]
 >
@@ -128,7 +128,7 @@ conv-def456
 | `first_inputs`、`last_outputs` | `string` |第一个输入和最后一个输出的预览被截断。 |
 | `last_error`、`num_errored_turns` | `string`、`int` |最后的错误消息和出错的跟踪数。 |
 | `total_tokens`、`total_cost` | `int`、`number` |整个线程的令牌和成本总计。 |
-| `latency_p50`、`latency_p99` | `number` |线程轨迹上的延迟百分位。 |
+| `latency_p50`、`latency_p99` | `number` |线程轨迹上的延迟百分位数。 |
 | `feedback_stats` | `object` |线程上的汇总反馈。 |
 
 `Thread` 不嵌入其运行。要获取它们，请使用 `thread_id` 拨打 `threads.list_traces`。
@@ -189,16 +189,28 @@ for await (const trace of client.threads.listTraces("conv-abc123", {
 
 `ThreadTrace` 对象的异步迭代器，按 `start_time` 升序排序。
 
+## 过滤线程统计信息
+
+使用 [Query thread stats](/langsmith/smith-api/threads/query-thread-stats) 聚合跟踪项目的统计信息。将 `trace_filter` 设置为 `status:error` 以匹配根运行有错误的跟踪。> [!注意]
+>
+> **自托管 LangSmith。** 查询线程统计信息需要 LangSmith v0.17 或更高版本。如果部署查询 ClickHouse，请将 `filter` 设置为 `eq(status, "error")` 以获取相同的根运行条件。
+
 ## 示例
 
-下面的代码片段延续了上面的示例：在 Python 中，在同一个 `async def main()` 中运行它们，并且已经设置了 `client` 和 `project`。
+下面的代码片段延续了上面的示例：在 Python 中，在同一个 `async def main()` 中运行它们，并且`client` 和 `project` 已经设置。
 
-### 按运行属性过滤线程使用 [LangSmith trace query syntax](/langsmith/trace-query-syntax) 传递过滤表达式以缩小结果范围。例如，仅显示包含至少一次失败运行的线程：
+### 按运行属性过滤线程
+
+> [!注意]
+>
+> **使用 ClickHouse 自托管 LangSmith。** 使用 [legacy function-style filter](/langsmith/trace-query-syntax#filter-query-language)。 V2 过滤器在这些部署上返回 HTTP `501`。
+
+使用 [LangSmith trace query syntax](/langsmith/trace-query-syntax) 传递过滤表达式以缩小结果范围。例如，仅显示包含至少一次失败运行的线程：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 async for thread in client.threads.query(
     project_id=project.session_id,
-    filter='eq(status, "error")',
+    filter='status:error',
 ):
     print(thread.thread_id, thread.last_error)
 ```
@@ -206,7 +218,7 @@ async for thread in client.threads.query(
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 for await (const thread of client.threads.query({
   project_id: project.session_id,
-  filter: 'eq(status, "error")',
+  filter: 'status:error',
 })) {
   console.log(thread.thread_id, thread.last_error);
 }

@@ -73,10 +73,10 @@ These examples assume you have already created a sandbox/devbox using the provid
 > from deepagents import create_deep_agent
 > from deepagents.backends import LangSmithSandbox
 > from langchain_anthropic import ChatAnthropic
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > agent = create_deep_agent(
@@ -96,7 +96,7 @@ These examples assume you have already created a sandbox/devbox using the provid
 >         }
 >     )
 > finally:
->     client.delete_sandbox(ls_sandbox.name)
+>     sandboxes.delete_sandbox(ls_sandbox.name)
 > ```
 >
 > > [card] [View example trace](https://smith.langchain.com/public/b56cf23a-226f-425c-8909-8ddc9a5776dd/r)
@@ -345,9 +345,9 @@ Each conversation gets its own sandbox. The first run creates it; follow-up turn
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -355,13 +355,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -375,9 +375,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -385,13 +385,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -405,9 +405,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -415,13 +415,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -435,9 +435,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -445,13 +445,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -465,9 +465,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -475,13 +475,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -495,9 +495,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -505,13 +505,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -525,9 +525,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -535,13 +535,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -558,7 +558,7 @@ from langchain_openai import ChatOpenAI
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 gateway_model = ChatOpenAI(
     model="anthropic/claude-sonnet-5",
@@ -566,7 +566,7 @@ gateway_model = ChatOpenAI(
     api_key=os.environ["AI_GATEWAY_API_KEY"],
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -574,13 +574,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"thread-{thread_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(
+        ls_sandbox = sandboxes.create_sandbox(
             name=sandbox_name,
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
@@ -602,9 +602,9 @@ Every thread on the same assistant reuses one sandbox. Files, installed packages
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -612,13 +612,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="google_genai:gemini-4-hydrogen",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -629,9 +629,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -639,13 +639,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="openai:gpt-6.1-sol",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -656,9 +656,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -666,13 +666,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="anthropic:claude-sonnet-5",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -683,9 +683,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -693,13 +693,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="openrouter:z-ai/glm-5.2",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -710,9 +710,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -720,13 +720,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="fireworks:accounts/fireworks/models/glm-5p2",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -737,9 +737,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -747,13 +747,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="baseten:zai-org/GLM-5.2",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -764,9 +764,9 @@ async def agent(config: RunnableConfig):
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -774,13 +774,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="ollama:north-mini-code-1.0",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -794,7 +794,7 @@ from langchain_openai import ChatOpenAI
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_core.runnables import RunnableConfig
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 gateway_model = ChatOpenAI(
     model="anthropic/claude-sonnet-5",
@@ -802,7 +802,7 @@ gateway_model = ChatOpenAI(
     api_key=os.environ["AI_GATEWAY_API_KEY"],
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 
 async def agent(config: RunnableConfig):
@@ -810,13 +810,13 @@ async def agent(config: RunnableConfig):
     sandbox_name = f"assistant-{assistant_id}"
     existing = [
         sb
-        for sb in client.list_sandboxes()
+        for sb in sandboxes.list_sandboxes()
         if getattr(sb, "name", None) == sandbox_name
     ]
     if existing:
         ls_sandbox = existing[0]
     else:
-        ls_sandbox = client.create_sandbox(name=sandbox_name)
+        ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model=gateway_model,
         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -874,10 +874,10 @@ Trade-offs:
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -899,16 +899,16 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -930,16 +930,16 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -961,16 +961,16 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -992,16 +992,16 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -1023,16 +1023,16 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -1054,16 +1054,16 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -1085,7 +1085,7 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1094,7 +1094,7 @@ import os
 from langchain_openai import ChatOpenAI
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 gateway_model = ChatOpenAI(
     model="anthropic/claude-sonnet-5",
@@ -1102,8 +1102,8 @@ gateway_model = ChatOpenAI(
     api_key=os.environ["AI_GATEWAY_API_KEY"],
 )
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -1125,7 +1125,7 @@ try:
     )
     print(result["messages"][-1].content)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 > [card] [View example trace](https://smith.langchain.com/public/a722282b-a800-462d-93d6-cf4065826b1c/r)
@@ -1186,10 +1186,10 @@ You can also call the backend `execute()` method directly in your application co
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents.backends.langsmith import LangSmithSandbox
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > result = backend.execute("python --version")
@@ -1450,10 +1450,10 @@ Use `upload_files()` to populate the sandbox before the agent runs. Paths must b
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents.backends.langsmith import LangSmithSandbox
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend.upload_files(
@@ -1658,10 +1658,10 @@ Use `download_files()` to retrieve files from the sandbox after the agent finish
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents.backends.langsmith import LangSmithSandbox
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 >

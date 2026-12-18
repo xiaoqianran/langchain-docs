@@ -18,7 +18,7 @@ Without a gateway, each team builds tool authentication into each agent. Tokens 
 
 > [!NOTE]
 >
-> Tool Gateway is available on LangSmith [Plus and Enterprise plans](https://www.langchain.com/pricing).
+> Tool Gateway is available on every LangSmith [plan](https://www.langchain.com/pricing). On Free and Developer plans, some features, such as [policies](/langsmith/tool-gateway-policies) and [profiles](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-a-profile), require a Plus or Enterprise plan.
 >
 > It runs on:
 >

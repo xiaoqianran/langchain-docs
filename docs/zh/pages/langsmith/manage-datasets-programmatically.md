@@ -667,7 +667,7 @@ var examples = client.examples().list(listParams);
 
 ### 按结构化过滤器列出示例
 
-与如何使用结构化过滤查询语言[fetch runs](/langsmith/export-traces#use-filter-query-language)类似，您可以使用它来获取示例。
+使用函数式过滤器语法来选择数据集示例。
 
 > [!注意]
 >
@@ -832,6 +832,8 @@ bulkParamsBuilder.addBody(
 client.examples().bulk().patchAll(bulkParamsBuilder.build());
 ```
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/manage-datasets-programmatically.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

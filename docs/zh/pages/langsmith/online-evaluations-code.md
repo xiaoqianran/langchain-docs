@@ -10,7 +10,7 @@
 
 > [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估将继续，无需新的保留升级，无论保存的环境默认值如何。
 
 > [!提示]
 >
@@ -35,7 +35,7 @@
 
 例如，您可能希望根据以下条件应用特定的评估器：
 
-* 运行时，[user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意。
+* 在 [user left feedback](/langsmith/attach-user-feedback) 指示响应不令人满意的情况下运行。
 * 调用特定工具的运行。请参阅[filtering for tool calls](/langsmith/filter-traces-in-application#example-filtering-for-tool-calls)了解更多信息。
 * 与特定元数据片段匹配的运行（例如，如果您使用 `plan_type` 记录跟踪并且只想对来自企业客户的跟踪运行评估）。请参阅[adding metadata to your traces](/langsmith/add-metadata-tags)了解更多信息。> [!注意]
 >
@@ -91,7 +91,7 @@
 
 > [!注意]
 >
-> 当您针对数据集样本测试评估器以及评估器对实验运行进行评分时，LangSmith 将数据集示例作为第二个参数传递。否则，它仅通过运行。要在 Python 中处理这两种情况，请将函数定义为 `perform_eval(run, example=None)`。在没有高级功能的代码评估器中，仅接受 `run` 的函数会失败并返回 `TypeError: perform_eval() takes 1 positional argument but 2 were given`。
+> 当您针对数据集样本测试评估器以及评估器对实验运行进行评分时，LangSmith 将数据集示例作为第二个参数传递。否则，它仅通过运行。要在 Python 中处理这两种情况，请将函数定义为 `perform_eval(run, example=None)`。在没有高级功能的代码评估器中，仅接受 `run` 的函数会失败并显示 `TypeError: perform_eval() takes 1 positional argument but 2 were given`。
 
 它们返回一个值：
 

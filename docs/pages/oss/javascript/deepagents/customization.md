@@ -2952,10 +2952,10 @@ You configure sandboxes by passing a sandbox backend to `backend` when creating 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
 import { ChatAnthropic } from "@langchain/anthropic";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const lsSandbox = await client.createSandbox();
+const { sandboxes } = new Client();
+const lsSandbox = await sandboxes.createSandbox();
 
 try {
   const agent = createDeepAgent({
@@ -2973,7 +2973,7 @@ try {
     ],
   });
 } finally {
-  await client.deleteSandbox(lsSandbox.name);
+  await sandboxes.deleteSandbox(lsSandbox.name);
 }
 ```
 

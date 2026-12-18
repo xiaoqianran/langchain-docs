@@ -4,7 +4,7 @@
 
 # 决策模型
 
-使用 System One API 或 OpenAI Decisions API 通过 LangSmith LLM 网关调用 TypeSafe 和 OpenAI 决策模型。
+通过 LangSmith LLM 网关调用 TypeSafe、OpenAI 和 Gemini 决策 API。
 
 决策模型对文本进行分类或评分，并返回结构化答案，而不是生成的聊天消息。通过[LLM Gateway](/langsmith/llm-gateway)致电他们。每个模型都使用自己的 API：
 
@@ -12,8 +12,9 @@
 | - | - | - | - |
 | [TypeSafe (Jev)](#use-typesafe-jev) |系统一| `/v1/systemone` | `TYPESAFE_API_KEY` 提供商秘密 |
 | [OpenAI decision models](#use-openai-decision-models) | OpenAI 决定 | `/openai/v1/decisions` | `OPENAI_API_KEY` 提供商秘密 |
+| [Gemini Decisions](#use-gemini-decisions) |双子座的决定| `/gemini/v1beta/decisions` | `GOOGLE_API_KEY` 提供商秘密 |
 
-两种模型都需要工作区范围的 LangSmith API 密钥和匹配的工作区 [provider secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。有关密钥类型、权限和每个客户端发送的标头，请参阅[Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)。在运行此页面上的示例之前设置您的 LangSmith API 密钥：
+这些端点需要工作区范围的 LangSmith API 密钥和匹配的工作区 [provider secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。有关密钥类型、权限和每个客户端发送的标头，请参阅[Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)。在运行此页面上的示例之前设置您的 LangSmith API 密钥：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 export LANGSMITH_API_KEY="<your-api-key>"
@@ -27,7 +28,7 @@ TypeSafe (Jev) 使用 System One API。在 `state` 中传递要评估的文本�
 * **`choice`**：将状态分类为提供的选项之一。
 * **`score`**：根据评分标准对州进行评分。
 
-响应包含由问题名称而不是聊天消息键入的`answers`。不支持流式传输。
+System One 响应包含由问题名称而不是聊天消息键入的`answers`。不支持流式传输。
 
 `typesafe/` 前缀通过工作区的 TypeSafe 提供程序密钥路由请求。传递您的 LangSmith API 密钥，而不是 TypeSafe API 密钥，作为 SDK 的 `api_key` 或 `apiKey`。对 SDK 使用不带 `/v1` 的网关基本 URL：
 
@@ -51,7 +52,7 @@ TypeSafe (Jev) 使用 System One API。在 `state` 中传递要评估的文本�
 >
 > response = client.system_one(
 >     state="Hello!",
->     model="typesafe/jev-1.13.0",
+>     model="typesafe/jev-1.14.0",
 >     questions={
 >         "is_helpful": Noul(
 >             instructions="Does this explain what an LLM gateway does?"
@@ -78,11 +79,75 @@ TypeSafe (Jev) 使用 System One API。在 `state` 中传递要评估的文本�
 >
 > const response = await client.systemOne({
 >   state: "Hello!",
->   model: "typesafe/jev-1.13.0",
+>   model: "typesafe/jev-1.14.0",
 >   questions: {
 >     is_helpful: noul("Does this explain what an LLM gateway does?"),
 >   },
 > });
+> ```
+
+> [选项卡] LangChain (Python)
+>
+> 安装`langchain-typesafe`，通过`TypeSafeClassifier`呼叫网关。此示例需要 Python 3.11 或更高版本。
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> pip install "langchain-typesafe>=0.1.0"
+> ```
+>
+> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import os
+>
+> from langchain_core.decisions import Noul
+> from langchain_typesafe import TypeSafeClassifier
+>
+> classifier = TypeSafeClassifier(
+>     api_key=os.environ["LANGSMITH_API_KEY"],
+>     base_url="https://gateway.smith.langchain.com",
+>     model="typesafe/jev-1.14.0",
+> )
+>
+> response = classifier.invoke(
+>     {
+>         "state": "Hello!",
+>         "questions": {
+>             "is_helpful": Noul(
+>                 instructions="Does this explain what an LLM gateway does?"
+>             ),
+>         },
+>     }
+> )
+> print(response.nouls["is_helpful"].noul)
+> ```
+>
+> `TypeSafeClassifier` 按类型对答案进行分组。使用`response.nouls`按问题名称阅读`noul`答案。
+
+> [选项卡] LangChain (TypeScript)
+>
+> 安装`@langchain/typesafe`，通过`TypeSafeClassifier`呼叫网关。此示例需要 Node.js 20 或更高版本。
+>
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> npm install @langchain/typesafe @langchain/core
+> ```
+>
+> ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import { TypeSafeClassifier } from "@langchain/typesafe";
+>
+> const classifier = new TypeSafeClassifier({
+>   apiKey: process.env.LANGSMITH_API_KEY,
+>   baseUrl: "https://gateway.smith.langchain.com",
+>   model: "typesafe/jev-1.14.0",
+> });
+>
+> const response = await classifier.invoke({
+>   state: "Hello!",
+>   questions: {
+>     is_helpful: {
+>       type: "noul",
+>       instructions: "Does this explain what an LLM gateway does?",
+>     },
+>   },
+> });
+> console.log(response.nouls.is_helpful.noul);
 > ```
 
 > [选项卡] 卷曲
@@ -93,7 +158,7 @@ TypeSafe (Jev) 使用 System One API。在 `state` 中传递要评估的文本�
 >     -H "Content-Type: application/json" \
 >     -d '{
 >       "state": "Hello!",
->       "model": "typesafe/jev-1.13.0",
+>       "model": "typesafe/jev-1.14.0",
 >       "questions": {
 >         "is_helpful": {
 >           "type": "noul",
@@ -101,7 +166,7 @@ TypeSafe (Jev) 使用 System One API。在 `state` 中传递要评估的文本�
 >         }
 >       }
 >     }'
-> ```
+> ```要调用另一台服务器托管的 System One 模型（例如 OpenRouter 或您自己的服务器），请保存 TypeSafe 兼容的 [model configuration](/langsmith/llm-gateway-model-configurations)。然后在 `/v1/systemone` 请求中将 `model` 设置为 `custom/<name>`。网关将配置的模型名称以及配置命名的 API 密钥秘密发送到配置的基本 URL。例如，基本 URL，请参阅 [Connect to a compatible decision model provider](/langsmith/compatible-decision-model-provider)。
 
 ## 使用OpenAI决策模型
 
@@ -151,7 +216,11 @@ curl https://gateway.smith.langchain.com/openai/v1/decisions \
     "total_tokens": 164
   }
 }
-```网关[access](/langsmith/llm-gateway-model-access-policies)、[rate-limit](/langsmith/llm-gateway-rate-limit-policies)和[budget policies](/langsmith/llm-gateway-spend-policies)适用于决策请求，并且令牌使用量计入支出上限。网关将每个请求跟踪到LangSmith，并将请求作为输入，将答案和令牌使用情况作为输出。
+```
+
+网关[access](/langsmith/llm-gateway-model-access-policies)、[rate-limit](/langsmith/llm-gateway-rate-limit-policies)和[budget policies](/langsmith/llm-gateway-spend-policies)适用于决策请求，并且令牌使用量计入支出上限。网关将每个请求跟踪到LangSmith，并将请求作为输入，将答案和令牌使用情况作为输出。
+
+## 使用双子座的决定将 Gemini Decisions 请求发送至 `POST /gemini/v1beta/decisions`。网关使用您工作区的 `GOOGLE_API_KEY` 密钥转发请求，并返回 Google 的响应和状态代码不变。网关不会在 LangSmith 中跟踪这些请求或将其令牌计入使用情况。它不会在此端点上强制实施网关策略，包括模型访问、速率限制、支出和[data policies](/langsmith/llm-gateway-data-policy)。
 
 ## 另请参阅
 

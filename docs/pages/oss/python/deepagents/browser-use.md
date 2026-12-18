@@ -158,6 +158,10 @@ Replace `QA_START_COMMAND` with your app's start command. The examples expect it
 
 The code starts the app, waits for it to respond, and opens the browser. The agent then interacts with the UI through `execute`. Download screenshots before cleanup: deleting the sandbox deletes its files.
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](/langsmith/sandbox-sdk#migrate-from-sandboxclient).
+
 Install the host-side packages:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -170,10 +174,10 @@ from pathlib import Path
 
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(snapshot_id=os.environ["QA_SNAPSHOT_ID"])
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(snapshot_id=os.environ["QA_SNAPSHOT_ID"])
 backend = LangSmithSandbox(sandbox=sandbox)
 
 try:
@@ -212,8 +216,8 @@ try:
         raise RuntimeError(image.error)
     Path("qa.png").write_bytes(image.content)
 finally:
-    client.delete_sandbox(sandbox.name)
-    client.close()
+    sandboxes.delete_sandbox(sandbox.name)
+    sandboxes.close()
 ```
 
 The examples disable Chrome's internal sandbox with `--no-sandbox` for root-run sandbox images. The disposable LangSmith sandbox supplies the outer isolation boundary. For images that support Chrome's internal sandbox, omit that flag.

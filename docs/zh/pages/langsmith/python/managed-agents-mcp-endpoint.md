@@ -67,7 +67,7 @@ MCP 端点使用部署的 [identity](/langsmith/python/managed-agents-identity) 
 将端点注册为 HTTP MCP 服务器：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-claude mcp add --transport http research-assistant \
+claude mcp add --transport http persistent-agent \
   <DEPLOYMENT_API_URL>/mcp \
   --header "x-api-key: $LANGSMITH_API_KEY"
 ```
@@ -87,7 +87,7 @@ claude mcp add --transport http research-assistant \
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
   "mcpServers": {
-    "research-assistant": {
+    "persistent-agent": {
       "type": "http",
       "url": "<DEPLOYMENT_API_URL>/mcp",
       "headers": {
@@ -128,7 +128,7 @@ async with MCPAdapter(
 
 为了在通话中保留知识，[opt in to durable memory](/langsmith/python/managed-agents-memory)。持久内存是可选的，并由部署的每个调用者共享。当 MCP 客户端不应相互影响时，请勿启用它。
 
-## 何时使用 MCP 端点|概念|亲切 |它如何到达代理|
+## 何时使用 MCP 端点|概念 |亲切 |它如何到达代理|
 | - | - | - |
 | **MCP 端点** |部署API |将代理作为工具公开给 MCP 客户端 |
 | **[MCP connectors](/langsmith/python/managed-agents-mcp-connectors)** |托管配置|将远程 MCP 服务器托管的工具添加到代理 |

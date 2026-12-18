@@ -12,29 +12,33 @@
 >
 > 在创建引用它们的沙箱之前，您必须在 LangSmith [workspace](/langsmith/administration-overview#workspaces) 设置中配置您的机密（例如 `OPENAI_API_KEY`）。
 
+> [!注意]
+>
+> 本页上的 LangSmith 沙箱示例需要 `langsmith>=0.18.0` (Python) 或 `langsmith>=0.16.0` (TypeScript)。要升级现有安装，请运行 `pip install -U langsmith` 或 `npm install langsmith@latest`。如果您的代码使用`SandboxClient`，请参阅[Migrate from ⟦T36⟧](/langsmith/sandbox-sdk#migrate-from-sandboxclient)。
+
 ## 委托LangSmith访问
 
-访问委托允许沙箱代码调用 LangSmith API，而无需沙箱内的 API 密钥。身份验证代理将请求的凭据注入到您的 LangSmith API 主机。
+访问委托允许沙箱代码调用 LangSmith API，而无需沙箱内的 API 密钥。身份验证代理将请求凭据注入到您的 LangSmith API 主机。
 
-使用 `POST /v2/sandboxes/boxes` 创建沙箱时，在顶级请求正文中设置 `access_delegation`：
+使用 `POST /v2/sandboxes/boxes` 创建沙箱时，在顶级请求正文中设置 `access_delegation`：* **`INHERIT`**：设置`{"mode": "INHERIT"}`继承调用者当前的可委派权限。不包括`permissions`。
+* **`EXPLICIT`**：设置`{"mode": "EXPLICIT", "permissions": ["sandboxes:read"]}`以限制对您拥有的特定权限的访问。该列表必须非空。
 
-* **`INHERIT`**：设置`{"mode": "INHERIT"}`继承调用者当前的可委派权限。不包括`permissions`。
-* **`EXPLICIT`**：设置`{"mode": "EXPLICIT", "permissions": ["sandboxes:read"]}`以限制对您拥有的特定权限的访问。该列表必须非空。两种模式仍然受到调用者对每个请求的当前权限的限制。工作空间和组织管理权限无法委派。工作区服务密钥还可以委派访问权限；缩小其角色范围会缩小沙箱的访问范围，而删除密钥则会撤销它。
+两种模式仍然受到调用者对每个请求的当前权限的限制。工作空间和组织管理权限无法委派。工作区服务密钥还可以委派访问权限；缩小其角色范围会缩小沙箱的访问范围，而删除密钥则会撤销它。
 
 在沙箱内，调用 HTTPS LangSmith API 端点，而无需提供您自己的凭据。在委派授权下运行的沙箱无法授予对另一个沙箱的访问权限。
 
 ## 出口和网络访问控制
 
-注入凭证的相同`proxy_config`还控制沙箱可以到达的目的地。沙箱主机上的每个连接都强制执行访问控制，因此对 `access_control` 的更改会立即生效。
+注入凭据的相同`proxy_config`还控制沙箱可以到达的目的地。沙盒主机上的每个连接都强制执行访问控制，因此对 `access_control` 的更改会立即生效。
 
 ### 出口如何工作* **访问控制适用于每个出站 TCP 连接**，无论是否为 HTTP。
-* **到与规则或回调匹配的主机的 HTTPS 由代理解密**，以便它可以注入标头；沙箱信任代理的 CA。活动的 [attribution rule or callback](#add-public-attribution-headers)​​ 还会触发对每个代理处理的 HTTPS 目标的拦截。如果没有归属，到不匹配主机的 HTTPS 会原封不动地通过。直接非 HTTP 连接（包括 PostgreSQL、SSH 和 Redis）在其正常端口上保持不变。端口 80 和 443 保留用于 HTTP 和 TLS；任一端口上的非 HTTP 协议都不起作用。
+* **到与规则或回调匹配的主机的 HTTPS 由代理解密**，以便它可以注入标头；沙箱信任代理的 CA。活动的 [attribution rule or callback](#add-public-attribution-headers) 还会触发对每个代理处理的 HTTPS 目标的拦截。如果没有归属，到不匹配主机的 HTTPS 会原封不动地通过。直接非 HTTP 连接（包括 PostgreSQL、SSH 和 Redis）在其正常端口上保持不变。端口 80 和 443 保留用于 HTTP 和 TLS；任一端口上的非 HTTP 协议都不起作用。
 * **默认情况下使用主机名进行直接连接。** 到公共文字 IP 的原始 TCP 需要 `allow_list` 中显式匹配的 IP 或 CIDR 条目，并且在拒绝列表模式下不可用。由于代理在 TLS 握手中需要主机名，因此放弃了到文字 IP 的 HTTPS。端口 80 上的明文 HTTP 可以使用文字 IP。
 * **只有 TCP 离开沙箱。** UDP（包括 QUIC）和 ICMP 被丢弃。
 
 ### 默认出口姿势如果没有 `access_control`，**每个主机名都可以在每个 TCP 端口上访问**，除非您的组织位于 [restricted egress](#organization-level-restricted-egress)。唯一的例外是解析为私有、环回或云元数据地址的主机，代理拒绝拨打这些地址。对于使用 `access_delegation` 创建的沙箱，您的 LangSmith API 主机不受私有地址检查，因此主机名解析为私有地址的自托管安装（例如内部负载均衡器）仍然可以服务委托请求。没有其他私有目的地被打开，并且环回和云元数据地址保持被阻止。在自托管安装中，与私有目标匹配的 `allow_list` 条目也会打开它；参见[Reach private services directly](/langsmith/self-host-sandbox-egress-proxy#reach-private-services-directly)。添加 `access_control` 来限制这一点。* **允许到任何主机名的 HTTP 和 HTTPS（端口 80 和 443）。** 出站 HTTP(S) 通过代理透明路由，您的 `rules` 和 `callbacks` 注入凭据。
 * **允许使用原始 TCP 到主机名。** 与非 HTTP 端口的连接，例如数据库（5432 上的`psql` 或 `dbt`）、SSH (22) 和 Redis (6379)，无需协议拦截即可通过。
-* **原始 TCP 到文字公共 IP 地址需要 `allow_list` 中的显式 IP 或 CIDR 条目。** 私有、保留、环回、本地链路和云元数据目的地仍然受到 SSRF 保护；请参阅上面的自托管和委托例外情况。
+* **到文字公共 IP 地址的原始 TCP 需要 `allow_list` 中的显式 IP 或 CIDR 条目。** 私有、保留、环回、链路本地和云元数据目的地仍然受到 SSRF 保护；请参阅上面的自托管和委托例外情况。
 
 要允许任何主机使用 HTTP 和 HTTPS，同时阻止所有其他端口，请使用端口限定的允许列表。 `*` 匹配每个主机名：
 
@@ -72,7 +76,7 @@
 |图案|意义|
 | - | - |
 | `host` |每个端口上的裸主机。 |
-| `host:PORT` |恰好托管在`PORT`。 `:22` 仅授予 22，而不是 80 或 443。如果需要其他端口，请单独列出主机。 |
+| `host:PORT` |正好在 `PORT` 上主持。 `:22` 仅授予 22，而不是 80 或 443。如果需要其他端口，请单独列出主机。 |
 | `*.example.com` | Glob（RFC 1034 样式）。 **不**包括顶点 (`example.com`)。可以携带一个端口。 |
 | `~regex` |正则表达式与主机名、每个端口相匹配。不解析端口后缀。 |
 | `1.2.3.4` / `1.2.3.4:443` / `[::1]` / `[::1]:22` |文字 IP，可选地通过端口限定。 |
@@ -82,15 +86,15 @@
 
 ### 组织级限制出站
 
-受限制的出站限制了与LangSmith管理的主机和端口白名单的沙箱连接。默认情况下，它适用于非企业组织以及有要求的组织。获得批准豁免的组织可以使用不受限制的出口。允许列表支持常见的开发任务，包括安装包、访问源存储库和调用模型 API。它包括 PyPI、npm、GitHub、OpenAI、Anthropic 和 LangSmith，主要通过端口 443 上的 HTTPS。选定的包存储库还允许端口 80 上的 HTTP。
+受限出口限制沙箱连接到LangSmith管理的主机和端口白名单。默认情况下，它适用于非企业组织以及有要求的组织。获得批准豁免的组织可以使用不受限制的出口。允许列表支持常见的开发任务，包括安装包、访问源存储库和调用模型 API。它包括 PyPI、npm、GitHub、OpenAI、Anthropic 和 LangSmith，主要通过端口 443 上的 HTTPS。选定的包存储库还允许端口 80 上的 HTTP。
 
-当为您的组织启用限制出站时，LangSmith 会阻止此允许列表之外的目的地。组织策略替换调用者提供的 `access_control` 设置并禁用 `no_proxy` 绕过。将目标添加到沙箱的 `allow_list` 或为其配置凭据不会授予超出组织策略的访问权限。
+当您的组织启用限制出站时，LangSmith 会阻止此允许列表之外的目的地。组织策略替换调用者提供的 `access_control` 设置并禁用 `no_proxy` 绕过。将目标添加到沙箱的 `allow_list` 或为其配置凭据不会授予超出组织策略的访问权限。
 
 组织策略更改不会自动更新现有沙箱。启动或唤醒现有沙箱会重用其存储的网络配置。
 
 ### 请求无限制访问
 
-如果您的沙箱需要托管允许列表之外的目的地，请[file a support ticket](https://support.langchain.com) 为您的组织请求不受限制的出站。包括以下详细信息：* **组织**：您的组织或工作区 ID 和部署区域。
+如果您的沙箱需要托管允许列表之外的目的地，请[file a support ticket](https://support.langchain.com) 为您的组织请求不受限制的出口。包括以下详细信息：* **组织**：您的组织或工作区 ID 和部署区域。
 * **网络要求**：目标主机名、端口和用例描述。
 * **受影响的沙箱**：对于现有沙箱，其 ID 和连接错误。
 
@@ -100,7 +104,7 @@
 
 如果您的组织限制出站，请在连接到托管允许列表之外的数据库之前[request unrestricted access](#request-unrestricted-access)。
 
-要让沙箱代码通过 `psql`、`dbt` 或任何驱动程序到达外部 PostgreSQL 数据库，请将主机的端口列入白名单。由于 `allow_list` 是默认拒绝的，因此还要列出沙箱所需的任何 HTTP(S) 主机。将它们固定到`:443`，除非您还需要其他端口：
+要让沙箱代码通过 `psql`、`dbt` 或任何驱动程序到达外部 PostgreSQL 数据库，请将主机的端口列入白名单。由于 `allow_list` 是默认拒绝的，因此还要列出沙箱所需的任何 HTTP(S) 主机。将它们固定到 `:443` 除非您还需要其他端口：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
@@ -126,11 +130,11 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
 ### 通过SDK配置
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="db-sandbox",
     proxy_config={
         "access_control": {
@@ -141,11 +145,11 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "db-sandbox",
   proxyConfig: {
     access_control: {
@@ -162,19 +166,19 @@ await client.createSandbox({
 |领域 |描述 |
 | - | - |
 | `rules` |标头注入、提供者身份验证、中继和归因规则。启用的标头规则按列表顺序匹配首场比赛获胜； `aws` 和 `gcp` 规则与其提供商的主机相匹配，无论位置如何。归因添加独立于普通规则匹配的公共标头 |
-| `callbacks` |动态凭证或选定的归因标头；参见 [Callback credential example](#callback-credential-example) 和 [callback attribution](#refresh-attribution-through-a-callback) |
-| `access_control` | `allow_list`或`deny_list`；参见[Allow and deny lists](#allow-and-deny-lists) |
+| `callbacks` |动态凭证或选定的归因标头；请参阅 [Callback credential example](#callback-credential-example) 和 [callback attribution](#refresh-attribution-through-a-callback) |
+| `access_control` | `allow_list`或`deny_list`；参见[Allow and deny lists](#allow-and-deny-lists)|
 | `no_proxy` |绕过代理处理的目标。归因处于活动状态时必须为空。组织级限制出口禁用这些旁路 |
 | `description` |可选，最多 1024 个字符。此配置让沙箱能够达到什么目的，以交给代理|
 
 每条规则指定：|领域 |描述 |
 | - | - |
 | `name` |必需的。规则的标识符 |
-| `type` |省略标头注入； `aws` 或 `gcp` 用于提供商身份验证； `relay`通过[relay](/langsmith/relays)发送匹配的连接； `attribution` 公共元数据 |
+| `type` |省略标头注入； `aws` 或 `gcp` 用于提供商身份验证； `relay` 通过[relay](/langsmith/relays) 发送匹配的连接； `attribution` 用于公共元数据 |
 | `match_hosts` |标头规则必需的；归因规则不支持。对于 `aws` 和 `gcp` 规则是可选的，它会缩小默认主机集的范围。对于 `aws` 规则，参赛作品必须在 `amazonaws.com` 范围内；对于 `gcp` 规则，参赛作品必须在 `googleapis.com` 范围内。有关验证 GCS 安装的 GCP 工作负载身份规则，请参阅 [Use a regional endpoint](/langsmith/sandbox-mounts#use-a-regional-endpoint)。裸主机名，或可注册域前面的前导 `*.` 通配符（`*.github.com`，而不是 `*.com` 或 `*`）。没有方案、路径或端口。通配符与顶级域不匹配 |
 | `match_paths` |要匹配的路径（空=所有路径）。仅标头规则。模式与不带查询字符串的请求路径进行匹配；参见[Match rules by path or header](#match-rules-by-path-or-header)|
-| `match_headers` |必须全部存在的请求标头，每个标头都写为 `"name: value"`，并带有小写名称和精确值。仅标头规则；参见[Match rules by path or header](#match-rules-by-path-or-header)|
-| `headers` | Headers to inject, each with a `name`, `type`, and `value`.仅标题和归属规则；归属需要 `plaintext` || `aws` / `gcp` |提供者凭证；请参阅 [Authenticate AWS requests](#authenticate-aws-requests) 和 [Authenticate GCP requests](#authenticate-gcp-requests) |
+| `match_headers` |必须全部存在的请求标头，每个标头都写为 `"name: value"`，并带有小写名称和精确值。仅标头规则；参见[Match rules by path or header](#match-rules-by-path-or-header) |
+| `headers` |要注入的标头，每个标头都有 `name`、`type` 和 `value`。仅标题和归属规则；归属需要 `plaintext` || `aws` / `gcp` |提供者凭证；请参阅 [Authenticate AWS requests](#authenticate-aws-requests) 和 [Authenticate GCP requests](#authenticate-gcp-requests) |
 | `env_vars` |启用规则时在沙箱中设置的环境变量。不受归因规则支持 |
 | `enabled` |默认为 `true` |
 | `description` |可选，最多 1024 个字符。这个规则让沙箱达到什么目的 |
@@ -195,7 +199,7 @@ await client.createSandbox({
 
 `match_paths` 模式与请求路径进行比较，而不是与查询字符串进行比较：|图案|比赛|
 | - | - |
-| `/v1/runs` |正是`/v1/runs`|
+| `/v1/runs` |正是`/v1/runs` |
 | `/v1/*` 或 `/v1/**` |以 `/v1` 开头的任何路径。匹配的是`/*`之前的文本，因此`/v1/*`也匹配`/v10` |
 | `*/runs` |以斜线后的文本`runs` 结尾的任何路径。它还匹配 `/v1/xruns` |
 | `*` 或 `**` |每条路|
@@ -260,11 +264,11 @@ await client.createSandbox({
 
 环境变量按以下顺序解析，从最低优先级到最高优先级：
 
-1. **当沙箱选择使用 `apply_image_config` 时，快照图像为 `ENV`**。
+1. **当沙箱选择使用 `apply_image_config` 时，快照图像的`ENV`**。
 2. **启用的代理规则**：当两个启用的规则声明相同名称时，`rules`中较晚的规则获胜。
 3. **沙箱自己的`env_vars`**：显式的每个沙箱值会覆盖规则中的值。
 
-由启用的 AWS 或 GCP 身份验证规则（`AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY`、`AWS_EC2_METADATA_DISABLED`、`AWS_CA_BUNDLE`、`CLOUDSDK_AUTH_ACCESS_TOKEN`、`CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE`）管理的变量不符合此顺序：声明其中之一被拒绝的规则或沙箱 `env_vars` 条目同时启用匹配的身份验证规则。每个沙箱还具有指向系统信任存储的通用 CA 捆绑包环境变量，其中包括代理的 CA，因此固定其自己的捆绑包的工具仍然会验证代理注入的主机。自己设置其中任何一个来覆盖。
+由已启用的 AWS 或 GCP 身份验证规则（`AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY`、`AWS_EC2_METADATA_DISABLED`、`AWS_CA_BUNDLE`、`CLOUDSDK_AUTH_ACCESS_TOKEN`、`CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE`）管理的变量不符合此顺序：声明其中之一被拒绝的规则或沙箱 `env_vars` 条目同时启用匹配的身份验证规则。每个沙箱还具有指向系统信任存储的通用 CA 捆绑包环境变量，其中包括代理的 CA，因此固定其自己的捆绑包的工具仍然会验证代理注入的主机。自己设置其中任何一个来覆盖。
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -323,7 +327,7 @@ await client.createSandbox({
 * **标头值**：最多 1024 字节的文字 `plaintext` 值。允许使用空值。值不能包含换行符、大括号或秘密模板。不支持工作空间秘密引用和不透明值。
 * **匹配和凭据**：请勿在归因规则本身上设置 `match_hosts`、`match_paths`、`match_headers`、`env_vars` 或提供商、中继或重写设置。将凭证规则分开。
 
-保留名称检查不区分大小写。除了确切的名称`X-Sandbox-ID`之外，如果标头名称满足以下任何条件，则会被拒绝：* 包含 `auth`、`token`、`secret`、`credential`、`cookie`、`session`、`signature`、`apikey`、`csrf`，或`xsrf` 名称中的任何位置。
+保留名称检查不区分大小写。除了确切的名称 `X-Sandbox-ID` 之外，如果标头名称满足以下任何条件，则会被拒绝：* 包含 `auth`、`token`、`secret`、`credential`、`cookie`、`session`、`signature`、`apikey`、`csrf`，或`xsrf` 名称中的任何位置。
 * 包含一个连字符分隔的段，等于 `key`，如 `X-Api-Key`。
 * 以下表中的任何保留前缀开头。每个前缀都是文字，包括是否以连字符结尾。
 
@@ -343,7 +347,7 @@ await client.createSandbox({
 >
 > 回调归因与文字归因具有相同的版本要求。在启用此模式之前升级主机。较旧的主机拒绝该配置，在实时更新失败时使先前的配置保持活动状态。在依赖归因之前验证传播是否成功。
 
-要配置回调归属，请向`proxy_config.callbacks`添加回调：
+要配置回调归属，请向 `proxy_config.callbacks` 添加回调：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -400,8 +404,8 @@ HTTPS 拦截要求客户端信任代理 CA，并且代理主机信任目标证�
 > 不要将真实的 AWS 访问密钥设置为沙箱环境变量。将它们配置为 `workspace_secret` 或 `opaque` 代理值。明文 AWS 凭证值被拒绝。
 
 AWS 身份验证规则与标头注入规则不同：* 将`type`设置为`aws`。
-* 将凭证放在 `aws` 对象下。
-* 设置`match_hosts`以缩小代理覆盖的AWS主机范围。验证 S3 挂载的缩小规则必须覆盖存储桶的主机，例如 `<bucket>.s3.<region>.amazonaws.com`。对于路径式安装，请覆盖端点主机。如果规则未覆盖装载的主机，LangSmith 会拒绝沙箱创建。
+* 将凭证放在`aws`对象下。
+* 设置`match_hosts`以缩小代理覆盖的AWS主机范围。验证 S3 挂载的缩小规则必须覆盖存储桶的主机，例如 `<bucket>.s3.<region>.amazonaws.com`。对于路径式安装，请覆盖端点主机。如果规则未覆盖装载主机，LangSmith 会拒绝沙箱创建。
 * 请勿设置`match_paths`或`headers`。
 * 每个沙箱最多配置一个 AWS 身份验证规则。该限制计算每个 AWS 规则，包括禁用的规则。
 
@@ -437,15 +441,15 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.sandbox import (
-    SandboxClient,
+    Sandboxes,
     aws_auth,
     proxy_config,
     workspace_secret,
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="aws-sandbox",
     proxy_config=proxy_config(
         rules=[
@@ -459,16 +463,16 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { Client } from "langsmith";
 import {
-  SandboxClient,
   awsAuth,
   proxyConfig,
   workspaceSecret,
 } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "aws-sandbox",
   proxyConfig: proxyConfig({
     rules: [
@@ -481,13 +485,13 @@ await client.createSandbox({
 });
 ```
 
-沙箱准备就绪后，在沙箱内正常使用 AWS 开发工具包或 CLI。开发工具包或 CLI 发现占位符 AWS 环境变量，并且代理将真实的 SigV4 签名应用于出站 AWS 请求。代理不设置区域：通过沙箱的`env_vars`或规则的`env_vars`设置`AWS_REGION`，否则大多数SDK和CLI调用在到达代理之前会失败。
+沙箱准备就绪后，在沙箱内正常使用 AWS 开发工具包或 CLI。开发工具包或 CLI 发现占位符 AWS 环境变量，并且代理将真实的 SigV4 签名应用于出站 AWS 请求。代理不设置区域：通过沙箱的 `env_vars` 或规则的 `env_vars` 设置 `AWS_REGION`，否则大多数 SDK 和 CLI 调用在到达代理之前就会失败。
 
 > [!注意]
 >
 > 静态 AWS 身份验证接受访问密钥 ID 和秘密访问密钥，但不接受调用者提供的会话令牌。启用了 AWS 代理角色身份验证的部署还支持 IAM 角色，如下所述。
 
-### 使用 IAM 角色进行身份验证AWS 代理角色让 LangSmith 承担客户 IAM 角色，并使用可更新的临时凭证签署支持的 AWS HTTPS 请求。无论有或没有[S3 mounts](/langsmith/sandbox-mounts#authenticate-with-an-iam-role)，它都可以工作，而不会将真实的凭据暴露给沙箱代码。
+### 使用 IAM 角色进行身份验证AWS 代理角色允许 LangSmith 承担客户 IAM 角色，并使用可更新的临时凭证签署支持的 AWS HTTPS 请求。无论有没有[S3 mounts](/langsmith/sandbox-mounts#authenticate-with-an-iam-role)，它都可以工作，而不会将真实的凭据暴露给沙箱代码。
 
 此选项需要对 AWS 代理角色身份验证的部署支持。 ECR 注册表角色身份验证是一项单独的功能。在 **创建沙箱 > 网络** 中，启用 AWS 身份验证并选择 **AWS IAM 角色**。该表单显示客户角色必须信任的确切 LangSmith 主体和工作区外部 ID。按照链接的设置说明配置信任和权限策略，然后在 **AWS 角色 ARN** 中输入客户角色。
 
@@ -498,11 +502,11 @@ await client.createSandbox({
 要配置不带挂载的角色，请将其传递到代理配置中：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient, aws_auth, proxy_config
+from langsmith.sandbox import Sandboxes, aws_auth, proxy_config
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-sandbox = client.create_sandbox(
+sandbox = sandboxes.create_sandbox(
     name="aws-role-sandbox",
     proxy_config=proxy_config(
         rules=[
@@ -513,11 +517,12 @@ sandbox = client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient, awsAuth, proxyConfig } from "langsmith/sandbox";
+import { Client } from "langsmith";
+import { awsAuth, proxyConfig } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-const sandbox = await client.createSandbox({
+const sandbox = await sandboxes.createSandbox({
   name: "aws-role-sandbox",
   proxyConfig: proxyConfig({
     rules: [
@@ -550,13 +555,13 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
   }'
 ```将示例 ARN 替换为您配置的客户角色。单一规则限制仍然适用。角色身份验证在创建时配置：更新可以保留现有角色，但不能添加、删除、更改或禁用它。创建一个新的沙箱来更改角色身份验证。
 
-该角色的有效 AWS 权限适用于所有支持的请求。 LangSmith 不会将挂载派生的会话策略添加到此规则。只读 S3 挂载会阻止文件系统写入，而不是 IAM 允许的直接 S3 API 写入。将客户角色限制为沙箱所需的服务、资源和操作。
+该角色的有效 AWS 权限适用于所有支持的请求。 LangSmith 不会将挂载派生的会话策略添加到此规则中。只读 S3 挂载会阻止文件系统写入，而不是 IAM 允许的直接 S3 API 写入。将客户角色限制为沙箱所需的服务、资源和操作。
 
 LangSmith 按需更新临时凭证并在停止/启动后重新获取它们。如果续订暂时不可用，则缓存的凭据仅在过期之前保持可用。拒绝授权或过期失败会关闭，而不会退回到静态密钥。
 
 ## 验证 GCP 请求
 
-当沙箱代码需要使用 Google SDK 或 CLI 调用 Google API 时，请使用 GCP 身份验证规则。代理将服务帐户 JSON 保留在沙箱之外，然后对 `googleapis.com` 及其子域的出站 HTTPS 请求进行身份验证。当代理代码需要检查 GCS 对象或调用另一个 Google API 而不在沙箱文件、环境变量、shell 历史记录或日志中公开服务帐户 JSON 时，这非常有用。沙箱接收占位符 `CLOUDSDK_AUTH_ACCESS_TOKEN` （加上 `CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE`），因此 `gcloud` 运行，而代理则用从配置的服务帐户创建的令牌替换请求携带的任何授权。通过应用程序默认凭据发现凭据的 Google 客户端库不会读取这些变量，因此无法找到凭据；仅支持`gcloud`和直接HTTPS调用。
+当沙箱代码需要使用 Google SDK 或 CLI 调用 Google API 时，请使用 GCP 身份验证规则。代理将服务帐户 JSON 保留在沙箱之外，然后对 `googleapis.com` 及其子域的出站 HTTPS 请求进行身份验证。当代理代码需要检查 GCS 对象或调用另一个 Google API 而不在沙箱文件、环境变量、shell 历史记录或日志中公开服务帐户 JSON 时，这非常有用。沙箱接收占位符 `CLOUDSDK_AUTH_ACCESS_TOKEN`（加上 `CLOUDSDK_CORE_CUSTOM_CA_CERTS_FILE`），因此 `gcloud` 运行，而代理会使用从配置的服务帐户创建的令牌替换请求携带的任何授权。通过应用程序默认凭据发现凭据的 Google 客户端库不会读取这些变量，因此无法找到凭据；仅支持`gcloud`和直接HTTPS调用。
 
 > [!警告]
 >
@@ -601,15 +606,15 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith.sandbox import (
-    SandboxClient,
+    Sandboxes,
     gcp_auth,
     proxy_config,
     workspace_secret,
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="gcp-sandbox",
     proxy_config=proxy_config(
         rules=[
@@ -623,16 +628,16 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { Client } from "langsmith";
 import {
-  SandboxClient,
   gcpAuth,
   proxyConfig,
   workspaceSecret,
 } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "gcp-sandbox",
   proxyConfig: proxyConfig({
     rules: [
@@ -653,7 +658,7 @@ await client.createSandbox({
 
 规则的 OAuth 范围必须允许装载的访问模式。默认的 `https://www.googleapis.com/auth/cloud-platform` 范围涵盖只读和可写挂载。仅包含 `https://www.googleapis.com/auth/devstorage.read_only` 的规则仅涵盖只读挂载。
 
-## 单个 API 示例创建一个沙箱，自动将 OpenAI API 密钥注入出站请求：
+## 单个 API 示例创建一个沙箱，自动将 OpenAI API 密钥注入出站请求中：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
@@ -679,7 +684,7 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
   }'
 ```
 
-对 `api.openai.com` 的请求现在由代理进行身份验证；沙箱中没有存储真正的密钥。拒绝在没有 API 密钥的情况下启动的 SDK 仍然需要一个占位符 - 使用规则的 `env_vars` 设置一个占位符，如 [GitHub example](#github-example) 中所示。
+对`api.openai.com`的请求现在由代理进行身份验证；沙箱中没有存储真正的密钥。拒绝在没有 API 密钥的情况下启动的 SDK 仍然需要一个占位符 - 使用规则的 `env_vars` 设置一个占位符，如 [GitHub example](#github-example) 中所示。
 
 ## 多个API示例
 
@@ -818,11 +823,11 @@ gh repo clone langchain-ai/langchain
 ## 通过SDK配置
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="openai-sandbox",
     proxy_config={
         "rules": [
@@ -843,11 +848,11 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "openai-sandbox",
   proxyConfig: {
     rules: [
@@ -915,11 +920,11 @@ X-LangSmith-Signature-JWT: <signature>
     "X-Org-Id": "..."
   }
 }
-```代理将响应中的每个标头注入沙箱的出站请求中，并缓存`ttl_seconds`的响应。任何非 2xx 响应、传输错误或格式错误的 JSON 都会失败关闭：沙箱的请求被拒绝，并显示 `502 callback resolution failed`（未注入标头，未缓存响应）。不遵循重定向并视为失败。
+```代理将响应中的每个标头注入沙箱的出站请求中，并缓存`ttl_seconds`的响应。任何非 2xx 响应、传输错误或格式错误的 JSON 都无法关闭：沙箱的请求被拒绝，并显示 `502 callback resolution failed`（未注入标头，未缓存响应）。不遵循重定向并视为失败。
 
 ### 验证回调请求
 
-`request_headers` 让您的端点检查您选择的共享密钥。要验证请求是否来自 LangSmith 并且在传输过程中未被更改，请检查 `X-LangSmith-Signature-JWT` 标头。它是使用 Ed25519 密钥 (`alg: EdDSA`) 签名的 JWT，其公共部分发布在沙箱回调 JWKS 中，由令牌的 `kid` 选择。 LangSmith 在 LangSmith API 主机上的 `/api/v2/sandboxes/jwks.json` 上提供沙盒回调 JWKS，无需身份验证，例如 `https://api.smith.langchain.com/api/v2/sandboxes/jwks.json`。它仅列出签署沙箱回调的密钥。v0.19 之前的自托管 LangSmith 版本不提供沙盒回调 JWKS：对其的请求返回 HTTP 401、403 或 404。在这些版本上，从同一主机上 `/.well-known/jwks.json` 的平台 JWKS 读取回调密钥。要在任何版本上工作，请首先请求沙箱回调 JWKS，并仅当该请求返回这些状态之一时才读取平台 JWKS。 SDK 验证器执行此操作。
+`request_headers` 让您的端点检查您选择的共享密钥。要验证请求是否来自 LangSmith 并且在传输过程中未被更改，请检查 `X-LangSmith-Signature-JWT` 标头。它是使用 Ed25519 密钥 (`alg: EdDSA`) 签名的 JWT，其公共部分发布在沙箱回调 JWKS 中，由令牌的 `kid` 选择。 LangSmith 在 LangSmith API 主机上的 `/api/v2/sandboxes/jwks.json` 上提供沙盒回调 JWKS，无需身份验证，例如 `https://api.smith.langchain.com/api/v2/sandboxes/jwks.json`。它仅列出签署沙箱回调的密钥。v0.19 之前的自托管 LangSmith 版本不提供沙箱回调 JWKS：对其的请求返回 HTTP 401、403 或 404。在这些版本上，从同一主机上`/.well-known/jwks.json` 处的平台 JWKS 读取回调密钥。要在任何版本上工作，请首先请求沙箱回调 JWKS，并仅当该请求返回这些状态之一时才读取平台 JWKS。 SDK 验证器执行此操作。
 
 > [!警告]
 >
@@ -938,7 +943,7 @@ X-LangSmith-Signature-JWT: <signature>
 
 根据沙箱回调 JWKS 验证签名，检查上面的每个声明，对您收到的正文进行哈希处理，并将其与 `body_sha256` 进行比较。然后相信身体中的`identity`。
 
-LangSmith SDK 使用 `SandboxTokenVerifier` 运行这些检查：Python 中的 `verify_callback`（安装 `langsmith[sandbox-auth]`）、JavaScript 中的 `verifyCallback` 和 Go 中的 `VerifyCallback`。 Python SDK `langsmith` 0.16.8 或更高版本、JavaScript SDK `langsmith` 0.14.5 或更高版本以及 Go SDK `langsmith-go` v0.35.0 或更高版本从沙箱回调 JWKS 读取回调密钥：* **URL**：源自您的 API URL（默认为`LANGSMITH_ENDPOINT`）。如果仅传递路径为 `/.well-known/jwks.json` 的平台 JWKS URL，验证器将使用相同的源。要自己设置 URL，请在 Python 中传递 `callback_jwks_url`，在 JavaScript 中传递 `callbackJwksUrl`，或在 Go 中传递 `CallbackJWKSURL`。
+LangSmith SDK 使用 `SandboxTokenVerifier` 运行这些检查：Python 中的 `verify_callback`（安装 `langsmith[sandbox-auth]`）、JavaScript 中的 `verifyCallback` 以及 Go 中的 `VerifyCallback`。 Python SDK `langsmith` 0.16.8 或更高版本、JavaScript SDK `langsmith` 0.14.5 或更高版本以及 Go SDK `langsmith-go` v0.35.0 或更高版本从沙箱回调 JWKS 读取回调密钥：* **URL**：源自您的 API URL（默认为`LANGSMITH_ENDPOINT`）。如果仅传递路径为 `/.well-known/jwks.json` 的平台 JWKS URL，验证器将使用相同的源。要自行设置 URL，请在 Python 中传递 `callback_jwks_url`，在 JavaScript 中传递 `callbackJwksUrl`，或在 Go 中传递 `CallbackJWKSURL`​​。
 * **较旧的 LangSmith 版本**：在不提供沙箱回调 JWKS 服务的 LangSmith 版本上，验证者会从平台 JWKS 读取回调密钥。
 * **用户令牌**：`verify_user_token`、`verifyUserToken`和`VerifyUserToken`拒绝沙箱回调JWKS中列出的`kid`的令牌。
 
@@ -975,11 +980,11 @@ curl -X POST "$LANGSMITH_ENDPOINT/v2/sandboxes/boxes" \
 ### 通过SDK配置
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-client.create_sandbox(
+sandboxes.create_sandbox(
     name="callback-sandbox",
     proxy_config={
         "callbacks": [
@@ -1001,11 +1006,11 @@ client.create_sandbox(
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-await client.createSandbox({
+await sandboxes.createSandbox({
   name: "callback-sandbox",
   proxyConfig: {
     callbacks: [

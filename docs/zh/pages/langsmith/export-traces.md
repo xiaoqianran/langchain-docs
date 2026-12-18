@@ -19,7 +19,7 @@
 
 > [!注意]
 >
-> `runs.query` 替换已弃用的 `list_runs` / `listRuns` 和 `read_run` / `readRun`。 LangSmith Cloud 于 2027 年 2 月 15 日删除它们，自托管 LangSmith 在 v0.19 中删除它们。新方法需要 `langsmith>=0.10.15` (Python) 或 `langsmith>=0.8.9` (TypeScript)，以及自托管的 LangSmith v0.16 或更高版本。有关更改的完整列表，请参阅[migration guide](/langsmith/smithdb-sdk-migration-query-runs)。> [!注意]
+> `runs.query` 取代了已弃用的 `list_runs` / `listRuns` 和 `read_run` / `readRun`。 LangSmith Cloud 于 2027 年 2 月 15 日删除了它们，自托管 LangSmith 在 v0.19 中删除了它们。新方法需要 `langsmith>=0.10.15` (Python) 或 `langsmith>=0.8.9` (TypeScript)，以及自托管的 LangSmith v0.16 或更高版本。有关更改的完整列表，请参阅[migration guide](/langsmith/smithdb-sdk-migration-query-runs)。> [!注意]
 >
 > 要查询代理环境、实验或评估器的踪迹，[resolve it](/langsmith/resolve-an-agent) 并将返回的`session_id` 作为`project_ids` 中的项目传递。解决需要最新的 SDK 和LangSmith 版本，并且在 BYOC 数据平面上不可用。有关要求和 BYOC 替代方案，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。
 
@@ -145,7 +145,7 @@ RunQueryV2Params todaysLlmRuns = RunQueryV2Params.builder()
 
 ### 列出代理环境中的根运行
 
-根运行是没有父运行的运行。这些为 `is_root` 分配了值 `True`。您可以使用它来过滤根运行。
+根运行是没有父运行的运行。这些被分配给 `is_root` 的值 `True`。您可以使用它来过滤根运行。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 root_runs = client.runs.query(
@@ -199,7 +199,7 @@ RunQueryV2Params noErrorRuns = RunQueryV2Params.builder()
 
 ### 按运行 ID 列出运行
 
-如果您有运行 ID 列表，则可以直接列出它们。也通过`project_ids`。您可以将`ids`与其他过滤器结合使用。
+如果您有运行 ID 列表，则可以直接列出它们。也通过`project_ids`。您可以将 `ids` 与其他滤镜结合使用。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 run_ids = ["a36092d2-4ad5-4fb4-9c0d-0dba9a2ed836", "9398e6be-964f-4aa4-8ae9-ad78cd4b7074"]
@@ -277,7 +277,11 @@ Run run = client.runs().retrieveV2(
 >
 > 如果您将 LangGraph 与检查点结合使用，则可以从 LangSmith 获取跟踪并在本地重播以进行调试。有关从检查点恢复执行的详细信息，请参阅[LangGraph's time travel and replay documentation](/oss/python/langgraph/use-time-travel)。
 
-## 使用过滤查询语言对于更复杂的查询，您可以使用过滤查询语言。以下示例涵盖了最常见的模式。有关完整的运算符和字段参考，包括所有比较器、可过滤字段、值格式化规则和快速参考示例表，请参阅[Trace query syntax: filter query language](/langsmith/trace-query-syntax#filter-query-language)。
+## 使用过滤查询语言
+
+下面的示例使用[v2 filter syntax](/langsmith/trace-query-syntax#v2-filter-syntax)。例如，`run_type:llm` 匹配 LLM 运行。> [!注意]
+>
+> **使用 ClickHouse 自托管 LangSmith。** 将 [legacy function-style filter](/langsmith/trace-query-syntax#filter-query-language) 传递给相同的方法。例如，`eq(run_type, "llm")` 匹配 LLM 运行。
 
 ### 列出对话线程中的所有 root 运行
 
@@ -286,7 +290,7 @@ Run run = client.runs().retrieveV2(
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 group_key = "<your_thread_id>"
-filter_string = f'and(in(metadata_key, ["session_id","thread_id"]), eq(metadata_value, "{group_key}"))'
+filter_string = f'metadata.session_id:"{group_key}" OR metadata.thread_id:"{group_key}"'
 thread_runs = client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
@@ -297,7 +301,7 @@ thread_runs = client.runs.query(
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const groupKey = "<your_thread_id>";
-const filterString = `and(in(metadata_key, ["session_id","thread_id"]), eq(metadata_value, "${groupKey}"))`;
+const filterString = `metadata.session_id:"${groupKey}" OR metadata.thread_id:"${groupKey}"`;
 const threadRuns = client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
@@ -310,7 +314,7 @@ const threadRuns = client.runs.query({
 String groupKey = "<your_thread_id>";
 
 String filterString = String.format(
-    "and(in(metadata_key, [\"session_id\",\"thread_id\"]), eq(metadata_value, \"%s\"))",
+    "metadata.session_id:\"%1$s\" OR metadata.thread_id:\"%1$s\"",
     groupKey
 );
 
@@ -328,8 +332,8 @@ RunQueryV2Params threadRuns = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='eq(name, "extractor")',
-    trace_filter='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
+    filter='name:extractor',
+    trace_filter='feedback.user_score.score:1',
 )
 ```
 
@@ -337,8 +341,8 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'eq(name, "extractor")',
-  trace_filter: 'and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
+  filter: 'name:extractor',
+  trace_filter: 'feedback.user_score.score:1',
 });
 ```
 
@@ -346,8 +350,8 @@ client.runs.query({
 RunQueryV2Params extractorRuns = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("eq(name, \"extractor\")")
-    .traceFilter("and(eq(feedback_key, \"user_score\"), eq(feedback_score, 1))")
+    .filter("name:extractor")
+    .traceFilter("feedback.user_score.score:1")
     .build();
 ```
 
@@ -357,7 +361,7 @@ RunQueryV2Params extractorRuns = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='and(eq(feedback_key, "star_rating"), gt(feedback_score, 4))',
+    filter='feedback.star_rating.score:>4',
 )
 ```
 
@@ -365,7 +369,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'and(eq(feedback_key, "star_rating"), gt(feedback_score, 4))',
+  filter: 'feedback.star_rating.score:>4',
 });
 ```
 
@@ -373,7 +377,7 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(feedback_key, \"star_rating\"), gt(feedback_score, 4))")
+    .filter("feedback.star_rating.score:>4")
     .build();
 ```
 
@@ -382,38 +386,40 @@ RunQueryV2Params runs = RunQueryV2Params.builder()
 以秒数形式传递延迟。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter="gt(latency, 5)")
+client.runs.query(project_ids=[project_id], min_start_time=since, filter="latency:>5")
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: "gt(latency, 5)" });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: "latency:>5" });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("gt(latency, 5)")
+    .filter("latency:>5")
     .build();
 ```
 
 ### 列出状态不是“错误”的所有运行
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter='neq(status, "error")')
+client.runs.query(project_ids=[project_id], min_start_time=since, filter='NOT status:error')
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'neq(status, "error")' });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'NOT status:error' });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("neq(status, \"error\")")
+    .filter("NOT status:error")
     .build();
-```### 列出 start_time 大于特定时间戳的所有运行
+```
+
+### 列出 start_time 大于特定时间戳的所有运行
 
 要限制时间窗口本身，首选 `min_start_time` 和 `max_start_time` 参数； `start_time` 过滤器仅缩小该窗口内的结果范围。
 
@@ -421,7 +427,7 @@ RunQueryV2Params runs = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='gt(start_time, "2023-07-15T12:34:56Z")',
+    filter='start_time:>"2023-07-15T12:34:56Z"',
 )
 ```
 
@@ -429,7 +435,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'gt(start_time, "2023-07-15T12:34:56Z")',
+  filter: 'start_time:>"2023-07-15T12:34:56Z"',
 });
 ```
 
@@ -437,55 +443,55 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("gt(start_time, \"2023-07-15T12:34:56Z\")")
+    .filter("start_time:>\"2023-07-15T12:34:56Z\"")
     .build();
-```
+```### 查找包含搜索词的运行
 
-### 列出包含字符串“substring”的所有运行
+V2 文本搜索匹配索引标记。例如，下面的查询与索引内容中的标记 `substring` 匹配。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter='search("substring")')
+client.runs.query(project_ids=[project_id], min_start_time=since, filter='substring')
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'search("substring")' });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'substring' });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("search(\"substring\")")
+    .filter("substring")
     .build();
 ```
 
 ### 列出所有用 git 哈希“2aa1cf4”标记的运行
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query(project_ids=[project_id], min_start_time=since, filter='has(tags, "2aa1cf4")')
+client.runs.query(project_ids=[project_id], min_start_time=since, filter='tags:2aa1cf4')
 ```
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'has(tags, "2aa1cf4")' });
+client.runs.query({ project_ids: [projectId], min_start_time: since, filter: 'tags:2aa1cf4' });
 ```
 
 ```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("has(tags, \"2aa1cf4\")")
+    .filter("tags:2aa1cf4")
     .build();
 ```
 
-### 列出在特定时间戳之后开始的所有运行，并且具有非错误状态或“正确性”反馈分数等于 0
+### 列出在特定时间戳之后开始的所有运行，并且要么具有非错误状态，要么是 LLM 运行
 
-将时间戳作为`min_start_time`传递，并将`or`条件保留在`filter`中。
+将时间戳作为`min_start_time`传递，并将`OR`条件保留在`filter`中。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 client.runs.query(
     project_ids=[project_id],
     min_start_time=datetime(2026, 7, 15, 12, 34, 56, tzinfo=timezone.utc),
-    filter='or(neq(status, "error"), and(eq(feedback_key, "Correctness"), eq(feedback_score, 0.0)))',
+    filter='NOT status:error OR run_type:llm',
 )
 ```
 
@@ -493,7 +499,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: "2026-07-15T12:34:56Z",
-  filter: 'or(neq(status, "error"), and(eq(feedback_key, "Correctness"), eq(feedback_score, 0.0)))',
+  filter: 'NOT status:error OR run_type:llm',
 });
 ```
 
@@ -501,7 +507,7 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(OffsetDateTime.parse("2026-07-15T12:34:56Z"))
-    .filter("or(neq(status, \"error\"), and(eq(feedback_key, \"Correctness\"), eq(feedback_score, 0.0)))")
+    .filter("NOT status:error OR run_type:llm")
     .build();
 ```
 
@@ -511,7 +517,7 @@ RunQueryV2Params runs = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='and(or(has(tags, "experimental"), has(tags, "beta")), gt(latency, 2))',
+    filter='(tags:experimental OR tags:beta) AND latency:>2',
 )
 ```
 
@@ -519,7 +525,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'and(or(has(tags, "experimental"), has(tags, "beta")), gt(latency, 2))',
+  filter: '(tags:experimental OR tags:beta) AND latency:>2',
 });
 ```
 
@@ -527,19 +533,19 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(or(has(tags, 'experimental'), has(tags, 'beta')), gt(latency, 2))")
+    .filter("(tags:experimental OR tags:beta) AND latency:>2")
     .build();
 ```
 
 ### 通过全文搜索跟踪树
 
-您可以使用不带任何特定字段的 `search()` 函数对运行中的所有字符串字段进行全文搜索。这使您可以快速找到与搜索词匹配的痕迹。
+使用裸术语在运行中跨索引字段进行搜索。引用多个单词来搜索一个短语。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='search("image classification")',
+    filter='"image classification"',
 )
 ```
 
@@ -547,7 +553,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'search("image classification")',
+  filter: '"image classification"',
 });
 ```
 
@@ -555,24 +561,26 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("search(\"image classification\")")
+    .filter("\"image classification\"")
     .build();
 ```
 
-### 检查元数据是否存在如果要检查元数据是否存在，可以使用 `eq` 运算符，也可以选择使用 `and` 语句来按值进行匹配。如果您想记录有关跑步的更多结构化信息，这非常有用。
+### 检查元数据是否存在
+
+使用`metadata.<key>:*`检查元数据键是否存在。使用 `metadata.<key>:<value>` 来匹配特定值。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Check for any run with the "user_id" metadata key
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="eq(metadata_key, 'user_id')",
+    filter="metadata.user_id:*",
 )
 # Check for runs with user_id=4070f233-f61e-44eb-bff1-da3c163895a3
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(metadata_key, 'user_id'), eq(metadata_value, '4070f233-f61e-44eb-bff1-da3c163895a3'))",
+    filter="metadata.user_id:\"4070f233-f61e-44eb-bff1-da3c163895a3\"",
 )
 ```
 
@@ -581,13 +589,13 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `eq(metadata_key, 'user_id')`,
+  filter: `metadata.user_id:*`,
 });
 // Check for runs with user_id=4070f233-f61e-44eb-bff1-da3c163895a3
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(metadata_key, 'user_id'), eq(metadata_value, '4070f233-f61e-44eb-bff1-da3c163895a3'))`,
+  filter: `metadata.user_id:"4070f233-f61e-44eb-bff1-da3c163895a3"`,
 });
 ```
 
@@ -595,13 +603,13 @@ client.runs.query({
 RunQueryV2Params runsWithUserId = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("eq(metadata_key, 'user_id')")
+    .filter("metadata.user_id:*")
     .build();
 
 RunQueryV2Params runsForUser = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(metadata_key, 'user_id'), eq(metadata_value, '4070f233-f61e-44eb-bff1-da3c163895a3'))")
+    .filter("metadata.user_id:\"4070f233-f61e-44eb-bff1-da3c163895a3\"")
     .build();
 ```
 
@@ -613,7 +621,7 @@ RunQueryV2Params runsForUser = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(metadata_key, 'environment'), eq(metadata_value, 'production'))",
+    filter="metadata.environment:production",
 )
 ```
 
@@ -621,7 +629,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(metadata_key, 'environment'), eq(metadata_value, 'production'))`,
+  filter: `metadata.environment:production`,
 });
 ```
 
@@ -629,19 +637,17 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(metadata_key, 'environment'), eq(metadata_value, 'production'))")
+    .filter("metadata.environment:production")
     .build();
 ```
 
-### 检查元数据中的线程 ID
-
-在同一对话中关联跟踪的常见方法是使用共享线程 ID。如果您想以这种方式根据线程 ID 过滤运行，您可以在元数据中搜索该 ID。
+### 检查元数据中的线程 ID在同一对话中关联跟踪的常见方法是使用共享线程 ID。如果您想以这种方式根据线程 ID 过滤运行，您可以在元数据中搜索该 ID。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
+    filter="metadata.thread_id:\"a1b2c3d4-e5f6-7890\"",
 )
 ```
 
@@ -649,7 +655,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
+  filter: `metadata.thread_id:"a1b2c3d4-e5f6-7890"`,
 });
 ```
 
@@ -657,111 +663,23 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
+    .filter("metadata.thread_id:\"a1b2c3d4-e5f6-7890\"")
     .build();
 ```
 
-### 对键值对进行负向过滤
+### 排除元数据键或值
 
-您可以对元数据、输入和输出键值对使用负过滤，以从结果中排除特定运行。以下是元数据键值对的一些示例，但相同的逻辑适用于输入和输出键值对。
+使用 `NOT metadata.thread_id:*` 匹配缺少 `thread_id` 键的运行。要需要密钥并排除一个值，请使用 `metadata.thread_id:* AND NOT metadata.thread_id:"a1b2c3d4-e5f6-7890"`。
 
-```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-# Find all runs where the metadata does not contain a "thread_id" key
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(neq(metadata_key, 'thread_id'))",
-)
+### 组合多个过滤器
 
-# Find all runs where the thread_id in metadata is not "a1b2c3d4-e5f6-7890"
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(eq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
-)
-
-# Find all runs where there is no "thread_id" metadata key and the "a1b2c3d4-e5f6-7890" value is not present
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(neq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
-)
-
-# Find all runs where the thread_id metadata key is not present but the "a1b2c3d4-e5f6-7890" value is present
-client.runs.query(
-    project_ids=[project_id],
-    min_start_time=since,
-    filter="and(neq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))",
-)
-```
-
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-// Find all runs where the metadata does not contain a "thread_id" key
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(neq(metadata_key, 'thread_id'))`,
-});
-
-// Find all runs where the thread_id in metadata is not "a1b2c3d4-e5f6-7890"
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(eq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
-});
-
-// Find all runs where there is no "thread_id" metadata key and the "a1b2c3d4-e5f6-7890" value is not present
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(neq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
-});
-
-// Find all runs where the thread_id metadata key is not present but the "a1b2c3d4-e5f6-7890" value is present
-client.runs.query({
-  project_ids: [projectId],
-  min_start_time: since,
-  filter: `and(neq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))`,
-});
-```
-
-```java Java theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-// Find all runs where the metadata does not contain a "thread_id" key
-RunQueryV2Params runsWithoutThreadId = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(neq(metadata_key, 'thread_id'))")
-    .build();
-
-// Find all runs where the thread_id in metadata is not "a1b2c3d4-e5f6-7890"
-RunQueryV2Params runsWithOtherThreadId = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(eq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
-    .build();
-
-// Find all runs where there is no "thread_id" metadata key and the "a1b2c3d4-e5f6-7890" value is not present
-RunQueryV2Params runsWithoutThreadIdOrValue = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(neq(metadata_key, 'thread_id'), neq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
-    .build();
-
-// Find all runs where the thread_id metadata key is not present but the "a1b2c3d4-e5f6-7890" value is present
-RunQueryV2Params runsWithValueNotThreadId = RunQueryV2Params.builder()
-    .addProjectId(projectId)
-    .minStartTime(since)
-    .filter("and(neq(metadata_key, 'thread_id'), eq(metadata_value, 'a1b2c3d4-e5f6-7890'))")
-    .build();
-```
-
-### 组合多个过滤器如果您想组合多个条件来优化搜索，可以使用 `and` 运算符以及其他过滤功能。以下是您如何搜索名为“ChatOpenAI”的运行，这些运行在其元数据中也具有特定的`thread_id`：
+使用 `AND` 要求多个条件。以下示例将名为 `ChatOpenAI` 的运行与其元数据中的特定 `thread_id` 进行匹配。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter="and(eq(name, 'ChatOpenAI'), eq(metadata_key, 'thread_id'), eq(metadata_value, '69b12c91-b1e2-46ce-91de-794c077e8151'))",
+    filter="name:ChatOpenAI AND metadata.thread_id:\"69b12c91-b1e2-46ce-91de-794c077e8151\"",
 )
 ```
 
@@ -769,7 +687,7 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: `and(eq(name, 'ChatOpenAI'), eq(metadata_key, 'thread_id'), eq(metadata_value, '69b12c91-b1e2-46ce-91de-794c077e8151'))`,
+  filter: `name:ChatOpenAI AND metadata.thread_id:"69b12c91-b1e2-46ce-91de-794c077e8151"`,
 });
 ```
 
@@ -777,7 +695,7 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("and(eq(name, 'ChatOpenAI'), eq(metadata_key, 'thread_id'), eq(metadata_value, '69b12c91-b1e2-46ce-91de-794c077e8151'))")
+    .filter("name:ChatOpenAI AND metadata.thread_id:\"69b12c91-b1e2-46ce-91de-794c077e8151\"")
     .build();
 ```
 
@@ -791,9 +709,9 @@ RunQueryV2Params runs = RunQueryV2Params.builder()
 client.runs.query(
     project_ids=[project_id],
     min_start_time=since,
-    filter='eq(name, "RetrieveDocs")',
-    trace_filter='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-    tree_filter='eq(name, "ExpandQuery")',
+    filter='name:RetrieveDocs',
+    trace_filter='feedback.user_score.score:1',
+    tree_filter='name:ExpandQuery',
 )
 ```
 
@@ -801,9 +719,9 @@ client.runs.query(
 client.runs.query({
   project_ids: [projectId],
   min_start_time: since,
-  filter: 'eq(name, "RetrieveDocs")',
-  trace_filter: 'and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-  tree_filter: 'eq(name, "ExpandQuery")',
+  filter: 'name:RetrieveDocs',
+  trace_filter: 'feedback.user_score.score:1',
+  tree_filter: 'name:ExpandQuery',
 });
 ```
 
@@ -811,19 +729,19 @@ client.runs.query({
 RunQueryV2Params runs = RunQueryV2Params.builder()
     .addProjectId(projectId)
     .minStartTime(since)
-    .filter("eq(name, \"RetrieveDocs\")")
-    .traceFilter("and(eq(feedback_key, 'user_score'), eq(feedback_score, 1))")
-    .treeFilter("eq(name, 'ExpandQuery')")
+    .filter("name:RetrieveDocs")
+    .traceFilter("feedback.user_score.score:1")
+    .treeFilter("name:ExpandQuery")
     .build();
 ```
 
 ## 使用子运行谓词查询跟踪树
 
-使用 `trace_filter` 匹配根运行上的字段，使用 `tree_filter` 匹配跟踪树中任何运行上支持的可搜索字段。对于任意返回的子运行字段（例如嵌套 `inputs`、`outputs` 或 `extra` 负载）的谓词，请使用以下步骤：
-
-1. 窄候选根跟踪服务器端，包括 `filter`、`trace_filter`、`tree_filter`、`run_type`、元数据过滤器和 `ls_run_depth` [system metadata key](/langsmith/ls-metadata-parameters#ls_run_depth)。
+使用 `trace_filter` 匹配根运行上的字段，使用 `tree_filter` 匹配跟踪树中任何运行上支持的可搜索字段。对于任意返回的子运行字段（例如嵌套 `inputs`、`outputs` 或 `extra` 负载）的谓词，请使用以下步骤：1. 使用 `filter`、`trace_filter`、`tree_filter`、`run_type`、元数据过滤器和 `ls_run_depth` [system metadata key](/langsmith/ls-metadata-parameters#ls_run_depth) 缩小候选根跟踪服务器端。
 2. 使用 `traces.list_runs` / `traces.listRuns` 获取每个候选轨迹的运行。
-3. 将谓词本地应用到不可用作服务器端筛选字段的字段。以下示例返回根跟踪，其中包含工具运行，其输出包含特定值。服务器端`tree_filter`将候选范围缩小到包含相关工具运行的跟踪，并且本地谓词检查`outputs`有效负载。
+3. 将谓词本地应用到不可用作服务器端筛选字段的字段。
+
+以下示例返回根跟踪，其中包含工具运行，其输出包含特定值。服务器端`tree_filter`将候选范围缩小到包含相关工具运行的跟踪，并且本地谓词检查`outputs`有效负载。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -842,7 +760,7 @@ async def main():
         project_ids=[project_id],
         min_start_time=datetime.now(timezone.utc) - timedelta(days=7),
         is_root=True,
-        tree_filter='and(eq(run_type, "tool"), eq(name, "<tool_name>"))',
+        tree_filter='run_type:tool AND name:"<tool_name>"',
         selects=["TRACE_ID"],
     ):
         response = await client.traces.list_runs(
@@ -874,7 +792,7 @@ for await (const candidate of client.runs.query({
   project_ids: [projectId],
   min_start_time: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
   is_root: true,
-  tree_filter: 'and(eq(run_type, "tool"), eq(name, "<tool_name>"))',
+  tree_filter: 'run_type:tool AND name:"<tool_name>"',
   selects: ["TRACE_ID"],
 })) {
   const response = await client.traces.listRuns(candidate.trace_id!, {
@@ -900,9 +818,7 @@ for await (const candidate of client.runs.query({
 
 此示例查询指定天数内运行的所有工具，并按跟踪 ID 对它们进行分组。然后，它获取每个根运行的相关信息，例如运行名称、输入、输出，并将该信息与子运行信息组合。
 
-为了优化查询，示例：
-
-1. 查询工具运行时只选择必要的字段，以减少查询时间。
+为了优化查询，示例：1、查询工具运行时只选择必要的字段，以减少查询时间。
 2. 批量获取根运行 ID。根运行的 ID 是其跟踪 ID。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -964,7 +880,9 @@ df = pd.DataFrame(data)
 df.head()
 ```
 
-### 高级：导出检索器 IO 以获取带有反馈的跟踪如果您想根据检索器行为微调嵌入或诊断端到端系统性能问题，则此查询非常有用。
+### 高级：导出检索器 IO 以获取带有反馈的跟踪
+
+如果您想根据检索器行为微调嵌入或诊断端到端系统性能问题，则此查询非常有用。
 以下 Python 示例演示了如何在具有特定反馈分数的跟踪中导出检索器输入和输出。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -991,7 +909,7 @@ async def main():
         # This time we do want to fetch the inputs and outputs, since they
         # may be adjusted by query expansion steps.
         selects=["TRACE_ID", "INPUTS", "OUTPUTS"],
-        trace_filter='eq(feedback_key, "user_score")',
+        trace_filter='feedback.user_score:*',
     ):
         for k, v in (run.inputs or {}).items():
             retriever_data[str(run.trace_id)][f"retriever.inputs.{k}"].append(v)
@@ -1039,7 +957,7 @@ df.head()
 
 ## 速率限制
 
-`runs.query` (`POST /api/v2/runs/query`) 具有比已弃用的 `POST /runs/query` 端点更高的专用速率限制：LangSmith 云中每个 API 密钥每 10 秒 300 个请求。超过它的请求返回`429 Too Many Requests`。它不受已弃用端点的每租户限制的约束。有关一般最佳实践，请参阅[Run query endpoint rate limits](/langsmith/usage-and-billing#run-query-endpoint)。
+`runs.query` (`POST /api/v2/runs/query`) 具有比已弃用的 `POST /runs/query` 端点更高的专用速率限制：LangSmith 云中每个 API 密钥每 10 秒 300 个请求。超过它的请求将返回`429 Too Many Requests`。它不受已弃用端点的每租户限制的约束。有关一般最佳实践，请参阅[Run query endpoint rate limits](/langsmith/usage-and-billing#run-query-endpoint)。
 
 ***
 

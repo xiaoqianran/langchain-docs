@@ -6,7 +6,7 @@
 
 查看 LangSmith 合规性认证、部署模型以及身份、访问、API 密钥、审核、数据保护和代理治理的安全控制。
 
-LangSmith是用于测试、部署、监控和改进代理的平台。保护您的代理包括谁可以访问您的组织、他们的踪迹会发生什么以及他们可以使用哪些模型和工具。 LangChain 通过 SOC 2 Type II 认证以及 I​​SO/IEC 27001 和 42001 认证为平台提供支持。
+LangSmith 是用于测试、部署、监控和改进代理的平台。保护您的代理包括谁可以访问您的组织、他们的踪迹会发生什么以及他们可以使用哪些模型和工具。 LangChain 通过 SOC 2 Type II 认证以及 I​​SO/IEC 27001 和 42001 认证为平台提供支持。
 
 LangChain 和您的组织共同承担保护 LangSmith 的责任，并且分配取决于您的 [deployment model](#deployment-models)。 [Cloud](/langsmith/shared-responsibility-model)、[BYOC](/langsmith/byoc-shared-responsibility) 和 [self-hosted](/langsmith/self-hosted-shared-responsibility) 的共担责任模型定义了每项职责由谁承担。
 
@@ -33,9 +33,9 @@ LangChain 保持 SOC 2 Type II 认证，每年进行审核，并持有 ISO/IEC 2
 
 |型号|控制平面|数据平面|数据所在 |
 | - | - | - | - |
-| [Cloud](/langsmith/cloud) | LangChain | LangChain |您在注册时选择的[region](/langsmith/cloud-regions)：GCP 美国、欧盟或亚太地区、AWS 美国或 Azure 美国。 |
+| [Cloud](/langsmith/cloud) | LangChain | LangChain |您在注册时选择的 [region](/langsmith/cloud-regions)：GCP US、EU 或 APAC、AWS US 或 Azure US。 |
 | [BYOC](/langsmith/byoc) | LangChain | LangChain，在您的云帐户中 |您的云帐户，位于您选择的区域。 |
-| [Self-hosted](/langsmith/self-hosted) |你|你|您的环境，在您运行的任何区域。 |[Hybrid](/langsmith/hybrid) 仅更改代理服务器运行的位置。您托管代理服务器，它们将跟踪发送到LangSmith云或自托管实例，因此跟踪数据位于该实例运行的任何地方。
+| [Self-hosted](/langsmith/self-hosted) |你|你|您的环境，在您运行的任何区域。 |[Hybrid](/langsmith/hybrid) 仅更改代理服务器运行的位置。您托管代理服务器，它们将跟踪发送到LangSmith云或自托管实例，因此跟踪数据位于该实例运行的任何位置。
 
 BYOC 在 AWS 上全面可用 (GA)，在 GCP 和 Azure 上则处于测试阶段。自托管 LangSmith 和 BYOC 需要 [Enterprise plan](/langsmith/pricing-plans)。
 
@@ -88,7 +88,7 @@ API 密钥可向 LangSmith 验证您的应用程序和脚本。共有三种类�
 
 审核日志 API 以 [OCSF](https://schema.ocsf.io/) v1.7.0 API 活动格式返回事件。要将事件拉入 Splunk 或其他安全信息和事件管理 (SIEM) 工具，请参阅 [Send audit logs to a SIEM](/langsmith/audit-logs-siem)。
 
-## 数据保护### 传输中和静态的数据
+## 数据保护### 传输中和静态数据
 
 您的应用程序通过 SDK、REST API 或 [OpenTelemetry](/langsmith/trace-with-opentelemetry) 将跟踪发送到 LangSmith。跟踪是可选的，您可以决定每个跟踪包含的内容。在 BYOC 和自托管部署中，跟踪摄取结束于您自己的数据平面。
 
@@ -101,7 +101,7 @@ LangSmith 云使用 AES-256 对静态数据进行加密，并使用 TLS 1.2 或�
 
 默认跟踪保留取决于您的部署模型，而不是您的计划。您可以为跟踪选择基本或扩展保留层。在 Cloud 上，基本保留期为 14 天，延长保留期为 180 天。对于 BYOC 和自托管默认设置，请参阅 [Retention periods](/langsmith/usage-and-billing#retention-periods)。
 
-企业计划可让您为每个工作区 [set the extended retention period](/langsmith/data-purging-compliance#customize-extended-retention-policy)，在云上使用 30 到 180 天。组织管理员和操作员还可以为工作区设置[turn off extended retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)。您可以随时通过 API 删除轨迹和数据集示例。参见[Data purging for compliance](/langsmith/data-purging-compliance)。数据集将一直存在，直到您删除它们，即使它们的源跟踪过期后也是如此。
+企业计划可让您为每个工作区 [set the extended retention period](/langsmith/data-purging-compliance#customize-extended-retention-policy)，在云上使用 30 到 180 天。组织管理员和操作员还可以为组织或个人工作区[turn off extended retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)。您可以随时通过 API 删除轨迹和数据集示例。参见[Data purging for compliance](/langsmith/data-purging-compliance)。数据集将一直存在，直到您删除它们，即使它们的源跟踪过期后也是如此。
 
 ### 痕迹中的敏感数据
 
@@ -113,7 +113,7 @@ LangSmith 在跟踪生命周期的每个阶段提供控制，以防止敏感数�
 
 有关输入、输出和跟踪级别访问控制的演练，请阅读 LangChain 博客上的 [Protect sensitive data in your traces](https://www.langchain.com/blog/protect-sensitive-data-in-your-traces-new-controls-in-langsmith)。
 
-### 评估和评论功能中的数据
+### 评估和审查功能中的数据
 
 评估和审查功能适用于跟踪数据的副本，有些功能会将其发送到您选择的系统：* **[Datasets](/langsmith/manage-datasets)**：存储您作为示例添加的跟踪输入和输出的副本。源跟踪过期后数据集仍然存在。
 * **[LLM-as-judge evaluators](/langsmith/llm-as-judge)**：将评估者评分的运行数据发送到您为该评估者选择的模型提供者。这也适用于生产痕迹上的[online evaluators](/langsmith/online-evaluations-llm-as-judge)。
@@ -124,7 +124,7 @@ LangSmith 在跟踪生命周期的每个阶段提供控制，以防止敏感数�
 
 ## 代理和模型治理
 
-这些控制措施控制您的代理使用哪些模型和工具，并使提供商凭证远离最终用户。* **[Model configurations](/langsmith/model-configurations)**：选择可在 LangSmith 功能（例如 Playground 和评估器）中使用的模型提供程序和模型。 LangSmith 在服务器端存储提供者机密。
+这些控制措施控制您的代理使用哪些模型和工具，并使提供商凭据远离最终用户。* **[Model configurations](/langsmith/model-configurations)**：选择可在 LangSmith 功能（例如 Playground 和评估器）中使用的模型提供程序和模型。 LangSmith 在服务器端存储提供者机密。
 * **[LLM Gateway](/langsmith/llm-gateway)**（测试版）：通过 LangSmith 路由模型调用以应用编辑敏感数据的 [spend policies](/langsmith/llm-gateway-spend-policies) 和 [data policies](/langsmith/llm-gateway-data-policy)。
 * **[Tool Gateway](/langsmith/tool-gateway)**（测试版）：将 MCP 服务器凭据存储在 LangSmith 中，并设置阻止工具调用或需要批准的 [policies](/langsmith/tool-gateway-policies)。
 * **[Agent Auth](/langsmith/tool-gateway-connect-accounts)**（测试版）：存储代理用于调用外部服务的 OAuth 令牌和 API 密钥。
@@ -141,11 +141,11 @@ LangChain 为需要就 LangSmith 如何处理其数据做出合同承诺的客�
 
 ## 安全最佳实践
 
-当您向组织推出 LangSmith 时，请使用此清单。 SSO、自定义角色、最长密钥过期时间、审核日志和保留设置需要企业计划。* **需要 SSO**：强制仅 SSO 登录，并为用户提供 SCIM 或 SSO 组同步，以便在有人离开您的 IdP 时访问结束。
-* **授予最低权限**：为用户提供他们需要的最低角色。使用自定义角色来执行狭窄的职责，并将管理员级别的角色标记为受限。
-* **有意选择工作区边界**：遵循 [workload isolation](/langsmith/workload-isolation) 模式，建议每个业务部门分配一个工作区。将环境和客户保留在同一工作区中，而不是为每个工作区创建一个工作区，这样可能会增加到数百个工作区。
+当您向组织推出 LangSmith 时，请使用此清单。 SSO、自定义角色、最长密钥过期时间、审核日志和保留设置需要企业计划。* **需要 SSO**：强制执行仅 SSO 登录，并为用户提供 SCIM 或 SSO 组同步，以便在有人离开您的 IdP 时访问结束。
+* **授予最低权限**：为用户提供他们所需的最低角色。使用自定义角色来执行狭窄的职责，并将管理员级别的角色标记为受限。
+* **谨慎选择工作区边界**：遵循 [workload isolation](/langsmith/workload-isolation) 模式，建议每个业务部门分配一个工作区。将环境和客户保留在同一工作区中，而不是为每个工作区创建一个工作区，这样可能会增加到数百个工作区。
 * **隐藏敏感输入和输出**：从仅需要调试性能的角色中删除`runs:read-inputs`和`runs:read-outputs`，并通过访问策略将它们重新授予每个项目。
-* **每个服务使用一个服务密钥**：不要在服务之间共享密钥，也不要将 PAT 用于生产服务。仅为每个服务键赋予其所需的角色。
+* **每个服务使用一个服务密钥**：不要在服务之间共享密钥，并且不要将 PAT 用于生产服务。仅为每个服务键赋予其所需的角色。
 * **设置密钥过期和轮换密钥**：为每个密钥指定过期日期。在企业计划中，还可以设置服务密钥和跟踪密钥的最长过期时间。将密钥存储在环境变量或机密管理器中，而不是源代码中。如果您怀疑某个密钥已泄露，请将其删除并创建一个新密钥。* **在源头进行编辑**：在痕迹离开您的环境之前，在 SDK 或 OpenTelemetry 收集器中屏蔽 PII 和机密。请勿发送禁止数据，例如支付卡数据。
 * **禁用或查看公共共享**：在 **设置** > **安全策略** > **公共共享** 下关闭整个组织的公共共享，或使用 [organization API](/langsmith/manage-organization-by-api#security-settings) 中的 `disable_public_sharing` 字段。如果您继续共享，请定期审核**设置** > **共享 URL**。无论哪种方式，在与任何人共享跟踪之前，请编辑敏感内容，包括 LangChain 支持。
 * **监控审核日志**：将审核日志转发到您的 SIEM，并对角色更改、密钥创建和 SSO 配置更改发出警报。

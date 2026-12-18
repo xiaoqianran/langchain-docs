@@ -182,7 +182,7 @@ For remote MCP servers, set `type` to `"sse"` or `"http"` and provide a `url`:
 
 > [accordion] stdio (default)
 >
-> **Required:** `command`. **Optional:** `args`, `env`, `cwd`, plus the shared [tool-filter fields](#tool-filtering).
+> **Required:** `command`. **Optional:** `args`, `env`, `cwd`, `startupTimeout`, plus the shared [tool-filter fields](#tool-filtering).
 >
 > **command** `string` *required*
 >
@@ -202,7 +202,7 @@ For remote MCP servers, set `type` to `"sse"` or `"http"` and provide a `url`:
 
 > [accordion] sse
 >
-> **Required:** `type: "sse"`, `url`. **Optional:** `headers`, `auth`, plus the shared [tool-filter fields](#tool-filtering).
+> **Required:** `type: "sse"`, `url`. **Optional:** `headers`, `auth`, `startupTimeout`, plus the shared [tool-filter fields](#tool-filtering).
 >
 > **type** `"sse"` *required*
 >
@@ -222,7 +222,7 @@ For remote MCP servers, set `type` to `"sse"` or `"http"` and provide a `url`:
 
 > [accordion] http
 >
-> **Required:** `type: "http"`, `url`. **Optional:** `headers`, `auth`, plus the shared [tool-filter fields](#tool-filtering).
+> **Required:** `type: "http"`, `url`. **Optional:** `headers`, `auth`, `startupTimeout`, plus the shared [tool-filter fields](#tool-filtering).
 >
 > **type** `"http"` *required*
 >
@@ -239,6 +239,10 @@ For remote MCP servers, set `type` to `"sse"` or `"http"` and provide a `url`:
 > **auth** `"oauth"`
 >
 > Set to `"oauth"` to drive an OAuth login flow with `dcode mcp login` instead of supplying an `Authorization` header. Cannot be combined with an `Authorization` header. See [OAuth login](#oauth-login).
+
+**startupTimeout** `number`
+
+Seconds this server may take to connect and list its tools (`1` through `600`). Available on every transport. Overrides `[mcp].startup_timeout` and `DEEPAGENTS_CODE_MCP_STARTUP_TIMEOUT`. An invalid value is a config error. See [Set startup timeouts](#set-startup-timeouts).
 
 > [!NOTE]
 >
@@ -296,6 +300,34 @@ MCP tool calls return an error after 120 seconds by default, so a stalled server
 Set `[mcp].tool_timeout` in `~/.deepagents/config.toml` to a number of seconds from `1` through `900`. Set `DEEPAGENTS_CODE_MCP_TOOL_TIMEOUT` to override the user config value. Invalid values fall through to the next configuration source rather than disabling the timeout.
 
 A timeout does not guarantee that the server canceled the operation. Check its state before retrying a tool that changes data: another call can duplicate work.
+
+## Set startup timeouts
+
+Each MCP server must connect and list its tools within 30 seconds by default. A server that exceeds the deadline is marked as errored without blocking the rest of the session.
+
+Set `[mcp].startup_timeout` in `~/.deepagents/config.toml` to a number of seconds from `1` through `600`. Set `DEEPAGENTS_CODE_MCP_STARTUP_TIMEOUT` to override the user config value. Invalid values fall through to the next configuration source rather than disabling the timeout.
+
+Interactive sessions do not wait for MCP discovery, so any value applies there. Headless, sandbox, and extension launches wait at most 60 seconds for the agent. A remote workspace bind waits up to 300 seconds. Values above those limits only help interactive sessions.
+
+To override the global deadline for a single server, set `startupTimeout` to a number of seconds from `1` through `600` on that server's entry in `.mcp.json`. Unlike the global setting, an invalid `startupTimeout` is a config error and does not fall back:
+
+```json title=".mcp.json" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+{
+  "mcpServers": {
+    "slow-server": {
+      "type": "http",
+      "url": "https://slow.example.com/mcp",
+      "startupTimeout": 120
+    }
+  }
+}
+```
+
+A per-server `startupTimeout` takes precedence over `DEEPAGENTS_CODE_MCP_STARTUP_TIMEOUT` and `[mcp].startup_timeout`.
+
+> [!NOTE]
+>
+> `mcp.startup_timeout` requires `deepagents-code` 0.2.17 or newer.
 
 ## Tool filtering
 

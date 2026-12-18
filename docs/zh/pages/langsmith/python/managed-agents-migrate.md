@@ -79,7 +79,7 @@ LangSmith 托管代理运行相同的工具，因此代理本身的行为相同�
 | `skills` | `skills/` |每个技能一个目录，每个目录都有一个`SKILL.md`。参见[Skills](/langsmith/python/managed-agents-skills)。 |
 | `memory` | `memory.py` |出口`define_memory(scope="agent")`。如果没有持久内存，则省略该文件。参见[Memory](/langsmith/python/managed-agents-memory)。 |
 | `backend` | `sandbox/` 或 `routes` |为文件系统和 shell 声明一个托管沙箱。要保留其他后端，请将它们安装在带有 `routes` 的路径前缀处。参见[Sandboxes](/langsmith/python/managed-agents-sandboxes)和[Mount your own backends](/langsmith/python/managed-agents-agent-definition#mount-your-own-backends)。 |
-| `permissions` |保留参数 |已接受，并在项目声明沙箱时清除。参见[Permissions](/oss/python/deepagents/permissions)。 |
+| `permissions` |保留参数|已接受，并在项目声明沙箱时清除。参见[Permissions](/oss/python/deepagents/permissions)。 |
 | `store`、`checkpointer` |托管运行时 |删除两者。 |
 | `state_schema` |没有同等的 | `define_deep_agent`不接受。 |
 
@@ -132,7 +132,7 @@ from managed_deepagents import define_deep_agent
 from tools.search import internet_search
 
 agent = define_deep_agent(
-    name="research-assistant",
+    name="persistent-agent",
     model="openai:gpt-5.5",
     tools=[internet_search],
 )
@@ -234,10 +234,10 @@ mda deploy
 > 开始一名新代理人而不是更换一名代理人？搭建整个项目，包括上面的identity、sandbox、`.env`、`.gitignore`文件：
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> mda init research-assistant
+> mda init persistent-agent
 > ```
 >
-> 安装通道选择创作语言：npm 包脚手架 TypeScript，PyPI 包脚手架 Python。该命令创建一个新目录并且不会就地运行，因此它适合绿地项目而不是迁移。请参阅[quickstart](/langsmith/python/managed-agents-quickstart)。
+> 安装通道选择创作语言：npm 包支架 TypeScript，PyPI 包支架 Python。该命令创建一个新目录并且不会就地运行，因此它适合绿地项目而不是迁移。请参阅[quickstart](/langsmith/python/managed-agents-quickstart)。
 
 ## 另请参阅
 

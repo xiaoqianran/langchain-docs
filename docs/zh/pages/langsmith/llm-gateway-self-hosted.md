@@ -10,7 +10,7 @@
 >
 > LLM 网关位于[beta](/langsmith/release-stages)。
 
-LLM 网关（`agent-gateway` 服务）代理从代理和编码代理到上游 LLM 提供商的模型调用。网关在细粒度范围内应用策略，以实现可靠性、支出限制以及 PII 和机密的编辑。您还可以通过网关路由 LangSmith 部署的模型调用。
+LLM 网关（`agent-gateway` 服务）代理从代理和编码代理到上游 LLM 提供商的模型调用。网关应用策略的范围从整个组织到单个 API 密钥。您还可以通过网关路由 LangSmith 部署的模型调用。
 
 本指南使用 Helm 图表在自托管 Kubernetes 安装上启用它。对于 SaaS 等效项，请参阅 [LLM Gateway](/langsmith/llm-gateway)。
 
@@ -28,7 +28,7 @@ LLM 网关（`agent-gateway` 服务）代理从代理和编码代理到上游 LL
 
 > [!注意]
 >
-> `agent-gateway` 服务需要访问 Postgres 和 Redis，以及网络访问其他 LangSmith Pod，类似于 `backend` 和 `platform-backend`。您可能需要配置网络策略、Kubernetes 服务帐户和 pod 注释来启用此访问。
+> `agent-gateway` 服务需要访问 Postgres 和 Redis，以及其他LangSmith Pod 的网络访问权限，类似于 `backend` 和 `platform-backend`。您可能需要配置网络策略、Kubernetes 服务帐户和 pod 注释来启用此访问。
 
 将这些值添加到您的 Helm 值文件中：
 
@@ -110,7 +110,7 @@ agentGateway:
 
 这镜像了 [Cloud first request guide](/langsmith/llm-gateway-first-request)，并将基本 URL 调整为自托管。在继续之前完成上述步骤（部署网关、启动 Ingress）。> [!注意]
 >
-> 在第一次调用之前，将 [add a provider key](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 作为调用该提供程序的每个工作区中的秘密，向用户授予具有 `gateway:invoke` 和 `workspaces:read` [permissions](/langsmith/organization-workspace-operations) 和 [distribute a workspace-scoped API key](/langsmith/llm-gateway-authentication#use-a-workspace-scoped-key) 的角色。参见[Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)。
+> 在第一次调用之前，将 [add a provider key](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 作为调用该提供程序的每个工作区中的秘密，向用户授予具有 `gateway:invoke` 和 `workspaces:read` [permissions](/langsmith/llm-gateway-authentication#grant-permission-to-call-the-gateway) 和 [distribute a workspace-scoped API key](/langsmith/llm-gateway-authentication#use-a-workspace-scoped-key) 的角色。在自托管 LangSmith 上，内置工作区编辑者角色不包括 `gateway:invoke`，因此为工作区编辑者分配具有这两种权限的自定义角色。参见[Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)。
 
 **1.设置环境变量**
 
@@ -120,7 +120,7 @@ export LANGSMITH_GATEWAY_BASE_URL="https://<your-hostname>/gateway/v1"
 export LANGSMITH_API_KEY="lsv2_..."
 ```
 
-对于 LangChain 和 Deep Agents，便利变量的工作方式与 SaaS 文档描述的相同：如果您使用 OpenAI 模型，它们会将 `/openai/v1` 附加到您设置的任何内容。
+对于 [LangChain chat models and Deep Agents](/langsmith/llm-gateway-direct-model-access#configure-langchain-and-deep-agents)，将 `LANGSMITH_GATEWAY` 设置为您的网关 URL，而不是 `true`。每个受支持的集成都会附加其自己的提供程序路径，例如 `ChatOpenAI` 的 `/openai/v1` 和 `ChatAnthropic` 的 `/anthropic`。 [Deep Agents Code](/oss/deepagents/code/overview) 还需要 `LANGSMITH_GATEWAY_API_KEY`：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 export LANGSMITH_GATEWAY="https://<your-hostname>/gateway"
@@ -129,7 +129,7 @@ export LANGSMITH_GATEWAY_API_KEY="$LANGSMITH_API_KEY"
 
 **2.拨打电话**
 
-任一标头均有效：`Authorization: Bearer <key>` 或`X-Api-Key: <key>`。下面的示例使用 `Authorization` 标头。
+以下示例在 `Authorization` 标头中发送 API 密钥。对于其他接受的标头，请参阅[Send the key](/langsmith/llm-gateway-authentication#send-the-key)。
 
 ```bash cURL theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl "$LANGSMITH_GATEWAY_BASE_URL/chat/completions" \
@@ -189,9 +189,9 @@ print(result["messages"][-1].content)
 
 **3.查看踪迹**
 
-在 LangSmith UI 中，转到与 API 密钥绑定的工作区中名为 `gateway` 的跟踪项目。如果启用了跟踪内容，则通过网关路由的每个调用都会显示输入、输出、延迟和令牌使用情况。
+在 LangSmith UI 中，转到与 API 密钥绑定的工作区中名为 `gateway` 的跟踪项目。通过网关路由的每个呼叫都会显示延迟、令牌使用情况和模型信息。仅当 [data policy](/langsmith/llm-gateway-data-policy#store-trace-content) 打开时才会出现输入和输出 **存储跟踪内容**。
 
-**4.设置支出政策（可选）**转到 **LLM Gateway**，选择 **Policies** 选项卡，然后单击 **+ Policy** 以创建支出限制，以限制所选范围内的支出。在早于 0.18.0 的自托管 Helm 图表版本上，请选择 **成本控制** 选项卡。一旦请求超出上限，网关就会返回一个`402`，其中包含一条消息，其中指定了阻止该请求的策略：
+**4.设置支出政策（可选）**转到 **LLM Gateway**，选择 **Policies** 选项卡，然后单击 **+ Policy** 以创建支出限制，以限制所选范围内的支出。在早于 0.18.0 的自托管 Helm 图表版本上，请选择 **成本控制** 选项卡。创建策略需要 `organization:gateway:manage` 或 `organization:manage`（对于 0.18.9 之前的应用程序版本）。一旦请求超出上限，网关就会返回一个`402`，其中包含一条消息，其中指定了阻止该请求的策略：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {"type": "error", "error": {"message": "request blocked by gateway policies: R&D Spend Cap"}}
@@ -203,8 +203,9 @@ print(result["messages"][-1].content)
 
 * **升级后立即网关 Pod `CrashLoopBackOff`**：检查`kubectl logs deploy/langsmith-agent-gateway`。
 * **模型调用因连接被拒绝或超时而失败 `agent-gateway`**：验证网关 Pod 为 `Running`，并且集群中没有 NetworkPolicy 阻止 LangSmith 命名空间中 Pod 之间的端口 `8083`。
+* **请求返回`401`、`403`或`424`**：网关可达，问题出在API密钥或存储的提供商密钥上。参见[Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)和[Fix provider credential errors](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors)。
 
-## 安全说明* 网关对提供商 LLM 端点进行出站 HTTP 调用。您配置的任何自定义提供商 URL 都必须根据您的出口策略进行验证；该服务使用 LangSmith 的 SSRF 保护库来自定义和配置提供商 URL。内置提供程序解析为固定的、提供程序拥有的主机名，而不是用户控制的 URL 路径。
+## 安全说明* 网关对提供商 LLM 端点进行出站 HTTP 调用。根据出口策略验证您配置的任何自定义提供商 URL。该服务使用 LangSmith 的 SSRF 保护库来自定义和配置提供商 URL。内置提供程序解析为固定的、提供程序拥有的主机名，因此它们不采用用户控制的 URL。
 * 外部客户端应通过前端的 `/gateway/` 路径到达网关，以便请求继承与 LangSmith API 的其余部分相同的 TLS 终止、身份验证和速率限制。直接在端口 `8083` 创建第二个 Ingress 或 LoadBalancer 会绕过这些控制。
 * `AGENT_GATEWAY_URL` 源自 Helm 版本全名以及图表的 `agentGateway.name`、`agentGateway.service.port`、`namespace` 和 `clusterDomain` 值。覆盖现有安装中的任何一个都需要滚动重新启动读取该值的每个 Pod。
 

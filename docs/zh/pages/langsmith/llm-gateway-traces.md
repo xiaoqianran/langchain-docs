@@ -10,11 +10,11 @@
 >
 > LLM 网关位于[beta](/langsmith/release-stages)。
 
-每个 LLM 网关请求（包括那些被阻止或失败的请求）都会生成一个 LangSmith 跟踪。跟踪组织提供者尝试、策略检查和 LLM 在一次 `gateway.request` 根运行下运行。违反政策的行为会出现在[LangSmith Engine](/langsmith/engine)中进行分类。
+LLM 网关跟踪组织提供者尝试、策略检查，并且 LLM 在一次 `gateway.request` 根运行下运行，包括网关阻止的请求。违反政策的行为会出现在[LangSmith Engine](/langsmith/engine)中进行分类。直通端点（例如 [Gemini Decisions](/langsmith/llm-gateway-decision-models#use-gemini-decisions)）不会产生 LangSmith 跟踪。
 
 ## 查找网关痕迹
 
-每个网关请求都会跟踪到与调用者 API 密钥关联的 [workspace](/langsmith/administration-overview#workspaces) 中名为 `gateway` 的项目。要查看网关请求，请转至 **LLM Gateway** 并选择 **Traces** 选项卡。模拟器的 **查看跟踪** 按钮在此选项卡中打开其请求。要查看某个用户或 API 密钥支出背后的请求，请在 [**Usage** tab](/langsmith/llm-gateway-monitoring#analyze-the-chart-and-table) 中选择该用户或密钥，然后单击 **查看跟踪**。要绘制所有网关请求的趋势图表，请使用 [**Monitoring** tab](/langsmith/llm-gateway-monitoring#visualize-gateway-metrics)。在开发人员计划中，请在工作区中打开 `gateway` 跟踪项目。默认情况下，所有组织的跟踪内容（请求和响应正文）都是关闭的，因此网关跟踪仅记录元数据，例如令牌计数、策略结果和调用者身份。这些迹线将 `ls_metadata_only` 设置为 `true`。没有内容的跟踪不会根据您的 LangSmith 跟踪配额进行计费。要存储内容，请在 [data policy](/langsmith/llm-gateway-data-policy#store-trace-content) 中选择 **存储跟踪内容**。内容记录的请求将计入​​您的计划的跟踪量一次，无论它进行了多少次提供商尝试。
+网关将跟踪写入与调用者 API 密钥关联的 [workspace](/langsmith/administration-overview#workspaces) 中名为 `gateway` 的项目。要查看网关请求，请转至 **LLM Gateway** 并选择 **Traces** 选项卡。要查看某个用户或 API 密钥支出背后的请求，请在 [**Usage** tab](/langsmith/llm-gateway-monitoring#analyze-the-chart-and-table) 中选择该用户或密钥，然后单击 **查看跟踪**。要绘制所有网关请求的趋势图，请使用 [**Monitoring** tab](/langsmith/llm-gateway-monitoring#visualize-gateway-metrics)。在开发人员计划中，请在工作区中打开 `gateway` 跟踪项目。默认情况下，所有组织的跟踪内容（请求和响应正文）都是关闭的，因此网关跟踪仅记录元数据，例如令牌计数、策略结果和调用者身份。这些迹线将 `ls_metadata_only` 设置为 `true`。没有内容的跟踪不会根据您的 LangSmith 跟踪配额进行计费。要存储内容，请在 [data policy](/langsmith/llm-gateway-data-policy#store-trace-content) 中选择 **存储跟踪内容**。内容记录的请求将计入​​您的计划的跟踪量一次，无论它进行了多少次提供商尝试。
 
 > [!注意]
 >
@@ -43,7 +43,7 @@ gateway.request
   * `gateway.request.served_model` 命名回答的模型。
   * `gateway.request.id` 关联请求的根、尝试、策略和提供程序运行，包括批量导出。
 * **`gateway.attempt #N`**：模型候选：主要、[fallback](/langsmith/llm-gateway-fallbacks)或`/routes`候选。尝试并不总是拨打提供商电话。
-  * `gateway.attempt.outcome`记录其结果。跳过冷却时间的候选人的结果为`skipped`，并且没有提供者 LLM 运行。 `skipped` 是仅尝试结果，而不是请求结果。
+  * `gateway.attempt.outcome`记录其结果。跳过冷却时间的候选人的结果是`skipped`，并且没有提供者 LLM 运行。 `skipped` 是仅尝试结果，而不是请求结果。
   * `gateway.attempt.upstream_status_code` 记录调用失败时提供者的状态码。
 * **`gateway.policy_check`**：针对[spend](/langsmith/llm-gateway-spend-policies)、[rate limit](/langsmith/llm-gateway-rate-limit-policies)、[model access](/langsmith/llm-gateway-model-access-policies)和路由策略进行检查。此运行显示网关评估了该尝试的策略。为了保持跟踪整洁，只有拒绝或限制请求的策略才会显示为 `policy: <name>` 子运行。
   * `gateway.policy.action`，在每次 `policy: <name>` 运行时，记录策略是否拒绝或限制请求。* `gateway.policy.matched_names` 列出所有匹配的策略名称，包括未拒绝或限制请求的策略。
@@ -51,7 +51,7 @@ gateway.request
   * `gateway.rule.matches`，在每次 `rule: <rule_id>` 运行时，计算规则匹配的次数。
 * **Provider LLM run**：对提供商进行调用（当调用时）。选择它以了解令牌使用情况、成本以及（当跟踪内容打开时）请求和响应。
   * `ls_model_name` 和 `ls_provider` 标识型号和提供商。这些密钥在提供商 LLM 运行中运行，而不是在根运行中运行。
-  * `gateway.credential_source` 记录为调用付费的凭证，例如 `byok` 代表工作区的提供者密钥，或 `credits` 代表 [Gateway Credits](/langsmith/llm-gateway-credits)。
+  * `gateway.credential_source` 记录为调用付费的凭证，例如 `byok` 代表工作区的提供商密钥，或 `credits` 代表 [Gateway Credits](/langsmith/llm-gateway-credits)。
 
 > [!注意]
 >
@@ -61,7 +61,7 @@ gateway.request
 
 根运行和提供者 LLM 运行记录谁提出了请求。以下按键对于查找呼叫者的踪迹最有用：* **`gateway.api_key_id`**：发出请求的 API 密钥。
 * **`gateway.user_id`**：发出请求的用户。仅针对个人访问令牌设置，因此服务密钥请求没有用户。
-* **`gateway.<name>`**：每个`X-Gateway-*`请求头。有关名称如何规范化的信息，请参阅[Matchable headers](/langsmith/llm-gateway-header-policies#matchable-headers)。
+* **`gateway.<name>`**：每个`X-Gateway-*`请求头。有关如何规范化名称的信息，请参阅[Matchable headers](/langsmith/llm-gateway-header-policies#matchable-headers)。
 
 > [!注意]
 >
@@ -75,7 +75,7 @@ gateway.request
 * **使用搜索栏**：使用 `metadata` 子句过滤这些键，如 [Match a JSON key](/langsmith/filter-traces#match-a-json-key) 中所述，然后选择 [what the query matches](/langsmith/filter-traces#choose-what-a-filter-matches)。选择 **Traces** 以列出每个请求一行，或选择 **Runs** 以包含子运行。要重复使用过滤器，[save it as a view](/langsmith/filter-traces#save-a-filter)。
 * **使用过滤器芯片**：单击**添加过滤器**并过滤元数据键和值。
 
-## 限制跟踪可见性网关跟踪在工作区项目中运行，因此与工作区中的其他运行相同的权限管理它们。工作区上具有 `runs:read`（和 `projects:read` 查看项目本身）的任何用户都可以查看该工作区的网关项目中的跟踪。内置的工作区管理员、工作区编辑器和工作区查看器 [roles](/langsmith/rbac#workspace-roles) 默认情况下都包含这两种权限。
+## 限制跟踪可见性网关跟踪在工作区项目中运行，因此与工作区中的其他运行相同的权限管理它们。工作区上具有 `runs:read`（和 `projects:read` 查看项目本身）的任何用户都可以查看该工作区的网关项目中的跟踪。内置的工作区管理、工作区编辑器和工作区查看器[roles](/langsmith/rbac#workspace-roles)默认都包含这两种权限。
 
 您有两个选项来限制对网关跟踪的访问：
 
@@ -84,7 +84,7 @@ gateway.request
 
 ## 分类政策违规行为
 
-当治理策略触发时（例如达到支出限制、编辑 PII 或捕获机密时），该事件将作为元数据记录在跟踪上。引擎可以将这些违反策略的行为显示为[recommendations](/langsmith/engine-recommendations)。
+当治理策略触发时（例如达到支出限制、编辑 PII 或捕获机密时），该事件将作为元数据记录在跟踪上。引擎可以将这些策略违规显示为[recommendations](/langsmith/engine-recommendations)。
 
 根据引擎推荐，您可以：1. **查看违规行为：** 查找已触发的政策以及其阻止或编辑的内容。
 2. **单击跟踪：** 准确查看策略触发时代理正在执行的操作。

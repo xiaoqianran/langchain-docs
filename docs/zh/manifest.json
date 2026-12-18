@@ -521,8 +521,8 @@
       "translatedAt": "2026-12-07T22:15:03.394Z"
     },
     "langsmith/annotation-queues-sdk.md": {
-      "hash": "9cf201973939d566409e1948741684f95ef8321f",
-      "translatedAt": "2026-11-25T18:53:19.572Z"
+      "hash": "d6f82832f34e03416886f2eebe37934a7a1bd8db",
+      "translatedAt": "2026-12-18T15:28:52.032Z"
     },
     "langsmith/api-ref-control-plane.md": {
       "hash": "81a90919e64b22fa4b2b32d5ec6c30d186237c2e",
@@ -533,8 +533,8 @@
       "translatedAt": "2026-11-16T19:00:55.030Z"
     },
     "langsmith/annotation-queues.md": {
-      "hash": "fb5bbd594abc4804b2dbd993d9e5aad3933717b5",
-      "translatedAt": "2026-12-15T05:49:57.972Z"
+      "hash": "17ca0a37600091bf1aa298c5aa572ae4858f27b0",
+      "translatedAt": "2026-12-18T15:29:02.127Z"
     },
     "langsmith/alerts.md": {
       "hash": "59b4cfd2ca09467cf09b711932908201d6ec1df3",
@@ -593,8 +593,8 @@
       "translatedAt": "2026-10-22T14:11:59.975Z"
     },
     "langsmith/billing.md": {
-      "hash": "c7de8e88de9541fc6d24b981c53eab92f95bbcb1",
-      "translatedAt": "2026-12-16T03:59:26.189Z"
+      "hash": "c4ccb39b8bcecd56f52106f49aa27a4d7c13c41a",
+      "translatedAt": "2026-12-18T15:29:07.555Z"
     },
     "langsmith/cancel-run.md": {
       "hash": "9106cc6dbe9d99ea32f7bb2002bef50a5ffbbe19",
@@ -709,8 +709,8 @@
       "translatedAt": "2026-12-15T05:50:30.045Z"
     },
     "langsmith/create-account-api-key.md": {
-      "hash": "a85c28640355c9273bf5dc53e8bc40b971960901",
-      "translatedAt": "2026-12-04T17:32:25.989Z"
+      "hash": "6a11ef03f45356114cbbd762a2a8a8dec26d34aa",
+      "translatedAt": "2026-12-18T15:29:16.908Z"
     },
     "langsmith/cost-tracking.md": {
       "hash": "341452e0382652b84d9002d69ae2900098903313",
@@ -785,16 +785,16 @@
       "translatedAt": "2026-11-16T19:02:13.169Z"
     },
     "langsmith/data-purging-compliance.md": {
-      "hash": "fa403c504eac35499242e3c50194fbcd52cfc470",
-      "translatedAt": "2026-12-04T17:32:41.199Z"
+      "hash": "c493b6224266b65013495bfd0f2edf1995c72fc6",
+      "translatedAt": "2026-12-18T15:29:26.281Z"
     },
     "langsmith/data-plane.md": {
       "hash": "70232121ad1c4b4186e0610dcd7f5da1fef91e12",
       "translatedAt": "2026-12-09T23:45:46.988Z"
     },
     "langsmith/data-export.md": {
-      "hash": "94f7c1ac11b79d41ef53e7b5c08a0ca7246c6324",
-      "translatedAt": "2026-12-17T15:28:26.727Z"
+      "hash": "34086a7940696ba55524c31352cc1236bc76b2b0",
+      "translatedAt": "2026-12-18T15:29:26.930Z"
     },
     "langsmith/dataset-json-types.md": {
       "hash": "ee604273935aac3f2b1daf06da95476096ef5c9c",
@@ -1009,12 +1009,12 @@
       "translatedAt": "2026-12-04T17:33:47.070Z"
     },
     "langsmith/evaluators.md": {
-      "hash": "052d0584351e85b3cd2173d1e70acf68a9fea44d",
-      "translatedAt": "2026-11-30T21:47:20.924Z"
+      "hash": "8555b490475cf60afbf179747470dd108bdfa31a",
+      "translatedAt": "2026-12-18T15:29:42.199Z"
     },
     "langsmith/export-backend.md": {
-      "hash": "702795b7809d575e348f6c29edf140428d034273",
-      "translatedAt": "2026-11-30T21:47:25.345Z"
+      "hash": "03fa2c448e0d2fa297944c6d085b9f7c9b0d1588",
+      "translatedAt": "2026-12-18T15:29:31.090Z"
     },
     "langsmith/fetch-perf-metrics-experiment.md": {
       "hash": "2187302f950ff3136e9b7e8b31ea3564e4aed53e",
@@ -1029,8 +1029,8 @@
       "translatedAt": "2026-11-12T17:14:07.582Z"
     },
     "langsmith/export-traces.md": {
-      "hash": "78492a29057a1e36d6617cc793127c425d352184",
-      "translatedAt": "2026-12-09T23:46:17.609Z"
+      "hash": "4ee56c6e7127cff8ba86ddb69ba982859994675b",
+      "translatedAt": "2026-12-18T15:29:37.213Z"
     },
     "langsmith/faq.md": {
       "hash": "ef04378670d4d474bdcd184c48cd8908a5774c86",
@@ -1085,8 +1085,8 @@
       "translatedAt": "2026-12-15T05:52:02.459Z"
     },
     "langsmith/fleet/comparison.md": {
-      "hash": "b2d62f04ea2e1ec09f11da044aa6775018d46ff8",
-      "translatedAt": "2026-12-15T05:51:53.475Z"
+      "hash": "07ece045ea8ceb272dda39458e3e76fa0fd4e340",
+      "translatedAt": "2026-12-18T15:29:55.866Z"
     },
     "langsmith/fleet/remote-mcp-servers.md": {
       "hash": "2f2f81fd5890be8e2d341d492d44691301cd3f1f",
@@ -1305,28 +1305,28 @@
       "translatedAt": "2026-11-22T16:48:56.224Z"
     },
     "langsmith/llm-gateway-admin-setup.md": {
-      "hash": "7f69fefbe5ba3026e6c3eb362492c0f2c8ba1c62",
-      "translatedAt": "2026-11-25T18:54:39.362Z"
+      "hash": "a6ca299143c2294ec46ac09cc2db3968643dc5f8",
+      "translatedAt": "2026-12-18T15:30:47.052Z"
     },
     "langsmith/llm-gateway-access.md": {
       "hash": "ae8f2cf20ed69987e97f80ec0aae9be9e79354aa",
       "translatedAt": "2026-10-22T14:15:27.067Z"
     },
     "langsmith/llm-gateway-api-formats.md": {
-      "hash": "3cccef8e678e8722e6da4c98c83aedcd30612096",
-      "translatedAt": "2026-12-16T04:00:22.846Z"
+      "hash": "21a5ce104b1717cbdf8b407cbfea97f61267f503",
+      "translatedAt": "2026-12-18T15:30:52.822Z"
     },
     "langsmith/llm-gateway-coding-agents.md": {
-      "hash": "bdc8e5303d09307fd0932f808398401cacfa67bd",
-      "translatedAt": "2026-11-12T17:14:45.886Z"
+      "hash": "c787c755eb8100088141012f1b8dc37b9a8de97c",
+      "translatedAt": "2026-12-18T15:31:02.648Z"
     },
     "langsmith/llm-gateway-credits.md": {
-      "hash": "43849ebf8ccd98e7f87083479acec6de8fb1ee0a",
-      "translatedAt": "2026-11-06T16:27:30.410Z"
+      "hash": "8e5a16c5bd8f1baff3b6a2aa68b9891e22912820",
+      "translatedAt": "2026-12-18T15:30:57.639Z"
     },
     "langsmith/llm-gateway-direct-model-access.md": {
-      "hash": "756ac211b3abf09c7477ca3a72e9ae124d4eb517",
-      "translatedAt": "2026-12-16T04:00:27.993Z"
+      "hash": "0f09a422b5a4d8d140f42a2140d0942d4a42cd58",
+      "translatedAt": "2026-12-18T15:31:12.929Z"
     },
     "langsmith/llm-gateway-custom-providers.md": {
       "hash": "5062c9a812de390cb8e6f4a7db01f49cf63da120",
@@ -1341,36 +1341,36 @@
       "translatedAt": "2026-08-16T09:22:41.979Z"
     },
     "langsmith/llm-gateway-monitoring.md": {
-      "hash": "c5c779bc18af460c1758363d8b39e1dffef61353",
-      "translatedAt": "2026-12-11T02:09:24.402Z"
+      "hash": "2d277ff53de67fc13e05e77d371978ab09b708c4",
+      "translatedAt": "2026-12-18T15:31:36.724Z"
     },
     "langsmith/llm-gateway-header-policies.md": {
-      "hash": "10f1dde05eedaed36a88bf21553704927e050bae",
-      "translatedAt": "2026-11-30T21:50:41.478Z"
+      "hash": "bcd4abb57a9ef2ecb9abdf11e7aad50ed0150496",
+      "translatedAt": "2026-12-18T15:31:28.834Z"
     },
     "langsmith/llm-gateway-fallbacks.md": {
-      "hash": "a6a482f6351588c07b02051300e3d7ee494a4cb7",
-      "translatedAt": "2026-11-30T21:50:33.299Z"
+      "hash": "f6300b4def302e4fc2f8fad1e7eafbe7957218a2",
+      "translatedAt": "2026-12-18T15:31:20.421Z"
     },
     "langsmith/llm-gateway-rate-limit-policies.md": {
-      "hash": "28e9da1239ec6eaa4185a674914e892b754e0fb6",
-      "translatedAt": "2026-11-24T19:48:45.284Z"
+      "hash": "3b1dce57e5b4f0ac834b33e915dbf873ebac740b",
+      "translatedAt": "2026-12-18T15:31:41.546Z"
     },
     "langsmith/local.md": {
       "hash": "e20a41864b3de617ba9cd9dcf4f903c757402e3e",
       "translatedAt": "2026-11-13T16:55:54.783Z"
     },
     "langsmith/llm-gateway.md": {
-      "hash": "fc6ad38a8ee8e7da7c57cdc9448d8115cfb95bfe",
-      "translatedAt": "2026-12-16T04:00:27.468Z"
+      "hash": "93126f28f1e255a8f943d54589b8153b5c7266be",
+      "translatedAt": "2026-12-18T15:31:53.965Z"
     },
     "langsmith/log-multimodal-traces.md": {
       "hash": "98d365261963ea9b6104f424e756f4838afcd24e",
       "translatedAt": "2026-11-12T17:14:50.284Z"
     },
     "langsmith/llm-gateway-spend-policies.md": {
-      "hash": "a285f0905c8541fed32c1416611dd9d3400c961b",
-      "translatedAt": "2026-11-30T21:50:50.589Z"
+      "hash": "70a3b7f32b1a05e76ae8662139baff005facd50e",
+      "translatedAt": "2026-12-18T15:31:52.448Z"
     },
     "langsmith/log-retriever-trace.md": {
       "hash": "32543cab9347ae7ad9382f1360e543d4f67af027",
@@ -1389,8 +1389,8 @@
       "translatedAt": "2026-12-02T06:19:48.539Z"
     },
     "langsmith/manage-datasets-programmatically.md": {
-      "hash": "a071d7d7f7453f6c7cf215f19441e5cb08255e8f",
-      "translatedAt": "2026-11-24T19:48:53.432Z"
+      "hash": "ee0477e5ded6aae7ecb87bcbf9ab5c703d6e0234",
+      "translatedAt": "2026-12-18T15:31:57.046Z"
     },
     "langsmith/manage-contexts-sdk.md": {
       "hash": "67fb13cc7daeec039f1c9fe62e8218b0b635ce49",
@@ -1401,12 +1401,12 @@
       "translatedAt": "2026-11-25T18:54:48.700Z"
     },
     "langsmith/ls-metadata-parameters.md": {
-      "hash": "93ae9ab7b9f35ec279b5830309d57beddcb93a1f",
-      "translatedAt": "2026-12-17T15:29:00.623Z"
+      "hash": "aeca6b296570e1893e8027f99ea6244564fc5e1f",
+      "translatedAt": "2026-12-18T15:32:08.177Z"
     },
     "langsmith/manage-organization-by-api.md": {
-      "hash": "ae2f4d496448b12fe070310ef1d51be404a43b10",
-      "translatedAt": "2026-10-22T14:16:09.674Z"
+      "hash": "532b44c595e85140157a8d498310978475ae5f6c",
+      "translatedAt": "2026-12-18T15:32:00.927Z"
     },
     "langsmith/manage-datasets.md": {
       "hash": "000ddb7ba6c4ea7f76bc592a082a410ac09338da",
@@ -1493,24 +1493,24 @@
       "translatedAt": "2026-12-03T10:48:35.946Z"
     },
     "langsmith/online-evaluations-composite.md": {
-      "hash": "a27e0e0a6163e54e9ca58a7abf4faf5b0057c2f4",
-      "translatedAt": "2026-12-02T06:19:55.215Z"
+      "hash": "8dd8439d6a6d41822c3157c0a5404e10b1100150",
+      "translatedAt": "2026-12-18T15:32:14.023Z"
     },
     "langsmith/online-evaluations-code.md": {
-      "hash": "41b661c95e78bfe9b348397d24c44770748279f8",
-      "translatedAt": "2026-12-04T17:34:21.662Z"
+      "hash": "7648764e1a4ee465e0ae0d80c7b1f32b8b8c2b0b",
+      "translatedAt": "2026-12-18T15:32:13.224Z"
     },
     "langsmith/observability-studio.md": {
-      "hash": "c737d1d1d28d45f2c466eed4d81056a3b2c49c78",
-      "translatedAt": "2026-11-25T18:54:51.536Z"
+      "hash": "9072f5be1dc32f22e5e28863cd99f09cf539283c",
+      "translatedAt": "2026-12-18T15:32:11.109Z"
     },
     "langsmith/openapi-security.md": {
       "hash": "bf70dee8866498751918bbca75a1e5f13ab6cbc3",
       "translatedAt": "2026-11-01T15:34:33.079Z"
     },
     "langsmith/online-evaluations-llm-as-judge.md": {
-      "hash": "d9d9b314369a018ad90fd2c1535ffa88581510f4",
-      "translatedAt": "2026-12-03T10:48:44.667Z"
+      "hash": "dfabbfab38900c7e82d2f4085d808c26e85e15b1",
+      "translatedAt": "2026-12-18T15:32:22.722Z"
     },
     "langsmith/openevals.md": {
       "hash": "c62345031b7df6c36d87b2bc01ee1404b533ddea",
@@ -1521,8 +1521,8 @@
       "translatedAt": "2026-11-22T16:49:32.230Z"
     },
     "langsmith/online-evaluations-multi-turn.md": {
-      "hash": "97629a36241882ce400e6c9284b12d32b67c90b2",
-      "translatedAt": "2026-11-30T21:51:30.226Z"
+      "hash": "bfda4c96999bdc24ade1a074387cabd3fff32b81",
+      "translatedAt": "2026-12-18T15:32:24.660Z"
     },
     "langsmith/optimize-classifier.md": {
       "hash": "9b5a59a342a279a3381f99284c6451341fdf9889",
@@ -1537,8 +1537,8 @@
       "translatedAt": "2026-12-09T23:48:05.732Z"
     },
     "langsmith/presigned-feedback-tokens.md": {
-      "hash": "eade3d9678ddcc83061f82abfabcdb6c25a835f0",
-      "translatedAt": "2026-11-25T18:55:02.115Z"
+      "hash": "d14702da156b6f2078addc50dcce902326694b2d",
+      "translatedAt": "2026-12-18T15:32:26.532Z"
     },
     "langsmith/pricing-plans.md": {
       "hash": "012745661e0025e60faacd7b54b055c1ae798d12",
@@ -1629,8 +1629,8 @@
       "translatedAt": "2026-11-26T18:43:58.625Z"
     },
     "langsmith/organization-workspace-operations.md": {
-      "hash": "ba036c2ddb6c8a21daba99ccd123dfd345071b11",
-      "translatedAt": "2026-12-04T17:34:37.661Z"
+      "hash": "edbcbaca35ee136e8f846e3911c71b72cc82f52e",
+      "translatedAt": "2026-12-18T15:32:57.322Z"
     },
     "langsmith/python/managed-deep-agents-skills.md": {
       "hash": "5e77d3c0a13bea822911ac617c26173e214339bc",
@@ -1665,8 +1665,8 @@
       "translatedAt": "2026-11-01T15:35:40.382Z"
     },
     "langsmith/query-threads.md": {
-      "hash": "44426dfb3147ce9cfa62934a15d189a815a02997",
-      "translatedAt": "2026-12-09T23:48:51.145Z"
+      "hash": "531fec43874a89b98fea425cf5acf1f9dd0e15d8",
+      "translatedAt": "2026-12-18T15:33:14.146Z"
     },
     "langsmith/reject-concurrent.md": {
       "hash": "d42013fbbaee05a099d5770f4b83c4ee9067f010",
@@ -1709,12 +1709,12 @@
       "translatedAt": "2026-12-02T06:20:18.232Z"
     },
     "langsmith/run-backtests-new-agent.md": {
-      "hash": "7a8678e067bd80481b439de508a15e23f7306b52",
-      "translatedAt": "2026-11-22T16:49:47.990Z"
+      "hash": "b505c1c1872617f88008c8a62229fa6957eb4d84",
+      "translatedAt": "2026-12-18T15:33:18.328Z"
     },
     "langsmith/rules.md": {
-      "hash": "e97c1f3268b8db66d29d05cfaa179bb7dd213e4d",
-      "translatedAt": "2026-11-30T21:51:49.388Z"
+      "hash": "8a32d0e0f3038664c00d2965035864686af5ced7",
+      "translatedAt": "2026-12-18T15:33:25.289Z"
     },
     "langsmith/run-evaluation-from-playground.md": {
       "hash": "689dd561d44a0f2899b7cc92c6989a84e11a8830",
@@ -1741,32 +1741,32 @@
       "translatedAt": "2026-12-09T23:48:53.171Z"
     },
     "langsmith/sandbox-permissions.md": {
-      "hash": "9163bb92a9917633b4bd4cc917b5dddb61e19483",
-      "translatedAt": "2026-10-23T13:56:09.883Z"
+      "hash": "1248b51dea57629ed2266a4fdfe4af643397dbf8",
+      "translatedAt": "2026-12-18T15:33:48.461Z"
     },
     "langsmith/sandbox-mounts.md": {
-      "hash": "7216c89ba062a8c9fa9576886435cab98abb5bd9",
-      "translatedAt": "2026-12-16T19:12:33.149Z"
+      "hash": "8303c32e6e420717659038570b57adb12d08bf98",
+      "translatedAt": "2026-12-18T15:33:46.376Z"
     },
     "langsmith/sandbox-service-urls.md": {
-      "hash": "2303a0918c06e70d9e0b448cd0a2efd55d75b57e",
-      "translatedAt": "2026-10-23T13:56:17.486Z"
+      "hash": "5d3237b239c9e31c3c9dd60a824f435c1dacbe4b",
+      "translatedAt": "2026-12-18T15:33:56.762Z"
     },
     "langsmith/sandbox-sdk.md": {
-      "hash": "b93f178379f50c697cc8e1241befae6b02f54df5",
-      "translatedAt": "2026-12-09T23:48:56.033Z"
+      "hash": "5bc4b2186b81aa86c51f1c31c29435ceebd90fb4",
+      "translatedAt": "2026-12-18T15:34:01.282Z"
     },
     "langsmith/sandbox-auth-proxy.md": {
-      "hash": "d541d863cf18d95d9ce8eb880a3d272afa66a7ae",
-      "translatedAt": "2026-12-16T19:12:56.824Z"
+      "hash": "6360b09803a47dbc88b62d0b141521bc72da1d10",
+      "translatedAt": "2026-12-18T15:33:53.492Z"
     },
     "langsmith/sandbox-snapshots.md": {
-      "hash": "157d05fb7ce652a169069ede874b0fe7578ed955",
-      "translatedAt": "2026-12-09T23:49:00.672Z"
+      "hash": "2778c8f5839422ab98de1dabe5c1f0a7f3c3f04f",
+      "translatedAt": "2026-12-18T15:34:11.039Z"
     },
     "langsmith/sandboxes.md": {
-      "hash": "91e5666b4187abcfd5909285a2b139aa067aae38",
-      "translatedAt": "2026-12-11T02:09:32.607Z"
+      "hash": "bf213a56fb57560b9e565c9384604733f8158b6b",
+      "translatedAt": "2026-12-18T15:34:03.875Z"
     },
     "langsmith/script-delete-an-organization.md": {
       "hash": "6b6e088be14404dad3316c823c5c4e1fb7fd161c",
@@ -1861,8 +1861,8 @@
       "translatedAt": "2026-12-16T04:00:50.367Z"
     },
     "langsmith/self-host-scale.md": {
-      "hash": "72c9a54503f31af437eb2de704e9424c32eab057",
-      "translatedAt": "2026-12-02T06:20:34.880Z"
+      "hash": "13e600cf3187080221e7870a6ad4a41537cc392a",
+      "translatedAt": "2026-12-18T15:34:32.209Z"
     },
     "langsmith/self-host-terraform-aws-quick-reference.md": {
       "hash": "f2aa513387fd41c164f5a030daf31f3e05cad680",
@@ -2145,8 +2145,8 @@
       "translatedAt": "2026-08-09T09:03:12.539Z"
     },
     "langsmith/set-up-hierarchy.md": {
-      "hash": "8c4b7cca36f3dc2461085ddf219f3e2b9b0d64fb",
-      "translatedAt": "2026-12-04T17:34:58.929Z"
+      "hash": "c23e5ee3995c3b712bdc2dc3489004fd131dedc6",
+      "translatedAt": "2026-12-18T15:34:46.813Z"
     },
     "langsmith/smith-api/annotation-queues/populate-annotation-queue.md": {
       "hash": "dfdda377fcb9d4c2605a5a9a48a341524c88b9ec",
@@ -2229,8 +2229,8 @@
       "translatedAt": "2026-08-09T09:03:12.928Z"
     },
     "langsmith/smith-api/audit-logs/get-audit-logs.md": {
-      "hash": "0e5bf67fd6bd138a1dfbcaf3b679bf2ddc3bbded",
-      "translatedAt": "2026-08-09T09:03:12.949Z"
+      "hash": "cbf53767535141c28f792c73e384dc2ccc8b3182",
+      "translatedAt": "2026-12-18T15:34:48.047Z"
     },
     "langsmith/smith-api/auth/check-sso-email-verification-status.md": {
       "hash": "639a320c157691172ab42d9513fbffeacf791a84",
@@ -3489,8 +3489,8 @@
       "translatedAt": "2026-08-09T09:03:15.974Z"
     },
     "langsmith/smith-api/run/create-rule.md": {
-      "hash": "4b4d360056d6a36eaca0ab4686e98c078cb00939",
-      "translatedAt": "2026-08-09T09:03:15.989Z"
+      "hash": "dc1fc685e4da7c3be431b345f5432111632b08e9",
+      "translatedAt": "2026-12-18T15:34:51.960Z"
     },
     "langsmith/smith-api/repos/update-repo.md": {
       "hash": "88c139ffa57cf05e47318de6da86628e67dd2b60",
@@ -3617,12 +3617,12 @@
       "translatedAt": "2026-11-17T18:02:33.707Z"
     },
     "langsmith/smith-api/runs/query-traces.md": {
-      "hash": "3decdcc790e619694b8cbcbb0e47f8fccb86bb21",
-      "translatedAt": "2026-12-04T17:35:05.127Z"
+      "hash": "d6194470950d879bcb1e989e060136a3c074c5ae",
+      "translatedAt": "2026-12-18T15:34:56.165Z"
     },
     "langsmith/smith-api/runs/query-runs.md": {
-      "hash": "4cbea6488209081c91d9e621ac9da178809e3e6d",
-      "translatedAt": "2026-12-04T17:35:02.842Z"
+      "hash": "7fa1251a9fcfae133611c8a0f72bb8bf9da2563c",
+      "translatedAt": "2026-12-18T15:34:54.283Z"
     },
     "langsmith/smith-api/runs/share-a-run.md": {
       "hash": "4a3ede402b099094a93270d0fe3d15c67232b47c",
@@ -3845,8 +3845,8 @@
       "translatedAt": "2026-08-09T09:03:16.717Z"
     },
     "langsmith/smith-api/threads/query-threads.md": {
-      "hash": "207c7c00ec0ca90002b3950ad8caa2276b1f6057",
-      "translatedAt": "2026-12-04T17:35:07.119Z"
+      "hash": "578a21e9c6332e0363ffd03818bda7fb8cf4711f",
+      "translatedAt": "2026-12-18T15:35:06.287Z"
     },
     "langsmith/smith-api/tools/create-a-tool.md": {
       "hash": "a09a00882c86d3e79a7282033f764ed88dd5ed82",
@@ -6093,8 +6093,8 @@
       "translatedAt": "2026-12-13T00:48:42.912Z"
     },
     "index.md": {
-      "hash": "87d8785338c3dbde12abe69e56686dbab4f9800f",
-      "translatedAt": "2026-12-17T15:28:17.040Z"
+      "hash": "8dc466f8c81052d317275761c23befc95cb4d8a2",
+      "translatedAt": "2026-12-18T15:28:40.512Z"
     },
     "build-overview.md": {
       "hash": "0d6514ab17c1c88ccd88e126cd19e4acbe7224f2",
@@ -6121,16 +6121,16 @@
       "translatedAt": "2026-11-13T16:52:35.457Z"
     },
     "langsmith/administration-overview.md": {
-      "hash": "edb4ba17e5c366bc7ae7009e35fa57739554272c",
-      "translatedAt": "2026-12-04T17:31:38.262Z"
+      "hash": "a8e54b23d04c0d7019cbde6a66c47fafb7ad36d5",
+      "translatedAt": "2026-12-18T15:28:54.611Z"
     },
     "langsmith/engine-overview.md": {
       "hash": "b7470aeaf6de5eb2444d41b63bb60fe8e200ed99",
       "translatedAt": "2026-10-07T15:53:21.698Z"
     },
     "langsmith/fleet/index.md": {
-      "hash": "cffc54a69af121eb8ca3b65e8821ba17974fa62b",
-      "translatedAt": "2026-11-30T21:50:02.915Z"
+      "hash": "d46891c405e60deba9531bf57e75fa7b3a06cce5",
+      "translatedAt": "2026-12-18T15:29:58.386Z"
     },
     "langsmith/evaluation-quickstart.md": {
       "hash": "8eb52aff6991d2225888450fff803b304f16f420",
@@ -6353,16 +6353,16 @@
       "translatedAt": "2026-11-04T16:44:20.191Z"
     },
     "langsmith/smithdb-sdk-migration-feedback.md": {
-      "hash": "6893c9c77549ead297235b106954462661a6ebe5",
-      "translatedAt": "2026-12-02T06:21:03.191Z"
+      "hash": "86ea0028f10cc987e2533e5d72711717f70afad5",
+      "translatedAt": "2026-12-18T15:35:23.000Z"
     },
     "langsmith/smithdb-sdk-migration-runs.md": {
       "hash": "95f73e7073bf13aa0676c27335537bf1279c7a58",
       "translatedAt": "2026-12-16T04:02:30.443Z"
     },
     "langsmith/smithdb-sdk-migration-query-runs.md": {
-      "hash": "bb3f6253c6f1003ce98cd98187d9b23282af4fe3",
-      "translatedAt": "2026-12-11T02:10:11.947Z"
+      "hash": "1b32d895151304f433b91f7061d8f378a1a009d5",
+      "translatedAt": "2026-12-18T15:36:00.665Z"
     },
     "langsmith/smithdb-sdk-migration-traces.md": {
       "hash": "1c7c4b9842c6f31a44c0f1eb1e3c6152c0bbd3b8",
@@ -6457,8 +6457,8 @@
       "translatedAt": "2026-09-30T15:31:53.223Z"
     },
     "langsmith/sandbox-download-links.md": {
-      "hash": "cffe589b9fca0258157b79ca23908920d7fb1365",
-      "translatedAt": "2026-10-23T13:56:07.351Z"
+      "hash": "6dc9e036fc419ab42631b03dcef141d0bde8a269",
+      "translatedAt": "2026-12-18T15:33:32.513Z"
     },
     "langsmith/javascript/managed-deep-agents-connections.md": {
       "hash": "56a4d4cbb101705338db99f42d7a98b758676a96",
@@ -6469,16 +6469,16 @@
       "translatedAt": "2026-11-26T18:43:45.227Z"
     },
     "langsmith/llm-gateway-model-access-policies.md": {
-      "hash": "7ddb65d6692be648f75d43e6041baf3f906acc6b",
-      "translatedAt": "2026-11-24T19:48:38.692Z"
+      "hash": "19c4d0604650014815ed72dc103c92dca0070448",
+      "translatedAt": "2026-12-18T15:31:28.043Z"
     },
     "langsmith/filter-traces.md": {
-      "hash": "c5caf7125bd92c4be2dc6cff128350d9046a907f",
-      "translatedAt": "2026-12-17T15:28:49.291Z"
+      "hash": "4edad9dda77e0b1e689390e06d3a66804432ff2e",
+      "translatedAt": "2026-12-18T15:30:02.471Z"
     },
     "langsmith/llm-gateway-data-policy.md": {
-      "hash": "b366b252158639d5ec70e359c8164a4a3900953e",
-      "translatedAt": "2026-11-24T19:48:41.289Z"
+      "hash": "a5ede1f7ddb1047c2a3d4fe7ef6cb05674dd1218",
+      "translatedAt": "2026-12-18T15:31:07.912Z"
     },
     "langsmith/byoc-byovpc.md": {
       "hash": "050b50d0e7054cc8214ac9d8d72a45150f4bb015",
@@ -6501,12 +6501,12 @@
       "translatedAt": "2026-12-04T17:34:23.897Z"
     },
     "langsmith/llm-gateway-how-it-works.md": {
-      "hash": "76a6e0172b4640441b9c40527a5bfe99f6f41f39",
-      "translatedAt": "2026-11-12T17:14:49.759Z"
+      "hash": "445fbe7baccdb84f60bb91e9d211d3842db6bac9",
+      "translatedAt": "2026-12-18T15:31:24.167Z"
     },
     "langsmith/llm-gateway-decision-models.md": {
-      "hash": "ff240629529a95692d3c76ab471803ad426ef371",
-      "translatedAt": "2026-11-01T15:33:31.677Z"
+      "hash": "fcf40620762e1c4b7e1d361168ed5dae32f7e8b4",
+      "translatedAt": "2026-12-18T15:31:06.518Z"
     },
     "langsmith/trajectory-view-integrations.md": {
       "hash": "163ccd5a8769d7296d4cf52fce71300d573e0168",
@@ -6553,8 +6553,8 @@
       "translatedAt": "2026-12-09T23:45:50.974Z"
     },
     "langsmith/online-evaluations-decision-models.md": {
-      "hash": "317fcbab91542cc938a570c6a4d17098ff32b64e",
-      "translatedAt": "2026-12-16T19:12:14.213Z"
+      "hash": "7ae58171efa7006c8cff3bf34534c2c7030663b3",
+      "translatedAt": "2026-12-18T15:32:14.061Z"
     },
     "langsmith/typesafe-compatible-model.md": {
       "hash": "3da8f720edd9510681fe3908f3f7888e6cc3d511",
@@ -6612,8 +6612,8 @@
       "failed": true
     },
     "langsmith/smith-api/sandboxes/generate-a-sandbox-file-download-link.md": {
-      "hash": "20bed3971d28d9be609d744ad47b3d79d426b114",
-      "translatedAt": "2026-10-01T15:52:25.489Z"
+      "hash": "f6ee4f9090123887f1ecbfbbba53129415c702c4",
+      "translatedAt": "2026-12-18T15:34:57.627Z"
     },
     "langsmith/smith-api/sandboxes/list-a-sandboxs-shared-service-urls.md": {
       "hash": "c742c154467c6801bc90cebf8bf6d58d61a2ced1",
@@ -6656,8 +6656,8 @@
       "failed": true
     },
     "langsmith/smith-api/threads/query-thread-stats.md": {
-      "hash": "58fc8d93addf367fd44963fc0a5670b309f764b4",
-      "translatedAt": "2026-11-30T21:52:47.829Z"
+      "hash": "adf796734151d73a83e7ce55239dd72b6231a663",
+      "translatedAt": "2026-12-18T15:35:03.990Z"
     },
     "langsmith/smith-api/threads/read-a-threads-share-state.md": {
       "hash": "11d6e2f78437228b457ad4667a3d038792ef473d",
@@ -6751,8 +6751,8 @@
       "translatedAt": "2026-11-07T15:17:52.281Z"
     },
     "langsmith/self-host-smithdb-observability.md": {
-      "hash": "46692f3f6c49c259145847f8fbffae6404b8be8d",
-      "translatedAt": "2026-12-11T02:09:45.020Z"
+      "hash": "d787be628dc2ee1d7ab02afde2ac438fc5f569a4",
+      "translatedAt": "2026-12-18T15:34:39.500Z"
     },
     "langsmith/self-host-smithdb-scale.md": {
       "hash": "8050cb8ef4c764ef0ce86347d6851971b382f715",
@@ -6799,12 +6799,12 @@
       "translatedAt": "2026-10-29T15:42:33.985Z"
     },
     "langsmith/build-an-agent.md": {
-      "hash": "94cbbd4c9948c86640dc52f2abd7a33cdc190a94",
-      "translatedAt": "2026-12-16T03:59:33.908Z"
+      "hash": "f18163894544e4de10656bc6414ee473dec644f5",
+      "translatedAt": "2026-12-18T15:29:00.493Z"
     },
     "langsmith/create-an-agent.md": {
-      "hash": "d65a1ace5a60fa09018587f275d5ce7f8c3a2d0c",
-      "translatedAt": "2026-12-15T05:50:37.008Z"
+      "hash": "de8f7c9761fcdd3e642fbc76b0ba176169e3a676",
+      "translatedAt": "2026-12-18T15:29:15.689Z"
     },
     "langsmith/deploy-to-agent-environment.md": {
       "hash": "6a970ef6972e9ca6ff3f399f39481af2eba1bf23",
@@ -6823,8 +6823,8 @@
       "translatedAt": "2026-11-05T16:57:36.801Z"
     },
     "langsmith/navigate-agents.md": {
-      "hash": "e549c497c0113e4802182f7596df755cea0c40c9",
-      "translatedAt": "2026-11-22T16:49:13.673Z"
+      "hash": "3c0424bbe3b09530628cd13e45673e444a83f9de",
+      "translatedAt": "2026-12-18T15:32:04.733Z"
     },
     "langsmith/trace-replicas.md": {
       "hash": "307d21bc361e34071266115d2a4b700e251801d5",
@@ -6839,8 +6839,8 @@
       "translatedAt": "2026-11-26T18:43:20.703Z"
     },
     "langsmith/llm-gateway-self-hosted.md": {
-      "hash": "d70852e96891e1de34d409f294f6df88a0c8d69a",
-      "translatedAt": "2026-11-30T21:50:50.594Z"
+      "hash": "1705ba62232d3201fcdea0795bca36c05ba0271f",
+      "translatedAt": "2026-12-18T15:31:46.951Z"
     },
     "langsmith/python/managed-deep-agents-runtime.md": {
       "hash": "7a887e1be947502225b712b625ef8fffbdc85887",
@@ -6875,8 +6875,8 @@
       "translatedAt": "2026-11-23T20:43:43.939Z"
     },
     "langsmith/self-host-observability-dashboards.md": {
-      "hash": "a5299e07e8f205dc0694573c527090c1e3f6e217",
-      "translatedAt": "2026-11-14T15:24:20.998Z"
+      "hash": "1bc00fc1b098b0ea6e09173a24a409e4865b387d",
+      "translatedAt": "2026-12-18T15:34:20.688Z"
     },
     "langsmith/enable-self-hosted-fleet.md": {
       "hash": "2922827b491a755d3e9ce1db049d13e8d63cc2c5",
@@ -6907,8 +6907,8 @@
       "translatedAt": "2026-12-03T10:50:49.639Z"
     },
     "langsmith/llm-gateway-model-configurations.md": {
-      "hash": "56c22a6c27fa4fc2a17361ce2b01847696bd10db",
-      "translatedAt": "2026-11-01T15:33:45.405Z"
+      "hash": "dfbdc74eb1a44f7b027a99a237afbb1ae24865fe",
+      "translatedAt": "2026-12-18T15:31:33.422Z"
     },
     "langsmith/smith-api/workspaces/delete-current-workspace-secret.md": {
       "hash": "1ae5c7ebb1b64bad32f5e485051eba03f4e949df",
@@ -6959,8 +6959,8 @@
       "translatedAt": "2026-11-13T16:52:47.144Z"
     },
     "langsmith/llm-gateway-provider-authentication.md": {
-      "hash": "46a7646446c249b8ae466dbdaeac1edb28cf0762",
-      "translatedAt": "2026-11-25T18:54:50.524Z"
+      "hash": "7559c2456267922500450afa299d0ea6bc25b84f",
+      "translatedAt": "2026-12-18T15:31:44.529Z"
     },
     "oss/openwiki/search-and-link.md": {
       "hash": "342c158c2e5b28a7a0c1dcc0c07d1632ece9af0e",
@@ -7092,16 +7092,16 @@
       "translatedAt": "2026-12-15T05:49:45.471Z"
     },
     "langsmith/llm-gateway-authentication.md": {
-      "hash": "a855e823362a3635f4f8e5eaf2633252c6b183b9",
-      "translatedAt": "2026-11-25T18:54:42.842Z"
+      "hash": "9563d4596b6a10d5dec5f6858a3de1b0aa0e9ac0",
+      "translatedAt": "2026-12-18T15:30:53.978Z"
     },
     "langsmith/llm-gateway-first-request.md": {
-      "hash": "cadcb364667c1b88b1d9b67cc3d6dcf55890fb32",
-      "translatedAt": "2026-11-25T18:54:44.375Z"
+      "hash": "b7eb204d867f89dce94afd43183604686e2ce485",
+      "translatedAt": "2026-12-18T15:31:16.780Z"
     },
     "langsmith/llm-gateway-traces.md": {
-      "hash": "1c30254b6a1aa9ed9cd1c9fce27a5c5d605ce1c0",
-      "translatedAt": "2026-12-04T17:34:18.183Z"
+      "hash": "bc8c71d82aab51a96f5dc8fe36ba954717a02f58",
+      "translatedAt": "2026-12-18T15:31:52.446Z"
     },
     "langsmith/self-host-sandbox-separate-cluster.md": {
       "hash": "808714e69134e557e64c9cb99e59979b6d42b1a9",
@@ -7482,8 +7482,8 @@
       "translatedAt": "2026-12-11T02:09:08.220Z"
     },
     "langsmith/coding-agents.md": {
-      "hash": "dc809e75f247fdd907b8387746f4914570de596f",
-      "translatedAt": "2026-12-09T23:45:34.208Z"
+      "hash": "7fc9ffd8dda95c845ab9ffedc7a7d5630db12352",
+      "translatedAt": "2026-12-18T15:29:08.066Z"
     },
     "langsmith/smith-api/datasets/list-datasets.md": {
       "hash": "0427cd5f909c1ad4df0613d8b0e44607bb811452",
@@ -7918,8 +7918,8 @@
       "translatedAt": "2026-11-26T18:43:57.783Z"
     },
     "langsmith/security-overview.md": {
-      "hash": "84e05e64a876640285dd446e7faeac9cf0eb51a9",
-      "translatedAt": "2026-12-16T04:00:41.276Z"
+      "hash": "920c3a4cb9e40ecb22325cfdf9bd275a4eace253",
+      "translatedAt": "2026-12-18T15:34:15.386Z"
     },
     "langsmith/workspace-secrets.md": {
       "hash": "eac9efcd707cb47532c201936d711926f49ce173",
@@ -8126,8 +8126,8 @@
       "translatedAt": "2026-12-09T23:46:00.353Z"
     },
     "langsmith/javascript/managed-agents-agent-definition.md": {
-      "hash": "9b08099be9e0d11d150b7f8fb7287f44f639aabb",
-      "translatedAt": "2026-12-12T02:00:14.013Z"
+      "hash": "45a38ae9bfa3fe747e0609e61b27dfa34ce2c8e7",
+      "translatedAt": "2026-12-18T15:30:07.683Z"
     },
     "langsmith/javascript/managed-agents-browser-use.md": {
       "hash": "2d71c441d15797b12045372cc26da8361286cda5",
@@ -8154,24 +8154,24 @@
       "translatedAt": "2026-12-12T02:02:10.139Z"
     },
     "langsmith/javascript/managed-agents-cli.md": {
-      "hash": "c5224b6675d8198d316a630fa290455a6cdd62ae",
-      "translatedAt": "2026-12-12T02:01:49.581Z"
+      "hash": "97f546952e526731baf77f2e86c2ad0fc39db75c",
+      "translatedAt": "2026-12-18T15:30:19.623Z"
     },
     "langsmith/javascript/managed-agents-context-hub.md": {
       "hash": "34036af54ab669252fe850e29a0ebd1ec06c631d",
       "translatedAt": "2026-12-09T23:47:25.430Z"
     },
     "langsmith/javascript/managed-agents-custom-frontend.md": {
-      "hash": "0cf20374c55d1dc1783c454433c24d0aea6de992",
-      "translatedAt": "2026-12-12T02:02:16.202Z"
+      "hash": "86c619ff9ba4dd73d678030918cf818b87ca369b",
+      "translatedAt": "2026-12-18T15:30:13.445Z"
     },
     "langsmith/javascript/managed-agents-design-agent.md": {
       "hash": "6a9547cf15e99c74a485e4763bbe5a0fb3cd9385",
       "translatedAt": "2026-12-09T23:47:28.049Z"
     },
     "langsmith/javascript/managed-agents-deploy.md": {
-      "hash": "5ae7b7e8757016fa3c957d8d0db765c04f325196",
-      "translatedAt": "2026-12-11T02:09:21.372Z"
+      "hash": "fcda104ed6fe353ee1922d118d1a7af295f02954",
+      "translatedAt": "2026-12-18T15:30:20.049Z"
     },
     "langsmith/javascript/managed-agents-dreaming.md": {
       "hash": "cb3f5fd8eeee73a5057fd32045fc24d9a69aa33c",
@@ -8210,20 +8210,20 @@
       "translatedAt": "2026-12-09T23:47:37.894Z"
     },
     "langsmith/javascript/managed-agents-mcp-endpoint.md": {
-      "hash": "61bac976c9ed667e1080370df38c09d851b32b78",
-      "translatedAt": "2026-12-09T23:47:38.326Z"
+      "hash": "4ef259ed36109ae425010405a81b4f59dce6dec1",
+      "translatedAt": "2026-12-18T15:30:23.475Z"
     },
     "langsmith/javascript/managed-agents-middleware.md": {
       "hash": "257bff3935da459c45560294c18c53b98679f5de",
       "translatedAt": "2026-12-09T23:47:40.196Z"
     },
     "langsmith/javascript/managed-agents-memory.md": {
-      "hash": "70240e15a572a8abb477d0c6f537b3a7d919e803",
-      "translatedAt": "2026-12-09T23:47:44.929Z"
+      "hash": "1ccd71a3fbca57cb61495dd402a292db89b20d39",
+      "translatedAt": "2026-12-18T15:30:32.660Z"
     },
     "langsmith/javascript/managed-agents-migrate.md": {
-      "hash": "bb33aa9ea4b63279e9a1728203b71c2ac0aaf322",
-      "translatedAt": "2026-12-09T23:47:45.445Z"
+      "hash": "0e691144ccc87ecf51c561d70e694b5c40e586cf",
+      "translatedAt": "2026-12-18T15:30:32.067Z"
     },
     "langsmith/javascript/managed-agents-patterns.md": {
       "hash": "f5f5c40114a5bc790d05a954ce376cce16809497",
@@ -8234,8 +8234,8 @@
       "translatedAt": "2026-12-09T23:47:46.867Z"
     },
     "langsmith/javascript/managed-agents-overview.md": {
-      "hash": "970c3056ec2875b47ad1e36433bd684340fff3ac",
-      "translatedAt": "2026-12-15T05:51:57.343Z"
+      "hash": "9b3a46797266106982430c32e3f2c89a0f5876a7",
+      "translatedAt": "2026-12-18T15:30:37.996Z"
     },
     "langsmith/javascript/managed-agents-project-structure.md": {
       "hash": "7882a264ea839cb45812d0c8334ddd9e3e54ad02",
@@ -8250,8 +8250,8 @@
       "translatedAt": "2026-12-09T23:47:51.388Z"
     },
     "langsmith/javascript/managed-agents-quickstart.md": {
-      "hash": "1e28d07257bc6ed1c8d5c0382a8acb18931e2487",
-      "translatedAt": "2026-12-11T02:09:21.604Z"
+      "hash": "b231b26bc9ea899aa921c3112e0402dff20c3a27",
+      "translatedAt": "2026-12-18T15:30:42.368Z"
     },
     "langsmith/javascript/managed-agents-sandboxes.md": {
       "hash": "a2fed7dc4e593ba65c03c378c18be484d75a57cb",
@@ -8274,8 +8274,8 @@
       "translatedAt": "2026-12-09T23:48:01.062Z"
     },
     "langsmith/javascript/managed-agents-subagents.md": {
-      "hash": "29520c6187f5b571f727afae61ac82c859f9626e",
-      "translatedAt": "2026-12-09T23:48:03.053Z"
+      "hash": "90906e7007ff2301aea8614779107b42a8a91ec2",
+      "translatedAt": "2026-12-18T15:30:45.089Z"
     },
     "langsmith/javascript/managed-agents-tools.md": {
       "hash": "2418a3c2cba94aeda1f1e26f7ad6e33aabca06e7",
@@ -8286,8 +8286,8 @@
       "translatedAt": "2026-12-09T23:48:04.182Z"
     },
     "langsmith/python/managed-agents-agent-definition.md": {
-      "hash": "e4d8e623cc7a4bdc0894256026e8c5f0dddf19bb",
-      "translatedAt": "2026-12-12T02:02:28.093Z"
+      "hash": "3de8f9a8f770cdfc37c4afe4256926ae7ec5efeb",
+      "translatedAt": "2026-12-18T15:32:33.562Z"
     },
     "langsmith/python/managed-agents-agent-owned-interrupts.md": {
       "hash": "ba6f08d4f33c28a8b6ea07ac2193f4193099ccbe",
@@ -8310,20 +8310,20 @@
       "translatedAt": "2026-12-13T00:43:01.342Z"
     },
     "langsmith/python/managed-agents-cli.md": {
-      "hash": "2797a9db66eef181bb1251f2f51717099e5bc4c8",
-      "translatedAt": "2026-12-12T02:02:43.989Z"
+      "hash": "596a8ae4e762568e56ff30f89c89918dfef2e899",
+      "translatedAt": "2026-12-18T15:32:49.359Z"
     },
     "langsmith/python/managed-agents-context-hub.md": {
       "hash": "ab25dc94e7c9e184b436c196b6b7c38f3decc2a4",
       "translatedAt": "2026-12-09T23:48:23.085Z"
     },
     "langsmith/python/managed-agents-custom-frontend.md": {
-      "hash": "802b17dcfdfaec3741a0d0f309b9f7a4c171d362",
-      "translatedAt": "2026-12-12T02:02:44.218Z"
+      "hash": "f2543f241ec55c91c7bff443957cb12a437abfe0",
+      "translatedAt": "2026-12-18T15:32:49.581Z"
     },
     "langsmith/python/managed-agents-deploy.md": {
-      "hash": "b880f8dec6b01d0673359dcda8b1bc4317b46854",
-      "translatedAt": "2026-12-11T02:09:28.829Z"
+      "hash": "0807056642e139329759554a70bec547d2882a4c",
+      "translatedAt": "2026-12-18T15:32:55.566Z"
     },
     "langsmith/python/managed-agents-design-agent.md": {
       "hash": "76dfab1babfd1f1390f7fae50436ea306781599f",
@@ -8366,8 +8366,8 @@
       "translatedAt": "2026-12-11T02:09:28.244Z"
     },
     "langsmith/python/managed-agents-mcp-endpoint.md": {
-      "hash": "4d247386b3fb91524e706a965e64a53c7278cfff",
-      "translatedAt": "2026-12-09T23:48:29.621Z"
+      "hash": "5b0a6fabd5e1a257771b7e0a476f3dfc3ae70496",
+      "translatedAt": "2026-12-18T15:32:55.744Z"
     },
     "langsmith/python/managed-agents-mcp-connectors.md": {
       "hash": "53f2ed72f5167847007a2dbe7b97d60e80dc529b",
@@ -8378,12 +8378,12 @@
       "translatedAt": "2026-12-09T23:48:32.308Z"
     },
     "langsmith/python/managed-agents-memory.md": {
-      "hash": "36ed9c2ac7cf5c37697595639b9599dea655954b",
-      "translatedAt": "2026-12-09T23:48:36.154Z"
+      "hash": "267260faef35cff869ba31b190e9e602a2661e29",
+      "translatedAt": "2026-12-18T15:33:05.388Z"
     },
     "langsmith/python/managed-agents-migrate.md": {
-      "hash": "a04e8ded043e8f144756e387def1d855a1c40412",
-      "translatedAt": "2026-12-09T23:48:38.425Z"
+      "hash": "9cc750851326d465716af7c7e4783dd27561d767",
+      "translatedAt": "2026-12-18T15:33:08.586Z"
     },
     "langsmith/python/managed-agents-patterns.md": {
       "hash": "d5754cc2d9a5d3c642f538fa65d069b5b6daf7f4",
@@ -8394,8 +8394,8 @@
       "translatedAt": "2026-12-09T23:48:38.607Z"
     },
     "langsmith/python/managed-agents-overview.md": {
-      "hash": "d9d5611ca9a454924ea32286cbc1c949c0a1c5da",
-      "translatedAt": "2026-12-15T05:52:23.703Z"
+      "hash": "209002977e32fc9318ee32990e2cf2cf49348a19",
+      "translatedAt": "2026-12-18T15:33:10.144Z"
     },
     "langsmith/python/managed-agents-playbooks.md": {
       "hash": "6ec9042a648aa961479bdf593aa74fdf150ebcd2",
@@ -8406,8 +8406,8 @@
       "translatedAt": "2026-12-09T23:48:40.303Z"
     },
     "langsmith/python/managed-agents-quickstart.md": {
-      "hash": "d47f3c3a3d69ae830d821901910837726f461e8e",
-      "translatedAt": "2026-12-11T02:09:30.740Z"
+      "hash": "120d66b11ab7f33767375f08dd06dcfee422b27b",
+      "translatedAt": "2026-12-18T15:33:13.766Z"
     },
     "langsmith/python/managed-agents-runtime.md": {
       "hash": "16805d4eb60163d189ded1b9549a7fcfee5a2f8b",
@@ -8430,8 +8430,8 @@
       "translatedAt": "2026-12-09T23:48:47.076Z"
     },
     "langsmith/python/managed-agents-subagents.md": {
-      "hash": "0a95a954aec4f7fa9fae3da13382a10065308855",
-      "translatedAt": "2026-12-09T23:48:47.503Z"
+      "hash": "db1f264c53c7d0416ef610da3359d44397bfa278",
+      "translatedAt": "2026-12-18T15:33:10.845Z"
     },
     "langsmith/python/managed-agents-swarm.md": {
       "hash": "1fd9e5b73699bac245cc74bdef4b44fce1a0a5f6",
@@ -8446,8 +8446,8 @@
       "translatedAt": "2026-12-09T23:48:49.830Z"
     },
     "langsmith/self-host-instance-health.md": {
-      "hash": "6f39319346b721fcc9dbd909a26f688b74c07204",
-      "translatedAt": "2026-12-09T23:49:03.847Z"
+      "hash": "092929a1d36a161d7357ed139dc37a1de3be445e",
+      "translatedAt": "2026-12-18T15:34:14.257Z"
     },
     "langsmith/self-hosted-autoscaling-overrides.md": {
       "hash": "3ffdb32b97e9489535fe829868a774359ada8124",
@@ -8520,20 +8520,20 @@
       "translatedAt": "2026-12-15T05:50:05.558Z"
     },
     "langsmith/self-host-smithdb-decommission-clickhouse-external.md": {
-      "hash": "87360a2020d5aa13cab705cb939afffa8c03e4a5",
-      "translatedAt": "2026-12-15T05:52:28.634Z"
+      "hash": "c0d4316702a2e8a3f9feb524fc8d21a6176b4c61",
+      "translatedAt": "2026-12-18T15:34:25.163Z"
     },
     "langsmith/self-host-smithdb-decommission-clickhouse-in-cluster.md": {
-      "hash": "b5f02cbf9b9c95a0ad81bf856e1450873f8f82ca",
-      "translatedAt": "2026-12-15T05:52:31.204Z"
+      "hash": "66e76d2513df7f33eea46b7fbdaad1ce60282f79",
+      "translatedAt": "2026-12-18T15:34:31.773Z"
     },
     "langsmith/self-host-smithdb-decommission-clickhouse-langsmith-managed.md": {
-      "hash": "e73a6e7b2bb9a0092c1fefb31eb97899f8f4dcf2",
-      "translatedAt": "2026-12-15T05:52:33.858Z"
+      "hash": "06383d9123b405f87f802636e1c1816d32d312ce",
+      "translatedAt": "2026-12-18T15:34:36.890Z"
     },
     "langsmith/self-host-smithdb-decommission-clickhouse.md": {
-      "hash": "d2355f061df79ab9e07e18a9e057be86205b856d",
-      "translatedAt": "2026-12-15T05:52:36.335Z"
+      "hash": "ef34d9d84d85a300fde2f5a30225759f6819d7db",
+      "translatedAt": "2026-12-18T15:34:40.579Z"
     },
     "langsmith/self-hosted-shared-responsibility.md": {
       "hash": "c24b7b139b555e09c6d1a348b147ddfb308e332e",
@@ -8565,8 +8565,8 @@
       "translatedAt": "2026-12-16T19:12:11.008Z"
     },
     "langsmith/online-evaluations-trajectory-model.md": {
-      "hash": "b1728f33d1b05d1cef21cf028501e0f13805299c",
-      "translatedAt": "2026-12-16T19:12:17.001Z"
+      "hash": "79d027ef8968c978df03cf2e09f284dc08335bc5",
+      "translatedAt": "2026-12-18T15:32:24.657Z"
     },
     "langsmith/smith-api/datasets/list-dataset-versions.md": {
       "hash": "60b4d6009592d8b8885d4fdeca2e64e2d280692b",
@@ -8599,13 +8599,58 @@
     "langsmith/telemetry-and-local-data.md": {
       "hash": "6bbcf09800ffa48e8bb7fa19b0910e7842cb9101",
       "translatedAt": "2026-12-17T15:29:36.233Z"
+    },
+    "langsmith/smith-api/bulk-exports/list-a-bulk-exports-runs.md": {
+      "hash": "c0e73f36be7ba0390a788f69023c5d3160c69907",
+      "translatedAt": "2026-12-18T15:34:48.727Z"
+    },
+    "langsmith/smith-api/bulk-exports/list-bulk-export-destinations.md": {
+      "hash": "d1ec7c38166a774fb23b13cc0518ef1ee25504da",
+      "translatedAt": "2026-12-18T15:34:49.941Z"
+    },
+    "langsmith/smith-api/bulk-exports/list-bulk-exports.md": {
+      "hash": "e61550bf22ed432417360652d1814e1605ab1492",
+      "translatedAt": "2026-12-18T15:34:50.407Z"
+    },
+    "langsmith/smith-api/playground-settings/list-playground-settings-1.md": {
+      "hash": "c2ecac817b61864a570e034da76c8d6a52063927",
+      "translatedAt": "2026-12-18T15:34:51.151Z"
+    },
+    "langsmith/smith-api/service-accounts/create-federation-rule.md": {
+      "hash": "2079574db803e46897c69c7ab567f9c57994e4b6",
+      "translatedAt": "2026-12-18T15:34:58.744Z"
+    },
+    "langsmith/smith-api/service-accounts/delete-federation-rule.md": {
+      "hash": "0334cb64880a9754380c5dbd5b54d99a500d6c07",
+      "translatedAt": "2026-12-18T15:34:59.677Z"
+    },
+    "langsmith/smith-api/service-accounts/get-federation-rule.md": {
+      "hash": "0b571312db7e1914d152050a5a80952bc7f7aeb9",
+      "translatedAt": "2026-12-18T15:35:00.656Z"
+    },
+    "langsmith/smith-api/service-accounts/list-federation-rules.md": {
+      "hash": "da6a17ef8efe77529bd5b8e5d77ab7acbfdf5b8f",
+      "translatedAt": "2026-12-18T15:35:01.632Z"
+    },
+    "langsmith/smith-api/service-accounts/update-federation-rule.md": {
+      "hash": "b2c2044b06de9384b66ed3f9b14cac7a652644b3",
+      "translatedAt": "2026-12-18T15:35:03.051Z"
+    },
+    "langsmith/smith-api/tracer-sessions/list-saved-views.md": {
+      "hash": "998c307c38231dc33254827f488e45a4682f9f7a",
+      "translatedAt": "2026-12-18T15:35:07.246Z"
+    },
+    "langsmith/tool-gateway-api/exposing-tools/create-or-replace-a-tool-kit.md": {
+      "hash": "d6c65f7a22e2f37c9245d3dce32e5f762a2fb8df",
+      "translatedAt": "2026-12-18T15:36:29.792Z",
+      "failed": true
     }
   },
-  "updatedAt": "2026-12-17T15:33:40.014Z",
+  "updatedAt": "2026-12-18T15:37:47.954Z",
   "stats": {
-    "translated": 97,
-    "skipped": 1801,
-    "failed": 0,
-    "total": 1898
+    "translated": 111,
+    "skipped": 1745,
+    "failed": 51,
+    "total": 1907
   }
 }

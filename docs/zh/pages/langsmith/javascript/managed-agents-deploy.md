@@ -106,15 +106,15 @@ bunx mda deploy
 当目录名称不是您想要的名称时，显式设置部署名称：
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npx mda deploy --name research-assistant
+npx mda deploy --name persistent-agent
 ```
 
 ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-pnpm exec mda deploy --name research-assistant
+pnpm exec mda deploy --name persistent-agent
 ```
 
 ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-bunx mda deploy --name research-assistant
+bunx mda deploy --name persistent-agent
 ```
 
 `mda deploy` 默认创建一个 Serverless Agent Server。创建专用代理服务器时使用`--agent-server-type dedicated`。遗留的 `--deployment-type` 拼写仍然被接受。如果您的 CLI 无法识别代理服务器标志，请使用旧拼写或升级。

@@ -521,14 +521,14 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > >     project = await client.aread_project(project_name="default")
 > >     run_id = "<run-id>"
 > >     start_time = "2026-06-01T12:00:00Z"  # Optional, but speeds up retrieval
-> >     run = await client.runs.retrieve(
-> >         run_id=run_id,
+> >     return await client.runs.retrieve(
+> >         run_id,
 > >         project_id=str(project.id),
 > >         start_time=start_time,
 > >     )
 > >
 > >
-> > asyncio.run(main())
+> > run = asyncio.run(main())
 > > ```
 
 > [tab] TypeScript

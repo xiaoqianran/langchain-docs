@@ -24,14 +24,14 @@
 
 |型号 ID |描述 |
 | - | - |
-| `moonshotai/kimi-k2.6` | Moonshot AI 的 Kimi K2.6。强大的通用模型。由烟花推理提供支持。 |
+| `moonshotai/kimi-k2.6` | Moonshot AI 的 Kimi K2.6。由烟花推理提供支持。 |
 | `moonshotai/kimi-k3` | Moonshot AI 的 Kimi K3。由烟花推理提供支持。 |
 
 > [!提示]
 >
-> 要列出您工作区可用的每个模型，包括配置的自带密钥提供程序和托管模型，请致电 [⟦T7⟧](/langsmith/llm-gateway-api-formats#list-models)。使用与提示请求的 `model` 字段中所示完全相同的返回模型 ID。## 拨打电话
+> 要列出您工作区可用的每个模型，包括配置的自带密钥提供程序和托管模型，请致电 [⟦T7⟧](/langsmith/llm-gateway-api-formats#list-models)。使用与提示请求的 `model` 字段中所示完全相同的返回模型 ID。
 
-托管模型使用与自带密钥模型相同的标准[API formats](/langsmith/llm-gateway-api-formats)。将与 OpenAI 兼容的客户端指向 `https://gateway.smith.langchain.com/v1`，使用工作区范围的 LangSmith API 密钥进行身份验证，并将 `model` 设置为托管模型 ID。有关密钥类型、权限和每个客户端发送的标头，请参阅[Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)。
+## 拨打电话托管模型使用与自带密钥模型相同的标准[API formats](/langsmith/llm-gateway-api-formats)。将与 OpenAI 兼容的客户端指向 `https://gateway.smith.langchain.com/v1`，使用工作区范围的 LangSmith API 密钥进行身份验证，并将 `model` 设置为托管模型 ID。有关密钥类型、权限和每个客户端发送的标头，请参阅[Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)。
 
 ```bash cURL theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl https://gateway.smith.langchain.com/v1/chat/completions \
@@ -76,7 +76,7 @@ print(model.invoke("ping").content)
 
 网关积分以 **LangChain 标准单位 (LSU)** 计价；每个调用都会根据令牌使用情况消耗 LSU。有关计划详细信息和当前费率，请参阅[the pricing page](https://www.langchain.com/pricing)。
 
-标准网关[spend policies](/langsmith/llm-gateway-spend-policies)适用于托管模型流量，因此任何配置的组织、工作区、API 密钥或用户上限也控制网关信用的使用。您可以使用与自带密钥提供商相同的工具来控制网关信用消耗。例如，将每个提供商的特定 API 密钥上限限制为 200 美元/月，或者设置工作区范围内的每日限制（包括托管模型调用）。
+标准网关[spend policies](/langsmith/llm-gateway-spend-policies)适用于托管模型流量，因此任何配置的组织、工作区、API 密钥或用户上限也控制网关信用的使用。例如，将每个提供商的特定 API 密钥上限限制为 200 美元/月，或者设置工作区范围内的每日限制（包括托管模型调用）。
 
 ## 追踪
 

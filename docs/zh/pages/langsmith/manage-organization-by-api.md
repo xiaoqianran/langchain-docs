@@ -30,7 +30,7 @@ LangSmith 的 API 支持通过 API 密钥以编程方式访问 UI 中可用的�
 >
 > **如果使用组织范围的服务密钥访问工作区范围的资源时未指定 `X-Tenant-Id`，则请求将失败并显示 `403 Forbidden`。**下面列出了一些常用的端点和用例。有关可用端点的完整列表，请参阅[API docs](/langsmith/smith-api-ref)。 ** `X-Organization-Id` 标头应出现在所有请求中，`X-Tenant-Id` 标头应出现在特定工作区范围内的请求中。**
 
-## Workspaces
+## 工作空间
 
 * [List workspaces](/langsmith/smith-api/workspaces/list-workspaces)
 * [Create workspace](/langsmith/smith-api/workspaces/create-workspace)
@@ -38,7 +38,7 @@ LangSmith 的 API 支持通过 API 密钥以编程方式访问 UI 中可用的�
 
 ## 用户管理
 
-### RBAC
+### 角色控制
 
 * [List roles](/langsmith/smith-api/orgs/list-organization-roles)
 * [List permissions](/langsmith/smith-api/orgs/update-organization-roles)
@@ -49,15 +49,15 @@ LangSmith 的 API 支持通过 API 密钥以编程方式访问 UI 中可用的�
 
 [RBAC](#rbac)下的`List roles`应用于检索这些操作的角色ID。在这些操作中，`List [organization|workspace] members`端点（如下）响应`"id"`s应用作`identity_id`。
 
-Organization level:
+组织级别：
 
 * [List active organization members](/langsmith/smith-api/orgs/get-current-active-org-members)
 * [List pending organization members](/langsmith/smith-api/orgs/get-current-pending-org-members)
-* [Invite a user to the organization and one or more workspaces](/langsmith/smith-api/orgs/add-members-to-current-org-batch).当用户还不是组织中的成员时应使用此选项。
+* [Invite a user to the organization and one or more workspaces](/langsmith/smith-api/orgs/add-members-to-current-org-batch)。当用户还不是组织中的成员时应使用此选项。
 * [Update a user's organization role](/langsmith/smith-api/workspaces/add-member-to-current-workspace)
 * [Remove someone from the organization](/langsmith/smith-api/orgs/remove-member-from-current-org)
 
-Workspace level:
+工作区级别：
 
 * [List workspace members](/langsmith/smith-api/workspaces/get-current-workspace-members)
 * [Add a member to a workspace that is already part of the organization](/langsmith/smith-api/workspaces/add-member-to-current-workspace)
@@ -70,13 +70,13 @@ Workspace level:
 
 ## API 密钥
 
-对于仅跟踪凭证，请参阅[Create, list, and delete tracing keys](/langsmith/create-account-api-key#tracing-keys)。 Creation requires the dedicated workspace permission;组织密钥管理员可以使用服务帐户凭据进行删除。
+对于仅跟踪凭证，请参阅[Create, list, and delete tracing keys](/langsmith/create-account-api-key#tracing-keys)。创建需要专用的工作空间权限；组织密钥管理员可以使用服务帐户凭据进行删除。
 
 * [Create a service key](/langsmith/smith-api/api-key/generate-api-key)
 * [Update a service key role](/langsmith/smith-api/orgs/update-org-service-key)
 * [Delete a service key](/langsmith/smith-api/api-key/delete-api-key)
 
-## Security settings
+## 安全设置
 
 > [!注意]
 >
@@ -96,18 +96,18 @@ Workspace level:
 这些设置只能通过 API 进行编辑：
 
 * [Disable/enable PAT creation](/langsmith/smith-api/orgs/update-current-organization-info)（适用于自托管，Helm 图表版本 0.11.25+ 中可用）
-  * 使用 `pat_creation_disabled` 禁用整个组织的 PAT 创建。
+  * 使用 `pat_creation_disabled` 禁用整个组织的 PAT 创建。要限制现有令牌可以进行身份​​验证的位置，请参阅[Control PAT access by workspace](/langsmith/administration-overview#control-pat-access-by-workspace)。
   * 有关组织查看者角色的信息，请参阅[admin guide](/langsmith/administration-overview#organization-roles)，该角色无法创建 PAT。
   * 对于自托管部署，您还可以使用环境变量在所有组织中进行[globally disable PAT creation](/langsmith/self-host-user-management#disabling-personal-access-token-creation)。
 
-## User-only endpoints
+## 仅用户端点
 
 这些端点是用户范围的，需要登录用户的 JWT，因此它们只能通过 UI 执行。
 
 * `/api-key/current`端点：这些与用户的PAT相关
 * `/sso/email-verification/send`（仅限云）：此端点与[SAML SSO](/langsmith/user-management)相关
 
-## Sample codeThe sample code below goes through a few common workflows related to organization management. Make sure to make necessary replacements wherever `<replace_me>` is in the code.
+## 示例代码下面的示例代码介绍了与组织管理相关的一些常见工作流程。确保在代码中的任何`<replace_me>`处进行必要的替换。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import os

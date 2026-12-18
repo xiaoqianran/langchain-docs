@@ -69,7 +69,7 @@ For transport details and other Agent Server MCP behavior, see [MCP endpoint in 
 Register the endpoint as an HTTP MCP server:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-claude mcp add --transport http research-assistant \
+claude mcp add --transport http persistent-agent \
   <DEPLOYMENT_API_URL>/mcp \
   --header "x-api-key: $LANGSMITH_API_KEY"
 ```
@@ -89,7 +89,7 @@ Clients that read an `mcpServers` configuration accept the endpoint and header d
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
   "mcpServers": {
-    "research-assistant": {
+    "persistent-agent": {
       "type": "http",
       "url": "<DEPLOYMENT_API_URL>/mcp",
       "headers": {
@@ -111,7 +111,7 @@ import { MultiServerMCPClient } from "@langchain/mcp-adapters";
 
 const client = new MultiServerMCPClient({
   mcpServers: {
-    "research-assistant": {
+    "persistent-agent": {
       transport: "http",
       url: "<DEPLOYMENT_API_URL>/mcp",
       headers: { "x-api-key": process.env.LANGSMITH_API_KEY },

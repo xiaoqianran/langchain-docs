@@ -17,7 +17,7 @@
 |类型 |代理如何使用 |用它来 |
 | - | - | - |
 |子代理 |用`task`调用它并等待它的答案 |重点工作，座席在继续之前需要其结果 |
-|异步子代理 |用 `start_async_task` 启动并继续工作；子代理完成后会报告 |代理无需等待的长时间运行或并行工作 |子代理在代理的图表内运行。 LangSmith 托管代理将每个异步子代理构建为同一部署中自己的图表。两种类型都在代理的[sandbox](/langsmith/javascript/managed-agents-sandboxes)中工作。有关子代理在开源Deep Agents SDK 中的工作方式，请参阅[Subagents](/oss/javascript/deepagents/subagents) 和 [Async subagents](/oss/javascript/deepagents/async-subagents)。
+|异步子代理 |用 `start_async_task` 启动并继续工作；子代理完成后会报告 |代理无需等待的长时间运行或并行工作 |子代理在代理的图表内运行。 LangSmith 托管代理将每个异步子代理构建为同一部署中自己的图表。两种类型都在代理的[sandbox](/langsmith/javascript/managed-agents-sandboxes)中工作。有关子代理如何在开源Deep Agents SDK 中工作，请参阅[Subagents](/oss/javascript/deepagents/subagents) 和[Async subagents](/oss/javascript/deepagents/async-subagents)。
 
 > [!注意]
 >
@@ -39,7 +39,7 @@
 > import { defineDeepAgent } from "managed-deepagents";
 >
 > export const agent = defineDeepAgent({
->   name: "research-assistant",
+>   name: "persistent-agent",
 >   model: "openai:gpt-6.1-sol",
 >   subagents: [
 >     {
@@ -57,7 +57,7 @@
 > import { defineDeepAgent } from "managed-deepagents";
 >
 > export const agent = defineDeepAgent({
->   name: "research-assistant",
+>   name: "persistent-agent",
 >   model: "openai:gpt-6.1-sol",
 >   subagents: [
 >     {
@@ -125,7 +125,7 @@ Wait for all results, then compare the findings and cite sources.
 
 | `mcp`值|子代理 |异步子代理 |
 | - | - | - |
-|省略|继承代理工具|继承代理的 MCP 服务器 |
+|省略 |继承代理工具|继承代理的 MCP 服务器 |
 |定义列表 |仅使 MCP 工具不受这些定义的影响。代理还必须加载它们。 |仅加载这些定义 |
 | `[]` 或 `null` |没有 MCP 工具 |没有 MCP 工具 |
 
@@ -162,7 +162,7 @@ const planning = defineMcp({
 
 export function agent(_runtime: ManagedServerRuntime) {
   return defineDeepAgent({
-    name: "research-assistant",
+    name: "persistent-agent",
     model: "openai:gpt-5.5",
     mcp: [knowledge, planning],
     subagents: [
@@ -187,11 +187,11 @@ export function agent(_runtime: ManagedServerRuntime) {
 
 异步子代理在其自己的线程上运行，而父代理继续工作，并在完成或暂停时自动报告。有关完整生命周期，请参阅 [Async subagents](/oss/javascript/deepagents/async-subagents)、[tools](/oss/javascript/deepagents/async-subagents#use-the-async-subagent-tools) 和 [options](/oss/javascript/deepagents/async-subagents#configure-async-subagents)。
 
-LangSmith 托管代理将每个异步子代理构建为同一部署中自己的图（例如，`research-assistant--researcher`）。使用静态 `name` 和 `async` 值直接在 `subagents` 中（或在直接返回定义的 [graph factory](/langsmith/javascript/managed-agents-agent-definition#select-configuration-per-run) 中）声明每个值，因为 CLI 在构建时发现它们而不执行代码。由 `mda dev` 或部署提供服务的代理还会自动获取异步 `general-purpose` 子代理和异步任务工具。
+LangSmith 托管代理将每个异步子代理构建为同一部署中自己的图（例如，`persistent-agent--researcher`）。使用静态 `name` 和 `async` 值直接在 `subagents` 中（或在直接返回定义的 [graph factory](/langsmith/javascript/managed-agents-agent-definition#select-configuration-per-run) 中）声明每个值，因为 CLI 在构建时发现它们而不执行代码。由 `mda dev` 或部署提供服务的代理还会自动获取异步 `general-purpose` 子代理和异步任务工具。
 
 不要在 `async` 子代理上设置 `graphId`、`url`、`headers` 或 `runnable`；托管代理连接图本身。 `updateStrategy`、`notifyParent`、`webhook`、`mode` 经过Deep Agents。要将另一个部署上的代理作为 [remote subagent](/oss/javascript/deepagents/async-subagents#http-transport-remote) 调用，请省略 `async` 并传递其 `graphId`（托管代理的 `name`）和 `url`。* **继承**：遵循与同步子代理相同的[inheritance rules](#what-a-subagent-inherits)。在`fork`模式下，它会复制对话，但保留自己的提示、工具和中间件。
 * **沙箱和跟踪**：在单独的线程上以同一用户身份运行，共享代理的沙箱并嵌套在 LangSmith 中的代理跟踪下。使用[private threads](/langsmith/javascript/managed-agents-identity)，不同的用户可以获得单独的沙箱。
-* **渠道和批准**：结果返回给父代理，父代理决定在[channel](/langsmith/javascript/managed-agents-channels)线程中回复什么。在 Slack 上，[approval interrupts](/langsmith/javascript/managed-agents-tools#human-in-the-loop) 出现在线程中；在其他通道上，在 Studio 中或通过 API 恢复子代理的线程（请参阅[Respond to an interrupt](/langsmith/javascript/managed-agents-tools#respond-to-an-interrupt)）。
+* **渠道和批准**：结果返回给父代理，父代理决定在[channel](/langsmith/javascript/managed-agents-channels)线程中回复什么。在 Slack 上，[approval interrupts](/langsmith/javascript/managed-agents-tools#human-in-the-loop) 出现在线程内；在其他通道上，在 Studio 中或通过 API 恢复子代理的线程（请参阅[Respond to an interrupt](/langsmith/javascript/managed-agents-tools#respond-to-an-interrupt)）。
 * **评估**：`mda eval` 为声明异步子代理的代理启动本地代理服务器（需要 `managed-deepagents>=0.10.2` 和匹配的 `mda` CLI）。未声明异步子代理的评估代理不会收到异步 `general-purpose` 子代理或异步任务工具。
 
 ## 另请参阅

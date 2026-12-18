@@ -41,9 +41,13 @@ Install the packages for this tutorial:
 pip install deepagents langsmith
 ```
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](/langsmith/sandbox-sdk#migrate-from-sandboxclient).
+
 **2. Set up LangSmith API keys**
 
-This tutorial uses [`LangSmithSandbox`](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox), which provisions sandboxes through `SandboxClient`. That client authenticates with LangSmith using `LANGSMITH_API_KEY` from your environment, so an API key is required to run the tutorial. Setting up LangSmith also allows you to see traces of what happens when your agent runs.
+This tutorial uses [`LangSmithSandbox`](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox), which wraps a sandbox that you create through the LangSmith client. That client authenticates with LangSmith using `LANGSMITH_API_KEY` from your environment, so an API key is required to run the tutorial. Setting up LangSmith also allows you to see traces of what happens when your agent runs.
 
 1. [Sign up for a free account](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch). You can use Google, GitHub, or email.
 2. [Create an API key](/langsmith/create-account-api-key) in **Settings > API Keys**.
@@ -182,10 +186,10 @@ Replace the agent from the previous step with one that includes [`FilesystemMidd
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -199,10 +203,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -216,10 +220,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -233,10 +237,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -250,10 +254,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -267,10 +271,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -284,10 +288,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -304,7 +308,7 @@ from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 gateway_model = ChatOpenAI(
     model="anthropic/claude-sonnet-5",
@@ -312,8 +316,8 @@ gateway_model = ChatOpenAI(
     api_key=os.environ["AI_GATEWAY_API_KEY"],
 )
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(

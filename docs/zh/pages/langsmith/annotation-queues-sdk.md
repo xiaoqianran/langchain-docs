@@ -92,7 +92,7 @@ await client.createFeedbackConfig({
 });
 ```
 
-* **连续** (`"accuracy"`)：定义从 0 到 1 的数字范围。`is_lower_score_better` 参数指示较低的值是否代表更好的性能。使用连续配置进行评级尺度或基于百分比的指标。
+* **连续** (`"accuracy"`)：定义从 0 到 1 的数字范围。`is_lower_score_better` 参数指示较低的值是否代表更好的性能。使用连续配置进行评级范围或基于百分比的指标。
 * **分类** (`"correctness"`)：提供具有关联值的预定义选项。每个类别都需要一个`value`（用于评分和分析）和一个`label`（向注释者显示）。使用分类配置进行二元选择或多类分类。
 * **自由格式** (`"notes"`)：允许没有预定义结构的开放式文本输入。使用自由格式配置进行定性观察或解释。
 
@@ -399,11 +399,11 @@ await client.updateAnnotationQueue(targetQueueId, {
 >
 > 解析代理环境需要最新的 SDK 和LangSmith 版本，并且在 BYOC 数据平面上不可用。有关要求和 BYOC 替代方案，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。
 
-您还可以在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-annotation-queues-sdk) 中找到这些 ID：* **`project_id`**：代理环境的`tracer_session_id`。选择您的代理，转到**跟踪**，然后选择环境。单击环境名称旁边的 **ID** 徽章，然后复制 **跟踪项目 ID**。要了解为什么这些 API 采用项目 ID，请参阅 [Resolve an agent environment](/langsmith/resolve-an-agent)。
+您还可以在 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-annotation-queues-sdk) 中找到这些 ID：* **`project_id`**：代理环境的`tracer_session_id`。选择您的代理，转到**跟踪**，然后选择环境。单击环境名称旁边的 **ID** 徽章并复制 **跟踪项目 ID**。要了解为什么这些 API 采用项目 ID，请参阅 [Resolve an agent environment](/langsmith/resolve-an-agent)。
 * **`run_id`**：在 [Details view](/langsmith/view-traces#details-view) 中打开运行，然后单击运行名称旁边的 **ID** 徽章以复制运行 ID。
 * **`thread_id`**：选择您的代理，转到**跟踪**，选择环境，然后打开**线程**选项卡。复制 **线程 ID** 列中的值。
 
-要延长添加的运行项目的跟踪保留时间，请传递 `extend_trace_retention=True`。如果工作区[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则添加项目而不延长保留时间。响应是一个带有 `items` 数组的信封，每个添加的项目一个条目。
+要延长添加的运行项目的跟踪保留时间，请传递 `extend_trace_retention=True`。如果组织或工作空间[disables extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则添加项目而不延长保留时间。响应是一个带有 `items` 数组的信封，每个添加的项目一个条目。
 
 > [!注意]
 >

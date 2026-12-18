@@ -26,7 +26,7 @@ LangSmith 托管代理是在 LangSmith 上构建和部署生产代理的最简�
 
 > [!提示]
 >
-> [⟦T2⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-deep-agents) 技能可帮助您的编码代理使用 mda CLI 构建、测试和部署托管代理。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+> [⟦T2⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-agents) 技能可帮助您的编码代理使用 mda CLI 构建、测试和部署托管代理。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 开始使用 Studio
 

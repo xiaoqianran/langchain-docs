@@ -126,7 +126,7 @@ factory and the custom API routes import it:
 // src/api/utils.ts
 import { Client } from "@langchain/langgraph-sdk";
 import { LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client as LangSmithClient } from "langsmith";
 
 export async function getOrCreateSandboxForThread(threadId: string) {
   const client = new Client({ apiUrl: "http://localhost:2024" });
@@ -134,7 +134,7 @@ export async function getOrCreateSandboxForThread(threadId: string) {
   const sandboxId = thread.metadata?.sandbox_id;
 
   if (sandboxId) {
-    const existing = await new SandboxClient().getSandbox(sandboxId);
+    const existing = await new LangSmithClient().sandboxes.getSandbox(sandboxId);
     if (existing.status === "ready") {
       return new LangSmithSandbox({ sandbox: existing });
     }

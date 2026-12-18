@@ -99,18 +99,17 @@ See the table below for details on which features are available in which scope(s
 | Settings including Secrets, Feedback config, Models, Rules, and Shared URLs | Workspace |
 | User management: Invite User to Workspace | Workspace |
 | RBAC: Assigning Workspace Roles | Workspace |
-| Data Retention, Usage Limits | Workspace\* |
+| [Data Retention](/langsmith/data-purging-compliance) | Organization, workspace, or environment |
+| Usage Limits | Organization or workspace |
 | Plans and Billing, Credits, Invoices | Organization |
-| User management: Invite User to Organization | Organization\*\* |
+| User management: Invite User to Organization | Organization\* |
 | Adding Workspaces | Organization |
 | Assigning Organization Roles | Organization |
 | RBAC: Creating/Editing/Deleting Custom Roles | Organization |
 
 > [!NOTE]
 >
-> \* Data retention settings and usage limits will be available soon for the organization level as well.
->
-> \*\* Self-hosted installations may enable workspace-level invites of users to the organization via a feature flag. For details, refer to the [self-hosted user management docs](/langsmith/self-host-user-management).
+> \* Self-hosted installations may enable workspace-level invites of users to the organization via a feature flag. For details, refer to the [self-hosted user management docs](/langsmith/self-host-user-management).
 
 ### Resource tags
 
@@ -168,6 +167,26 @@ For the steps and authentication-cache timing, refer to [Deactivate or delete a 
 > [!TIP]
 >
 > Avoid using PATs to authenticate requests from your application. Instead, use them for personal scripts or tools that interact with the LangSmith API. If the user associated with the PAT is removed from the organization, the PAT will no longer work.
+
+#### Control PAT access by workspace
+
+Workspaces allow PATs by default. You can block PATs in a workspace without affecting [service keys](#service-keys) or changing the policy for other workspaces.
+
+> [!NOTE]
+>
+> Workspace-level PAT controls are available on LangSmith Cloud. They are not available on self-hosted LangSmith. The **Workspaces** tab appears only on instances that support these controls.
+
+Changing this setting requires `organization:security-policy:manage`, which Organization Admins and Organization Operators have. The **Workspaces** tab lists only workspaces you can see. If a workspace shows **Not available on this data plane**, you cannot change its policy from this tab.
+
+To block PAT access to a workspace:
+
+1. Go to **Settings** > **Organization** > **Security Policies** > **Workspaces**.
+2. In the workspace row, turn off **Personal Access Tokens**.
+3. Select **Block tokens** to confirm.
+
+Within about a minute, as cached settings refresh, PAT requests targeting that workspace return `403 Forbidden`. This includes requests that use the token's default workspace. The block does not revoke tokens or affect service keys. Turn the switch back on to restore access for PATs that are still valid and have permission to use the workspace.
+
+This setting controls where a PAT can authenticate. It is separate from [disabling PAT creation for the organization](/langsmith/manage-organization-by-api#security-settings).
 
 #### Service keys
 

@@ -27,7 +27,7 @@ To define the agent, use `defineDeepAgent`:
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model: "openai:gpt-6.1-sol",
 });
 ```
@@ -36,7 +36,7 @@ export const agent = defineDeepAgent({
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model: "anthropic:claude-sonnet-4-6",
 });
 ```
@@ -45,7 +45,7 @@ export const agent = defineDeepAgent({
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model: "google:gemini-4-hydrogen",
 });
 ```
@@ -64,7 +64,7 @@ const model = new ChatOpenAI({
 });
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   model,
 });
 ```
@@ -77,7 +77,7 @@ Configure the system prompt, skills, memory, sandbox, identity, channels, and sc
 
 | Parameter | What it does |
 | - | - |
-| `name` | Required. Set the agent and default deployment name. Pass a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens, such as `"research-assistant"`.  Managed Agents uses the name as the agent's graph ID and the default LangSmith deployment name, and clients pass it as `assistantId` when they call the deployment. You can override the deployment name with `mda deploy --name` without changing the agent definition. |
+| `name` | Required. Set the agent and default deployment name. Pass a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens, such as `"persistent-agent"`.  Managed Agents uses the name as the agent's graph ID and the default LangSmith deployment name, and clients pass it as `assistantId` when they call the deployment. You can override the deployment name with `mda deploy --name` without changing the agent definition. |
 | `model` | Set the chat model the agent uses. The simplest option is a `provider:model` string. Add the provider's API key to `.env` so the model works locally and in the deployment.  Pass a LangChain chat model instance instead when you need to configure model parameters in code. For model options and supported providers, see [Models](/oss/javascript/deepagents/models).  To connect to LLM Gateway, see [Use LLM Gateway](#use-llm-gateway). |
 | `tools` | Add tools the agent can call. Pass tools in the `tools` array so the agent can call application logic or external services.  Define tools in local modules, import them into the agent entry, and add them to the definition. See [Custom tools](/langsmith/javascript/managed-agents-tools). To add tools from remote MCP servers without importing them into the agent entry, use [MCP connectors](/langsmith/javascript/managed-agents-mcp-connectors). |
 | `middleware` | Add behavior around model calls, tool calls, and the agent lifecycle. Pass middleware in the `middleware` array. Middleware runs in array order. See [Custom middleware](/langsmith/javascript/managed-agents-middleware). |
@@ -104,7 +104,7 @@ import { StoreBackend } from "deepagents";
 import { defineDeepAgent } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
-  name: "research-assistant",
+  name: "persistent-agent",
   routes: {
     "/documents/": new StoreBackend({ namespace: ["documents"] }),
   },

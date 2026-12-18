@@ -16,7 +16,7 @@ To build an agent in Studio:
 
 In LangSmith, with **All agents** selected, click [**Studio**](https://smith.langchain.com/studio/connect) in the left navigation, then click **Build a new agent**.
 
-You can also open the **Build an agent** screen from the [new agent menu](/langsmith/create-an-agent#start-from-the-new-agent-menu): under **Build**, click **Without code**.
+You can also open the **Build an agent** screen from the [new agent menu](/langsmith/create-an-agent#start-from-the-new-agent-menu): click **Build new agent**.
 
 ![The Build an agent screen in Studio, with a prompt box that reads Build me an agent that, a model menu, a send icon, six template cards, and a Build in code button.](https://mintcdn.com/langchain-5e9cc07a/tGosUF7lrl5yN4aT/langsmith/images/studio-build-an-agent-light.png?fit=max\&auto=format\&n=tGosUF7lrl5yN4aT\&q=85\&s=bd96253e330d772b8676187a7f81615c)
 

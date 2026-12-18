@@ -13,10 +13,10 @@ Configure model providers, defaults, retries, and gateways in config.toml
 * **[Tracing](#tracing)**: [client-side secret redaction](#redact-langsmith-trace-secrets) and [Git attribution](#disable-git-trace-attribution) for LangSmith traces.
 * **[Provider setup](#provider-setup)**: the [`[models.providers.<name>]` table](#provider-configuration), [constructor params](#model-constructor-params), [retries](#retries), [profile overrides](#profile-overrides-advanced), and [adding models to the `/model` switcher](#adding-models-to-the-interactive-switcher).
 * **[Auto mode](#auto-mode)**: [startup approval mode](#startup-approval-mode) and the [auto classifier timeout](#auto-classifier-timeout).
-* **[Custom endpoints and providers](#custom-endpoints-and-providers)**: [custom base URLs](#custom-base-url), [OpenAI- or Anthropic-compatible APIs](#compatible-apis), and [arbitrary providers](#arbitrary-providers).
+* **[Custom endpoints and providers](#custom-endpoints-and-providers)**: [custom base URLs](#custom-base-url), [OpenAI- or Anthropic-compatible APIs](#compatible-apis), the [OpenAI prompt cache key opt-out](#disable-the-openai-prompt-cache-key), and [arbitrary providers](#arbitrary-providers).
 * **[Endpoints and gateways](#endpoints-keys-and-gateways)**: how [API keys and base URLs resolve together](#endpoints-keys-and-gateways), including through a managed gateway.
 * **[Interpreter](#js-interpreter) and [extensions](#python-extensions)**: [`[interpreter]`](#js-interpreter) for the QuickJS REPL, and [Python extension discovery](#python-extensions).
-* **[MCP](#set-mcp-tool-call-timeouts)**: [tool-call timeouts](#set-mcp-tool-call-timeouts) in `config.toml`.
+* **[MCP](#mcp)**: [tool-call timeouts](#set-mcp-tool-call-timeouts) and [startup timeouts](#set-mcp-startup-timeouts) in `config.toml`.
 * **[Runtime](#agent-runtime-limits)**: the [agent graph step budget](#agent-runtime-limits).
 
 ## Defaults
@@ -596,6 +596,23 @@ models = ["my-model"]
 >
 > Omit `use_responses_api = false` only when the gateway implements the Responses API. Without that flag, Chat Completions-only endpoints fail because the OpenAI provider defaults to Responses.
 
+### Disable the OpenAI prompt cache key
+
+Deep Agents Code adds a `prompt_cache_key` to OpenAI-provider requests by default, including requests to OpenAI-compatible endpoints. In Deep Agents Code v0.2.12 or later, threads in the same local profile share the generated key so they can reuse cached prompt prefixes.
+
+> [!NOTE]
+>
+> The opt-out requires Deep Agents Code v0.1.46 or later.
+
+If your endpoint rejects `prompt_cache_key`, add `openai_prompt_cache_key = false` to the `[models]` table in `~/.deepagents/config.toml`:
+
+```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+[models]
+openai_prompt_cache_key = false
+```
+
+Alternatively, set `DEEPAGENTS_CODE_OPENAI_PROMPT_CACHE_KEY=false` before launching Deep Agents Code. The environment variable takes precedence over the user config file. This setting stops Deep Agents Code from adding its own key. It does not remove a key you supply or disable provider-side prompt caching.
+
 ### Arbitrary providers
 
 Deep Agents Code works with any tool calling LLM available as a [LangChain `BaseChatModel`](https://reference.langchain.com/python/langchain-core/language_models). The [built-in providers](/oss/deepagents/code/providers#provider-reference) work out of the box; a less common or in-house model takes a little more setup. Point `class_path` at its `BaseChatModel` subclass and Deep Agents Code imports and instantiates the class directly.
@@ -785,9 +802,15 @@ Set the default policy for project extensions in `<project>/.deepagents/extensio
 
 Add user-authorized Python extension files or directories. Relative paths resolve from the Deep Agents Code profile directory; `~` expands to your home directory.
 
-## Set MCP tool-call timeouts
+## MCP
+
+### Set MCP tool-call timeouts
 
 Configure `[mcp].tool_timeout` and `DEEPAGENTS_CODE_MCP_TOOL_TIMEOUT` in `config.toml`. For defaults, range, and retry guidance, see [Set tool-call timeouts](/oss/deepagents/code/mcp-tools#set-tool-call-timeouts).
+
+### Set MCP startup timeouts
+
+Configure `[mcp].startup_timeout` and `DEEPAGENTS_CODE_MCP_STARTUP_TIMEOUT` in `config.toml`. For defaults, range, launch limits, and per-server overrides, see [Set startup timeouts](/oss/deepagents/code/mcp-tools#set-startup-timeouts).
 
 ## Agent runtime limits
 

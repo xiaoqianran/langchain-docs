@@ -1743,12 +1743,6 @@
           "rel": "langsmith/langsmith-cli.md"
         }
       ],
-      "langsmith-collector": [
-        {
-          "title": "Configure your collector for LangSmith telemetry",
-          "rel": "langsmith/langsmith-collector.md"
-        }
-      ],
       "langsmith-managed-clickhouse": [
         {
           "title": "LangSmith-managed ClickHouse",
@@ -1847,7 +1841,7 @@
       ],
       "llm-gateway-fallbacks": [
         {
-          "title": "Model fallbacks",
+          "title": "Model routing",
           "rel": "langsmith/llm-gateway-fallbacks.md"
         }
       ],
@@ -2125,12 +2119,6 @@
         {
           "title": "Tracing quickstart",
           "rel": "langsmith/observability-quickstart.md"
-        }
-      ],
-      "observability-stack": [
-        {
-          "title": "Deploy an observability stack for your LangSmith deployment",
-          "rel": "langsmith/observability-stack.md"
         }
       ],
       "observability-studio": [
@@ -3349,6 +3337,10 @@
         {
           "title": "Create a tool kit",
           "rel": "langsmith/tool-gateway-api/exposing-tools/create-a-tool-kit.md"
+        },
+        {
+          "title": "Create or replace a tool kit",
+          "rel": "langsmith/tool-gateway-api/exposing-tools/create-or-replace-a-tool-kit.md"
         },
         {
           "title": "Delete a tool kit",
@@ -5163,6 +5155,18 @@
           "rel": "langsmith/smith-api/bulk-exports/get-bulk-exports.md"
         },
         {
+          "title": "List a bulk export's runs",
+          "rel": "langsmith/smith-api/bulk-exports/list-a-bulk-exports-runs.md"
+        },
+        {
+          "title": "List bulk export destinations",
+          "rel": "langsmith/smith-api/bulk-exports/list-bulk-export-destinations.md"
+        },
+        {
+          "title": "List bulk exports",
+          "rel": "langsmith/smith-api/bulk-exports/list-bulk-exports.md"
+        },
+        {
           "title": "Update bulk export destination",
           "rel": "langsmith/smith-api/bulk-exports/update-bulk-export-destination.md"
         }
@@ -6357,6 +6361,10 @@
           "rel": "langsmith/smith-api/playground-settings/list-playground-settings.md"
         },
         {
+          "title": "List playground settings",
+          "rel": "langsmith/smith-api/playground-settings/list-playground-settings-1.md"
+        },
+        {
           "title": "Update playground settings",
           "rel": "langsmith/smith-api/playground-settings/update-playground-settings.md"
         }
@@ -6927,6 +6935,10 @@
       ],
       "service-accounts": [
         {
+          "title": "Create federation rule",
+          "rel": "langsmith/smith-api/service-accounts/create-federation-rule.md"
+        },
+        {
           "title": "Create service account",
           "rel": "langsmith/smith-api/service-accounts/create-service-account.md"
         },
@@ -6935,8 +6947,16 @@
           "rel": "langsmith/smith-api/service-accounts/create-service-account-api-key.md"
         },
         {
+          "title": "Delete federation rule",
+          "rel": "langsmith/smith-api/service-accounts/delete-federation-rule.md"
+        },
+        {
           "title": "Delete service account",
           "rel": "langsmith/smith-api/service-accounts/delete-service-account.md"
+        },
+        {
+          "title": "Get federation rule",
+          "rel": "langsmith/smith-api/service-accounts/get-federation-rule.md"
         },
         {
           "title": "Get service account",
@@ -6945,6 +6965,14 @@
         {
           "title": "Get service accounts",
           "rel": "langsmith/smith-api/service-accounts/get-service-accounts.md"
+        },
+        {
+          "title": "List federation rules",
+          "rel": "langsmith/smith-api/service-accounts/list-federation-rules.md"
+        },
+        {
+          "title": "Update federation rule",
+          "rel": "langsmith/smith-api/service-accounts/update-federation-rule.md"
         },
         {
           "title": "Update service account",
@@ -7185,6 +7213,10 @@
         {
           "title": "Get tracing project prebuilt dashboard",
           "rel": "langsmith/smith-api/tracer-sessions/get-tracing-project-prebuilt-dashboard.md"
+        },
+        {
+          "title": "List saved views",
+          "rel": "langsmith/smith-api/tracer-sessions/list-saved-views.md"
         },
         {
           "title": "Read filter view",

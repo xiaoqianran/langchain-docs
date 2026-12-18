@@ -102,7 +102,7 @@ uv run mda deploy
 Set the deployment name explicitly when the directory name is not the name you want:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-uv run mda deploy --name research-assistant
+uv run mda deploy --name persistent-agent
 ```
 
 `mda deploy` creates a Serverless Agent Server by default. Use `--agent-server-type dedicated` when creating a Dedicated Agent Server. The legacy `--deployment-type` spelling remains accepted. If your CLI does not recognize the Agent Server flag, use the legacy spelling or upgrade.

@@ -20,19 +20,19 @@ LangSmith 托管代理是在 LangSmith 上构建和部署生产代理的最简�
 任一路径都会产生常规的[agent](/langsmith/agent-registry#agent)。它的跟踪、仪表板和评估器的行为相同。 LangSmith 提供以下所有内容：* **Deep Agents 工具**：代理循环，用于规划、调用工具、管理文件系统以及委托给子代理。参见[Deep Agents](/oss/python/deepagents/overview)。
 * **托管运行时**：每个部署都在 [LangSmith Agent Server](/langsmith/agent-server) 上运行。您无需亲自操作服务器即可获得代理服务器 API、线程、运行、流式传输和 [MCP endpoint](/langsmith/python/managed-agents-mcp-endpoint)。
 * **主动运行**：[Memory](/langsmith/python/managed-agents-memory)、[channels](/langsmith/python/managed-agents-channels) 和 [schedules](/langsmith/python/managed-agents-schedules) 让代理在对话之间保持有用。计划运行摘要、提醒和签到，无需用户消息。
-* **评估**：选择加入测试代理的[Harbor](https://www.harborframework.com/docs/tasks)任务。 `mda evals init` 设置工作空间；结果可以记录到LangSmith。参见[Evals](/langsmith/python/managed-agents-evals)。
+* **Evals**：选择加入测试代理的[Harbor](https://www.harborframework.com/docs/tasks) 任务。 `mda evals init` 设置工作空间；结果可以记录到LangSmith。参见[Evals](/langsmith/python/managed-agents-evals)。
 
 ![Your agent definition runs inside the Deep Agents harness, within a managed runtime that includes Agent Server, channels, memory, sandboxes, schedules, and connections. LangSmith adds traces, evals, and Engine.](https://mintcdn.com/langchain-5e9cc07a/thS4HkS_3Rt77iD3/images/managed-agents-overview-light.png?fit=max\&auto=format\&n=thS4HkS_3Rt77iD3\&q=85\&s=f45bd09f40c3d0b79ede5953a968c72d)
 
 > [!提示]
 >
-> [⟦T8⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-deep-agents) 技能可帮助您的编码代理使用 mda CLI 构建、测试和部署托管代理。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+> [⟦T8⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-agents) 技能可帮助您的编码代理使用 mda CLI 构建、测试和部署托管代理。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 开始使用 Studio
 
 当您想要一个无需编写代码的工作代理时，请从 Studio 开始。描述代理应该做什么，检查配置草案并就地测试它。
 
-完整流程请参见[Get started with Studio](/langsmith/build-an-agent)。
+完整程序请参见[Get started with Studio](/langsmith/build-an-agent)。
 
 ## 在本地开始
 
@@ -47,7 +47,7 @@ LangSmith 托管代理是在 LangSmith 上构建和部署生产代理的最简�
 > from tools.search import internet_search
 >
 > agent = define_deep_agent(
->     name="research-assistant",
+>     name="persistent-agent",
 >     model="openai:gpt-6.1-sol",
 >     tools=[internet_search],
 >     middleware=[log_tool_calls],

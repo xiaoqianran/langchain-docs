@@ -41,7 +41,7 @@ Add subagent definitions to `subagents` in the agent definition. Each one needs 
 > import { defineDeepAgent } from "managed-deepagents";
 >
 > export const agent = defineDeepAgent({
->   name: "research-assistant",
+>   name: "persistent-agent",
 >   model: "openai:gpt-6.1-sol",
 >   subagents: [
 >     {
@@ -59,7 +59,7 @@ Add subagent definitions to `subagents` in the agent definition. Each one needs 
 > import { defineDeepAgent } from "managed-deepagents";
 >
 > export const agent = defineDeepAgent({
->   name: "research-assistant",
+>   name: "persistent-agent",
 >   model: "openai:gpt-6.1-sol",
 >   subagents: [
 >     {
@@ -168,7 +168,7 @@ const planning = defineMcp({
 
 export function agent(_runtime: ManagedServerRuntime) {
   return defineDeepAgent({
-    name: "research-assistant",
+    name: "persistent-agent",
     model: "openai:gpt-5.5",
     mcp: [knowledge, planning],
     subagents: [
@@ -193,7 +193,7 @@ export function agent(_runtime: ManagedServerRuntime) {
 
 An async subagent runs on its own thread while the parent agent keeps working, and reports back automatically when it finishes or pauses. See [Async subagents](/oss/javascript/deepagents/async-subagents) for the full lifecycle, [tools](/oss/javascript/deepagents/async-subagents#use-the-async-subagent-tools), and [options](/oss/javascript/deepagents/async-subagents#configure-async-subagents).
 
-LangSmith Managed Agents builds each async subagent as its own graph in the same deployment (for example, `research-assistant--researcher`). Declare each one directly in `subagents` (or in a [graph factory](/langsmith/javascript/managed-agents-agent-definition#select-configuration-per-run) that returns the definition directly) with a static `name` and `async` value, because the CLI discovers them at build time without executing your code. Agents served by `mda dev` or a deployment also get an async `general-purpose` subagent and the async task tools automatically.
+LangSmith Managed Agents builds each async subagent as its own graph in the same deployment (for example, `persistent-agent--researcher`). Declare each one directly in `subagents` (or in a [graph factory](/langsmith/javascript/managed-agents-agent-definition#select-configuration-per-run) that returns the definition directly) with a static `name` and `async` value, because the CLI discovers them at build time without executing your code. Agents served by `mda dev` or a deployment also get an async `general-purpose` subagent and the async task tools automatically.
 
 Do not set `graphId`, `url`, `headers`, or `runnable` on an `async` subagent; Managed Agents wires the graph itself. `updateStrategy`, `notifyParent`, `webhook`, and `mode` pass through to Deep Agents. To call an agent on another deployment as a [remote subagent](/oss/javascript/deepagents/async-subagents#http-transport-remote), omit `async` and pass its `graphId` (its `name` for a Managed Agent) and `url`.
 

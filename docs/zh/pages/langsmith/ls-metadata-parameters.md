@@ -194,14 +194,14 @@ val myConfiguredLlm =
 
 ### 用户可配置的参数
 
-|参数|类型 |必填 |描述 |
+|参数|类型 |必填|描述 |
 | - | - | - | - |
 | [⟦T31⟧](#ls_provider) | `string` |是\* |用于成本跟踪的 LLM 提供商名称 |
 | [⟦T33⟧](#ls_model_name) | `string` |是\* |用于成本跟踪的型号标识符 |
 | [⟦T35⟧](#ls_temperature) | `number` |没有 |使用的温度参数|
 | [⟦T37⟧](#ls_max_tokens) | `number` |没有 |使用的最大令牌参数 |
 | [⟦T39⟧](#ls_stop) | `string[]` |没有 |使用的停止序列 |
-| [⟦T41⟧](#ls_invocation_params) | `object` |没有 |附加调用参数 |
+| [⟦T41⟧](#ls_invocation_params) | `object` |没有 |附加调用参数|
 | [⟦T43⟧](#ls_agent_type) | `string` |没有 |控制代理运行在轨迹视图中的显示方式：`"root"`、`"subagent"` 或 `"middleware"` |
 | [⟦T48⟧](#ls_message_view_exclude) | `boolean` |没有 |从轨迹视图中隐藏运行 |
 | [⟦T50⟧](#ls_is_error_interrupt) | `boolean` |没有 |已弃用。当设置为 `true` 时，将错误运行标记为中断。改为发送运行 [⟦T53⟧](#run-status-cancelled-and-interrupted) |
@@ -210,7 +210,7 @@ val myConfiguredLlm =
 
 ### 系统生成的参数|参数|类型 |描述 |
 | - | - | - |
-| [⟦T56⟧](#ls_run_depth) | `integer` |跟踪树中的深度（0=根，1=子等）- 自动计算 |
+| [⟦T56⟧](#ls_run_depth) | `integer` |跟踪树的深度（0=根，1=子，等等）- 自动计算 |
 | [⟦T58⟧](#ls_method) | `string` |使用的跟踪方法（例如“可跟踪”）- 由 SDK 设置 |
 
 ### 实验参数
@@ -715,16 +715,16 @@ async def main():
         ]
 
     # Filter runs by provider
-    runs = await query('and(eq(metadata_key, "ls_provider"), eq(metadata_value, "openai"))')
+    runs = await query('metadata.ls_provider:openai')
 
     # Filter by specific model
-    runs = await query('and(eq(metadata_key, "ls_model_name"), eq(metadata_value, "gpt-6.1-sol"))')
+    runs = await query('metadata.ls_model_name:gpt-6.1-sol')
 
     # Filter root runs only (top-level traces)
-    runs = await query('and(eq(metadata_key, "ls_run_depth"), eq(metadata_value, 0))')
+    runs = await query('metadata.ls_run_depth:0')
 
     # Filter by temperature threshold
-    runs = await query('and(eq(metadata_key, "ls_temperature"), gt(metadata_value, 0.5))')
+    runs = await query('metadata.ls_temperature:>0.5')
 
 
 asyncio.run(main())
@@ -751,16 +751,16 @@ async function query(filter: string) {
 }
 
 // Filter runs by provider
-const runsByProvider = await query('and(eq(metadata_key, "ls_provider"), eq(metadata_value, "openai"))');
+const runsByProvider = await query('metadata.ls_provider:openai');
 
 // Filter by specific model
-const runsByModel = await query('and(eq(metadata_key, "ls_model_name"), eq(metadata_value, "gpt-6.1-sol"))');
+const runsByModel = await query('metadata.ls_model_name:gpt-6.1-sol');
 
 // Filter root runs only (top-level traces)
-const rootRuns = await query('and(eq(metadata_key, "ls_run_depth"), eq(metadata_value, 0))');
+const rootRuns = await query('metadata.ls_run_depth:0');
 
 // Filter by temperature threshold
-const highTempRuns = await query('and(eq(metadata_key, "ls_temperature"), gt(metadata_value, 0.5))');
+const highTempRuns = await query('metadata.ls_temperature:>0.5');
 ```
 
 这些示例显示了常见的过滤模式：
