@@ -24,7 +24,7 @@
 | **与问题相关的新痕迹** |引擎将新跟踪链接到现有推荐。 | [⟦T9⟧](#issue-trace-added) |
 | **引擎未能完成运行** |引擎运行无法完成。 | [⟦T10⟧](#issue-agent_run-failed) |
 
-对于新目的地，**通知时间**选择器提供**创建的问题**和**链接到问题的新跟踪**。在**引擎无法完成运行**从选取器中删除之前创建的目的地仍然可以接收它。在没有明确的事件类型列表的情况下创建的目标仅接收**创建的问题**。
+对于新目的地，**通知时间**选择器提供**创建的问题**和**链接到问题的新跟踪**。在**引擎无法完成运行**从选取器中删除之前创建的目的地仍然可以接收它。在没有显式事件类型列表的情况下创建的目标仅接收**创建的问题**。
 
 Webhook 负载通过事件类型来识别每个事件，如最后一列所示。参见[Webhook payload reference](#webhook-payload-reference)。## 严重性过滤
 
@@ -43,15 +43,15 @@ Webhook 负载通过事件类型来识别每个事件，如最后一列所示。
 
 ## 通知 Slack 通道
 
-如果您的自托管实例上未配置 Slack，则 **Slack** 选项卡会显示 **联系您的操作员以启用 Slack 通知**。运营商[creates a Slack app and configures its credentials](/langsmith/self-host-slack)。在 [BYOC](/langsmith/byoc) 数据平面上，**设置** > **常规设置** > **Slack** 下的组织管理员 [configures the Slack app](/langsmith/self-host-slack#create-your-slack-app-on-byoc)。然后，您可以通过 Slack 授权连接工作区。
+如果您的自托管实例上未配置 Slack，则 **Slack** 选项卡会显示 **联系您的操作员以启用 Slack 通知**。运营商[creates a Slack app and configures its credentials](/langsmith/self-host-slack)。在 [BYOC](/langsmith/byoc) 数据平面上，所选数据平面的组织管理员 [configures the Slack app](/langsmith/self-host-slack#create-your-slack-app-on-byoc)。然后您[authorize a Slack workspace](/langsmith/self-host-slack#connect-a-slack-workspace) 搭乘那架飞机。
 
 添加 Slack 目标：
 
-**1.连接 Slack 工作区**连接 Slack 工作区是您执行一次的组织级操作，而不是针对每个代理环境。连接工作空间需要`organization:read`；断开连接需要`organization:integrations:manage`。在您的 LangSmith 实例中，打开 **设置**，转到组织的 **常规** 设置，然后在 **Slack** 下单击 **连接 Slack**。在 Slack 中授权配置的应用程序。您可以将多个 Slack 工作区连接到一个组织。
+**1.连接 Slack 工作区**连接 Slack 工作区是您执行一次的组织级操作，而不是针对每个代理环境。连接工作空间需要`organization:read`；断开连接需要`organization:integrations:manage`。在 BYOC 上，转到 **设置** > **组织集成** > **Slack**，然后选择您的数据平面。否则，请打开您组织的**常规**设置。在 **Slack** 下，单击 **连接 Slack**。在 Slack 中授权配置的应用程序。您可以将多个 Slack 工作区连接到一个组织。
 
 **2.添加 Slack 目的地**
 
-在代理的 **引擎** 页面上，从页面顶部的环境切换器中选择环境，然后单击 **配置引擎**。在“通知”下，如果编辑器尚未打开，请单击“添加”。选择 **Slack** 选项卡，然后使用通道选择器选择工作区和通道。如果没有连接工作区，请在通道选择器中单击“连接 Slack”并完成授权。
+在代理的 **引擎** 页面上，从页面顶部的环境切换器中选择环境，然后单击 **配置引擎**。在“通知”下，如果编辑器尚未打开，请单击“添加”。选择 **Slack** 选项卡，然后使用通道选择器选择工作区和通道。如果未连接工作区，请在通道选择器中单击“连接 Slack”并完成授权。
 
 **3.选择事件和严重性**
 
@@ -123,7 +123,7 @@ LangSmith 存储 Jira 令牌而不再次显示。要替换它，请输入新令�
 
 ## 发送到网络钩子
 
-将引擎事件转发到您自己的事件管理、寻呼或聊天工具。添加目标并选择 **Webhook** 选项卡。输入 URL 和（可选）[custom headers](#custom-headers)。每次交付都是[signed](#signing-secret)，因此您可以验证其真实性。
+将引擎事件转发到您自己的事件管理、寻呼或聊天工具。添加目标并选择 **Webhook** 选项卡。输入 URL 和（可选）[custom headers](#custom-headers)。每份交货都是[signed](#signing-secret)，因此您可以验证其真实性。
 
 ＃＃＃ 送货LangSmith 将带有 JSON 正文的 `POST` 请求发送到您的 Webhook URL。该请求使用 `Content-Type: application/json` 并包含您附加到目标的任何自定义标头。
 
@@ -139,7 +139,7 @@ LangSmith 存储 Jira 令牌而不再次显示。要替换它，请输入新令�
 
 > [!注意]
 >
-> 重试会传递字节相同的有效负载，包括相同的`id`。在 `id` 上进行重复数据删除，因此重试传送不会产生重复的下游效果。
+> 重试会传递字节相同的有效负载，包括相同的 `id`。在 `id` 上进行重复数据删除，因此重试传送不会产生重复的下游效果。
 
 ### 自定义标头
 
@@ -153,9 +153,9 @@ LangSmith 存储 Jira 令牌而不再次显示。要替换它，请输入新令�
 sha256=<hex-encoded HMAC-SHA256 digest>
 ```
 
-在解析或作用于有效负载之前验证签名。 HMAC 输入是确切的原始请求正文字节，HMAC 密钥是目标的签名秘密。在验证之前不要解析和重新序列化 JSON 正文。
+在解析或作用于有效负载之前验证签名。 HMAC 输入是确切的原始请求正文字节，HMAC 密钥是目标的签名秘密。在验证之前不要解析和重新序列化 JSON 主体。
 
-```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import hashlib
 import hmac
 from typing import Optional
@@ -179,7 +179,7 @@ def verify_langsmith_signature(
     return hmac.compare_digest(expected, signature_header)
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export function verifyLangSmithSignature({
@@ -211,7 +211,7 @@ export function verifyLangSmithSignature({
 
 ### 滚动签名秘密
 
-当签名密钥可能已暴露时，或者当您的组织的凭据轮换策略需要新密钥时，请滚动签名密钥。
+当签名密钥可能已暴露时，或者当您的组织的凭据轮换策略需要新密钥时，滚动签名密钥。
 
 要滚动密钥，请在 **引擎设置** 面板中打开目标行，单击 **滚动签名密钥**，然后确认。 LangSmith 生成新的签名密钥并立即将其用于未来的 Webhook 交付。一旦滚动完成，先前的秘密就会停止签署交付。
 
@@ -251,7 +251,7 @@ Webhook 和 Jira 目标接收以下 JSON 有效负载。 Slack 目的地则不�
 
 传递到端点的每个事件都使用相同的外部 JSON 形状。
 
-|领域 |类型 |描述 |
+|领域|类型 |描述 |
 | - | - | - |
 | `id` | UUID |本次交付的唯一标识符。重试后保持稳定。用它来删除重复数据。 |
 | `type` |字符串|事件类型。 [⟦T74⟧](#issue-created)、[⟦T75⟧](#issue-trace-added) 或 [⟦T76⟧](#issue-agent_run-failed) 之一。 |
@@ -261,7 +261,7 @@ Webhook 和 Jira 目标接收以下 JSON 有效负载。 Slack 目的地则不�
 
 ###推荐`data.object`对于 [⟦T84⟧](#issue-created) 和 [⟦T85⟧](#issue-trace-added)，`data.object` 是推荐的快照。将其视为事件生成时推荐的权威状态。
 
-|领域 |类型 |描述 |
+|领域|类型 |描述 |
 | - | - | - |
 | `id` | UUID |推荐 ID。 |
 | `name` |字符串|推荐的简短标题。 |
@@ -275,7 +275,7 @@ Webhook 和 Jira 目标接收以下 JSON 有效负载。 Slack 目的地则不�
 
 ### 运行失败`data.object`
 
-对于 [⟦T101⟧](#issue-agent_run-failed)，`data.object` 描述失败的引擎运行。|领域 |类型 |描述 |
+对于 [⟦T101⟧](#issue-agent_run-failed)，`data.object` 描述失败的引擎运行。|领域|类型 |描述 |
 | - | - | - |
 | `tenant_id` | UUID |运行所属的工作空间。 |
 | `tenant_name` |字符串|工作区显示名称。 |
@@ -292,7 +292,7 @@ Webhook 和 Jira 目标接收以下 JSON 有效负载。 Slack 目的地则不�
 
 `data.trace` 仅包含在 [⟦T117⟧](#issue-trace-added) 活动中。
 
-|领域 |类型 |描述 |
+|领域|类型 |描述 |
 | - | - | - |
 | `run_id` | UUID |链接到建议的运行的 ID。 |
 | `trace_id` | UUID |包含运行的跟踪的 ID。 |

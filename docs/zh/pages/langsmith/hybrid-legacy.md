@@ -1,8 +1,8 @@
 <!-- langchain-docs: machine-translated zh-CN from English source -->
 
-<!-- langchain-docs: Setup guide (legacy) | https://docs.langchain.com/langsmith/hybrid-legacy -->
+<!-- langchain-docs: Hybrid (legacy) | https://docs.langchain.com/langsmith/hybrid-legacy -->
 
-# 设置指南（旧版）
+# 混合（传统）
 
 具有LangChain管理的控制平面和自我管理的数据平面的传统混合部署模型。
 
@@ -19,7 +19,7 @@
 * **控制平面**（LangSmith UI、API 和编排）在 LangChain 的云中运行，由 LangChain 管理。
 * **数据平面**（您的代理服务器（运行应用程序的服务器。）和代理工作负载）在您的云中运行，由您管理。
 
-这将托管界面的便利性与在您自己的环境中运行工作负载的灵活性结合在一起。
+这将托管界面的便利性与在您自己的环境中运行工作负载的灵活性结合起来。
 
 > [!注意]
 >
@@ -259,7 +259,7 @@ LangSmith API：
 
 * 一个工作区可以与一个或多个监听器关联。
 * 一个监听器只能与一个工作区关联。 LangSmith 工作空间到监听器是一对多的关系。
-* 工作区只能部署到部署了所有监听器的 Kubernetes 集群。
+* 工作区只能部署到部署了其所有侦听器的 Kubernetes 集群。
 
 ## 用例
 

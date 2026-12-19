@@ -6,7 +6,7 @@
 
 使用 OpenRouter API 密钥通过 OpenRouter 的决策 API 调用 raven-1（LangChain 的轨迹模型），而无需使用 LangSmith 帐户。
 
-**raven-1** 是LangChain 的轨迹模型。给定代理[trajectory](/langsmith/observability-concepts#trajectories)和输入的问题，它会返回每个问题的答案，并引用轨迹中的证据。您可以使用 OpenRouter API 密钥在 [OpenRouter](https://openrouter.ai) 上调用 raven-1，而无需 LangSmith 帐户。 raven-1 接受 [LangSmith trajectory format](#langsmith-trajectory-format) 和其他四种格式：OpenAI 聊天完成、OpenAI 响应、Anthropic 消息和 ATIF。
+**raven-1** 是LangChain 的轨迹模型。给定代理[trajectory](/langsmith/observability-concepts#trajectories)和输入的问题，它会返回每个问题的答案，并引用轨迹中的证据。您可以使用 OpenRouter API 密钥在 [OpenRouter](https://openrouter.ai/langchain/raven-1) 上调用 raven-1，而无需 LangSmith 帐户。 raven-1 接受 [LangSmith trajectory format](#langsmith-trajectory-format) 和其他四种格式：OpenAI 聊天完成、OpenAI 响应、Anthropic 消息和 ATIF。
 
 要使用您的 LangSmith 帐户呼叫 raven-1，请参阅 [Use raven-1 on LLM Gateway](/langsmith/trajectory-model-llm-gateway)。要在不编写代码的情况下评估存储在LangSmith中的线程，请参阅[trajectory model evaluators](/langsmith/online-evaluations-trajectory-model)。
 
@@ -148,7 +148,7 @@ OpenRouter 在与您的请求相同的问题 ID 下返回 raven-1 的答案。�
 
 Noul 答案限制在 0.01 到 0.99 之间，概率、置信度和分数四舍五入到小数点后两位。
 
-每个答案还可以包括`evidence`，即轨迹引用的段落列表。每个段落都有以下字段：
+每个答案还可以包括`evidence`，即轨迹中引用的段落列表。每个段落都有以下字段：
 
 * **`text`**：引用的摘录。
 * **`score`**：该段落的证据分数。分数越高意味着证据越有力。
@@ -165,7 +165,7 @@ raven-1 返回 [LangSmith trajectory format](#langsmith-trajectory-format) 以�
 
 ## 支持的轨迹格式
 
-raven-1 从 `state` 的形状中检测格式，如 [Format detection](#format-detection) 中所述。然后在读取之前将轨迹转换为 LangSmith 轨迹格式。
+raven-1 从 `state` 的形状中检测格式，如 [Format detection](#format-detection) 中所述。然后在读取之前将轨迹转换为LangSmith轨迹格式。
 
 |格式|发送 `state` 作为 |证据来源领域 |
 | - | - | - |
@@ -198,7 +198,7 @@ raven-1 读取以下内容块：
 
 发送聊天完成请求的`messages`列表或完整的请求正文。除 `messages` 之外的字段（例如 `model` 和 `tools`）将被忽略。
 
-|角色 |字段读取|读作 |
+|角色 |字段读取 |读作 |
 | - | - | - |
 | `system`、`developer` | `content`，作为字符串或 `text` 部分 |系统消息|
 | `user` | `content`，作为字符串或 `text`、`image_url`、`input_audio` 和 `file` 部分 |用户留言 |
@@ -214,17 +214,17 @@ raven-1 读取以下内容块：
 * **文件**：它的`filename`和`file_id`，加上内联数据的类型和大小，例如`[file: report.pdf]`。
 * **语音助理回复**：是`transcript`，或者没有的`[audio reply]`。工具调用的 `arguments` 在编码对象时被解析为 JSON。证据源路径以消息索引开头，例如`[3, "content"]`或`[1, "content", 0, "text"]`，当`state`是请求正文时，首先是`"messages"`。工具调用中的源指向调用的 `name` 或 `arguments`，例如 `[2, "tool_calls", 0, "function", "arguments"]`，并带有发送时的 `arguments` 字符串的偏移量。媒体占位符的源指向其部分，例如 `[0, "content", 1]`，没有偏移。看起来像 JSON 的字符串 `content` 被读取为文字文本。
 
-如果您从 LangChain 消息对象开始，请先使用 `convert_to_openai_messages` 转换它们。 LangChain 的本机转储格式使用 `type` 而不是 `role`，并被 `422` 拒绝。
+如果您从 LangChain 消息对象开始，请先使用 `convert_to_openai_messages` 转换它们。 LangChain 的本机转储格式使用 `type` 而不是 `role`，并被拒绝为 `422`。
 
-### OpenAI 回复
+### OpenAI 回应
 
-发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取|读作 |
+发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作 |
 | - | - | - |
 |顶级`instructions` |字符串 |系统消息|
 | `message`，或仅包含 `role` 和 `content` 的物品 | `role`（`user`、`assistant`、`system`或`developer`）和`content`，作为字符串或`input_text`、`output_text`、`text`，以及`refusal` 零件 |用户、代理或系统消息 |
 | `reasoning` |每个 `summary` 和 `content` 条目的 `text` |代理推理|
-| `function_call` | `call_id`、`name` 和 `arguments` |工具调用|
-| `custom_tool_call` | `call_id`、`name` 和 `input` |工具调用|
+| `function_call` | `call_id`、`name` 和 `arguments` |工具调用 |
+| `custom_tool_call` | `call_id`、`name` 和 `input` |工具调用 |
 | `function_call_output`、`function_call_result`、`custom_tool_call_output` | `call_id` 和 `output` |工具结果 |
 |任何其他项目，例如 `web_search_call` | `type` |显示类型的代理消息，例如`[web_search_call]` |
 
@@ -232,13 +232,13 @@ raven-1 读取以下内容块：
 
 ### Anthropic 消息
 
-将 Anthropic 消息请求的 `messages` 作为列表发送，或者以包含 `messages` 和可选 `system` 的对象（例如完整的请求正文）发送。|字段或块 |读作 |
+将 Anthropic 消息请求的 `messages` 作为列表发送，或者以带有 `messages` 和可选 `system` 的对象（例如完整的请求正文）发送。|字段或块 |读作 |
 | - | - |
 |顶级 `system`，作为字符串或 `text` 块 |系统消息|
 | `user` 和 `assistant` 消息，其中 `content` 作为字符串或块 |用户和代理消息 |
 | `text` |文字|
 | `thinking` |代理推理|
-| `tool_use`、`id`、`name` 和 `input` |工具调用|
+| `tool_use`、`id`、`name` 和 `input` |工具调用 |
 | `tool_result`，其中 `tool_use_id` 和 `content` 作为字符串或块 |自带工具结果提示，新用户不转|
 |任何其他块，例如 `image`、`document` 或 `redacted_thinking` |其类型，如`[image]` |
 
@@ -258,9 +258,9 @@ raven-1 读取以下内容块：
 
 ## 格式检测
 
-raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配：1. **ATIF**：具有`steps`且没有`messages`的对象。
-2. **LangSmith轨迹格式**：任何消息都有`human`、`ai`或`unknown`角色。
-3. **Anthropic消息**：具有顶级`system`的对象，其消息都具有`user`或`assistant`角色。仅 Anthropic 使用的内容块也匹配：`tool_use`、`tool_result`、`thinking`、`redacted_thinking`、`document`、`search_result`、`container_upload`、`compaction`、任意其他`*_tool_use`或`*_tool_result`块，带有`source`的`image`块，或者`type`为`message`的消息中的`text`块。包含仅响应项的列表（例如 `function_call`）会跳过此检查。
+raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配项：1. **ATIF**：具有`steps`且没有`messages`的对象。
+2. **LangSmith轨迹格式**：任何消息都具有`human`、`ai`或`unknown`角色。
+3. **Anthropic消息**：具有顶级`system`的对象，其消息都具有`user`或`assistant`角色。仅 Anthropic 使用的内容块也匹配：`tool_use`、`tool_result`、`thinking`、`redacted_thinking`、`document`、`search_result`、`container_upload`、`compaction`、任何其他`*_tool_use`或`*_tool_result`块，带有`source`的`image`块，或者`type`为`message`的消息中的`text`块。包含仅响应项的列表（例如 `function_call`）会跳过此检查。
 4. **OpenAI 响应**：具有 `input` 而没有 `messages` 的对象。仅响应使用的项目类型也匹配：`message`、`reasoning`、`function_call`、`function_call_output`、`function_call_result`、`custom_tool_call` 或 `custom_tool_call_output`。仅响应使用的内容部分也匹配：`input_text`、`output_text`、`input_image` 或 `input_file`。
 5. **OpenAI 聊天完成**：其他任何内容。
 
@@ -268,7 +268,7 @@ raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配：1. **A
 
 在以下情况下，请求会失败并显示 `422`：* **不是轨迹**：`state`是一个裸字符串。
 * **无需分析**：轨迹没有 raven-1 可以读取的内容，例如只有 Responses `reasoning` 项，没有摘要。
-* **混合格式**：`state`混合格式，例如Anthropic对话中的响应`input_text`部分或响应消息上的聊天完成`tool_calls`。 raven-1 拒绝请求，而不是默默地丢弃不匹配的块或字段。
+* **混合格式**：`state`混合格式，例如Anthropic​​对话中的响应`input_text`部分或响应消息上的聊天完成`tool_calls`。 raven-1 拒绝请求，而不是默默地丢弃不匹配的块或字段。
 * **无效消息**：消息与其格式不匹配，例如聊天完成`tool`消息没有`tool_call_id`。
 
 错误的 `detail` 从每种格式的接受规则开始，然后列出最多 10 个失败，每个失败的位置都在 `state` 中。
@@ -277,10 +277,14 @@ raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配：1. **A
 
 * **问题**：每个请求 1 到 10 个，每个问题最多 500 个令牌，包括其说明和标准。超过任一限制的请求都会被拒绝并返回 422。
 * **轨迹长度**：在请求大小限制内最多 500 万个令牌。 raven-1 的答案来自与您的问题最相关的段落。
-* **请求大小**：40 MB。较大的请求会被拒绝并返回 413。
+* **请求大小**：40 MB。 OpenRouter 可能会强制执行下限。
 * **型号**：拒绝未知的 `model` 值。
 
-## 数据处理raven-1 符合零数据保留 (ZDR) 标准。运行 raven-1 的基础设施不存储其处理的轨迹、问题或答案。 raven-1 由 LangChain 及其 [subprocessors](https://trust.langchain.com/subprocessors) 在美国托管，因此您发送到 raven-1 的数据将在美国进行处理。 OpenRouter 的 [data policies](https://openrouter.ai/docs/guides/privacy/data-collection) 也适用。
+## 定价检查[raven-1 model listing on OpenRouter](https://openrouter.ai/langchain/raven-1)当前的定价和可用性。 OpenRouter 如何计费，请参见[OpenRouter pricing](https://openrouter.ai/pricing)。
+
+## 数据处理
+
+raven-1 符合零数据保留 (ZDR) 标准。运行 raven-1 的基础设施不存储其处理的轨迹、问题或答案。 raven-1 由 LangChain 及其 [subprocessors](https://trust.langchain.com/subprocessors) 在美国托管，因此您发送到 raven-1 的数据将在美国处理。 OpenRouter 的 [data policies](https://openrouter.ai/docs/guides/privacy/data-collection) 也适用。
 
 有关 raven-1 存储、培训和合规性的信息，请参阅[raven-1 security](/langsmith/online-evaluations-trajectory-model-security)。
 

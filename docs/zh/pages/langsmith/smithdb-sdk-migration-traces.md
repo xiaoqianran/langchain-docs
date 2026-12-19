@@ -8,6 +8,12 @@
 
 这些方法查询跟踪并列出跟踪内的运行。有关弃用日期、最低 SDK 版本以及适用于每种方法的代理提示，请参阅 [Migrate to SmithDB-backed APIs](/langsmith/smithdb-sdk-migration)。
 
+**After** 示例使用 v2 过滤器语法。
+
+> [!注意]
+>
+> **使用 ClickHouse 自托管 LangSmith。** 有关此后端支持的过滤器，请参阅 [legacy syntax reference](/langsmith/trace-query-syntax#filter-query-language)。
+
 ## 痕迹：查询
 
 返回单个跟踪项目的跟踪（根运行）列表。每个项目都包含跟踪的根运行以及 `trace_aggregates` 下的可选跟踪范围聚合（`total_tokens`、`total_cost`、`first_token_time`），因此客户端永远不必按 `trace_id` 进行合并。
@@ -18,21 +24,21 @@
 
 ### 主要变化
 
-#### 方法名称
-
-> [选项卡] Python
+#### 方法名称> [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.list_runs(is_root=True)`（通用）| `client.traces.query()` |
 >
 >> [!注意]
 >>
->> `client.traces.query()` 是异步的并返回一个分页器。使用 `async for` 进行迭代以获取所有页面上的单独跟踪，或者使用 `await` 进行迭代以获取第一页。
+>> `client.traces.query()` 是异步的并返回一个分页器。使用 `async for` 迭代它以获取所有页面上的单独跟踪，或者使用 `await` 迭代它以获取第一页。
 >
-> 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/traces/TracesResource/query)。> [选项卡] TypeScript
+> 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/traces/TracesResource/query)。
+
+> [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.listRuns({ isRoot: true })`（通用）| `client.traces.query()` |
 >
@@ -40,7 +46,7 @@
 
 > [选项卡] Java
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.runs().query()`（通用、`isRoot(true)`）| `client.traces().query()` |
 >
@@ -48,7 +54,7 @@
 
 > [选项卡] 前往
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.Runs.Query()`（通用，`IsRoot: true`）| `client.Traces.Query()` |
 >
@@ -56,7 +62,7 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `POST /api/v1/runs/query` (`is_root=true`) | `POST /api/v2/traces/query` |
 
@@ -65,14 +71,14 @@
 > * `session`（项目 UUID 列表）变为 `project_id`，单个 UUID； `traces.query` 每次调用的范围仅限于一个项目。
 > * `is_root` 已删除：`traces.query` 的作用域始终为隐式根运行。
 > * 通用 `filter` （针对任何运行进行评估）没有直接等效项；请使用 `trace_filter` 或 `tree_filter` 代替。
-> * `trace_filter` 和 `tree_filter` 结转不变；两者都已经存在于`list_runs`上。
+> * `trace_filter` 和 `tree_filter` 继承自 `list_runs`，并支持 SmithDB 支持的部署上的 v2 过滤器语法。
 > * `trace_ids` 是新功能：对一组已知跟踪 UUID 的快速路径限制，在规模上比等效的 `trace_filter` 更高效。
 > * `start_time`（无默认）变为`min_start_time`，省略时默认为 24​​ 小时前。
 > * `max_start_time`新增，默认为请求时间； `list_runs` 的 `end_time` 按运行自己的结束时间戳进行过滤，而不是扫描窗口范围。
 > * `select`更名为`selects`；条目路由至`trace_aggregates`（`total_tokens`、`total_cost`、`first_token_time`）或`root_run`（其他所有内容）。> [选项卡] TypeScript
 >
 > * `session`（项目UUID列表）变为`project_id`，单个UUID； `traces.query` 每次调用的范围仅限于一个项目。
-> * `isRoot` 已删除：`traces.query` 的作用域始终为隐式根运行。
+> * `isRoot` 已删除：`traces.query` 始终隐式限定为根运行。
 > * 通用 `filter` （针对任何运行进行评估）没有直接等效项；请使用 `trace_filter` 或 `tree_filter` 代替。
 > * `traceFilter` 和 `treeFilter` 结转为 `trace_filter`/`tree_filter`；两者都已经存在于`listRuns`上。请注意，v1 方法采用驼峰命名法选项 (`traceFilter`)； v2 资源方法直接采用有线格式 `snake_case` 键。
 > * `trace_ids` 是新功能：对一组已知跟踪 UUID 的快速路径限制，在规模上比等效的 `trace_filter` 更高效。
@@ -748,7 +754,7 @@
 > >         project_id=str(project.id),
 > >         min_start_time=datetime.now(timezone.utc) - timedelta(days=30),
 > >         max_start_time=datetime.now(timezone.utc),
-> >         trace_filter='eq(status, "error")',
+> >         trace_filter='status:error',
 > >     ):
 > >         print(trace.root_run.trace_id)
 > >         count += 1
@@ -805,7 +811,7 @@
 > >   project_id: project.id,
 > >   min_start_time: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
 > >   max_start_time: new Date().toISOString(),
-> >   trace_filter: 'eq(status, "error")',
+> >   trace_filter: 'status:error',
 > > })) {
 > >   console.log(trace.root_run?.trace_id);
 > >   count += 1;
@@ -880,7 +886,7 @@
 > >         .projectId(project.id())
 > >         .minStartTime(minStart)
 > >         .maxStartTime(maxStart)
-> >         .traceFilter("eq(status, \"error\")")
+> >         .traceFilter("status:error")
 > >         .build()
 > > ).items().take(5)
 > > for (trace in errorTraces) {
@@ -980,7 +986,7 @@
 > > 		ProjectID:    langsmith.F(projectID),
 > > 		MinStartTime: langsmith.F(minStart),
 > > 		MaxStartTime: langsmith.F(maxStart),
-> > 		TraceFilter:  langsmith.F(`eq(status, "error")`),
+> > 		TraceFilter:  langsmith.F(`status:error`),
 > > 	})
 > > 	count := 0
 > > 	for iter.Next() {
@@ -1048,7 +1054,7 @@
 > >     "min_start_time": $min,
 > >     "max_start_time": $max,
 > >     "page_size": 5,
-> >     "trace_filter": "eq(status, \"error\")"
+> >     "trace_filter": "status:error"
 > >   }')" | jq '.items | map(.root_run.trace_id)'
 > >
 > > # trace_ids is a fast-path when you already know which traces you want.
@@ -1072,7 +1078,7 @@
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.list_runs(trace_id=...)`（通用）| `client.traces.list_runs()` |
 >
@@ -1084,7 +1090,7 @@
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.listRuns({ traceId })`（通用）| `client.traces.listRuns()` |
 >
@@ -1092,7 +1098,7 @@
 
 > [选项卡] Java
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.runs().query()`（通用，`.trace(traceId)`）| `client.traces().listRuns()` |
 >
@@ -1100,7 +1106,7 @@
 
 > [选项卡] 前往
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.Runs.Query()`（通用，`Trace: traceID`）| `client.Traces.ListRuns()` |
 >
@@ -1108,7 +1114,7 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `POST /api/v1/runs/query`（`trace`字段）| `GET /api/v2/traces/{trace_id}/runs` |
 
@@ -1116,7 +1122,7 @@
 >
 > * `trace_id`/`trace` 从查询参数移动到路径参数。
 > * `project_id` 是新的并且**必需**（SmithDB 分区键）； `list_runs(trace_id=...)`不需要它。
-> * `filter` 不变。
+> * `filter` 支持 SmithDB 支持的部署上的 v2 语法。
 > * `min_start_time`/`max_start_time` 是新的。与`traces.query`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
 > * `select` 重命名为 `selects`，使用与 `traces.query` 相同的 44 值枚举。
 
@@ -1124,13 +1130,13 @@
 >
 > * `traceId`/`trace` 从查询参数移动到路径参数。
 > * `project_id` 是新的并且**必需**（SmithDB 分区键）； `listRuns({ traceId })`不需要它。
-> * `filter` 不变。
+> * `filter` 支持 SmithDB 支持的部署上的 v2 语法。
 > * `min_start_time`/`max_start_time` 是新的。与`traces.query`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
 > * `select` 重命名为 `selects`，使用与 `traces.query` 相同的 44 值枚举。> [选项卡] Java
 >
 > * `traceId` 从查询参数 (`.trace(traceId)`) 移动到位置路径参数。
 > * `projectId` 是新的并且**必需**（SmithDB 分区键）；通用的`runs().query()`不需要它。
-> * `filter` 不变。
+> * `filter` 支持 SmithDB 支持的部署上的 v2 语法。
 > * `minStartTime`/`maxStartTime` 是新的。与`traces().query()`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
 > * `select` 更名为 `selects`（44 值枚举）。
 
@@ -1142,9 +1148,9 @@
 > * `MinStartTime`/`MaxStartTime` 是新的。与`Traces.Query()`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
 > * `Select` 更名为 `Selects`。> [选项卡] 卷曲
 >
-> * `trace` 从主体字段移动到路径段`{trace_id}`。
+> * `trace` 从主体字段移动到路径段，`{trace_id}`。
 > * `project_id` 是新的并且**必需**（SmithDB 分区键）； `POST /api/v1/runs/query`不需要它。
-> * `filter` 不变。
+> * `filter` 支持 SmithDB 支持的部署上的 v2 语法。
 > * `min_start_time`/`max_start_time` 是新的。与`traces.query`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
 > * `select` 更名为 `selects`。
 
@@ -1170,9 +1176,9 @@
 >
 > JSON 响应有一个 `items` 数组字段：跟踪按 `start_time` 顺序运行，形状与 [Runs: query](/langsmith/smithdb-sdk-migration-query-runs) 响应相同。
 
-### 示例
+### 示例#### 列出跟踪中的每个运行
 
-#### 列出跟踪中的每个运行给定跟踪 ID，获取属于一个跟踪的所有运行。
+给定跟踪 ID，获取属于一个跟踪的所有运行。
 
 > [选项卡] Python
 >
@@ -1468,7 +1474,7 @@
 > >     response = await client.traces.list_runs(
 > >         trace_id,
 > >         project_id=str(project.id),
-> >         filter='eq(run_type, "llm")',
+> >         filter='run_type:llm',
 > >         selects=["NAME", "STATUS"],
 > >     )
 > >     llm_runs = response.items
@@ -1507,7 +1513,7 @@
 > > let traceId = "<trace-id>";
 > > const response = await client.traces.listRuns(traceId, {
 > >   project_id: project.id,
-> >   filter: 'eq(run_type, "llm")',
+> >   filter: 'run_type:llm',
 > >   selects: ["NAME", "STATUS"],
 > > });
 > > const llmRuns = response.items ?? [];
@@ -1563,7 +1569,7 @@
 > >     traceId,
 > >     TraceListRunsParams.builder()
 > >         .projectId(project.id())
-> >         .filter("eq(run_type, \"llm\")")
+> >         .filter("run_type:llm")
 > >         .addSelect(TraceListRunsParams.Select.NAME)
 > >         .addSelect(TraceListRunsParams.Select.STATUS)
 > >         .build()
@@ -1636,7 +1642,7 @@
 > >
 > > 	_, err = client.Traces.ListRuns(ctx, traceID, langsmith.TraceListRunsParams{
 > > 		ProjectID: langsmith.F(projectID),
-> > 		Filter:    langsmith.F(`eq(run_type, "llm")`),
+> > 		Filter:    langsmith.F(`run_type:llm`),
 > > 		Selects: langsmith.F([]langsmith.TraceListRunsParamsSelect{
 > > 			langsmith.TraceListRunsParamsSelectName,
 > > 			langsmith.TraceListRunsParamsSelectStatus,
@@ -1674,7 +1680,7 @@
 > > curl -G "https://api.smith.langchain.com/api/v2/traces/$TRACE_ID/runs" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
 > >   --data-urlencode "project_id=$PROJECT_ID" \
-> >   --data-urlencode "filter=eq(run_type, \"llm\")" \
+> >   --data-urlencode "filter=run_type:llm" \
 > >   --data-urlencode "selects=NAME" \
 > >   --data-urlencode "selects=STATUS"
 > > ```
@@ -1688,6 +1694,6 @@
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+通过 MCP [Connect these docs](/use-these-docs) 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-traces.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

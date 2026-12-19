@@ -13,11 +13,11 @@ LangSmith 通过您创建的 Slack 应用程序将 [Engine notifications](/langs
 
 ## 在 BYOC 上创建您的 Slack 应用程序
 
-在 BYOC 数据平面上，您创建 Slack 应用程序并将其凭据保存在组织设置中。您无需设置环境变量或 Helm 值。该应用程序及其工作区连接仅适用于选定的数据平面。其他数据平面和LangSmith云不受影响。
+在 BYOC 数据平面上，您创建 Slack 应用程序并将其凭据保存在组织设置中。您无需设置环境变量或 Helm 值。应用程序及其工作区连接仅适用于选定的数据平面。其他数据平面和LangSmith云不受影响。
 
 配置应用程序需要拥有数据平面的组织中的`organization:manage`权限。
 
-配置应用程序：1. 在 LangSmith 中，转到 **设置** > **常规设置** > **Slack**，然后选择您的数据平面。
+配置应用程序：1. 在 LangSmith 中，转到 **设置** > **组织集成** > **Slack**，然后选择您的数据平面。
 2. 单击**配置 Slack 应用程序**。 **设置 Slack 应用程序** 对话框打开。
 3. 检查**回调 URL**。默认为`https://<data-plane-host>/v1/platform/slack/callback`。如果您的数据平面使用自定义入口，请在复制清单之前更新 URL。 URL 必须使用 HTTPS 并且没有查询字符串或片段。
 4. 单击“**复制 Slack 应用程序清单**”，然后单击“**在 Slack 中创建应用程序**”。在 Slack 中，选择 **创建新应用程序** > **从清单**，将清单粘贴到 **JSON** 选项卡中，然后创建并安装应用程序。清单已包含您的回调 URL。
@@ -172,33 +172,35 @@ Slack 将浏览器重定向到您的回调。 Slack 不需要对您的部署进�
 
 ## 连接 Slack 工作区
 
-Slack 工作区连接属于您的 LangSmith 组织，因此您可以跨代理环境重复使用它：1. 打开您的 LangSmith 实例并转到 **设置** > 您组织的 **常规** 设置。
+Slack 工作区连接属于您的 LangSmith 组织，因此您可以跨代理环境重复使用它：1. 打开您的 LangSmith 实例并转到您组织的 Slack 设置：
+   * **BYOC**：转至 **设置** > **组织集成** > **Slack**，然后选择您的数据平面。
+   * **自托管**：转至 **设置** > 您组织的 **常规** 设置。
 2. 在 **Slack** 下，单击 **连接 Slack**。配置引擎或警报通知时，您还可以从通道选择器进行连接。
 3. 选择 Slack 工作区，检查应用程序请求的权限，然后单击 **允许**。如果需要，请完成管理员批准。
 4. 确认浏览器返回到您的 LangSmith 实例，并且工作区显示为 **已连接**。在通知设置中选择该工作区和频道。对于私人频道，请先邀请您配置的 Slack 应用程序加入频道，然后刷新选择器。如果需要，LangSmith 在首次传递消息时加入选定的公共频道。
 5. 使用您需要的事件类型和最低问题严重性保存目标。请参阅[Configure Engine notifications](/langsmith/engine-notifications#notify-a-slack-channel)或[Configure alert notifications](/langsmith/alerts#step-4-configure-notification-channel)。
 
-## 验证交付
+## 验证交付保存目的地不会发送测试消息。引擎目标发送与其事件类型和最低问题严重性相匹配的新事件的通知。当您保存目的地时，现有问题不会发出新通知。
 
-保存目的地不会发送测试消息。引擎目标发送与其事件类型和最低问题严重性相匹配的新事件的通知。当您保存目的地时，现有问题不会发出新通知。
+要验证引擎目的地：
 
-要验证引擎目的地：1. 在测试代理环境中保存 `issue.created` 的 Slack 目标。在**通知时间**下，选择**创建问题**。在测试期间将**最低问题严重性**设置为**所有严重性**。
-2. 启用[Engine for the test environment](/langsmith/engine-setup#turn-on-engine-on-self-hosted-langsmith)并让它分析新的迹线。等待引擎创建新问题。如果引擎没有发现新问题，则不会发送`issue.created`通知。
-3. 检查消息是否到达所选通道，并且 **查看问题** 打开您的自托管实例。
+1. 在测试代理环境上保存 `issue.created` 的 Slack 目标。在**通知时间**下，选择**创建问题**。在测试期间将**最低问题严重性**设置为**所有严重性**。
+2. 启用[Engine for the test environment](/langsmith/engine-setup#turn-on-engine-on-self-hosted-langsmith-or-byoc)并让它分析新的迹线。等待引擎创建新问题。如果引擎没有发现新问题，则不会发送`issue.created`通知。
+3. 检查消息是否到达所选通道以及**查看问题**是否打开您的自托管实例。
 
-要验证 Slack 交付而不等待新的 Engine 问题，请在测试代理环境的警报设置中配置 Slack 目标。单击“**发送测试通知**”并检查所选通道。参见[Test the alert integration](/langsmith/alerts#2-test-the-integration)。这会检查 Slack 连接，而不是引擎的事件生成。
+要验证 Slack 交付而不等待新的 Engine 问题，请在测试代理环境的警报设置中配置 Slack 目标。单击“**发送测试通知**”并检查所选通道。参见[Test the alert integration](/langsmith/alerts#2-test-the-integration)。这会检查 Slack 连接，而不是引擎的事件生成。Slack 通知将部署外部的内容发送到选定的工作区。引擎消息可以包括问题标题、描述、严重性、代理环境信息、链接和重复图表。警报消息包括警报和工作区名称、指标值、阈值和链接。选择具有适合该内容的访问权限的渠道。参见[Engine notification format](/langsmith/engine-notifications#notify-a-slack-channel)和[Alert notification format](/langsmith/alerts#notification-format)。
 
-Slack 通知将部署外部的内容发送到选定的工作区。引擎消息可以包括问题标题、描述、严重性、代理环境信息、链接和重复图表。警报消息包括警报和工作区名称、指标值、阈值和链接。选择具有适合该内容的访问权限的渠道。参见[Engine notification format](/langsmith/engine-notifications#notify-a-slack-channel)和[Alert notification format](/langsmith/alerts#notification-format)。
+## 解决连接问题
 
-## 解决连接问题* **未配置 Slack：** 请联系您的运营商。确认您的版本支持该连接并且所有三个 Slack 环境变量均已设置。重启后端后重新加载UI。
+* **未配置 Slack：** 请联系您的运营商。确认您的版本支持该连接并且所有三个 Slack 环境变量均已设置。重启后端后重新加载UI。
 * **Slack 配置不可用：** UI 无法加载后端的配置。重新加载页面并让您的操作员检查后端；此消息并不意味着应用程序凭据不存在。
 * **后端 Pod 无法启动：** 检查 `slack-app-credentials` 是否与 LangSmith 存在于同一命名空间中，并且同时包含 `client-id` 和 `client-secret`。
-* **Slack 拒绝应用程序凭据：** 从同一 Slack 应用程序复制客户端 ID 和客户端密钥。更新部署 Secret，重新启动平台后端，然后再次启动 **Connect Slack**。
-* **授权无法启动：** 确认应用程序具有机器人用户、所有列出的范围以及在选定工作区中安装的权限。
-* **Slack 报告重定向不匹配：** 确保 `LANGSMITH_SLACK_REDIRECT_URI` 与保存的 Slack 重定向 URL 匹配，包括方案、主机、端口和路径。* **返回后授权失败：**再次启动**连接Slack**。授权状态将在 10 分钟后过期。检查浏览器对回调的访问、后端对 Slack 的访问以及配置的应用程序凭据。保持令牌轮换禁用。
+* **Slack 拒绝应用程序凭据：** 从同一 Slack 应用程序复制客户端 ID 和客户端密钥。更新部署 Secret，重新启动平台后端，然后再次启动 **Connect Slack**。* **授权无法启动：** 确认应用程序具有机器人用户、所有列出的范围以及在选定工作区中安装的权限。
+* **Slack 报告重定向不匹配：** 确保 `LANGSMITH_SLACK_REDIRECT_URI` 与保存的 Slack 重定向 URL 匹配，包括方案、主机、端口和路径。
+* **返回后授权失败：**再次启动**连接Slack**。授权状态将在 10 分钟后过期。检查浏览器对回调的访问、后端对 Slack 的访问以及配置的应用程序凭据。保持令牌轮换禁用。
 * **不存在私人频道：** 将您配置的 Slack 应用程序邀请到该频道，然后刷新选择器。
 * **消息未到达：** 确认 Slack Web API 访问、匹配 API 和工作人员上的加密密钥以及目标的事件和严重性过滤器。如果有人从 Slack 中删除了该应用程序，请重新连接工作区。
-* **链接打开了错误的主机：** 更正部署的面向浏览器的 URL 配置。
+* **链接打开错误的主机：** 更正部署的面向浏览器的 URL 配置。
 
 ## 另请参阅
 

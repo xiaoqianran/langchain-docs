@@ -45,13 +45,13 @@ Severity thresholds do not apply to [`issue.agent_run.failed`](#issue-agent_run-
 
 ## Notify a Slack channel
 
-If Slack is not configured on your self-hosted instance, the **Slack** tab shows **Contact your operator to enable Slack notifications**. The operator [creates a Slack app and configures its credentials](/langsmith/self-host-slack). On a [BYOC](/langsmith/byoc) data plane, an Organization Admin [configures the Slack app](/langsmith/self-host-slack#create-your-slack-app-on-byoc) under **Settings** > **General Settings** > **Slack**. You then connect a workspace through Slack authorization.
+If Slack is not configured on your self-hosted instance, the **Slack** tab shows **Contact your operator to enable Slack notifications**. The operator [creates a Slack app and configures its credentials](/langsmith/self-host-slack). On a [BYOC](/langsmith/byoc) data plane, an Organization Admin [configures the Slack app](/langsmith/self-host-slack#create-your-slack-app-on-byoc) for the selected data plane. You then [authorize a Slack workspace](/langsmith/self-host-slack#connect-a-slack-workspace) for that plane.
 
 To add a Slack destination:
 
 **1. Connect a Slack workspace**
 
-Connecting a Slack workspace is an organization-level action you perform once, not per agent environment. Connecting a workspace requires `organization:read`; disconnecting requires `organization:integrations:manage`. In your LangSmith instance, open **Settings**, go to your organization's **General** settings, and under **Slack** click **Connect Slack**. Authorize the configured app in Slack. You can connect more than one Slack workspace to an organization.
+Connecting a Slack workspace is an organization-level action you perform once, not per agent environment. Connecting a workspace requires `organization:read`; disconnecting requires `organization:integrations:manage`. On BYOC, go to **Settings** > **Organization Integrations** > **Slack**, then select your data plane. Otherwise, open your organization's **General** settings. Under **Slack**, click **Connect Slack**. Authorize the configured app in Slack. You can connect more than one Slack workspace to an organization.
 
 **2. Add a Slack destination**
 
@@ -175,7 +175,7 @@ sha256=<hex-encoded HMAC-SHA256 digest>
 
 Verify the signature before parsing or acting on the payload. The HMAC input is the exact raw request body bytes, and the HMAC key is the destination's signing secret. Do not parse and reserialize the JSON body before verification.
 
-```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import hashlib
 import hmac
 from typing import Optional
@@ -199,7 +199,7 @@ def verify_langsmith_signature(
     return hmac.compare_digest(expected, signature_header)
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export function verifyLangSmithSignature({

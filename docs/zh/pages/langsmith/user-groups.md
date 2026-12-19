@@ -19,7 +19,7 @@
 用户组的角色仅适用于属于工作区的成员。授予用户组访问权限不会将任何人添加到工作区。要授予用户组成员访问权限，[add the user to the workspace](/langsmith/set-up-hierarchy#set-up-a-workspace) 或 [sync the user group from your identity provider](#sync-user-group-members-from-your-identity-provider)。
 
 ## 开始之前* 确保为您的组织启用 [RBAC](/langsmith/rbac) 和 [ABAC](/langsmith/abac)。如果没有 ABAC，用户组访问策略将不起作用。
-* 对于自托管部署，请参阅下文。
+* 对于自托管部署，请参见下文。
 
 ## 启用用户组进行自托管部署
 
@@ -77,19 +77,19 @@ LangSmith 一起保存更改。如果失败，LangSmith 会保留未保存的更
 
 要删除访问权限，请单击工作区行上的删除图标，然后键入工作区名称进行确认。删除访问权限还会删除用户组的仅限工作区的成员以及该工作区中的访问策略。
 
-### 访问策略
+### 访问策略单击 **+ 附加策略** 以附加 [access policy](/langsmith/abac#access-policy-structure)。用户组的访问策略适用于该用户组可以访问的每个工作区中的成员，以及他们添加到的工作区中的 [workspace-only members](#add-workspace-only-members-and-policies)。
 
-单击 **+ 附加策略** 以附加 [access policy](/langsmith/abac#access-policy-structure)。用户组的访问策略适用于该用户组可以访问的每个工作区中的成员。要将用户组的策略限制到一个工作区，请通过 [API](#manage-user-groups-with-the-api) 和 `workspace_id` 集将其附加。用户组必须有权访问该工作区，并且您必须是该工作区的成员。用户组对话框显示应用此类策略的工作区。
+要将用户组的策略限制到一个工作区，请通过 [API](#manage-user-groups-with-the-api) 和 `workspace_id` 集将其附加。用户组必须有权访问该工作区，并且您必须是该工作区的成员。用户组对话框显示应用此类策略的工作区。
 
 ## 添加仅限工作区的成员和策略
 
 在用户组可以访问的工作空间中，[Workspace Admin](/langsmith/rbac#workspace-admin) 只能为该工作空间的用户组添加成员和访问策略。这使得工作区的管理员无需组织级别的权限即可管理其工作区中的访问。
 
-仅工作区成员不会接收用户组的角色。他们仅接收仅限工作区的访问策略，并且仅在该工作区中。仅工作区访问策略仅适用于仅工作区成员。
+仅工作区成员不会接收用户组的角色。在该工作区中，用户组的访问策略及其仅工作区访问策略适用于其组织成员和仅工作区成员。仅工作区的访问策略不适用于其他工作区。例如，`Support`用户组在`Production`中具有[Workspace Editor](/langsmith/rbac#workspace-editor)角色。 `Production` 中的工作区管理员可以仅针对该工作区向 `Support` 添加更多用户，并附加允许他们读取标记为 `Environment=Development` 的项目的策略。
 
-例如，`Support`用户组在`Production`中具有[Workspace Editor](/langsmith/rbac#workspace-editor)角色。 `Production` 中的工作区管理员可以仅针对该工作区向 `Support` 添加更多用户，并附加允许他们读取标记为 `Environment=Development` 的项目的策略。
+要添加仅限工作区的成员或策略：
 
-要添加仅限工作区的成员或策略：1. 导航到工作区的 **设置** > **用户组**。该页面列出了有权访问工作区的每个用户组。
+1. 导航到工作区的 **设置** > **用户组**。该页面列出了有权访问工作区的每个用户组。
 2. 单击用户组。
 3. 添加或删除成员，或者附加或分离访问策略。
 4. 单击“**更新用户组**”。
@@ -104,11 +104,11 @@ LangSmith 一起保存更改。如果失败，LangSmith 会保留未保存的更
 
 用户组在工作空间中使用的角色无法删除。首先更改用户组的角色或删除其工作区访问权限。
 
-## 从您的身份提供商同步用户组成员
+## 从您的身份提供商同步用户组成员将用户组链接到身份提供商 (IdP) 中的组，然后 LangSmith 设置该组中的用户组成员。同步适用于[SCIM](/langsmith/user-management#set-up-scim-for-your-organization)和[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)。仅工作区成员不会同步。要将现有命名约定组移动到用户组，请参阅[Migrate to user groups](/langsmith/migrate-to-user-groups)。
 
-将用户组链接到身份提供商 (IdP) 中的组，然后 LangSmith 设置该组中的用户组成员。同步适用于[SCIM](/langsmith/user-management#set-up-scim-for-your-organization)和[SSO Groups Sync](/langsmith/user-management#sso-groups-sync-alternative)。仅工作区成员不会同步。要将现有命名约定组移动到用户组，请参阅[Migrate to user groups](/langsmith/migrate-to-user-groups)。
+同步用户组：
 
-同步用户组：1. 导航到组织 **设置** > **用户组**，然后单击用户组。
+1. 导航到组织 **设置** > **用户组**，然后单击用户组。
 2. 在 **常规** 中，在 **IdP 组** 中输入组名称。对于 SCIM，输入 SCIM 组的名称。对于 SSO 组同步，输入 [groups claim](/langsmith/user-management#sso-groups-sync-alternative) 中的值。
 3. 选择**同步 IdP 组中的成员**。
 4. 单击“**更新用户组**”。
@@ -119,9 +119,9 @@ LangSmith 一起保存更改。如果失败，LangSmith 会保留未保存的更
 
 * **时间**：SSO 组同步会在每次登录时更新用户的成员资格，并且需要 **同步工作区/角色分配**。当用户的 SCIM 组更改时，SCIM 会更新它们。
 
-* **成员身份**：同步用户组的成员是 IdP 组中的用户。您在 LangSmith 中所做的更改将持续到该用户下次同步。
+* **成员身份**：同步用户组的成员是 IdP 组中的用户。您在 LangSmith 中所做的更改将持续到该用户下次同步。* **组织角色**：当没有`LS:`组设置用户的组织角色时，用户组匹配设置它：
 
-* **组织角色**：当没有`LS:`组设置用户的组织角色时，用户组匹配设置它：* 通过 SSO 组同步，新用户作为 [Organization Viewer](/langsmith/rbac#organization-viewer) 加入组织。 SSO Groups Sync 管理其成员身份的用户被设置为组织查看者。其他成员资格（例如来自邀请的成员资格）保留其角色。
+  * 通过 SSO 组同步，新用户作为 [Organization Viewer](/langsmith/rbac#organization-viewer) 加入组织。 SSO Groups Sync 管理其成员资格的用户被设置为组织查看者。其他成员资格（例如来自邀请的成员资格）保留其角色。
   * 通过 SCIM，将 SCIM 不管理成员资格的用户设置为[Organization User](/langsmith/rbac#organization-user)，之后由 SCIM 管理成员资格。这包括具有更高角色的用户，例如组织管理员。
 
 * **工作区成员资格**：同步将用户添加到用户组可以访问的每个工作区。该成员资格本身没有任何作用。用户的访问权限来自于用户组的角色。在用户下次同步时，如果没有用户组有权访问该工作区，LangSmith 将删除成员资格。
@@ -132,7 +132,7 @@ LangSmith 一起保存更改。如果失败，LangSmith 会保留未保存的更
 
 ## 权限
 
-每个动作的最小内置角色：|行动|最小内置角色|
+每个动作的最小内置角色：|行动|最小内置角色 |
 | - | - |
 |查看用户组、成员和访问策略 | [Organization Viewer](/langsmith/rbac#organization-viewer) |
 |创建、重命名或删除用户组 | [Organization Operator](/langsmith/rbac#organization-operator) |

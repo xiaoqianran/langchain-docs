@@ -17,7 +17,7 @@ LangChain 调整的评估器将反馈附加到您的痕迹中。每个评估员�
 使用感知错误反馈来：* 查找未产生系统错误或明确用户评级的故障。
 * 过滤需要调查的对话，并通过原始交互审查评估者的解释。
 * 比较标记的线程以识别重复出现的故障模式。
-* 将有用的线索添加到评估数据集或发送不明确的案例以供人工审核。
+* 将有用的线程添加到评估数据集或发送不明确的案例以供人工审核。
 * 根据从跟踪的故障中提取的示例来测试代理的更改。
 
 ## 了解 LangChain Tuned Evaluator 的工作原理
@@ -80,7 +80,7 @@ LangSmith 将结果及其解释附加到线程作为反馈。
 
 可用性和定价因 LangChain Tuned Evaluator 而异。 LangSmith 仅针对附有反馈的评估运行向 LSU 收费。未附加反馈的跳过和失败的评估尝试不会被计费。
 
-与其他在线评估器一样，LangChain Tuned Evaluators 将评估的跟踪升级为延长保留时间。这可能会增加跟踪存储费用。 [workspace retention restriction](/langsmith/data-purging-compliance#disable-extended-trace-retention) 在不停止评估的情况下阻止新的升级。有关当前汇率，请参阅[LangSmith pricing](/langsmith/pricing-plans)。有关保留升级和跟踪费用的详细信息，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
+与其他在线评估器一样，LangChain Tuned Evaluators 将评估的跟踪升级为延长保留时间。这可能会增加跟踪存储费用。 [organization or workspace retention restriction](/langsmith/data-purging-compliance#disable-extended-trace-retention) 会阻止新的升级而不停止评估。有关当前汇率，请参阅[LangSmith pricing](/langsmith/pricing-plans)。有关保留升级和跟踪费用的详细信息，请参阅[data retention auto-upgrades](/langsmith/usage-and-billing#data-retention-auto-upgrades)。
 
 ## 对 LangChain 调整评估器进行故障排除
 
@@ -88,7 +88,7 @@ LangSmith 将结果及其解释附加到线程作为反馈。
 
 将线程添加到代理环境，然后尝试再次保存评估器。该线程必须包含受支持的消息列表和至少一次完整的用户与助理交换。
 
-### 线程不包含有效的消息列表检查环境最新线程的输入和输出。它们的顶级`messages`字段必须包含[supported format](/langsmith/online-evaluations-multi-turn#prerequisites)中的消息列表，并且至少一条用户消息必须后跟一条助理消息。
+### 线程不包含有效的消息列表检查环境中最新线程的输入和输出。它们的顶级`messages`字段必须包含[supported format](/langsmith/online-evaluations-multi-turn#prerequisites)中的消息列表，并且至少一条用户消息必须后跟一条助理消息。
 
 ### 评估者不提供反馈
 
@@ -98,7 +98,7 @@ LangSmith 将结果及其解释附加到线程作为反馈。
 * 线程至少包含两条踪迹。
 * 代理环境的[thread idle time](/langsmith/online-evaluations-multi-turn#check-the-idle-time)已过。
 * 线程与评估器的过滤器和采样配置相匹配。
-* 该线程包含采用受支持的消息格式的完整用户与助手交换。
+* 该线程包含受支持的消息格式的完整用户与助手交换。
 
 要检查评估器活动，请在 **跟踪** 页面上打开代理环境的 **在线评估器** 选项卡，然后单击评估器行中的 **日志**。
 

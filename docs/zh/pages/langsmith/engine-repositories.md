@@ -22,7 +22,7 @@
 
 这些步骤适用于 [LangSmith Cloud](/langsmith/cloud)、以及使用已配置的 GitHub 应用程序的 [self-hosted](/langsmith/self-hosted) 和 [BYOC](/langsmith/byoc) 部署。
 
-为您的代理环境启用 [Engine](/langsmith/engine)。您需要获得在该环境中配置 Engine 以及连接 LangSmith 工作区中的 GitHub 集成的权限。如果这些操作不可用，请询问工作区管理员。
+为您的代理环境启用 [Engine](/langsmith/engine)。您需要获得在该环境中配置 Engine 以及在 LangSmith 工作区中连接 GitHub 集成的权限。如果这些操作不可用，请询问工作区管理员。
 
 在 GitHub 上，您需要获得在要连接的存储库上安装应用程序或访问现有安装的权限。您的 GitHub 组织或企业可能需要管理员批准安装。当出现提示时，完成组织的 SSO 登录。
 
@@ -33,7 +33,7 @@
 对于修复，存储库必须允许引擎的分支和 PR。在测试修复之前查看[Repository policies](#repository-policies)。连接 GitHub 存储库：
 
 1. 选择您的代理并转到 **引擎**。从页面顶部的环境切换器中选择环境，然后单击 **配置引擎** 图标。
-2. 在**代码存储库**下，选择**连接 GitHub**。如果您的工作区已经有连接，则会出现存储库选择器。
+2. 在**代码存储库**下，选择**连接 GitHub**。如果您的工作区已经有连接，则会出现存储库选取器。
 3. 在 GitHub 中，授权为您的 LangSmith 部署配置的应用程序。将其安装在拥有您的代码的组织或帐户上，并选择它可以访问的存储库。如果该应用程序已安装，LangSmith可能会要求您选择现有安装。
 4. 完成所有 GitHub 批准提示并返回LangSmith。授权应用程序和安装应用程序是分开的步骤：授权识别您的 GitHub 帐户；安装授予应用程序对存储库的访问权限。
 5. 在存储库选择器中，按帐户或存储库名称搜索，选择存储库，然后单击 **连接存储库**。
@@ -46,7 +46,7 @@
 * **分支**：选择引擎应读取并用作修复基础的分支。将其留空以使用存储库的默认分支。
 * **子文件夹**：可以选择将引擎集中在包含代理的存储库部分。此设置不限制 GitHub 应用程序的存储库访问。
 
-引擎在连接的存储库中创建修复分支，并针对选定的基础分支打开拉取请求。在 LangSmith v0.17 中，拉取请求作为草稿打开。通过通常的 GitHub 流程查看并合并这些拉取请求。引擎不会为您合并它们。
+引擎在连接的存储库中创建修复分支，并针对选定的基本分支打开拉取请求。在 LangSmith v0.17 中，拉取请求作为草稿打开。通过通常的 GitHub 流程查看并合并这些拉取请求。引擎不会为您合并它们。
 
 #### 连接另一个组织或帐户
 
@@ -62,7 +62,7 @@
 
 #### 验证连接
 
-使用具有代表性跟踪的测试存储库和代理环境。在自托管 LangSmith 上，请在此测试期间要求您的运营商[verify webhook delivery](/langsmith/engine-self-hosted-github#verify-webhook-delivery)。
+使用具有代表性跟踪的测试存储库和代理环境。在自托管 LangSmith 上，请您的运营商在此测试期间使用 [verify webhook delivery](/langsmith/engine-self-hosted-github#verify-webhook-delivery)。
 
 要验证连接：1. 运行引擎分析并确认它可以使用存储库的源代码。
 2. 生成问题的修复程序，检查其差异，然后单击 **Open PR**。确认 **查看 PR** 在预期的 GitHub 实例、存储库和基础分支上打开 PR。
@@ -87,11 +87,11 @@
 |您的管理用户帐户不是安装目标 |使用组织拥有的存储库。个人托管用户存储库无法使用此集成。 |
 | App已安装，但LangSmith无连接 |在LangSmith中启动**连接 GitHub**，包括在管理员批准安装之后或您直接从 GitHub 安装之后。在自托管 LangSmith 上，如果授权未完成，请让您的运营商[check setup](/langsmith/engine-self-hosted-github#troubleshoot-setup)。 ||缺少安装或存储库 |检查您授权的 GitHub 帐户、应用程序选择的存储库以及安装是否连接到此 LangSmith 工作区。出现提示时完成组织的 SSO 授权。 |
 |授权成功，但无法读取仓库 |检查应用程序的存储库访问权限。在自托管 LangSmith 上，还请您的运营商检查 [GitHub API and sandbox network access](/langsmith/engine-self-hosted-github#allow-network-access)。浏览器登录不会测试这些连接。 |
-|无法推送修复 |检查适用于新修复分支的规则，包括签名提交要求、分支限制和预接收挂钩。参见[Repository policies](#repository-policies)。 |
+|无法推送修复|检查适用于新修复分支的规则，包括签名提交要求、分支限制和预接收挂钩。参见[Repository policies](#repository-policies)。 |
 
 ＃＃ GitLab
 
-引擎通过每个工作区一个访问令牌连接到 GitLab。该令牌属于 GitLab 帐户（通常是服务帐户），该帐户的组和项目成员资格决定了引擎可以读取哪些项目、将修复分支推送到以及打开合并请求。与 GitHub 不同，GitLab 无需安装应用程序：您在 GitLab 中准备帐户，然后将其令牌保存在 LangSmith 中。
+引擎通过每个工作区一个访问令牌连接到 GitLab。该令牌属于 GitLab 帐户（通常是服务帐户），该帐户的组和项目成员身份决定了引擎可以读取哪些项目、将修复分支推送到以及打开合并请求。与 GitHub 不同，GitLab 无需安装应用程序：您在 GitLab 中准备帐户，然后将其令牌保存在LangSmith中。
 
 > [!注意]
 >
@@ -103,7 +103,7 @@
 
 * **版本**：GitLab.com，或运行 GitLab 16.10 或更高版本的自我管理实例。 LangSmith 使用 GitLab 的 token 自旋转 API 更新 token，这是早期版本所没有的。
 * **URL**：端口 443 上的 HTTPS，无路径。不支持安装在相对 URL 根目录下的 GitLab，例如 `https://example.com/gitlab`。
-* **网络访问**：LangSmith 通过互联网到达 GitLab，并拒绝解析为私有 IP 地址的 GitLab URL。该实例还必须能够将 Webhook 传递到 LangSmith。在 BYOC 上，这些请求从您的数据平面发出，并且 Webhook 转到数据平面的 LangSmith URL。在自托管 LangSmith 上，请参阅 [Self-hosted network access](#self-hosted-network-access)。
+* **网络访问**：LangSmith 通过互联网到达 GitLab，并拒绝解析为私有 IP 地址的 GitLab URL。该实例还必须能够将 Webhooks 传递到 LangSmith。在 BYOC 上，这些请求从您的数据平面发出，并且 Webhook 转到数据平面的 LangSmith URL。在自托管 LangSmith 上，请参阅 [Self-hosted network access](#self-hosted-network-access)。
 
 #### 自托管网络访问
 
@@ -113,15 +113,15 @@
 |沙盒主机 |亚搏体育appGitLab实例|克隆项目并推送修复分支。 |
 |亚搏体育appGitLab实例| LangSmith 主机名 |交付合并请求 Webhook。 |
 
-自我管理的 GitLab 实例拒绝对私有 IP 地址的 Webhook，除非 GitLab 管理员允许对本地网络的请求。如果您的 GitLab 主机名解析为私有 IP 地址，还请设置 [GHES on a private network](/langsmith/engine-self-hosted-github#ghes-on-a-private-network) 中列出的环境变量。它们适用于任何私有 Git 主机，而不仅仅是 GitHub。
+自我管理的 GitLab 实例拒绝对私有 IP 地址的 Webhook，除非 GitLab 管理员允许对本地网络的请求。如果您的 GitLab 主机名解析为私有 IP 地址，还请设置[GHES on a private network](/langsmith/engine-self-hosted-github#ghes-on-a-private-network) 中列出的环境变量。它们适用于任何私有 Git 主机，而不仅仅是 GitHub。
 
 #### 准备一个服务帐户
 
-要准备引擎充当的帐户：1. 为LangSmith创建一个[GitLab service account](https://docs.gitlab.com/user/profile/service_accounts/)。在 GitLab.com 上，顶级组所有者在组的 **设置** > **服务帐户** 下创建它。在 GitLab Self-Managed 上，管理员默认创建它。服务帐户可在 GitLab 18.11 或更高版本中的所有 GitLab 层上使用。在早期的免费套餐实例上，请改用专用用户帐户。
+要准备引擎充当的帐户：1. 为LangSmith 创建一个[GitLab service account](https://docs.gitlab.com/user/profile/service_accounts/)。在 GitLab.com 上，顶级组所有者在组的 **设置** > **服务帐户** 下创建它。在 GitLab Self-Managed 上，管理员默认创建它。服务帐户可在 GitLab 18.11 或更高版本中的所有 GitLab 层上使用。在早期的免费套餐实例上，请改用专用用户帐户。
 2. 将帐户添加到引擎应在其中工作的组或项目，并具有 **Maintainer** 角色。 **开发人员**是最低角色，但LangSmith无法注册[merge request webhook](#complete-issues-on-merge)，因此合并修复并不能完成其问题。在选择角色之前，请先查看[Project policies](#project-policies)。
 3. 为具有 `api` 范围的帐户创建个人访问令牌。对于服务帐户，组所有者或管理员从 **服务帐户** 页面创建令牌。
 
-仅将代币用于LangSmith。当您保存它时，LangSmith会旋转它，因此您粘贴的值将停止工作，并且LangSmith保留唯一的工作副本。
+仅将令牌用于LangSmith。当您保存它时，LangSmith会旋转它，因此您粘贴的值将停止工作，并且LangSmith保留唯一的工作副本。
 
 #### 保存连接
 
@@ -137,15 +137,15 @@
 * **范围**：令牌的范围。
 * **过期**：当前令牌过期时。
 * **Webhook URL**：GitLab 将合并请求 Webhook 传递到的 URL。
-* **上次 webhook 交付**：当 LangSmith 最后一次从 GitLab 收到 webhook 时。
+* **最后一次 webhook 交付**：当 LangSmith 最后一次从 GitLab 收到 webhook 时。
 
 每个工作区都有一个与一个 GitLab 实例的 GitLab 连接。
 
 #### 管理访问令牌
 
-LangSmith 存储加密的令牌并管理其生命周期：* **续订**：LangSmith 在其生命周期中轮换令牌。每次轮换都需要一个一年期的代币。如果实例设置的最大生命周期较短，LangSmith 使用实例接受的 180、90、60、30、14、7 或 2 天中最长的一个。令牌限制为一天的实例无法连接。
+LangSmith 存储加密的令牌并管理其生命周期：* **续订**：LangSmith 在令牌的生命周期中轮换令牌。每次轮换都需要一个一年期的代币。如果实例设置的最大生命周期较短，LangSmith 使用实例接受的 180、90、60、30、14、7 或 2 天中最长的一个。令牌限制为一天的实例无法连接。
 * **编辑连接**：要替换令牌或切换实例，请单击 **编辑连接**，输入新值，然后单击 **保存连接**。 LangSmith 撤销替换的令牌。切换后，GitLab 项目路径引擎跟踪引用新实例上的项目，并且在前一个实例上打开的修复程序将被隐藏，直到您切换回来。
-* **断开连接**：点击**断开连接**即可撤销令牌。引擎立即失去对 GitLab 项目的访问权限，包括正在进行的运行。 LangSmith 的 webhooks 保留在您的项目上，并在您重新连接时再次工作，但是在其间合并的合并请求不会完成其问题。
+* **断开连接**：点击**断开连接**即可撤销令牌。引擎立即失去对 GitLab 项目的访问权限，包括正在进行的运行。 LangSmith 的 webhooks 保留在您的项目上，并在您重新连接时再次工作，但在其间合并的合并请求不会完成其问题。
 
 删除工作区会删除其 GitLab 连接，而不撤销令牌。令牌会自行过期，或者您可以在 GitLab 中撤销它。
 
@@ -212,17 +212,17 @@ GitLab 将 Webhook 传送到 **连接运行状况** 下显示的 **Webhook URL**
 
 #### GitLab 故障排除|症状|检查什么 |
 | - | - |
-| **GitLab** 不会出现在 **设置** > **集成** | 下个人组织无法使用Engine，因此GitLab不会出现在那里。 GitLab 仅在 LangSmith 云上可用。 |
+| **GitLab** 不会出现在 **设置** > **集成** | 下个人组织不能使用Engine。在其他组织中，检查您是否有 `workspaces:read`。在 BYOC 上，检查所选工作区是否位于支持 GitLab 连接的数据平面上。 |
 |连接失败并显示“GitLab 拒绝了访问令牌” |令牌错误、过期或已撤销。创建一个新令牌。 |
 |连接失败并显示“访问令牌需要 api 范围” |创建一个具有 `api` 范围的令牌。 |
 |连接失败并显示“LangSmith 需要 GitLab 16.10 或更高版本” |升级 GitLab 实例。 |
-|连接失败并显示“无法到达 GitLab” |检查网址。该实例必须可以通过端口 443 上的 HTTPS 通过公共 IP 地址从互联网访问。 |
+|连接失败并显示“无法到达 GitLab” |检查网址。该实例必须可通过端口 443 上的 HTTPS 通过公共 IP 地址从 Internet 访问。 |
 |连接失败并显示“无法保存 GitLab 连接” | GitLab 轮换了令牌，但LangSmith 无法存储新令牌，因此您粘贴的令牌不再有效。创建一个新令牌并再次连接。 |
 | GitLab 设置页面显示 **GitLab 拒绝了访问令牌** |令牌已被撤销或过期，或者续订未完成。创建一个新令牌，单击“**编辑连接**”，然后保存。 || GitLab 设置页面显示**令牌续订失败** | GitLab 拒绝了预定的续订。横幅显示了 GitLab 的原因。当前令牌将继续有效直至过期，并且LangSmith重试续订。 |
 |选择器中缺少一个项目 |检查 GitLab 帐户是否至少在项目中具有 **开发人员** 角色，如果选择器显示前 20 个匹配项，则优化搜索。 |
 |项目行显示一个警告图标，其工具提示要求**开发人员**角色 |至少为 GitLab 帐户授予项目的 **开发人员** 角色。在此之前，引擎运行将跳过该项目。 |
 |项目行显示一个警告图标，其工具提示显示合并的修复程序无法解决问题 |工具提示给出了原因，例如缺少 **Maintainer** 角色、合并请求事件已关闭或 GitLab 无法访问 **Webhook URL**。如果 GitLab 在交付失败后禁用了 Webhook，请在项目的 Webhook 设置中重新启用它。参见[Complete issues on merge](#complete-issues-on-merge)。 |
-|引擎设置显示 **引擎无法访问 GitLab** |工作区的 GitLab 连接有问题。单击 **打开 GitLab 设置** 以查看它。 ||无法推送修复 |检查新修复分支的分支保护和推送规则。参见[Project policies](#project-policies)。 |
+|引擎设置显示 **引擎无法访问 GitLab** |工作区的 GitLab 连接有问题。单击 **打开 GitLab 设置** 以查看它。 ||无法推送修复|检查新修复分支的分支保护和推送规则。参见[Project policies](#project-policies)。 |
 
 ## 自托管LangSmith
 

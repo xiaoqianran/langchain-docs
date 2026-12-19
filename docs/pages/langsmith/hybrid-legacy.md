@@ -1,6 +1,6 @@
-<!-- langchain-docs: Setup guide (legacy) | https://docs.langchain.com/langsmith/hybrid-legacy -->
+<!-- langchain-docs: Hybrid (legacy) | https://docs.langchain.com/langsmith/hybrid-legacy -->
 
-# Setup guide (legacy)
+# Hybrid (legacy)
 
 Legacy hybrid deployment model with a LangChain-managed control plane and a self-managed data plane.
 

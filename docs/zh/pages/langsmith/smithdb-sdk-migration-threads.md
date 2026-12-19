@@ -8,6 +8,12 @@
 
 这些方法查询线程并列出线程内的跟踪。有关弃用日期、最低 SDK 版本以及适用于每种方法的代理提示，请参阅 [Migrate to SmithDB-backed APIs](/langsmith/smithdb-sdk-migration)。
 
+**After** 示例使用 v2 过滤器语法。
+
+> [!注意]
+>
+> **使用 ClickHouse 自托管 LangSmith。** 有关此后端支持的过滤器，请参阅 [legacy syntax reference](/langsmith/trace-query-syntax#filter-query-language)。
+
 ## 主题：查询
 
 使用基于游标的分页查询项目内的线程。返回与给定时间范围和可选过滤器匹配的线程。
@@ -18,19 +24,19 @@
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.list_threads()` | `client.threads.query()` |
 >
 >> [!注意]
 >>
->> `client.threads.query()` 是异步的并返回一个分页器。使用 `async for` 迭代它以获取所有页面上的单个线程，或者使用 `await` 迭代它以获取第一页。
+>> `client.threads.query()` 是异步的并返回一个分页器。使用 `async for` 迭代它以获取跨所有页面的单个线程，或者使用 `await` 迭代它以获取第一页。
 >
 > 完整参数和字段列表请参见[reference](https://reference.langchain.com/python/langsmith/_openapi_client/resources/threads/ThreadsResource/query)。
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.listThreads()` | `client.threads.query()` |
 > | `client.listGroupRuns()` (`groupBy: "conversation"`) | `client.threads.query()` |
@@ -41,7 +47,7 @@
 >>
 >> Java从来没有专门的线程列表方法。最接近的传统等效项是通用运行查询，按 `thread_id` 元数据约定手动分组。
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.runs().query()`（通用、分组客户端）| `client.threads().query()` |
 >
@@ -53,7 +59,7 @@
 >>
 >> Go 从来没有专门的线程列表方法。最接近的传统等效项是通用运行查询，按 `thread_id` 元数据约定手动分组。
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.Runs.Query()`（通用、分组客户端）| `client.Threads.Query()` |
 >
@@ -61,7 +67,7 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `POST /api/v1/runs/query`（`is_root=true`，分组客户端）| `POST /api/v2/threads/query` |
 > | `POST /api/v1/runs/group` (`group_by: "conversation"`) | `POST /api/v2/threads/query` |
@@ -70,19 +76,19 @@
 
 #### 查询参数> [选项卡] Python
 >
-> |之前 (`list_threads`) |之后(`threads.query`) |笔记|
+> |之前 (`list_threads`) |之后(`threads.query`)|笔记|
 > | - | - | - |
 > | `project_id` 异或 `project_name` | `project_id` |新方法只需要 UUID；首先通过 `aread_project()` 解析名称，与 `Runs: query` 相同的模式 |
 > | `start_time`（默认为 1 天前）| `min_start_time` + `max_start_time` |选修的;默认为现在结束的 1 天窗口，与 `start_time` |
 > | `offset` + `limit` | `cursor` + `page_size` |偏移分页被光标分页取代 |
-> | `filter`（针对运行进行评估）| `filter` |语法相同；现在针对每个线程的根运行进行评估 |> [选项卡] TypeScript
+> | `filter`（针对运行进行评估）| `filter` |支持 v2 语法并针对每个线程的根运行进行评估 |> [选项卡] TypeScript
 >
-> |之前 (`listThreads`) |之后(`threads.query`)|笔记|
+> |之前 (`listThreads`) |之后(`threads.query`) |笔记|
 > | - | - | - |
 > | `projectId` 异或 `projectName` | `project_id` |新方法只需要 UUID；首先通过 `readProject()` 解析名称 |
 > | `startTime`（默认为1天前）| `min_start_time` + `max_start_time` |选修的;默认为现在结束的 1 天窗口，与 `startTime` |
 > | `offset` + `limit` | `cursor` + `page_size` |偏移分页被光标分页取代 |
-> | `filter` | `filter` |语法相同；现在针对每个线程的根运行进行评估 |
+> | `filter` | `filter` |支持 v2 语法并针对每个线程的根运行进行评估 |
 >
 > 如果您调用了`listGroupRuns()`，它又调用了`POST /api/v1/runs/group`，则按如下方式映射其参数：
 >
@@ -92,9 +98,9 @@
 > | `groupBy: "conversation"` | *（已删除）* |该方法始终按线程分组 |
 > | `startTime` + `endTime` | `min_start_time` + `max_start_time` | ISO 8601 字符串而不是 `Date` 对象；可选，默认为现在结束的 1 天窗口 |
 > | `offset` + `limit` | `cursor` + `page_size` | `listGroupRuns()` 为您分页偏移量； `threads.query()` 为您跟随光标 |
-> | `filter`（运行字段，例如`eq(status, "error")`）| `tree_filter` |相同的语法。如果其中任何运行匹配，则保留一个线程，例如`listGroupRuns()`。 `filter` 仅匹配每个线程的根运行 |> | `filter`（线程字段，例如运行计数）| `thread_filter` |根据线程摘要进行评估 |
+> | `filter`（运行字段，例如`eq(status, "error")`）| `tree_filter` |支持 v2 语法。如果其中任何运行匹配，则保留一个线程，例如`listGroupRuns()`。 `filter` 仅匹配每个线程的根运行 |> | `filter`（线程字段，例如运行计数）| `thread_filter` |根据线程摘要进行评估 |
 >
-> 自托管时`tree_filter`和`thread_filter`需要LangSmith v0.17或更高版本；较旧的部署返回 501。
+> `tree_filter` 和 `thread_filter` 自托管时需要 LangSmith v0.17 或更高版本；较旧的部署返回 501。
 
 > [选项卡] Java
 >
@@ -108,13 +114,13 @@
 >
 > 如果您调用 `POST /api/v1/runs/group`，请像这样映射其主体字段：
 >
-> |之前 (`POST /api/v1/runs/group`) |之后(`POST /api/v2/threads/query`) |笔记|
+> |之前 (`POST /api/v1/runs/group`) |之后(`POST /api/v2/threads/query`)|笔记|
 > | - | - | - |
 > | `session_id` | `project_id` |相同项目 UUID |
 > | `group_by: "conversation"` | *（已删除）* |端点始终按线程分组 |
 > | `start_time` + `end_time` | `min_start_time` + `max_start_time` |选修的;默认为 1 天窗口，现在结束 |
 > | `offset` + `limit` | `cursor` + `page_size` |偏移分页被光标分页取代 |
-> | `filter`（运行字段，例如`eq(status, "error")`）| `tree_filter` |相同的语法。如果其中任何运行匹配，则保留一个线程，例如 v1。 `filter` 仅匹配每个线程的根运行 |
+> | `filter`（运行字段，例如`eq(status, "error")`）| `tree_filter` |支持 v2 语法。如果其中任何运行匹配，则保留一个线程，例如 v1。 `filter` 仅匹配每个线程的根运行 |
 > | `filter`（线程字段，例如运行计数）| `thread_filter` |根据线程摘要进行评估 |
 >
 > `tree_filter` 和 `thread_filter` 自托管时需要 LangSmith v0.17 或更高版本；较旧的部署返回 501。
@@ -188,7 +194,7 @@
 >
 > 旧版 SDK 从未对此有过类型化响应。 Go 最接近的等效分组原始 `Runs.Query()` 由 `thread_id` 元数据客户端结果。下面的每个字段都是新的。
 >
-> |新`Thread`字段 |笔记|
+> |新`Thread`字段|笔记|
 > | - | - |
 > | `ThreadID` | |
 > | `Count` | |
@@ -512,7 +518,7 @@
 > >         project_id=str(project.id),
 > >         min_start_time=datetime.now(timezone.utc) - timedelta(days=30),
 > >         max_start_time=datetime.now(timezone.utc),
-> >         filter='eq(status, "error")',
+> >         filter='status:error',
 > >     ):
 > >         print(thread.thread_id, thread.last_error)
 > >
@@ -548,7 +554,7 @@
 > >   project_id: project.id,
 > >   min_start_time: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
 > >   max_start_time: new Date().toISOString(),
-> >   filter: 'eq(status, "error")',
+> >   filter: 'status:error',
 > > })) {
 > >   console.log(thread.thread_id, thread.last_error);
 > > }
@@ -605,7 +611,7 @@
 > >         .projectId(project.id())
 > >         .minStartTime(OffsetDateTime.now().minusMonths(1))
 > >         .maxStartTime(OffsetDateTime.now())
-> >         .filter("eq(status, \"error\")")
+> >         .filter("status:error")
 > >         .build()
 > > ).items()
 > > for (thread in threads) {
@@ -698,7 +704,7 @@
 > > 		ProjectID:    langsmith.F(projectID),
 > > 		MinStartTime: langsmith.F(minStart),
 > > 		MaxStartTime: langsmith.F(maxStart),
-> > 		Filter:       langsmith.F(`eq(status, "error")`),
+> > 		Filter:       langsmith.F(`status:error`),
 > > 	})
 > > 	for iter.Next() {
 > > 		thread := iter.Current()
@@ -740,7 +746,7 @@
 > >     "project_id": $pid,
 > >     "min_start_time": $min,
 > >     "max_start_time": $max,
-> >     "filter": "eq(status, \"error\")"
+> >     "filter": "status:error"
 > >   }')"
 > > ```
 
@@ -779,7 +785,7 @@
 > >   project_id: project.id,
 > >   min_start_time: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
 > >   max_start_time: new Date().toISOString(),
-> >   tree_filter: 'eq(status, "error")',
+> >   tree_filter: 'status:error',
 > > })) {
 > >   console.log(thread.thread_id, thread.count);
 > > }
@@ -824,7 +830,7 @@
 > >     "project_id": $pid,
 > >     "min_start_time": $min,
 > >     "max_start_time": $max,
-> >     "tree_filter": "eq(status, \"error\")",
+> >     "tree_filter": "status:error",
 > >     "page_size": 100
 > >   }')"
 > > ```
@@ -837,7 +843,7 @@
 
 #### 方法名称> [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.read_thread()` | `client.threads.list_traces()` |
 >
@@ -849,11 +855,11 @@
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.readThread()` | `client.threads.listTraces()` |
 >
-> 完整参数和字段列表请参见[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Threads/listTraces)。
+> 有关完整参数和字段列表，请参阅[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Threads/listTraces)。
 
 > [选项卡] Java
 >
@@ -861,7 +867,7 @@
 >>
 >> Java 从来没有专用的每线程方法。最接近的传统等效项是通过 `thread_id` 元数据约定过滤的通用运行查询。
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.runs().query()`​​（由`thread_id`过滤）| `client.threads().listTraces()` |
 >
@@ -873,7 +879,7 @@
 >>
 >> Go 从来没有专用的每线程方法。最接近的传统等效项是按 `thread_id` 元数据约定过滤的通用运行查询。
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.Runs.Query()`（由`thread_id`过滤）| `client.Threads.ListTraces()` |
 >
@@ -881,11 +887,11 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `POST /api/v1/runs/query` (`filter=eq(thread_id, ...)`) | `GET /api/v2/threads/{thread_id}/traces` |
 >
-> 有关完整参数和字段列表，请参阅[API doc](/langsmith/smith-api/threads/query-thread-traces)。#### 查询参数
+> 完整参数和字段列表请参见[API doc](/langsmith/smith-api/threads/query-thread-traces)。#### 查询参数
 
 > [选项卡] Python
 >
@@ -903,7 +909,7 @@
 >
 > `readThread` 的 `isRoot` 没有新的等效项。 `listTraces` 始终仅返回与其名称匹配的跟踪（根运行）。 `readThread` 的 `order` (asc/desc) 也没有新的等效项：结果始终按 `start_time` 升序（固定的服务器端顺序）排序。
 >
-> |之前 (`readThread`) |之后(`listTraces`)|笔记|
+> |之前 (`readThread`) |之后(`listTraces`) |笔记|
 > | - | - | - |
 > | `threadId` | `threadId`（路径参数）|不变 |
 > | `projectId` 异或 `projectName` | `project_id` |新方法只需要 UUID |
@@ -936,7 +942,7 @@
 > | `name` | `name` |除非包含在 `selects` 中，否则将被省略 |
 > | `start_time` | `start_time` |除非包含在 `selects` 中，否则将被省略 |
 > | `end_time` | `end_time` |除非包含在 `selects` 中，否则省略 |> | `run_type` | `op` |更名；编码为数字而不是字符串 |
-> | `inputs` | `inputs_preview`，或 `inputs` 用于未截断的有效负载 |默认情况下预览被截断；选择`INPUTS`作为完整有效负载 |
+> | `inputs` | `inputs_preview`，或 `inputs` 用于未截断的有效负载 |默认情况下预览被截断；选择`INPUTS`作为完整有效负载|
 > | `outputs` | `outputs_preview`，或 `outputs` 对于未截断的有效负载 |默认情况下预览被截断；选择`OUTPUTS`作为完整有效负载 |
 > | `error` | `error_preview`，或 `error` 获取完整消息 |默认情况下摘要被截断；选择 `ERROR` 查看完整错误消息 |
 > | `latency`（属性）| `latency` |原生字段而不是计算的 `timedelta` 属性 |
@@ -1030,9 +1036,9 @@
 > | `total_tokens`、`prompt_tokens`、`completion_tokens` | `total_tokens`、`prompt_tokens`、`completion_tokens` |不变 |
 > | `total_cost`、`prompt_cost`、`completion_cost` | `total_cost`、`prompt_cost`、`completion_cost` |不变 |> | `prompt_token_details`、`completion_token_details` | `prompt_token_details`、`completion_token_details` |不变 |
 > | `prompt_cost_details`、`completion_cost_details` | `prompt_cost_details`、`completion_cost_details` |不变 |
-> | `first_token_time` | `first_token_time` | Omitted unless included in `selects` |
+> | `first_token_time` | `first_token_time` |除非包含在 `selects` 中，否则将被省略 |
 > | *（不可用）* | `thread_id` |新：此跟踪所属的线程 UUID |
-> | `child_runs`、`child_run_ids` | *（不可用）* |没有嵌入的子进程运行； use `traces.list_runs` for descendant runs |
+> | `child_runs`、`child_run_ids` | *（不可用）* |没有嵌入的子进程运行；使用 `traces.list_runs` 进行后代运行 |
 
 ### 示例
 

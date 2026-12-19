@@ -80,7 +80,7 @@ The UI and API exports cover all workspaces and organizations, with usage for:
 
 ### Export from the UI (recommended)
 
-1. Navigate to **Settings** > **Usage and billing** > **Usage export**.
+1. Navigate to **Settings** > **Organization** > **Usage Export**.
 2. Click **Export usage data**.
 3. A ZIP file containing all usage data will download.
 

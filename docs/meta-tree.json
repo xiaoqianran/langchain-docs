@@ -1359,6 +1359,12 @@
           "rel": "langsmith/engine.md"
         }
       ],
+      "engine-byoc": [
+        {
+          "title": "LangSmith Engine on BYOC",
+          "rel": "langsmith/engine-byoc.md"
+        }
+      ],
       "engine-fix-validation": [
         {
           "title": "Validate fixes automatically",
@@ -1403,7 +1409,7 @@
       ],
       "engine-self-hosted": [
         {
-          "title": "LangSmith Engine on Self-hosted and BYOC",
+          "title": "LangSmith Engine on Self-hosted",
           "rel": "langsmith/engine-self-hosted.md"
         }
       ],
@@ -1679,7 +1685,7 @@
       ],
       "hybrid-legacy": [
         {
-          "title": "Setup guide (legacy)",
+          "title": "Hybrid (legacy)",
           "rel": "langsmith/hybrid-legacy.md"
         }
       ],
@@ -2197,6 +2203,12 @@
         {
           "title": "Redact sensitive data with the OpenTelemetry Gateway architecture",
           "rel": "langsmith/otel-gateway-trace-redaction.md"
+        }
+      ],
+      "outbound-identities": [
+        {
+          "title": "Outbound identities",
+          "rel": "langsmith/outbound-identities.md"
         }
       ],
       "platform-setup": [
@@ -3721,6 +3733,12 @@
         {
           "title": "Use raven-1 on OpenRouter",
           "rel": "langsmith/trajectory-model-openrouter.md"
+        }
+      ],
+      "trajectory-model-vercel": [
+        {
+          "title": "Use raven-1 on Vercel AI Gateway",
+          "rel": "langsmith/trajectory-model-vercel.md"
         }
       ],
       "trajectory-view-integrations": [

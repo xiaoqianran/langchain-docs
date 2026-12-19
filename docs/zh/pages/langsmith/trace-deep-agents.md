@@ -161,7 +161,7 @@ print(result)
 
 ### 按子代理过滤
 
-在子代理生成的每次运行中，Deep Agents 自动将子代理的 `name` 写入到 `lc_agent_name` 元数据键。使用它可以将所有运行与LangSmith中的特定子代理隔离，这对于调试、监视或比较子代理行为非常有用。
+在子代理生成的每次运行中，Deep Agents 自动将子代理的 `name` 写入到 `lc_agent_name` 元数据键。使用它可以将所有运行与 LangSmith 中的特定子代理隔离，这对于调试、监视或比较子代理行为非常有用。
 
 **在LangSmith UI 中过滤：**1. 在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-trace-deep-agents)中，选择您的代理，转到**跟踪**，然后选择环境。
 2. 将视图切换到 **Runs** 以查看各个跨度。
@@ -196,7 +196,7 @@ async def main():
     async for run in client.runs.query(
         project_ids=[project.session_id],
         min_start_time=datetime.now(timezone.utc) - timedelta(days=7),
-        filter='and(eq(metadata_key, "lc_agent_name"), eq(metadata_value, "research-agent"))',
+        filter='metadata.lc_agent_name:research-agent',
         selects=["NAME", "START_TIME", "STATUS"],
     ):
         print(run.name, run.start_time, run.status)

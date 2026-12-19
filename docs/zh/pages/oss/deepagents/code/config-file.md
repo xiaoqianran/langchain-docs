@@ -12,13 +12,13 @@
 * **[Warnings](#warnings)**：[session cost](#session-cost-warning)阈值、[cache-expiry prompts](#cold-prompt-cache-warning)和[trusted gateway endpoints](#trust-a-gateway-endpoint-for-cache-policies)。
 * **[Display](#display)**：[provider-visible reasoning](#show-provider-visible-reasoning)、[diff line numbers](#diff-line-numbers) 和 [terminal tab titles](#customize-terminal-tab-titles)。
 * **[Threads](#threads)**：[automatic naming](#name-threads-automatically) 和 [resume limits](#limit-thread-resume-age) 用于陈旧的对话。
-* **[Tracing](#tracing)**：[client-side secret redaction](#redact-langsmith-trace-secrets) 和 [Git attribution](#disable-git-trace-attribution) 用于 LangSmith 迹线。
-* **[Provider setup](#provider-setup)**：[⟦T51⟧ table](#provider-configuration)、[constructor params](#model-constructor-params)、[retries](#retries)、[profile overrides](#profile-overrides-advanced) 和 [adding models to the ⟦T52⟧ switcher](#adding-models-to-the-interactive-switcher)。
-* **[Auto mode](#auto-mode)**：[startup approval mode](#startup-approval-mode)​​ 和 [auto classifier timeout](#auto-classifier-timeout)。
-* **[Custom endpoints and providers](#custom-endpoints-and-providers)**：[custom base URLs](#custom-base-url)、[OpenAI- or Anthropic-compatible APIs](#compatible-apis) 和 [arbitrary providers](#arbitrary-providers)。
+* **[Tracing](#tracing)​​*：[client-side secret redaction](#redact-langsmith-trace-secrets) 和 [Git attribution](#disable-git-trace-attribution) 用于 LangSmith 迹线。
+* **[Provider setup](#provider-setup)**：[⟦T52⟧ table](#provider-configuration)、[constructor params](#model-constructor-params)、[retries](#retries)、[profile overrides](#profile-overrides-advanced) 和 [adding models to the ⟦T53⟧ switcher](#adding-models-to-the-interactive-switcher)。
+* **[Auto mode](#auto-mode)**：[startup approval mode](#startup-approval-mode) 和 [auto classifier timeout](#auto-classifier-timeout)。
+* **[Custom endpoints and providers](#custom-endpoints-and-providers)**：[custom base URLs](#custom-base-url)、[OpenAI- or Anthropic-compatible APIs](#compatible-apis)、[OpenAI prompt cache key opt-out](#disable-the-openai-prompt-cache-key) 和 [arbitrary providers](#arbitrary-providers)。
 * **[Endpoints and gateways](#endpoints-keys-and-gateways)**：如何[API keys and base URLs resolve together](#endpoints-keys-and-gateways)，包括通过托管网关。
-* **[Interpreter](#js-interpreter) 和 [extensions](#python-extensions)**：[⟦T53⟧](#js-interpreter) 用于 QuickJS REPL，以及 [Python extension discovery](#python-extensions)。
-* **[MCP](#set-mcp-tool-call-timeouts)**：`config.toml`中的[tool-call timeouts](#set-mcp-tool-call-timeouts)。
+* **[Interpreter](#js-interpreter) 和 [extensions](#python-extensions)**：[⟦T54⟧](#js-interpreter) 用于 QuickJS REPL，以及 [Python extension discovery](#python-extensions)。
+* **[MCP](#mcp)**：`config.toml`中的[tool-call timeouts](#set-mcp-tool-call-timeouts)和[startup timeouts](#set-mcp-startup-timeouts)。
 * **[Runtime](#agent-runtime-limits)**：[agent graph step budget](#agent-runtime-limits)。
 
 ## 默认值
@@ -70,7 +70,7 @@ recent = "frontend-dev"  # last /agents switch (written automatically)
 allowed = ["anthropic:claude-fable-5", "openai:*"]
 ```
 
-条目是精确的 `provider:model` 规格或 `provider:*` 通配符，允许提供商的整个阵容。设置列表后，被阻止的模型将从 `/model` 切换器中隐藏，如果在其他地方选择则被拒绝。
+条目是精确的 `provider:model` 规格或 `provider:*` 通配符，允许提供商的整个阵容。设置列表后，被阻止的模型将从`/model`切换器中隐藏，如果在其他地方选择则被拒绝。
 
 当密钥未设置时，所有模型均被允许。显式的空列表不允许任何内容：
 
@@ -94,7 +94,7 @@ allowed = []   # no model may be used
 
 ### 会话成本警告
 
-当每个线程的累计估计成本超过 50 美元时，Deep Agents 代码会发出警告，并建议使用`/offload` 或 `/clear`。您可以以美元为单位配置阈值，或将其设置为`0`或负值以禁用警告：
+当每个线程的累计估计成本超过 50 美元时，Deep Agents 代码会发出警告，并建议使用 `/offload` 或 `/clear`。您可以以美元为单位配置阈值，或将其设置为`0`或负值以禁用警告：
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [warnings]
@@ -105,14 +105,14 @@ session_cost_threshold_usd = 25
 
 #### 定时器到期后继续
 
-默认情况下，当页脚的缓存保留计时器达到零并且Deep Agents代码空闲时，会打开提示。当代理正在工作或另一个模式打开时，它会等待。经过的计时器表明可能存在缓存未命中，但不能保证。
+默认情况下，当页脚的缓存保留计时器达到零并且 Deep Agents 代码空闲时，会打开提示。当代理正在工作或另一个模式打开时，它会等待。经过的计时器表明可能存在缓存未命中，但不能保证。
 
 当提示打开时，选择如何继续：* **按 `Enter` 启动摘要线程**： Deep Agents 代码使用您的 [summarization model](#set-a-summarization-model) 总结对话并打开一个新线程。新线程包括摘要、原始线程 ID 以及用于恢复摘要中省略的详细信息的转录路径。原始线程保留其完整消息并通过 `/threads` 保持可用。
 * **按 `Esc` 留在当前线程**：Deep Agents 代码会保留您的草稿而不发送它。您的下一次显式发送将继续进行，而不会出现同一缓存窗口的另一个到期警告。
 
 这两种选择都不会发送您的草稿。当您准备好继续时提交。 Summarization 进行付费模型调用，并不保证节省费用。如果汇总失败，Deep Agents 代码会让您留在原始线程中。
 
-脚本路径是指代理的文件系统。存档遵循 [conversation history retention](/oss/deepagents/code/configuration#conversation-history-retention)，临时存储可能无法在重新启动后继续存在。如果原始对话的存档不可用，请使用 `/threads` 恢复原始对话。
+脚本路径是指代理的文件系统。档案遵循[conversation history retention](/oss/deepagents/code/configuration#conversation-history-retention)，临时存储可能无法在重新启动后继续存在。如果原始对话的存档不可用，请使用 `/threads` 恢复原始对话。
 
 与到期提示的新线程操作不同，`/offload`（别名`/compact`）释放当前线程内的上下文。
 
@@ -131,7 +131,7 @@ cache_prompt = "expiry"
 
 #### 设置发送时间成本阈值
 
-无论估计成本如何，都会出现到期提示。如果无法进行估算，则会出现提示，而不是假设下一回合是免费的。
+无论估计成本如何，都会出现到期提示。如果无法估计，则会出现提示，而不是假设下一回合是免费的。
 
 模型、端点或缓存设置更改仍然可以触发单独的发送时间成本确认。确认过期并不会抑制这些警告。确认还涵盖未知的缓存年龄，例如没有记录请求时间的较旧线程。设置这些发送时间确认的最低估计额外费用（以美元为单位）。默认为`0.50`； `0` 或负值会禁用它们，但不会禁用到期提示。使用 `cache_prompt = "off"` 禁用两者：
 
@@ -204,7 +204,7 @@ tab_title = "{app_name} - {thread_name} | {cwd} [{branch}]"
 * **`{cwd}`**：活动工作目录。
 * **`{branch}`**：活动的 Git 分支。
 
-标题会随着对话名称、目录或分支的更改而更新。设置 `tab_title = "{app_name}"` 仅保留命令名称。编辑模板后重新启动Deep Agents代码。有关如何分配名称的信息，请参阅[Name a thread](/oss/deepagents/code/cli-reference#name-a-thread)和[Name threads automatically](#name-threads-automatically)。
+标题随着对话名称、目录或分支的更改而更新。设置 `tab_title = "{app_name}"` 仅保留命令名称。编辑模板后重新启动Deep Agents代码。有关如何分配名称的信息，请参阅[Name a thread](/oss/deepagents/code/cli-reference#name-a-thread)和[Name threads automatically](#name-threads-automatically)。
 
 ## 线程
 
@@ -219,7 +219,7 @@ rename_model = "anthropic:claude-haiku-5-5"  # optional; empty inherits the conv
 ```
 
 * **`auto_rename`**：当`true`（默认）时，在第一个完成的响应后生成名称。设置 `false` 让新线程保持未命名状态，直到运行 `/rename`。
-* **`rename_model`**：用于自动命名和不带参数的`/rename`的模型。当为空或省略时，Deep Agents代码使用选定的对话模型。
+* **`rename_model`**：用于自动命名和不带参数的`/rename`的模型。当为空或省略时，Deep Agents代码将使用所选的对话模型。
 
 使用 `/rename <name>` 手动设置名称，或单独使用 `/rename` 生成可编辑的建议。参见[Name a thread](/oss/deepagents/code/cli-reference#name-a-thread)。
 
@@ -247,7 +247,7 @@ resume_after = "2025-06-01T00:00:00Z"
 
 ## 追踪
 
-### 编辑 LangSmith 跟踪秘密
+### 编辑LangSmith跟踪秘密
 
 启用 LangSmith 跟踪后，Deep Agents 代码会在上传之前编辑从代理跟踪输入和输出中检测到的机密。默认情况下启用此功能。
 
@@ -266,7 +266,7 @@ resume_after = "2025-06-01T00:00:00Z"
 > export DEEPAGENTS_CODE_LANGSMITH_REDACT=false
 > ```
 
-环境变量优先于配置文件。启用编辑后，如果无法配置编辑，则Deep Agents 代码将禁用对该运行的跟踪。秘密编辑不会编辑一般个人身份信息 (PII)、跟踪元数据或 shell 进程发出的跟踪。有关更广泛的选项，请参阅[Redact secrets from traces](/langsmith/redact-secrets)。
+环境变量优先于配置文件。启用密文后，如果无法配置密文，则Deep Agents 代码将禁用对该运行的跟踪。秘密编辑不会编辑一般个人身份信息 (PII)、跟踪元数据或 shell 进程发出的跟踪。有关更广泛的选项，请参阅[Redact secrets from traces](/langsmith/redact-secrets)。
 
 ### 禁用 Git 跟踪归因启用 [LangSmith tracing](/oss/deepagents/code/quickstart#trace-with-langsmith) 后，Deep Agents 代码会围绕可以更改结帐的工具运行只读 Git 检查。这些检查标记了代理更改的存储库和分支的跟踪。默认情况下启用 Git 归因。
 
@@ -285,7 +285,7 @@ resume_after = "2025-06-01T00:00:00Z"
 > export DEEPAGENTS_CODE_GIT_ATTRIBUTION=false
 > ```
 
-环境变量覆盖用户配置文件。禁用 Git 归因不会禁用 LangSmith 跟踪或阻止代理运行 Git 命令。
+环境变量会覆盖用户配置文件。禁用 Git 归因不会禁用 LangSmith 跟踪或阻止代理运行 Git 命令。
 
 ## 提供商设置
 
@@ -315,7 +315,7 @@ temperature = 0.7
 
 **型号** `string[]`
 
-要在定义为 `<name>` 的提供程序的交互式 `/model` 切换器中显示的模型名称列表。对于已经附带模型配置文件的提供程序，除了捆绑的名称之外，您在此处添加的任何名称也会显示（对于尚未添加到包中的新发布的模型很有用）。对于[arbitrary providers](#arbitrary-providers)，此列表是切换器中模型的唯一来源。此处列出的型号**绕过**任何基于配置文件的[filtering criteria](/oss/deepagents/code/providers#which-models-appear-in-the-switcher)，始终出现在切换器中。这使得它成为显示被排除的模型的推荐方法，因为它们的配置文件缺乏 `tool_calling` 支持或尚不存在。
+要在定义为 `<name>` 的提供程序的交互式 `/model` 切换器中显示的模型名称列表。对于已经附带模型配置文件的提供程序，除了捆绑的名称之外，您在此处添加的任何名称也会显示（对于尚未添加到包中的新发布的模型很有用）。对于[arbitrary providers](#arbitrary-providers)，此列表是切换器中唯一的型号来源。此处列出的型号**绕过**任何应用的基于配置文件的[filtering criteria](/oss/deepagents/code/providers#which-models-appear-in-the-switcher)，始终出现在切换器中。这使得它成为显示被排除的模型的推荐方法，因为它们的配置文件缺乏 `tool_calling` 支持或尚不存在。
 
 该键是可选的。您始终可以将任何型号名称直接传递给`/model`或`--model`，无论它是否出现在切换器中；提供者在请求时验证名称。
 
@@ -339,7 +339,7 @@ temperature = 0.7
 
 **base_url_env** `string`
 
-保存此提供程序的基本 URL 的环境变量的名称，与 `api_key_env` 平行。当端点来自环境而不是固定值时（例如，因机器或 CI 作业而异的网关 URL），请使用此值而不是 `base_url`，因此它可以在不编辑 `config.toml` 的情况下进行更改，并且可以参与端点解析和密钥/端点配对（请参阅[Endpoints, keys, and gateways](#endpoints-keys-and-gateways)）。它还将这些范围扩展到[built-in set](/oss/deepagents/code/providers#provider-reference)之外的提供商；参见[Arbitrary providers](#arbitrary-providers)。
+保存此提供程序的基本 URL 的环境变量的名称，与 `api_key_env` 平行。当端点来自环境而不是固定值时（例如，因机器或 CI 作业而异的网关 URL），请使用此值而不是 `base_url`，因此它可以在不编辑 `config.toml` 的情况下进行更改，并且可以参与端点解析和密钥/端点配对（请参阅 [Endpoints, keys, and gateways](#endpoints-keys-and-gateways)）。它还将这些范围扩展到[built-in set](/oss/deepagents/code/providers#provider-reference)之外的提供商；参见[Arbitrary providers](#arbitrary-providers)。
 
 如果两者都设置了，则静态 `base_url` 获胜：
 
@@ -351,7 +351,7 @@ base_url_env = "EXAMPLE_BASE_URL"        # ignored while base_url is set
 
 **参数** `object`额外的关键字参数转发到模型构造函数。平键（例如，`temperature = 0`）适用于该提供商的每个型号。模型键控子表（例如，`[params."gpt-6.1-sol"]`）仅覆盖该模型的各个值；合并很浅（模型在冲突中获胜）。
 
-请勿将凭据（例如，`api_key`）放入`params`。使用 [⟦T182⟧](#provider-configuration) 来指向环境变量。
+请勿将凭据（例如，`api_key`）放入`params`。使用 [⟦T183⟧](#provider-configuration) 来指向环境变量。
 
 **简介** `object`
 
@@ -365,7 +365,7 @@ base_url_env = "EXAMPLE_BASE_URL"        # ignored while base_url is set
 
 ### 模型构造函数参数
 
-[⟦T196⟧ field](#provider-configuration) 将额外的参数转发给模型构造函数。要为一个模型提供不同的值，请添加一个模型键控子表，这样您就不必复制整个提供程序配置：
+[⟦T197⟧ field](#provider-configuration) 将额外的参数转发给模型构造函数。要为一个模型提供不同的值，请添加一个模型键控子表，这样您就不必复制整个提供程序配置：
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [models.providers.ollama]
@@ -382,7 +382,7 @@ num_ctx = 4000
 
 使用此配置：
 
-* `ollama:qwen3:4b` 获得 `{temperature: 0.5, num_ctx: 4000}` — 模型覆盖胜利。
+* `ollama:qwen3:4b` 获得 `{temperature: 0.5, num_ctx: 4000}` — 模型覆盖 win。
 * `ollama:llama3` 获取 `{temperature: 0, num_ctx: 8192}` — 不覆盖，仅提供者级别的参数。
 
 合并是浅层的：模型子表中存在的任何键都会替换提供者级别参数中的相同键，而仅保留提供者级别的键。
@@ -426,7 +426,7 @@ max_retries = 4
 3.`[retries].max_retries`
 4. Deep Agents 代码默认（`5`）
 
-### 配置文件覆盖（高级）覆盖模型运行时配置文件中的字段以更改Deep Agents代码解释模型功能的方式。有关可覆盖字段的完整列表，请参阅[⟦T220⟧](https://reference.langchain.com/python/langchain-core/language_models/model_profile/ModelProfile)。最常见的用例是降低 `max_input_tokens` 以提前触发自动汇总 - 对于测试或限制上下文使用很有用：
+### 配置文件覆盖（高级）覆盖模型运行时配置文件中的字段以更改 Deep Agents 代码解释模型功能的方式。有关可覆盖字段的完整列表，请参阅[⟦T221⟧](https://reference.langchain.com/python/langchain-core/language_models/model_profile/ModelProfile)。最常见的用例是降低 `max_input_tokens` 以提前触发自动汇总 - 对于测试或限制上下文使用很有用：
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Apply to all models from this provider
@@ -461,9 +461,9 @@ max_input_tokens = 8192
 > dcode -n "Summarize this repo" --profile-override '{"max_input_tokens": 4096}'
 > ```
 >
-> 这些合并在配置文件配置文件覆盖之上（CLI 获胜）。优先级链为：型号默认\< config.toml profile \< CLI ⟦T224⟧.
+> 这些合并在配置文件配置文件覆盖之上（CLI 获胜）。优先级链为：型号默认\< config.toml profile \< CLI ⟦T225⟧.
 >
-> `--profile-override` 值在会话中持续存在 `/model` 热插拔 — 切换模型会将覆盖重新应用到新模型。
+> `--profile-override` 值在会话中持续存在 `/model` 热交换 — 切换模型会将覆盖重新应用到新模型。
 
 ### 将模型添加到交互式切换器一些提供商（例如`langchain-ollama`）不捆绑模型配置文件数据（请参阅[Provider reference](/oss/deepagents/code/providers#provider-reference)了解完整列表）。在这种情况下，交互式 `/model` 切换器将不会列出该提供商的型号。您可以通过在提供程序的配置文件中定义 `models` 列表来填补空白：
 
@@ -472,7 +472,7 @@ max_input_tokens = 8192
 models = ["gemma4", "qwen3.6", "granite4.1:3b"]
 ```
 
-`/model` 切换器现在将包括 Ollama 部分，其中列出了这些型号。
+`/model` 切换器现在将包括列出这些型号的 Ollama 部分。
 
 这完全是可选的。您始终可以通过直接指定其全名来切换到任何模型：
 
@@ -497,7 +497,7 @@ mode = "auto"   # "manual" (default), "auto", or "yolo"
 
 接受的值为`manual`（故障关闭默认值）、`auto`（分类器支持；需要`DEEPAGENTS_CODE_EXPERIMENTAL=1`）和`yolo`（无限制；需要一次性确认）。显式 `--yolo` 或 `-y`/`--auto-approve` 标志会覆盖会话的此值。
 
-### 自动分类器超时当 [Auto mode](/oss/deepagents/code/approval-modes) 处于活动状态时，分类器有时间预算来审查每批门控操作。未在期限内审核的批次将被拒绝为`classifier_unavailable`；重复错过会退回到手动审批 UI。默认值为 20 秒。
+### 自动分类器超时当 [Auto mode](/oss/deepagents/code/approval-modes) 处于活动状态时，分类器有时间预算来审查每批门控操作。未在期限内审核的批次按`classifier_unavailable`拒绝；重复错过会退回到手动审批 UI。默认值为 20 秒。
 
 如果评论超时，首先要尝试的是[selecting a faster classifier model](#default-and-recent-model)（请参阅`[models].auto_classifier`）。如果您已经这样做了，但仍需要更多空间，您可以延长截止日期：
 
@@ -558,9 +558,24 @@ models = ["my-model"]
 >
 > 仅当网关实现响应 API 时才省略 `use_responses_api = false`。如果没有该标志，仅聊天完成端点将失败，因为 OpenAI 提供程序默认为响应。
 
+### 禁用OpenAI提示缓存键
+
+默认情况下，Deep Agents代码将`prompt_cache_key`添加到OpenAI提供者请求，包括对OpenAI兼容端点的请求。在 Deep Agents 代码 v0.2.12 或更高版本中，同一本地配置文件中的线程共享生成的密钥，以便它们可以重用缓存的提示前缀。
+
+> [!注意]
+>
+> 选择退出需要 Deep Agents 代码 v0.1.46 或更高版本。
+
+如果您的终端拒绝`prompt_cache_key`，请将`openai_prompt_cache_key = false`添加到`~/.deepagents/config.toml`的`[models]`表中：
+
+```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+[models]
+openai_prompt_cache_key = false
+```或者，在启动 Deep Agents 代码之前设置 `DEEPAGENTS_CODE_OPENAI_PROMPT_CACHE_KEY=false`。环境变量优先于用户配置文件。此设置阻止 Deep Agents 代码添加自己的密钥。它不会删除您提供的密钥或禁用提供程序端提示缓存。
+
 ### 任意提供商
 
-Deep Agents 代码可与任何调用 LLM 的工具（可用作 [LangChain ⟦T255⟧](https://reference.langchain.com/python/langchain-core/language_models)）配合使用。 [built-in providers](/oss/deepagents/code/providers#provider-reference) 开箱即用；不太常见或内部模型需要更多的设置。将`class_path`指向其`BaseChatModel`子类，Deep Agents代码直接导入并实例化该类。
+Deep Agents 代码可与任何调用 LLM 的工具配合使用，可用作 [LangChain ⟦T262⟧](https://reference.langchain.com/python/langchain-core/language_models)。 [built-in providers](/oss/deepagents/code/providers#provider-reference) 开箱即用；不太常见或内部模型需要更多的设置。将`class_path`指向其`BaseChatModel`子类，Deep Agents代码直接导入并实例化该类。
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [models.providers.my_custom]
@@ -573,7 +588,9 @@ base_url = "https://my-endpoint.example.com"
 [models.providers.my_custom.params]
 temperature = 0
 max_tokens = 4096
-````api_key_env` 和 `base_url` 是可选的。 `display_name`和`api_key_url`自定义`/auth`显示的提供商名称和密钥获取链接；省略它们以回退到提供程序配置密钥和提供程序设置文档。要从环境变量读取端点而不是硬编码`base_url`，请使用[⟦T264⟧](#provider-configuration)；然后，它以与内置提供程序相同的方式解析并与密钥配对（请参阅[Endpoints, keys, and gateways](#endpoints-keys-and-gateways)）。
+```
+
+`api_key_env` 和 `base_url` 是可选的。 `display_name`和`api_key_url`自定义`/auth`显示的提供商名称和密钥获取链接；省略它们以回退到提供程序配置密钥和提供程序设置文档。要从环境变量读取端点而不是硬编码`base_url`，请使用[⟦T271⟧](#provider-configuration)；然后，它以与内置提供程序相同的方式解析并与密钥配对（请参阅[Endpoints, keys, and gateways](#endpoints-keys-and-gateways)）。
 
 `class_path` 提供商应在内部处理自己的身份验证 - 当您的模型使用自定义身份验证（JWT 令牌、专有标头、mTLS 等）而不是标准 API 密钥时，这很有用：
 
@@ -587,7 +604,7 @@ bypass_auth = true
 temperature = 0
 ```
 
-使用此配置，切换到带有`/model xyz:abc-xyz-1`或`--model xyz:abc-xyz-1`的型号。> [!注意]
+使用此配置，切换到具有`/model xyz:abc-xyz-1`或`--model xyz:abc-xyz-1`的型号。> [!注意]
 >
 > Deep Agents 代码需要**工具调用**支持。如果您的自定义模型支持工具调用，但Deep Agents代码不知道它，请在提供程序配置文件中声明它：
 >
@@ -619,21 +636,21 @@ MyChatModel(model="my-model-v1", base_url="...", api_key="...", temperature=0, m
 
 ## 端点、密钥和网关
 
-API 密钥与其发送到的端点必须匹配：端点必须接受该密钥，否则请求可能会失败。 Deep Agents 代码一起解析密钥和端点，因此覆盖其中一个会更新另一个以匹配。例如，如果您用自己的密钥替换网关配置的密钥，Deep Agents 代码也会删除网关端点，因此您的密钥会直接发送到提供商，而不是发送到会拒绝它的网关。
+API 密钥与其发送到的端点必须匹配：端点必须接受该密钥，否则请求可能会失败。 Deep Agents 代码一起解析密钥和端点，因此覆盖其中一个会更新另一个以匹配。例如，如果您用自己的密钥替换网关配置的密钥，Deep Agents代码也会删除网关端点，因此您的密钥直接发送到提供商，而不是发送到会拒绝它的网关。
 
 ### `base_url` 如何解决
 
 Deep Agents 代码按以下顺序解析提供者的端点（第一个匹配获胜）：1. **`base_url` 位于 `config.toml`** 中，供提供商使用。
 2. **以 `DEEPAGENTS_CODE_` 为前缀的端点变量。**
 3. **环境中的普通端点变量**（例如，`OPENAI_BASE_URL`）。
-4. **使用`/auth`凭证保存的端点。**此步骤将保存的端点应用于没有端点变量的提供程序，例如您在未声明[⟦T292⟧](#provider-configuration)的情况下添加的提供程序。步骤 2-3 没有可供读取的变量，因此此处直接使用保存的端点。对于确实具有端点变量的提供程序，保存的端点已在步骤 2 或 3 中生效（它被写入该变量），因此此步骤不会更改任何内容。无论哪种方式，在 `/auth` 中输入的端点都适用。
-5. **当以上均未设置时，提供商 SDK 自己的默认端点**。
+4. **使用`/auth`凭证保存的端点。**此步骤将保存的端点应用于没有端点变量的提供程序，例如您在未声明[⟦T299⟧](#provider-configuration)的情况下添加的提供程序。步骤 2-3 没有可供读取的变量，因此此处直接使用保存的端点。对于确实具有端点变量的提供程序，保存的端点已在步骤 2 或 3 中生效（它被写入该变量），因此此步骤不会更改任何内容。无论哪种方式，在 `/auth` 中输入的端点都适用。
+5. **当以上均未设置时，提供者 SDK 自己的默认端点**。
 
 > [!注意]
 >
 > 解析的端点作为 `base_url` 构造函数参数传递给模型。
 
-与 API 密钥一样，[⟦T295⟧ prefix](/oss/deepagents/code/configuration#deepagents_code_-prefix) 将端点范围限定为 Deep Agents 代码，而不影响其他工具。对于任何其他提供者，使用 [⟦T296⟧](#provider-configuration) 声明名称，端点以相同的方式解析和配对：
+与 API 密钥一样，[⟦T302⟧ prefix](/oss/deepagents/code/configuration#deepagents_code_-prefix) 将端点范围限定为 Deep Agents 代码，而不影响其他工具。对于任何其他提供者，使用 [⟦T303⟧](#provider-configuration) 声明名称，端点以相同的方式解析和配对：
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [models.providers.myprovider]
@@ -642,7 +659,7 @@ base_url_env = "MYPROVIDER_BASE_URL"
 models = ["my-model"]
 ```
 
-字面量 `base_url` 胜过 `base_url_env`，因此仅设置您需要的：
+文字 `base_url` 胜过 `base_url_env`，因此仅设置您需要的：
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [models.providers.myprovider]
@@ -650,7 +667,7 @@ base_url = "https://fixed.example/v1"   # used
 base_url_env = "MYPROVIDER_BASE_URL"    # ignored while base_url is set
 ```
 
-### 覆盖将两者保持在一起当您使用 `/auth` 存储密钥时，您输入的端点（或提供商的默认端点，如果留空）将与密钥一起应用。使用空白基本 URL 存储密钥还会清除您的环境中已设置的任何端点（例如，您的 shell 导出的网关 `OPENAI_BASE_URL`），因此您的密钥将转到提供程序的默认端点，而不是该网关。
+### 覆盖将两者保持在一起当您使用 `/auth` 存储密钥时，您输入的端点（或提供商的默认端点，如果留空）将与密钥一起应用。使用空白基本 URL 存储密钥还会清除环境中已设置的任何端点（例如，您的 shell 导出的网关 `OPENAI_BASE_URL`），因此您的密钥将转到提供程序的默认端点，而不是该网关。
 
 ```bash title="Scope both the key and the endpoint to Deep Agents Code" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 DEEPAGENTS_CODE_OPENAI_API_KEY=sk-cli-only
@@ -680,7 +697,7 @@ ptc_acknowledge_unsafe = false  # default
 
 将 QuickJS REPL 中间件 (`js_eval`) 连接到主代理（仅限本地会话）。设置为`false`以完全禁用解释器；重新启用与 `--interpreter` 的会话。
 
-**超时秒数** `number`（默认值：5.0）
+**超时_秒** `number`（默认值：5.0）
 
 QuickJS REPL 的每次调用挂钟超时。
 
@@ -721,7 +738,7 @@ extra_paths = [
 ]
 ```
 
-**启用** `boolean`（默认值：true）为每个源启用 Python 扩展发现，包括 `-e` / `--extension` 路径、用户和项目目录、插件和入口点。设置 `DEEPAGENTS_CODE_EXTENSIONS` 来覆盖该值。两种设置都需要在启动 Deep Agents 代码之前使用 `DEEPAGENTS_CODE_EXPERIMENTAL=1`。
+**启用** `boolean`（默认值：true）为每个源启用 Python 扩展发现，包括 `-e` / `--extension` 路径、用户和项目目录、插件和入口点。设置 `DEEPAGENTS_CODE_EXTENSIONS` 以覆盖该值。这两种设置都需要在启动 Deep Agents 代码之前使用 `DEEPAGENTS_CODE_EXPERIMENTAL=1`。
 
 **信任** `string`（默认：“询问”）
 
@@ -731,9 +748,15 @@ extra_paths = [
 
 添加用户授权的Python扩展文件或目录。相对路径从Deep Agents代码配置文件目录解析； `~` 扩展到您的主目录。
 
-## 设置 MCP 工具调用超时
+## MCP
+
+### 设置 MCP 工具调用超时
 
 在`config.toml`中配置`[mcp].tool_timeout`和`DEEPAGENTS_CODE_MCP_TOOL_TIMEOUT`。有关默认值、范围和重试指南，请参阅[Set tool-call timeouts](/oss/deepagents/code/mcp-tools#set-tool-call-timeouts)。
+
+### 设置 MCP 启动超时
+
+在`config.toml`中配置`[mcp].startup_timeout`和`DEEPAGENTS_CODE_MCP_STARTUP_TIMEOUT`。有关默认值、范围、启动限制和每台服务器的覆盖，请参阅 [Set startup timeouts](/oss/deepagents/code/mcp-tools#set-startup-timeouts)。
 
 ## 代理运行时间限制
 

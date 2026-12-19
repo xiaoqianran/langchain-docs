@@ -6,9 +6,9 @@
 
 LangSmith 引擎如何处理您的数据、GitHub、GitLab 和模型子处理器控件来管理其访问及其合规性状态。
 
-[LangSmith Engine](/langsmith/engine) 审查 LangSmith 中已有的跟踪数据，显示问题并确定问题的优先级，并打开拉取请求并提供修复建议、建议的即时更改和评估。
+[LangSmith Engine](/langsmith/engine) 审查 LangSmith 中已有的跟踪数据，显示问题并确定问题的优先级，并打开拉取请求，其中包含建议的修复、建议的即时更改和评估。
 
-引擎是选择加入、建议性的，并且从不训练您的数据，并且它在 LangSmith 的 SOC 2 Type II 和 ISO 27001 控制下运行。本页面介绍 Engine 如何处理您的数据、管理其 GitHub、GitLab 和模型访问的控件，以及 LangSmith 云中 Engine 的合规状况。有关引擎如何在自托管部署中运行的信息，请参阅[Engine on self-hosted](/langsmith/engine-self-hosted)。
+引擎是选择加入、建议性的，并且从不训练您的数据，并且它在 LangSmith 的 SOC 2 Type II 和 ISO 27001 控制下运行。本页面介绍了 Engine 如何处理您的数据、管理其 GitHub、GitLab 和模型访问的控件，以及 LangSmith 云中 Engine 的合规性状况。有关引擎如何在自托管部署中运行的信息，请参阅[Engine on self-hosted](/langsmith/engine-self-hosted)。
 
 引擎作为 LangSmith 的一部分交付，并继承了 LangSmith 的安全性和合规性态势，并具有涵盖以下部分中描述的 AI 推理层的附加控制。默认情况下，引擎永远不会开启，只能由[Organization Admin](/langsmith/rbac#organization-admin)启用，适用于任何计划的组织。对于LangSmith的平台级控制，包括数据加密和区域处理，请参见[Regions FAQ](/langsmith/regions-faq)和[LangChain Trust Center](https://trust.langchain.com/)。
 
@@ -16,15 +16,15 @@ LangSmith 引擎如何处理您的数据、GitHub、GitLab 和模型子处理器
 
 | **数据来源** | **引擎读取什么** | **存储和持久性** | **启用** |
 | - | - | - | - |
-| LangSmith 工作区内容 |跟踪您存储在 LangSmith 中的数据和其他工作区内容，例如提示和评估器。 |在您的 LangSmith 租户内。 [Trace retention](/langsmith/usage-and-billing#retention-periods) 是基础或扩展，根据项目选择。 |问题检测、优先级排序和评估建议。 |
-| GitHub 存储库 |来自您连接的存储库的源代码和存储库上下文（请参阅[GitHub integration](#github-integration)）。 |在每次分析运行期间在隔离的、LangChain 管理的沙箱内进行处理，然后丢弃。 |使用建议的代码修复来编写拉取请求。 ||亚搏体育appGitLab项目|连接的 GitLab 帐户可以访问的项目的源代码和项目上下文（请参阅[GitLab integration](#gitlab-integration)）。 |在每次分析运行期间在隔离的、LangChain 管理的沙箱内进行处理，然后丢弃。访问令牌加密存储在LangSmith中。 |将请求创作与建议的代码修复合并。 |
+| LangSmith 工作区内容 |跟踪您存储在 LangSmith 中的数据和其他工作区内容，例如提示和评估器。 |在您的LangSmith租户内。 [Trace retention](/langsmith/usage-and-billing#retention-periods) 是基础或扩展，根据项目选择。 |问题检测、优先级排序和评估建议。 |
+| GitHub 存储库 |来自您连接的存储库的源代码和存储库上下文（请参阅[GitHub integration](#github-integration)）。 |在每次分析运行期间，在隔离的、LangChain 管理的沙箱内进行处理，然后丢弃。 |使用建议的代码修复来编写拉取请求。 ||亚搏体育appGitLab项目|连接的 GitLab 帐户可以访问的项目的源代码和项目上下文（请参阅[GitLab integration](#gitlab-integration)）。 |在每次分析运行期间，在隔离的、LangChain 管理的沙箱内进行处理，然后丢弃。访问令牌加密存储在LangSmith中。 |将请求创作与建议的代码修复合并。 |
 |模型提供者（推理）|仅包含每个分析任务所需的内容。 |配置为每个引擎模型提供商的零数据保留（请参阅[Model subprocessors](#model-subprocessors)）。 |引擎推理和生成。 |
 
 > [!注意]
 >
 > 引擎的读取范围可能会随着时间的推移而扩大。此页面已更新以反映重大变化。上次审核日期为 2026 年 9 月 16 日。
 
-发送到引擎的跟踪内容可以包括用户消息、工具输出和 PII，并且该内容会在每个分析任务的零数据保留下发送到模型子处理器。要在跟踪达到 LangSmith 之前删除敏感字段，请使用 [client-side masking](/langsmith/mask-inputs-outputs)。
+发送到引擎的跟踪内容可以包括用户消息、工具输出和 PII，并且该内容会在每个分析任务的零数据保留下发送到模型子处理器。要在迹线达到LangSmith之前删除敏感字段，请使用[client-side masking](/langsmith/mask-inputs-outputs)。
 
 发动机输出是建议性的。它显示并跟踪问题，提出拉取请求，并推荐用于离线评估的数据集示例。您的工程师和您的分支机构保护和审查政策决定运送什么。
 
@@ -54,7 +54,7 @@ Access 使用 GitHub 的标准应用程序模型：每个操作都通过一个�
 
 您可以随时撤销引擎对 GitLab 的访问权限，方法是在 **设置** > **集成** > **GitLab** 下断开与 GitLab 的连接，或者撤销令牌或删除 GitLab 中的帐户。
 
-## 模型子处理器在LangSmith Cloud中，Engine的模型子处理器（目前为OpenAI、Anthropic、Fireworks和Baseten）被配置为零数据保留，并且根据与LangChain的协议，禁止使用客户数据来训练或微调其模型。 [LangChain Trust Center](https://trust.langchain.com/)公布权威分处理商名单。
+## 模型子处理器在 LangSmith Cloud 中，Engine 的模型子处理器（目前为 OpenAI、Anthropic、Fireworks 和 Baseten）被配置为零数据保留，并且根据与 LangChain 的协议，禁止使用客户数据来训练或微调其模型。 [LangChain Trust Center](https://trust.langchain.com/)公布权威分处理商名单。
 
 在自托管部署中，每个组织选择 Engine 运行其模型的方式：
 
@@ -67,11 +67,11 @@ Access 使用 GitHub 的标准应用程序模型：每个操作都通过一个�
 
 ## 关键安全控制
 
-在LangSmith Cloud中，引擎在LangSmith的基线之上添加了以下控件：* **显式选择加入**：引擎默认情况下不会打开，只能由组织管理员启用。
-* **建议输出，人工掌舵**：引擎不会自动合并、自动部署或对您的系统采取破坏性操作。每个提议的更改都是一个拉取请求，遵循您的分支保护、审查和合并策略。建议的提示更改将写入LangSmith中的单独建议记录中，并且在授权用户明确应用它们之前不会修改任何提示。在这两条路径中，由人类决定运送什么。
+在LangSmith Cloud中，引擎在LangSmith的基线之上添加了以下控件：* **显式选择加入**：引擎默认情况下不会开启，只能由组织管理员启用。
+* **咨询输出，人工掌舵**：引擎不会自动合并、自动部署或对您的系统采取破坏性操作。每个提议的更改都是一个拉取请求，遵循您的分支保护、审查和合并策略。建议的提示更改将写入LangSmith中的单独建议记录中，并且在授权用户明确应用它们之前不会修改任何提示。在这两条路径中，由人类决定运送什么。
 * **每个引擎模型提供程序配置的零数据保留**：推理供应商不会在请求之外保留提示和完成。
 * **不使用客户数据来训练或微调任何模型**：每个提供商均受协议约束，不得使用客户内容进行培训。
-* **逻辑租户隔离**：引擎对数据的访问仅限于您的 LangSmith 租户。应用程序级控制可防止跨租户访问，这与 LangSmith Cloud 的租赁模型一致。每个分析运行都在其自己的隔离沙箱内执行。* **可审核性**：引擎将其工作显示为 GitHub 拉取请求或 GitLab 合并请求，并在 [Engine tab](/langsmith/engine-recommendations) 上的问题列表中提供支持上下文。代码更改流经您的分支保护、审查和自动构建控制，因此您的软件开发生命周期仍然是发布内容的记录系统。
+* **逻辑租户隔离**：引擎对数据的访问仅限于您的 LangSmith 租户。应用程序级控制可防止跨租户访问，这与 LangSmith Cloud 的租户模型一致。每个分析运行都在其自己的隔离沙箱内执行。* **可审核性**：引擎将其工作显示为 GitHub 拉取请求或 GitLab 合并请求，并在 [Engine tab](/langsmith/engine-recommendations) 上的问题列表中提供支持上下文。代码更改流经您的分支保护、审查和自动构建控制，因此您的软件开发生命周期仍然是发布内容的记录系统。
 * **客户端 PII 清理**：LangSmith 的 [client libraries](/langsmith/mask-inputs-outputs) 可以在将痕迹发送到 LangSmith 之前从痕迹中删除敏感内容。建议处理受监管数据的客户使用。
 * **由LangChain** 管理的模型选择：LangChain 选择用于这些子处理器中每个引擎任务的特定模型，并且可能会更改该集中的选择，而无需单独通知。添加任何新的子处理者都遵循标准的子处理者更改通知流程。
 * **撤销和删除**：您可以随时通过卸载App来撤销GitHub访问权限，通过断开GitLab连接来撤销GitLab访问权限，并通过[Engine settings](/langsmith/engine-setup#pause-engine-or-delete-its-recommendations)中的**删除所有问题**删除引擎的发现结果。跟踪数据遵循您的 LangSmith [retention and purging](/langsmith/data-purging-compliance) 设置。
@@ -88,7 +88,8 @@ Access 使用 GitHub 的标准应用程序模型：每个操作都通过一个�
 
 ## 另请参阅* [LangSmith Engine](/langsmith/engine)
 * [Set up Engine](/langsmith/engine-setup)
-* [Engine on self-hosted and BYOC](/langsmith/engine-self-hosted)
+* [Engine on self-hosted LangSmith](/langsmith/engine-self-hosted)
+* [Engine on BYOC](/langsmith/engine-byoc)
 * [Engine notifications](/langsmith/engine-notifications)
 * [Prevent logging of sensitive data in traces](/langsmith/mask-inputs-outputs)
 * [Data purging for compliance](/langsmith/data-purging-compliance)

@@ -8,7 +8,7 @@
 
 **raven-1** 是LangChain 的轨迹模型。给定代理[trajectory](/langsmith/observability-concepts#trajectories)和输入的问题，它会返回每个问题的答案，并引用轨迹中的证据。您可以使用 LangSmith API 密钥通过 [LangSmith LLM Gateway](/langsmith/llm-gateway) 调用 raven-1 并自行向其发送轨迹。 raven-1 接受 [LangSmith trajectory format](#langsmith-trajectory-format) 和其他四种格式：OpenAI 聊天完成、OpenAI 响应、Anthropic 消息和 ATIF。
 
-直接调用与 [trajectory model evaluator](/langsmith/online-evaluations-trajectory-model) 不同，[trajectory model evaluator](/langsmith/online-evaluations-trajectory-model) 是在 LangSmith UI 中或使用 LangSmith API 和 SDK 创建的。评估器从 LangSmith 读取每个线程的轨迹，并将其发送到 [LangSmith trajectory format](#langsmith-trajectory-format) 中的 raven-1，因此您无需向其发送轨迹或选择格式。使用直接调用对您自己发送的轨迹进行评分，包括未存储在LangSmith中的轨迹。要在没有 LangSmith 帐户的情况下调用 raven-1，请参阅 [Use raven-1 on OpenRouter](/langsmith/trajectory-model-openrouter)。
+直接调用与 [trajectory model evaluator](/langsmith/online-evaluations-trajectory-model) 不同，[trajectory model evaluator](/langsmith/online-evaluations-trajectory-model) 是您在 LangSmith UI 中或使用 LangSmith API 和 SDK 创建的。评估器从 LangSmith 读取每个线程的轨迹，并将其发送到 [LangSmith trajectory format](#langsmith-trajectory-format) 中的 raven-1，因此您无需向其发送轨迹或选择格式。使用直接调用对您自己发送的轨迹进行评分，包括未存储在LangSmith中的轨迹。要在没有 LangSmith 帐户的情况下调用 raven-1，请使用 [OpenRouter](/langsmith/trajectory-model-openrouter) 或 [Vercel AI Gateway](/langsmith/trajectory-model-vercel)。
 
 > [!注意]
 >
@@ -26,7 +26,7 @@
 
 向网关的 `/v1/systemone` 端点发送 HTTP 请求，以 `raven-1` 作为模型，请求的 `state` 字段中包含轨迹，`questions` 中包含您的问题。
 
-以下请求向 raven-1 询问有关 LangSmith 轨迹格式的轨迹的问题。将 `LANGSMITH_API_KEY` 设置为您的 LangSmith API 密钥，将 `LANGSMITH_WORKSPACE_ID` 设置为您的工作区 ID。 Python 示例使用 `requests` 包，TypeScript 示例使用内置 `fetch`：
+以下请求向 raven-1 询问有关 LangSmith 轨迹格式的轨迹的问题。将 `LANGSMITH_API_KEY` 设置为您的 LangSmith API 密钥，并将 `LANGSMITH_WORKSPACE_ID` 设置为您的工作区 ID。 Python 示例使用 `requests` 包，TypeScript 示例使用内置 `fetch`：
 
 ```bash cURL theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl https://gateway.smith.langchain.com/v1/systemone \
@@ -157,7 +157,7 @@ console.log(JSON.stringify(result.answers, null, 2));
 
 Noul 答案限制在 0.01 到 0.99 之间，概率、置信度和分数四舍五入到小数点后两位。
 
-每个答案还可以包括`evidence`，即轨迹引用的段落列表。每个段落都有以下字段：* **`text`**：引用的摘录。
+每个答案还可以包括`evidence`，即轨迹中引用的段落列表。每个段落都有以下字段：* **`text`**：引用的摘录。
 * **`score`**：该段落的证据分数。分数越高意味着证据越有力。
 * **`start`** 和 **`end`**：偏移到 raven-1 读取的文本中，而不是你的 `state` 中。要查找输入中的段落，请使用 `sources`。
 * **`sources`**：摘录来自您发送的`state`中的位置。
@@ -170,7 +170,7 @@ Noul 答案限制在 0.01 到 0.99 之间，概率、置信度和分数四舍五
 
 ## 支持的轨迹格式
 
-raven-1 从 `state` 的形状中检测格式，如 [Format detection](#format-detection) 中所述。然后在读取之前将轨迹转换为 LangSmith 轨迹格式。
+raven-1 从 `state` 的形状检测格式，如 [Format detection](#format-detection) 中所述。然后在读取之前将轨迹转换为 LangSmith 轨迹格式。
 
 |格式|发送 `state` 作为 |证据来源领域 |
 | - | - | - |
@@ -203,7 +203,7 @@ raven-1 读取以下内容块：
 
 发送聊天完成请求的`messages`列表或完整的请求正文。 `messages` 以外的字段（例如 `model` 和 `tools`）将被忽略。
 
-|角色 |字段读取|读作 |
+|角色 |字段读取 |读作 |
 | - | - | - |
 | `system`、`developer` | `content`，作为字符串或 `text` 部分 |系统消息|
 | `user` | `content`，作为字符串或 `text`、`image_url`、`input_audio` 和 `file` 部分 |用户留言 |
@@ -223,13 +223,13 @@ raven-1 读取以下内容块：
 
 ### OpenAI 回复
 
-发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受来自 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括`function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取|读作 |
+发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受来自 OpenAI​​ Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作 |
 | - | - | - |
 |顶级`instructions`|字符串 |系统消息|
 | `message`，或仅包含 `role` 和 `content` 的物品 | `role`（`user`、`assistant`、`system`或`developer`）和`content`，作为字符串或`input_text`、`output_text`、`text`，以及`refusal` 零件 |用户、代理或系统消息 |
 | `reasoning` |每个 `summary` 和 `content` 条目的 `text` |代理推理|
-| `function_call` | `call_id`、`name` 和 `arguments` |工具调用|
-| `custom_tool_call` | `call_id`、`name` 和 `input` |工具调用|
+| `function_call` | `call_id`、`name` 和 `arguments` |工具调用 |
+| `custom_tool_call` | `call_id`、`name` 和 `input` |工具调用 |
 | `function_call_output`、`function_call_result`、`custom_tool_call_output` | `call_id` 和 `output` |工具结果 |
 |任何其他项目，例如 `web_search_call` | `type` |显示类型的代理消息，例如`[web_search_call]` |
 
@@ -243,9 +243,9 @@ raven-1 读取以下内容块：
 | `user` 和 `assistant` 消息，其中 `content` 作为字符串或块 |用户和代理消息 |
 | `text` |文字|
 | `thinking` |代理推理|
-| `tool_use`、`id`、`name` 和 `input` |工具调用|
+| `tool_use`、`id`、`name` 和 `input` |工具调用 |
 | `tool_result`，其中 `tool_use_id` 和 `content` 作为字符串或块 |自带工具结果提示，新用户不转|
-|任何其他块，例如 `image`、`document` 或 `redacted_thinking` |其类型，如`[image]`|
+|任何其他块，例如 `image`、`document` 或 `redacted_thinking` |其类型，如`[image]` |
 
 证据源路径以消息索引开始，例如`[2, "content", 0, "content"]`，当`state`是对象时，首先是`"messages"`。字符串系统提示符中的源具有路径 `["system"]`，系统文本块中的源具有诸如 `["system", 0, "text"]` 的路径。非字符串工具参数，例如 `tool_use` 块的 `input` 中的数字，仅由路径引用，没有偏移。
 
@@ -272,7 +272,7 @@ raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配项：1. 
 `user` 和 `assistant` 消息的纯文本对话不匹配特定格式，因此它被读取为聊天完成。以相同的方式分析纯文本的 Anthropic 或响应对话。
 
 在以下情况下，请求会失败并显示 `422`：* **不是轨迹**：`state`是一个裸字符串。
-* **无需分析**：轨迹没有 raven-1 可以读取的内容，例如只有 Responses `reasoning` 项，没有摘要。
+* **没什么可分析的**：轨迹没有 raven-1 可以读取的内容，例如只有 Responses `reasoning` 项，没有摘要。
 * **混合格式**：`state`混合格式，例如Anthropic对话中的响应`input_text`部分或响应消息上的聊天完成`tool_calls`。 raven-1 拒绝请求，而不是默默地丢弃不匹配的块或字段。
 * **无效消息**：消息与其格式不匹配，例如聊天完成`tool`消息没有`tool_call_id`。
 
@@ -286,11 +286,12 @@ raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配项：1. 
 
 ## 数据处理
 
-raven-1 符合零数据保留 (ZDR) 标准。运行 raven-1 的基础设施不存储其处理的轨迹、问题或答案。 raven-1 由 LangChain 及其 [subprocessors](https://trust.langchain.com/subprocessors) 在美国托管，因此您发送到 raven-1 的数据将在美国进行处理。与其他网关请求一样，直接调用将跟踪到工作区的网关项目。跟踪内容默认处于关闭状态，因此这些跟踪仅记录元数据，除非数据策略打开[Store trace content](/langsmith/llm-gateway-data-policy#store-trace-content)。有关 raven-1 存储、培训和合规性的信息，请参阅[raven-1 security](/langsmith/online-evaluations-trajectory-model-security)。
+raven-1 符合零数据保留 (ZDR) 标准。运行 raven-1 的基础设施不存储其处理的轨迹、问题或答案。 raven-1 由 LangChain 及其 [subprocessors](https://trust.langchain.com/subprocessors) 在美国托管，因此您发送到 raven-1 的数据将在美国处理。与其他网关请求一样，直接调用将跟踪到工作区的网关项目。跟踪内容默认处于关闭状态，因此这些跟踪仅记录元数据，除非数据策略打开[Store trace content](/langsmith/llm-gateway-data-policy#store-trace-content)。有关 raven-1 存储、培训和合规性的信息，请参阅[raven-1 security](/langsmith/online-evaluations-trajectory-model-security)。
 
 ## 另请参阅
 
 * [Use raven-1 on OpenRouter](/langsmith/trajectory-model-openrouter)：使用 OpenRouter API 密钥调用 raven-1，无需 LangSmith 帐户。
+* [Use raven-1 on Vercel AI Gateway](/langsmith/trajectory-model-vercel)：使用 Vercel API 密钥调用 raven-1，无需 LangSmith 帐户。
 * [Set up trajectory model online evaluators](/langsmith/online-evaluations-trajectory-model)：无需编写代码即可使用 raven-1 评估 LangSmith 线程。
 * [Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models)：通过LLM网关调用TypeSafe和OpenAI决策模型。
 * [Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)：API 密钥类型和每个客户端发送的标头。

@@ -18,13 +18,48 @@
 
 > [!注意]
 >
-> RBAC（基于角色的访问控制）是一项仅适用于企业客户的功能。如果您对此功能感兴趣，[contact our sales team](https://www.langchain.com/contact-sales)。其他计划默认为所有用户使用[⟦T6⟧ role](/langsmith/administration-overview)。
+> 在 LangSmith 云上，可配置的工作区角色、用户组和访问策略需要企业计划。在 Plus 上，所有内置组织角色均可用。参见[role availability by plan](/langsmith/rbac)。
 
-> [!提示]
->
-> 您可能会发现在设置访问控制之前阅读[Administration overview](/langsmith/administration-overview) 页面很有帮助。LangSmith 依赖 RBAC 来管理 [workspace](/langsmith/administration-overview#workspaces) 中的用户权限。这使您可以控制谁可以访问您的 LangSmith 工作区以及他们可以在其中执行哪些操作。具有 `workspaces:settings:manage` 或 `workspaces:manage` 的用户可以更改工作区设置。独立的`workspaces:manage-members`权限允许添加、删除和更新工作区成员。内置工作区管理员角色包含这些权限。其他行政行为有其自己的细粒度拨款。
+### 选择限制访问的位置
 
-有关工作区角色及其权限的完整参考，请参阅 [Role-based access control](/langsmith/rbac#workspace-roles) 指南。每个角色可以执行的具体操作请参考[Organization and workspace operations reference](/langsmith/organization-workspace-operations)。
+从需要保密的事情开始。如果您可以将该数据保存在单独的工作区中，则不需要为每个项目或跟踪制定规则。|如果您需要限制... |设置... |
+| - | - |
+|工作区中的一切 | [separate workspace](/langsmith/set-up-hierarchy#set-up-a-workspace)。将敏感数据路由到那里，添加批准的成员，并赋予他们工作区角色。这就是基于角色的访问控制（RBAC）。 |
+|必须保留在共享工作区中的选定项目或跟踪 |除了工作空间角色之外，还有一个[access policy](/langsmith/abac)。匹配整个项目的项目标签或单个跟踪的根运行元数据。这就是基于属性的访问控制（ABAC）。 |
+
+有关两种设置的图表，请参阅[Workload isolation](/langsmith/workload-isolation)。
+
+### 选择如何授予访问权限
+
+角色定义了人们可以做什么。用户组允许您向多个人授予相同的访问权限。一起使用角色和组：
+
+|如果您需要... |使用... |
+| - | - |
+|赋予某人组织范围内的职责，例如管理账单或邀请成员 | [organization role](/langsmith/rbac#organization-roles)。不要更改它以授予对团队跟踪的访问权限。 |
+|授予某人工作空间内的权限，例如查看跟踪或编辑项目 | [workspace role](/langsmith/rbac#workspace-roles)​​。从仅授予他们所需的现有角色开始。 |
+|为同一团队提供工作区角色或访问策略 | [user group](/langsmith/user-groups)。组成员仍然需要属于工作区。 |
+
+### 限制对批准的团队领导的跟踪访问例如，人员团队只希望其批准的潜在客户（而不是其他团队成员）读取其代理的跟踪记录。选择与这些迹线需要去的位置相匹配的设置：
+
+* **跟踪可以进入单独的工作区**：将跟踪发送到那里。添加批准的潜在客户并分配只读工作区角色。检查谁已经具有访问权限，包括 [Organization Admins](/langsmith/set-up-hierarchy#organization-roles)，他们对所有工作区具有管理员访问权限。
+* **跟踪必须保留在共享工作区中**：将它们发送到该工作区中的单独跟踪项目。 [Tag the project](/langsmith/set-up-resource-tags) 并使用如下所述的访问策略。
+
+在共享工作区中，使用专用用户组。 [Grant the group access](/langsmith/user-groups#workspaces) 仅适用于此工作区。该策略仅适用于该组可以访问的工作区。在此工作区中，它适用于群组的组织成员及其 [workspace-only members](/langsmith/user-groups#add-workspace-only-members-and-policies)，因此在附加之前请检查这两个列表。
+
+在保存组之前替换默认的 **工作区查看者** 角色。根据今天谁可以读取痕迹来选择角色和政策效果：* **其他成员无法读取这些痕迹**：仅将批准的线索放入组中并使用**允许**。给小组一个[custom workspace role](/langsmith/rbac#custom-roles)，只有`workspaces:read`和`projects:read`。检查每个潜在客户的直接角色、组角色和策略。允许规则无法缩小现有 `runs:read` 授权范围。
+* **其他成员已经可以阅读这些痕迹**：将除批准的线索之外的所有读者放入组中。使用 **Deny** 仅阻止匹配的跟踪。授予组 **仅限工作区成员** 以避免授予新的读取权限。确认潜在客户仍有权读取痕迹。匹配的拒绝会覆盖任何允许。
+
+[Create a policy](/langsmith/abac#create-an-access-policy-in-the-ui) 具有与项目标签匹配的 `runs:read` 的 **Project** 规则。* 如果跟踪也必须共享一个项目，请在同一规则中添加 [root run metadata condition](/langsmith/abac#control-trace-access-with-root-run-metadata)。在发送跟踪之前设置元数据。没有预期元数据的跟踪与拒绝规则不匹配。如果您不能保证标签存在，请改用单独的项目或工作区。在元数据条件应用于用户的项目中，该用户无法使用线程、共享和实验比较。参见[Responses under metadata conditions](/langsmith/abac#responses-under-metadata-conditions)。
+* 如果潜在客户需要通过允许策略跟踪内容，请添加两个 **项目** 规则：`runs:read-inputs` 和 `runs:read-outputs`。使用与`runs:read`相同的条件。参见[Control access to run inputs and outputs](/langsmith/abac#control-access-to-run-inputs-and-outputs)。
+
+创建策略时，将 **角色** 留空。然后[attach the policy to the group](/langsmith/user-groups#access-policies)。
+
+在发送敏感数据之前，请使用测试跟踪检查访问情况。策略和用户组更改可能需要大约两分钟才能生效，因此在测试之前请等待：1. 以已批准的潜在客户和常规工作区成员的身份登录。对于拒绝策略，选择可以在更改之前读取跟踪的成员。
+2. 检查跟踪列表和直接链接以查找匹配和不匹配的跟踪。如果您使用元数据，还可以测试不带标签的跟踪。
+3. 确认只有领导才能读取受保护的迹线及其预期内容。验证两个用户是否保留对他们所需的其他跟踪的访问权限。
+4. 单独检查服务凭证。 [Unshare existing public links](/langsmith/manage-trace#share-a-trace) 如果需要。该政策不会撤销它们。
+
+有关角色权限的更多详细信息，请参阅[Organization and workspace operations](/langsmith/organization-workspace-operations)。
 
 ### 创建角色
 
@@ -42,7 +77,7 @@
 
 邀请成员或编辑现有成员时，在组织 **设置** > **成员** 中分配组织角色。新的自定义组织角色开始受到限制，因此只有组织管理员和组织操作员可以分配它们，直到管理员删除限制。
 
-组织角色和工作区角色是单独的分配。要分配工作区角色，请导航至 [Organization settings page](https://smith.langchain.com/settings)​​ 的 `Workspaces` 部分中的 `Workspace members` 选项卡。
+组织角色和工作区角色是单独的分配。要分配工作区角色，请导航至 [Organization settings page](https://smith.langchain.com/settings) 的 `Workspaces` 部分中的 `Workspace members` 选项卡。
 
 每个用户都会有一个 **角色** 下拉列表，您可以使用它为他们分配角色。
 
@@ -87,7 +122,7 @@ LangSmith 在使用 SAML SSO 时支持即时配置。这允许通过 SAML SSO �
 >
 > 您必须通过 SAML SSO 登录才能打开 **仅 SSO 登录**。这是为了确保 SAML 设置有效并避免将用户锁定在您的组织之外。
 
-故障排除请参考[SSO FAQs](/langsmith/faq#sso-faqs)。如果您在设置 SAML SSO 时遇到问题，请通过 [support.langchain.com](https://support.langchain.com) 联系 LangChain 支持团队。
+有关故障排除，请参阅[SSO FAQs](/langsmith/faq#sso-faqs)。如果您在设置 SAML SSO 时遇到问题，请通过 [support.langchain.com](https://support.langchain.com) 联系 LangChain 支持团队。
 
 ### 先决条件
 
@@ -96,7 +131,7 @@ LangSmith 在使用 SAML SSO 时支持即时配置。这允许通过 SAML SSO �
 > SAML SSO 适用于 [Enterprise plan](https://www.langchain.com/pricing-langsmith) 上的组织。 [Contact our sales team](https://www.langchain.com/contact-sales) 了解更多。
 
 * 您的身份提供商 (IdP) 必须支持 SAML 2.0 标准。
-* 仅[⟦T15⟧](/langsmith/organization-workspace-operations#sso-and-authentication)可以配置SAML SSO。有关使用 SCIM 和 SAML 进行用户配置和取消配置的说明，请参阅[SCIM setup](#set-up-scim-for-your-organization)。
+* 仅[⟦T18⟧](/langsmith/organization-workspace-operations#sso-and-authentication)可以配置SAML SSO。有关使用 SCIM 和 SAML 进行用户配置和取消配置的说明，请参阅[SCIM setup](#set-up-scim-for-your-organization)。
 
 ### 初始配置
 
@@ -112,14 +147,14 @@ LangSmith 在使用 SAML SSO 时支持即时配置。这允许通过 SAML SSO �
 
    > [!注意]
    >
-   > 以下 URL 取决于您的 LangSmith 组织的区域，而不是您的 IdP 运行所在的云。要查找您所在的区域，请将您打开 LangSmith 的地址与 [Region URLs table](/langsmith/cloud-regions#region-urls) 进行匹配。例如，使用 Entra ID 并在 `smith.langchain.com` 打开 LangSmith 的组织使用 GCP US URL。
+   > 以下 URL 取决于您的 LangSmith 组织所在区域，而不是您的 IdP 运行所在的云。要查找您所在的区域，请将您打开 LangSmith 的地址与 [Region URLs table](/langsmith/cloud-regions#region-urls) 进行匹配。例如，使用 Entra ID 并在 `smith.langchain.com` 打开 LangSmith 的组织使用 GCP US URL。
 
    1. 单点登录 URL（或 ACS URL）：
 
       <table>
         <thead>
           <tr>
-            <th>LangSmith地区</th>
+            <th>LangSmith区域</th>
 
             <th>
               网址
@@ -253,18 +288,18 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
 在 **设置** > **登录和配置** > **SSO** 中，滚动到 **SAML 属性映射** 部分，并为每个要转发的非标准属性添加一行：|专栏 |描述 |
 | - | - |
-| **属性名称** |由您的 IdP 发出的 SAML 属性名称。必须与下游的 JWT 声明名称 LangSmith 匹配（对于 SSO 组同步，这与 **组声明字段** 值匹配）。 |
+| **属性名称** |由您的 IdP 发出的 SAML 属性名称。必须与下游期望的 JWT 声明名称 LangSmith 匹配（对于 SSO 组同步，这与 **组声明字段** 值匹配）。 |
 | **数组** |如果属性是多值的（字符串列表），请选中此项。不选中标量（单值）属性。示例：检查 `groups`；不选中 `full_name`。 |
 
 单击每个附加属性的“**添加行**”，然后“**保存**”。空映射表意味着没有非标准属性流向 JWT。
 
 ### Entra ID (Azure)
 
-有关更多信息，请参阅 Microsoft 的 [documentation](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso)。
+有关其他信息，请参阅 Microsoft 的 [documentation](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-sso)。
 
 **步骤 1：创建新的 Entra ID 应用程序集成**
 
-1. 使用特权角色（例如`Global Administrator`）登录[Azure portal](https://portal.azure.com/#home)。在左侧导航窗格中，选择`Entra ID`服务。
+1. 使用特权角色（例如`Global Administrator`）登录[Azure portal](https://portal.azure.com/#home)。在左侧导航栏选择`Entra ID`服务。
 
 2. 导航到 **企业应用程序**，然后选择 **所有应用程序**。
 
@@ -287,7 +322,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
    > [!注意]
    >
-   > 使用您的 LangSmith 组织区域的行。使用 Entra ID 并不一定意味着您的组织位于 Azure 美国区域。仅当您在 `azure.smith.langchain.com` 打开 LangSmith 时，Azure 美国 URL 才适用。请参阅[Initial configuration](#initial-configuration)查找您所在的地区。
+   > 使用您的 LangSmith 组织区域的行。使用 Entra ID 并不一定意味着您的组织位于 Azure 美国区域。仅当您在 `azure.smith.langchain.com` 打开 LangSmith 时，Azure US URL 才适用。请参阅[Initial configuration](#initial-configuration)查找您所在的地区。
 
    1.`Identifier (Entity ID)`：
 
@@ -393,7 +428,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
    4. 单击“**保存**”。5. 在 **属性和声明** 下，将 `Unique User Identifier (Name ID)` 声明设置为 `user.objectid`，将 `Name identifier format` 设置为 `Persistent`。如果设置 [SCIM](#set-up-scim-for-your-organization)，SCIM `externalId` 必须与此值匹配。要求参见[NameID format](#nameid-format)。
 
-6. 确保 **Namespace** 中存在以下声明：`http://schemas.xmlsoap.org/ws/2005/05/identity/claims`：
+6. 确保 **命名空间** 中存在以下声明：`http://schemas.xmlsoap.org/ws/2005/05/identity/claims`：
 
    1.`sub`：`user.objectid`。
    2. `emailaddress`：`user.userprincipalname` 或`user.mail`（如果使用后者，请确保所有用户都在`Contact Information` 下填写了`Email` 字段）。
@@ -426,7 +461,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
 1. 确保您已登录具有适当权限的管理员帐户。
 
-2. 在管理控制台中，转至 **菜单** -> **应用程序** -> **网络和移动应用程序**。
+2. 在管理控制台中，转到 **菜单** -> **应用程序** -> **网络和移动应用程序**。
 
 3. 单击“**添加应用程序**”，然后单击“**添加自定义 SAML 应用程序**”。
 
@@ -534,7 +569,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
         </tbody>
       </table>
 
-   3. 将`Start URL`和`Signed response`框留空。
+   3. 将`Start URL` 和`Signed response` 框留空。
 
    4. 将 `Name ID` 格式设置为 `EMAIL` 并将 `Name ID` 保留为默认值 (`Basic Information > Primary email`)。
 
@@ -545,7 +580,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
 **步骤 2：设置 LangSmith SSO 配置**
 
-按照 `Fill in required information` 步骤中[initial configuration](#initial-configuration)下的说明进行操作，使用上一步中的 `IDP metadata` 作为元数据 XML。
+按照 `Fill in required information` 步骤中的 [initial configuration](#initial-configuration) 下的说明进行操作，使用上一步中的 `IDP metadata` 作为元数据 XML。
 
 **第 3 步：在 Google 中打开 SAML 应用程序**
 
@@ -561,7 +596,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 
       1. 在左侧选择组织单位，然后选择`On`。
       2. 如果服务状态设置为`Inherited`，并且您想要保留更新的设置，即使父设置发生更改，请单击`Override`。
-      3. 如果服务状态设置为 `Overridden`，请单击 `Inherit` 恢复为其父级相同的设置，或单击 `Save` 保留新设置，即使父级设置发生更改也是如此。3. 要为跨组织部门或组织部门内的一组用户启用服务，请选择访问组。详情请参阅[Use groups to customize service access](https://support.google.com/a/answer/9050643)。
+      3. 如果服务状态设置为 `Overridden`，请单击 `Inherit` 恢复为其父级相同的设置，或者单击 `Save` 保留新设置，即使父级设置发生更改也是如此。3. 要为跨组织部门或组织部门内的一组用户启用服务，请选择访问组。详情请参阅[Use groups to customize service access](https://support.google.com/a/answer/9050643)。
 
 4. 确保您的用户用于登录 LangSmith 的电子邮件地址与他们用于登录您的 Google 域的电子邮件地址匹配。
 
@@ -605,7 +640,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
    <table>
      <thead>
        <tr>
-         <th>LangSmith地区</th>
+         <th>LangSmith区域</th>
 
          <th>
            主持人
@@ -718,7 +753,7 @@ LangSmith 云自动将一小组标准 SAML 属性（例如 `email` 和 `sub`）�
 >
 > SCIM 可与自定义应用程序集成配合使用，但建议使用 [Okta Integration Network app](#via-okta-integration-network)。有关 SCIM 设置，请参阅[Configure SCIM with a custom SAML app](#scim-custom-saml-app)。
 
-1. 以管理员身份登录 Okta，然后转到 **Okta 管理控制台**。
+1. 以管理员身份登录 Okta，然后转至 **Okta 管理控制台**。
 
 2. 在 **应用程序** > **应用程序** 下，单击 **创建应用程序集成**。
 
@@ -877,9 +912,9 @@ LangSmith 云（包括 [BYOC](/langsmith/byoc) 组织）支持使用 OpenID Conn
 ### 先决条件
 
 * 您的 IdP 必须支持具有客户端密钥的 OIDC 授权代码流、发布发现文档和签名密钥，并返回每个用户的电子邮件地址。
-* 仅[⟦T156⟧](/langsmith/organization-workspace-operations#sso-and-authentication)和[⟦T157⟧](/langsmith/rbac#organization-operator)可以配置OIDC SSO。
+* 仅[⟦T159⟧](/langsmith/organization-workspace-operations#sso-and-authentication)和[⟦T160⟧](/langsmith/rbac#organization-operator)可以配置OIDC SSO。
 
-### 请求 OIDC SSO请联系 [LangChain support](https://support.langchain.com)，并提供您的组织 ID 和您的用户登录时使用的每个电子邮件域，例如 `example.com`。 LangSmith 仅接受来自这些完全匹配的域的 OIDC 登录。支持启用 OIDC SSO 后，**设置** > **登录和配置** > **SSO** 将显示 OIDC 表单并列出您的可信电子邮件域。
+### 请求 OIDC SSO联系 [LangChain support](https://support.langchain.com) 并提供您的组织 ID 和您的用户登录时使用的每个电子邮件域，例如 `example.com`。 LangSmith 仅接受来自这些完全匹配的域的 OIDC 登录。支持启用 OIDC SSO 后，**设置** > **登录和配置** > **SSO** 将显示 OIDC 表单并列出您的可信电子邮件域。
 
 ### 初始配置
 
@@ -962,10 +997,10 @@ OIDC SSO 以与 SAML SSO 相同的方式支持 JIT 配置、邀请、[SSO Groups
 要从 SAML 切换到 OIDC：
 
 1. [Request OIDC SSO](#request-oidc-sso)，然后在 **OIDC** 选项卡上设置[**Link to Existing Accounts**](#link-existing-accounts) 开关。
-2. 在 **登录协议** 下，在私人窗口中打开 OIDC 测试登录 URL 并登录。
+2. 在**登录协议**下，在私人窗口中打开 OIDC 测试登录 URL 并登录。
 3. 选择**OIDC**，然后**切换到 OIDC**。 SSO 登录 URL、登录页面上的 **SSO** 选项以及新邀请现在使用 OIDC。
 4. 要求会员通过OIDC登录一次。 **SAML** 选项卡列出了尚未这样做的成员。
-5. 删除SAML 配置。当任何活跃会员未通过 OIDC 登录时，LangSmith 会阻止此行为。让这些成员登录，或删除不再需要访问权限的成员。
+5. 删除SAML 配置。当任何活跃会员尚未通过 OIDC 登录时，LangSmith 会阻止此行为。让这些成员登录，或删除不再需要访问权限的成员。
 
 虽然两种配置都存在，但您可以以相同的方式切换回 SAML。当组织使用 OIDC 并且仍具有 SAML 配置时，**链接到现有帐户**无法关闭。
 
@@ -1044,10 +1079,10 @@ LangSmith 将组映射为通过其名称进行访问：
 |自定义组织角色和工作区 | `LS<separator><custom_org_role><separator><workspace><separator><workspace_role>` |自定义组织角色，以及指定工作区中的工作区角色 |
 
 格式的每个部分的工作原理如下：* **`<prefix>`**（内置角色可选）：内置组织角色名称之前的任何文本，例如 `LS:` 或 `Groups-`。自定义组织角色使用 `LS` 后跟分隔符。
-* **`<org_role>`**：内置组织角色名称，如`Organization User`。您可以省略内置名称中的空格，因此 `OrganizationUser` 匹配 `Organization User`。
+* **`<org_role>`**：内置组织角色名称，如`Organization User`。您可以省略内置名称中的空格，因此 `OrganizationUser` 与 `Organization User` 匹配。
 * **`<custom_org_role>`**：现有自定义组织角色的显示名称。自定义名称匹配时不区分大小写，忽略周围的空格，并保留内部空格。与内置组织角色不同，自定义组织角色需要 `LS` 前缀，后跟配置的分隔符。在配置其组之前，在 LangSmith 中创建角色。
 * **`<separator>`**：默认为冒号 (`:`)。您可以为您的组织[configure a custom separator](#configure-custom-separator)。
-* **`<workspace>`**：LangSmith 中显示的工作区名称。此处空格是原义字符，因此 `ProdTeam` 与 `Prod Team` 不匹配。如果工作区名称包含分隔符，例如 `my-team` 和分隔符 `-`，则 LangSmith 会尝试所有可能的拆分以查找有效的工作区和角色。* **`<workspace_role>`**：工作区角色名称：`Admin`、`Editor`、`Viewer` 或[custom role](/langsmith/rbac#custom-roles) 的名称。匹配忽略大小写，但空格在这里也是文字字符。完整的 UI 标签（例如 `Workspace Editor`）不匹配。使用 SCIM，LangSmith 会拒绝角色名称不匹配的组，并且您的 IdP 会报告该组的配置错误。对于 [SSO Groups Sync](#sso-groups-sync-alternative)，LangSmith 会跳过该组并且不会报告任何错误。
+* **`<workspace>`**：LangSmith 中显示的工作区名称。此处空格是原义字符，因此 `ProdTeam` 与 `Prod Team` 不匹配。如果工作区名称包含分隔符，例如 `my-team` 和分隔符 `-`，则 LangSmith 会尝试所有可能的拆分以查找有效的工作区和角色。* **`<workspace_role>`**：工作区角色名称：`Admin`、`Editor`、`Viewer` 或 [custom role](/langsmith/rbac#custom-roles) 的名称。匹配忽略大小写，但空格在这里也是文字字符。完整的 UI 标签（例如 `Workspace Editor`）不匹配。使用 SCIM，LangSmith 会拒绝角色名称不匹配的组，并且您的 IdP 会报告该组的配置错误。对于 [SSO Groups Sync](#sso-groups-sync-alternative)，LangSmith 会跳过该组并且不会报告任何错误。
 
 > [!提示]
 >
@@ -1120,7 +1155,7 @@ SCIM 运行后，LangSmith 应用以下规则： 角色优先级决定用户在�
 
 #### 角色优先级
 
-SCIM 和 SSO 组同步独立解析组织角色和工作区角色。每个用户在每个工作区都会收到一个组织角色和一个直接角色，而不是每个匹配角色的权限的并集。|范围 |优先级，最高的优先 |
+SCIM 和 SSO 组同步独立解析组织角色和工作区角色。每个用户在每个工作区都会收到一个组织角色和一个直接角色，而不是每个匹配角色的权限的并集。|范围 |优先级，最高的优先|
 | - | - |
 |组织|组织管理员、组织操作员、自定义组织角色、组织用户、组织查看者、组织受限 |
 |工作空间 |工作区管理员、自定义工作区角色、工作区编辑器、工作区查看器 |
@@ -1133,7 +1168,7 @@ SCIM 和 SSO 组同步独立解析组织角色和工作区角色。每个用户�
 >
 > 当删除组或从组中删除用户时，他们的访问权限将根据其剩余的组成员身份并遵循优先规则进行更新。
 >
-> SCIM 组成员身份会覆盖手动分配的角色或通过即时 (JIT) 配置分配的角色。我们建议禁用 JIT 配置以避免冲突。更多详情，请参阅[Manage user access in SSO organizations](/langsmith/jit-invite-sso#scim-integration)。
+> SCIM 组成员身份会覆盖手动分配的角色或通过即时 (JIT) 配置分配的角色。我们建议禁用 JIT 配置以避免冲突。更多详情请参考[Manage user access in SSO organizations](/langsmith/jit-invite-sso#scim-integration)。
 
 #### 电子邮件验证
 
@@ -1143,10 +1178,10 @@ SCIM 和 SSO 组同步独立解析组织角色和工作区角色。每个用户�
 
 ### 步骤 1 - 配置 SAML SSO（仅限云）
 
-如果您的组织使用 [OIDC SSO](#set-up-oidc-sso-for-your-organization)，请先进行设置，然后继续[Step 2](#step-2-disable-jit-provisioning)。以下 NameID 要求仅适用于 SAML。
+如果您的组织使用 [OIDC SSO](#set-up-oidc-sso-for-your-organization)，请先进行设置，然后继续进行 [Step 2](#step-2-disable-jit-provisioning)。以下 NameID 要求仅适用于 SAML。
 
 [SAML SSO](#set-up-saml-sso-for-your-organization)配置有两种场景：1. 如果您的组织已配置 SAML SSO，则您应跳过最初添加应用程序（[Add application from Okta Integration Network](#add-application-okta-oin) 或 [Create a new Entra ID application integration](#create-application-entra-id)）的步骤，因为您已经配置了应用程序，只需启用配置。
-2. 如果您首次与 SCIM 一起配置 SAML SSO，请首先按照[set up SAML SSO](#set-up-saml-sso-for-your-organization) 的说明进行操作，*然后*按照此处的说明启用 SCIM。
+2. 如果您是首次与 SCIM 一起配置 SAML SSO，请首先按照[set up SAML SSO](#set-up-saml-sso-for-your-organization) 的说明进行操作，*然后*按照此处的说明启用 SCIM。
 
 #### 名称 ID 格式
 
@@ -1166,7 +1201,7 @@ NameID 格式必须为 `Persistent`，除非您使用的字段（例如电子邮
 
 在启用 SCIM 之前，请禁用 [Just-in-time (JIT) provisioning](/langsmith/jit-invite-sso#jit-provisioning) 以防止自动和手动用户配置之间的冲突。
 
-#### 禁用云 JIT使用`PATCH /orgs/current/info`[endpoint](/langsmith/smith-api/orgs/update-current-organization-info)。对于区域 SaaS 部署，将请求发送到区域主机上的同一路径（`eu.api.smith.langchain.com`、`apac.api.smith.langchain.com` 或 `aws.api.smith.langchain.com`）：
+#### 禁用云 JIT使用`PATCH /orgs/current/info`[endpoint](/langsmith/smith-api/orgs/update-current-organization-info)。对于区域 SaaS 部署，请将请求发送到区域主机上的同一路径（`eu.api.smith.langchain.com`、`apac.api.smith.langchain.com` 或 `aws.api.smith.langchain.com`）：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X PATCH $LANGCHAIN_ENDPOINT/orgs/current/info \
@@ -1209,11 +1244,11 @@ curl -X POST $LANGCHAIN_ENDPOINT/v1/platform/orgs/current/scim/tokens \
 
 ### 第 4 步 - 配置您的身份提供商> [!注意]
 >
-> 如果您使用 Azure Entra ID（以前称为 Azure AD）或 Okta，则有身份提供程序设置的具体说明（请参阅[Azure Entra ID](#azure-entra-id-configuration-steps)、[Okta](#okta)）。上述要求和步骤适用于所有身份提供商。
+> 如果您使用 Azure Entra ID（以前称为 Azure AD）或 Okta，则有身份提供商设置的具体说明（请参阅[Azure Entra ID](#azure-entra-id-configuration-steps)、[Okta](#okta)）。上述要求和步骤适用于所有身份提供商。
 
 #### Azure entra ID 配置步骤
 
-有关其他信息，请参阅 Microsoft 的 [documentation](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/user-provisioning)。
+有关更多信息，请参阅 Microsoft 的 [documentation](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/user-provisioning)。
 
 > [!注意]
 >
@@ -1287,7 +1322,7 @@ curl -X POST $LANGCHAIN_ENDPOINT/v1/platform/orgs/current/scim/tokens \
 
 2. 单击“**测试连接**”以验证配置。
 
-3. 单击“**保存**”。
+3. 单击**保存**。
 
 **步骤 3：配置属性映射**
 
@@ -1456,7 +1491,7 @@ curl -X POST $LANGCHAIN_ENDPOINT/v1/platform/orgs/current/scim/tokens \
 >
 > SSO 组同步适用于配置了 SAML 或 OIDC SSO（云）或 OIDC（自托管）的 [Enterprise plan](/langsmith/pricing-plans) 上的组织。 [Contact our sales team](https://www.langchain.com/contact-sales) 了解更多。
 
-对于无法或不愿配置 SCIM 组推送的组织来说，SSO 组同步是[SCIM](#set-up-scim-for-your-organization) 的更简单替代方案。 LangSmith 不是在单独的同步间隔将组从 IdP 推送到 LangSmith，而是在登录时直接从 SSO 令牌中的可配置声明读取组成员身份，并使用与 SCIM 相同的 [naming convention](#group-naming-convention) 应用组织级别和工作区级别角色分配。
+对于无法或不愿配置 SCIM 组推送的组织来说，SSO 组同步是[SCIM](#set-up-scim-for-your-organization) 的更简单替代方案。 LangSmith 不是在单独的同步间隔内将组从 IdP 推送到 LangSmith，而是在登录时直接从 SSO 令牌中的可配置声明读取组成员资格，并使用与 SCIM 相同的 [naming convention](#group-naming-convention) 应用组织级别和工作区级别角色分配。
 
 #### 何时使用 SSO 组同步与 SCIM
 
@@ -1466,7 +1501,7 @@ SSO Groups Sync 和 SCIM 在技术上可以共存，但两者都不限于其创�
 | **IdP 管理员参与** |最少，只需在 SSO 令牌中包含组 |必需，配置 SCIM 配置应用程序 |
 | **取消配置** |延迟到下次登录 |通过 IdP 推送实现近乎实时 |
 | **命名约定** |重复使用[SCIM convention](#group-naming-convention) | [SCIM convention](#group-naming-convention) |
-| **自定义分隔符** |重用组织级别[⟦T347⟧](#configure-custom-separator)，仅通过 API 设置 | [⟦T348⟧](#configure-custom-separator)，仅通过API设置 |
+| **自定义分隔符** |重用组织级别[⟦T350⟧](#configure-custom-separator)，仅通过 API 设置 | [⟦T351⟧](#configure-custom-separator)，仅通过API设置|
 
 当 IdP 管理员参与最少且反应性（登录时）同步可接受时，选择 **SSO 组同步**。当需要主动配置/取消配置以及近乎实时的组成员身份更新时，选择 **SCIM**。
 
@@ -1478,7 +1513,7 @@ SSO Groups Sync 和 SCIM 在技术上可以共存，但两者都不限于其创�
    | - | - |
    | **启用 SSO 组同步** |根据 SSO 令牌中的组成员身份自动分配工作区角色。 |
    | **群组声明字段**（默认`groups`）|包含组成员资格的 SSO 令牌中的声明名称。 |
-   | **同步工作区/角色分配** |在每次 SSO 登录时根据组名称更新工作区成员资格和角色。 |
+   | **同步工作区/角色分配** |在每次 SSO 登录时根据组名称更新工作区成员身份和角色。 |
    | **需要匹配的组才能登录** |如果 SSO 令牌不包含与命名约定匹配的组，则阻止登录。 |
 
 3. 对于云上的 SAML SSO：在同一设置页面上，向[SAML Attribute Mapping](#saml-attribute-mapping) 添加一行，其**属性名称**与**组声明字段**值匹配，并选中**数组**。如果没有此行，LangSmith 会在登录时删除组属性，因此不会同步组分配，也不会出现错误。
@@ -1522,9 +1557,9 @@ curl -X PATCH $LANGCHAIN_ENDPOINT/api/v1/orgs/current/sso-settings/$SSO_PROVIDER
 > 1. 转至 **目录** > **配置文件编辑器**，然后选择 LangSmith 应用程序的用户配置文件。
 > 2. 添加名为 `groups` 且 **Type** `string array` 的自定义属性。
 > 3. 在 **Sign On** 上，编辑 SAML 设置并添加属性语句：
-> * **名称**： `groups`
+> * **姓名**：`groups`
 > * **名称格式**：`Unspecified`（或`Basic`）
-> * **过滤器**：`Matches regex` 与 `.*` 一起发送所有组，或使用更具限制性的正则表达式（例如 `^LS:.*`）来限制以 LangSmith 为前缀的组。> [选项卡] Entra ID (Azure)
+> * **过滤器**：`Matches regex` 和 `.*` 发送所有组，或使用更具限制性的正则表达式（例如 `^LS:.*`）来限制以 LangSmith 为前缀的组。> [选项卡] Entra ID (Azure)
 >
 > 在LangSmith企业应用程序中：
 >
@@ -1558,10 +1593,10 @@ curl -X PATCH $LANGCHAIN_ENDPOINT/api/v1/orgs/current/sso-settings/$SSO_PROVIDER
 
 #### 行为
 
-* **命名约定**：组名称遵循与 SCIM 相同的格式（例如，`LS:Organization Admins` 表示组织管理员，`LS:Organization User:Production:Editor` 表示工作区范围）。完整格式请参见[Group naming convention](#group-naming-convention)。分隔符通过 [⟦T382⟧](#configure-custom-separator) 按组织进行配置，您只能通过 API 设置，并与 SCIM 共享。
+* **命名约定**：组名称遵循与 SCIM 相同的格式（例如，`LS:Organization Admins` 表示组织管理员，`LS:Organization User:Production:Editor` 表示工作区范围）。完整格式请参见[Group naming convention](#group-naming-convention)。分隔符通过 [⟦T385⟧](#configure-custom-separator) 按组织进行配置，您只能通过 API 设置，并与 SCIM 共享。
 * **格式错误的组名称**：不符合约定的组名称将被静默跳过（记录），并且不会阻止有效组的登录。不会跳过与 [synced user group](/langsmith/user-groups#sync-user-group-members-from-your-identity-provider) 匹配的组。它将用户添加到该用户组。* **登录门**：当启用**需要匹配组才能登录**并且 SSO 令牌包含零个匹配组时，登录将被阻止，并且用户会看到“禁止”页面。如果每个用户都被阻止，请检查 groups 属性是否达到LangSmith（对于云上的 SAML，请参阅[SAML Attribute Mapping](#saml-attribute-mapping)）。与已同步用户组匹配的组将被视为匹配组。
 * **优先**：SSO 组同步使 SCIM 管理的分配保持不变。登录时，匹配的 IdP 角色组可以替换手动或通过 JIT 配置分配的组织或工作区角色。然后，SSO Groups Sync 管理该分配，并且如果用户不再与授予该角色的组匹配，则可以撤销该分配。撤销组织成员资格还会删除用户在该组织中的工作区成员资格和个人访问令牌。
-* **角色冲突**：组织和工作区角色使用与 SCIM 相同的[role precedence](#role-precedence)，包括自定义角色。
+* **角色冲突**：组织和工作区角色使用与 SCIM 相同的 [role precedence](#role-precedence)，包括自定义角色。
 * **组织管理员传播**：如果用户从其组收到组织管理员角色，他们将被授予所有工作区中的工作区管理员权限（与 SCIM 行为相同）。
 
 #### 注意事项* **取消配置滞后**：与 SCIM（主动推送）不同，SSO 组同步仅在登录时更新。从 IdP 中的组中删除的用户将保留其现有工作区访问权限，直到下次 LangSmith 登录。 **需要匹配组才能登录** 门通过在下次登录时完全阻止用户来缓解这种情况。

@@ -18,7 +18,7 @@
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.read_run()` | `client.runs.retrieve()`（别名为`client.runs.retrieve_v2()`）|
 >
@@ -30,7 +30,7 @@
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.readRun()` | `client.runs.retrieve()`（又名`client.runs.retrieveV2()`）|
 >
@@ -38,7 +38,7 @@
 
 > [选项卡] Java
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.runs().retrieve()` | `client.runs().retrieveV2()` |
 >
@@ -46,7 +46,7 @@
 
 > [选项卡] 前往
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.Runs.Get()` | `client.Runs.GetV2()` |
 >
@@ -54,7 +54,7 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `GET /api/v1/runs/{run_id}` | `GET /api/v2/runs/{run_id}` |
 >
@@ -69,7 +69,7 @@
 > |之前 (`read_run`) | (`runs.retrieve`)之后|笔记|
 > | - | - | - |
 > | `run_id` | `run_id` |不变 |
-> | `load_child_runs` | *（已删除）* |使用 `traces.list_runs` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs)|
+> | `load_child_runs` | *（已删除）* |使用 `traces.list_runs` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs) |
 > | *（不可用）* | `project_id` | **必需** - 拥有运行的项目的 UUID |
 > | *（不可用）* | `start_time` |可选 — 运行的开始时间 (RFC3339)；提供它可以加快检索速度。 v0.18 以下仅限 SmithDB 自托管所需 |
 > | *（默认返回所有字段）* | `selects` |现场投影；仅默认为`["ID"]`；字段名称均为大写 |> [选项卡] TypeScript
@@ -81,7 +81,7 @@
 > |之前 (`readRun`) |之后（`client.runs.retrieve`）|笔记|
 > | - | - | - |
 > | `runId` | `runId` |不变（位置参数）|
-> | `options.loadChildRuns` | *（已删除）* |使用 `client.traces.listRuns` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs) |
+> | `options.loadChildRuns` | *（已删除）* |使用 `client.traces.listRuns` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs)|
 > | *（不可用）* | `project_id` | **必填**—`snake_case`；拥有运行的项目的 UUID |
 > | *（不可用）* | `start_time` |可选—`snake_case`；运行的开始时间（RFC3339）；提供它可以加快检索速度。 v0.18 以下仅限 SmithDB 自托管所需 |
 > | *（默认返回所有字段）* | `selects` |现场投影；仅默认为`["ID"]`；字段名称均为大写 |> [选项卡] Java
@@ -213,7 +213,7 @@
 > | `run.promptCost` | `run.prompt_cost` |更名为`snake_case` |
 > | `run.completionCost` | `run.completion_cost` |更名为`snake_case` |
 > | `run.firstTokenTime` | `run.first_token_time` |更名为`snake_case` |
-> | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒）|
+> | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒） |
 > | `run.inDataset` | `run.is_in_dataset` |更名|
 > | `run.child_run_ids` | *（已删除）* |过滤 `parent_run_ids` 上的跟踪运行。请参阅[Load a run's child runs](#load-a-runs-child-runs) |
 > | `run.child_runs` | *（已删除）* |按 `parent_run_ids` 中的最后一个条目对跟踪运行进行分组。请参阅[Load a run's child runs](#load-a-runs-child-runs) |
@@ -309,7 +309,7 @@
 > | `run.EndTime` | `run.EndTime` |不变 |
 > | `run.Error` | `run.Error` |不变 |
 > | `run.Events` | `run.Events` |不变；元素类型现在为 `RunEvent`（原为 `map[string]interface{}`）|
-> | `run.Extra` | `run.Extra` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`） |
+> | `run.Extra` | `run.Extra` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`）|
 > | `run.FeedbackStats` | `run.FeedbackStats` |不变；元素类型现在为 `RunFeedbackStat` |
 > | `run.FirstTokenTime` | `run.FirstTokenTime` |不变 |
 > | `run.Inputs` | `run.Inputs` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`）|
@@ -436,7 +436,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> | |之前 (`client.readRun()`) |之后(`client.runs.retrieve()`) |
+> | |之前 (`client.readRun()`) |之后(`client.runs.retrieve()`)|
 > | - | - | - |
 > |限制|每 60 秒 30 个请求 |每 10 秒 300 个请求 |
 
@@ -489,14 +489,14 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >     project = await client.aread_project(project_name="default")
 > >     run_id = "<run-id>"
 > >     start_time = "2026-06-01T12:00:00Z"  # Optional, but speeds up retrieval
-> >     run = await client.runs.retrieve(
-> >         run_id=run_id,
+> >     return await client.runs.retrieve(
+> >         run_id,
 > >         project_id=str(project.id),
 > >         start_time=start_time,
 > >     )
 > >
 > >
-> > asyncio.run(main())
+> > run = asyncio.run(main())
 > > ```
 
 > [选项卡] TypeScript
@@ -1250,7 +1250,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] Python
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.get_run_url()` | `client.runs.get_url()` |
 >
@@ -1262,7 +1262,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | `client.getRunUrl()` | `client.runs.getURL()` |
 >
@@ -1272,9 +1272,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >
 >> [!注意]
 >>
->> Java SDK 没有用于检索运行的 UI URL 的旧版等效项。
+>> Java SDK 没有用于检索运行的 UI URL 的传统等效项。
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | *（无遗留方法）* | `client.runs().getUrl()` |
 >
@@ -1286,7 +1286,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >>
 >> Go SDK 没有用于检索运行的 UI URL 的传统等效项。
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | *（无遗留方法）* | `client.Runs.GetURL()` |
 >
@@ -1296,7 +1296,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >>
 >> REST API 没有用于检索运行的 UI URL 的旧版本等效项。
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | *（无旧端点）* | `GET /api/v2/runs/{run_id}/url` |
 
@@ -1348,7 +1348,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 卷曲
 >
-> |之前 |之后(`GET /api/v2/runs/{run_id}/url`) |笔记|
+> |之前 |之后(`GET /api/v2/runs/{run_id}/url`)|笔记|
 > | - | - | - |
 > | *（无旧端点）* | `run_id`（路径）| **必填** |
 > | *（无旧端点）* | `project_id`（查询）| **必需的**;项目（会话）UUID |
@@ -1359,29 +1359,29 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] Python
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
-> | `str`（网址）| `RunGetURLResponse.url` |响应现在被包装在一个对象中；读取`.url`属性 |
+> | `str`（网址）| `RunGetURLResponse.url` |响应现在被包装在一个对象中；读取`.url`属性|
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | `string`（网址）| `RunGetURLResponse.url` |响应现在被包装在一个对象中；阅读`.url`属性|> [选项卡] Java
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | *（无遗留方法）* | `RunGetUrlResponse.url`() |返回 `Optional<String>` |
 
 > [选项卡] 前往
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | *（无遗留方法）* | `RunGetURLResponse.URL` |返回 `string` |
 
 > [选项卡] 卷曲
 >
-> |之前 |之后 |笔记|
+> |之前 |之后|笔记|
 > | - | - | - |
 > | *（无旧端点）* | `{"url": "..."}` |具有单个 `url` 字段的 JSON 对象 |
 

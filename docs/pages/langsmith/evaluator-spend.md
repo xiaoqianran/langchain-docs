@@ -33,7 +33,7 @@ The agent and the trace are unaffected. Only the evaluator stops producing score
 | [Evaluators page dashboard](#evaluators-page-dashboard) | **Evaluators** in the left sidebar | All workspace members |
 | [Evaluators table](#evaluators-table) (Spend, Spend Status) | **Evaluators** in the left sidebar | All workspace members |
 | [Environments & Datasets tab](#environments-%26-datasets-tab-on-an-evaluator) | Open an evaluator, **Environments & Datasets** | All workspace members |
-| [Organization default spend limit](#set-an-organization-default-spend-limit) | Organization **Settings** > **Usage Configuration** | `organization:read` to view; `organization:usage-controls:manage` to edit |
+| [Organization default spend limit](#set-an-organization-default-spend-limit) | **Settings** > **Organization** > **Usage Limits** > **Organization** (Enterprise only) | `organization:read` to view; `organization:usage-controls:manage` to edit |
 | [Per-evaluator override](#override-the-default-for-an-attached-environment-or-dataset) | Edit evaluator > **Advanced** > **Spend limit** | All members can view, `organization:usage-controls:manage` required to edit |
 
 > [card] [Set your first limit](#set-an-organization-default-spend-limit)
@@ -88,9 +88,9 @@ Organization admins set a single weekly cap that applies to every evaluator's at
 
 > [!NOTE]
 >
-> Setting and editing the organization default requires the `organization:usage-controls:manage`[permission](/langsmith/rbac).
+> The organization default is available on the [Enterprise plan](/langsmith/pricing-plans). Setting and editing it requires the `organization:usage-controls:manage`[permission](/langsmith/rbac).
 
-1. Open organization **Settings** and navigate to **Usage Configuration**.
+1. Go to **Settings** > **Organization** > **Usage Limits**, and select the **Organization** tab.
 2. For **Evaluator spend limit**, enter a USD amount. The unit is `/ week`. Leave blank for no limit.
 3. Click **Save**.
 

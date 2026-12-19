@@ -21,7 +21,7 @@
 >
 > 从自托管版本 0.16.0 开始，不再跟踪 [Self-hosted](/langsmith/self-hosted) 部署的长期跟踪使用情况。对于这些部署，**仅限长期**保留过滤器始终显示零结果。
 >
-> **代理服务器使用** 使用单独的数据源。欲了解更多详情，请参阅[Agent Server usage section](/langsmith/granular-usage#langsmith-deployment-usage-kind%3Dlangsmith_deployments)。LangSmith 提供精细的计费使用 API，可让您检索按工作区、项目、用户或 API 密钥细分的详细使用数据。同一端点支持两个计费域，通过 `kind` 查询参数选择：
+> **代理服务器使用** 使用单独的数据源。更多详情请参阅[Agent Server usage section](/langsmith/granular-usage#langsmith-deployment-usage-kind%3Dlangsmith_deployments)。LangSmith 提供精细的计费使用 API，可让您检索按工作区、项目、用户或 API 密钥细分的详细使用数据。同一端点支持两个计费域，通过 `kind` 查询参数选择：
 
 * **跟踪使用**（`kind=traces`，默认）：摄取的跟踪数量。
 * **代理服务器使用情况** (`kind=langsmith_deployments`)：[LangSmith Agent Server](/langsmith/billing) 执行的节点、代理运行和代理正常运行时间。
@@ -42,28 +42,28 @@
 
 ## 在用户界面中查看
 
-您还可以在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-granular-usage)中查看详细的使用情况数据：1. 导航至 **设置** > **计费和使用情况**
-2. 选择 **粒度使用** 选项卡
-3. 在 **LangSmith Traces** 和 **Agent Server** 子选项卡之间切换以查看每个域。活动子选项卡反映在 URL（`?tab=traces` 或 `?tab=agent_server`）中，因此您可以为页面添加书签以登陆到同一视图上。
-4. 使用控件来：
-   * 选择时间范围（最近 7 天、30 天、3 个月、6 个月、1 年或自定义）
-   * 按工作区、项目、用户或 API 密钥分组
-   * 过滤到特定工作区
-   * 在 **LangSmith 跟踪** 选项卡上，可选择按保留层 (`All Retention` / `Long-lived only` / `Short-lived only`) 进行筛选
-5. 单击 **导出 CSV** 下载活动选项卡的数据。
+您还可以在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-granular-usage)中查看详细的使用情况数据：1. 导航到 **设置** > **组织** > **使用情况仪表板**，然后选择 **精细使用情况** 选项卡。
+2. 在 **LangSmith Traces**、**Agent Server** 和 **Sandboxes** 子选项卡之间切换以查看每个域。当为您的组织启用 [sandboxes](/langsmith/sandboxes) 时，会出现 **沙箱** 子选项卡，并且查看它需要 `organization:billing:read` 权限。活动子选项卡反映在 URL 中（`?tab=traces`、`?tab=agent_server` 或 `?tab=sandboxes`），因此您可以为页面添加书签以登陆到同一视图上。
+3. 使用控件来：
+   * 选择时间范围。
+   * 按工作区、代理环境、用户或 API 密钥分组。
+   * 过滤到特定工作区。
+   * 在 **LangSmith 跟踪** 子选项卡上，按保留层 (`All Retention` / `Long-lived only` / `Short-lived only`) 进行筛选。
+   * 在 **沙箱** 子选项卡上，按资源类型进行筛选并按工作区或资源进行分组。
+4. 单击 **导出 CSV** 以下载活动选项卡的数据。
 
-时间范围和工作区过滤器在两个子选项卡之间共享，切换选项卡会保留您选择的内容。 **代理服务器** 选项卡显示三张统计数据卡（执行的节点总数/代理运行总数/代理运行时间总计（秒））以及垂直堆叠的每个指标一张图表，因为这三个指标使用不同的单位。
+切换子选项卡可保留您的时间范围和工作区过滤器。 **代理服务器** 子选项卡显示三个统计卡（执行的节点总数/代理运行总数/代理运行时间总计（秒））以及垂直堆叠的每个指标一张图表，因为这三个指标使用不同的单位。
 
-## 查询参数
+## 查询参数粒度使用端点接受以下查询参数：
 
-粒度使用端点接受以下查询参数：|参数|类型 |必填 |描述 |
+|参数|类型 |必填 |描述 |
 | - | - | - | - |
 | `start_time` |日期时间 |是的 |时间范围的开始（ISO 8601 格式）。 |
 | `end_time` |日期时间 |是的 |时间范围结束。必须在`start_time`之后。 |
 | `workspace_ids` | UUID 数组 |是的 |将结果过滤到特定工作区。 |
 | `kind` |字符串|没有 | `traces`（默认）或`langsmith_deployments`。选择计费域。 |
 | `group_by` |字符串|没有 |分组依据的维度。其中之一：`workspace`、`project`、`user`、`api_key`。默认值：`workspace`。 |
-| `trace_tier` |字符串|没有 |仅痕量截留过滤器：`longlived` 或 `shortlived`。省略所有保留。 `kind=langsmith_deployments` 时忽略。 |
+| `trace_tier` |字符串|没有 |仅痕量截留过滤器：`longlived` 或 `shortlived`。省略所有保留。 `kind=langsmith_deployments` 时被忽略。 |
 
 ### 日粒度合约
 
@@ -232,7 +232,7 @@ for record in data["usage"]:
 }
 ```
 
-|领域 |描述 |
+|领域|描述 |
 | - | - |
 | `nodes_executed` |该时间段内总共执行了LangGraph个节点。 |
 | `agent_runs` |时间段内代理运行总数（图形调用）。 |
@@ -304,7 +304,7 @@ group_by=workspace" \
 GET /api/v1/orgs/current/billing/granular-usage/export
 ```与数据端点相同的查询参数，包括`kind`。返回每个（时间段、维度）元组一行的 CSV 文件。所有维度列始终存在；仅填充与所选 `group_by` 匹配的列。
 
-对于 `kind=traces`，值列是 `Traces`。对于 `kind=langsmith_deployments`，值列为 `Nodes Executed`、`Agent Runs` 和 `Agent Uptime (seconds)`。
+对于`kind=traces`，值列是`Traces`。对于 `kind=langsmith_deployments`，值列为 `Nodes Executed`、`Agent Runs` 和 `Agent Uptime (seconds)`。
 
 |专栏 |出现时间 |
 | - | - |
@@ -348,11 +348,11 @@ group_by=workspace" \
 
 ## 分组选项
 
-`group_by` 参数决定如何聚合使用数据：|价值|描述 |返回尺寸 |适用于 |
+`group_by` 参数决定如何聚合使用数据：|价值|描述 |返回尺寸 |可用于 |
 | - | - | - | - |
 | `workspace` |按工作区分组 | `workspace_id`、`workspace_name` |两种 |
 | `project` |按项目分组| `project_id`、`project_name` |两种 |
-| `user` |按用户分组 | `user_id`、`user_email` |两种 |
+| `user` |按用户分组| `user_id`、`user_email` |两种 |
 | `api_key` |按 API 密钥分组 | `api_key_short_key` |两种 |
 
 对于跟踪使用，“项目”指的是[LangSmith tracer session](/langsmith/observability-concepts)。对于代理服务器用法，“项目”是指代理服务器（已部署的代理）。

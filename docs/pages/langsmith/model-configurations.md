@@ -4,7 +4,7 @@
 
 Manage model configurations and control their availability across LangSmith features.
 
-Model configurations define the model and parameters that LangSmith features use when calling an AI provider. A single shared library of configurations spans your entire [workspace](/langsmith/administration-overview#workspaces), so any configuration you create is available across the following features without duplication:
+Model configurations define the model and parameters that LangSmith features use when calling an AI provider. You create a configuration once and can enable it for any of the following features:
 
 * [**Playground**](/langsmith/prompt-engineering-concepts)
 * [**Evaluators**](/langsmith/evaluation)
@@ -13,20 +13,27 @@ Model configurations define the model and parameters that LangSmith features use
 * [**Insights**](/langsmith/insights)
 * [**LLM Gateway**](/langsmith/llm-gateway-model-configurations)
 
-Creating, editing, and deleting configurations requires `workspaces:manage-model-configs`. [Workspace Admins](/langsmith/rbac#workspace-admin) include this permission. Feature defaults and provider restrictions use separate administration permissions.
+A configuration belongs to one of two scopes:
+
+* **[Workspace](#workspace-scoped-model-configurations)**: Available only in its [workspace](/langsmith/administration-overview#workspaces). Creating, editing, and deleting these configurations requires `workspaces:manage-model-configs`, which [Workspace Admins](/langsmith/rbac#workspace-admin) include.
+* **[Organization](#organization-scoped-model-configurations)**: Shared with every workspace in the organization, on Self-hosted and Cloud Enterprise only. Creating these configurations requires `organization:manage-model-configs`.
+
+Feature defaults and provider restrictions use separate permissions. See [Configure feature access](#configure-feature-access).
 
 Configurations can also carry [OAuth client credentials](#oauth-client-credentials), so LangSmith mints short-lived bearer tokens against your IdP at request time instead of using a static API key.
 
+In a personal organization, workspace settings paths omit the **Workspace** step. Open **Settings** > **Models** directly.
+
 ## Feature Access
 
-The **Feature Access** table controls provider and model availability independently for each LangSmith feature.
+The **Feature Access** tab has a table that controls provider and model availability independently for each LangSmith feature.
 
 | **Feature** | **Model selection experience** |
 | - | - |
 | Playground | Full model controls—view and adjust all parameters. No built-in models; relies on workspace configurations. |
 | Evaluators | Full model controls—view and adjust all parameters. No built-in models; relies on workspace configurations. |
 | Fleet | Choose from a curated list by default. You can also add custom workspace configurations. |
-| Engine | Choose from a curated list by default. You can also add custom workspace configurations. |
+| Chat or Ask Engine | Choose from a curated list by default. You can also add custom workspace configurations. |
 | Insights (Thinking) | Model used for deep analysis. Choose from a curated list with provider recommendations by default. You can also add custom workspace configurations. |
 | Insights (Summarization) | Model used for lightweight summarization. Choose from a curated list with provider recommendations by default. You can also add custom workspace configurations. |
 
@@ -38,35 +45,77 @@ All features support custom workspace configurations, so you can use any provide
 
 ### Configure feature access
 
-Setting feature default models requires `workspaces:settings:manage` or `workspaces:manage`. Changing workspace model or provider restrictions requires `workspaces:security-policy:manage` or `workspaces:manage`. Changing which features a model configuration is available in also works with `workspaces:manage-model-configs`. In the UI, disabling the current default also requires permission to clear it.
+The permissions you need depend on the change:
+
+* **Default models**: `workspaces:settings:manage` or `workspaces:manage`.
+* **Provider and built-in model restrictions**: `workspaces:security-policy:manage` or `workspaces:manage`.
+* **Workspace-scoped configuration availability**: `workspaces:manage-model-configs`.
+* **Organization-scoped configuration availability**: `workspaces:manage-model-configs` to open the picker, and `organization:manage-model-configs` to save the change. The change applies in every workspace.
+
+Disabling the model that is a feature's current default also clears the default, so it also requires `workspaces:settings:manage` or `workspaces:manage`.
 
 To configure feature access in the [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-model-configurations):
 
-1. Navigate to **Settings** > **Model configurations**.
-2. In the **Feature Access** table, find the feature you want to configure.
-3. Click **Enabled Providers** and toggle providers on or off for that feature.
-4. Click **Available Models** and select which models users can choose from.
+1. Go to **Settings** > **Workspace** > **Models** > **Feature Access**.
+2. Find the feature you want to configure.
+3. Open the picker in the feature's **Enabled Providers** column and toggle providers on or off.
+4. Open the picker in the feature's **Available Models** column and select which models users can choose from.
 5. Use the **Default Model** dropdown to set the model preselected when users open the feature.
 
 > [!NOTE]
 >
-> Providers disabled for the whole organization in **Settings** > **Model providers** appear locked in this table and can't be re-enabled per workspace. See [Organization-wide provider control](#organization-wide-provider-control).
+> Providers that the organization disables appear locked in this table. Workspace admins cannot enable them. See [Organization-wide provider control](#organization-wide-provider-control).
 
 ## Organization-wide provider control
 
 Provider availability is controlled at two levels:
 
-* **Organization** (organization admins): turn a provider on or off for the **entire organization**—every [workspace](/langsmith/administration-overview#workspaces) and every feature. Managed in **Settings** > **Model providers**.
-* **Workspace** (workspace admins): the [Feature Access](#feature-access) table above, which controls provider and model availability **per feature** within a single workspace.
+* **Organization** (organization admins): turn a provider on or off for the **entire organization**—every feature in every [workspace](/langsmith/administration-overview#workspaces)'s Feature Access table.
+* **Workspace** (workspace admins): use [Feature Access](#feature-access) to restrict providers **per feature** within a single workspace.
 
-The organization level takes precedence. A provider disabled for the organization is unavailable in every workspace and every feature, and shows as **locked** in each workspace's Feature Access table—workspace admins can see it but can't re-enable it. Workspaces choose only among the providers the organization allows.
+The organization level takes precedence. A provider disabled for the organization shows as **locked** in each workspace's Feature Access table—workspace admins can see it but can't re-enable it. Workspaces choose only among the providers the organization allows.
+
+This setting does not block [LLM Gateway](/langsmith/llm-gateway) requests. To control which providers and models the gateway accepts, use [model access policies](/langsmith/llm-gateway-model-access-policies).
 
 Managing organization-wide providers requires `organization:security-policy:manage`, included in the [Organization Admin](/langsmith/rbac#organization-admin) and Organization Operator roles, and is available on LangSmith [Cloud](/langsmith/cloud) and [Self-hosted](/langsmith/self-hosted) for organizations (not personal accounts).
 
 ### Disable a provider for the organization
 
-1. Navigate to the [Model providers](https://smith.langchain.com/settings/model-providers) page under **Settings**.
+1. Go to **Settings** > **Organization** > **Models** and select **Providers** if the tab appears.
 2. Toggle a provider off to disable it across the organization, or on to re-enable it.
+
+## Workspace-scoped model configurations
+
+The table under **Settings** > **Workspace** > **Models** > **Configurations** lists your workspace's named model configurations. Configurations you create in LangSmith (including from the [Playground](/langsmith/managing-model-configurations)) appear here, and you can enable them for any feature in [Feature Access](#configure-feature-access).
+
+### Create a configuration
+
+1. Go to **Settings** > **Workspace** > **Models** > **Configurations**.
+2. Click **Create**.
+3. Select a **Provider** and **Model**.
+4. Enter the **API Key Name**—the name of the secret in your workspace that stores the provider API key.
+5. Adjust parameters as needed. Parameters are grouped into sections for:
+
+   * **Standard sampling settings**: temperature, top P, top K, presence penalty, frequency penalty, max output tokens
+   * **Reasoning**: reasoning effort, service tier
+   * **Provider config**: provider API, base URL
+   * **Options**: stop sequences, seed, JSON mode, extra headers, requests per second, extra parameters
+
+   Available parameters vary by provider—refer to your provider's documentation for details.
+6. Click **Save**, enter a preset name, and click **Save preset**.
+
+A new configuration is available in the Playground and evaluators. To use it in Fleet, Engine, or Insights, select it in that feature's **Available Models** column in [Feature Access](#configure-feature-access).
+
+### Edit a configuration
+
+1. On the **Configurations** tab, click the overflow menu  next to the configuration.
+2. Select **Edit**.
+3. Change the configuration and click **Update**. Click **Update** again to confirm.
+
+### Delete a configuration
+
+1. On the **Configurations** tab, click the overflow menu  next to the configuration.
+2. Select  **Delete** and confirm.
 
 ## Organization-scoped model configurations
 
@@ -78,24 +127,18 @@ Managing organization-wide providers requires `organization:security-policy:mana
 
 [Organization admins](/langsmith/rbac#organization-admin) can create model configurations at the organization level, so a single configuration is available across every [workspace](/langsmith/administration-overview#workspaces) in the organization without duplicating it per workspace.
 
-Organization-scoped configurations appear alongside workspace-scoped configurations in the **Configurations** table on each workspace's **Settings** > **Model configurations** page. To make an org-scoped configuration available in Fleet, Playground, Evaluators, or other features, a [workspace admin](/langsmith/rbac#workspace-admin) must enable it in the [Feature Access](#feature-access) table for that workspace.
+Workspace **Configurations** lists only workspace-scoped configurations. Find organization-scoped configurations in organization settings. Changes to feature availability on a shared configuration apply across workspaces. For the required permissions, see [Configure feature access](#configure-feature-access). Create a workspace-scoped configuration if you need separate availability settings for one workspace.
 
 ### Create an organization-scoped configuration
 
-Creating an organization-scoped configuration requires the [Organization Admin](/langsmith/rbac#organization-admin) role:
+Creating an organization-scoped configuration requires `organization:manage-model-configs`:
 
-1. Navigate to **Settings** > **Model configurations** at the organization level.
-2. Under **Configurations**, click **+ Create**.
+1. Go to **Settings** > **Organization** > **Models** and select **Configurations** if the tab appears.
+2. Click **Create**.
 3. Select a **Provider** and **Model**, and complete the remaining fields.
-4. Click **Save**.
+4. Click **Save**, enter a preset name, and click **Save preset**.
 
-### Enable an org-scoped configuration in a workspace
-
-After an org-scoped configuration is created, workspace admins must enable it before it appears in workspace features:
-
-1. In the workspace, navigate to **Settings** > **Model configurations**.
-2. Find the org-scoped configuration in the **Configurations** table.
-3. In the **Feature Access** table, enable the configuration for each feature where it should appear.
+As with workspace configurations, a new organization-scoped configuration is available in the Playground and evaluators. To use it in Fleet, Engine, or Insights, enable it in [Feature Access](#configure-feature-access). The change applies in every workspace.
 
 ### Limitations
 
@@ -105,36 +148,11 @@ Keep the following constraints in mind when working with org-scoped configuratio
 * **Workspace takes precedence on name collision.** When a workspace configuration and an org-scoped configuration share the same name, the workspace version takes precedence.
 * **Secrets store location.** On LangChain Cloud (non-BYOC), secrets for org-scoped configurations are stored on the LangChain Cloud control plane. In a BYOC deployment, you can configure where model secrets are written using the data-plane switcher.
 
-## Configurations
+## Personal keys
 
-The **Configurations** table is a shared library of named model configurations for your workspace. Configurations you create in LangSmith (including from the [Playground](/langsmith/managing-model-configurations)) appear here and you can reuse them across all features.
+Use the **Personal Keys** tab to manage your own model provider keys for Fleet agents. The tab is available if your organization requires personal model keys for Fleet and you have permission to edit Fleet agents.
 
-### Create a configuration
-
-1. Navigate to **Settings** > **Model configurations**.
-2. Under **Configurations**, click **+ Create**.
-3. Select a **Provider** and **Model**.
-4. Enter the **API Key Name**—the name of the secret in your workspace that stores the provider API key.
-5. Adjust parameters as needed. Parameters are grouped into sections for:
-
-   * **Standard sampling settings**: temperature, top P, top K, presence penalty, frequency penalty, max output tokens
-   * **Reasoning**: reasoning effort, service tier
-   * **Provider config**: provider API, base URL
-   * **Options**: stop sequences, seed, JSON mode, extra headers, requests per second, extra parameters
-
-   Available parameters vary by provider—refer to your provider's documentation for details.
-6. Click **Save**.
-
-### Edit a configuration
-
-1. In the **Configurations** table, click the overflow menu  next to the configuration.
-2. Select **Edit**.
-3. Update the configuration and click **Save**.
-
-### Delete a configuration
-
-1. In the **Configurations** table, click the overflow menu  next to the configuration.
-2. Select  **Delete** and confirm.
+Go to **Settings** > **Workspace** > **Models** > **Personal Keys**.
 
 ## OAuth client credentials
 
@@ -150,17 +168,20 @@ OAuth client credentials are available on every [plan](/langsmith/pricing-plans)
 
 Configuring OAuth requires the [Workspace Admin](/langsmith/rbac#workspace-admin) role, or a [custom role](/langsmith/rbac#custom-roles) with the `workspaces:manage-model-configs` permission. Members without it see the OAuth fields disabled, with a masked secret hint. In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-model-configurations):
 
-1. Navigate to **Settings** > **Model configurations** and either click **+ Create** or open an existing row through the overflow menu  > **Edit**.
-2. Select a compatible provider and configure model parameters as usual.
-3. Toggle **Use Custom OAuth** on.
-4. Fill the OAuth fields:
+1. Go to **Settings** > **Workspace** > **Models** > **Configurations**.
+2. Click **Create**, or open a configuration's overflow menu  and select **Edit**.
+3. Select a compatible provider and configure model parameters as usual.
+4. Toggle **Use Custom OAuth** on.
+5. Fill the OAuth fields:
    * **Token URL**: the IdP token endpoint, for example `https://login.example.com/oauth/token`.
    * **Client ID**: the OAuth client identifier.
    * **Client Secret**: the OAuth client secret. Encrypted at rest.
    * **Token Endpoint Auth Method**: `client_secret_basic` or `client_secret_post`.
    * **Extra parameters**: key/value rows sent in the token request body. Use these rows for `scope`, `audience`, `resource`, or any other parameter the IdP expects. Add one row per value when sending multiple scopes; duplicate keys are sent as multi-value pairs.
    * **Extra headers**: additional headers sent with the token request. Reserved headers such as `Authorization` are rejected at save time.
-5. Click **Save**.
+6. Save the configuration:
+   * For a new configuration, click **Save**, enter a preset name, and click **Save preset**.
+   * For an existing configuration, click **Update**, then click **Update** again to confirm.
 
 ![Model configuration Create modal in LangSmith Settings with Use Custom OAuth toggled on, showing Token URL, Client ID, masked Client Secret, and Token Endpoint Auth Method set to HTTP Basic.](https://mintcdn.com/langchain-5e9cc07a/8fWMAwmd5vok0QuC/langsmith/images/model-config-oauth-create-light.png?fit=max\&auto=format\&n=8fWMAwmd5vok0QuC\&q=85\&s=28ae7c822f8a52653b8820ceffe59b72)
 

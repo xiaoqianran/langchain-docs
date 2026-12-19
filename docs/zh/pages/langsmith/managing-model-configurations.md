@@ -19,7 +19,7 @@
 
 ## 模型配置
 
-[Model configurations](/langsmith/model-configurations) 定义提示运行时所针对的参数。配置在您的工作区中共享 - 此处保存的任何配置都可以在其他 LangSmith 功能中使用，并且管理员可以在 **设置** > **模型配置** 中查看。有关特定设置的详细信息，请参阅模型提供商的文档（例如，[Anthropic](https://platform.claude.com/docs/en/api/messages) 或 [OpenAI](https://platform.openai.com/docs/api-reference/responses/create)）。
+[Model configurations](/langsmith/model-configurations) 定义提示运行时所针对的参数。您在 Playground 中保存的配置可在整个工作区的 Playground 和评估器中使用。管理员可以使用其他 [workspace configurations](/langsmith/model-configurations#workspace-scoped-model-configurations) 对其进行管理，并可以启用它以实现 [Feature Access](/langsmith/model-configurations#configure-feature-access) 中的其他功能。有关特定设置的详细信息，请参阅模型提供商的文档（例如，[Anthropic](https://platform.claude.com/docs/en/api/messages) 或 [OpenAI](https://platform.openai.com/docs/api-reference/responses/create)）。
 
 ### 创建保存的配置1. 在 **模型配置** 选项卡中，根据需要调整模型配置 - 您可以选择[saved configuration to edit](#edit-configurations)。
 2. 单击顶栏中的 **另存为** 按钮。
@@ -43,7 +43,7 @@
 
 **额外参数** 字段允许您传递 LangSmith 接口中不直接支持的其他模型参数。这在两种情况下特别有用：
 
-1. 当模型提供商发布尚未集成到LangSmith接口的新参数时。您可以以 JSON 格式指定这些参数以便立即使用它们。例如：
+1. 当模型提供商发布尚未集成到LangSmith接口中的新参数时。您可以以 JSON 格式指定这些参数以便立即使用它们。例如：
 
    ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    {
@@ -62,7 +62,7 @@
 ## 工具设置
 
 [*Tools*](/langsmith/prompt-engineering-concepts#tools) 使您的法学硕士能够执行诸如搜索网络、查找信息等任务。在“工具设置”选项卡中，您可以管理 LLM 使用和访问您在提示中定义的工具的方式，包括：* **并行工具调用**：在适当的时候并行调用多个工具。这允许模型同时从不同来源收集信息。 （取决于并行执行的模型支持。）
-* **工具选择**：选择模型可以访问的工具。更多详情请参考[Use tools in a prompt](/langsmith/use-tools)。
+* **工具选择**：选择模型可以访问的工具。详情请参阅[Use tools in a prompt](/langsmith/use-tools)。
 
 要管理工作区中可用的工具，包括跨提示启用、禁用和编辑工具，请参阅[Manage tools with the registry](/langsmith/use-tools#manage-tools-with-the-registry)。
 

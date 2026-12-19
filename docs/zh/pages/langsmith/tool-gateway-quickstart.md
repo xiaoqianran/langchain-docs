@@ -14,7 +14,7 @@
 
 ## 开始之前
 
-您需要：* **A LangSmith [Plus or Enterprise plan](https://www.langchain.com/pricing).**
+您需要：* **任意 [plan](https://www.langchain.com/pricing) 上的 LangSmith 帐户。**
 * **工作区管理员[role](/langsmith/rbac#workspace-roles)。**此快速入门为整个工作区添加了服务器和工具包，这需要工作区管理员。工作区编辑者只能添加个人服务器和套件。如果这适用于您，请按照以下说明中的个人选项进行操作。
 * **A [personal access token](/langsmith/create-account-api-key).** 创建服务器和工具包需要用户凭据。服务密钥不适用于这些步骤。
 * **您的工作区 ID**。每个 API 请求都会在 `X-Tenant-Id` 标头中发送它。

@@ -23,7 +23,7 @@
 
 ## 选择你的安全带
 
-自 [VS Code 1.143](https://code.visualstudio.com/updates/v1_143) 起，Copilot 默认在新的 Copilot 线束上运行，您仍然可以从线束选择器切换回旧的本地线束。每个都有自己的端点和设置。只有本地线束发送[Git information](#trace-metadata)，因此如果您希望使用存储库和分支标记您的跟踪，请使用它。
+自 [VS Code 1.143](https://code.visualstudio.com/updates/v1_143) 起，Copilot 默认在新的 Copilot 线束上运行，您仍然可以从线束选择器切换回旧的本地线束。每个都有自己的端点和设置。 VS Code 已弃用本地线束，并将于 2027 年 2 月将其删除。请参阅 [Move from Local to Copilot](https://code.visualstudio.com/docs/agents/run/move-to-copilot)。
 
 ## 配置跟踪当设置了 `COPILOT_OTEL_ENABLED`、`OTEL_EXPORTER_OTLP_ENDPOINT` 或 `github.copilot.chat.otel.enabled` 设置（本地线束）时，Copilot Chat 会启用 OTel 发射。将 Copilot 聊天跟踪发送到 LangSmith 的最简单方法是在启动 VS Code 之前导出以下环境变量：
 
@@ -42,7 +42,7 @@ export OTEL_EXPORTER_OTLP_HEADERS="x-api-key=<your_langsmith_api_key>,Langsmith-
 | `COPILOT_OTEL_PROTOCOL` | OTLP 协议。使用 `http` 定位 LangSmith 的 HTTP OTLP 摄取端点。 |
 | `COPILOT_OTEL_ENDPOINT` | LangSmith OTLP 端点。在 Local 线束上，它优先于 `OTEL_EXPORTER_OTLP_ENDPOINT`，而在 Copilot 线束上，它仅在未设置该变量时使用。 |
 | `COPILOT_OTEL_CAPTURE_CONTENT` |捕获本地线束上跨度上的完整提示、响应、工具参数和工具结果。默认关闭。 |
-| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` |副驾驶安全带上捕获的内容相同。默认关闭。 |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | Copilot 线束的内容捕获设置相同。默认关闭。 |
 | `OTEL_EXPORTER_OTLP_HEADERS` | OTLP 导出器的身份验证标头。使用 `x-api-key=<your_langsmith_api_key>` 和 `Langsmith-Agent-Id=<your-agent-id>,Langsmith-Agent-Environment=production` 将跟踪路由到已注册的 [agent and environment](/langsmith/log-traces-to-agent)。 |
 
 该端点用于 Copilot 线束，它完全按照写入的方式发送到 URL。本地线束自行添加 `/v1/traces`，因此请改用 `https://api.smith.langchain.com/otel`。VS Code 必须继承这些环境变量，因此在启动编辑器之前，请在启动 VS Code 的 shell 会话中导出它们（例如，通过将它们添加到 `~/.zshrc`、`~/.bashrc` 或 shell 配置文件）。
@@ -80,7 +80,7 @@ Copilot 线束改为读取自己的设置：`chat.agentHost.otel.enabled`、`cha
 
 ### 跟踪元数据
 
-LangSmith 添加了与 Claude Code、Codex 和 Cursor 插件发送的相同的 [coding agent metadata](/langsmith/coding-agent-metadata-contract)，因此 Copilot 跟踪可以使用相同的过滤器和图表。每个对话被分组为一个线程，并且`ls_integration`设置为`copilot`。在本地线束上，顶级运行包括打开文件夹的分支和提交，以及具有远程文件夹时的存储库详细信息。您不需要为此打开任何东西。 Copilot 线束不会发送 Git 信息，因此这些字段不会出现在其跟踪中。
+LangSmith 添加了与 Claude Code、Codex 和 Cursor 插件发送的相同的 [coding agent metadata](/langsmith/coding-agent-metadata-contract)，因此 Copilot 跟踪可以使用相同的过滤器和图表。每个对话被分组为一个线程，并且`ls_integration`设置为`copilot`。顶级运行包括打开文件夹的分支和提交，以及具有远程时的存储库详细信息。您不需要为此打开任何东西。
 
 ## 故障排除
 

@@ -18,7 +18,7 @@
 * **控制**：设置阻止工具调用或在运行之前需要批准的策略。
 * **可见性**：记录每个工具调用的跟踪，显示哪个工具运行以及由谁运行。> [!注意]
 >
-> 工具网关已在 LangSmith [Plus and Enterprise plans](https://www.langchain.com/pricing) 上可用。
+> 工具网关适用于所有LangSmith [plan](https://www.langchain.com/pricing)。在免费和开发者计划中，某些功能（例如 [policies](/langsmith/tool-gateway-policies) 和 [profiles](/langsmith/tool-gateway-connect-accounts#connect-an-account-for-a-profile)）需要 Plus 或企业计划。
 >
 > 它运行于：
 >
@@ -34,7 +34,7 @@
 2. 如果拒绝策略匹配，则阻止呼叫。
 3. 附加调用者存储的服务器凭据，或要求调用者连接。
 4. 如果批准策略匹配，则请求呼叫者批准呼叫。
-5. 将呼叫转发至 MCP 服务器，并在[tracing](/langsmith/tool-gateway-traces) 打开时记录跟踪。
+5. 将呼叫转发到 MCP 服务器，并在[tracing](/langsmith/tool-gateway-traces) 打开时记录跟踪。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 flowchart LR

@@ -29,7 +29,7 @@
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 smithdb:
   topology: unified
-```统一模式运行一个 `smithdb all` 副本，其大小由 [unified tiers](#unified-tiers) 确定。当 Pod 重新启动或从节点故障中恢复时，查询会失败。 LangSmith 在 Redis 中对传入跟踪进行排队，并在 Pod 再次运行时写入它们，因此摄取会被延迟而不是被丢弃。 PodDisruptionBudget 可防止节点耗尽驱逐 pod。
+```统一模式运行一个 `smithdb all` 副本，其大小由 [unified tiers](#unified-tiers) 决定。当 Pod 重新启动或从节点故障中恢复时，查询会失败。 LangSmith 在 Redis 中对传入跟踪进行排队，并在 Pod 再次运行时写入它们，因此摄取会被延迟而不是被丢弃。 PodDisruptionBudget 可防止节点耗尽驱逐 pod。
 
 ### 专用查询服务
 
@@ -45,7 +45,7 @@ smithdb:
 
 ## 选择并扩展层级
 
-这些层不是吞吐量限制或规定的配置。 CPU、内存和缓存大小是每个副本的。缓存大小是每个副本获取的卷：网络连接磁盘上的声明大小，或本地 SSD 上的 `emptyDir` 限制。选择测试的摄取率和查询率最接近或超过您预期的稳态负载的层。要估计当前的跟踪量，请打开 LangSmith 中的 **设置 > 使用**。参见[Granular billable usage](/langsmith/granular-usage)。
+这些层不是吞吐量限制或规定的配置。 CPU、内存和缓存大小是每个副本的。缓存大小是每个副本获取的卷：网络连接磁盘上的声明大小，或本地 SSD 上的 `emptyDir` 限制。选择测试的摄取率和查询率最接近或超过您预期的稳态负载的层。要估计当前的跟踪量，请打开 LangSmith 中的 **设置 > 组织 > 使用仪表板**。参见[Granular billable usage](/langsmith/granular-usage)。
 
 如果您无法测量负载，请从 `small` 开始并按比例增加。
 

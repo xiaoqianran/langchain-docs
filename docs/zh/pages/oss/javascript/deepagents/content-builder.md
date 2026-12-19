@@ -54,7 +54,7 @@ Node.js 18 或更高版本。
 >
 > * Node.js 和 npm。
 >
-> * 您选择的模型提供商的 API 密钥。
+> * 仅当您的模型需要时才提供提供商 API 密钥。
 >
 > **1。创建项目**
 >
@@ -109,9 +109,9 @@ Node.js 18 或更高版本。
 > **1。添加工具**
 >
 > 创建搜索和图像工具。 Markdown 研究笔记使用代理文件系统（`write_file`）。封面和社交图片在本地`mda dev`期间写入主机上的项目目录下。
+>> 创建`tools/content.ts`：
 >
-> 创建`tools/content.ts`：
->> ```ts tools/content.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```ts tools/content.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { tool } from "@langchain/core/tools";
 > import * as z from "zod";
 > import * as fs from "node:fs";

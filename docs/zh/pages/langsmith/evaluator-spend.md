@@ -33,8 +33,8 @@
 | [Evaluators page dashboard](#evaluators-page-dashboard) | **左侧边栏中的评估者** |所有工作区成员 |
 | [Evaluators table](#evaluators-table)（消费、消费状态）| **左侧边栏中的评估者** |所有工作区成员 |
 | [Environments & Datasets tab](#environments-%26-datasets-tab-on-an-evaluator) |打开评估器，**环境和数据集** |所有工作区成员 |
-| [Organization default spend limit](#set-an-organization-default-spend-limit) |组织 **设置** > **使用配置** | `organization:read`查看； `organization:usage-controls:manage` 编辑 |
-| [Per-evaluator override](#override-the-default-for-an-attached-environment-or-dataset) |编辑评估器 > **高级** > **支出限额** |所有会员均可查看，需要`organization:usage-controls:manage`编辑 |> [卡][Set your first limit](#set-an-organization-default-spend-limit)
+| [Organization default spend limit](#set-an-organization-default-spend-limit) | **设置** > **组织** > **使用限制** > **组织**（仅限企业）| `organization:read`查看； `organization:usage-controls:manage` 编辑 |
+| [Per-evaluator override](#override-the-default-for-an-attached-environment-or-dataset) |编辑评估器 > **高级** > **支出限额** |所有会员均可查看，需要`organization:usage-controls:manage`编辑|> [卡][Set your first limit](#set-an-organization-default-spend-limit)
 >
 > 打开组织 **设置** 并定义一个每周上限，该上限适用于组织中所有工作区中每个代理环境和数据集的所有评估器附件。
 
@@ -70,7 +70,7 @@
 
 打开评估器并选择 **环境和数据集** 选项卡以查看每个环境或数据集的支出和限制：
 
-* **支出（本周）**：自世界标准时间周一 12 点以来评估者在该环境或数据集上的 LLM 总成本。
+* **支出（本周）**：自 UTC 星期一 12 点以来评估者在该环境或数据集上的 LLM 总成本。
 * **支出限额百分比**：进度条显示自世界标准时间周一 12 点以来的支出限额。
 * **每周限制**：该环境或数据集的有效每周限制，组织默认值或自定义覆盖。
 
@@ -82,11 +82,11 @@
 
 > [!注意]
 >
-> 设置和编辑组织默认值需要`organization:usage-controls:manage`[permission](/langsmith/rbac)。
+> 组织默认值在 [Enterprise plan](/langsmith/pricing-plans) 上可用。设置和编辑需要`organization:usage-controls:manage`[permission](/langsmith/rbac)。
 
-1. 打开组织**设置**并导航至**使用配置**。
+1. 转至 **设置** > **组织** > **使用限制**，然后选择 **组织** 选项卡。
 2. 对于**评估者支出限额**，输入美元金额。单位是`/ week`。留空表示没有限制。
-3. 单击“**保存**”。如果未设置组织默认值，则附加的代理环境和数据集不受限制，除非配置了自定义覆盖。清除默认值会删除当前继承它的每个附加代理环境或数据集的上限。
+3. 单击**保存**。如果未设置组织默认值，则附加的代理环境和数据集不受限制，除非配置了自定义覆盖。清除默认值会删除当前继承它的每个附加代理环境或数据集的上限。
 
 更改默认值仅更新附加的代理环境和继承它的数据集。自定义覆盖被保留。
 
@@ -117,13 +117,13 @@
 
 ## 配置模型定价
 
-设置支出限制后，评估程序只能在支持的模型（OpenAI、Anthropic 和 Gemini）上运行，并且模型需要配置定价。未配置定价的模型不能在评估器中使用。
+设置支出限制后，评估器只能在支持的模型（OpenAI、Anthropic 和 Gemini）上运行，并且模型需要配置定价。未配置定价的模型不能在评估器中使用。
 
 在 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 下为评估者使用的模型配置定价。
 
 ## 故障排除
 
-**创建评估器时遇到问题**：设置限制后，评估器必须使用支持的模型（OpenAI、Anthropic 或 Gemini），并在 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 中输入定价条目。**LangSmith 支出与我的 LLM 提供商发票不匹配**：LangSmith 根据 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 中配置的每个模型费率计算支出，而不是根据提供商的账单。如果您的提供商应用您未添加到 LangSmith 的折扣、定制合同或型号变体，则预计会出现差异。
+**创建评估器时遇到问题**：设置限制后，评估器必须使用受支持的模型（OpenAI、Anthropic 或 Gemini），并在 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 中输入定价。**LangSmith 支出与我的 LLM 提供商发票不匹配**：LangSmith 根据 [Model pricing](/langsmith/cost-tracking#create-a-new-or-modify-an-existing-model-price-entry) 中配置的每个模型费率计算支出，而不是根据提供商的账单。如果您的提供商应用您未添加到 LangSmith 的折扣、定制合同或型号变体，则预计会出现差异。
 
 ## 相关资源
 

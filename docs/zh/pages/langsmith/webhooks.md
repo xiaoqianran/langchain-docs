@@ -8,7 +8,7 @@
 
 > [!注意]
 >
-> 此页面涵盖 **LangSmith 自动化 Webhooks**，自动化规则匹配运行或线程时触发的 POST 通知。如果您正在寻找 **LangGraph API Webhooks**（创建或流式传输运行时传递的回调参数），请参阅 [Use webhooks](/langsmith/use-webhooks)。
+> 此页面涵盖 **LangSmith 自动化 webhook**，自动化规则匹配运行或线程时触发的 POST 通知。如果您正在寻找 **LangGraph API Webhooks**（创建或流式传输运行时传递的回调参数），请参阅 [Use webhooks](/langsmith/use-webhooks)。
 
 当您在自动化操作上添加 Webhook URL 时，每当您定义的规则与任何新的运行或线程匹配时，LangSmith 都会向您的 Webhook 端点发出 POST 请求。
 
@@ -164,7 +164,7 @@ https://api.example.com/langsmith_webhook?secret=38ee77617c3a489ab6e871fbeb2ec87
 
 ### Webhook 自定义 HTTP 标头
 
-如果您想使用 Webhook 发送任何特定标头，可以根据 URL 进行配置。要进行设置，请单击 URL 字段旁边的 `Headers` 选项并添加标头。
+如果您想使用 Webhook 发送任何特定标头，可以针对每个 URL 进行配置。要进行设置，请单击 URL 字段旁边的 `Headers` 选项并添加标头。
 
 > [!注意]
 >
@@ -190,16 +190,16 @@ https://api.example.com/langsmith_webhook?secret=38ee77617c3a489ab6e871fbeb2ec87
 
 1. 选择您的代理，转到**跟踪**，然后选择环境。在 **自动化** 选项卡上，打开 Webhook 规则。
 
-2. 编辑规则的过滤器以需要反馈密钥。在过滤器构建器中，添加条件：
-
-   ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-   eq(feedback_key, "answer_usefulness")
-   ```
-
-   如果规则表单显示搜索栏而不是过滤器构建器，请输入以下查询：
+2. 编辑规则的过滤器以需要反馈密钥。在搜索栏中输入：
 
    ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    feedback.answer_usefulness:*
+   ```
+
+   如果规则表单显示旧版过滤器生成器，请使用：
+
+   ```text theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+   eq(feedback_key, "answer_usefulness")
    ```
 
 3. 保存规则。现在，webhook 规则将跳过任何尚未获得 `answer_usefulness` 分数的运行。当评估器规则运行并附加分数时，Webhook 规则的下一个轮询周期将获取这些运行并将它们发送到您的端点。
@@ -248,7 +248,7 @@ modal setup
 
 首先，LangSmith 需要通过传递秘密来向 Modal 进行身份验证。
 最简单的方法是在查询参数中传递一个秘密。
-要验证此机密，请在 *Modal* 中添加一个机密以对其进行验证。
+要验证此机密，请在 *Modal* 中添加一个机密来验证它。
 按[creating a Modal secret](https://modal.com/docs/guide/secrets) 执行此操作。
 将密钥命名为 `ls-webhook` 并设置一个名为 `LS_WEBHOOK` 的环境变量。
 

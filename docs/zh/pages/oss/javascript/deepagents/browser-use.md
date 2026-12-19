@@ -171,20 +171,24 @@ export QA_START_COMMAND="cd /app && npm run dev -- --host 0.0.0.0 --port 3000"
 
 该代码启动应用程序，等待其响应，然后打开浏览器。然后代理通过`execute`与UI交互。清理前下载屏幕截图：删除沙箱会删除其文件。
 
-安装主机端软件包。 LangSmith版本范围与此Deep Agents后端匹配； `ws` 支持非阻塞应用程序启动：
+> [!注意]
+>
+> 本页上的 LangSmith 沙箱示例需要 `langsmith>=0.18.0` (Python) 或 `langsmith>=0.16.0` (TypeScript)。要升级现有安装，请运行`pip install -U langsmith`或`npm install langsmith@latest`。如果您的代码使用`SandboxClient`，请参阅[Migrate from ⟦T55⟧](/langsmith/sandbox-sdk#migrate-from-sandboxclient)。
+
+安装主机端软件包。 LangSmith版本范围提供`client.sandboxes`并满足Deep Agents对等依赖性； `ws` 支持非阻塞应用程序启动：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npm install deepagents@^1.15.1 langsmith@^0.9.0 @langchain/openai ws
+npm install deepagents@^1.15.1 langsmith@^0.16.0 @langchain/openai ws
 ```
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { writeFile } from "node:fs/promises";
 
 import { createDeepAgent, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox(process.env.QA_SNAPSHOT_ID!);
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox(process.env.QA_SNAPSHOT_ID!);
 const backend = new LangSmithSandbox({ sandbox });
 
 try {
@@ -228,17 +232,17 @@ try {
 }
 ```
 
-`backend.close()` 删除包装的 JavaScript 沙箱，因此不需要额外的 `client.deleteSandbox()` 调用。
+`backend.close()` 删除包装的 JavaScript 沙箱，因此不需要额外的 `sandboxes.deleteSandbox()` 调用。
 
-这些示例使用 `--no-sandbox` 禁用 Chrome 的内部沙箱，以用于 root 运行的沙箱映像。一次性LangSmith沙箱提供外部隔离边界。对于支持 Chrome 内部沙箱的图像，请忽略该标志。
+这些示例使用 `--no-sandbox` 禁用 Chrome 的内部沙箱，以用于 root 运行的沙箱映像。一次性LangSmith沙箱提供外部隔离边界。对于支持 Chrome 内部沙箱的图像，请忽略该标志。屏幕截图是下载到您的计算机上的工件，而不是自动显示给模型的图像。对于模型可见图像，请参阅[Multimodal inputs](/oss/javascript/deepagents/multimodal)。使用独立断言来获得确定性测试结果：代理的报告及其指令不是安全边界。
 
-屏幕截图是下载到您的计算机上的工件，而不是自动显示给模型的图像。对于模型可见图像，请参阅[Multimodal inputs](/oss/javascript/deepagents/multimodal)。使用独立断言来获得确定性测试结果：代理的报告及其指令不是安全边界。
+## 保护浏览器会话
 
-## 保护浏览器会话在浏览器中运行的代码可以使用会话登录的任何帐户以及浏览器可以访问的任何站点。在为代理提供浏览器之前：
+在浏览器中运行的代码可以使用会话登录的任何帐户以及浏览器可以访问的任何站点。在为代理提供浏览器之前：
 
-* 对于Stagehand，使用Browserbase 作为不受信任任务的隔离边界。 `run` 在浏览器内执行模型编写的 JavaScript。请参阅舞台工作人员的[security boundary](https://docs.stagehand.dev/v4/integrations/agent-frameworks/overview#security-boundary)。
+* 对于Stagehand，使用Browserbase 作为不受信任任务的隔离边界。 `run` 在浏览器中执行模型编写的 JavaScript。请参阅 Stagehand 的 [security boundary](https://docs.stagehand.dev/v4/integrations/agent-frameworks/overview#security-boundary)。
 * 对于[sandbox QA path](#test-an-app-with-chrome-in-a-langsmith-sandbox)，LangSmith沙箱是隔离边界。一次性沙箱将 Chrome 和应用程序与您的计算机隔离。
-* 使用测试帐户并测试付款方式进行结账和表单流程，并在进行任何购买操作之前使用[require approval](/oss/javascript/deepagents/human-in-the-loop)。
+* 使用测试帐户并测试付款方式进行结帐和表单流程，并在进行任何购买操作之前使用[require approval](/oss/javascript/deepagents/human-in-the-loop)。
 * 将页面内容视为不受信任的输入。页面可以包含用于重定向代理的文本。
 * 将凭据保存在您的应用程序环境中，而不是提示或浏览器工具输入中。使用 MCP 时，仅向服务器传递其所需的凭据。
 
@@ -250,8 +254,6 @@ try {
 * [Model Context Protocol (MCP)](/oss/javascript/langchain/mcp)
 * [Stagehand Deep Agents documentation](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/browser-use.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

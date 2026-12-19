@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-18T15:28:39.117Z",
+  "fetchedAt": "2026-12-19T14:47:46.869Z",
   "method": "llms-full-split",
   "sources": {
     "llmsTxt": "https://docs.langchain.com/llms.txt",
     "llmsFull": "https://docs.langchain.com/llms-full.txt"
   },
   "tocLinks": 17,
-  "ok": 1906,
+  "ok": 1909,
   "failed": 0,
   "tracks": {
     "api-reference": {
@@ -19,7 +19,7 @@
     },
     "langsmith": {
       "name": "LangSmith",
-      "count": 584
+      "count": 587
     },
     "agent-server-api": {
       "name": "Agent Server API",
@@ -691,7 +691,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "abac",
-      "bytes": 41688
+      "bytes": 42709
     },
     {
       "rel": "langsmith/access-current-span.md",
@@ -745,7 +745,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "administration-overview",
-      "bytes": 21274
+      "bytes": 21280
     },
     {
       "rel": "langsmith/advanced-code-evaluators.md",
@@ -1645,7 +1645,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "billing",
-      "bytes": 27235
+      "bytes": 27654
     },
     {
       "rel": "langsmith/bind-evaluator-to-dataset.md",
@@ -1672,7 +1672,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "byoc",
-      "bytes": 6552
+      "bytes": 6530
     },
     {
       "rel": "langsmith/byoc-architecture-aws.md",
@@ -1789,7 +1789,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "byoc-migration",
-      "bytes": 12782
+      "bytes": 12872
     },
     {
       "rel": "langsmith/byoc-monitoring-logs.md",
@@ -2383,7 +2383,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "data-export-destinations",
-      "bytes": 29339
+      "bytes": 34841
     },
     {
       "rel": "langsmith/data-export-downstream.md",
@@ -2662,7 +2662,16 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine",
-      "bytes": 14111
+      "bytes": 14138
+    },
+    {
+      "rel": "langsmith/engine-byoc.md",
+      "title": "LangSmith Engine on BYOC",
+      "url": "https://docs.langchain.com/langsmith/engine-byoc",
+      "track": "langsmith",
+      "trackName": "LangSmith",
+      "group": "engine-byoc",
+      "bytes": 3364
     },
     {
       "rel": "langsmith/engine-fix-validation.md",
@@ -2689,7 +2698,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-notifications",
-      "bytes": 25290
+      "bytes": 26655
     },
     {
       "rel": "langsmith/engine-recommendations.md",
@@ -2716,7 +2725,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-repositories",
-      "bytes": 24921
+      "bytes": 25002
     },
     {
       "rel": "langsmith/engine-security.md",
@@ -2725,16 +2734,16 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-security",
-      "bytes": 13819
+      "bytes": 13863
     },
     {
       "rel": "langsmith/engine-self-hosted.md",
-      "title": "LangSmith Engine on Self-hosted and BYOC",
+      "title": "LangSmith Engine on Self-hosted",
       "url": "https://docs.langchain.com/langsmith/engine-self-hosted",
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-self-hosted",
-      "bytes": 27274
+      "bytes": 24158
     },
     {
       "rel": "langsmith/engine-self-hosted-github.md",
@@ -2743,7 +2752,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-self-hosted-github",
-      "bytes": 29265
+      "bytes": 29344
     },
     {
       "rel": "langsmith/engine-self-hosted-model-providers.md",
@@ -2752,7 +2761,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-self-hosted-model-providers",
-      "bytes": 30742
+      "bytes": 31012
     },
     {
       "rel": "langsmith/engine-setup.md",
@@ -2761,7 +2770,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-setup",
-      "bytes": 14250
+      "bytes": 12664
     },
     {
       "rel": "langsmith/enqueue-concurrent.md",
@@ -2959,7 +2968,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "evaluator-spend",
-      "bytes": 10354
+      "bytes": 10481
     },
     {
       "rel": "langsmith/evaluators.md",
@@ -3310,7 +3319,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "govern-overview",
-      "bytes": 1916
+      "bytes": 1815
     },
     {
       "rel": "langsmith/granular-usage.md",
@@ -3319,7 +3328,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "granular-usage",
-      "bytes": 15761
+      "bytes": 15991
     },
     {
       "rel": "langsmith/graph-rebuild.md",
@@ -3368,12 +3377,12 @@
     },
     {
       "rel": "langsmith/hybrid-legacy.md",
-      "title": "Setup guide (legacy)",
+      "title": "Hybrid (legacy)",
       "url": "https://docs.langchain.com/langsmith/hybrid-legacy",
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "hybrid-legacy",
-      "bytes": 16263
+      "bytes": 16258
     },
     {
       "rel": "langsmith/improve-judge-evaluator-feedback.md",
@@ -3391,7 +3400,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "insights",
-      "bytes": 17279
+      "bytes": 17276
     },
     {
       "rel": "langsmith/insights-batch-reports.md",
@@ -3985,7 +3994,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "llm-gateway-fallbacks",
-      "bytes": 18029
+      "bytes": 17889
     },
     {
       "rel": "langsmith/llm-gateway-first-request.md",
@@ -4030,7 +4039,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "llm-gateway-model-configurations",
-      "bytes": 7313
+      "bytes": 7419
     },
     {
       "rel": "langsmith/llm-gateway-monitoring.md",
@@ -4255,7 +4264,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "managing-model-configurations",
-      "bytes": 5444
+      "bytes": 5616
     },
     {
       "rel": "langsmith/mask-inputs-outputs.md",
@@ -4291,7 +4300,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "model-configurations",
-      "bytes": 18110
+      "bytes": 19667
     },
     {
       "rel": "langsmith/monitor-agent-server.md",
@@ -4462,7 +4471,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "online-evaluations-trajectory-model",
-      "bytes": 13499
+      "bytes": 13814
     },
     {
       "rel": "langsmith/online-evaluations-trajectory-model-security.md",
@@ -4517,6 +4526,15 @@
       "trackName": "LangSmith",
       "group": "otel-gateway-trace-redaction",
       "bytes": 8451
+    },
+    {
+      "rel": "langsmith/outbound-identities.md",
+      "title": "Outbound identities",
+      "url": "https://docs.langchain.com/langsmith/outbound-identities",
+      "track": "langsmith",
+      "trackName": "LangSmith",
+      "group": "outbound-identities",
+      "bytes": 5455
     },
     {
       "rel": "langsmith/platform-setup.md",
@@ -5011,7 +5029,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "rbac",
-      "bytes": 31261
+      "bytes": 31401
     },
     {
       "rel": "langsmith/read-local-experiment-results.md",
@@ -5353,7 +5371,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "script-running-pg-support-queries",
-      "bytes": 5498
+      "bytes": 5493
     },
     {
       "rel": "langsmith/security-overview.md",
@@ -5542,7 +5560,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-host-organization-charts",
-      "bytes": 2349
+      "bytes": 2787
     },
     {
       "rel": "langsmith/self-host-playground-environment-settings.md",
@@ -5632,7 +5650,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-host-slack",
-      "bytes": 17228
+      "bytes": 17416
     },
     {
       "rel": "langsmith/self-host-smithdb.md",
@@ -5776,7 +5794,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-host-smithdb-scale",
-      "bytes": 8203
+      "bytes": 8228
     },
     {
       "rel": "langsmith/self-host-smithdb-troubleshooting.md",
@@ -12715,7 +12733,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trace-anthropic",
-      "bytes": 13973
+      "bytes": 16120
     },
     {
       "rel": "langsmith/trace-bedrock.md",
@@ -13138,7 +13156,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trajectory-model-llm-gateway",
-      "bytes": 22241
+      "bytes": 22424
     },
     {
       "rel": "langsmith/trajectory-model-openrouter.md",
@@ -13147,7 +13165,16 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trajectory-model-openrouter",
-      "bytes": 21152
+      "bytes": 21396
+    },
+    {
+      "rel": "langsmith/trajectory-model-vercel.md",
+      "title": "Use raven-1 on Vercel AI Gateway",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-vercel",
+      "track": "langsmith",
+      "trackName": "LangSmith",
+      "group": "trajectory-model-vercel",
+      "bytes": 22114
     },
     {
       "rel": "langsmith/trajectory-view-integrations.md",
@@ -13228,7 +13255,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "usage-and-billing",
-      "bytes": 20778
+      "bytes": 21064
     },
     {
       "rel": "langsmith/use-remote-graph.md",
@@ -13291,7 +13318,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "user-groups",
-      "bytes": 11496
+      "bytes": 11687
     },
     {
       "rel": "langsmith/user-management.md",
@@ -13300,7 +13327,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "user-management",
-      "bytes": 78356
+      "bytes": 82803
     },
     {
       "rel": "langsmith/users.md",
@@ -13327,7 +13354,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "view-usage",
-      "bytes": 8830
+      "bytes": 9476
     },
     {
       "rel": "langsmith/vitest-jest.md",

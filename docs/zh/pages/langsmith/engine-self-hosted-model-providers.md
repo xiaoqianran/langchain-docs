@@ -4,17 +4,17 @@
 
 # 在自托管和 BYOC 上为 Engine 配置模型提供程序
 
-选择模型提供商 LangSmith 引擎在自托管 LangSmith 实例上使用，使用凭据或云身份进行身份验证，并将模型流量保留在专用网络上。
+选择模型提供商 LangSmith 引擎在自托管 LangSmith 或 BYOC 上使用，使用凭据或云身份进行身份验证，并将模型流量保留在专用网络上。
 
 > [!注意]
 >
-> 在您自己的模型提供程序上运行引擎需要 LangSmith Helm 图表 `0.17.0` 或更高版本。早期的图表版本仅在 [LangSmith Intelligence](/langsmith/engine-self-hosted#langsmith-intelligence) 上运行引擎。
+> 在自托管 LangSmith 上，在您自己的模型提供程序上运行引擎需要 LangSmith Helm Chart `0.17.0` 或更高版本。早期的图表版本仅在 [LangSmith Intelligence](/langsmith/engine-self-hosted#langsmith-intelligence) 上运行引擎。
 
 在自托管 LangSmith 上，组织管理员选择 [LangSmith Engine](/langsmith/engine) 运行其模型调用的位置：在 LangSmith Intelligence (LSI) 上、在您自己的模型提供程序上或两者上。在您自己的提供商上运行引擎会根据您与这些提供商的协议保留提示和响应。本页介绍如何选择提供商、向他们进行身份验证以及通过专用网络连接到他们或 LSI。有关两个选项的比较，请参阅[Choose how Engine runs its models](/langsmith/engine-self-hosted#choose-how-engine-runs-its-models)。首先完成[Install Engine](/langsmith/engine-self-hosted#install-engine)。
 
 > [!注意]
 >
-> 在[BYOC](/langsmith/engine-self-hosted#engine-on-byoc)、LangSmith 上智能不可用，并且引擎仅在您自己的模型提供程序上运行。 Amazon Bedrock 可以使用 LangChain 配置的数据平面的云身份。 [cloud identity](#use-cloud-identity-for-your-model-providers) 和 [private connection](#connect-privately) 部分仅适用于自托管 LangSmith。
+> 在 [BYOC](/langsmith/engine-byoc) 上，引擎仅在您自己的模型提供者上运行推理。如果 LangChain 已配置，Amazon Bedrock 可以使用您的数据平面的云身份。 [cloud identity](#use-cloud-identity-for-your-model-providers) 和 [private connection](#connect-privately) 部分仅适用于自托管 LangSmith。
 
 ## 使用您自己的模型提供者引擎直接从您的集群调用您的提供程序。根据您与提供商的协议，提示和响应仅发送给您的提供商。 LangChain 没有收到。
 
@@ -26,9 +26,7 @@ Engine 支持Anthropic、OpenAI、Amazon Bedrock、Google Vertex AI 和 Azure AI
 
 ## 选择模型提供商
 
-在 **设置 > 引擎 > 模型提供程序**下，组织管理员选择 LangSmith Intelligence、一个或多个您自己的提供程序，或两者都选择。凭据将保存为组织机密并适用于组织中的每个工作区。仅当您安装的 `engine.intelligenceBaseUrl` 服务于引擎模型时，LangSmith 智能才会出现。
-
-当 LangSmith 情报可用并被选择时，它的优先级高于您选择的提供商。不选择它以保留对您自己的提供商的推断。
+打开 **设置** > **引擎** 并找到 **引擎模型提供程序**。在 BYOC 上，首先选择数据平面。要编辑 BYOC 提供商，您需要组织中的 `organization:manage-model-secrets` 和所选工作区中的 `issues:read`。提供程序设置适用于所选数据平面上的所有工作区。在自托管 LangSmith 上，组织管理员可以选择自己的提供商、LangSmith 智能或两者。仅当您安装的 `engine.intelligenceBaseUrl` 服务于引擎模型时，LangSmith 智能才会出现。选择后，它的优先级高于您自己的提供商。保留它以保留对您自己的提供商的推断。
 
 引擎从您启用的提供商中选择模型。在您的提供商帐户中启用对 Claude 5.5 级模型或 GPT 5.6 级模型的访问，具体取决于每个提供商提供的模型。模型要求遵循 `images.engineInsightsAgentImage.tag` 中的 Engine 镜像标签，而不是 Helm 图表版本。运行[**Test connection**](#test-a-provider)来识别所需的型号并确认对已安装的引擎映像的访问。
 
@@ -36,7 +34,7 @@ Engine 支持Anthropic、OpenAI、Amazon Bedrock、Google Vertex AI 和 Azure AI
 
 **1.添加凭证**
 
-单击提供商旁边的 **添加凭据** 并输入：
+如果您的提供商不使用配置的云身份，请单击旁边的 **添加凭据** 并输入：
 
 > [标签] Anthropic
 >
@@ -48,9 +46,9 @@ Engine 支持Anthropic、OpenAI、Amazon Bedrock、Google Vertex AI 和 Azure AI
 >
 > 允许访问所选 AWS 账户和区域中所需的模型。授予调用身份 Mantle 推理和模型订阅权限。请参阅[AmazonBedrockMantleInferenceAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonBedrockMantleInferenceAccess.html)了解所需的操作。
 >
-> 如果未保存任何区域，引擎将使用 `us-east-1`，包括工作负载标识。它不继承 EKS 集群的区域。
+> 如果未保存任何区域，引擎将使用`us-east-1`，包括工作负载标识。它不继承集群或数据平面区域。
 >
-> 要改用 Engine pod 的云身份，请参阅 [Use cloud identity for your model providers](#use-cloud-identity-for-your-model-providers)。
+> 在自托管 LangSmith 上，要使用 Pod 的身份，请参阅 [Use cloud identity for your model providers](#use-cloud-identity-for-your-model-providers)。
 
 > [选项卡] Google Vertex AI
 >
@@ -58,31 +56,31 @@ Engine 支持Anthropic、OpenAI、Amazon Bedrock、Google Vertex AI 和 Azure AI
 >
 > 在该项目中通过[Model Garden](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models)启用所需的模型。在同一项目中授予服务帐户`roles/aiplatform.user`。
 >
-> 要改用 Engine pod 的云身份，请参阅 [Use cloud identity for your model providers](#use-cloud-identity-for-your-model-providers)。> [tab] Azure AI Foundry
+> 要改用 Engine pod 的云身份，请参阅 [Use cloud identity for your model providers](#use-cloud-identity-for-your-model-providers)。> [选项卡] Azure AI Foundry
 >
-> 确认您的资源区域具有已安装的引擎映像所需模型的访问权限和配额。 To configure Azure:
+> 确认您的资源区域具有已安装的引擎映像所需模型的访问权限和配额。配置 Azure：
 >
 > 1. 在同一 Azure AI Foundry 资源中创建所需的模型部署。部署名称必须与模型名称（模型 ID）完全匹配。 Engine 使用 Claude 作为其主要模型，并使用 GPT 作为后备模型。这两个模型系列都不支持自定义部署别名。
 >
 > 按照[Claude deployment instructions](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) 并检查[Azure OpenAI model availability](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)。创建第一个 Claude 部署时接受 Azure 市场条款。
 > 2. 输入 API 密钥和资源名称，而不是其完整 URL。要使用 Engine pod 的云身份而不是 API 密钥，请参阅[Use cloud identity for your model providers](#use-cloud-identity-for-your-model-providers)。
-> 3. 运行 [**Test connection**](#test-a-provider) 并确认 Claude 和 GPT 请求均成功，包括在选择其他提供商时。保存后，[start an Engine analysis](/langsmith/engine-self-hosted#verify-the-installation)验证完整设置。
+> 3. 运行 [**Test connection**](#test-a-provider) 并确认 Claude 和 GPT 请求均成功，包括在选择其他提供商时。保存后，[start an Engine analysis](/langsmith/engine-self-hosted#verify-the-installation)验证完整的设置。
 
-> [tab] OpenAI
+> [标签] OpenAI
 >
 > OpenAI API 密钥，以及可选的 OpenAI 组织 ID。
 
 具有完整凭据的提供程序显示为已配置。要稍后更改它们，请单击提供程序旁边的钥匙图标。
 
-**2. Test the provider**单击**测试连接**。引擎使用保存的凭据或配置的云身份向它在该提供商上使用的每个模型发送一个小请求。它显示每个请求是否成功，如果没有，则说明原因。
+**2.测试提供商**单击**测试连接**。引擎使用保存的凭据或配置的云身份向它在该提供商上使用的每个模型发送一个小请求。它显示每个请求是否成功，如果没有，则说明原因。
 
-**3.选择提供商并保存**
+**3.打开提供商**
 
-选择引擎可能使用的提供商，然后保存。
+打开至少一个通过**测试连接**的提供商。对选择的更改会自动保存。
 
-如果保存后引擎运行失败：
+如果发动机运行失败：
 
-* **未选择提供程序：** 在选择并保存至少一个提供程序之前，引擎不会开始运行。
+* **未选择任何提供者：** 在至少选择一个提供者之前，引擎不会开始运行。
 * **拒绝的凭据：** **测试连接** 报告哪个提供商拒绝了它们。更新凭据并再次测试。
 * **模型不可用：** 在您的提供商帐户中启用模型，然后再次测试。
 
@@ -192,25 +190,25 @@ Amazon Bedrock、Google Vertex AI 和 Azure AI Foundry 可以使用 Engine pod �
 >         azure.workload.identity/use: "true"
 > ```
 >
-> 两个工作负载都需要服务帐户注释和 Pod 标签。将 Foundry 资源名称保存在**设置 > 引擎 > 模型提供程序**下。
+> 两个工作负载都需要服务帐户注释和 Pod 标签。将 Foundry 资源名称保存在 **设置** > **引擎** 的 **引擎模型提供程序** 部分。
 
 > [!警告]
 >
-> `engine.workloadIdentityProviders` 中列出的提供程序视为在未保存凭据的情况下进行配置，因此任何组织管理员都可以选择它。将身份范围限定为引擎使用的模型。保存的凭据优先于云身份。切换提供商时，请在删除其保存的凭据之前应用云身份配置。然后，在 **设置 > 引擎 > 模型提供程序** 下仅删除该提供程序保存的 API 密钥或服务帐户 JSON。对于 Bedrock，还要删除所有已保存的访问密钥、秘密访问密钥和会话令牌。保留 Azure AI Foundry 资源名称和任何 Bedrock 区域设置，然后再次 [test the provider](#test-a-provider)。
+> `engine.workloadIdentityProviders` 中列出的提供程序视为在未保存凭据的情况下进行配置，因此任何组织管理员都可以选择它。将身份范围限定为引擎使用的模型。保存的凭据优先于云身份。切换提供商时，请在删除其保存的凭据之前应用云身份配置。然后，仅删除 **设置** > **引擎** 的 **引擎模型提供程序** 部分中该提供程序保存的 API 密钥或服务帐户 JSON。对于 Bedrock，还要删除任何已保存的访问密钥、秘密访问密钥和会话令牌。保留 Azure AI Foundry 资源名称和任何 Bedrock 区域设置，然后再次 [test the provider](#test-a-provider)。
 
 ## 使用模型网关
 
-如果您的组织通过自己的 LLM 网关路由模型流量，Engine 可以通过它发送其 Claude 和 GPT 调用，而不是直接调用提供商。该网关在 **设置 > 引擎 > 模型提供程序** 下显示为 **模型网关**。
+如果您的组织通过自己的 LLM 网关路由模型流量，Engine 可以通过它发送其 Claude 和 GPT 调用，而不是直接调用提供商。该网关在 **设置** > **引擎** 的 **引擎模型提供程序** 部分中显示为 **模型网关**。
 
 > [!注意]
 >
 > 模型网关支持需要 LangSmith Helm 图表 `0.17.31` 或更高版本。
 
-安装 LangSmith 的人都会在 Helm 值中配置网关，而不是在 UI 中。网关 URL 通常是私有地址，因此组织设置将允许任何组织管理员将引擎指向内部服务。在 AWS 上的 [BYOC](/langsmith/engine-self-hosted#engine-on-byoc) 数据平面上，LangChain 为您配置网关。参见[Use a gateway on BYOC](#use-a-gateway-on-byoc)。
+安装 LangSmith 的人都会在 Helm 值中配置网关，而不是在 UI 中。网关 URL 通常是私有地址，因此组织设置将允许任何组织管理员将引擎指向内部服务。在 AWS 上的 [BYOC](/langsmith/engine-byoc) 数据平面上，LangChain 为您配置网关。参见[Use a gateway on BYOC](#use-a-gateway-on-byoc)。
 
-### 网关要求
+### 网关要求您的网关必须：
 
-您的网关必须：* **为 Claude 提供 Anthropic 消息 API，为 GPT 提供 OpenAI 响应 API，或两者。** 引擎在任一型号系列上运行。为了获得最佳效果，请同时服务。
+* **为 Claude 提供 Anthropic 消息 API，为 GPT 提供 OpenAI 响应 API，或两者。** 引擎在任一型号系列上运行。为了获得最佳效果，请同时服务。
 * **转发`anthropic-beta`标头和请求正文不变。**引擎的Claude请求使用测试版功能，Anthropic可以在没有它的情况下拒绝它们。
 * **返回每个响应的令牌使用情况。** 引擎使响应没有使用情况的调用失败。
 * **接受提供程序模型 ID 引擎请求。** 如果您的网关将它们映射到其自己的部署，请保持响应的模型相同的模型系列。
@@ -281,7 +279,7 @@ commonEnv:
 
 应用 Helm 值并重新启动两个引擎工作负载，以便它们获取新的环境变量。
 
-**4.测试并选择网关**在“**设置 > 引擎 > 模型提供程序**”下，单击“**模型网关**”旁边的“测试连接**”。引擎通过网关为您配置的每个 API 发送一个小请求，并显示每个请求是否成功。如果网关拒绝请求，结果将包括网关的错误消息。然后选择**模型网关**并保存。
+**4.测试并选择网关**在 **设置** > **引擎** 的 **引擎模型提供程序** 部分中，单击 **模型网关** 旁边的 **测试连接**。引擎通过网关为您配置的每个 API 发送一个小请求，并显示每个请求是否成功。如果网关拒绝请求，结果将包括网关的错误消息。然后选择**模型网关**并保存。
 
 ### 使用 LLM 身份验证代理
 
@@ -319,11 +317,11 @@ commonEnv:
 
 ### 在 BYOC 上使用网关
 
-在 AWS 上的 [BYOC](/langsmith/engine-self-hosted#engine-on-byoc) 数据平面上，LangChain 配置网关，因此您无需编辑 Helm 值。 Azure 或 Google Cloud 上的 BYOC 数据平面尚不提供模型网关。
+在 AWS 上的 [BYOC](/langsmith/engine-byoc) 数据平面上，LangChain 配置网关，因此您无需编辑 Helm 值。 Azure 或 Google Cloud 上的 BYOC 数据平面尚不提供模型网关。
 
 1. 检查您的网关是否满足[gateway requirements](#gateway-requirements)，并且您的数据平面可以到达它。
 
-2. 选择引擎如何向网关进行身份验证：* **API 密钥**：将网关密钥存储在托管数据平面的 AWS 账户和区域中的 AWS Secrets Manager 中。机密的名称必须以 `langsmith/` 开头，因为您的数据平面只能读取具有该前缀的机密。将密钥存储为纯字符串或 JSON 密钥的字段。使用默认的 `aws/secretsmanager` 密钥加密秘密。如果您使用自己的 KMS 密钥，请询问 LangChain 在其密钥策略中允许哪个角色。
+2. 选择引擎如何向网关进行身份验证：* **API 密钥**：将网关密钥存储在托管数据平面的 AWS 账户和区域中的 AWS Secrets Manager 中。机密的名称必须以 `langsmith/` 开头，因为您的数据平面只能读取具有该前缀的机密。将密钥存储为纯字符串或 JSON 密钥的字段。使用默认的 `aws/secretsmanager` 密钥加密密钥。如果您使用自己的 KMS 密钥，请询问 LangChain 在其密钥策略中允许哪个角色。
    * **LLM auth proxy**：将[LLM auth proxy](/langsmith/llm-auth-proxy-self-hosted)安装在您的数据平面可以访问的位置，并完成其组织设置。将代理的 `jwksUri` 设置为 `https://<data-plane-host>/api/.well-known/jwks.json`。您的数据平面使用自己的密钥对引擎发送的令牌进行签名，并且此 URL 发布该密钥。
 
 3. 联系LangChain：
@@ -331,7 +329,7 @@ commonEnv:
    * 每个 API 的基本 URL，如[Configure the gateway](#configure-the-gateway) 中所述。对于 LLM 身份验证代理，请提供代理的 URL。
    * 认证方式。对于 API 密钥，请包含密钥的 ARN、保存密钥的 JSON 字段（如果密钥为 JSON）以及标头名称（如果您的网关不需要 `Authorization: Bearer <key>`）。
 
-4. LangChain确认更改后，**设置 > 引擎 > 模型提供商**下的[test and select the gateway](#configure-the-gateway)。如果无法读取密钥，例如因为密钥被删除或其 KMS 密钥不允许 LangSmith，则网关的 **测试连接** 将失败。 Engine 的其他提供商和 LangSmith 的其余部分继续工作。
+4. LangChain确认更改后，**设置** > **引擎**的**引擎模型提供程序**部分中的[test and select the gateway](#configure-the-gateway)。如果无法读取密钥，例如因为密钥已删除或其 KMS 密钥不允许 LangSmith，则网关的 **测试连接** 将失败。 Engine 的其他提供商和 LangSmith 的其余部分继续工作。
 
 ## 私密连接
 
@@ -425,7 +423,7 @@ getent ahostsv4 beacon.aws.langchain.com
 
 通过保存的 Vertex AI 服务帐户 JSON，还允许使用 HTTPS `oauth2.googleapis.com` 进行令牌交换，以及 `aiplatform.googleapis.com` 进行推理。
 
-向LangSmith Intelligence 报告使用情况是一个单独的连接。在 AWS 上，`https://beacon.aws.langchain.com/intelligence` 记录使用情况并支持 [AWS PrivateLink](#connect-with-aws-privatelink)，因此安装可以在 Bedrock 上运行 Engine 并报告使用情况，而无需公共出口。默认`https://beacon.langchain.com/intelligence`需要公共出口。
+向 LangSmith Intelligence 报告使用情况是一个单独的连接。在 AWS 上，`https://beacon.aws.langchain.com/intelligence` 记录使用情况并支持 [AWS PrivateLink](#connect-with-aws-privatelink)，因此安装可以在 Bedrock 上运行引擎并报告使用情况，而无需公共出口。默认`https://beacon.langchain.com/intelligence`需要公共出口。
 
 ## 另请参阅
 

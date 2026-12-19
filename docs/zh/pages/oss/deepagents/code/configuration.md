@@ -6,15 +6,15 @@
 
 使用配置文件、管理员设置、环境变量、挂钩和 CLI 标志配置 Deep Agents 代码
 
-Deep Agents 代码将用户配置存储在其配置文件目录（默认为`~/.deepagents/`）和项目级点文件中。管理员可以使用[⟦T38⟧](#managed-configuration)从固定系统路径强制设置。有关完整的目录树、会话存储和技能路径，请参阅[Data locations](/oss/deepagents/code/configuration#data-locations)。
+Deep Agents 代码将用户配置存储在其配置文件目录（默认为`~/.deepagents/`）和项目级点文件中。管理员可以使用 [⟦T38⟧](#managed-configuration) 从固定系统路径强制设置。有关完整的目录树、会话存储和技能路径，请参阅[Data locations](/oss/deepagents/code/configuration#data-locations)。
 
 主要的配置文件是：
 
-> [卡片][Config file](/oss/deepagents/code/config-file)
+> [卡][Config file](/oss/deepagents/code/config-file)
 >
 > 编辑 `config.toml` 以获取模型默认值、提供程序设置、主题和更新设置。
 
-> [卡片][Managed configuration](#managed-configuration)
+> [卡][Managed configuration](#managed-configuration)
 >
 > 使用 `managed_config.toml` 为每个用户设置管理员控制的设置。
 
@@ -75,11 +75,11 @@ ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-...
 ```
 
-对于具体的提供商密钥，请参阅[Provider credentials](/oss/deepagents/code/credentials)。
+对于具体的提供者密钥，请参阅[Provider credentials](/oss/deepagents/code/credentials)。
 
 ### 加载顺序和优先级
 
-启动时，Deep Agents代码读取最近的项目`.env`，通过搜索您启动的目录并向上遍历其父项找到（第一个找到的`.env`获胜），然后读取`~/.deepagents/.env`作为所有项目的全局后备。项目 `.env` 胜过全局项目，并且两者都不会覆盖 shell 中已设置的值。
+启动时，Deep Agents代码读取最近的项目`.env`，通过搜索您启动的目录并向上遍历其父项找到（第一个找到的`.env`获胜），然后将`~/.deepagents/.env`作为所有项目的全局后备。项目 `.env` 胜过全局项目，并且两者都不会覆盖 shell 中已设置的值。
 
 要完全跳过项目`.env`（全局`~/.deepagents/.env`仍然加载），请设置`startup.read_project_dotenv`。
 
@@ -131,7 +131,7 @@ DEEPAGENTS_CODE_ANTHROPIC_API_KEY=
 
 ## 技能目录白名单
 
-默认情况下，当Deep Agents代码加载技能时，它会验证解析的技能文件路径是否保留在标准[skill directories](/oss/deepagents/code/configuration#skills)之一内。这可以防止技能目录内的符号链接读取这些根目录之外的任意文件。如果您将共享技能资产存储在非标准位置并使用标准技能目录中的符号链接来引用它们，则可以将该位置添加到遏制允许列表中。这不会**添加新的技能发现位置：技能仍然只能从标准目录中发现。
+默认情况下，当Deep Agents代码加载技能时，它会验证已解析的技能文件路径是否保留在标准[skill directories](/oss/deepagents/code/configuration#skills)之一内。这可以防止技能目录内的符号链接读取这些根目录之外的任意文件。如果您将共享技能资产存储在非标准位置并使用标准技能目录中的符号链接来引用它们，则可以将该位置添加到遏制允许列表中。这不会**添加新的技能发现位置：技能仍然只能从标准目录中发现。
 
 **额外允许的目录** `string[]`
 
@@ -261,7 +261,7 @@ Deep Agents 代码默认自动检查并安装更新。
 > export DEEPAGENTS_CODE_AUTO_UPDATE=0
 > ```
 
-环境变量优先于配置文件。将环境变量设置为空值会禁用该功能。启用后（默认），Deep Agents代码会在会话启动时检查 PyPI 是否有较新版本并自动升级。禁用后，Deep Agents 代码会显示更新提示以及相应的安装命令。
+环境变量优先于配置文件。将环境变量设置为空值会禁用该功能。启用后（默认），Deep Agents 代码会在会话启动时检查 PyPI 是否有较新版本并自动升级。禁用后，Deep Agents 代码会显示更新提示以及相应的安装命令。
 
 ### 定价目录自动更新
 
@@ -435,7 +435,7 @@ Deep Agents 代码在每个操作系统上的固定位置查找 `managed_config.
 | - | - |
 | macOS | `/Library/Application Support/dcode/managed_config.toml` |
 | Linux | `/etc/dcode/managed_config.toml` |
-|窗户 | `<ProgramData>\dcode\managed_config.toml` |
+|窗户| `<ProgramData>\dcode\managed_config.toml` |
 
 在 Windows 上，Deep Agents 代码通过系统注册表查找 ProgramData，而不是 `%ProgramData%` 环境变量。环境变量无法更改托管配置位置。如果注册表不可用，则Deep Agents代码检查`C:\ProgramData\dcode\managed_config.toml`。如果该文件也丢失，Deep Agents 代码无法确定管理员是否配置了策略，因此使用配置的命令会停止而不是在没有配置的情况下运行。
 
@@ -586,7 +586,7 @@ curl -LsSf https://langch.in/dcode | DEEPAGENTS_CODE_VERSION="0.1.16" bash
 
 ## 环境变量引用
 
-所有Deep Agents代码特定的环境变量都使用`DEEPAGENTS_CODE_`前缀。请参阅 [⟦T317⟧ prefix](#deepagents_code_-prefix) 了解前缀如何替代第三方凭据。
+所有 Deep Agents 代码特定的环境变量都使用 `DEEPAGENTS_CODE_` 前缀。请参阅 [⟦T317⟧ prefix](#deepagents_code_-prefix) 了解前缀如何替代第三方凭据。
 
 **DEEPAGENTS_CODE_AUTO_UPDATE** `string`
 
@@ -596,7 +596,7 @@ curl -LsSf https://langch.in/dcode | DEEPAGENTS_CODE_VERSION="0.1.16" bash
 
 [Auto mode](/oss/deepagents/code/approval-modes) 分类器审查每批门控操作的时间预算（以秒为单位）。有效范围：`1`–`300`。超出范围或非整数值将回退到默认值 (`20`)。在提高此值之前请考虑[selecting a faster classifier model](/oss/deepagents/code/config-file#default-and-recent-model)。覆盖 `config.toml` 中的 `[models].auto_classifier_timeout`。参见[Auto classifier timeout](/oss/deepagents/code/config-file#auto-classifier-timeout)。
 
-**DEEPAGENTS_CODE_DEBUG** `string`启用对文件的详细调试日志记录。接受`1`、`true`、`yes`、`on`（不区分大小写）作为启用； `0`、`false`、`no`、`off`、空字符串或未设置会禁用它。启用后，每个会话的服务器日志文件将在关闭时保留，并将其路径打印到 stderr 以进行分类。
+**DEEPAGENTS_CODE_DEBUG** `string`启用对文件的详细调试日志记录。接受`1`、`true`、`yes`、`on`（不区分大小写）作为启用； `0`、`false`、`no`、`off`、空字符串或未设置会禁用它。启用后，每个会话服务器日志文件将在关闭时保留，并将其路径打印到 stderr 以进行分类。
 
 **深度_代码_实验** `string`
 
@@ -658,6 +658,10 @@ curl -LsSf https://langch.in/dcode | DEEPAGENTS_CODE_VERSION="0.1.16" bash
 
 **DEEPAGENTS_CODE_MEMORY_AUTO_SAVE** `string`（默认值：true）让代理主动将学习内容保存到内存中。设置为假值（或空）以继续加载内存，同时停止无提示的自动保存；显式保存仍然有效。覆盖`[memory].auto_save`。参见[Automatic memory](/oss/deepagents/code/memory-and-skills#automatic-memory)。
 
+**DEEPAGENTS_CODE_MCP_STARTUP_TIMEOUT** `number`（默认值：30）
+
+一台 MCP 服务器连接并列出其工具的最长时间（以秒为单位）。接受从 `1` 到 `600` 的值并覆盖用户配置中的 `[mcp].startup_timeout`。无效值将传递到下一个配置源。 `.mcp.json` 中的每服务器`startupTimeout` 会覆盖此值。参见[Set startup timeouts](/oss/deepagents/code/mcp-tools#set-startup-timeouts)。
+
 **DEEPAGENTS_CODE_MCP_TOOL_TIMEOUT** `number`（默认值：120）
 
 MCP 工具调用的最大持续时间（以秒为单位）。接受从 `1` 到 `900` 的值并覆盖用户配置中的 `[mcp].tool_timeout`。无效值将传递到下一个配置源。超时并不能保证服务器端取消，因此重试可能会重复工作。
@@ -666,39 +670,43 @@ MCP 工具调用的最大持续时间（以秒为单位）。接受从 `1` 到 `
 
 设置后禁用自动更新检查。这也会阻止启动时自动安装更新。
 
-**DEEPAGENTS_HOME** `string`
+**DEEPAGENTS_HOME** `string`选择用户配置文件和信任根而不是默认的`~/.deepagents`。接受绝对路径或以`~/`开头的路径； `~user` 表单和相对路径被拒绝。必须在继承的 shell 环境中设置 — 没有 `.env` 文件可以设置它。参见[Profile location](#profile-location-deepagents_home)。
 
-选择用户配置文件和信任根而不是默认的`~/.deepagents`。接受绝对路径或以`~/`开头的路径； `~user` 表单和相对路径被拒绝。必须在继承的 shell 环境中设置 — 没有 `.env` 文件可以设置它。参见[Profile location](#profile-location-deepagents_home)。
+**DEEPAGENTS_CODE_ONBOARDING** `string`
 
-**DEEPAGENTS_CODE_ONBOARDING** `string`覆盖首次运行的入门流程。设置为真实值以强制其在每次启动时打开；设置为虚假值以完全抑制它（对于 CI 和配置的机器有用）。对于默认的首次运行行为，保留未设置。
+覆盖首次运行的入门流程。设置为真实值以强制其在每次启动时打开；设置为虚假值以完全抑制它（对于 CI 和配置的机器有用）。对于默认的首次运行行为，保留未设置。
+
+**DEEPAGENTS_CODE_OPENAI_PROMPT_CACHE_KEY** `string`（默认值：true）
+
+设置为 `0`、`false`、`no`、`off` 或空值，以阻止 Deep Agents 代码将自己的 `prompt_cache_key` 添加到 OpenAI-provider 请求。覆盖用户配置中的`[models].openai_prompt_cache_key`。参见[Disable the OpenAI prompt cache key](/oss/deepagents/code/config-file#disable-the-openai-prompt-cache-key)。
 
 **DEEPAGENTS_CODE_PRICES_AUTO_UPDATE** `string`（默认值：true）
 
 每小时在后台从上游刷新模型定价目录。设置为假值（或空）以选择退出。覆盖`[update].prices_auto_update`。参见[Pricing catalog auto-update](#pricing-catalog-auto-update)。
 
-**DEEPAGENTS_CODE_READ_PROJECT_DOTENV** `string`（默认值：true）
-
-将项目`.env`（从工作目录向上找到）加载到流程环境中。设置为假值以跳过不受信任的存储库的文件；全局`~/.deepagents/.env`仍在加载。覆盖`[startup].read_project_dotenv`。参见[Loading order and precedence](#loading-order-and-precedence)。
+**DEEPAGENTS_CODE_READ_PROJECT_DOTENV** `string`（默认值：true）将项目`.env`（从工作目录向上找到）加载到流程环境中。设置为假值以跳过不受信任的存储库的文件；全局`~/.deepagents/.env`仍在加载。覆盖`[startup].read_project_dotenv`。参见[Loading order and precedence](#loading-order-and-precedence)。
 
 **DEEPAGENTS_CODE_RECENT_THREADS** `integer`（默认值：100）
 
 在线程列表和选择器中加载和显示的最近线程的最大数量。低于 `1` 的值被限制为 `1`，非整数值使用默认值。 `-n` 或 `--limit` 会覆盖 `dcode threads list` 的此值。
 
-**DEEPAGENTS_CODE_RECURSION_LIMIT** `integer`LangGraph图步预算，这是`dcode`代理图每回合可以执行的最大节点调用数。无效值会记录警告，并继续解决下一个来源。未设置时，Deep Agents代码继承`LANGGRAPH_DEFAULT_RECURSION_LIMIT`或将限制留给LangSmith代理服务器。参见[Agent runtime limits](/oss/deepagents/code/config-file#agent-runtime-limits)。
+**DEEPAGENTS_CODE_RECURSION_LIMIT** `integer`
+
+LangGraph图步预算，这是`dcode`代理图每回合可以执行的最大节点调用数。无效值会记录警告，并继续解决下一个来源。未设置时，Deep Agents代码继承`LANGGRAPH_DEFAULT_RECURSION_LIMIT`或将限制留给LangSmith代理服务器。参见[Agent runtime limits](/oss/deepagents/code/config-file#agent-runtime-limits)。
 
 **LANGGRAPH_DEFAULT_RECURSION_LIMIT** `integer`
 
-当没有 Deep Agents 递归限制源获胜时，上游 LangGraph 图步骤预算继承。将其设置在您的 shell 或全局 `~/.deepagents/.env` 中。 Deep Agents 代码在项目 `.env` 中忽略它，因为它绕过了有界的 `runtime.recursion_limit` 解析器。参见[Agent runtime limits](/oss/deepagents/code/config-file#agent-runtime-limits)。
+当没有 Deep Agents 递归限制源获胜时，上游 LangGraph 图步骤预算继承。在您的 shell 或全局 `~/.deepagents/.env` 中设置它。 Deep Agents 代码在项目 `.env` 中忽略它，因为它绕过了有界的 `runtime.recursion_limit` 解析器。参见[Agent runtime limits](/oss/deepagents/code/config-file#agent-runtime-limits)。
 
-**DEEPAGENTS_CODE_SHELL_ALLOW_LIST** `string`
-
-允许使用逗号分隔的 shell 命令（或 `recommended` / `all`）。
+**DEEPAGENTS_CODE_SHELL_ALLOW_LIST** `string`允许使用逗号分隔的 shell 命令（或 `recommended` / `all`）。
 
 **DEEPAGENTS_CODE_SHOW_REASONING** `string`
 
 在交互式脚本中和非交互式模式下的 stderr 上显示提供者可见的推理。默认在交互式会话中打开，在非交互式模式中默认关闭。在两种模式下设置为 `1` 显示它或设置为 `0` 隐藏它。覆盖`[ui].show_reasoning`；单次启动时`--show-reasoning`优先。参见[Show provider-visible reasoning](/oss/deepagents/code/config-file#show-provider-visible-reasoning)。
 
-**DEEPAGENTS_CODE_SHOW_USAGE_STATS** `string`（默认值：true）会话结束时显示会话使用统计信息。设置为假值（或空）以隐藏它们。覆盖`[ui].show_usage_stats`。参见[Session usage stats](#session-usage-stats)。
+**DEEPAGENTS_CODE_SHOW_USAGE_STATS** `string`（默认值：true）
+
+会话结束时显示会话使用统计信息。设置为假值（或空）以隐藏它们。覆盖`[ui].show_usage_stats`。参见[Session usage stats](#session-usage-stats)。
 
 **DEEPAGENTS_CODE_USER_ID** `string`
 
@@ -751,9 +759,7 @@ dcode doctor
 
 ## 数据位置
 
-Deep Agents 代码将数据存储在两个目录层次结构中：
-
-* **`~/.deepagents/`** — Deep Agents特定数据（座席记忆、技能、会话）。可通过[⟦T449⟧](#profile-location-deepagents_home)重新定位；下面的路径将以该目录为根。
+Deep Agents 代码将数据存储在两个目录层次结构中：* **`~/.deepagents/`** — Deep Agents特定数据（座席记忆、技能、会话）。可通过[⟦T462⟧](#profile-location-deepagents_home)重新定位；然后，下面的路径将以该目录为根。
 * **`~/.agents/`** - 与工具无关的数据（跨 AI CLI 工具共享的技能）
 
 ### 目录结构
@@ -797,23 +803,26 @@ Deep Agents 代码将数据存储在两个目录层次结构中：
             └── SKILL.md
 ```
 
-#### 什么去哪里|数据|地点 |读/写 |笔记|
+#### 什么去哪里
+
+|数据|地点 |读/写 |笔记|
 | - | - | - | - |
 | **会议** | `~/.deepagents/.state/sessions.db` |读/写| SQLite 检查点数据库 |
 | **输入历史记录** | `~/.deepagents/.state/history.jsonl` |读/写 | JSON 行，向上/向下箭头调用 |
-| **ChatGPT OAuth 令牌** | `~/.deepagents/.state/chatgpt-auth.json` |读/写 |支持[⟦T454⟧](/oss/deepagents/code/providers)提供商；当您使用 ChatGPT 登录时创建并自动刷新。只能由您的用户帐户读取。 |
-| **基本说明** |封装`default_agent_prompt.md` |右 |不可变，通过 Deep Agents 代码升级进行更新 |
+| **ChatGPT OAuth 令牌** | `~/.deepagents/.state/chatgpt-auth.json` |读/写 |支持[⟦T467⟧](/oss/deepagents/code/providers)提供商；当您使用 ChatGPT 登录时创建并自动刷新。只能由您的用户帐户读取。 |
+| **基本说明** |套餐`default_agent_prompt.md` |右 |不可变，通过 Deep Agents 代码升级进行更新 |
 | **用户定制** | `~/.deepagents/{agent}/AGENTS.md` |读/写 |附加到基本说明 |
 | **项目说明** | `.deepagents/AGENTS.md` 或 `AGENTS.md` |右 |两者均已加载（如果存在）|
-| **用户技能** | `~/.deepagents/{agent}/skills/` |读/写|代理特定技能 |
+| **用户技能** | `~/.deepagents/{agent}/skills/` |读/写 |代理特定技能 |
 | **共享技能** | `~/.agents/skills/` |右 |与工具无关、跨 CLI |
 | **项目技能** | `.deepagents/skills/` 或 `.agents/skills/` |右 |项目范围 |
-| **用户Python扩展** | `~/.deepagents/extensions/` |读/写 |实验性；参见[Python extensions](/oss/deepagents/code/extensions) |
-| **项目 Python 扩展** | `.deepagents/extensions/` |右 |实验性；需要项目信任 |
+| **用户Python扩展** | `~/.deepagents/extensions/` |读/写 |实验性；参见[Python extensions](/oss/deepagents/code/extensions)|| **项目 Python 扩展** | `.deepagents/extensions/` |右 |实验性；需要项目信任 |
 | **自定义子代理** | `~/.deepagents/{agent}/agents/` |读/写 |用户定义的子代理 |
 | **项目分代理** | `.deepagents/agents/` |右 |项目定义的子代理 |
 
-### 优先规则当同一项目存在于多个位置时，**较高的优先级完全获胜**（不合并）。
+### 优先规则
+
+当同一项目存在于多个位置时，**较高的优先级完全获胜**（不合并）。
 
 #### 技能
 
@@ -824,7 +833,7 @@ Deep Agents 代码将数据存储在两个目录层次结构中：
 3. `.deepagents/skills/` — 项目Deep Agents代码
 4. `.agents/skills/` — 项目工具无关*（最高）*
 
-加载技能时，Deep Agents 代码会验证解析的文件路径是否保留在这些目录之一或之前批准的信任条目中。在所有可信根之外解析的符号链接将被拒绝，直到您批准目标目录（交互式）或将其添加到[⟦T471⟧](/oss/deepagents/code/configuration#skill-directory-allowlist)（无头运行所需）。参见[Invoke a skill mid-session](/oss/deepagents/code/memory-and-skills#invoke-a-skill-mid-session)。
+加载技能时，Deep Agents 代码会验证解析的文件路径是否保留在这些目录之一或之前批准的信任条目中。在所有可信根之外解析的符号链接将被拒绝，直到您批准目标目录（交互式）或将其添加到[⟦T484⟧](/oss/deepagents/code/configuration#skill-directory-allowlist)（无头运行所需）。参见[Invoke a skill mid-session](/oss/deepagents/code/memory-and-skills#invoke-a-skill-mid-session)。
 
 #### 子代理
 
@@ -835,19 +844,19 @@ Deep Agents 代码将数据存储在两个目录层次结构中：
 
 每个子代理都是一个 `AGENTS.md` 文件，其中包含 YAML frontmatter（`name`、`description`、可选 `model`）和系统提示符的 Markdown 正文。有关完整格式参考，请参阅[Use subagents in Deep Agents Code](/oss/deepagents/code/subagents)。
 
-#### 说明
-
-所有指令源都是**组合**（不覆盖）：
+＃＃＃＃ 指示所有指令源都是**组合**（不覆盖）：
 
 1. 包基本提示*（始终加载）*
 2. `~/.deepagents/{agent}/AGENTS.md` *（已附加）*
 3. `.deepagents/AGENTS.md` *（已附加）*
 4. `AGENTS.md` 位于项目根目录*（已附加）*
 
-### `.deepagents` vs `.agents`|目录 |目的|何时使用 |
+### `.deepagents` vs `.agents`
+
+|目录 |目的|何时使用 |
 | - | - | - |
 | `.deepagents/` | Deep Agents 代码特定 |使用 Deep Agents 代码特定功能的技能和配置 |
-| `.agents/` |与工具无关 |您希望在不同的 AI CLI 工具之间分享的技能 |
+| `.agents/` |与工具无关 |您想要在不同的 AI CLI 工具之间共享的技能 |
 
 > [!提示]
 >
@@ -874,9 +883,7 @@ Deep Agents 代码将数据存储在两个目录层次结构中：
 >
 > 除非您有 `sessions.db` 文件的备份，否则此操作无法撤消。
 
-## 另请参阅
-
-* [Provider credentials](/oss/deepagents/code/credentials)
+## 另请参阅* [Provider credentials](/oss/deepagents/code/credentials)
 * [Config file](/oss/deepagents/code/config-file)
 * [CLI reference](/oss/deepagents/code/cli-reference)
 * [Hooks](/oss/deepagents/code/hooks)

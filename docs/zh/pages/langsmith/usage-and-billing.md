@@ -14,7 +14,7 @@
 
 ## 数据保留
 
-LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束时，LangSmith 会删除该跟踪。
+LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束时，LangSmith 删除该跟踪。
 
 ### 为什么保留很重要
 
@@ -39,7 +39,7 @@ LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束�
 
 默认保留层属于代理[environment](/langsmith/agent-environments)，而不属于整个代理。新环境继承工作区的默认层，您在[Configure trace tier distribution](/langsmith/billing#configure-trace-tier-distribution)中设置。更改工作区默认值不会更改现有环境，除非您选择将其应用到所有环境。无论其环境层如何，[auto-upgrade](#data-retention-auto-upgrades) 都可以将单个跟踪移至延长保留期。
 
-由于您为每个环境设置了层，因此一个代理可以将生产跟踪长期保留，并将开发跟踪保留在基础上。要更改整个代理的层，请在每个环境上进行设置。
+由于您为每个环境设置了层，因此一个代理可以将生产跟踪保留在较长的保留期，将开发跟踪保留在基础上。要更改整个代理的层，请在每个环境上进行设置。
 
 > [!提示]
 >
@@ -51,9 +51,9 @@ LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束�
 >
 > 自动升级会增加您的账单。阅读本节以了解您的估计跟踪成本。
 
-某些操作会将基本层跟踪升级到扩展层，这会增加其保留期和成本。您可以控制哪些操作可以延长保留时间。要阻止工作区中的新升级，[disable extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)。反馈和评估会继续进行，但不会延长保留时间。
+某些操作会将基本层跟踪升级到扩展层，这会增加其保留期和成本。您可以控制哪些操作可以延长保留时间。要阻止整个组织或工作区的新升级，[disable extended trace retention](/langsmith/data-purging-compliance#disable-extended-trace-retention)。反馈和评估会继续进行，但不会延长保留时间。
 
-当工作区允许延长保留时，保留行为取决于操作：
+当组织和工作区均未禁用延长保留时，保留行为取决于操作：
 
 * **通过 API 或 SDK 进行反馈**：通过显式传递 `extend_trace_retention=true`（在 TypeScript 中为 `extendTraceRetention: true`）的 API 或 SDK 调用，将反馈添加到跟踪（或线程中的任何跟踪）上的任何运行。欲了解更多信息，请参阅[Attach user feedback](/langsmith/attach-user-feedback)。 LangSmith UI 发送反馈和注释，但不会延长保留时间。
 * **在线评估器**：在线评估器对跟踪进行评分并启用其保留设置。跟踪级和线程级评估器都可以选择退出此升级。
@@ -69,7 +69,7 @@ LangSmith 仅在其层的保留期内保留每个跟踪。当该时间段结束�
 1. 通过 API 接收反馈、由在线评估程序评分或匹配自动化规则的跟踪通常比其他跟踪更有价值，因此将其保留更长时间非常有用。
 2. 无人交互的痕迹成本应该低一个数量级。只有具有有意义的交互作用的迹线才会以更高的扩展费率收费。
 
-有关 LangSmith 定价的问题，请联系支持人员[support.langchain.com](https://support.langchain.com)。
+有关 LangSmith 定价的问题，请通过 [support.langchain.com](https://support.langchain.com) 联系支持人员。
 
 #### 保留如何影响下游功能
 
@@ -99,7 +99,7 @@ LangSmith具有速率限制，旨在确保所有用户的服务稳定性。
 
 本节介绍计划级别限制、使用限制以及一些频繁使用的端点的限制。有关LangSmith Cloud API 的每个端点限制的完整列表，请参阅[API rate limits](/langsmith/cloud-rate-limits)。
 
-在以下情况下，当超出速率限制或使用限制时，LangSmith 会以 HTTP 状态代码 429 进行响应：
+当超出速率限制或使用限制时，在以下情况下，LangSmith 会以 HTTP 状态代码 429 进行响应：
 
 ### 负载均衡器的每分钟吞吐量限制
 
@@ -113,7 +113,7 @@ LangSmith 应用程序负载均衡器返回此 429。它适用于所有 LangSmit
 | `POST` 或 `PATCH` | `/runs*` | 5000 | 1 分钟 |
 | `GET` | `/runs/:id` | 30| 1 分钟 |
 | `POST` | `/feedbacks*` | 5000 | 1 分钟 |
-| `*` | `*` | 2000 | 2000 1 分钟 |
+| `*` | `*` | 2000 | 1 分钟 |
 
 > [!注意]
 >
@@ -149,7 +149,7 @@ LangSmith 应用程序返回此 429。限制因计划而异：Startup/Plus 和 E
 
 此 429 是达到每月最大摄取痕迹的结果，并在 UTC 每个日历月月初开始的固定窗口中进行评估，并在每个新月月初重置。
 
-LangSmith 应用程序返回此 429。当文件中没有付款方式时，它仅适用于开发者计划。
+LangSmith 应用程序返回此 429。它仅适用于当文件中没有付款方式时的开发者计划。
 
 |计划|限制|窗口|
 | - | - | - |
@@ -167,7 +167,7 @@ LangSmith 应用程序返回此 429。该限制取决于您的组织配置的使
 
 LangSmith 公开具有不同速率限制配置文件的两个版本的运行查询端点。
 
-**v2（推荐）：** `POST /v2/runs/query`（Python 中的[⟦T15⟧](https://reference.langchain.com/python/langsmith/client/Client/list_runs)，JavaScript 中的[⟦T16⟧](https://reference.langchain.com/javascript/langsmith/client/Client/listRuns)）由 SmithDB 支持，并且对每个 API 密钥有统一的限制，没有时间窗口层：
+**v2（推荐）：** `POST /v2/runs/query` ([SDK query methods](/langsmith/export-traces)) 由 SmithDB 支持，并且每个 API 密钥具有统一的限制，没有时间窗口层：
 
 | **限制** | **窗口** |
 | - | - |
@@ -184,7 +184,7 @@ LangSmith 公开具有不同速率限制配置文件的两个版本的运行查�
 |全文检索，时间窗口短（≤7天）| 3 个请求 | 10 秒 |
 |全文检索，大时间窗口（>7天）| 1 请求 | 10 秒 |
 |选择`child_run_ids`，短时间窗口（≤7天）| 3 个请求 | 10 秒 |
-|选择`child_run_ids`，大时间窗口（>7天）| 1 请求 | 10 秒 |时间窗口由`end_time - start_time`决定。如果未提供 `end_time`，则LangSmith 使用当前时间。没有 `start_time` 的查询将被视为大时间窗口查询。
+|选择`child_run_ids`，大时间窗口（> 7天） | 1 请求 | 10 秒 |时间窗口由`end_time - start_time`决定。如果未提供 `end_time`，则 LangSmith 使用当前时间。没有 `start_time` 的查询将被视为大时间窗口查询。
 
 为了避免达到 v1 速率限制并减少查询时间：
 
@@ -196,26 +196,26 @@ LangSmith 公开具有不同速率限制配置文件的两个版本的运行查�
 
 ### 运行统计端点
 
-[⟦T32⟧](/langsmith/smith-api/run/stats-runs) 端点具有每个租户的速率限制，该限制根据查询时间窗口而变化：| **查询类型** | **限制** | **窗口** |
+[⟦T30⟧](/langsmith/smith-api/run/stats-runs) 端点具有每个租户的速率限制，该限制根据查询时间窗口而变化：| **查询类型** | **限制** | **窗口** |
 | - | - | - |
 |短时间窗口（≤ 14 天）| 10 个请求 | 10 秒 |
 |大时间窗口（> 14 天和 \< 90 days) | 3 requests | 10 seconds |
-| Extra-large time window (≥ 90 days) or no ⟦T33⟧ | 1 request | 10 seconds |
+| Extra-large time window (≥ 90 days) or no ⟦T31⟧ | 1 request | 10 seconds |
 
-The time window is determined by ⟦T34⟧. If ⟦T35⟧ is not provided, LangSmith uses the current time. Queries without a ⟦T36⟧ are subject to the strictest limit.
+The time window is determined by ⟦T32⟧. If ⟦T33⟧ is not provided, LangSmith uses the current time. Queries without a ⟦T34⟧ are subject to the strictest limit.
 
 In the GCP-hosted US region, API key requests to this endpoint are also limited to 1 request per 10 seconds per API key.
 
 To avoid hitting rate limits:
 
-* **Set ⟦T37⟧**: use a window of 14 days or less when possible.
-* **Avoid open-ended queries**: always provide a ⟦T38⟧ to stay in the less-restrictive tier.
+* **Set ⟦T35⟧**: use a window of 14 days or less when possible.
+* **Avoid open-ended queries**: always provide a ⟦T36⟧ to stay in the less-restrictive tier.
 
 ### Workspace invite batch endpoint
 
 Workspace invite batch requests are rate limited per workspace to reduce bulk invitation abuse.
 
-The ⟦T39⟧ endpoint allows 2 requests per second per workspace. This limit applies to LangSmith Cloud only.
+The ⟦T37⟧ endpoint allows 2 requests per second per workspace. This limit applies to LangSmith Cloud only.
 
 ### Handle 429 responses in your application
 
@@ -234,12 +234,12 @@ Some 429 responses are temporary, so a later call may succeed. If your applicati
 您可以在三个范围内设置使用限制：
 
 * **工作空间**：与两个[billable metrics](#billing-model)匹配的两个限制：所有跟踪限制和扩展数据保留跟踪限制。
-* **代理环境**：一个代理环境的每月跟踪限制。 UI 将此范围标记为**项目**。
-* **用户**：一名工作区成员的每月跟踪限制。
+* **代理环境**：一个代理环境的每月跟踪限制。在某些组织中，UI 将此范围标记为**项目**。
+* **用户**：一名工作区成员的每月跟踪限制。痕迹必须在适用于其摄取的每个使用限制内。
 
-痕迹必须在适用于其摄取的每个使用限制内。### 设置工作区使用限制
+### 设置工作区使用限制
 
-要更新工作区的使用限制，请转至 **设置** > **计费和使用情况** > **使用限制**。
+要更新工作区的使用限制，请转至 **设置** > **组织** > **使用限制**。在企业计划中，选择“**工作区**”选项卡。
 
 ### 延长数据保留痕迹限制的副作用
 
@@ -252,21 +252,23 @@ Some 429 responses are temporary, so a later call may succeed. If your applicati
 
 ### 设置环境和用户使用限制
 
-环境和用户使用限制可阻止一个代理环境或工作区成员消耗不成比例的工作区跟踪份额。设置它们需要与工作区使用限制 (`Update usage limits`) 相同的权限。
+环境和用户使用限制可阻止一个代理环境或工作区成员消耗不成比例的工作区跟踪份额。它们可在 [Enterprise plan](/langsmith/pricing-plans) 上找到。设置它们需要与工作区使用限制相同的权限（`Update usage limits`）。添加环境或用户使用限制：
 
-添加环境或用户使用限制：1. 进入**设置** > **使用配置**。
-2. 在**项目和用户限制**部分中，单击**添加限制**。
-3. 设置以下字段：
-   * **范围**： **项目** 限制单个代理环境，或 **用户** 限制单个工作区成员。 UI 在此处将环境标记为项目。
+1. 转至 **设置** > **组织** > **使用限制**。
+2. 选择 **代理环境** 选项卡（某些组织中的**项目**）或 **用户** 选项卡。
+3. 单击**添加代理环境限制**（**添加项目限制**）或**添加用户限制**。
+4. 设置以下字段：
    * **工作空间**：包含环境或成员的工作空间。
-   * **项目** 或 **用户**：要限制的环境或成员。 **项目**列表按其 `tracer_session_name` 显示每个环境。要查找环境的 `tracer_session_name`，请参阅 [Configure integrations that require a project name](/langsmith/create-an-agent#use-an-environment-project)。
+   * **代理** 和 **环境**：要限制的代理和环境。如果选项卡标记为 **Projects**，请从 **Project** 列表中选择环境，该列表按其 `tracer_session_name` 显示每个环境。要查找环境的 `tracer_session_name`，请参阅 [Configure integrations that require a project name](/langsmith/create-an-agent#use-an-environment-project)。
+   * **用户**：要限制的工作区成员。
    * **每月跟踪限制**：每个日历月允许的最大跟踪数。
+5. 单击**保存限制**。
 
-**项目** 限制限制一个代理的 1 个[environment](/langsmith/agent-environments)，而不是整个代理。没有代理范围，因此限制代理的总跟踪数意味着为每个环境添加一个限制。
+环境限制限制了一个代理的 1 个[environment](/langsmith/agent-environments)，而不是整个代理。没有代理范围，因此限制代理的总跟踪数意味着为每个环境添加一个限制。
 
-用户使用限制仅对归因于该工作区成员的跟踪进行计数。使用未与成员绑定的 API 密钥或服务密钥发送的跟踪不计入任何用户使用限制。
+用户使用限制仅对归因于该工作区成员的跟踪进行计数。使用未与成员绑定的 API 密钥或服务密钥发送的跟踪不计入任何用户使用限制。### 如何实施使用限制
 
-### 如何实施使用限制* **每月重置**：使用限制按 UTC 日历月进行评估，并在每个月初重置。
+* **每月重置**：使用限制按 UTC 日历月进行评估，并在每个月初重置。
 * **摄取在限制处停止**：一旦工作区、环境或用户达到使用限制，LangSmith 就会删除其新跟踪，直到限制重置。
 * **近似执行**：在生效之前，可能会在超出限制的情况下处理少量跟踪。
 * **缓存**：限制值被缓存，因此新的或更改的限制可能需要一两分钟才能应用。

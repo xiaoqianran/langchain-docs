@@ -8,9 +8,9 @@
 >
 > 此功能在 Helm Chart 0.9.5 及更高版本上可用。
 
-LangSmith 自动生成并同步自托管安装的组织使用图表。
+LangSmith 使用在线许可证自动生成并同步自托管安装的组织使用图表。使用离线（气隙）许可证的安装不会显示这些图表，因为它们从 `beacon.langchain.com` 读取数据。详情请参见[Billing telemetry](/langsmith/self-host-egress#billing-telemetry)。要查看安装中记录的使用情况，请使用 [Granular usage](/langsmith/granular-usage) 或 [PostgreSQL support queries](#method-2-use-postgresql-support-queries)。
 
-这些图表可在 `Settings > Usage and billing > Usage graph` 下找到：
+这些图表位于 **设置** > **组织** > **使用情况仪表板** > **每月使用情况**：
 
 * 按工作空间使用：这按工作空间计算跟踪（根运行）
 * 组织使用情况：这对组织的所有跟踪（根运行）进行计数
@@ -35,9 +35,7 @@ curl -X GET "https://your-langsmith-instance.com/api/v1/orgs/current/billing/usa
   -d "on_current_plan=true"
 ```
 
-### 方法2：使用PostgreSQL支持查询
-
-对于使用离线密钥的安装或当您需要更详细的导出功能时，您可以直接针对 PostgreSQL 数据库运行支持查询。所有可用的脚本都在[support queries repository](https://github.com/langchain-ai/helm/tree/main/charts/langsmith/scripts/support_queries/postgres)中。
+### 方法2：使用PostgreSQL支持查询对于使用离线密钥的安装或当您需要更详细的导出功能时，您可以直接针对 PostgreSQL 数据库运行支持查询。所有可用的脚本都在[support queries repository](https://github.com/langchain-ai/helm/tree/main/charts/langsmith/scripts/support_queries/postgres)中。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 sh run_support_query_pg.sh "postgres://postgres:postgres@localhost:5432/postgres" \
@@ -49,4 +47,6 @@ sh run_support_query_pg.sh "postgres://postgres:postgres@localhost:5432/postgres
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-host-organization-charts.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/self-host-organization-charts.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

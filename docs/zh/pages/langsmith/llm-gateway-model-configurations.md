@@ -20,7 +20,7 @@
 
 对于聊天请求，如果请求省略这些设置，网关将使用保存的输出令牌限制和推理工作作为默认值。在每个请求中传递其他生成设置，例如温度和顶部 P。网关忽略它们保存的值。
 
-工作区管理员在 **设置** > **模型配置** 下创建配置，组织管理员创建 [organization-scoped configurations](/langsmith/model-configurations#organization-scoped-model-configurations)。步骤请参见[Create a configuration](/langsmith/model-configurations#create-a-configuration)。
+具有所需权限的管理员可以在 [workspace](/langsmith/model-configurations#create-a-configuration) 或 [organization](/langsmith/model-configurations#create-an-organization-scoped-configuration) 级别创建配置。
 
 ## 检查提供商支持
 
@@ -34,13 +34,15 @@
 | OpenAI兼容 |将基本 URL 视为 API 根，并附加请求路径，例如 `/chat/completions`，而不添加 `/v1`。如果服务器需要，请在基本 URL 中包含 `/v1`。 |
 | Anthropic兼容 |将请求发送到与输入完全相同的 URL，因此请输入完整的消息端点，例如 `https://example.com/v1/messages`。仅支持消息请求。 |
 | TypeSafe 兼容 |将 `/v1/systemone` 附加到 URL。如果您清除 **Append /v1/systemone**，则完全使用输入的 URL。 |
-|天蓝色|涵盖 Azure OpenAI 和 Azure AI Foundry。指定 HTTPS 资源端点、部署名称和 API 密钥。对于接受 Anthropic 消息的 Foundry 部署，将 **Provider API** 设置为 **Messages**，对于支持这些 API 的部署，将 **Provider API** 设置为 **Chat Completion** 或 **Responses**。 ||数据块|需要令牌支持的配置；如果启用 OAuth，则返回错误。在 **Databricks API 路由**下，选择 **模型服务端点** 或 **AI Gateway (MLflow API)**，它们都使用上游聊天完成格式。返回 **AI Gateway（原生 OpenAI API）** 的错误。 |
+|天蓝色|涵盖 Azure OpenAI 和 Azure AI Foundry。指定 HTTPS 资源端点、部署名称和 API 密钥。对于接受 Anthropic 消息的 Foundry 部署，将 **Provider API** 设置为 **Messages**，对于支持这些 API 的部署，将 **Provider API** 设置为 **Chat Completion** 或 **Responses**。 ||数据块|需要令牌支持的配置；如果启用 OAuth，则返回错误。在 **Databricks API 路由**下，选择 **模型服务端点** 或 **AI Gateway (MLflow API)**，它们都使用上游聊天完成格式。返回 **AI Gateway（本机 OpenAI API）** 的错误。 |
 | DeepSeek、Groq 和 Mistral |使用配置的 API 密钥秘密调用提供商的聊天完成 API。忽略已保存的基本 URL。 |
 | Claude 谈 Gemini 企业代理平台 (Vertex AI) |需要 Google 凭据、项目和位置以及 Claude 模型 ID。调用上游消息 API。 |
 
 ## 通过网关调用配置
 
-使用 `custom/<name>` 作为模型 ID，将 `<name>` 替换为配置的确切名称，如 **设置** > **模型配置** 中所示。对于 TypeSafe 和 TypeSafe 兼容配置，请使用 [System One endpoint](/langsmith/llm-gateway-decision-models#use-typesafe-jev) (`POST /v1/systemone`)，而不是聊天端点。
+使用 `custom/<name>` 作为模型 ID，将 `<name>` 替换为配置的确切名称。在[workspace](/langsmith/model-configurations#workspace-scoped-model-configurations)或[organization](/langsmith/model-configurations#organization-scoped-model-configurations)配置列表中查找名称。如果您无法打开这些设置，请向创建配置的管理员询问其名称。
+
+对于 TypeSafe 和 TypeSafe 兼容配置，请使用 [System One endpoint](/langsmith/llm-gateway-decision-models#use-typesafe-jev) (`POST /v1/systemone`)，而不是聊天端点。
 
 以下示例通过 Responses API 调用保存的聊天配置：
 
@@ -53,7 +55,7 @@ curl https://gateway.smith.langchain.com/v1/responses \
 
 本例调用LangSmith云上的美国网关。对于其他区域、BYOC 和自托管安装，请参阅 [Check availability](/langsmith/llm-gateway-how-it-works#check-availability)。网关在 API 密钥的工作区中按名称查找配置，包括 [organization-scoped configurations](/langsmith/model-configurations#organization-scoped-model-configurations)，将请求路由到配置的提供程序和端点，并在客户端使用的 [API format](/langsmith/llm-gateway-api-formats) 中返回响应。当工作区配置和组织范围的配置共享名称时，网关将使用工作区配置。
 
-网关不会检查 [Feature Access](/langsmith/model-configurations#feature-access) 表，因此无需在工作区中启用即可调用组织范围的配置。它不使用保存在配置上的[OAuth client credentials](/langsmith/model-configurations#oauth-client-credentials)。
+网关在路由到保存的配置时不会检查[Feature Access](/langsmith/model-configurations#feature-access)。它不使用保存在配置上的[OAuth client credentials](/langsmith/model-configurations#oauth-client-credentials)。
 
 保存的配置不会出现在`GET /v1/models`列表中，因此请直接与开发人员共享配置名称。
 

@@ -127,7 +127,7 @@ langsmith-migrator migrate-all --project-mapping mapping.json
 
 1. **为数据平面启用引擎**：LangChain 运算符为您的数据平面启用引擎。请联系您的 LangChain 客户团队索取。
 2. **打开引擎**：组织管理员转到 **设置** > **引擎**，选择数据平面，然后打开引擎。
-3. **添加模型提供程序凭据**：组织管理员为您自己的模型提供程序添加凭据。凭证不会迁移。参见[Engine on BYOC](/langsmith/engine-self-hosted#engine-on-byoc)。
+3. **设置模型提供程序**：在目标数据平面中，组织管理员添加提供程序凭据或使用配置的云身份。凭证不会迁移。运行**测试连接**，然后打开至少一个通过的提供程序。参见[Engine on BYOC](/langsmith/engine-byoc)。
 4. **重新连接 GitHub**：在目标中配置 GitHub 应用程序，然后在使用 Engine 的每个代理环境中重新连接存储库。存储库设置会迁移，但它们仅在目标具有 GitHub 连接后才起作用。参见[Configure GitHub for Engine on BYOC](/langsmith/engine-self-hosted-github#configure-the-app-on-byoc)。5. **重新创建通知目标**：连接您的 Slack 应用程序并再次添加 Slack、Jira 或 Webhook 目标。参见[Engine notifications](/langsmith/engine-notifications)。
 6. **让引擎重新检测跟踪**：迁移的问题没有链接的跟踪、拉取请求或建议的操作。引擎在分析数据平面中的跟踪时将新跟踪链接到问题。
 
@@ -141,7 +141,7 @@ langsmith-migrator migrate-all --project-mapping mapping.json
 
 要移动跟踪的代理，请创建范围仅限于数据平面中工作区的 API 密钥，然后重新指向每个代理：
 
-* **切换**：将 `LANGSMITH_ENDPOINT` 设置为数据平面端点，并将 `LANGSMITH_API_KEY` 设置为新密钥。参见[Trace to a data plane](/langsmith/byoc-usage#trace-to-a-data-plane)。
+* **切换**：将 `LANGSMITH_ENDPOINT` 设置为数据平面端点，将 `LANGSMITH_API_KEY` 设置为新密钥。参见[Trace to a data plane](/langsmith/byoc-usage#trace-to-a-data-plane)。
 * **双跟踪**：在转换期间写入旧实例和数据平面。参见[Trace to multiple endpoints](/langsmith/byoc-usage#trace-to-multiple-endpoints)。
 
 ### 已部署代理

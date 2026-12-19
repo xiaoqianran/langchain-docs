@@ -4,7 +4,7 @@
 
 # 设置轨迹模型在线评估器
 
-使用 raven-1 评估 LangSmith 中的代理轨迹，raven-1 是一种轨迹模型，可通过轨迹引用的证据回答键入的问题。
+使用 raven-1 评估 LangSmith 中的代理轨迹，raven-1 是一种轨迹模型，可使用轨迹引用的证据回答键入的问题。
 
 轨迹模型评估器对您的代理在对话中所采取的路径进行评分。它使用LangChain的轨迹模型**raven-1**作为判断者，并将每个答案记录为线程上的反馈，并引用轨迹中的证据。在 LangSmith UI 中，您可以通过选择 **Developed by LangChain** 下的 **Evidence** 卡来添加一张。
 
@@ -13,18 +13,20 @@
 > [!提示]
 >
 > [Try raven-1 without a LangSmith account on OpenRouter →](/langsmith/trajectory-model-openrouter)
+>
+> [Try raven-1 without a LangSmith account on Vercel AI Gateway →](/langsmith/trajectory-model-vercel)
 
 > [!注意]
 >
 > 轨迹模型评估器位于 **[beta](/langsmith/release-stages)**。 raven-1 在 UTC 时间 2027 年 1 月 1 日 00:00 之前免费。有关LangSmith基本费率，请参阅[LangSmith pricing](https://www.langchain.com/pricing)。> [!注意]
 >
-> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，则无论保存的环境默认值如何，评估都会继续，无需新的保留升级。
+> 在线评估器默认延长跟踪保留时间。当代理环境使用基本保留时，您可以[opt out for an individual evaluator](/langsmith/evaluators#manage-evaluator-trace-retention)。其他行动仍然可以延伸这些痕迹。如果[extended retention is disabled for the organization or the workspace](/langsmith/data-purging-compliance#disable-extended-trace-retention)，评估将继续，无需新的保留升级，无论保存的环境默认值如何。
 
 ## 轨迹模型
 
 轨迹模型回答有关代理的 [trajectory](/langsmith/observability-concepts#trajectories) 的问题，它是线程中用户消息、模型响应、工具调用和工具结果的有序列表。给定轨迹和您定义的问题，raven-1 会返回每个问题的键入答案，并引用轨迹中的证据。与 [decision model](/langsmith/online-evaluations-decision-models#decision-models) 一样，它返回键入的答案而不是生成的文本。 raven-1 接受最多 500 万个标记的轨迹以及与您的问题最相关的段落的答案。 raven-1 仅基于具有适当许可证的开放权重模型构建。
 
-轨迹模型评估器将轨迹作为其输入。您在 LangSmith UI 中添加或使用 API 或 SDK 创建的评估器会接收 [LangSmith trajectory format](/langsmith/trajectory-model-llm-gateway#langsmith-trajectory-format) 中的轨迹，因此您无需转换轨迹。任何在 [Trajectory view](/langsmith/trajectory-view-integrations) 中渲染的线程都可以工作。要自己将轨迹发送到 raven-1，请参阅 [Use raven-1 on OpenRouter](/langsmith/trajectory-model-openrouter) 或 [Use raven-1 on LLM Gateway](/langsmith/trajectory-model-llm-gateway)。直接调用还接受 OpenAI 聊天完成、OpenAI 响应、Anthropic 消息和 ATIF 轨迹。
+轨迹模型评估器将轨迹作为其输入。您在 LangSmith UI 中添加或使用 API 或 SDK 创建的评估器会接收 [LangSmith trajectory format](/langsmith/trajectory-model-llm-gateway#langsmith-trajectory-format) 中的轨迹，因此您无需转换轨迹。任何在 [Trajectory view](/langsmith/trajectory-view-integrations) 中渲染的线程都可以工作。要自行将轨迹发送到 raven-1，请遵循网关指南：[OpenRouter](/langsmith/trajectory-model-openrouter)、[Vercel AI Gateway](/langsmith/trajectory-model-vercel) 或 [LangSmith LLM Gateway](/langsmith/trajectory-model-llm-gateway)。直接调用还接受 OpenAI 聊天完成、OpenAI 响应、Anthropic 消息和 ATIF 轨迹。
 
 轨迹模型评估器与决策模型评估器在以下方面有所不同：
 
@@ -37,7 +39,7 @@
 
 轨迹模型评估器有以下要求：* **计划**：A LangSmith Plus 或 Enterprise [plan](/langsmith/pricing-plans)。
 * **部署**：[LangSmith Cloud](/langsmith/cloud) 在 GCP US、GCP EU、GCP APAC 或 AWS US 区域，其中跟踪信息在 SmithDB 中存储和查询。 raven-1 在 LangSmith 的托管 LLM 网关上运行，因此它在 [BYOC](/langsmith/byoc) 或 [self-hosted](/langsmith/self-hosted) 安装上不可用。
-* **组织访问**：仅当您的组织有权访问 raven-1 beta 时，才会出现 **证据** 卡。如果该卡出现，但轨迹评估器在您的工作区中不可用，则该卡被禁用。
+* **组织访问**：仅当您的组织有权访问 raven-1 beta 时，**证据** 卡才会出现。如果该卡出现，但轨迹评估器在您的工作区中不可用，则该卡被禁用。
 * **组织设置**：[organization admin](/langsmith/rbac#organization-admin)必须[turn on raven-1](#turn-on-raven-1)才能选择**证据**卡。
 * **线程和轨迹**：您的代理的轨迹必须分组到 [threads](/langsmith/threads) 中并在 [Trajectory view](/langsmith/trajectory-view-integrations) 中渲染为轨迹。大多数 LangSmith 集成都会为您设置所需的元数据。
 
@@ -56,7 +58,7 @@
 2. 单击**在线评估器**选项卡。
 3. 单击**+ 评估器** 打开**配置评估器** 面板。
 4. 在 **Developed by LangChain** 下，选择 **Evidence**，然后命名您的评估者。
-5. 在 **反馈配置** 下，编辑起始问题或添加您自己的问题。 raven-1 支持每个评估者最多 10 个问题，每个 **Choice** 问题最多 16 个选项。默认情况下，**Noul** 问题`satisfaction` 询问“用户满意吗？”每个问题的名称都会成为反馈键。请参阅 [Question types](/langsmith/online-evaluations-decision-models#question-types) **Noul**、**Choice** 和 **Score**。
+5. 在 **反馈配置** 下，编辑起始问题或添加您自己的问题。 raven-1 支持每个评估者最多 10 个问题，每个 **Choice** 问题最多 16 个选项。默认情况下，**Noul** 问题`satisfaction` 询问“用户满意吗？”每个问题的名称都会成为反馈键。请参阅 [Question types](/langsmith/online-evaluations-decision-models#question-types) 的 **Noul**、**Choice** 和 **Score**。
 6. （可选）应用过滤器或设置采样率。过滤器和采样的工作方式与[multi-turn evaluators that read trajectories](/langsmith/online-evaluations-multi-turn#settings-and-constraints)相同。不支持对现有轨迹进行回填。
 7. 要保存评估器，请单击“**创建**”或“**保存**”。
 
@@ -115,7 +117,8 @@ LangSmith SDK 与 Python 中的 `evaluators.create_trajectory_model()` 和 TypeS
 ## 另请参阅* [Set up multi-turn online evaluators](/langsmith/online-evaluations-multi-turn)：以LLM作为评委来评估线程。
 * [Set up decision model online evaluators](/langsmith/online-evaluations-decision-models)：使用决策模型评估运行或线程。
 * [Use raven-1 on OpenRouter](/langsmith/trajectory-model-openrouter)：使用 OpenRouter API 密钥调用 raven-1，无需 LangSmith 帐户。
-* [Use raven-1 on LLM Gateway](/langsmith/trajectory-model-llm-gateway)：使用您的 LangSmith API 密钥调用 raven-1，以及它接受的轨迹格式。
+* [Use raven-1 on Vercel AI Gateway](/langsmith/trajectory-model-vercel)：使用 Vercel API 密钥调用 raven-1，无需 LangSmith 帐户。
+* [Use raven-1 on LLM Gateway](/langsmith/trajectory-model-llm-gateway)：使用您的LangSmith API 密钥调用 raven-1，以及它接受的轨迹格式。
 * [raven-1 security](/langsmith/online-evaluations-trajectory-model-security)：raven-1 存储什么、在哪里处理数据以及如何关闭它。
 * [Trajectory view integrations](/langsmith/trajectory-view-integrations)：痕迹呈现为轨迹的框架和 SDK。
 * [Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models)：从您自己的应用程序通过LLM网关调用决策模型。
