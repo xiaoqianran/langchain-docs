@@ -125,7 +125,7 @@ response = model.invoke(messages)
 
 [⟦T39⟧](https://reference.langchain.com/python/langchain-core/messages/human/HumanMessage) 代表用户输入和交互。它们可以包含文本、图像、音频、文件和任何其他数量的多模式[content](#message-content)。
 
-当代理添加用户未输入的人工消息（例如对话摘要）时，它可以使用 [notification metadata](#notifications) 标记该消息。
+当代理添加用户未键入的人工消息（例如对话摘要）时，它可以使用 [notification metadata](#notifications) 标记该消息。
 
 ####文字内容
 
@@ -286,7 +286,7 @@ response.usage_metadata
 | `error` |响应以错误状态结束，但仍返回输出。 |
 | `other` | LangChain 没有提供者值的映射。检查`finish_reason`。 |
 
-使用 `normalized_finish_reason` 处理不同提供者的相同结果，并在需要提供者的精确值时使用 `finish_reason`：
+使用 `normalized_finish_reason` 处理跨提供者的相同结果，并在需要提供者的精确值时使用 `finish_reason`：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 response = model.invoke("Hello!")
@@ -384,7 +384,7 @@ response = model.invoke(messages)  # Model processes the result
 >
 > **tool_call_id** `string` *必填*
 >
-> 此消息正在响应的工具调用的 ID。必须与 [⟦T98⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) 中工具调用的 ID 匹配。
+> 此消息正在响应的工具调用的 ID。必须与[⟦T98⟧](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage)中工具调用的ID匹配。
 >
 > **姓名** `string` *必填*
 >
@@ -1047,7 +1047,7 @@ message = {
 
 `add_notification_metadata` 返回 `HumanMessage` 或 `ToolMessage` 的副本，其中 `source` 命名添加它的功能，以及带有该功能字段的可选 `data`：
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import HumanMessage
 from langchain_core.messages import add_notification_metadata
 
@@ -1060,7 +1060,7 @@ notification = add_notification_metadata(
 
 `get_notification_metadata` 返回通知的 `source` 和 `data`，或任何其他消息的 `None`：
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_core.messages import get_notification_metadata
 
 for message in messages:
@@ -1090,7 +1090,7 @@ Deep Agents通知来源包括：
 
 您可以将消息序列化为普通对象进行存储，然后反序列化回消息实例。这对于保留对话历史记录和恢复会话非常有用。
 
-```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import HumanMessage
 from langchain_core.load import dumpd, load
 

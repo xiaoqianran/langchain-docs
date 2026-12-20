@@ -46,7 +46,7 @@
 }
 ```
 
-`langgraph.json` 是告诉 LangGraph CLI 和代理服务器如何构建和运行应用程序的配置文件。它位于项目的根部，是本地开发（使用`langgraph dev`）和生产部署所必需的。关键字段是：|领域|描述 |
+`langgraph.json` 是告诉 LangGraph CLI 和代理服务器如何构建和运行应用程序的配置文件。它位于项目的根部，是本地开发（使用`langgraph dev`）和生产部署所必需的。关键字段是：|领域 |描述 |
 | - | - |
 | `dependencies` |要安装的软件包。 `["."]` 将当前目录安装为包（从 `requirements.txt`、`pyproject.toml` 或 `package.json` 读取）。 |
 | `graphs` |将图形 ID 映射到其代码位置。每个条目都是 `"<id>": "./<file>:<variable>"`，其中 `<id>` 是用于通过 API 调用图形的名称，`<variable>` 是从 `<file>` 导出的已编译图形或构造函数。 |
@@ -426,13 +426,13 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 ## 内存
 
-没有记忆，每一次对话都从头开始。记忆可以让您的代理保留对话中的信息（用户偏好、学到的指令、过去的经验），以便随着时间的推移，它可以个性化其行为。有关内存类型的概述，请参阅[memory concepts guide](/oss/python/concepts/memory)。
+没有记忆，每一次谈话都从头开始。记忆可以让您的代理保留对话中的信息（用户偏好、学到的指令、过去的经验），以便随着时间的推移，它可以个性化其行为。有关内存类型的概述，请参阅[memory concepts guide](/oss/python/concepts/memory)。
 
 ![Short-term memory is scoped to a single thread via checkpoints; long-term memory persists across threads via the store](https://mintcdn.com/langchain-5e9cc07a/9oyV6nbtSbBRfaE1/oss/images/deepagents/production/memory.png?fit=max\&auto=format\&n=9oyV6nbtSbBRfaE1\&q=85\&s=3ec585271dcd8d62e0207d79d68c296b)
 
 ### 范围界定
 
-记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间 |使用案例 |示例|
+记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间|使用案例 |示例|
 | - | - | - | - |
 | **用户**（推荐默认）| `(user_id)` |每个用户的偏好和上下文| “我更喜欢简洁的回答”|
 | **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符” |
@@ -522,7 +522,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > )
 > ```> [选项卡] 组织
 >
-> `org_id` 的命名空间。内存在所有用户和所有助手之间共享。通常用于组织范围内的策略（合规性规则、品牌指南），这些策略对于代理来说应该是只读的。写访问应仅限于应用程序代码，以防止提示注入。
+> `org_id` 的命名空间。内存在所有用户和所有助手之间共享。通常用于组织范围内的策略（合规性规则、品牌指南），这些策略对于代理来说应该是只读的。写访问权限应仅限于应用程序代码，以防止提示注入。
 >
 > ```python agent.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
@@ -589,9 +589,9 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents import create_deep_agent
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain_core.runnables import RunnableConfig
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
+> sandboxes = Sandboxes()
 >
 >
 > async def agent(config: RunnableConfig):
@@ -599,13 +599,13 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >     sandbox_name = f"thread-{thread_id}"
 >     existing = [
 >         sb
->         for sb in client.list_sandboxes()
+>         for sb in sandboxes.list_sandboxes()
 >         if getattr(sb, "name", None) == sandbox_name
 >     ]
 >     if existing:
 >         ls_sandbox = existing[0]
 >     else:
->         ls_sandbox = client.create_sandbox(
+>         ls_sandbox = sandboxes.create_sandbox(
 >             name=sandbox_name,
 >             idle_ttl_seconds=3600,  # TTL: clean up when idle
 >         )
@@ -623,9 +623,9 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents import create_deep_agent
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain_core.runnables import RunnableConfig
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
+> sandboxes = Sandboxes()
 >
 >
 > async def agent(config: RunnableConfig):
@@ -633,13 +633,13 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >     sandbox_name = f"assistant-{assistant_id}"
 >     existing = [
 >         sb
->         for sb in client.list_sandboxes()
+>         for sb in sandboxes.list_sandboxes()
 >         if getattr(sb, "name", None) == sandbox_name
 >     ]
 >     if existing:
 >         ls_sandbox = existing[0]
 >     else:
->         ls_sandbox = client.create_sandbox(name=sandbox_name)
+>         ls_sandbox = sandboxes.create_sandbox(name=sandbox_name)
 >     return create_deep_agent(
 >         model="google_genai:gemini-4-hydrogen",
 >         backend=LangSmithSandbox(sandbox=ls_sandbox),
@@ -738,7 +738,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -791,8 +791,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -820,7 +820,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -873,8 +873,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -902,7 +902,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -955,8 +955,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -984,7 +984,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1037,8 +1037,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1066,7 +1066,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1119,8 +1119,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1148,7 +1148,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1201,8 +1201,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1230,7 +1230,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 >
 >
@@ -1283,8 +1283,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1315,7 +1315,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
 > gateway_model = ChatOpenAI(
 >     model="anthropic/claude-sonnet-5",
@@ -1374,8 +1374,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >                 )
 >
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
@@ -1428,7 +1428,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 `${SECRET_KEY}` 参考解析针对您的 LangSmith [workspace secrets](/langsmith/workspace-secrets)。在创建引用秘密的模板之前添加秘密。
 
-**工作区机密。** 对于不需要基于代理注入的 API 密钥（例如，代理服务器本身使用的密钥，而不是沙箱代码），将它们存储为 LangSmith 中的 [workspace secrets](/langsmith/workspace-secrets)。这些在运行时可用作工作区中所有代理的环境变量。
+**工作区机密。** 对于不需要基于代理注入的 API 密钥（例如，代理服务器本身使用的密钥，而不是沙箱代码），将它们存储为 [workspace secrets](/langsmith/workspace-secrets) 中的 LangSmith。这些在运行时可用作工作区中所有代理的环境变量。
 
 > [!警告]
 >

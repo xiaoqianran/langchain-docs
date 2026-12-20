@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T14:47:46.869Z",
+  "fetchedAt": "2026-12-20T14:56:30.813Z",
   "method": "llms-full-split",
   "sources": {
     "llmsTxt": "https://docs.langchain.com/llms.txt",
@@ -5479,7 +5479,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "self-host-external-postgres",
-      "bytes": 19415
+      "bytes": 20047
     },
     {
       "rel": "langsmith/self-host-external-redis.md",

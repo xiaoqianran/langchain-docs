@@ -46,7 +46,7 @@ Python 3.11 或更高版本。
 >>
 >> LangSmith 托管代理位于 [beta](/langsmith/release-stages)、[LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/python/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 >
-> 托管代理搭建项目并托管运行时。品牌声音进入`instructions.md`，技能保持在`skills/`，并且您在代码中声明工具和研究人员子代理。 `mda dev`期间，图像工具写入项目目录下。
+> 托管代理搭建项目并托管运行时。品牌声音进入`instructions.md`，技能保持在`skills/`，并且您在代码中声明工具和研究人员子代理。 `mda dev`期间图像工具写入项目目录下。
 >
 > ### 设置
 >
@@ -54,7 +54,7 @@ Python 3.11 或更高版本。
 >
 > * Python 和 `uv`。
 >
-> * 您选择的模型提供商的 API 密钥。
+> * 仅当您的模型需要时才提供提供商 API 密钥。
 >
 > **1。创建项目**
 >

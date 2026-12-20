@@ -98,7 +98,7 @@ Use the fetch_url tool to read the selected documentation URLs, then answer the 
 创建代理时，在 `skills` 参数中传递技能源路径。每个路径可以是：
 
 * 技能目录（例如`/skills/`），其中每个子目录包含一个`SKILL.md`
-* 单个技能目录（例如`/skills/langgraph-docs/`），其中该目录本身包含`SKILL.md`
+* 单个技能目录（例如`/skills/langgraph-docs/`），该目录本身包含一个`SKILL.md`
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent, FilesystemBackend } from "deepagents";
@@ -154,7 +154,7 @@ const result = await agent.invoke(
 技能负载分为三个级别。每个级别仅在任务需要时添加更多细节：|水平|加载什么 |当 |
 | - | - | - |
 | **1.元数据** | `SKILL.md` [frontmatter](#frontmatter-fields) | [⟦T81⟧](#frontmatter-fields) 和 [⟦T82⟧](#frontmatter-fields) |代理启动，针对每个配置的技能 |
-| **2.说明** | `SKILL.md`全身|当技能被调用时|
+| **2.说明** | `SKILL.md`全身|当技能被调用时 |
 | **3.资源** | [Supporting files](#add-supporting-resources) 位于 `scripts/`、`references/` 和 `assets/` |调用后根据需要，当指令引用它们时 |
 
 下图显示了给定时刻代理上下文中出现的内容。启动时，每个技能的 1 级元数据都在系统提示中。当调用技能时，2 级指令会加入上下文。 3 级文件保留在后端，直到代理在调用后读取它们。
@@ -186,7 +186,7 @@ const result = await agent.invoke(
 
 ## 写出有效的技巧
 
-[Agent Skills specification](https://agentskills.io/specification) 包括有关可靠发现和激活的结构化技能的指导。以下建议建立在该基础上，并提供了适用于 Deep Agents 的实用模式。**保持 [frontmatter](#frontmatter-fields) 简洁**，并将 `SKILL.md` 正文保持在 5,000 个令牌以下。每个技能的前文都会在[discovery](#how-skills-work)处添加到系统提示中，而全文只有在激活时才会被读取。保持两个层都较小意味着您可以加载许多技能，而不会拥挤上下文窗口。
+[Agent Skills specification](https://agentskills.io/specification) 包括有关可靠发现和激活的结构化技能的指导。以下建议建立在该基础上，并提供 Deep Agents 的实用模式。**保持 [frontmatter](#frontmatter-fields) 简洁**，并将 `SKILL.md` 正文保持在 5,000 个令牌以下。每个技能的前言都会被添加到[discovery](#how-skills-work)的系统提示中，而全文只有在激活时才会被读取。保持两个层都较小意味着您可以加载许多技能，而不会拥挤上下文窗口。
 
 **编写具体描述。** 在 [discovery](#how-skills-work) 期间，[⟦T96⟧](#frontmatter-fields) 字段是代理看到的每个技能的唯一信息。良好的描述可以告诉代理该技能的作用以及何时激活它，并使用代理可以匹配的特定关键字：
 
@@ -226,7 +226,7 @@ description: Helps with PDFs.
 
 **管理技能数量。** 较少的范围明确的技能胜过许多重叠的技能。随着具有相似描述的技能数量的增加，代理选择正确技能的能力就会下降。如果您发现自己拥有许多相关技能，请考虑：
 
-* 将相关能力整合为一项技能，其中每个子任务都有相应的部分
+* 将相关能力整合为一项技能，其中包含每个子任务的部分
 * 使用参考文件保持主要`SKILL.md`简洁，同时涵盖多个子任务> [!提示]
 >
 > 使用 [⟦T102⟧ validation tool](https://github.com/agentskills/agentskills/tree/main/skills-ref) 检查您的 `SKILL.md` [frontmatter](#frontmatter-fields) 是否遵循代理技能规范命名和格式约定。
@@ -347,7 +347,7 @@ const agent = createDeepAgent({
 
 ### 在运行时解析工具
 
-`include_tools` 中的名称不必与工具本身的名称匹配。生成的工具名称（例如`mcp_linear_list_issues_ab12`）很难手写，并且可能不会保持不变。
+`include_tools` 中的名称不必与工具自己的名称匹配。生成的工具名称（例如`mcp_linear_list_issues_ab12`）很难手写，并且可能不会保持不变。
 
 要将技能列表的名称映射到工具，请将解析器函数作为中间件的 `tools` 传递。解析器接收每个 `include_tools` 名称和图表的 `Runtime`，并返回该名称的工具。
 
@@ -1147,7 +1147,7 @@ const agent = createDeepAgent({
 
 ### 写作技巧
 
-默认情况下，如果后端允许并且没有权限规则阻止路径，代理可以写入技能文件。让特工创造或完善一些技能，同时保护其他人：1. 将可写路径路由到可以保留代理编辑的后端。
+默认情况下，如果后端允许并且没有权限规则阻止路径，代理可以写入技能文件。让特工在保护其他人的同时创造或完善一些技能：1. 将可写路径路由到可以保留代理编辑的后端。
 2. 通过`skills`中的这些路径。
 3. 为任何应保持只读的路径添加 `deny` 规则。如果路径重叠 ([rule ordering](/oss/javascript/deepagents/permissions#rule-ordering))，则将更具体的规则放在更广泛的拒绝规则之前。
 
@@ -1217,7 +1217,7 @@ const agent = await createDeepAgent({
 
 技能通过[sandbox scripts](#sandbox-scripts)执行代码：代理在需要安装依赖项、运行测试、调用 CLI 或使用操作系统文件系统时运行捆绑的脚本。
 
-### 沙盒脚本
+### 沙箱脚本
 
 技能可以包含脚本以及 `SKILL.md` 文件。参考`SKILL.md`中的脚本，以便代理知道它们存在以及何时运行它们：
 
@@ -1267,7 +1267,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1360,8 +1360,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1381,7 +1381,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1405,7 +1405,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1498,8 +1498,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1519,7 +1519,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1543,7 +1543,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1636,8 +1636,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1657,7 +1657,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1681,7 +1681,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1774,8 +1774,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1795,7 +1795,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1819,7 +1819,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1912,8 +1912,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1933,7 +1933,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1957,7 +1957,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -2050,8 +2050,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -2071,7 +2071,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -2095,7 +2095,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -2188,8 +2188,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -2209,7 +2209,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -2234,7 +2234,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 const gatewayModel = new ChatOpenAI({
   model: "anthropic/claude-sonnet-5",
@@ -2335,8 +2335,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -2356,7 +2356,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -2380,7 +2380,7 @@ main().catch((err) => {
 
 **问题**：代理在没有读取技能的`SKILL.md`的情况下处理任务。
 
-**解决方案**：1. **让描述更具体。** 代理在[discovery](#how-skills-work)单独从[⟦T219⟧](#frontmatter-fields)字段中选择技能。包括该技能的用途、何时使用它以及代理可以匹配的关键字：
+**解决方案**：1. **让描述更具体。** 代理在[discovery](#how-skills-work)单独从[⟦T219⟧](#frontmatter-fields)字段中选择技能。包括技能的用途、何时使用它以及代理可以匹配的关键字：
 
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    # Good

@@ -17,7 +17,7 @@
 
 ### 执行和状态
 
-|整合|下载 |
+|整合 |下载 |
 | :- | :- |
 | [⟦T0⟧](/oss/python/integrations/sandboxes/databricks) | [  ⟦T39⟧](https://pypi.org/project/databricks-langchain/) |
 | [⟦T1⟧](/oss/python/integrations/sandboxes/daytona) | [  ⟦T40⟧](https://pypi.org/project/langchain-daytona/) |
@@ -39,7 +39,7 @@
 | [⟦T17⟧](https://docs.pandastack.ai/docs/agents/deep-agents) | [  ⟦T56⟧](https://pypi.org/project/langchain-pandastack/) |
 | [⟦T18⟧](https://opsen.dev/docs) | [  ⟦T57⟧](https://pypi.org/project/langchain-opsen/) |
 | [⟦T19⟧](https://github.com/InsForge/instabox-integrations/tree/main/langchain#readme) | [  ⟦T58⟧](https://pypi.org/project/langchain-instabox/) |
-| [⟦T20⟧](https://gitlab.com/bitkaio/langchain/kubernetes-sandbox) | [  ⟦T59⟧](https://pypi.org/project/langchain-kubernetes/) |
+| [⟦T20⟧](https://gitlab.com/bitkaio/langchain/deepagents-kubernetes-sandbox) | [  ⟦T59⟧](https://pypi.org/project/langchain-kubernetes/) |
 | [⟦T21⟧](https://github.com/pilldrops-oss/pilldrops-integrations/tree/main/langchain-pilldrops) | [  ⟦T60⟧](https://pypi.org/project/langchain-pilldrops/) |
 | [⟦T22⟧](https://github.com/boxd-sh/boxd-langchain#readme) | [  ⟦T61⟧](https://pypi.org/project/boxd-langchain/) |
 | [⟦T23⟧](https://github.com/always-further/langchain-nono) | [  ⟦T62⟧](https://pypi.org/project/langchain-nono/) |

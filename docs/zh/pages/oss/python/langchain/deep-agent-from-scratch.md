@@ -10,7 +10,7 @@
 
 `create_agent`和`create_deep_agent`都为您提供对工具、内存等的细粒度控制。
 两者之间的主要区别在于 Deep Agents 附带了一系列内置的常用功能，例如规划、文件系统工具和子代理。
-如果 Deep Agents 默认线束不满足您的需求，本指南将向您展示如何从 `create_agent` 开始，一次组装一件线束，这样您就可以准确地看到每个组件添加的内容，并仅交换您的用例所需的内容。
+如果 Deep Agents 默认线束不能满足您的需求，本指南将向您展示如何从 `create_agent` 开始，一次组装一件线束，这样您就可以准确地看到每个组件添加的内容，并仅交换您的用例所需的内容。
 
 按照本指南构建一个代理：
 
@@ -25,7 +25,7 @@
 
 每个步骤都会为同一数据分析代理添加一项功能：|步骤|没有它的问题 |您添加的内容 |
 | - | - | - |
-|最小代理| — |基线循环：模型+工具，无线束|
+|最小代理 | — |基线循环：模型+工具，无线束|
 |沙箱+文件系统|代理无法读取 CSV 或运行 Python |隔离[backend](/oss/python/deepagents/backends) + 文件和执行工具 |
 |总结|长时间会话达到上下文限制 |自动历史压缩|
 |技能 |域规则使系统提示变得臃肿|通过 [progressive disclosure](/oss/python/langchain/multi-agent/skills-sql-assistant) 按需获取专业知识 |
@@ -41,13 +41,15 @@
 pip install deepagents langsmith
 ```
 
+> [!注意]
+>
+> 本页上的 LangSmith 沙箱示例需要 `langsmith>=0.18.0` (Python) 或 `langsmith>=0.16.0` (TypeScript)。要升级现有安装，请运行 `pip install -U langsmith` 或 `npm install langsmith@latest`。如果您的代码使用`SandboxClient`，请参阅[Migrate from ⟦T66⟧](/langsmith/sandbox-sdk#migrate-from-sandboxclient)。
+
 **2.设置 LangSmith API 密钥**
 
-本教程使用[⟦T61⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox)，它通过`SandboxClient`配置沙箱。该客户端使用您环境中的 `LANGSMITH_API_KEY` 对 LangSmith 进行身份验证，因此需要 API 密钥才能运行本教程。设置 LangSmith 还可以让您查看代理运行时发生的情况的痕迹。
-
-1. [Sign up for a free account](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch)。您可以使用 Google、GitHub 或电子邮件。
+本教程使用 [⟦T67⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox)，它包装了您通过 LangSmith 客户端创建的沙箱。该客户端使用您环境中的 `LANGSMITH_API_KEY` 对 LangSmith 进行身份验证，因此需要 API 密钥才能运行本教程。设置 LangSmith 还可以让您查看代理运行时发生的情况的痕迹。1. [Sign up for a free account](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch)。您可以使用 Google、GitHub 或电子邮件。
 2. **设置 > API 密钥**中的[Create an API key](/langsmith/create-account-api-key)。
-3. 导出LangSmith API密钥：
+3. 导出LangSmith API 密钥：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 export LANGSMITH_API_KEY=...
@@ -59,7 +61,9 @@ export LANGSMITH_API_KEY=...
 export LANGSMITH_TRACING=true
 ```
 
-**3.添加模型提供商 API 密钥**导出您在代码示例中使用的模型提供程序的 API 密钥：
+**3.添加模型提供商 API 密钥**
+
+导出您在代码示例中使用的模型提供程序的 API 密钥：
 
 ```bash Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 export GOOGLE_API_KEY=...
@@ -101,7 +105,7 @@ export AI_GATEWAY_API_KEY=...
 
 数据分析代理需要的不仅仅是聊天循环，但首先要从基线开始：只有一个模型和一个循环。
 
-使用 [⟦T64⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 并指定您要使用的型号：
+使用 [⟦T69⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 并指定您要使用的型号：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -166,22 +170,22 @@ agent = create_agent(model=gateway_model, tools=[])
 
 为了有效地分析数据，代理需要在文件上运行代码。这需要两件事：
 
-* 隔离的[sandbox](/oss/python/deepagents/sandboxes)，代理可以在其中放置文件并在文件上运行代码，而无需授予代理访问主机的权限。
+* 隔离的[sandbox](/oss/python/deepagents/sandboxes)，代理可以在其中放置文件并在文件上运行代码，而无需授予代理访问主机的权限。* [backend](/oss/python/deepagents/backends)，提供使用 [⟦T76⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware):\*\* 与沙箱（`read_file`、`write_file`、`edit_file`、`delete`、`glob`、`grep`）配合使用的文件系统工具。由于`LangSmithSandbox`后端实现了沙箱协议，[⟦T78⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)还添加了`execute`工具，该工具允许代理运行shell命令。
 
-* [backend](/oss/python/deepagents/backends)，它提供使用 [⟦T71⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware):\*\* 与沙箱（`read_file`、`write_file`、`edit_file`、`delete`、`glob`、`grep`）配合使用的文件系统工具。由于`LangSmithSandbox`后端实现了沙箱协议，[⟦T73⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware)还添加了`execute`工具，该工具允许代理运行shell命令。[⟦T75⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox) 是文件存活和命令运行的地方。 [⟦T76⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) is what exposes that environment to the model as tools. The same middleware works with other backends if you swap the backend later.
+[⟦T80⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox) 是文件存活和命令运行的地方。 [⟦T81⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 是将环境作为工具暴露给模型的。如果您稍后交换后端，相同的中间件可以与其他后端一起使用。
 
-[⟦T77⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox) gives the agent an isolated environment with a filesystem and an `execute` tool for running shell commands. With it, the agent can install packages, write scripts, and run them without touching the host. To boot from a custom image instead of the default runtime, pass `snapshot_name` or `snapshot_id` to `create_sandbox()`;参见[Sandbox snapshots](/langsmith/sandbox-snapshots)。
+[⟦T82⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox) 为代理提供了一个隔离环境，其中包含文件系统和用于运行 shell 命令的 `execute` 工具。有了它，代理可以安装包、编写脚本并运行它们，而无需接触主机。要从自定义映像而不是默认运行时启动，请将 `snapshot_name` 或 `snapshot_id` 传递给 `create_sandbox()`；参见[Sandbox snapshots](/langsmith/sandbox-snapshots)。
 
-Replace the agent from the previous step with one that includes [⟦T82⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware):
+将上一步中的代理替换为包含 [⟦T87⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 的代理：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -195,10 +199,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -212,10 +216,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -229,10 +233,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -246,10 +250,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -263,10 +267,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -280,10 +284,10 @@ agent = create_agent(
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -300,7 +304,7 @@ from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from deepagents.middleware import FilesystemMiddleware
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 gateway_model = ChatOpenAI(
     model="anthropic/claude-sonnet-5",
@@ -308,8 +312,8 @@ gateway_model = ChatOpenAI(
     api_key=os.environ["AI_GATEWAY_API_KEY"],
 )
 
-client = SandboxClient()
-sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
 backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
@@ -319,7 +323,7 @@ agent = create_agent(
 )
 ```
 
-The sandbox filesystem is separate from your laptop. You must upload the files you need to it before you invoke the agent:
+沙箱文件系统与您的笔记本电脑是分开的。在调用代理之前，您必须将所需的文件上传到其中：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import csv
@@ -357,27 +361,25 @@ for chunk in agent.stream(
     token, metadata = chunk["data"]
     if isinstance(token, AIMessage) and token.text:
         print(token.text, end="", flush=True)
-```
-
-> [!注意]
+```> [!注意]
 >
-> With [⟦T83⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox), upload paths must be absolute POSIX paths (for example, `/sales.csv`). Relative paths such as `sales.csv` are rejected with `invalid_path` and the file is not written to the sandbox.
+> 对于 [⟦T88⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox)，上传路径必须是绝对 POSIX 路径（例如，`/sales.csv`）。 `sales.csv` 等相对路径会被 `invalid_path` 拒绝，并且文件不会写入沙箱。
 
-Combine the code from the previous steps into one script and run it:
+将前面步骤中的代码合并到一个脚本中并运行它：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 python analyze_sales.py
-```第一次运行时，LangSmith 会配置一个沙箱（这可能需要几秒钟）。该脚本上传 `sales.csv`，流式传输代理运行，并在助理消息到达时打印它们。您应该看到示例销售数据的分析：产品级收入、哪些小部件销量最高，以及简要趋势说明。确切的措辞因模型运行而异。
+```
 
-在 [LangSmith](https://smith.langchain.com/?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch) 中打开运行，并观察代理在回复之前使用文件系统工具（如果在沙箱中运行 Python，则为 `read_file` 和 `execute`）。
+第一次运行时，LangSmith 会配置一个沙箱（这可能需要几秒钟）。该脚本上传 `sales.csv`，流式传输代理运行，并在助理消息到达时打印它们。您应该看到示例销售数据的分析：产品级收入、哪些小部件销量最高以及简要的趋势说明。确切的措辞因模型运行而异。
+
+在 [LangSmith](https://smith.langchain.com/?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch) 中打开运行，并观察代理在回复之前使用文件系统工具（`read_file` 和 `execute`，如果它在沙箱中运行 Python）。
 
 ## 添加上下文管理
 
-步骤 2 之后，每个工具结果都会保留在消息历史记录中。真实的分析会话（多个绘图、失败的脚本、大的`read_file`输出）会快速填充上下文窗口。
+步骤 2 之后，每个工具结果都会保留在消息历史记录中。真正的分析会话（多个绘图、失败的脚本、大量`read_file`输出）会快速填充上下文窗口。
 
-当历史记录变得太大时，[⟦T91⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 会压缩较旧的回合，因此代理可以继续工作，而无需您手动修剪消息。这对于第一个 `sales.csv` 问题不太重要，而对于后续问题（例如“现在按产品细分并绘制每月趋势”）更重要。
-
-通过将 [⟦T93⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 添加到中间件列表来更新步骤 2 中的代理：
+当历史记录变得太大时，[⟦T96⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 会压缩较旧的回合，因此代理可以继续工作，而无需您手动修剪消息。这对于第一个 `sales.csv` 问题不太重要，而对于诸如“现在按产品细分并绘制每月趋势”之类的后续问题更重要。通过将 [⟦T98⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) 添加到中间件列表来更新步骤 2 中的代理：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents.middleware import FilesystemMiddleware, SummarizationMiddleware
@@ -506,7 +508,9 @@ agent = create_agent(
         SummarizationMiddleware(model=model, backend=backend),
     ],
 )
-```运行多轮会话以查看摘要的实际效果。初步分析后，提出引发更多文件读取或脚本运行的后续问题。在 LangSmith 中，在后续模型调用之前查找汇总步骤。欲了解更多信息，[Context engineering](/oss/python/langchain/context-engineering)。
+```
+
+运行多轮会话以查看摘要的实际效果。初步分析后，提出引发更多文件读取或脚本运行的后续问题。在 LangSmith 中，在后续模型调用之前查找汇总步骤。欲了解更多信息，[Context engineering](/oss/python/langchain/context-engineering)。
 
 ## 添加技能
 
@@ -541,7 +545,7 @@ Write a markdown summary to `report.md` alongside any generated charts.
 
 该技能包含有关如何进行可视化的信息。
 
-使用 [⟦T94⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox)，技能路径在沙箱文件系统上解析，而不是在本地计算机上解析。在配置[⟦T96⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware)之前上传本地`skills/`目录：
+使用[⟦T99⟧](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox)，技能路径在沙箱文件系统上解析，而不是在本地计算机上解析。在配置[⟦T101⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware)之前上传本地`skills/`目录：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from pathlib import Path
@@ -554,9 +558,7 @@ for path in sorted(skills_dir.rglob("*")):
     rel = path.resolve().relative_to(skills_dir)
     skill_files.append((f"/skills/{rel.as_posix()}", path.read_bytes()))
 backend.upload_files(skill_files)
-```
-
-然后通过添加 [⟦T97⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来创建您的代理：
+```然后通过添加[⟦T102⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware)来创建您的代理：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents.middleware import FilesystemMiddleware, SkillsMiddleware, SummarizationMiddleware
@@ -693,15 +695,15 @@ agent = create_agent(
         SkillsMiddleware(backend=backend, sources=["/skills/"]),
     ],
 )
-```您可以尝试诸如“使用我们的 pandas 模式分析 sales.csv”之类的提示。当需要绘制或报告指导时，代理将加载技能。如果您提出不需要该技能的不同问题，代理将不会加载它。
+```
+
+您可以尝试诸如“使用我们的 pandas 模式分析 sales.csv”之类的提示。当需要绘制或报告指导时，代理将加载技能。如果您提出不需要该技能的不同问题，代理将不会加载它。
 
 ## 添加可视化子代理
 
-某些任务会产生大量中间输出（脚本草稿、失败的运行、文件读取），如果将其保留在一个线程中，这些输出会占用主代理的上下文。 [subagent](/oss/python/deepagents/subagents) 在其自己的上下文窗口中运行，因此主管只能看到最终结果，而不是一路上的每个工具调用。这样可以保持主要分析的重点，并为后续问题留出空间。
+某些任务会产生大量中间输出（脚本草稿、失败的运行、文件读取），如果将其保留在一个线程中，这些输出会占用主代理的上下文。 [subagent](/oss/python/deepagents/subagents) 在自己的上下文窗口中运行，因此主管只能看到最终结果，而不是一路上的每个工具调用。这样可以保持主要分析的重点，并为后续问题留出空间。
 
-使用子代理有意义的一个例子是图表生成。绘图通常意味着在图形准备好之前迭代 Python 脚本、安装包以及读取错误输出。下面的`visualizer`子代理可以独立处理该工作，而主代理则继续规划和分析。通过[⟦T99⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)，主代理还可以并行委托该图表工作，而不是在每个图上阻塞。
-
-通过添加 [⟦T100⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) 和 [⟦T101⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware) 来更新步骤 4 中的代理：
+使用子代理有意义的一个例子是图表生成。绘图通常意味着在图形准备好之前迭代 Python 脚本、安装包以及读取错误输出。下面的`visualizer`子代理可以独立处理该工作，而主代理则继续规划和分析。通过[⟦T104⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware)，主代理还可以并行委托该图表工作，而不是在每个图上阻塞。通过添加 [⟦T105⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) 和 [⟦T106⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware) 来更新步骤 4 中的代理：
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import SubAgent
@@ -974,7 +976,9 @@ agent = create_agent(
         SubAgentMiddleware(backend=backend, subagents=[visualizer]),
     ],
 )
-```尝试使用诸如“分析 sales.csv，然后按产品创建收入条形图”之类的提示。主代理处理分析和规划，并通过`task`工具将图表生成委托给`visualizer`子代理。
+```
+
+尝试使用诸如“分析 sales.csv，然后按产品创建收入条形图”之类的提示。主代理处理分析和规划，并通过`task`工具将图表生成委托给`visualizer`子代理。
 
 如果您在[Setup](#setup)中启用了跟踪，请在[LangSmith](https://smith.langchain.com/?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch)中打开运行。您应该看到对 `visualizer` 的 `task` 调用，一个具有自己的工具循环的单独子运行，以及返回给主管的简短结果。
 
@@ -984,18 +988,16 @@ agent = create_agent(
 
 |中间件|添加了什么 |
 | - | - |
-| [⟦T106⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) + `LangSmithSandbox` |隔离文件系统 + `execute` 工具 |
-| [⟦T109⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) |自动上下文压缩 |
-| [⟦T110⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) |领域知识按需加载 |
-| [⟦T111⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) + [⟦T112⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware) |并行可视化子代理 |
+| [⟦T111⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) + `LangSmithSandbox` |隔离文件系统 + `execute` 工具 |
+| [⟦T114⟧](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware) |自动上下文压缩 |
+| [⟦T115⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) |领域知识按需加载 |
+| [⟦T116⟧](https://reference.langchain.com/python/langchain/agents/middleware/todo/TodoListMiddleware) + [⟦T117⟧](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware) |并行可视化子代理 |
 
-这与 [⟦T113⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 具有相同的基础：手动组装，因此您可以准确控制所包含的内容。
+这与 [⟦T118⟧](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) 具有相同的基础：手动组装，因此您可以准确控制所包含的内容。
 
-可能性并不止于此：请参阅 [Prebuilt middleware](/oss/python/langchain/middleware/built-in) 了解可组合功能的完整列表，以及 [⟦T114⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 参考了解所有配置选项。
+可能性并不止于此：请参阅 [Prebuilt middleware](/oss/python/langchain/middleware/built-in) 了解可组合功能的完整列表，以及 [⟦T119⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) 参考了解所有配置选项。
 
-要使用预组装版本，请参阅[Customize Deep Agents](/oss/python/deepagents/customization)。有关使用`create_deep_agent`的完整数据分析示例，请参阅[Data analysis](/oss/python/deepagents/data-analysis)。
-
-***
+要使用预组装版本，请参阅[Customize Deep Agents](/oss/python/deepagents/customization)。有关使用`create_deep_agent`的完整数据分析示例，请参阅[Data analysis](/oss/python/deepagents/data-analysis)。***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 

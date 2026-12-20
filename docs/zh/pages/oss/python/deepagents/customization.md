@@ -1120,7 +1120,7 @@ Deep Agents 支持任何 [middleware](/oss/python/langchain/middleware/overview)
 
 将中间件传递给 `create_deep_agent` 的 `middleware` 参数。每个实例都会通过将其 `.name` 与堆栈中已有的内置条目进行匹配来合并到 [Deep Agents stack](#deep-agents-stack) 中：匹配会替换该实例，任何不匹配的内容都会插入到 [⟦T245⟧](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware) 之后。参见[Override a default middleware instance](#override-a-default-middleware-instance)。
 
-### Deep Agents堆栈`create_deep_agent` 以固定的顺序构建中间件。 [bare stack](#bare-stack) 只需一个模型即可获得。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/python/deepagents/profiles) 提供它们时才出现的槽。
+### Deep Agents堆栈`create_deep_agent` 以固定的顺序构建中间件。只需一个模型即可获得 [bare stack](#bare-stack)。 [full stack](#full-stack) 是完整的汇编顺序，包括仅当您传递可选参数或解析的 [harness profile](/oss/python/deepagents/profiles) 提供它们时才出现的槽。
 
 #### 裸栈
 
@@ -1581,7 +1581,7 @@ agent = create_deep_agent(
 
 > [!注意]
 >
-> 覆盖**替换**默认的中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T305⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
+> 覆盖 **替换** 默认中间件实例，但不会与其合并。这意味着您的替代品必须完全配置其所需的任何设置。这对于`FilesystemMiddleware`尤其重要：如果您覆盖它，则必须将`backend`（和`permissions`，如果适用）直接传递给您的自定义实例，因为它不会继承传递给`create_deep_agent()`的`backend=`和`permissions=`。要限制可用的文件系统工具，请将 `tools` 允许列表传递给您的自定义 [⟦T305⟧](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) 实例；请参阅[Virtual filesystem access](/oss/python/deepagents/overview#virtual-filesystem-access)“限制文件系统工具”示例。
 
 Deep Agents 自动添加的通用子代理从主代理继承其默认中间件的覆盖，而不继承特定于主代理的中间件。通过`subagents=`定义的声明性子代理不会继承主代理的中间件定制。直接在该子代理自己的 [⟦T307⟧](/oss/python/deepagents/subagents#subagent-dictionary-based) 字段中传递覆盖以将其应用到那里；该字段与 [synchronous subagent stack](#synchronous-subagent-stack) 匹配，就像 `middleware=` 与主要代理的匹配一样。
 
@@ -1730,7 +1730,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 >
 > 在这种情况下，不要同时将 `skills=` 传递给 `create_deep_agent`：覆盖实例
 > 已拥有 `backend` 和 `sources`。任何缺失的插槽（`{skills_locations}`，
-> `{skills_list}`、`{skills_load_warnings}`) 在构建时提高 `ValueError`。> [手风琴] 抑制自动生成的技能目录
+> `{skills_list}`、`{skills_load_warnings}`) 在构建时提高`ValueError`。> [手风琴] 抑制自动生成的技能目录
 >
 > 使用 `system_prompt=None` 覆盖 [⟦T344⟧](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) 来加载技能，无需
 > 在系统提示中添加技能部分。技能保留在
@@ -1766,7 +1766,7 @@ Deep Agents 自动添加的通用子代理从主代理继承其默认中间件�
 > ```
 >
 > `create_deep_agent`的`system_prompt`中的技能名称、路径和任何手写提示
-> 当技能发生变化时，呼叫者有责任保持同步。
+> 呼叫者有责任在技能发生变化时保持同步。
 
 ### 口译员
 
@@ -2638,10 +2638,10 @@ agent = create_deep_agent(
 > from deepagents import create_deep_agent
 > from deepagents.backends import LangSmithSandbox
 > from langchain_anthropic import ChatAnthropic
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > agent = create_deep_agent(
@@ -2661,7 +2661,7 @@ agent = create_deep_agent(
 >         }
 >     )
 > finally:
->     client.delete_sandbox(ls_sandbox.name)
+>     sandboxes.delete_sandbox(ls_sandbox.name)
 > ```
 
 > [标签] 代托纳

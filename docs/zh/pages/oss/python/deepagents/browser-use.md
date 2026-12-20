@@ -18,7 +18,7 @@
 代理需要两个组件才能使用网络：|组件|选项|
 | - | - |
 |浏览器 | <ul><li>**本地**：您的计算机上或 [sandbox](/oss/python/deepagents/sandboxes) 中的 Chrome 或 Chromium。自行访问应用程序 `localhost`，无需提供商帐户。您自行安装和更新 Chrome。</li><li>**远程**：来自 [Browserbase](https://www.browserbase.com) 等提供商的云浏览器。与您的机器隔离，需要 API 密钥，并且无法在您的机器或沙箱中访问 `localhost`。</li></ul> |
-|浏览器工具| [Stagehand v4](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)（推荐）、[Playwright MCP](https://github.com/microsoft/playwright-mcp) 或 [agent-browser](https://github.com/vercel-labs/agent-browser) CLI。 |
+|浏览器工具 | [Stagehand v4](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)（推荐）、[Playwright MCP](https://github.com/microsoft/playwright-mcp) 或 [agent-browser](https://github.com/vercel-labs/agent-browser) CLI。 |
 
 ### 通过本地或远程浏览器使用 Stagehand
 
@@ -32,7 +32,7 @@
 
 使用 [langchain-stagehand](https://github.com/langchain-ai/langchain-browserbase) 中的 `StagehandMiddleware` 添加这些工具。将配置好的 Stagehand 客户端传递给中间件，然后将其包含在 `middleware` 中。不需要 MCP 服务器、自定义工具定义或浏览器系统提示。
 
-有关完整配置参考，请参阅[Stagehand integration](/oss/python/integrations/tools/stagehand)。
+完整配置参考，请参见[Stagehand integration](/oss/python/integrations/tools/stagehand)。
 
 ### 其他浏览器工具
 
@@ -148,6 +148,10 @@ export QA_START_COMMAND="cd /app && npm run dev -- --host 0.0.0.0 --port 3000"
 
 该代码启动应用程序，等待其响应，然后打开浏览器。然后代理通过`execute`与UI交互。清理前下载屏幕截图：删除沙箱会删除其文件。
 
+> [!注意]
+>
+> 本页上的 LangSmith 沙箱示例需要 `langsmith>=0.18.0` (Python) 或 `langsmith>=0.16.0` (TypeScript)。要升级现有安装，请运行 `pip install -U langsmith` 或 `npm install langsmith@latest`。如果您的代码使用`SandboxClient`，请参阅[Migrate from ⟦T48⟧](/langsmith/sandbox-sdk#migrate-from-sandboxclient)。
+
 安装主机端软件包：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -160,10 +164,10 @@ from pathlib import Path
 
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-sandbox = client.create_sandbox(snapshot_id=os.environ["QA_SNAPSHOT_ID"])
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(snapshot_id=os.environ["QA_SNAPSHOT_ID"])
 backend = LangSmithSandbox(sandbox=sandbox)
 
 try:
@@ -202,13 +206,13 @@ try:
         raise RuntimeError(image.error)
     Path("qa.png").write_bytes(image.content)
 finally:
-    client.delete_sandbox(sandbox.name)
-    client.close()
+    sandboxes.delete_sandbox(sandbox.name)
+    sandboxes.close()
 ```
 
-这些示例使用 `--no-sandbox` 禁用 Chrome 的内部沙箱，以用于 root 运行的沙箱映像。一次性LangSmith沙箱提供外部隔离边界。对于支持 Chrome 内部沙箱的图像，请忽略该标志。
+这些示例使用 `--no-sandbox` 禁用 Chrome 的内部沙箱，以用于 root 运行的沙箱映像。一次性LangSmith沙箱提供外部隔离边界。对于支持 Chrome 内部沙箱的图像，请忽略该标志。屏幕截图是下载到您的计算机上的工件，而不是自动显示给模型的图像。对于模型可见图像，请参阅[Multimodal inputs](/oss/python/deepagents/multimodal)。使用独立断言来获得确定性测试结果：代理的报告及其指令不是安全边界。
 
-屏幕截图是下载到您的计算机上的工件，而不是自动显示给模型的图像。对于模型可见图像，请参阅[Multimodal inputs](/oss/python/deepagents/multimodal)。使用独立断言来获得确定性测试结果：代理的报告及其指令不是安全边界。## 保护浏览器会话
+## 保护浏览器会话
 
 在浏览器中运行的代码可以使用会话登录的任何帐户以及浏览器可以访问的任何站点。在为代理提供浏览器之前：
 
@@ -232,9 +236,7 @@ finally:
 
 * [Model Context Protocol (MCP)](/oss/python/langchain/mcp)
 
-* [Stagehand Deep Agents documentation](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)
-
-***
+* [Stagehand Deep Agents documentation](https://docs.stagehand.dev/v4/integrations/agent-frameworks/deep-agents)***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 

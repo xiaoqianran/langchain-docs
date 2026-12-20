@@ -250,7 +250,7 @@ description: Helps with PDFs.
 
 ### `assets/`
 
-`assets/`目录保存代理使用但不需要读取指令的静态资源，例如：
+`assets/`目录保存代理使用的静态资源，但不需要作为指令读取，例如：
 
 * 文档或配置模板
 * 图片（图表、示例）
@@ -330,7 +330,7 @@ agent = create_deep_agent(
 * 当[summarization](/oss/python/deepagents/context-engineering#summarization)删除从对话中读取的内容时，该工具将不可用，直到代理再次读取该技能。
 * [Pinning a skill](#pin-skills) 使其工具可用，就像阅读其 `SKILL.md` 一样。它们将保持可用状态，直到摘要删除固定技能的消息为止。> [!注意]
 >
-> 在对话中接受新工具的机型上，Deep Agents在读取后添加了技能工具，使提示缓存保持有效。在其他模型上，它会将该工具添加到请求的 `tools` 中，这会使缓存失效。请参阅 [Anthropic](/oss/python/integrations/chat/anthropic#change-tools-mid-conversation) 和 [OpenAI](/oss/python/integrations/chat/openai#add-tools-mid-conversation) 集成页面。
+> 在对话中接受新工具的机型上，Deep Agents在读取后添加了技能工具，使提示缓存保持有效。在其他模型上，它将工具添加到请求的 `tools` 中，这会使缓存失效。请参阅 [Anthropic](/oss/python/integrations/chat/anthropic#change-tools-mid-conversation) 和 [OpenAI](/oss/python/integrations/chat/openai#add-tools-mid-conversation) 集成页面。
 
 ### 在运行时解析工具
 
@@ -468,7 +468,7 @@ agent = create_deep_agent(
 
 代理如何到达工具取决于您将其传递到的位置：
 
-|将工具传递给 |特工读取技能前|特工读取技能后|
+|将工具传递给 |特工读取技能前|特工读取技能后 |
 | - | - | - |
 | `SkillsMiddleware(tools=...)` |隐藏，调用失败|可见|
 |代理的`tools`，延期|可通过提供商工具搜索获得 |无需搜索即可看到 |
@@ -1412,7 +1412,7 @@ agent = create_deep_agent(
 
 技能通过[sandbox scripts](#sandbox-scripts)执行代码：代理在需要安装依赖项、运行测试、调用 CLI 或使用操作系统文件系统时运行捆绑脚本。
 
-### 沙盒脚本
+### 沙箱脚本
 
 技能可以包含脚本以及 `SKILL.md` 文件。参考`SKILL.md`中的脚本，以便代理知道它们存在以及何时运行它们：
 
@@ -1441,7 +1441,7 @@ Search arXiv for papers matching the user's query.
 3. If the user asks for more detail on a specific paper, fetch the full abstract.
 ```
 
-代理可以从任何后端“读取”脚本，但要“执行”它们，代理需要访问 shell，而只有 [sandbox backends](/oss/python/deepagents/sandboxes) 提供。
+代理可以从任何后端*读取*脚本，但要*执行*它们，代理需要访问 shell，而只有 [sandbox backends](/oss/python/deepagents/sandboxes) 提供。
 
 [Sandbox backends](/oss/python/deepagents/sandboxes) 在隔离的容器中运行。存储在沙箱外部的技能文件在沙箱内部不可用，这意味着代理无法执行技能脚本或访问技能资源，除非先将它们转移进来。使用[custom middleware](/oss/python/langchain/middleware/custom)来处理此传输：
 
@@ -1461,7 +1461,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1512,8 +1512,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1536,7 +1536,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -1556,7 +1556,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1607,8 +1607,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1631,7 +1631,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -1651,7 +1651,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1702,8 +1702,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1726,7 +1726,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -1746,7 +1746,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1797,8 +1797,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1821,7 +1821,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -1841,7 +1841,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1892,8 +1892,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1916,7 +1916,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -1936,7 +1936,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1987,8 +1987,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -2011,7 +2011,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -2031,7 +2031,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -2082,8 +2082,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -2106,7 +2106,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -2129,7 +2129,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 gateway_model = ChatOpenAI(
     model="anthropic/claude-sonnet-5",
@@ -2186,8 +2186,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -2210,7 +2210,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 
 if __name__ == "__main__":
@@ -2259,7 +2259,7 @@ if __name__ == "__main__":
 
 3. **验证`SKILL.md` [frontmatter](#frontmatter-fields)。** [⟦T238⟧](#frontmatter-fields) 必须与父目录名称匹配并遵循[Agent Skills specification](https://agentskills.io/specification)。使用[⟦T239⟧ validation tool](https://github.com/agentskills/agentskills/tree/main/skills-ref)检查格式。
 
-4. **检查文件大小。** Deep Agents 在发现过程中跳过 `SKILL.md` 文件超过 10 MB。
+4. **检查文件大小。** Deep Agents 在发现过程中跳过超过 10 MB 的 `SKILL.md` 文件。
 
 5. **分层查看来源。** 当多个来源中出现相同的技能名称时，[last source wins](#usage)。较晚的路径中的旧技能或空技能可能会覆盖您期望的技能。
 
@@ -2267,7 +2267,7 @@ if __name__ == "__main__":
 
 **问题**：在您添加、编辑或删除一项技能后，客服人员继续使用该技能的早期版本。
 
-**解决方案**：技能每个线程加载一次，因此已经运行的线程看不到变化。重置存储的元数据。参见[Reload skills](#reload-skills)。
+**解决方案**：技能每个线程加载一次，因此已经运行的线程不会看到变化。重置存储的元数据。参见[Reload skills](#reload-skills)。
 
 ### 未找到支持文件**问题**：代理读取 `SKILL.md` 但无法访问脚本、引用或资产。
 
@@ -2313,11 +2313,11 @@ if __name__ == "__main__":
 | **分层** |用户，然后项目（最后获胜）|用户，然后项目（合并）|在代理创建时定义 |
 | **何时使用** |指令是特定于任务的并且可能很大 |上下文始终相关（项目惯例、偏好）|代理需要编程操作，或者无权访问文件系统 |
 
-这些是指导方针，而不是硬性界限。在实践中，技能和记忆力是有一定范围的。代理可以在工作时更新自己的技能，随着时间的推移捕捉新的程序并完善指令。通过这种方式，技能可以作为渐进式公开记忆的一种形式发挥作用：代理根据需要构建和检索上下文，而不是在每个提示上加载。
+这些是指导方针，而不是硬性界限。在实践中，技能和记忆是有一定范围的。代理可以在工作时更新自己的技能，随着时间的推移捕捉新的程序并完善指令。通过这种方式，技能可以作为渐进式公开记忆的一种形式发挥作用：代理根据需要构建和检索上下文，而不是在每个提示上加载。
 
 ### Frontmatter 字段
 
-[Agent Skills specification](https://agentskills.io/specification) 定义了以下 frontmatter 字段：|领域|必填 |描述 |
+[Agent Skills specification](https://agentskills.io/specification) 定义了以下 frontmatter 字段：|领域 |必填|描述 |
 | - | - | - |
 | `name` |是的 |带连字符的小写字母数字，1-64 个字符。必须与父目录名称匹配。 |
 | `description` |是的 |该技能的作用是什么以及何时使用它。最多 1,024 个字符。 |
@@ -2353,4 +2353,4 @@ Instructions for the agent go here. See [Usage](#usage) for a complete example o
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/skills.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/skills.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -4,7 +4,7 @@
 
 # 沙箱
 
-为沙盒环境支持的编码代理构建类似 IDE 的 UI
+为沙箱环境支持的编码代理构建类似 IDE 的 UI
 
 编码代理需要的不仅仅是聊天窗口。他们需要一个文件浏览器、一个代码
 查看器、差异面板、IDE 体验。这种模式连接了很深的
@@ -62,7 +62,7 @@ graph LR
   class API orangeHighlight;
 ```## 沙箱生命周期
 
-在连接前端之前选择沙箱的生存时间以及共享沙箱的人员。
+在连接前端之前，选择沙箱的生存时间以及共享沙箱的人员。
 请参阅 [Sandbox lifecycle](/oss/javascript/deepagents/going-to-production#lifecycle) 了解线程范围
 与助手范围的沙箱，异步 [graph factory](/langsmith/graph-rebuild)
 设置、TTL 行为和 SDK 调用示例。
@@ -124,7 +124,7 @@ API 网址。会话 ID 不会在浏览器会话中持续存在。
 // src/api/utils.ts
 import { Client } from "@langchain/langgraph-sdk";
 import { LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client as LangSmithClient } from "langsmith";
 
 export async function getOrCreateSandboxForThread(threadId: string) {
   const client = new Client({ apiUrl: "http://localhost:2024" });
@@ -132,7 +132,7 @@ export async function getOrCreateSandboxForThread(threadId: string) {
   const sandboxId = thread.metadata?.sandbox_id;
 
   if (sandboxId) {
-    const existing = await new SandboxClient().getSandbox(sandboxId);
+    const existing = await new LangSmithClient().sandboxes.getSandbox(sandboxId);
     if (existing.status === "ready") {
       return new LangSmithSandbox({ sandbox: existing });
     }
@@ -624,7 +624,7 @@ function DiffPanel({ original, current, fileName }) {
 }
 ```
 
-### 更改文件摘要显示所有已修改文件的摘要以及行级添加/删除计数。
+### 更改文件摘要显示所有修改文件的摘要以及行级添加/删除计数。
 这使用户可以快速了解代理的影响，类似于“git”
 状态`：
 

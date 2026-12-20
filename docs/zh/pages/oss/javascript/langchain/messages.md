@@ -32,9 +32,9 @@ const response = await model.invoke(messages);  // Returns AIMessage
 
 > [!提示]
 >
-> 多轮[agents](/oss/javascript/langchain/agents)累积长消息历史。 [LangSmith](/langsmith/observability) 记录每个回合、工具结果和模型响应，以便您可以检查完整的对话。按照[tracing quickstart](/langsmith/trace-with-langchain)启用跟踪。
+> 多轮[agents](/oss/javascript/langchain/agents)积累长消息历史。 [LangSmith](/langsmith/observability) 记录每个回合、工具结果和模型响应，以便您可以检查完整的对话。按照[tracing quickstart](/langsmith/trace-with-langchain)启用跟踪。
 >
-> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监视您的痕迹、检测问题并提出修复建议。
+> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
 
 ### 文字提示文本提示是字符串 - 非常适合不需要保留对话历史记录的简单生成任务。
 
@@ -282,7 +282,7 @@ console.log(response.usage_metadata);
 | `error` |响应以错误状态结束，但仍返回输出。 |
 | `other` | LangChain 没有提供者值的映射。检查`finish_reason`。 |
 
-使用 `normalized_finish_reason` 处理不同提供者的相同结果，并在需要提供者的精确值时使用 `finish_reason`：
+使用 `normalized_finish_reason` 处理跨提供者的相同结果，并在需要提供者的精确值时使用 `finish_reason`：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const response = await model.invoke("Hello!");
@@ -536,7 +536,7 @@ LangChain 为跨提供商的消息内容提供标准表示。
 当您将内联 PDF 发送到 OpenAI 时，请在文件块上设置 `metadata.filename`。
 参见[PDFs with ChatOpenAI](/oss/javascript/integrations/chat/openai#pdf-input)。
 
-```ts Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Image input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -577,7 +577,7 @@ const fileIdMessage = new HumanMessage({
 >
 > 为此示例打开公共 LangSmith 运行。
 
-```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts PDF document input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -620,7 +620,7 @@ const fileIdMessage = new HumanMessage({
 >
 > 为此示例打开公共 LangSmith 运行。
 
-```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts Audio input theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { readFileSync } from "node:fs";
 
 import { HumanMessage } from "langchain";
@@ -692,7 +692,7 @@ const fileIdMessage = new HumanMessage({
 >>
 >> 始终`"text"`
 >>
->> **文字** `string` *必填*
+>> **文本** `string` *必填*
 >>
 >> 正文内容
 >>
@@ -1071,7 +1071,7 @@ const imageBlock: ContentBlock.Multimodal.Image = {
 
 `addNotificationMetadata` 返回 `HumanMessage` 或 `ToolMessage` 的副本，其中 `source` 命名添加它的功能，以及带有该功能字段的可选 `data`：
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage, addNotificationMetadata } from "@langchain/core/messages";
 
 const notification = addNotificationMetadata(
@@ -1082,7 +1082,7 @@ const notification = addNotificationMetadata(
 
 `getNotificationMetadata` 返回通知的 `source` 和 `data`，或任何其他消息的 `undefined`：
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { getNotificationMetadata } from "@langchain/core/messages";
 
 for (const message of messages) {
@@ -1112,7 +1112,7 @@ Deep Agents通知来源包括：
 
 ## 序列化您可以将消息序列化为普通对象进行存储，然后反序列化回消息实例。这对于保留对话历史记录和恢复会话非常有用。
 
-```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage } from "@langchain/core/messages";
 import { load } from "@langchain/core/load";
 

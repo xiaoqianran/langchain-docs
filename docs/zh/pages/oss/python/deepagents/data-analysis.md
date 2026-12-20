@@ -91,10 +91,10 @@ Deep Agents 使用[backends](/oss/python/deepagents/backends) 在沙盒环境中
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents.backends.langsmith import LangSmithSandbox
-> from langsmith.sandbox import SandboxClient
+> from langsmith.sandbox import Sandboxes
 >
-> client = SandboxClient()
-> ls_sandbox = client.create_sandbox()
+> sandboxes = Sandboxes()
+> ls_sandbox = sandboxes.create_sandbox()
 > backend = LangSmithSandbox(sandbox=ls_sandbox)
 > ```
 
@@ -699,7 +699,7 @@ The analysis reveals that Widget A is the top performer, while Widget C shows ro
 
 ## 结果
 
-代理成功分析数据并向 Slack 共享带有可视化效果的综合报告：
+代理成功分析数据并向 Slack 共享包含可视化内容的综合报告：
 
 ![Sales analysis results in Slack](https://mintcdn.com/langchain-5e9cc07a/7KAsBk-8tguhrRJ6/images/data_analysis_slack_response.png?fit=max\&auto=format\&n=7KAsBk-8tguhrRJ6\&q=85\&s=b0a89738510117d55b35fc7a10265053)
 

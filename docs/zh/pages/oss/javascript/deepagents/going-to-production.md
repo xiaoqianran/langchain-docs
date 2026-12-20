@@ -381,10 +381,10 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 ### 范围界定
 
-记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间|使用案例|示例|
+记忆在对话中总是持久的。主要问题是它如何跨越用户和助手的界限。正确的范围取决于谁应该查看和修改数据：|范围 |命名空间|使用案例 |示例|
 | - | - | - | - |
 | **用户**（推荐默认）| `(user_id)` |每个用户的偏好和上下文| “我更喜欢简洁的回答”|
-| **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符”|
+| **助理** | `(assistant_id)` |一名助理的共享说明 | “帖子上限为 280 个字符” |
 | **全球** | `(org_id)` |所有用户和助理的只读策略 | “永远不要透露内部定价”|
 
 > [!警告]
@@ -480,7 +480,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 > });
 > ```
 
-您还可以使用 [Store API](/langsmith/custom-store) 从应用程序代码中读取和写入商店。有关示例，请参阅[Advanced usage](/oss/javascript/deepagents/memory#advanced-usage)。
+您还可以使用 [Store API](/langsmith/custom-store) 从应用程序代码中读取和写入商店。示例请参见[Advanced usage](/oss/javascript/deepagents/memory#advanced-usage)。
 
 有关完整的命名空间工厂 API，请参阅[namespace factories](/oss/javascript/deepagents/backends#namespace-factories)。对于自我改进指令和知识库等记忆模式，请参阅[long-term memory](/oss/javascript/deepagents/memory)。
 
@@ -509,7 +509,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 
 #### 生命周期
 
-关键的决定是沙箱的寿命有多长。每次对话都是新的，还是对话共享一个持久的环境？|范围 |沙箱 ID 存储于 |生命周期|示例用例 |
+关键的决定是沙箱的寿命有多长。每次对话都是新的，还是对话共享一个持久的环境？|范围 |沙箱 ID 存储于 |生命周期 |示例用例 |
 | - | - | - | - |
 | **线程范围** | [Thread](/langsmith/use-threads) 元数据 |每次对话都是新鲜的，在 TTL 上进行了清理 |每个对话都以干净的方式开始的数据分析机器人 |
 | **助理范围** | [Assistant](/langsmith/assistants)配置|在所有对话中共享 |跨对话维护克隆存储库的编码助手 |
@@ -524,20 +524,20 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >
 > ```typescript src/agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, LangSmithSandbox } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 > import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 >
-> const client = new SandboxClient();
+> const { sandboxes } = new Client();
 >
 > export async function agent(config: LangGraphRunnableConfig) {
 >   const threadId = config.configurable?.thread_id as string;  // [!code highlight]
 >   const sandboxName = `thread-${threadId}`;
->   const existing = (await client.listSandboxes()).filter(
+>   const existing = (await sandboxes.listSandboxes()).filter(
 >     (sb) => sb.name === sandboxName,
 >   );
 >   const lsSandbox =
 >     existing[0] ??
->     (await client.createSandbox({
+>     (await sandboxes.createSandbox({
 >       name: sandboxName,
 >       idleTtlSeconds: 3600, // TTL: clean up when idle
 >     }));
@@ -552,20 +552,20 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >
 > ```typescript src/agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import { createDeepAgent, LangSmithSandbox } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 > import type { LangGraphRunnableConfig } from "@langchain/langgraph";
 >
-> const client = new SandboxClient();
+> const { sandboxes } = new Client();
 >
 > export async function agent(config: LangGraphRunnableConfig) {
 >   const assistantId = config.configurable?.assistant_id as string;  // [!code highlight]
 >   const sandboxName = `assistant-${assistantId}`;
->   const existing = (await client.listSandboxes()).filter(
+>   const existing = (await sandboxes.listSandboxes()).filter(
 >     (sb) => sb.name === sandboxName,
 >   );
 >   const lsSandbox =
 >     existing[0] ??
->     (await client.createSandbox({
+>     (await sandboxes.createSandbox({
 >       name: sandboxName,
 >     }));
 >   return createDeepAgent({
@@ -669,7 +669,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -725,8 +725,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -753,7 +753,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -809,8 +809,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -837,7 +837,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -893,8 +893,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -921,7 +921,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -977,8 +977,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1005,7 +1005,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -1061,8 +1061,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1089,7 +1089,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -1145,8 +1145,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1173,7 +1173,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > function safeFilename(key: string): string {
 >   const name = key.split("/").pop()!;
@@ -1229,8 +1229,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1258,7 +1258,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   LangSmithSandbox,
 >   StoreBackend,
 > } from "deepagents";
-> import { SandboxClient } from "langsmith/sandbox";
+> import { Client } from "langsmith";
 >
 > const gatewayModel = new ChatOpenAI({
 >   model: "anthropic/claude-sonnet-5",
@@ -1322,8 +1322,8 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 >   });
 > };
 >
-> const client = new SandboxClient();
-> const lsSandbox = await client.createSandbox();
+> const { sandboxes } = new Client();
+> const lsSandbox = await sandboxes.createSandbox();
 > const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
 >
 > const backend = new CompositeBackend(sandboxBackend, {
@@ -1373,7 +1373,7 @@ Deep Agents 在 LangGraph 上运行，提供开箱即用的持久执行。 [pers
 }
 ```
 
-`${SECRET_KEY}` 引用将针对您的 LangSmith [workspace secrets](/langsmith/workspace-secrets) 进行解析。在创建引用秘密的模板之前添加秘密。**工作空间机密。** 对于不需要基于代理注入的 API 密钥（例如，代理服务器本身使用的密钥，而不是沙箱代码），将它们存储为 LangSmith 中的 [workspace secrets](/langsmith/workspace-secrets)。这些在运行时可用作工作区中所有代理的环境变量。
+`${SECRET_KEY}` 引用将针对您的 LangSmith [workspace secrets](/langsmith/workspace-secrets) 进行解析。在创建引用秘密的模板之前添加秘密。**工作区机密。** 对于不需要基于代理注入的 API 密钥（例如，代理服务器本身使用的密钥，而不是沙箱代码），将它们存储为 LangSmith 中的 [workspace secrets](/langsmith/workspace-secrets)。这些在运行时可用作工作区中所有代理的环境变量。
 
 > [!警告]
 >

@@ -49,7 +49,7 @@ API 密钥用于：
 >
 > * Python 和 `uv`。
 >
-> * 您选择的模型提供商的 API 密钥。
+> * 仅当您的模型需要时才提供提供商 API 密钥。
 >
 > **1。创建项目**
 >
@@ -93,9 +93,9 @@ API 密钥用于：
 > **1。添加工具**
 >
 > 创建自定义搜索工具。 `tavily_search` 工具使用 Tavily 进行 URL 发现，然后获取完整的网页内容，以便代理可以分析完整的源而不是摘要。
+>> 创建`tools/search.py`：
 >
-> 创建`tools/search.py`：
->> ```python tools/search.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python tools/search.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import os
 > from typing import Annotated, Literal
 >
@@ -159,7 +159,7 @@ API 密钥用于：
 >
 > **2。添加协调器指令**
 >
-> 将研究工作流程和子智能体协调指导放入`instructions.md`。托管代理会在 Orchestrator 系统提示时加载此文件：
+> 将研究工作流程和子代理协调指导放入`instructions.md`。托管代理会在 Orchestrator 系统提示时加载此文件：
 >
 > ```markdown instructions.md expandable wrap theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > # Research Workflow
@@ -421,9 +421,9 @@ API 密钥用于：
 > ```
 >
 > 您应该通过`write_todos`查看协调器计划，委托给研究子代理，并撰写报告。欲了解更多信息，请参阅[Develop locally with LangSmith Studio](/langsmith/python/managed-agents-local-development)。
+>> **2。部署（可选）**
 >
-> **2。部署（可选）**
->> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > uv run mda deploy
 > ```
 >
