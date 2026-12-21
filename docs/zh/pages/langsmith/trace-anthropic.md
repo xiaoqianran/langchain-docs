@@ -78,7 +78,7 @@
 
 如果 **Delivery** 列显示 **Disabled**，请将指针悬停在其上方以查看原因。例如，当所有传送在 24 小时内失败或端点发送重定向时，Claude 平台会禁用目标，并且在目标被禁用时会丢弃跨度。请参阅 Anthropic 文档中的 [Delivery and health](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health)。
 
-## 来自您的代理的跟踪当您的代理应发送跟踪信息时，请使用这些方法之一。要在单个跟踪中跟踪您的 Anthropic 调用以及其余代码，请使用 LangSmith SDK 包装器。
+## 来自您的代理的跟踪当您的代理应发送跟踪信息时，请使用其中一种方法。要在单个跟踪中跟踪您的 Anthropic 调用以及其余代码，请使用 LangSmith SDK 包装器。
 
 ### 使用Anthropic SDK
 
@@ -120,7 +120,7 @@ Python ([⟦T28⟧](https://reference.langchain.com/python/langsmith/wrappers/_a
 >
 > 将 `LANGSMITH_AGENT_ID` 和 `LANGSMITH_AGENT_ENVIRONMENT` 设置为注册的代理和环境。参见[Configure tracing for the agent](/langsmith/create-an-agent#configure-tracing-for-the-agent)。
 
-```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import anthropic
 from langsmith import traceable
 from langsmith.wrappers import wrap_anthropic
@@ -148,7 +148,7 @@ def chat_pipeline(question: str):
 chat_pipeline("Can you summarize this morning's meetings?")
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import Anthropic from "@anthropic-ai/sdk";
 import { traceable } from "langsmith/traceable";
 import { wrapAnthropic } from "langsmith/wrappers/anthropic";

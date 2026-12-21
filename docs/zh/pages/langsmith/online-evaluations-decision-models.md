@@ -4,7 +4,7 @@
 
 # 设置决策模型在线评估器
 
-以决策模型为评判者，对LangSmith中的生产轨迹进行评估，并记录每个输入的答案作为反馈。
+以决策模型为判断，评估LangSmith中的生产轨迹，并记录每个输入的答案作为反馈。
 
 [Online evaluations](/langsmith/evaluation-concepts#online-evaluations) 提供您的生产轨迹的实时反馈。在线评估者可以使用LLM、决策模型或轨迹模型作为判断者。本页涵盖决策模型。其他参见[Set up LLM-as-a-judge online evaluators](/langsmith/online-evaluations-llm-as-judge)和[Set up trajectory model online evaluators](/langsmith/online-evaluations-trajectory-model)。
 
@@ -14,7 +14,7 @@
 
 ## 决策模型
 
-决策模型回答有关文本的结构化问题并返回键入的答案，例如概率、所选选项或分数，而不是自由格式的文本。有关它们的工作原理，请参阅[Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models)。当您使用决策模型作为判断时，LangSmith会在其自己的反馈键下记录您定义的每个问题的答案。您不需要编写输出模式或解析自由文本推理。
+[Decision models](/oss/python/langchain/decision-models) 回答有关文本的结构化问题并返回键入的答案，例如概率、所选选项或分数，而不是自由格式的文本。通过 LangSmith 使用 [Decision models in the LLM Gateway](/langsmith/llm-gateway-decision-models) 呼叫他们。当您使用决策模型作为判断时，LangSmith会在其自己的反馈键下记录您定义的每个问题的答案。您不需要编写输出模式或解析自由文本推理。
 
 ### 支持的型号LangSmith 在代理环境和数据集上支持评估者的 OpenAI 和 TypeSafe 决策模型。要通过其他提供程序或在您自己的服务器上调用决策模型，请使用 OpenAI-Decisions 兼容或 TypeSafe 兼容端点。参见[Connect to a compatible decision model provider](/langsmith/compatible-decision-model-provider)。
 
@@ -48,7 +48,7 @@ LangSmith 对决策模型问题强制执行以下限制：
 | - | - | - |
 |谓词或Noul | `score` | 0 到 1 之间的数字 |
 |选择| `value` |所选选项的名称 |
-|分数 | `score` |从 0 到最高级别索引的数字。例如，具有四个级别的问题返回从 0 到 3 的分数。反馈仅存储分数或值。模型的完整答案（包括用于选择和评分问题的 `probabilities` 和 `confidence`）出现在评估者的轨迹中。仅当您打开评估器的跟踪时，LangSmith 才会记录此跟踪。新的评估者从关闭跟踪开始。要打开跟踪并打开跟踪，请参阅[Trace evaluator runs](/langsmith/evaluators#trace-evaluator-runs)。因为每个答案都是标准反馈，所以您可以对其进行过滤、绘制图表和警报，并从中触发 [automations](/langsmith/rules)，就像处理任何其他评估者的反馈一样。
+|分数 | `score` |从 0 到最高级别索引的数字。例如，具有四个级别的问题返回从 0 到 3 的分数。反馈仅存储分数或值。模型的完整答案（包括用于选择和评分问题的 `probabilities` 和 `confidence`）出现在评估者的轨迹中。仅当您打开评估器的跟踪时，LangSmith 才会记录此跟踪。新的评估者从关闭跟踪开始。要打开跟踪并打开跟踪，请参阅[Trace evaluator runs](/langsmith/evaluators#trace-evaluator-runs)。由于每个答案都是标准反馈，因此您可以对其进行筛选、绘制图表和发出警报，并从中触发 [automations](/langsmith/rules)，就像处理任何其他评估者的反馈一样。
 
 问题名称遵循与其他反馈键相同的限制，并且在评估器中必须是唯一的。
 

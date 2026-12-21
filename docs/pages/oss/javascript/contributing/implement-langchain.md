@@ -4,7 +4,7 @@
 
 Integration packages are Python packages that users can install for use in their projects. They implement one or more components that adhere to the LangChain interface standards.
 
-LangChain components are subclasses of base classes in [`langchain-core`](https://github.com/langchain-ai/langchain/tree/master/libs/core). Examples include [chat models](/oss/javascript/integrations/chat), [tools](/oss/javascript/integrations/tools), [retrievers](/oss/javascript/integrations/retrievers), and more.
+LangChain components are subclasses of base classes in [`langchain-core`](https://github.com/langchain-ai/langchain/tree/master/libs/core). Examples include [chat models](/oss/javascript/integrations/chat), [decision models](/oss/javascript/integrations/decision_models/index), [tools](/oss/javascript/integrations/tools), [retrievers](/oss/javascript/integrations/retrievers), and more.
 
 Your integration package will typically implement a subclass of at least one of these components. Expand the tabs below to see details on each.
 
@@ -23,6 +23,37 @@ Your integration package will typically implement a subclass of at least one of 
 > > [!WARNING]
 > >
 > > The embedding model integration guide is currently WIP. In the meantime, read the [embedding model conceptual guide](/oss/javascript/integrations/embeddings) for details on how LangChain embedding models function.
+
+> [tab] Decision Models
+>
+> [Decision models](/oss/javascript/langchain/decision-models) answer typed questions about text, messages, or structured state. They subclass [`BaseDecisionModel`](https://reference.langchain.com/javascript/langchain-core/decisions/BaseDecisionModel) and return typed answers such as a probability for a `Noul`, a selected label for a `Choice`, an expected level for a `Score`, or a location for a `Box`.
+>
+> Subclasses implement `_classify`, and optionally `_aclassify`, to call the provider. The base class handles callbacks, tracing metadata, and token-usage reporting. Set `model` and `_provider` so LangSmith can attribute runs.
+>
+> ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> import {
+>   BaseDecisionModel,
+>   parseClassifierResponse,
+> } from "@langchain/core/decisions";
+>
+> class MyDecisionModel extends BaseDecisionModel {
+>   lc_namespace = ["my_provider", "decisions"];
+>
+>   get _provider() {
+>     return "my_provider";
+>   }
+>
+>   async _classify(state, questions, config) {
+>     const body = await myClient.classify(
+>       { model: this.model, state, questions },
+>       { signal: config?.signal }
+>     );
+>     return parseClassifierResponse(body);
+>   }
+> }
+> ```
+>
+> Read the [decision models conceptual guide](/oss/javascript/langchain/decision-models) for question types and invoke shape. Use existing integrations as reference, such as [`TypeSafeClassifier`](/oss/javascript/integrations/providers/typesafe), [`OpenAIDecisions`](/oss/javascript/integrations/decision_models/openai), and [`GoogleClassifier`](/oss/javascript/integrations/decision_models/google_generative_ai).
 
 > [tab] Tools
 >

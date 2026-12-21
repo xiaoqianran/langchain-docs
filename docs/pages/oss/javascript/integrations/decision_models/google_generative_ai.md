@@ -6,7 +6,7 @@ Integrate with the GoogleClassifier decision model using LangChain JavaScript.
 
 The [Gemini Decisions API](https://aistudio.google.com/docs/decisions-api) reads text, structured JSON, and media, and returns typed answers and probabilities instead of generated text.
 
-`GoogleClassifier` exposes these decisions as a LangChain `Runnable`, so you can invoke, batch, or compose them with other runnables. It accepts strings, JSON objects and arrays, [LangChain message objects](/oss/javascript/langchain/messages), and standard media blocks, and records traces and token usage in LangSmith. You can also use it with [agent middleware](#agent-middleware) to route models and gate tool calls. Use it for focused decisions such as routing a request, flagging content for review, or rating severity, where application code acts on the probability or confidence.
+`GoogleClassifier` is a [decision model](/oss/javascript/langchain/decision-models) that implements [`BaseDecisionModel`](https://reference.langchain.com/javascript/langchain-core/decisions/BaseDecisionModel). It is a `Runnable`, so you can invoke, batch, or compose it with other runnables. It accepts strings, JSON objects and arrays, [LangChain message objects](/oss/javascript/langchain/messages), and standard media blocks, and records traces and token usage in LangSmith. You can also use it with [agent middleware](#agent-middleware) to route models and gate tool calls. Use it for focused decisions such as routing a request, flagging content for review, or rating severity, where application code acts on the probability or confidence.
 
 > [!NOTE]
 >

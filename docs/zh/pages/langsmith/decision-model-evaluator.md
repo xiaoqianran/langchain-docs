@@ -6,7 +6,7 @@
 
 设置一个LangSmith评估器，使用决策模型作为法官，每个问题都会返回键入的反馈。
 
-决策模型评估器使用[decision model](/langsmith/online-evaluations-decision-models#decision-models)作为判断者。您定义的每个问题都会返回一个键入的答案，LangSmith 记录在其自己的反馈键下。
+决策模型评估器使用[decision model](/oss/python/langchain/decision-models)作为判断者。您定义的每个问题都会返回一个键入的答案，LangSmith 记录在其自己的反馈键下。
 
 本指南向您展示如何在[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-decision-model-evaluator)或[with the API](#create-the-evaluator-with-the-api)中定义决策模型评估器。您可以在[automatically run evaluations on experiments](/langsmith/bind-evaluator-to-dataset)的数据集上使用它，或者在[agent environment](/langsmith/agent-environments)上将其用作[online evaluator](/langsmith/online-evaluations-decision-models)。要使用法学硕士作为法官，请参阅[How to define an LLM-as-a-judge evaluator](/langsmith/llm-as-judge)。
 
@@ -131,7 +131,7 @@ curl -X POST 'https://api.smith.langchain.com/api/v1/runs/rules/decision-models'
 * **`model`**：`typesafe` 默认为 `jev-latest`，`openai_decisions` 默认为 `gpt-6-luna`。对于 SemIf，使用 `semif-qwen3.5-4b`。* **`base_url`**：使用工作区的 `TYPESAFE_API_KEY` 或 `OPENAI_API_KEY` 秘密直接调用模型端点，而不是通过 LangSmith 网关。 `typesafe_compatible` 所需。
 * **`model_headers`**：每次模型调用时发送的标头，例如`TypeSafe-Danger-Zone-Long-Context`。 LangSmith 将它们保存在给定的评估器提示中，因此不要将 API 密钥放入其中。
 * **`timeout_seconds`**：每次模型调用等待的秒数。仅适用于`openai_decisions`。
-* **`max_retries`**：失败的模型调用重试多少次。仅适用于`openai_decisions`。
+* **`max_retries`**：重试失败的模型调用的次数。仅适用于`openai_decisions`。
 
 有关完整架构，包括采样率、滤波器和保存的模型配置，请参阅 API 参考中的[Create decision model rule](/langsmith/smith-api/run/create-decision-model-rule)。
 

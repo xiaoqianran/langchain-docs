@@ -6,7 +6,7 @@
 
 通过 LangSmith LLM 网关调用 TypeSafe、OpenAI 和 Gemini 决策 API。
 
-决策模型对文本进行分类或评分，并返回结构化答案，而不是生成的聊天消息。通过[LLM Gateway](/langsmith/llm-gateway)致电他们。每个模型都使用自己的 API：
+[Decision models](/oss/python/langchain/decision-models) 对文本进行分类或评分，并返回结构化答案，而不是生成的聊天消息。通过[LLM Gateway](/langsmith/llm-gateway)致电他们。每个模型都使用自己的 API：
 
 |型号|应用程序接口 |端点 |证书 |
 | - | - | - | - |

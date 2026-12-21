@@ -133,7 +133,7 @@ The Anthropic wrapper methods in Python ([`wrap_anthropic`](https://reference.la
 >
 > Set `LANGSMITH_AGENT_ID` and `LANGSMITH_AGENT_ENVIRONMENT` to the registered agent and environment. See [Configure tracing for the agent](/langsmith/create-an-agent#configure-tracing-for-the-agent).
 
-```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import anthropic
 from langsmith import traceable
 from langsmith.wrappers import wrap_anthropic
@@ -161,7 +161,7 @@ def chat_pipeline(question: str):
 chat_pipeline("Can you summarize this morning's meetings?")
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import Anthropic from "@anthropic-ai/sdk";
 import { traceable } from "langsmith/traceable";
 import { wrapAnthropic } from "langsmith/wrappers/anthropic";

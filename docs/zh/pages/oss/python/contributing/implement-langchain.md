@@ -6,38 +6,59 @@
 
 集成包是用户可以安装以在其项目中使用的 Python 包。他们实现一个或多个遵守LangChain接口标准的组件。
 
-LangChain 组件是 [⟦T2⟧](https://github.com/langchain-ai/langchain/tree/master/libs/core) 中基类的子类。示例包括 [chat models](/oss/python/integrations/chat)、[tools](/oss/python/integrations/tools)、[retrievers](/oss/python/integrations/retrievers) 等。
+LangChain 组件是 [⟦T3⟧](https://github.com/langchain-ai/langchain/tree/master/libs/core) 中基类的子类。示例包括 [chat models](/oss/python/integrations/chat)、[decision models](/oss/python/integrations/decision_models/index)、[tools](/oss/python/integrations/tools)、[retrievers](/oss/python/integrations/retrievers) 等。
 
 您的集成包通常会实现至少其中一个组件的子类。展开下面的选项卡可查看每个选项卡的详细信息。
 
 > [选项卡] 聊天模型
 >
-> 聊天模型是[⟦T3⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel)类的子类。它们实现了生成聊天完成、处理消息格式和管理模型参数的方法。
+> 聊天模型是[⟦T4⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel)类的子类。它们实现了生成聊天完成、处理消息格式和管理模型参数的方法。
 >
 >> [!警告]
 >>
->> 聊天模型集成指南目前正在开发中。同时，请阅读 [chat model conceptual guide](/oss/python/langchain/models) 了解有关 LangChain 聊天模型如何运作的详细信息。您还可以参考[LangChain repo](https://github.com/langchain-ai/langchain/tree/master/libs/partners)中的现有集成
+>> 聊天模型集成指南目前正在开发中。同时，请阅读[chat model conceptual guide](/oss/python/langchain/models)，了解LangChain聊天模型如何运作的详细信息。您还可以参考[LangChain repo](https://github.com/langchain-ai/langchain/tree/master/libs/partners)中的现有集成
 
 > [选项卡] 嵌入
 >
-> 嵌入模型是[⟦T4⟧](https://reference.langchain.com/python/langchain-core/embeddings/embeddings/Embeddings)类的子类。
+> 嵌入模型是[⟦T5⟧](https://reference.langchain.com/python/langchain-core/embeddings/embeddings/Embeddings)类的子类。
 >
 >> [!警告]
 >>
->> 嵌入模型集成指南目前正在开发中。同时，请阅读 [embedding model conceptual guide](/oss/python/integrations/embeddings) 了解有关 LangChain 嵌入模型如何发挥作用的详细信息。> [选项卡] 工具
+>> 嵌入模型集成指南目前正在开发中。同时，请阅读 [embedding model conceptual guide](/oss/python/integrations/embeddings) 了解有关 LangChain 嵌入模型如何发挥作用的详细信息。> [选项卡] 决策模型
+>
+> [Decision models](/oss/python/langchain/decision-models) 回答有关文本、消息或结构化状态的键入问题。它们对 [⟦T6⟧](https://reference.langchain.com/python/langchain-core/decisions/base/BaseDecisionModel) 进行子类化并返回键入的答案，例如 `Noul` 的概率、`Choice` 的选定标签、`Score` 的预期级别或 `Box` 的位置。
+>
+> 子类实现 `_classify` 和可选的 `_aclassify` 来调用提供者。基类处理回调、跟踪元数据和令牌使用情况报告。设置 `model` 和 `_provider`，以便 LangSmith 可以属性运行。
+>
+> ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from langchain_core.decisions import BaseDecisionModel, ClassifierResponse
+>
+> class MyDecisionModel(BaseDecisionModel):
+>     model: str = "my-model"
+>
+>     @property
+>     def _provider(self) -> str:
+>         return "my_provider"
+>
+>     def _classify(self, state, questions):
+>         body = my_client.classify(state=state, questions=questions)
+>         return ClassifierResponse.model_validate(body)
+> ```
+>
+> 阅读[decision models conceptual guide](/oss/python/langchain/decision-models) 了解问题类型并调用形状。使用现有集成作为参考，例如 [⟦T15⟧](/oss/python/integrations/providers/typesafe)、[⟦T16⟧](/oss/python/integrations/decision_models/openai_classifier) 和 [⟦T17⟧](/oss/python/integrations/decision_models/google_generative_ai)。> [选项卡] 工具
 >
 > 工具主要有两种使用方式：
 >
 > 1. 定义“输入模式”或“参数模式”以与文本请求一起传递到聊天模型的工具调用功能，以便聊天模型可以生成“工具调用”或用于调用工具的参数。
 > 2. 进行上面生成的“工具调用”，并采取一些操作并返回一个响应，该响应可以作为 ToolMessage 传递回聊天模型。
 >
-> Tools 类必须继承自[⟦T5⟧](https://reference.langchain.com/python/langchain-core/tools/base/BaseTool) 基类。该接口有 3 个属性和 2 个方法，应在子类中实现。
+> Tools 类必须继承自[⟦T18⟧](https://reference.langchain.com/python/langchain-core/tools/base/BaseTool) 基类。该接口有 3 个属性和 2 个方法，应在子类中实现。
 >
 >> [!警告]
 >>
 >> 工具集成指南目前正在开发中。同时，请阅读 [tools conceptual guide](/oss/python/langchain/tools) 了解有关 LangChain 工具如何工作的详细信息。> [选项卡] 中间件
 >
-> [Middleware](/oss/python/langchain/middleware/overview) 允许您通过挂钩模型调用、工具调用和代理生命周期事件来自定义代理行为。中间件类是 [⟦T6⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentMiddleware) 基类的子类。
+> [Middleware](/oss/python/langchain/middleware/overview) 允许您通过挂钩模型调用、工具调用和代理生命周期事件来自定义代理行为。中间件类是 [⟦T19⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentMiddleware) 基类的子类。
 >
 > 在构建集成之前，请阅读 [custom middleware guide](/oss/python/langchain/middleware/custom) 以了解挂钩、状态更新和中间件模式。
 >
@@ -75,11 +96,11 @@ LangChain 组件是 [⟦T2⟧](https://github.com/langchain-ai/langchain/tree/ma
 
 > [选项卡] 沙箱
 >
-> 沙盒集成使 [Deep Agents](/oss/python/deepagents/overview) 能够在隔离环境中运行代码。
+> 沙箱集成使 [Deep Agents](/oss/python/deepagents/overview) 能够在隔离环境中运行代码。
 >
-> 从 Deep Agents 实施[⟦T8⟧](https://reference.langchain.com/python/deepagents/backends/protocol/SandboxBackendProtocol)。该协议包括`execute()`、异步变体以及`ls`、`read`、`write`、`edit`、`glob`和`grep`等文件系统工具方法。
+> 从 Deep Agents 实施[⟦T21⟧](https://reference.langchain.com/python/deepagents/backends/protocol/SandboxBackendProtocol)。该协议包括`execute()`、异步变体以及`ls`、`read`、`write`、`edit`、`glob`和`grep`等文件系统工具方法。
 >
-> 实际上，如果您的沙箱环境可以运行 shell 命令并且有 `python3` 可用，您通常应该子类化 [⟦T17⟧](https://reference.langchain.com/python/deepagents/backends/sandbox/BaseSandbox)。 `BaseSandbox`通过`python3`提供文件系统操作，因此主要需要实现`execute()`、`upload_files()`、`download_files()`、`id`。
+> 实际上，如果您的沙箱环境可以运行 shell 命令并且有 `python3` 可用，您通常应该子类化 [⟦T30⟧](https://reference.langchain.com/python/deepagents/backends/sandbox/BaseSandbox)。 `BaseSandbox`通过`python3`提供文件系统操作，因此主要需要实现`execute()`、`upload_files()`、`download_files()`、`id`。
 >
 > ```python Example BaseSandbox scaffold expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from __future__ import annotations

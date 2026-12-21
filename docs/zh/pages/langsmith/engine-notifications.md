@@ -24,7 +24,7 @@
 | **与问题相关的新痕迹** |引擎将新跟踪链接到现有推荐。 | [⟦T9⟧](#issue-trace-added) |
 | **引擎未能完成运行** |引擎运行无法完成。 | [⟦T10⟧](#issue-agent_run-failed) |
 
-对于新目的地，**通知时间**选择器提供**创建的问题**和**链接到问题的新跟踪**。在**引擎无法完成运行**从选取器中删除之前创建的目的地仍然可以接收它。在没有显式事件类型列表的情况下创建的目标仅接收**创建的问题**。
+对于新目的地，**通知时间**选择器提供**创建的问题**和**链接到问题的新跟踪**。在**引擎无法完成运行**从选取器中删除之前创建的目的地仍然可以接收它。在没有明确的事件类型列表的情况下创建的目标仅接收**创建的问题**。
 
 Webhook 负载通过事件类型来识别每个事件，如最后一列所示。参见[Webhook payload reference](#webhook-payload-reference)。## 严重性过滤
 
@@ -139,7 +139,7 @@ LangSmith 存储 Jira 令牌而不再次显示。要替换它，请输入新令�
 
 > [!注意]
 >
-> 重试会传递字节相同的有效负载，包括相同的 `id`。在 `id` 上进行重复数据删除，因此重试传送不会产生重复的下游效果。
+> 重试会传递字节相同的有效负载，包括相同的`id`。在 `id` 上进行重复数据删除，因此重试传送不会产生重复的下游效果。
 
 ### 自定义标头
 
@@ -153,9 +153,9 @@ LangSmith 存储 Jira 令牌而不再次显示。要替换它，请输入新令�
 sha256=<hex-encoded HMAC-SHA256 digest>
 ```
 
-在解析或作用于有效负载之前验证签名。 HMAC 输入是确切的原始请求正文字节，HMAC 密钥是目标的签名秘密。在验证之前不要解析和重新序列化 JSON 主体。
+在解析或作用于有效负载之前验证签名。 HMAC 输入是确切的原始请求正文字节，HMAC 密钥是目标的签名秘密。在验证之前不要解析和重新序列化 JSON 正文。
 
-```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import hashlib
 import hmac
 from typing import Optional
@@ -179,7 +179,7 @@ def verify_langsmith_signature(
     return hmac.compare_digest(expected, signature_header)
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export function verifyLangSmithSignature({
@@ -235,7 +235,7 @@ curl -X POST https://your-endpoint.example.com/webhook \
 ### 安全
 
 * Webhook URL 在创建目标时进行验证，并在交付时再次进行验证。私有和元数据 IP 范围在 SaaS 中被阻止。 `http://`和`https://`均可接受；使用`https://`，因此有效负载和任何自定义标头不会以明文形式发送。
-* LangSmith 使用目的地的签名密钥对 webhook 主体进行签名。在处理有效负载之前验证`X-LangSmith-Signature`。
+* LangSmith 使用目的地的签名密钥对 Webhook 主体进行签名。在处理有效负载之前验证`X-LangSmith-Signature`。
 * 您还可以在目标上设置自定义标头，例如`Authorization: Bearer …`，以便在端点进行路由或附加身份验证。
 * 对事件 `id` 进行重复数据删除，以便重试传送不会导致重复通知。
 

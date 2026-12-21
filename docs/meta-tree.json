@@ -483,6 +483,12 @@
           "rel": "langsmith/aes-encryption.md"
         }
       ],
+      "agent-access-tokens": [
+        {
+          "title": "Verify agent access tokens",
+          "rel": "langsmith/agent-access-tokens.md"
+        }
+      ],
       "agent-auth-verify-page": [
         {
           "title": "Build a verify page for connect links",
@@ -6841,6 +6847,10 @@
           "rel": "langsmith/smith-api/sandboxes/grep-a-sandbox-filesystem.md"
         },
         {
+          "title": "Kill a streamed sandbox command",
+          "rel": "langsmith/smith-api/sandboxes/kill-a-streamed-sandbox-command.md"
+        },
+        {
           "title": "List a sandbox's shared service urls",
           "rel": "langsmith/smith-api/sandboxes/list-a-sandboxs-shared-service-urls.md"
         },
@@ -6927,6 +6937,10 @@
         {
           "title": "Upload a sandbox file",
           "rel": "langsmith/smith-api/sandboxes/upload-a-sandbox-file.md"
+        },
+        {
+          "title": "Write to a streamed sandbox command's stdin",
+          "rel": "langsmith/smith-api/sandboxes/write-to-a-streamed-sandbox-commands-stdin.md"
         }
       ],
       "scim-tokens": [
@@ -7919,6 +7933,14 @@
           "rel": "oss/javascript/integrations/decision_models/google_generative_ai.md"
         },
         {
+          "title": "Decision model integrations",
+          "rel": "oss/javascript/integrations/decision_models/index.md"
+        },
+        {
+          "title": "OpenAI Decisions integration",
+          "rel": "oss/javascript/integrations/decision_models/openai.md"
+        },
+        {
           "title": "Document loader integrations",
           "rel": "oss/javascript/integrations/document_loaders/index.md"
         },
@@ -8043,6 +8065,10 @@
         {
           "title": "Context engineering in agents",
           "rel": "oss/javascript/langchain/context-engineering.md"
+        },
+        {
+          "title": "Decision models",
+          "rel": "oss/javascript/langchain/decision-models.md"
         },
         {
           "title": "Build a data analysis agent from scratch",
@@ -8817,6 +8843,10 @@
           "rel": "oss/python/integrations/checkpointers/index.md"
         },
         {
+          "title": "Decision model integrations",
+          "rel": "oss/python/integrations/decision_models/index.md"
+        },
+        {
           "title": "Document loader integrations",
           "rel": "oss/python/integrations/document_loaders/index.md"
         },
@@ -8925,6 +8955,10 @@
         {
           "title": "Context engineering in agents",
           "rel": "oss/python/langchain/context-engineering.md"
+        },
+        {
+          "title": "Decision models",
+          "rel": "oss/python/langchain/decision-models.md"
         },
         {
           "title": "Build a data analysis agent from scratch",

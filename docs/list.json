@@ -1,12 +1,12 @@
 {
-  "fetchedAt": "2026-12-20T14:56:30.813Z",
+  "fetchedAt": "2026-12-21T18:21:00.974Z",
   "method": "llms-full-split",
   "sources": {
     "llmsTxt": "https://docs.langchain.com/llms.txt",
     "llmsFull": "https://docs.langchain.com/llms-full.txt"
   },
   "tocLinks": 17,
-  "ok": 1909,
+  "ok": 1917,
   "failed": 0,
   "tracks": {
     "api-reference": {
@@ -19,7 +19,7 @@
     },
     "langsmith": {
       "name": "LangSmith",
-      "count": 587
+      "count": 588
     },
     "agent-server-api": {
       "name": "Agent Server API",
@@ -39,7 +39,7 @@
     },
     "langsmith-api": {
       "name": "LangSmith API",
-      "count": 654
+      "count": 656
     },
     "oss-deepagents": {
       "name": "OSS · DeepAgents",
@@ -47,7 +47,7 @@
     },
     "oss-js": {
       "name": "OSS · JavaScript",
-      "count": 205
+      "count": 208
     },
     "oss-openwiki": {
       "name": "OSS · OpenWiki",
@@ -55,7 +55,7 @@
     },
     "oss-python": {
       "name": "OSS · Python",
-      "count": 194
+      "count": 196
     },
     "use-these-docs": {
       "name": "use-these-docs",
@@ -764,6 +764,15 @@
       "trackName": "LangSmith",
       "group": "aes-encryption",
       "bytes": 3903
+    },
+    {
+      "rel": "langsmith/agent-access-tokens.md",
+      "title": "Verify agent access tokens",
+      "url": "https://docs.langchain.com/langsmith/agent-access-tokens",
+      "track": "langsmith",
+      "trackName": "LangSmith",
+      "group": "agent-access-tokens",
+      "bytes": 4783
     },
     {
       "rel": "langsmith/agent-auth-verify-page.md",
@@ -1582,7 +1591,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "audit-logs-siem",
-      "bytes": 10697
+      "bytes": 11427
     },
     {
       "rel": "langsmith/auth.md",
@@ -2446,7 +2455,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "decision-model-evaluator",
-      "bytes": 12050
+      "bytes": 12026
     },
     {
       "rel": "langsmith/define-target-function.md",
@@ -2698,7 +2707,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "engine-notifications",
-      "bytes": 26655
+      "bytes": 25377
     },
     {
       "rel": "langsmith/engine-recommendations.md",
@@ -3328,7 +3337,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "granular-usage",
-      "bytes": 15991
+      "bytes": 18186
     },
     {
       "rel": "langsmith/graph-rebuild.md",
@@ -3976,7 +3985,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "llm-gateway-decision-models",
-      "bytes": 9683
+      "bytes": 9724
     },
     {
       "rel": "langsmith/llm-gateway-direct-model-access.md",
@@ -4444,7 +4453,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "online-evaluations-decision-models",
-      "bytes": 8090
+      "bytes": 8141
     },
     {
       "rel": "langsmith/online-evaluations-llm-as-judge.md",
@@ -5047,7 +5056,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "redact-secrets",
-      "bytes": 14195
+      "bytes": 14883
     },
     {
       "rel": "langsmith/reference.md",
@@ -6577,7 +6586,7 @@
       "track": "langsmith-api",
       "trackName": "LangSmith API",
       "group": "annotation_queues",
-      "bytes": 211
+      "bytes": 680
     },
     {
       "rel": "langsmith/smith-api/annotation_queues/add-annotation-queue-items.md",
@@ -6613,7 +6622,7 @@
       "track": "langsmith-api",
       "trackName": "LangSmith API",
       "group": "annotation_queues",
-      "bytes": 257
+      "bytes": 376
     },
     {
       "rel": "langsmith/smith-api/annotation_queues/edit-your-answer-on-a-completed-annotation-queue-item.md",
@@ -6676,7 +6685,7 @@
       "track": "langsmith-api",
       "trackName": "LangSmith API",
       "group": "annotation_queues",
-      "bytes": 228
+      "bytes": 596
     },
     {
       "rel": "langsmith/smith-api/annotation_queues/set-a-final-answer-on-a-completed-annotation-queue-item.md",
@@ -10204,7 +10213,7 @@
       "track": "langsmith-api",
       "trackName": "LangSmith API",
       "group": "runsanalytics",
-      "bytes": 875
+      "bytes": 1027
     },
     {
       "rel": "langsmith/smith-api/sandboxes/attach-a-sandbox-to-a-browser-beta.md",
@@ -10522,6 +10531,15 @@
       "bytes": 185
     },
     {
+      "rel": "langsmith/smith-api/sandboxes/kill-a-streamed-sandbox-command.md",
+      "title": "Kill a streamed sandbox command",
+      "url": "https://docs.langchain.com/langsmith/smith-api/sandboxes/kill-a-streamed-sandbox-command",
+      "track": "langsmith-api",
+      "trackName": "LangSmith API",
+      "group": "sandboxes",
+      "bytes": 326
+    },
+    {
       "rel": "langsmith/smith-api/sandboxes/list-a-sandboxs-shared-service-urls.md",
       "title": "List a sandbox's shared service urls",
       "url": "https://docs.langchain.com/langsmith/smith-api/sandboxes/list-a-sandboxs-shared-service-urls",
@@ -10663,7 +10681,7 @@
       "track": "langsmith-api",
       "trackName": "LangSmith API",
       "group": "sandboxes",
-      "bytes": 510
+      "bytes": 783
     },
     {
       "rel": "langsmith/smith-api/sandboxes/stop-a-sandbox.md",
@@ -10718,6 +10736,15 @@
       "trackName": "LangSmith API",
       "group": "sandboxes",
       "bytes": 154
+    },
+    {
+      "rel": "langsmith/smith-api/sandboxes/write-to-a-streamed-sandbox-commands-stdin.md",
+      "title": "Write to a streamed sandbox command's stdin",
+      "url": "https://docs.langchain.com/langsmith/smith-api/sandboxes/write-to-a-streamed-sandbox-commands-stdin",
+      "track": "langsmith-api",
+      "trackName": "LangSmith API",
+      "group": "sandboxes",
+      "bytes": 692
     },
     {
       "rel": "langsmith/smith-api/scim-tokens/create-a-scim-token.md",
@@ -10933,7 +10960,7 @@
       "track": "langsmith-api",
       "trackName": "LangSmith API",
       "group": "sessions",
-      "bytes": 342
+      "bytes": 380
     },
     {
       "rel": "langsmith/smith-api/settings/get-settings.md",
@@ -12733,7 +12760,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trace-anthropic",
-      "bytes": 16120
+      "bytes": 15978
     },
     {
       "rel": "langsmith/trace-bedrock.md",
@@ -13354,7 +13381,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "view-usage",
-      "bytes": 9476
+      "bytes": 8183
     },
     {
       "rel": "langsmith/vitest-jest.md",
@@ -13633,7 +13660,7 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "contributing",
-      "bytes": 4797
+      "bytes": 6544
     },
     {
       "rel": "oss/javascript/contributing/integrations-langchain.md",
@@ -14083,7 +14110,25 @@
       "track": "oss-js",
       "trackName": "OSS · JavaScript",
       "group": "integrations",
-      "bytes": 13260
+      "bytes": 13418
+    },
+    {
+      "rel": "oss/javascript/integrations/decision_models/index.md",
+      "title": "Decision model integrations",
+      "url": "https://docs.langchain.com/oss/javascript/integrations/decision_models/index",
+      "track": "oss-js",
+      "trackName": "OSS · JavaScript",
+      "group": "integrations",
+      "bytes": 1832
+    },
+    {
+      "rel": "oss/javascript/integrations/decision_models/openai.md",
+      "title": "OpenAI Decisions integration",
+      "url": "https://docs.langchain.com/oss/javascript/integrations/decision_models/openai",
+      "track": "oss-js",
+      "trackName": "OSS · JavaScript",
+      "group": "integrations",
+      "bytes": 12847
     },
     {
       "rel": "oss/javascript/integrations/document_loaders/index.md",
@@ -14363,6 +14408,15 @@
       "trackName": "OSS · JavaScript",
       "group": "langchain",
       "bytes": 37132
+    },
+    {
+      "rel": "oss/javascript/langchain/decision-models.md",
+      "title": "Decision models",
+      "url": "https://docs.langchain.com/oss/javascript/langchain/decision-models",
+      "track": "oss-js",
+      "trackName": "OSS · JavaScript",
+      "group": "langchain",
+      "bytes": 8619
     },
     {
       "rel": "oss/javascript/langchain/deep-agent-from-scratch.md",
@@ -15577,7 +15631,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "contributing",
-      "bytes": 9909
+      "bytes": 11553
     },
     {
       "rel": "oss/python/contributing/integrations-langchain.md",
@@ -15967,6 +16021,15 @@
       "bytes": 6543
     },
     {
+      "rel": "oss/python/integrations/decision_models/index.md",
+      "title": "Decision model integrations",
+      "url": "https://docs.langchain.com/oss/python/integrations/decision_models/index",
+      "track": "oss-python",
+      "trackName": "OSS · Python",
+      "group": "integrations",
+      "bytes": 2445
+    },
+    {
       "rel": "oss/python/integrations/document_loaders/index.md",
       "title": "Document loader integrations",
       "url": "https://docs.langchain.com/oss/python/integrations/document_loaders/index",
@@ -16208,6 +16271,15 @@
       "trackName": "OSS · Python",
       "group": "langchain",
       "bytes": 42932
+    },
+    {
+      "rel": "oss/python/langchain/decision-models.md",
+      "title": "Decision models",
+      "url": "https://docs.langchain.com/oss/python/langchain/decision-models",
+      "track": "oss-python",
+      "trackName": "OSS · Python",
+      "group": "langchain",
+      "bytes": 10080
     },
     {
       "rel": "oss/python/langchain/deep-agent-from-scratch.md",
@@ -16513,7 +16585,7 @@
       "track": "oss-python",
       "trackName": "OSS · Python",
       "group": "langchain",
-      "bytes": 104237
+      "bytes": 104591
     },
     {
       "rel": "oss/python/langchain/middleware/custom.md",
