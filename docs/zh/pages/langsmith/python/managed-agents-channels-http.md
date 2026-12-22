@@ -8,7 +8,7 @@
 
 HTTP 通道将托管代理转变为任何外部服务都可以调用的 HTTP 端点。将其用于 LangSmith 托管代理不直接支持的提供商，例如订单系统、支持工具或您自己的应用程序。
 
-您提供两个回调：一个对请求进行身份验证，另一个将其转换为消息，命名调用者及其所属的对话。托管代理拥有可信切换、代理运行和回复。对于提供商管理的替代方案，请参阅[Slack](/langsmith/python/managed-agents-channels-slack)。
+您提供两个回调：一个对请求进行身份验证，另一个将其转换为消息，命名调用者及其所属的对话。托管代理拥有受信任的切换、代理运行和回复。对于提供商管理的替代方案，请参阅[Slack](/langsmith/python/managed-agents-channels-slack)。
 
 > [!注意]
 >
@@ -104,7 +104,8 @@ def verify(context: HttpChannelRequest) -> bool:
 
 ```python lib/orders.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import json
-from langsmith import uuid7
+import uuid
+
 from managed_deepagents import HttpChannelParseResult, HttpChannelRequest
 
 ORDERS_NAMESPACE = uuid.UUID("6f0c9a3e-8f1a-4f5e-9c2b-7d4e1a2b3c4d")

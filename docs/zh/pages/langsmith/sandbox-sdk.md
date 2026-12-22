@@ -317,7 +317,7 @@ const link = await sandbox.generateDownloadURL("/app/report.csv", {
   expiresInSeconds: 3600,
 });
 console.log(link.download_url);
-```忽略永不过期的链接的过期时间。之后不要修改文件：链接固定到路径，而不是内容的快照，因此以后的写入可能会也可能不会反映在链接所服务的内容中。有关选项和安全注意事项，请参阅[Sandbox download links](/langsmith/sandbox-download-links)。
+```在 LangSmith Cloud 上，该链接提供文件的副本。要共享更新，请在文件完成写入后生成新链接。当链接过期或沙箱被删除时，LangSmith 停止提供副本。缓存或下载的副本仍然可以访问。有关限制和遗留行为，请参阅[Sandbox download links](/langsmith/sandbox-download-links)。
 
 ## 安装 Context Hub 存储库
 
@@ -408,7 +408,7 @@ const sb = await sandboxes.createSandbox({
 
 |资源 |默认|范围 |
 | - | - | - |
-|中央处理器 | 0.5 个 vCPU | 0.05 至 16 个 vCPU。使用 `cpu_millicores` 进行子核请求（`500` 为 0.5 个 vCPU）；它优先于`vcpus`。 |
+|中央处理器| 0.5 个 vCPU | 0.05 至 16 个 vCPU。使用`cpu_millicores`进行子核请求（`500`为0.5 vCPU）；它优先于`vcpus`。 |
 |内存|每个 vCPU 4 GiB |高达 64 GiB。必须保持在每个 vCPU 目标的 50% 以内，因此 1 个 vCPU 沙箱可接受 2 到 6 GiB。设定内存不带CPU与CPU是相同比例得出的。 |
 |文件系统 |快照容量|高达 64 GiB，并且永远不会小于其启动的快照。 |当主机有空闲容量时，沙箱会爆发到其请求的 CPU 的两倍。使用 `update_sandbox` / `updateSandbox` 调整现有沙箱的大小会在下次启动时生效，并且调整大小仅强制执行 64 GiB 上限，而不是每个 vCPU 的比率。
 
@@ -521,7 +521,7 @@ public class Arm64Sandbox {
 
 系统快照针对部署运行的每种架构都有一个构建，因此沙箱会为您请求的架构启动构建。任何其他快照都是为单一架构构建的，对不同架构的请求会失败并出现 `422` 错误。在 `arm64`、[build a snapshot for that architecture](/langsmith/sandbox-snapshots#build-for-a-cpu-architecture) 上运行您自己的映像。
 
-不运行所请求架构的主机的部署也会返回 `422`，就像除 AWS US 之外的每个云区域和每个 BYOC 数据平面都会返回 `arm64` 一样。沙箱和快照响应报告`architecture`。对于在LangSmith记录的架构之前构建的快照、从它们创建的沙箱以及快照已删除的沙箱，它可能不存在。不报告体系结构的快照仅接受没有体系结构的创建请求。嵌套虚拟化 (`nested_virtualization`) 仅在 `amd64` 沙箱上可用。
+不运行所请求架构的主机的部署也会返回 `422`，就像除 AWS US 之外的每个云区域和每个 BYOC 数据平面都会返回 `arm64` 一样。沙箱和快照响应报告`architecture`。对于LangSmith记录的架构之前构建的快照、从它们创建的沙箱以及快照已删除的沙箱，它可能不存在。不报告体系结构的快照仅接受没有体系结构的创建请求。嵌套虚拟化 (`nested_virtualization`) 仅在 `amd64` 沙箱上可用。
 
 ## 创建一个非持久沙箱
 
@@ -632,7 +632,7 @@ public class NonPersistentSandbox {
 ## 沙盒寿命和保留
 
 沙箱由固定于**空闲的两阶段保留模型控制
-活动**和**`stopped`**状态。|领域 |它控制什么 |当它发生时|
+活动**和**`stopped`**状态。|领域 |它控制什么 |当它发生时 |
 | - | - | - |
 | `idle_ttl_seconds` |在闲置这么多秒后，启动器会停止沙箱。任何命令执行或文件 I/O 都会重置计时器。 `0` 禁用怠速停止。 |省略时默认为 `600`（10 分钟）。 |
 | `delete_after_stop_seconds` |一旦沙箱进入`stopped`状态，该计时器就会启动。过了一段时间后，沙箱行+文件系统克隆将被服务器端扫描永久删除。 `0` 禁用停止锚定删除（需要手动清理）。 |如果省略，服务器将应用其配置的默认值（通常为 14 天）。 |

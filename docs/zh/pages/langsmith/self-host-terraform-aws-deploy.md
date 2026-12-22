@@ -116,7 +116,7 @@ aws ec2 describe-availability-zones --query 'AvailabilityZones[].ZoneName' --out
 两个独立的设置控制能力：
 
 * **基础设施容量**直接通过基础设施变量`eks_managed_node_groups`、`postgres_instance_type`、`redis_instance_type` 设置实例类型和节点数量。模块默认为 1 个 `m5.4xlarge` 节点组（最少 3 个，最多 10 个）、`db.t3.large`（适用于 RDS）和 `cache.m6g.xlarge`（适用于 ElastiCache）。 `infra/terraform.tfvars.dev`、`terraform.tfvars.minimum` 和 `terraform.tfvars.production` 模板设置更小或更大的值。
-* **`sizing_profile`** 选择 Helm 大小调整覆盖（pod 资源请求和限制）。 `init-values.sh`和`deploy.sh`阅读； Terraform 没有。在部署之前，根据目标层调整基础设施的规模。有关每层建议，请参阅[Scaling guidance](/langsmith/self-host-scale)。
+* **`sizing_profile`** 选择 Helm 大小调整覆盖（pod 资源请求和限制）。 `init-values.sh`和`deploy.sh`阅读； Terraform 没有。在部署之前，根据目标层调整基础架构的大小。有关每层建议，请参阅[Scaling guidance](/langsmith/self-host-scale)。
 
 > [!注意]
 >
@@ -162,14 +162,14 @@ kubectl get httproute -n langsmith
 
 完成后，`make deploy` 会打印 LangSmith URL。
 
-要在一个命令中链接基础设施和应用程序，首先在同一个 shell 中运行 `make quickstart` 和 `source infra/scripts/setup-env.sh`，然后：
+要在一个命令中链接基础设施和应用程序，请首先在同一个 shell 中运行 `make quickstart` 和 `source infra/scripts/setup-env.sh`，然后：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 make quickdeploy          # interactive, prompts before terraform apply
 make quickdeploy-auto     # non-interactive, auto-approves terraform
 ```
 
-`make quickdeploy` 首先检查`setup-env.sh` 导出是否已加载并且`infra/terraform.tfvars` 存在，如果其中一个缺失，则停止并运行命令。如果 `infra/.terraform/` 不存在，则运行 `terraform init`，然后运行 ​​`terraform apply`，源 `set-kubeconfig.sh`，并运行 `init-values` 和 `deploy.sh`。如果 `terraform apply` 失败，请修复问题并重新运行 `make quickdeploy`。如果后面的步骤失败，该命令会打印 `make` 目标以重试。
+`make quickdeploy` 首先检查`setup-env.sh` 导出是否已加载并且`infra/terraform.tfvars` 存在，如果其中一个缺失，则停止并运行命令。如果 `infra/.terraform/` 不存在，则运行 `terraform init`，然后运行 ​​`terraform apply`，源 `set-kubeconfig.sh`，并运行 `init-values` 和 `deploy.sh`。如果 `terraform apply` 失败，请修复问题并重新运行 `make quickdeploy`。如果后面的步骤失败，该命令将打印 `make` 目标以重试。
 
 以下部分详细介绍了每个阶段。
 
@@ -257,7 +257,7 @@ langsmith_domain       = "langsmith.example.com"
 source infra/scripts/setup-env.sh
 ```
 
-该脚本读取 `terraform.tfvars`，派生 SSM 路径 `/langsmith/{name_prefix}-{environment}/`，然后对于每个机密，要么重复使用导出的值，要么读取现有的 SSM 参数，自动生成一个，或者提示您。您以交互方式提供三个值：许可证密钥、管理员密码和管理员电子邮件。必须获取脚本（而不是执行），因为 `make` 无法将环境变量导出回父 shell。
+该脚本读取 `terraform.tfvars`，派生 SSM 路径 `/langsmith/{name_prefix}-{environment}/`，然后对于每个机密，要么重复使用导出的值，要么读取现有的 SSM 参数，自动生成一个，或者提示您。您以交互方式提供三个值：许可证密钥、管理员密码和管理员电子邮件。必须获取该脚本（而不是执行），因为 `make` 无法将环境变量导出回父 shell。
 
 该脚本管理以下 SSM 参数：| SSM 密钥 |如何设置 |笔记|
 | - | - | - |
@@ -359,7 +359,7 @@ kubectl get httproute -n langsmith
    kubectl get daemonset,statefulset -n langsmith | grep juicefs-csi   # expect no output
    ```
 
-对于 v17 中的每个图表更改，请参阅 Terraform 存储库中的 [Upgrade from v16 to v17](/langsmith/self-host-upgrades#upgrade-from-v16-to-v17) 和 [⟦T224⟧](https://github.com/langchain-ai/terraform/blob/main/MIGRATION-0.16-to-0.17.md) 指南。
+对于 v17 中的每个图表更改，请参阅 Terraform 存储库中的 [Upgrade from v16 to v17](/langsmith/self-host-upgrades#upgrade-from-v16-to-v17) 和 [⟦T224⟧](https://github.com/langchain-ai/terraform/blob/release/0.17/MIGRATION-0.16-to-0.17.md) 指南。
 
 ## 启用附加组件每个附加组件都由 `infra/terraform.tfvars` 中的标志控制。设置标志，运行`make apply`，重新运行`make init-values`以复制匹配值文件，然后重新运行`make deploy`。 Terraform 提供的附加组件需要 `make apply`：带有外部存储的 Fleet（默认）、带有外部存储的引擎聊天或 Insights、沙箱和 SmithDB。沙箱和 SmithDB 创建 AWS 资源。外部存储在现有 RDS 实例和匹配的 Kubernetes 密钥上创建数据库。对于其余部分，`make apply` 不做任何更改。
 

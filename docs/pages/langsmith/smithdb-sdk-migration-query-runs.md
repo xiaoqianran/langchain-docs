@@ -75,12 +75,14 @@ Query runs from a project with optional filtering and field projection. Returns 
 > > [!WARNING]
 > >
 > > `min_start_time` defaults to **1 day ago** when omitted. `list_runs` with no `start_time` returned all historical runs; `runs.query` without `min_start_time` silently scopes the query to the last 24 hours. Pass an explicit `min_start_time` if you need a wider window.
+> >
+> > One query can span at most 401 days (`max_start_time` minus `min_start_time`); wider ranges return HTTP 400. `min_start_time` is inclusive and `max_start_time` is exclusive. For longer histories, split the range into adjacent windows and pass each window's `max_start_time` as the next window's `min_start_time`.
 >
 > | Before (`list_runs`) | After (`runs.query`) | Notes |
 > | - | - | - |
 > | `project_name` | *(removed)* | Use `project_ids` with UUID(s)—see warning above |
 > | `project_id` | `project_ids` | Now takes a list; mutually exclusive with `reference_dataset_id` |
-> | `run_type` | `run_type` | Values must now be uppercase: `"LLM"`, `"CHAIN"`, `"TOOL"`, `"RETRIEVER"`, `"EMBEDDING"`, `"PROMPT"`, `"PARSER"` |
+> | `run_type` | `run_type` | Use uppercase SDK values: `"LLM"`, `"CHAIN"`, `"TOOL"`, `"RETRIEVER"`, `"EMBEDDING"`, `"PROMPT"`, `"PARSER"` |
 > | `trace_id` | `trace_id` | Unchanged |
 > | `reference_example_id` | `reference_examples` | Now takes a list of UUIDs |
 > | `query` | *(removed)* | No equivalent |
@@ -89,12 +91,12 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `tree_filter` | `tree_filter` | Unchanged |
 > | `is_root` | `is_root` | Unchanged |
 > | `parent_run_id` | *(removed)* | No equivalent |
-> | `start_time` | `min_start_time` | Renamed; defaults to 1 day ago—see warning above |
+> | `start_time` | `min_start_time` | Renamed; inclusive lower bound, defaults to 1 day ago—see warning above |
 > | `error` | `has_error` | Renamed |
 > | `run_ids` | `ids` | Renamed |
 > | `select` | `selects` | Field names are now uppercase (`"NAME"`, `"STATUS"`, etc.) |
 > | `limit` | *(removed)* | Use `page_size` for per-request batch size. Results come newest first (by start time), so a page size of N plus a `break` after N runs keeps "latest N" code working |
-> | *(not available)* | `max_start_time` | Upper bound for `start_time`; defaults to now |
+> | *(not available)* | `max_start_time` | Exclusive upper bound for `start_time`; defaults to now (max 401-day span from `min_start_time`) |
 > | *(not available)* | `page_size` | Per-request result count (default 100, max 1000) |
 > | *(not available)* | `reference_dataset_id` | Alternative to `project_ids`; mutually exclusive |
 > | *(not available)* | `cursor` | Pass `next_cursor` from previous response to fetch next page |
@@ -108,12 +110,14 @@ Query runs from a project with optional filtering and field projection. Returns 
 > > [!WARNING]
 > >
 > > `min_start_time` defaults to **1 day ago** when omitted. `listRuns` with no `startTime` returned all historical runs; `client.runs.query` without `min_start_time` silently scopes the query to the last 24 hours. Pass an explicit `min_start_time` if you need a wider window.
+> >
+> > One query can span at most 401 days (`max_start_time` minus `min_start_time`); wider ranges return HTTP 400. `min_start_time` is inclusive and `max_start_time` is exclusive. For longer histories, split the range into adjacent windows and pass each window's `max_start_time` as the next window's `min_start_time`.
 >
 > | Before (`listRuns`) | After (`client.runs.query`) | Notes |
 > | - | - | - |
 > | `projectName` | *(removed)* | Use `project_ids` with UUID(s)—see warning above |
 > | `projectId` | `project_ids` | Renamed to `snake_case`; now takes a list; mutually exclusive with `reference_dataset_id` |
-> | `runType` | `run_type` | Renamed to `snake_case`; values must now be uppercase: `"LLM"`, `"CHAIN"`, `"TOOL"`, `"RETRIEVER"`, `"EMBEDDING"`, `"PROMPT"`, `"PARSER"` |
+> | `runType` | `run_type` | Renamed to `snake_case`. Use uppercase SDK values: `"LLM"`, `"CHAIN"`, `"TOOL"`, `"RETRIEVER"`, `"EMBEDDING"`, `"PROMPT"`, `"PARSER"` |
 > | `traceId` | `trace_id` | Renamed to `snake_case` |
 > | `referenceExampleId` | `reference_examples` | Renamed to `snake_case`; now takes a list of UUIDs |
 > | `query` | *(removed)* | No equivalent |
@@ -122,14 +126,14 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `treeFilter` | `tree_filter` | Renamed to `snake_case` |
 > | `isRoot` | `is_root` | Renamed to `snake_case` |
 > | `parentRunId` | *(removed)* | No equivalent |
-> | `startTime` | `min_start_time` | Renamed to `snake_case`; defaults to 1 day ago—see warning above |
+> | `startTime` | `min_start_time` | Renamed to `snake_case`; inclusive lower bound, defaults to 1 day ago—see warning above |
 > | `error` | `has_error` | Renamed |
 > | `id` | `ids` | Renamed |
 > | `select` | `selects` | Field names are now uppercase (`"NAME"`, `"STATUS"`, etc.) |
 > | `limit` | *(removed)* | Use `page_size` for per-request batch size. Results come newest first (by start time), so a page size of N plus a `break` after N runs keeps "latest N" code working |
 > | `order` | *(removed)* | No equivalent |
 > | `executionOrder` | *(removed)* | No equivalent |
-> | *(not available)* | `max_start_time` | Upper bound for `start_time`; defaults to now |
+> | *(not available)* | `max_start_time` | Exclusive upper bound for `start_time`; defaults to now (max 401-day span from `min_start_time`) |
 > | *(not available)* | `page_size` | Per-request result count (default 100, max 1000) |
 > | *(not available)* | `reference_dataset_id` | Alternative to `project_ids`; mutually exclusive |
 > | *(not available)* | `cursor` | Pass `next_cursor` from previous response to fetch next page |
@@ -139,11 +143,13 @@ Query runs from a project with optional filtering and field projection. Returns 
 > > [!WARNING]
 > >
 > > `minStartTime()` defaults to **1 day ago** when omitted. `query()` with no `startTime()` returned all historical runs; `queryV2()` without `minStartTime()` silently scopes the query to the last 24 hours. Pass an explicit `minStartTime()` if you need a wider window.
+> >
+> > One query can span at most 401 days (`maxStartTime()` minus `minStartTime()`); wider ranges return HTTP 400. `minStartTime()` is inclusive and `maxStartTime()` is exclusive. For longer histories, split the range into adjacent windows and pass each window's `maxStartTime()` as the next window's `minStartTime()`.
 >
 > | Before (`RunQueryParams`) | After (`RunQueryV2Params`) | Notes |
 > | - | - | - |
 > | `session()` | `projectIds()` | Renamed; now takes explicit project UUIDs |
-> | `runType()` | `runType()` | Values must now be uppercase |
+> | `runType()` | `runType()` | Use `RunType` constants such as `RunType.LLM` |
 > | `trace()` | `traceId()` | Renamed |
 > | `referenceExample()` | `referenceExamples()` | Renamed to plural |
 > | `query()` | *(removed)* | No equivalent |
@@ -152,7 +158,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `treeFilter()` | `treeFilter()` | Unchanged |
 > | `isRoot()` | `isRoot()` | Unchanged |
 > | `parentRun()` | *(removed)* | No equivalent |
-> | `startTime()` | `minStartTime()` | Renamed; defaults to 1 day ago—see warning above |
+> | `startTime()` | `minStartTime()` | Renamed; inclusive lower bound, defaults to 1 day ago—see warning above |
 > | `error()` | `hasError()` | Renamed |
 > | `id()` | `ids()` | Renamed |
 > | `select()` | `selects()` | Field names are now uppercase |
@@ -160,7 +166,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `order()` | *(removed)* | No equivalent |
 > | `executionOrder()` | *(removed)* | No equivalent |
 > | `cursor()` | `cursor()` | Unchanged |
-> | *(not available)* | `maxStartTime()` | Upper bound for start time; defaults to now |
+> | *(not available)* | `maxStartTime()` | Exclusive upper bound for start time; defaults to now (max 401-day span from `minStartTime()`) |
 > | *(not available)* | `pageSize()` | Per-request result count (default 100, max 1000) |
 > | *(not available)* | `referenceDatasetId()` | Alternative to `projectIds()` |
 
@@ -169,11 +175,13 @@ Query runs from a project with optional filtering and field projection. Returns 
 > > [!WARNING]
 > >
 > > `MinStartTime` defaults to **1 day ago** when omitted. `Query()` with no `StartTime` returned all historical runs; `QueryV2()` without `MinStartTime` silently scopes the query to the last 24 hours. Pass an explicit `MinStartTime` if you need a wider window.
+> >
+> > One query can span at most 401 days (`MaxStartTime` minus `MinStartTime`); wider ranges return HTTP 400. `MinStartTime` is inclusive and `MaxStartTime` is exclusive. For longer histories, split the range into adjacent windows and pass each window's `MaxStartTime` as the next window's `MinStartTime`.
 >
 > | Before (`RunQueryParams`) | After (`RunQueryV2Params`) | Notes |
 > | - | - | - |
 > | `Session` | `ProjectIDs` | Renamed; now takes explicit project UUIDs |
-> | `RunType` | `RunType` | Values must now be uppercase: `RunQueryV2ParamsRunTypeLLM`, `RunQueryV2ParamsRunTypeChain`, etc. |
+> | `RunType` | `RunType` | Use `RunType` constants such as `RunTypeLlm` |
 > | `Trace` | `TraceID` | Renamed |
 > | `ReferenceExample` | `ReferenceExamples` | Renamed to plural |
 > | `Query` | *(removed)* | No equivalent |
@@ -182,7 +190,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `TreeFilter` | `TreeFilter` | Unchanged |
 > | `IsRoot` | `IsRoot` | Unchanged |
 > | `ParentRun` | *(removed)* | No equivalent |
-> | `StartTime` | `MinStartTime` | Renamed; defaults to 1 day ago—see warning above |
+> | `StartTime` | `MinStartTime` | Renamed; inclusive lower bound, defaults to 1 day ago—see warning above |
 > | `Error` | `HasError` | Renamed |
 > | `ID` | `IDs` | Renamed |
 > | `Select` | `Selects` | Field name constants are now uppercase (e.g., `RunQueryV2ParamsSelectName`) |
@@ -190,7 +198,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `Order` | *(removed)* | No equivalent |
 > | `ExecutionOrder` | *(removed)* | No equivalent |
 > | `Cursor` | `Cursor` | Unchanged |
-> | *(not available)* | `MaxStartTime` | Upper bound for start time; defaults to now |
+> | *(not available)* | `MaxStartTime` | Exclusive upper bound for start time; defaults to now (max 401-day span from `MinStartTime`) |
 > | *(not available)* | `PageSize` | Per-request result count (default 100, max 1000) |
 > | *(not available)* | `ReferenceDatasetID` | Alternative to `ProjectIDs` |
 
@@ -199,11 +207,13 @@ Query runs from a project with optional filtering and field projection. Returns 
 > > [!WARNING]
 > >
 > > `min_start_time` defaults to **1 day ago** when omitted. `POST /api/v1/runs/query` with no `start_time` returned all historical runs; `POST /api/v2/runs/query` without `min_start_time` silently scopes the query to the last 24 hours. Pass an explicit `min_start_time` if you need a wider window.
+> >
+> > One query can span at most 401 days (`max_start_time` minus `min_start_time`); wider ranges return HTTP 400. `min_start_time` is inclusive and `max_start_time` is exclusive. For longer histories, split the range into adjacent windows and pass each window's `max_start_time` as the next window's `min_start_time`.
 >
 > | Before (v1 `POST /api/v1/runs/query` body field) | After (v2 `POST /api/v2/runs/query` body field) | Notes |
 > | - | - | - |
 > | `session` | `project_ids` | Renamed; both take an array of project UUIDs. `project_ids` is mutually exclusive with `reference_dataset_id` |
-> | `run_type` | `run_type` | Values must now be uppercase: `"LLM"`, `"CHAIN"`, `"TOOL"`, `"RETRIEVER"`, `"EMBEDDING"`, `"PROMPT"`, `"PARSER"` |
+> | `run_type` | `run_type` | The filter is case-insensitive, so `"llm"` and `"LLM"` match the same runs |
 > | `trace` | `trace_id` | Renamed |
 > | `reference_example` | `reference_examples` | Renamed to plural; now takes an array of UUIDs |
 > | `query` | *(removed)* | No equivalent |
@@ -212,17 +222,19 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `tree_filter` | `tree_filter` | Unchanged |
 > | `is_root` | `is_root` | Unchanged |
 > | `parent_run` | *(removed)* | No equivalent |
-> | `start_time` | `min_start_time` | Renamed; defaults to 1 day ago—see warning above |
+> | `start_time` | `min_start_time` | Renamed; inclusive lower bound, defaults to 1 day ago—see warning above |
 > | `error` | `has_error` | Renamed |
 > | `id` | `ids` | Renamed to plural |
 > | `select` | `selects` | Field names are now uppercase (`"NAME"`, `"STATUS"`, etc.) |
 > | `limit` | *(removed)* | Use `page_size` for per-request batch size. Results come newest first (by start time), so a page size of N plus a `break` after N runs keeps "latest N" code working |
-> | *(not available)* | `max_start_time` | Upper bound for `start_time`; defaults to now |
+> | *(not available)* | `max_start_time` | Exclusive upper bound for `start_time`; defaults to now (max 401-day span from `min_start_time`) |
 > | *(not available)* | `page_size` | Per-request result count (default 100, max 1000) |
 > | *(not available)* | `reference_dataset_id` | Alternative to `project_ids`; mutually exclusive |
 > | *(not available)* | `cursor` | Pass `next_cursor` from previous response to fetch next page |
 
 #### Response fields
+
+Select `RUN_TYPE` to include `run_type` in the response. The API returns the stored casing, typically lowercase. Although the OpenAPI schema lists uppercase `RunType` values, do not use that enum to validate response casing.
 
 > [!WARNING]
 >
@@ -240,7 +252,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | - | - | - |
 > | `run.id` | `run.id` | Unchanged; returned by default when `selects` is omitted |
 > | `run.name` | `run.name` | Unchanged |
-> | `run.run_type` | `run.run_type` | Values are now uppercase Literals: `"LLM"`, `"CHAIN"`, etc. |
+> | `run.run_type` | `run.run_type` | The API returns the stored casing, for example `"llm"` or `"chain"` |
 > | `run.status` | `run.status` | Values: `"SUCCESS"`, `"ERROR"`, `"PENDING"` |
 > | `run.start_time` | `run.start_time` | Unchanged |
 > | `run.end_time` | `run.end_time` | Unchanged |
@@ -294,7 +306,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | - | - | - |
 > | `run.id` | `run.id` | Unchanged |
 > | `run.name` | `run.name` | Unchanged |
-> | `run.runType` | `run.run_type` | Renamed to `snake_case`; values are now uppercase: `"LLM"`, `"CHAIN"`, etc. |
+> | `run.runType` | `run.run_type` | Renamed to `snake_case`. The API returns the stored casing, for example `"llm"` or `"chain"` |
 > | `run.status` | `run.status` | Values: `"SUCCESS"`, `"ERROR"`, `"PENDING"` |
 > | `run.startTime` | `run.start_time` | Renamed to `snake_case` |
 > | `run.endTime` | `run.end_time` | Renamed to `snake_case` |
@@ -349,7 +361,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | - | - | - |
 > | `run.id()` | `run.id()` | Unchanged |
 > | `run.name()` | `run.name()` | Unchanged |
-> | `run.runType()` | `run.runType()` | Values are now uppercase: `"LLM"`, `"CHAIN"`, etc. |
+> | `run.runType()` | `run.runType()` | The API returns the stored casing, for example `"llm"` or `"chain"` |
 > | `run.status()` | `run.status()` | Values: `"SUCCESS"`, `"ERROR"`, `"PENDING"` |
 > | `run.startTime()` | `run.startTime()` | Unchanged |
 > | `run.endTime()` | `run.endTime()` | Unchanged |
@@ -415,7 +427,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | - | - | - |
 > | `run.ID` | `run.ID` | Unchanged |
 > | `run.Name` | `run.Name` | Unchanged |
-> | `run.RunType` | `run.RunType` | Values changed to uppercase: `"LLM"`, `"CHAIN"`, etc. |
+> | `run.RunType` | `run.RunType` | The API returns the stored casing, for example `"llm"` or `"chain"` |
 > | `run.Status` | `run.Status` | Values: `"SUCCESS"`, `"ERROR"`, `"PENDING"` |
 > | `run.TraceID` | `run.TraceID` | Unchanged |
 > | `run.DottedOrder` | `run.DottedOrder` | Unchanged |
@@ -487,7 +499,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | - | - | - |
 > | `id` | `id` | Unchanged |
 > | `name` | `name` | Unchanged |
-> | `run_type` | `run_type` | Values changed to uppercase: `"LLM"`, `"CHAIN"`, etc. |
+> | `run_type` | `run_type` | The API returns the stored casing, for example `"llm"` or `"chain"` |
 > | `status` | `status` | Values: `"SUCCESS"`, `"ERROR"`, `"PENDING"` |
 > | `trace_id` | `trace_id` | Unchanged |
 > | `dotted_order` | `dotted_order` | Unchanged |
@@ -1002,7 +1014,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 
 > [tab] Python
 >
-> `start_time` is renamed to `min_start_time`, and `run_type` values are now uppercase (`"llm"` → `"LLM"`).
+> `start_time` is renamed to `min_start_time`, and the example uses the uppercase SDK value `"LLM"` for the `run_type` filter.
 >
 > > [tab] Before
 > >
@@ -1043,7 +1055,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 
 > [tab] TypeScript
 >
-> `startTime` (camelCase) becomes `min_start_time` (snake_case, matching the v2 request body), and `runType` values are now uppercase (`"llm"` → `"LLM"`).
+> `startTime` (camelCase) becomes `min_start_time` (snake_case, matching the v2 request body), and the example uses the uppercase SDK value `"LLM"` for the `run_type` filter.
 >
 > > [tab] Before
 > >
@@ -1189,7 +1201,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 
 > [tab] cURL
 >
-> `start_time` is renamed to `min_start_time`, and `run_type` values are now uppercase (`"llm"` → `"LLM"`).
+> `start_time` is renamed to `min_start_time`. The `run_type` filter accepts either `"llm"` or `"LLM"`.
 >
 > > [tab] Before
 > >

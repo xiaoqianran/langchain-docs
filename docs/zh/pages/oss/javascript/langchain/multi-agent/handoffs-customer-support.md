@@ -167,19 +167,19 @@ process.env.LANGSMITH_API_KEY = "...";
 > 👉 阅读[Azure chat model integration docs](/oss/javascript/integrations/chat/azure/)
 >
 > ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> npm install @langchain/azure
+> npm install @langchain/openai
 > ```
 >
 > ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> pnpm install @langchain/azure
+> pnpm install @langchain/openai
 > ```
 >
 > ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> yarn add @langchain/azure
+> yarn add @langchain/openai
 > ```
 >
 > ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> bun add @langchain/azure
+> bun add @langchain/openai
 > ```
 >
 > ```typescript initChatModel theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -511,7 +511,7 @@ const applyStepMiddleware = createMiddleware({
 这个中间件：1. **读取当前步骤**：从状态获取`current_step`（默认为“warranty_collector”）。
 2. **查找配置**：在`STEP_CONFIG`中查找匹配条目。
 3. **验证依赖关系**：确保所需的状态字段存在。
-4. **格式化提示**：将状态值插入提示模板中。
+4. **格式化提示**：将状态值注入到提示模板中。
 5. **应用配置**：覆盖系统提示和可用工具。
 
 `request.override()` 方法是关键 - 它允许我们根据状态动态更改代理的行为，而无需创建单独的代理实例。
@@ -645,7 +645,7 @@ new Command({
 
 下一步，中间件适用：
 
-* 系统提示：`ISSUE_CLASSIFIER_PROMPT`（格式化为`warranty_status="in_warranty"`）
+* System prompt: `ISSUE_CLASSIFIER_PROMPT` (formatted with `warranty_status="in_warranty"`)
 * 工具：`[record_issue_type]`
 
 ### 第 3 回合：问题分类后
@@ -663,7 +663,7 @@ new Command({
 
 下一步，中间件适用：
 
-* 系统提示：`RESOLUTION_SPECIALIST_PROMPT`（格式为`warranty_status`和`issue_type`）
+* System prompt: `RESOLUTION_SPECIALIST_PROMPT` (formatted with `warranty_status` and `issue_type`)
 * 工具：`[provide_solution, escalate_to_human]`
 
 关键见解：**工具通过更新`current_step`来驱动工作流程**，而**中间件通过在下一轮应用适当的配置来响应**。
@@ -769,7 +769,7 @@ const result = await agent.invoke(
 
 ## 完整示例
 
-以下是可运行脚本中的所有内容：
+Here's everything together in a runnable script:
 
 **完整代码**
 
@@ -1042,7 +1042,7 @@ for (const msg of result.messages) {
 
 * 了解用于集中编排的[subagents pattern](/oss/javascript/langchain/multi-agent/subagents-personal-assistant)
 * 探索[middleware](/oss/javascript/langchain/middleware)以获得更多动态行为
-* 阅读[multi-agent overview](/oss/javascript/langchain/multi-agent)来比较模式
+* Read the [multi-agent overview](/oss/javascript/langchain/multi-agent) to compare patterns
 * 使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-multi-agent-handoffs-customer-support)调试和监控您的多代理系统
 
 ***

@@ -31,6 +31,7 @@ Arrows show a typical retrieval flow. The highlighted component is the one this 
 | [`FlooSandbox`](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo-sandbox#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-floo-sandbox/month)](https://pypi.org/project/langchain-floo-sandbox/) |
 | [`Kosa8Sandbox`](https://github.com/kosa8ai/langchain-kosa8#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-kosa8/month)](https://pypi.org/project/langchain-kosa8/) |
 | [`Agent37Sandbox`](https://www.agent37.com/docs/agents-api/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agent37/month)](https://pypi.org/project/langchain-agent37/) |
+| [`OtariSandbox`](https://docs.otari.ai/guides/integrations/langchain#sandboxes-for-deep-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-otari/month)](https://pypi.org/project/langchain-otari/) |
 | [`RuntimeSandbox`](https://withruntime.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-withruntime/month)](https://pypi.org/project/langchain-withruntime/) |
 | [`BriqSandbox`](https://github.com/briq-cloud/langchain-briq#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-briq/month)](https://pypi.org/project/langchain-briq/) |
 | [`WBXSandbox`](https://github.com/WBX-Sandbox/langchain-wbxsandbox#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-wbxsandbox/month)](https://pypi.org/project/langchain-wbxsandbox/) |
@@ -43,10 +44,10 @@ Arrows show a typical retrieval flow. The highlighted component is the one this 
 | [`NonoSandbox`](https://github.com/always-further/langchain-nono) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nono/month)](https://pypi.org/project/langchain-nono/) |
 | [`IsloSandbox`](https://docs.islo.dev) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-islo/month)](https://pypi.org/project/langchain-islo/) |
 | [`PrizedSandbox`](https://prized.dev/docs/sandboxes-langchain?utm_source=langchain\&utm_medium=listing\&utm_campaign=lw-sdk) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-prized/month)](https://pypi.org/project/langchain-prized/) |
-| [`HeavenSandbox`](https://heaven.dev/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-heaven/month)](https://pypi.org/project/langchain-heaven/) |
+| [`HeavenSandbox`](https://heaven.dev/docs/langchain-deep-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-heaven/month)](https://pypi.org/project/langchain-heaven/) |
 | [`ReduSandbox`](https://pypi.org/project/langchain-redu/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-redu/month)](https://pypi.org/project/langchain-redu/) |
 | [`MXCSandbox`](/oss/python/integrations/sandboxes/mxc) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mxc/month)](https://pypi.org/project/langchain-mxc/) |
-| [`NovitaSandbox`](https://github.com/novitalabs/langchain-novita) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-novita/month)](https://pypi.org/project/langchain-novita/) |
+| [`NovitaSandbox`](https://docs.novita.ai/guides/sandbox-integrations-langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-novita/month)](https://pypi.org/project/langchain-novita/) |
 | [`AmberSandbox`](https://pypi.org/project/langchain-amber/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-amber/month)](https://pypi.org/project/langchain-amber/) |
 | [`BaponiSandbox`](https://baponi.ai/docs/guides/deep-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-baponi/month)](https://pypi.org/project/langchain-baponi/) |
 | [`Leap0Sandbox`](https://leap0.dev/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-leap0/month)](https://pypi.org/project/langchain-leap0/) |
@@ -55,6 +56,10 @@ Arrows show a typical retrieval flow. The highlighted component is the one this 
 | [`LizardSandbox`](https://github.com/lizard-build/langchain-lizard#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lizard/month)](https://pypi.org/project/langchain-lizard/) |
 | [`UpstashBoxSandbox`](https://upstash.com/docs/box/overall/quickstart) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-upstash-box/month)](https://pypi.org/project/langchain-upstash-box/) |
 | [`SuperserveSandbox`](https://docs.superserve.ai/introduction) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-superserve/month)](https://pypi.org/project/langchain-superserve/) |
+| [`EurobaseSandbox`](https://eurobase.dev/docs/sandboxes#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-eurobase/month)](https://pypi.org/project/langchain-eurobase/) |
+| [`CapsulateSandbox`](https://github.com/capsulatedev/langchain-capsulate#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-capsulate/month)](https://pypi.org/project/langchain-capsulate/) |
+| [`PCPlaceSandbox`](https://github.com/kay-pcplace/langchain-pcplace#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pcplace/month)](https://pypi.org/project/langchain-pcplace/) |
+| [`BlinkVMSandbox`](https://github.com/blink-new/blinkvm/tree/main/integrations/langchain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-blinkvm/month)](https://pypi.org/project/langchain-blinkvm/) |
 | [`LangSmith sandbox`](/oss/python/integrations/sandboxes/langsmith) | N/A |
 
 If you'd like to contribute a sandbox, see [Implement a sandbox integration](/oss/python/contributing/implement-langchain).

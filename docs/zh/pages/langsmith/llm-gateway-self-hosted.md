@@ -28,7 +28,7 @@ LLM 网关（`agent-gateway` 服务）代理从代理和编码代理到上游 LL
 
 > [!注意]
 >
-> `agent-gateway` 服务需要访问 Postgres 和 Redis，以及其他LangSmith Pod 的网络访问权限，类似于 `backend` 和 `platform-backend`。您可能需要配置网络策略、Kubernetes 服务帐户和 pod 注释来启用此访问。
+> `agent-gateway` 服务需要访问 Postgres 和 Redis，以及网络访问其他 LangSmith Pod，类似于 `backend` 和 `platform-backend`。您可能需要配置网络策略、Kubernetes 服务帐户和 pod 注释来启用此访问。
 
 将这些值添加到您的 Helm 值文件中：
 
@@ -110,7 +110,7 @@ agentGateway:
 
 这镜像了 [Cloud first request guide](/langsmith/llm-gateway-first-request)，并将基本 URL 调整为自托管。在继续之前完成上述步骤（部署网关、启动 Ingress）。> [!注意]
 >
-> 在第一次调用之前，将 [add a provider key](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 作为调用该提供程序的每个工作区中的秘密，向用户授予具有 `gateway:invoke` 和 `workspaces:read` [permissions](/langsmith/llm-gateway-authentication#grant-permission-to-call-the-gateway) 和 [distribute a workspace-scoped API key](/langsmith/llm-gateway-authentication#use-a-workspace-scoped-key) 的角色。在自托管 LangSmith 上，内置工作区编辑者角色不包括 `gateway:invoke`，因此为工作区编辑者分配具有这两种权限的自定义角色。参见[Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)。
+> 在第一次调用之前，为调用该提供程序的每个工作区[add a provider key](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 或设置 [workload identity federation](/langsmith/llm-gateway-provider-authentication#use-workload-identity-federation)，为用户授予具有 `gateway:invoke` 和 `workspaces:read` [permissions](/langsmith/llm-gateway-authentication#grant-permission-to-call-the-gateway) 和 [distribute a workspace-scoped API key](/langsmith/llm-gateway-authentication#use-a-workspace-scoped-key) 的角色。在自托管 LangSmith 上，内置工作区编辑者角色不包括 `gateway:invoke`，因此为工作区编辑者分配具有这两种权限的自定义角色。参见[Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)。
 
 **1.设置环境变量**
 

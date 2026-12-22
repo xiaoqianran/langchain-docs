@@ -6,7 +6,7 @@
 
 开始使用 LangSmith 云，这是完全托管的托管选项，其中 LangChain 运行所有 LangSmith 基础设施和服务。
 
-LangSmith 云是 LangSmith 的完全托管选项。 LangChain 在 GCP、AWS 或 Azure 上托管和运行 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cloud)、API 和数据存储，具体取决于您所在的区域。 LangChain 还处理基础设施、更新、扩展和维护，因此您无需安装或操作任何内容。
+LangSmith 云是 LangSmith 的完全托管托管选项。 LangChain 在 GCP、AWS 或 Azure 上托管和运行 [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cloud)、API 和数据存储，具体取决于您所在的区域。 LangChain 还处理基础设施、更新、扩展和维护，因此您无需安装或操作任何内容。
 
 > [!注意]
 >
@@ -26,13 +26,13 @@ LangSmith 云是 LangSmith 的完全托管选项。 LangChain 在 GCP、AWS 或 
 
 **3. （可选）配置网络访问**
 
-如果您的防火墙限制流量，[allowlist the LangSmith Cloud IP addresses](/langsmith/cloud-ip-allowlist)。企业客户可以通过[private connectivity](/langsmith/cloud-private-connectivity)连接，而不是通过公共互联网。
-
-**4.开始建造**
+如果您的防火墙限制流量，[allowlist the LangSmith Cloud IP addresses](/langsmith/cloud-ip-allowlist)。企业客户可以通过[private connectivity](/langsmith/cloud-private-connectivity)连接，而不是通过公共互联网。要限制对您组织的入站访问，请请求访问[organization IP allowlist](/langsmith/ip-allowlist)。要通过您的网络访问私有服务或路由沙箱出口，请请求对[tunnels](/langsmith/tunnels)或[relays](/langsmith/relays)的测试版访问权限。**4.开始建造**
 
 使用 [observability quickstart](/langsmith/observability-quickstart) 发送您的第一个迹线，或使用 [evaluation quickstart](/langsmith/evaluation-quickstart) 运行实验。要在 LangSmith 云上运行代理，LangChain 还托管您的 [Agent Servers](/langsmith/agent-server)。参见[Deploy to Cloud](/langsmith/deploy-to-cloud-overview)。
 
-＃＃ 探索> [卡][Regions](/langsmith/cloud-regions)
+## 探索
+
+> [卡][Regions](/langsmith/cloud-regions)
 >
 > 区域 URL，以及每个区域存储跟踪、身份验证和计费数据的位置。
 
@@ -51,6 +51,14 @@ LangSmith 云是 LangSmith 的完全托管选项。 LangChain 在 GCP、AWS 或 
 > [卡][Private connectivity](/langsmith/cloud-private-connectivity)
 >
 > 通过 AWS PrivateLink、GCP Private Service Connect 或 Azure Private Link 进行连接。仅限企业。
+
+> [卡][Tunnels](/langsmith/tunnels)
+>
+> 通过仅出站连接器从 LangSmith 云访问专用网络上的服务。可根据要求提供测试版。
+
+> [卡][Relays](/langsmith/relays)
+>
+> 通过网络中的连接器路由选定的沙箱出站连接。可根据要求提供测试版。
 
 > [卡][API rate limits](/langsmith/cloud-rate-limits)
 >

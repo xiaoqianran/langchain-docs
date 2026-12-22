@@ -50,13 +50,14 @@ LangSmith 保存密钥时不会检查密钥。错误的密钥会在第一个使�
 
 每个功能都会读取特定的秘密名称。提供程序的默认名称是 **Provider** 列表中填写的名称。有关完整列表以及需要多个机密的提供程序，请参阅：* [Provider secret names](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)用于LLM网关，包括[Amazon Bedrock](/langsmith/llm-gateway-provider-authentication#configure-amazon-bedrock)和[Azure Foundry](/langsmith/llm-gateway-provider-authentication#configure-azure-foundry)。
 * [Allowed hosts](/langsmith/advanced-code-evaluators#configure-allowed-hosts-for-a-secret) 用于高级代码评估器发送到外部服务的秘密。
-* [Fleet secrets](/langsmith/fleet/workspace-admin#workspace-secrets)，包括工具密钥和在舰队内优先的`FLEET_`前缀秘密。
+* [Sandbox auth proxy](/langsmith/sandbox-auth-proxy#restrict-where-workspace-secrets-are-sent) 用于标头规则注入出站 HTTPS 请求的秘密。
+* [Fleet secrets](/langsmith/fleet/workspace-admin#workspace-secrets)，包括工具密钥和`FLEET_`前缀的秘密，在舰队内优先。
 * [Decision model providers](/langsmith/decision-model-evaluator) 用于决策模型评估器。
 
 ## 其他存储凭证的地方
 
 * **OAuth 客户端凭据**：如果您的提供商使用 OAuth2 `client_credentials` 进行身份验证，请改为在模型配置上配置凭据。参见[OAuth client credentials](/langsmith/model-configurations#oauth-client-credentials)。
-* **组织机密**：密钥存储在组织级别而不是一个工作区中。 [Organization-scoped model configurations](/langsmith/llm-gateway-model-configurations) 读取组织机密，而不是工作空间机密。
+* **组织机密**：密钥存储在组织级别而不是一个工作区中。 [Organization-scoped model configurations](/langsmith/llm-gateway-model-configurations) 读取组织机密，而不是工作空间机密。 LLM Gateway 还会读取没有自己的工作空间的[workload identity saved for the organization](/langsmith/llm-gateway-provider-authentication#use-workload-identity-federation)。
 
 ***
 

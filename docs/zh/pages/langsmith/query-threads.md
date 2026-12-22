@@ -6,7 +6,7 @@
 
 以编程方式从您的 LangSmith 代理环境中获取和检查多轮对话线程。
 
-如果您正在构建会话代理或任何多轮应用程序，LangSmith会自动将您的[runs](/langsmith/run-data-format)分组为[*threads*](/langsmith/observability-concepts#threads)。通过查询线程，您可以重播完整对话、审核代理跨会话的行为、构建对话长度和延迟分析，并为下游工作流程（例如 [fine-tuning](/langsmith/smithtune) 和评估）提供数据。
+如果您正在构建会话代理或任何多回合应用程序，LangSmith 会自动将您的 [runs](/langsmith/run-data-format) 分组为 [*threads*](/langsmith/observability-concepts#threads)。通过查询线程，您可以重播完整对话、审核代理跨会话的行为、构建对话长度和延迟分析，并为下游工作流程（例如 [fine-tuning](/langsmith/smithtune) 和评估）提供数据。
 
 SDK 公开了两种处理线程的方法：
 
@@ -15,11 +15,11 @@ SDK 公开了两种处理线程的方法：
 | `client.threads.query()`（[Python](https://reference.langchain.com/python/langsmith/resources/threads/threads/AsyncThreadsResource/query)，[TypeScript](https://reference.langchain.com/javascript/langsmith/client/Langsmith/Threads/query)）|您想在代理环境中浏览线程 |
 | `client.threads.list_traces()` / `client.threads.listTraces()` ([Python](https://reference.langchain.com/python/langsmith/resources/threads/threads/AsyncThreadsResource/list_traces), [TypeScript](https://reference.langchain.com/javascript/langsmith/client/Langsmith/Threads/listTraces)) |您已经知道线程 ID 并且需要它的踪迹 |
 
-两种方法都采用`project_id`。下面的例子[resolve the agent environment](/langsmith/resolve-an-agent)来获取它。在 Python 中，这两种方法都是异步的。
+两种方法都采用`project_id`。下面的例子[resolve the agent environment](/langsmith/resolve-an-agent)就可以得到它。在 Python 中，这两种方法都是异步的。
 
 > [!注意]
 >
-> 查询代理环境、实验或评估器的线程[resolve it](/langsmith/resolve-an-agent)，并将返回的`session_id`作为`project_id`传递。解决需要最新的 SDK 和LangSmith 版本，并且在 BYOC 数据平面上不可用。有关要求和 BYOC 替代方案，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。> [!注意]
+> 查询代理环境、实验或评估器的线程，[resolve it](/langsmith/resolve-an-agent) 并将返回的`session_id` 作为`project_id` 传递。解决需要最新的 SDK 和LangSmith 版本，并且在 BYOC 数据平面上不可用。有关要求和 BYOC 替代方案，请参阅[Resolve an agent environment](/langsmith/resolve-an-agent)。> [!注意]
 >
 > 这些方法替换了已弃用的`list_threads` / `listThreads` 和 `read_thread` / `readThread`。 LangSmith Cloud 于 2027 年 2 月 15 日删除它们，自托管 LangSmith 在 v0.19 中删除它们。新方法需要 `langsmith>=0.10.15` (Python) 或 `langsmith>=0.8.9` (TypeScript)，以及自托管的 LangSmith v0.16 或更高版本。有关更改的完整列表，请参阅[migration guide](/langsmith/smithdb-sdk-migration-threads)。
 
@@ -62,7 +62,9 @@ const myAgent = traceable(
 
 ## 列出代理环境中的线程
 
-`threads.query` 返回代理环境中的线程，每个线程一行及其聚合。结果用光标分页； SDK 会为您迭代每个页面。
+`threads.query` 在代理环境中为每个可见线程返回一行。 SDK 使用游标来遍历每个页面。
+
+当[root run conditions limit trace access](/langsmith/abac#threads-under-trace-conditions)时，每行仅包含`thread_id`。以下示例假设跟踪访问不受限制。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -112,13 +114,14 @@ conv-def456
 | `project_id` | `string` | — | **必填。** 项目 ID。 |
 | `min_start_time` | `datetime` / ISO `string` | 1 天前 |仅包含在此时间之后启动的跟踪的线程。扩大此窗口以显示较旧的线程。 |
 | `max_start_time` | `datetime` / ISO `string` |现在 |仅包含在此时间之前启动的跟踪的线程。 |
-| `filter` | `string` | — |使用[LangSmith trace query syntax](/langsmith/trace-query-syntax)针对每个线程的根运行评估过滤器表达式。 |
+| `filter` | `string` | — |无限制线程列表的过滤表达式，使用[LangSmith trace query syntax](/langsmith/trace-query-syntax)。 [root run conditions limit trace access](/langsmith/abac#threads-under-trace-conditions) 时不支持。 |
+| `trace_filter` | `string` | — |仅返回至少有一个根运行与此表达式匹配的跟踪的线程，例如`status:error`。支持条件线程列表。 |
 | `page_size` | `int` | — |每页的线程数。 |
 | `cursor` | `string` | — |当您手动分页时，光标指向下一页。 |
 
 ### 返回值
 
-`Thread` 对象的异步迭代器。最有用的字段：|领域 |类型 |描述 |
+`Thread` 对象的异步迭代器。通过不受限制的跟踪访问，字段包括：|领域 |类型 |描述 |
 | - | - | - |
 | `thread_id` | `string` |线程标识符。 |
 | `count` | `int` |该线程中的跟踪数。 |
@@ -135,7 +138,7 @@ conv-def456
 
 ## 读取单个线程的痕迹
 
-当您已经知道 `thread_id` 时，请使用 `threads.list_traces` / `threads.listTraces`。它按升序 `start_time` 顺序返回线程的跟踪（根运行）。
+当您已经知道 `thread_id` 时，请使用 `threads.list_traces` / `threads.listTraces`。它按升序 `start_time` 顺序返回线程的可见跟踪（根运行）。如果根运行条件限制访问，则响应将省略原始轮号。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -172,7 +175,7 @@ for await (const trace of client.threads.listTraces("conv-abc123", {
 })) {
   console.log(trace.trace_id, trace.name, trace.start_time);
 }
-```每个项目都是轻量级的`ThreadTrace`，而不是完整的运行。仅填充`selects`中列出的字段；没有 `selects`，您只能获得 `trace_id`。使用 [⟦T88⟧](/langsmith/smithdb-sdk-migration-traces) 获取跟踪的子运行（工具调用、子链）。
+```每个项目都是轻量级的`ThreadTrace`，而不是完整的运行。仅填充`selects`中列出的字段；没有 `selects`，您只能获得 `trace_id`。使用 [⟦T92⟧](/langsmith/smithdb-sdk-migration-traces) 获取跟踪的子运行（工具调用、子链）。
 
 ### 参数
 
@@ -180,7 +183,7 @@ for await (const trace of client.threads.listTraces("conv-abc123", {
 | - | - | - | - |
 | `thread_id` | `string` | — | **必需。** 要读取的线程（第一个位置参数）。 |
 | `project_id` | `string` | — | **必填。** 项目 ID。 |
-| `selects` | `string[]` | `["TRACE_ID"]` |要返回的字段。如果您需要将 `TRACE_ID` 与其他字段放在一起，也可以列出它。例如`NAME`、`START_TIME`、`END_TIME`、`LATENCY`、`INPUTS`、`OUTPUTS`、`INPUTS_PREVIEW`、`OUTPUTS_PREVIEW`、`ERROR`、 `TOTAL_TOKENS`、`TOTAL_COST`。 |
+| `selects` | `string[]` | `["TRACE_ID"]` |要返回的字段。如果您需要将 `TRACE_ID` 与其他字段一起列出，也可以将其列出。例如`NAME`、`START_TIME`、`END_TIME`、`LATENCY`、`INPUTS`、`OUTPUTS`、`INPUTS_PREVIEW`、`OUTPUTS_PREVIEW`、`ERROR`、 `TOTAL_TOKENS`，`TOTAL_COST`。 |
 | `filter` | `string` | — |根据每个跟踪的根运行评估过滤器表达式。 |
 | `page_size` | `int` | — |每页的迹线数。 |
 | `cursor` | `string` | — |当您手动分页时，光标指向下一页。 |
@@ -191,13 +194,13 @@ for await (const trace of client.threads.listTraces("conv-abc123", {
 
 ## 过滤线程统计信息
 
-使用 [Query thread stats](/langsmith/smith-api/threads/query-thread-stats) 聚合跟踪项目的统计信息。将 `trace_filter` 设置为 `status:error` 以匹配根运行有错误的跟踪。> [!注意]
+通过不受限制的跟踪访问，使用 [Query thread stats](/langsmith/smith-api/threads/query-thread-stats) 聚合跟踪项目的统计信息。将 `trace_filter` 设置为 `status:error` 以匹配根运行有错误的跟踪。> [!注意]
 >
-> **自托管 LangSmith。** 查询线程统计信息需要 LangSmith v0.17 或更高版本。如果部署查询 ClickHouse，请将 `filter` 设置为 `eq(status, "error")` 以获取相同的根运行条件。
+> **自托管 LangSmith。** 查询线程统计信息需要 LangSmith v0.17 或更高版本。如果部署查询 ClickHouse，请将 `filter` 设置为 `eq(status, "error")`，以获得相同的根运行条件。
 
 ## 示例
 
-下面的代码片段延续了上面的示例：在 Python 中，在同一个 `async def main()` 中运行它们，并且`client` 和 `project` 已经设置。
+下面的代码片段延续了上面的示例：在 Python 中，在同一个 `async def main()` 中运行它们，并且已经设置了 `client` 和 `project`。
 
 ### 按运行属性过滤线程
 
@@ -205,7 +208,7 @@ for await (const trace of client.threads.listTraces("conv-abc123", {
 >
 > **使用 ClickHouse 自托管 LangSmith。** 使用 [legacy function-style filter](/langsmith/trace-query-syntax#filter-query-language)。 V2 过滤器在这些部署上返回 HTTP `501`。
 
-使用 [LangSmith trace query syntax](/langsmith/trace-query-syntax) 传递过滤表达式以缩小结果范围。例如，仅显示包含至少一次失败运行的线程：
+对于不受限制的线程列表，请传递过滤表达式以缩小结果范围。以下示例仅显示至少运行一次失败的线程。如果根运行条件限制了您可以读取的跟踪，请将 `trace_filter` 设置为 `status:error`，而不是设置 `filter`。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 async for thread in client.threads.query(
@@ -249,7 +252,7 @@ for await (const thread of client.threads.query({
 
 ### 重建对话
 
-`threads.list_traces` 首先返回最旧的跟踪，因此您可以依次重播对话。选择 `INPUTS` 和 `OUTPUTS` 以获得完整的有效负载：
+`threads.list_traces` 首先返回最旧的轨迹，因此您可以重播您可以读取的回合。选择 `INPUTS` 和 `OUTPUTS` 检索您的权限允许的有效负载：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 async for trace in client.threads.list_traces(

@@ -8,7 +8,7 @@
 
 > [!注意]
 >
-> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T9⟧](/langsmith/create-an-agent#use-an-environment-project)。
+> [Create an agent](/langsmith/create-an-agent) 在发送跟踪之前一次。使用[agent addressing](/langsmith/log-traces-to-agent)选择其标识符和环境。如果集成需要 `project_name`，请使用所选环境的 [⟦T11⟧](/langsmith/create-an-agent#use-an-environment-project)。
 
 ## 安装
 
@@ -178,6 +178,68 @@ for await (const chunk of query) {
 * 克劳德模型交互
 * MCP服务器操作
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+## 跟踪个人对话快速入门设置使用一个共享配置跟踪流程中的每个代理。配置每个对话的跟踪，为每个对话提供自己的跟踪名称、元数据和 [thread](/langsmith/threads)。例如，为票证上的每个后续跟进打开一个新的 Claude 会话的支持应用程序可以将所有这些会话分组到票证 ID 下。
+
+> [!注意]
+>
+> 每次对话跟踪需要 Python 中的 `langsmith>=0.18.2` 或 TypeScript 中的 `langsmith@>=0.16.2`。
+
+```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from claude_agent_sdk import ClaudeSDKClient
+from langsmith.integrations.claude_agent_sdk import trace_claude_agent_sdk_client
+
+
+async def handle_ticket(ticket_id: str, topic: str, prompt: str) -> None:
+    client = trace_claude_agent_sdk_client(
+        ClaudeSDKClient(),
+        name=f"Support: {topic}",
+        metadata={"ticket_id": ticket_id},
+        thread_id=ticket_id,
+    )
+    async with client:
+        await client.query(prompt)
+        async for message in client.receive_response():
+            print(message)
+```
+
+```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import * as claudeSdk from '@anthropic-ai/claude-agent-sdk';
+
+import { wrapClaudeAgentSDK } from 'langsmith/experimental/anthropic';
+
+async function handleTicket(ticketId: string, topic: string, prompt: string) {
+  const { query } = wrapClaudeAgentSDK(claudeSdk, {
+    name: `Support: ${topic}`,
+    metadata: { ticket_id: ticketId, thread_id: ticketId },
+  });
+
+  for await (const message of query({ prompt })) {
+    console.log(message);
+  }
+}
+```
+
+当您设置线程 ID 时，LangSmith 将其存储在 `thread_id` 和 `session_id` 元数据键中，并将 Claude 会话 ID 记录为 `claude_session_id`。如果您未设置，跟踪将按 Claude 会话 ID 进行分组。线程 ID 更改跟踪的分组方式，而不是 Claude 看到的对话历史记录。
+
+###Python
+
+在 Python 中，在客户端连接之前将 `ClaudeSDKClient` 传递给 `trace_claude_agent_sdk_client()`。否则，它会引发 `ValueError`。该函数返回相同的客户端并接受以下选项：* **`name`**：此客户端跟踪的根运行名称。省略时，LangSmith 使用传递给 `configure_claude_agent_sdk()` 或 `claude.conversation` 的名称。
+* **`metadata`**：要添加到此客户端跟踪的元数据。它与传递给`configure_claude_agent_sdk()`的元数据合并，并且它的值在匹配键上获胜。
+* **`thread_id`**：对该客户端的跟踪进行分组的线程。
+
+您未传递给 `trace_claude_agent_sdk_client()` 的客户将不会被追踪，除非您也调用 `configure_claude_agent_sdk()`。您可以同时使用这两个函数：
+
+* 跟踪`configure_claude_agent_sdk()`之后创建的每个客户端。
+* 传递给`trace_claude_agent_sdk_client()`的客户端使用其名称、元数据和线程集。
+* 项目、标签、hook 输出捕获只能通过`configure_claude_agent_sdk()` 设置。这些设置适用于每个跟踪的客户端。
+* 要将跟踪上下文传播到进程内 MCP 工具处理程序中，请在创建工具之前调用 `configure_claude_agent_sdk()`。
+
+### 打字稿
+
+在 TypeScript 中，`wrapClaudeAgentSDK()` 将其配置应用于通过其返回的函数进行的每个查询。要配置一个对话，请包装该对话的原始 SDK 模块，并使用 `thread_id` 或 `session_id` 元数据键设置线程 ID。省略时，`name` 默认为 `claude.conversation`。
+
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/trace-claude-agent-sdk.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

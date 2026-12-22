@@ -904,7 +904,7 @@ vector_store.similarity_search(
 >     text_key="text",
 >     embedding=embeddings,
 > )
-> ```|矢量商店 |按 ID 删除 |过滤 |按矢量搜索|用分数搜索 |异步 |通过标准测试 |多租户 |添加文档中的 ID |下载 |
+> ```|矢量商店 |按 ID 删除 |过滤 |按矢量搜索 |用分数搜索 |异步 |通过标准测试 |多租户 |添加文档中的 ID |下载 |
 | :- | :- | :- | :- | :- | :- | :- | :- | :- | :- |
 | [⟦T117⟧](/oss/python/integrations/vectorstores/valkey) | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | [  ⟦T221⟧](https://pypi.org/project/langchain-aws/) |
 | [⟦T118⟧](/oss/python/integrations/vectorstores/mongodb_atlas) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ⟦T222⟧](https://pypi.org/project/langchain-mongodb/) |
@@ -922,7 +922,7 @@ vector_store.similarity_search(
 | [⟦T130⟧](/oss/python/integrations/vectorstores/azure_cosmos_db_no_sql) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T234⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
 | [⟦T131⟧](/oss/python/integrations/vectorstores/in_memory) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ |不适用 |
 
-## 所有向量存储|矢量商店 |按 ID 删除 |过滤 |按矢量搜索|用分数搜索 |异步 |通过标准测试 |多租户 |添加文档中的 ID |下载 |
+## 所有向量存储|矢量商店 |按 ID 删除 |过滤 |按矢量搜索 |用分数搜索 |异步 |通过标准测试 |多租户 |添加文档中的 ID |下载 |
 | :- | :- | :- | :- | :- | :- | :- | :- | :- | :- |
 | [⟦T132⟧](/oss/python/integrations/vectorstores/google_vertex_ai_feature_store) | | | | | | | | | [  ⟦T235⟧](https://pypi.org/project/langchain-google-vertexai/) |
 | [⟦T133⟧](/oss/python/integrations/vectorstores/google_bigquery_vector_search) | | | | | | | | | [  ⟦T236⟧](https://pypi.org/project/langchain-google-vertexai/) |
@@ -1005,9 +1005,9 @@ vector_store.similarity_search(
 | [⟦T213⟧](https://github.com/chdb-io/langchain-chdb) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T316⟧](https://pypi.org/project/langchain-chdb/) |
 | [⟦T214⟧](https://github.com/rostamlabs/rostam/tree/main/clients/langchain-rostam) | | | | | | | | | [  ⟦T317⟧](https://pypi.org/project/langchain-rostam/) |
 | [⟦T215⟧](https://github.com/Polign/polign/tree/main/python/langchain-polign) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ⟦T318⟧](https://pypi.org/project/langchain-polign/) |
-| [⟦T216⟧](https://github.com/yantrikos/langchain-yantrikdb) | ✅ | | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T319⟧](https://pypi.org/project/langchain-yantrikdb/) |
-| [⟦T217⟧](https://help.aliyun.com/en/lindorm/user-guide/enable-vector-engine) | | | | | | | | | [  ⟦T320⟧](https://pypi.org/project/langchain-lindorm-integration/) |
-| [⟦T218⟧](https://mchl-labs.github.io/chronovec/integrations/langchain) | | | | | | | | | [  ⟦T321⟧](https://pypi.org/project/chronovec/) |
+| [⟦T216⟧](https://help.aliyun.com/en/lindorm/user-guide/enable-vector-engine) | | | | | | | | | [  ⟦T319⟧](https://pypi.org/project/langchain-lindorm-integration/) |
+| [⟦T217⟧](https://mchl-labs.github.io/chronovec/integrations/langchain) | | | | | | | | | [  ⟦T320⟧](https://pypi.org/project/chronovec/) |
+| [⟦T218⟧](https://github.com/yantrikos/langchain-yantrikdb#readme) | ✅ | | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [  ⟦T321⟧](https://pypi.org/project/langchain-yantrikdb/) |
 | [⟦T219⟧](https://github.com/facebookresearch/faiss) | | | | | | | | |不适用 |
 | [⟦T220⟧](/oss/python/integrations/vectorstores/in_memory) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ |不适用 |
 

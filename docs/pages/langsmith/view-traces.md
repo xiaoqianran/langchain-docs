@@ -20,7 +20,7 @@ Three views are available at the top of the side panel:
 
 > [!NOTE]
 >
-> The Trajectory tab is disabled for threads that do not have any renderable messages. The side panel defaults to the Details view.
+> The Trajectory tab is disabled for threads that do not have any renderable messages. The side panel defaults to the Details view. On LangSmith Cloud, [access policies that limit trace reads](/langsmith/abac#threads-under-trace-conditions) also restrict which thread views you can use.
 
 Use the Trajectory view to orient yourself in the conversation and identify where to focus, then switch to the Details view to inspect a specific run:
 

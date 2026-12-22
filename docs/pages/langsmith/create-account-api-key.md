@@ -30,7 +30,7 @@ For service keys, choose **Full Organization** or **Specific Workspaces**. For *
 
 **3. Set expiration**
 
-Set the key's expiration. The key becomes unusable after the number of days chosen, or never, if that is selected.
+Set the key's expiration within any applicable [expiry limit](#set-organization-wide-key-expiry-limits). Select **Custom** to set the expiry for this key only.
 
 **4. Create the key**
 
@@ -39,6 +39,12 @@ Click **Create API Key.** LangSmith will display the API key only once, so make 
 > [!TIP]
 >
 > [Enterprise](/langsmith/pricing-plans) Organization Admins can edit the [role](/langsmith/administration-overview#workspace-roles) on an existing service key without rotating the key. On the [**Settings** page](https://smith.langchain.com/settings) **API Keys** section, switch to the **Service** tab and click any service key row to open the edit dialog. Update the workspace role or organization role and click **Save**. Workspace-scoped keys support **Organization Viewer** or **Organization Restricted**. Existing workspace-scoped keys keep their current organization role until you change it. The key string itself is unchanged.
+
+## Set organization-wide key expiry limits
+
+On LangSmith Cloud, organization-wide expiry limits cap the lifetime of new keys. To change a limit, your Enterprise organization must have key expiry editing enabled, and you need the `organization:security-policy:manage` permission.
+
+Go to **Settings** > **Organization** > **Security Policies** > **API Key Expiry**. Enter the maximum number of days for personal access tokens, service keys, or tracing keys, then save the change. The tracing key setting appears only on supported deployments. If both organization and deployment limits apply, the lower limit wins. Removing an organization limit leaves any deployment limit in effect.
 
 ## Manage PATs and service keys
 
@@ -103,7 +109,7 @@ The request accepts:
 
 * **`workspaces`**: A required list of one or more workspace IDs. The key has no organization-wide scope.
 * **`description`**: An optional label for the key.
-* **`expires_at`**: An optional expiration timestamp, subject to service-key expiry limits.
+* **`expires_at`**: An expiration timestamp. Required when an organization or deployment expiry limit applies. If you omit it while a limit applies, LangSmith returns `400 Bad Request`.
 
 The response returns `201 Created`, a `Location` header, and the secret in `key`. Copy the secret when you create it; list responses do not return it. Tracing keys have the `lsv2_tr_` prefix.
 

@@ -10,7 +10,7 @@
 
 除了文本生成之外，许多模型还支持：
 
-* [Tool calling](#tool-calling) - 调用外部工具（例如数据库查询或 API 调用）并在其响应中使用结果。
+* [Tool calling](#tool-calling) - 调用外部工具（如数据库查询或 API 调用）并在其响应中使用结果。
 * [Structured output](#structured-output) - 模型的响应被限制为遵循定义的格式。
 * [Multimodality](#multimodal) - 处理并返回文本以外的数据，例如图像、音频和视频。
 * [Reasoning](#reasoning) - 模型执行多步骤推理以得出结论。
@@ -117,19 +117,19 @@ LangChain 的标准模型接口使您可以访问许多不同的提供商集成�
 > 👉 阅读[Azure chat model integration docs](/oss/javascript/integrations/chat/azure/)
 >
 > ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> npm install @langchain/azure
+> npm install @langchain/openai
 > ```
 >
 > ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> pnpm install @langchain/azure
+> pnpm install @langchain/openai
 > ```
 >
 > ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> yarn add @langchain/azure
+> yarn add @langchain/openai
 > ```
 >
 > ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> bun add @langchain/azure
+> bun add @langchain/openai
 > ```
 >
 > ```typescript initChatModel theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -515,7 +515,7 @@ for (const response of responses) {
 
 > [!注意]
 >
-> 您可能听到过“函数调用”这个术语。我们可以将其与“工具调用”互换使用。
+> You may hear the term "function calling". We use this interchangeably with "tool calling".
 
 以下是用户和模型之间的基本工具调用流程：
 
@@ -546,7 +546,7 @@ sequenceDiagram
 
 > [!提示]
 >
-> 有关创建工具的详细信息和其他选项，请参阅[tools guide](/oss/javascript/langchain/tools)。
+> 有关创建工具的详细信息和其他选项，请参阅 [tools guide](/oss/javascript/langchain/tools)。
 
 ```typescript Binding user tools theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -578,11 +578,11 @@ for (const tool_call of toolCalls) {
 
 绑定用户定义的工具时，模型的响应包括执行工具的**请求**。当与[agent](/oss/javascript/langchain/agents)分开使用模型时，您可以执行请求的工具并将结果返回给模型以用于后续推理。使用[agent](/oss/javascript/langchain/agents)时，代理循环将为您处理工具执行循环。
 
-下面，我们展示了一些使用工具调用的常见方法。> [accordion] 工具执行循环
+下面，我们展示了一些使用工具调用的常见方法。> [accordion] Tool execution loop
 >
 > 当模型返回工具调用时，您需要执行工具并将结果传递回模型。这会创建一个对话循环，模型可以在其中使用工具结果生成最终响应。 LangChain 包括为您处理此编排的 [agent](/oss/javascript/langchain/agents) 抽象。
 >
-> 以下是如何执行此操作的简单示例：
+> Here's a simple example of how to do this:
 >
 > ```typescript Tool execution loop theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > // Bind (potentially multiple) tools to the model
@@ -722,7 +722,7 @@ for (const tool_call of toolCalls) {
 >
 > 要了解结构化输出，请参阅[Structured output](/oss/javascript/langchain/structured-output)。
 
-> [标签] 佐德
+> [tab] Zod
 >
 > [zod schema](https://zod.dev/) 是定义输出模式的首选方法。请注意，当提供 zod 架构时，模型输出也将使用 zod 的解析方法针对该架构进行验证。
 >
@@ -748,7 +748,7 @@ for (const tool_call of toolCalls) {
 > // }
 > ```
 
-> [选项卡] JSON 架构
+> [tab] JSON Schema
 >
 > 为了最大程度地控制或互操作性，您可以提供原始 JSON 架构。
 >
@@ -787,7 +787,7 @@ for (const tool_call of toolCalls) {
 > console.log(response)  // {'title': 'Inception', 'year': 2010, ...}
 > ```
 
-> [选项卡] 标准架构
+> [tab] Standard Schema
 >
 > 还支持实现 [Standard Schema](https://standardschema.dev/) 规范的库中的任何模式。标准 Schema 对象在运行时通过 schema 的 `~standard.validate()` 方法进行验证。
 >

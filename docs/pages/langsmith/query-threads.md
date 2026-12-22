@@ -62,7 +62,9 @@ const myAgent = traceable(
 
 ## List threads in an agent environment
 
-`threads.query` returns the threads in an agent environment, one row per thread with its aggregates. Results are paginated with a cursor; the SDK iterates through every page for you.
+`threads.query` returns one row per visible thread in an agent environment. The SDK uses a cursor to iterate through every page.
+
+When [root run conditions limit trace access](/langsmith/abac#threads-under-trace-conditions), each row contains only `thread_id`. The following examples assume unrestricted trace access.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -114,13 +116,14 @@ conv-def456
 | `project_id` | `string` | — | **Required.** Project ID. |
 | `min_start_time` | `datetime` / ISO `string` | 1 day ago | Only include threads with traces started after this time. Widen this window to surface older threads. |
 | `max_start_time` | `datetime` / ISO `string` | now | Only include threads with traces started before this time. |
-| `filter` | `string` | — | Filter expression evaluated against each thread's root runs, using [LangSmith trace query syntax](/langsmith/trace-query-syntax). |
+| `filter` | `string` | — | Filter expression for unrestricted thread lists, using [LangSmith trace query syntax](/langsmith/trace-query-syntax). Not supported when [root run conditions limit trace access](/langsmith/abac#threads-under-trace-conditions). |
+| `trace_filter` | `string` | — | Return only threads with at least one trace whose root run matches this expression, such as `status:error`. Supported for conditioned thread lists. |
 | `page_size` | `int` | — | Number of threads per page. |
 | `cursor` | `string` | — | Cursor for the next page, when you paginate by hand. |
 
 ### Return value
 
-An async iterator of `Thread` objects. The most useful fields:
+An async iterator of `Thread` objects. With unrestricted trace access, fields include:
 
 | Field | Type | Description |
 | - | - | - |
@@ -139,7 +142,7 @@ A `Thread` does not embed its runs. To get them, call `threads.list_traces` with
 
 ## Read the traces of a single thread
 
-When you already know the `thread_id`, use `threads.list_traces` / `threads.listTraces`. It returns the thread's traces (root runs) in ascending `start_time` order.
+When you already know the `thread_id`, use `threads.list_traces` / `threads.listTraces`. It returns the thread's visible traces (root runs) in ascending `start_time` order. If root run conditions restrict access, the response omits the original turn numbers.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import asyncio
@@ -197,7 +200,7 @@ An async iterator of `ThreadTrace` objects, sorted by `start_time` ascending.
 
 ## Filter thread stats
 
-Use [Query thread stats](/langsmith/smith-api/threads/query-thread-stats) to aggregate stats for a tracing project. Set `trace_filter` to `status:error` to match traces whose root run has an error.
+With unrestricted trace access, use [Query thread stats](/langsmith/smith-api/threads/query-thread-stats) to aggregate stats for a tracing project. Set `trace_filter` to `status:error` to match traces whose root run has an error.
 
 > [!NOTE]
 >
@@ -213,7 +216,7 @@ The snippets below continue the samples above: in Python, run them inside the sa
 >
 > **Self-hosted LangSmith using ClickHouse.** Use a [legacy function-style filter](/langsmith/trace-query-syntax#filter-query-language). V2 filters return HTTP `501` on these deployments.
 
-Pass a filter expression to narrow results using [LangSmith trace query syntax](/langsmith/trace-query-syntax). For example, to surface only threads containing at least one failed run:
+For unrestricted thread lists, pass a filter expression to narrow results. The following examples show only threads with at least one failed run. If root run conditions limit which traces you can read, set `trace_filter` to `status:error` instead of setting `filter`.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 async for thread in client.threads.query(
@@ -257,7 +260,7 @@ for await (const thread of client.threads.query({
 
 ### Reconstruct a conversation
 
-`threads.list_traces` returns traces oldest first, so you can replay a conversation turn by turn. Select `INPUTS` and `OUTPUTS` to get the full payloads:
+`threads.list_traces` returns traces oldest first, so you can replay the turns you can read. Select `INPUTS` and `OUTPUTS` to retrieve the payloads your permissions allow:
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 async for trace in client.threads.list_traces(

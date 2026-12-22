@@ -16,9 +16,15 @@ LangSmith
 
 ![](https://mintcdn.com/langchain-5e9cc07a/dBf5oyJ5eOSl_Cyn/images/providers/light/createos.svg?fit=max\&auto=format\&n=dBf5oyJ5eOSl_Cyn\&q=85\&s=5c75104b38a8b00c109a54331d09a0ab)
 
-CreateOS沙箱
+CreateOS沙盒
 
 [Open](https://createos.sh/docs/Sandbox/Overview)
+
+![](https://mintcdn.com/langchain-5e9cc07a/PCGxWoo9RtBHvm2B/images/providers/light/fly-io.svg?fit=max\&auto=format\&n=PCGxWoo9RtBHvm2B\&q=85\&s=eba8a2508bfccd3931c478166d74d03b)
+
+Fly.io精灵
+
+[Open](https://github.com/superfly/sprites-langchain/tree/main/js#readme)
 
 ![](https://mintcdn.com/langchain-5e9cc07a/Tz8fh3A43FeUPf69/images/providers/light/deno.svg?fit=max\&auto=format\&n=Tz8fh3A43FeUPf69\&q=85\&s=8d213b0000104542fcaa7ab160595224)
 

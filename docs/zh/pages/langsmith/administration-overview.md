@@ -6,7 +6,7 @@
 
 了解 LangSmith 如何组织组织、工作区和资源，以及用户、API 密钥和角色如何工作。
 
-本概述涵盖与在 LangSmith 中管理用户、组织、工作区和代理相关的主题。
+本概述涵盖与管理 LangSmith 中的用户、组织、工作区和代理相关的主题。
 
 ## 资源层次结构
 
@@ -47,9 +47,9 @@ flowchart TD
 
 通常，每个公司有一个组织。一个组织可以有多个工作区。详细配置请参见[Set up an organization](/langsmith/set-up-hierarchy#set-up-an-organization)。当您第一次登录时，系统会自动为您创建一个个人组织。如果您想与其他人协作，您可以创建一个单独的组织并邀请您的团队成员加入。您的个人组织和共享组织之间存在一些重要区别：
 
-|特色 |个人|共享|
+|特色|个人|共享|
 | - | - | - |
-|最大工作空间 | 1 |可变，取决于计划（参见[pricing page](https://www.langchain.com/pricing)）|
+|最大工作空间| 1 |可变，取决于计划（参见[pricing page](https://www.langchain.com/pricing)）|
 |合作|无法邀请用户 |可以邀请用户 |
 |计费：付费计划|仅限开发者计划 |所有其他可用计划 |
 
@@ -59,7 +59,7 @@ flowchart TD
 >
 > 工作空间以前称为租户。在过渡期间的一段时间内，某些代码和 API 可能仍引用旧名称。
 
-工作区是组织内用户、代理和 [resources](#resources) 的逻辑分组。工作空间通常用于隔离业务单元，因此每个单元的代理和资源与其他单元保持分离。工作区分隔资源和访问控制的信任边界。用户在工作区级别被授予权限，这决定了他们对该工作区中资源的访问权限，包括数据集、注释队列和提示。要配置其中一个，请参阅[Set up a workspace](/langsmith/set-up-hierarchy#set-up-a-workspace)。权限详情请参见[Workspace roles](#workspace-roles)。
+工作空间是组织内用户、代理和 [resources](#resources) 的逻辑分组。工作空间通常用于隔离业务单元，因此每个单元的代理和资源与其他单元保持分离。工作区分隔资源和访问控制的信任边界。用户在工作区级别被授予权限，这决定了他们对该工作区中资源的访问权限，包括数据集、注释队列和提示。要配置其中一个，请参阅[Set up a workspace](/langsmith/set-up-hierarchy#set-up-a-workspace)。权限详情请参见[Workspace roles](#workspace-roles)。
 
 > [!提示]
 >
@@ -83,11 +83,11 @@ LangSmith 通过代理的环境将跟踪链接到代理，并使用保留的 `Ag
 
 有关哪些功能在哪些范围内可用的详细信息，请参阅下表：|资源/设置 |范围 |
 | - | - |
-|代理环境 |工作空间或代理 |
-|注释队列 |工作空间或代理 |
+|代理环境 |工作空间或代理|
+|注释队列 |工作空间或代理|
 |部署|工作空间或代理|
-|数据集和实验 |工作空间或代理 |
-|提示|工作空间或代理 |
+|数据集和实验 |工作空间或代理|
+|提示|工作空间或代理|
 | [Resource Tags](#resource-tags) |工作空间 |
 | API 密钥 |工作空间 |
 |设置包括秘密、反馈配置、模型、规则和共享 URL |工作空间 |
@@ -130,7 +130,7 @@ LangSmith资源标签与[AWS](https://docs.aws.amazon.com/tag-editor/latest/user
 
 ### API 密钥
 
-LangSmith API 密钥验证对 LangSmith 的请求。它们与应用程序用来调用模型的模型提供程序密钥（例如 OpenAI 或 Anthropic 键）分开。
+LangSmith API 密钥验证对 LangSmith 的请求。它们与应用程序用来调用模型的模型提供程序密钥（例如 OpenAI 或 Anthropic 键）是分开的。
 
 > [!警告]
 >
@@ -174,7 +174,7 @@ PAT 前缀为 `lsv2_pt_`
 
 #### 服务键
 
-服务密钥与 PAT 类似，但用于代表服务帐户对LangSmith API 的请求进行身份验证。组织管理员可以创建任何服务密钥。组织操作员和组织用户可以在其角色授予 `workspaces:manage-keys` 的工作区中创建工作区范围的服务密钥，例如工作区管理员。有关完整细目，请参阅[API keys operations](/langsmith/organization-workspace-operations#api-keys)。我们建议对需要与LangSmith API 交互的应用程序或服务使用服务密钥，例如LangGraph 代理或其他集成。
+服务密钥与 PAT 类似，但用于代表服务帐户验证对 LangSmith API 的请求。组织管理员可以创建任何服务密钥。组织操作员和组织用户可以在其角色授予 `workspaces:manage-keys` 的工作区中创建工作区范围的服务密钥，例如工作区管理员。有关完整细目，请参阅[API keys operations](/langsmith/organization-workspace-operations#api-keys)。我们建议对需要与LangSmith API 交互的应用程序或服务使用服务密钥，例如LangGraph 代理或其他集成。
 
 服务密钥的范围可以是单个工作区、多个工作区或整个组织。它们可用于验证对 LangSmith API 有权访问的任何工作区的请求。
 
@@ -185,7 +185,7 @@ PAT 前缀为 `lsv2_pt_`
 > 使用 `X-Tenant-Id` 标题指定目标工作空间。
 >
 > * **使用 PAT 时**：如果省略此标头，请求将针对与密钥关联的默认工作区运行。
-> * **使用组织范围的服务密钥时**：访问工作区范围的资源时，必须包含 `X-Tenant-Id` 标头。如果没有它，请求将失败并出现 `403 Forbidden` 错误。
+> * **使用组织范围的服务密钥时**：访问工作区范围的资源时必须包含 `X-Tenant-Id` 标头。如果没有它，请求将失败并出现 `403 Forbidden` 错误。
 
 > [!注意]
 >
@@ -195,13 +195,13 @@ PAT 前缀为 `lsv2_pt_`
 
 跟踪密钥是组织拥有的凭据，具有在选定工作区中提交跟踪的固定权限。他们不授予对存储的跟踪、实验、保存的视图或管理的访问权限。
 
-跟踪键使用 `lsv2_tr_` 前缀。它们的范围在创建时固定，并且在创建者离开组织时仍然有效。它们遵循服务密钥过期限制。创建权限、范围限制、删除规则请参考[Tracing keys](/langsmith/create-account-api-key#tracing-keys)。
+跟踪键使用 `lsv2_tr_` 前缀。它们的范围在创建时固定，并且在创建者离开组织时仍然有效。他们受[tracing key expiry limits](/langsmith/create-account-api-key#set-organization-wide-key-expiry-limits)的约束。创建权限、范围限制、删除规则请参考[Tracing keys](/langsmith/create-account-api-key#tracing-keys)。
 
 ### 角色
 
-每个用户都有一个组织角色，该角色适用于整个组织。在企业计划中，每个用户在其所属的每个工作区中还拥有一个工作区角色。在 **设置** > **组织** > **角色 (RBAC)** 中管理两者。有关更多信息，请参阅[Role-based access control](/langsmith/rbac)。#### 组织角色
+每个用户都有一个组织角色，该角色适用于整个组织。在企业计划中，每个用户在其所属的每个工作区中还拥有一个工作区角色。在 **设置** > **组织** > **角色 (RBAC)** 中管理两者。欲了解更多信息，请参阅[Role-based access control](/langsmith/rbac)。#### 组织角色
 
-您的组织角色决定了您的 [organization-level permissions](/langsmith/organization-workspace-operations) 和工作区成员资格。组织角色与[workspace roles](#workspace-roles)（企业功能）不同，并且适用于组织中的所有工作区。
+您的组织角色决定了您的 [organization-level permissions](/langsmith/organization-workspace-operations) 和您的工作区成员身份。组织角色与[workspace roles](#workspace-roles)（企业功能）不同，并且适用于组织中的所有工作区。
 
 在企业计划中，[custom organization roles](/langsmith/rbac#custom-roles) 授予选定的组织权限，而不授予工作区成员身份或资源访问权限。单独分配工作区角色。
 
@@ -217,13 +217,13 @@ PAT 前缀为 `lsv2_pt_`
 
 > [!注意]
 >
-> 组织用户和组织查看者角色仅在[Plus and Enterprise plans](https://langchain.com/pricing) 上的组织中可用。在开发人员组织（单个工作区）中，默认情况下为所有用户分配组织管理员角色。
+> 组织用户和组织查看者角色仅在 [Plus and Enterprise plans](https://langchain.com/pricing) 上的组织中可用。在开发人员组织（单个工作区）中，默认情况下为所有用户分配组织管理员角色。
 >
 > 有关如何禁用整个组织的 PAT 创建的说明，请参阅 [Security settings](/langsmith/manage-organization-by-api#security-settings)。
 
 有关设置组织和工作区的更多信息，请参阅[organization setup guide](/langsmith/set-up-hierarchy#organization-roles)。
 
-按角色划分的组织级权限：| |组织限制 |组织查看器 |组织用户|组织运营商|组织管理|
+按角色划分的组织级权限：| |组织限制|组织查看器 |组织用户|组织运营商|组织管理|
 | - | - | - | - | - | - |
 |查看组织配置 | ✅ | ✅ | ✅ | ✅ | ✅ |
 |查看组织角色 | ✅ | ✅ | ✅ | ✅ | ✅ |

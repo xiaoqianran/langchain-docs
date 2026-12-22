@@ -139,19 +139,19 @@ process.env.LANGSMITH_API_KEY = "...";
 > 👉 阅读[Azure chat model integration docs](/oss/javascript/integrations/chat/azure/)
 >
 > ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> npm install @langchain/azure
+> npm install @langchain/openai
 > ```
 >
 > ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> pnpm install @langchain/azure
+> pnpm install @langchain/openai
 > ```
 >
 > ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> yarn add @langchain/azure
+> yarn add @langchain/openai
 > ```
 >
 > ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> bun add @langchain/azure
+> bun add @langchain/openai
 > ```
 >
 > ```typescript initChatModel theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1124,7 +1124,7 @@ const scheduleEvent = tool(
 >
 > 有关演示具有人机循环审核和高级信息流控制的完整主管模式的完整工作示例，请查看 LangChain.js 示例中的 [⟦T73⟧](https://github.com/langchain-ai/langchainjs/blob/main/examples/src/createAgent/supervisor.ts)。
 
-## 8. 要点主管模式创建了抽象层，其中每一层都有明确的职责。设计主管系统时，从清晰的域边界开始，并为每个子代理提供重点工具和提示。为主管编写清晰的工具描述，在集成之前独立测试每一层，并根据您的具体需求控制信息流。
+## 8. 要点主管模式创建了抽象层，其中每一层都有明确的职责。设计主管系统时，从明确的域边界开始，并为每个子代理提供重点工具和提示。为主管编写清晰的工具描述，在集成之前独立测试每一层，并根据您的具体需求控制信息流。
 
 > [!提示]
 >

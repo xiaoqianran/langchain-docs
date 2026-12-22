@@ -262,19 +262,19 @@ Pass a `model` string in `provider:model` format, or an initialized model instan
 > 👉 Read the [Azure chat model integration docs](/oss/javascript/integrations/chat/azure/)
 >
 > ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> npm install @langchain/azure deepagents
+> npm install @langchain/openai deepagents
 > ```
 >
 > ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> pnpm install @langchain/azure deepagents
+> pnpm install @langchain/openai deepagents
 > ```
 >
 > ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> yarn add @langchain/azure deepagents
+> yarn add @langchain/openai deepagents
 > ```
 >
 > ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> bun add @langchain/azure deepagents
+> bun add @langchain/openai deepagents
 > ```
 >
 > ```typescript default parameters theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -314,7 +314,6 @@ Pass a `model` string in `provider:model` format, or an initialized model instan
 >     azureOpenAIApiKey: "your-api-key",
 >     azureOpenAIApiEndpoint: "your-endpoint",
 >     azureOpenAIApiVersion: "your-api-version",
->     temperature: 0,
 >   }),
 > });
 > ```

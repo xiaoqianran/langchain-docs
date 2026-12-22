@@ -45,13 +45,13 @@
 | `system/prebuilt-voice-evaluator:latest` |托管[voice metrics evaluation](/langsmith/evaluators#voice-evaluation) |默认文件系统加上 `/opt/venv`、`ffmpeg`、`ffprobe` 中的 NumPy 以及 `/opt/langsmith_eval` 中的语音评估模块。 |
 | `system/taskset-runner:latest` |任务集执行| Python 3.12 环境中的默认文件系统加上 Harbor 和 `smith-harbor`，位于 `/opt/smith-harbor/.venv`，其中 `langgraph-cli` 已缓存以供离线使用。 |
 
-可用目录取决于您的 LangSmith 版本。在自托管部署中，它来自 LangSmith 版本中的 `sandbox-host` 映像；参见[self-hosted changelog](/langsmith/self-hosted-changelog)。
+可用目录取决于您的LangSmith版本。在自托管部署中，它来自 LangSmith 版本中的 `sandbox-host` 映像；参见[self-hosted changelog](/langsmith/self-hosted-changelog)。
 
 LangSmith可以更新`latest`后面的内容；现有沙箱保留其原始快照 ID。当您需要重用特定版本时，请使用快照 ID 而不是可变标记。
 
 ### 检查自托管部署中的默认快照文件系统在自托管部署中，LangSmith从嵌入沙箱运行时容器映像中的文件系统创建默认快照，`sandbox-host`：
 
-1. 在`sandbox-host`镜像构建过程中，LangSmith以`ubuntu:26.04`开头，并安装默认工具。
+1. 在`sandbox-host`镜像构建过程中，LangSmith从`ubuntu:26.04`开始，并安装默认工具。
 2. LangSmith 将该文件系统打包为`/opt/sandbox-host/bin/builder-base.ext4.gz` 处的压缩 16 GiB ext4 文件。
 3. 当`sandbox-host`启动时，LangSmith将嵌入式文件系统注册为系统快照。
 
@@ -61,7 +61,7 @@ LangSmith可以更新`latest`后面的内容；现有沙箱保留其原始快照
 
 单独扫描 `sandbox-host` 容器映像不会检查此压缩工件内的文件。要验证默认快照，请单独提取并扫描嵌入式文件系统。> [!注意]
 >
-> 此过程验证默认快照文件系统。 LangSmith在沙箱启动时单独提供其他所需的运行时组件；它们不是快照的一部分。
+> 此过程验证默认快照文件系统。 LangSmith 在沙箱启动时单独提供其他所需的运行时组件；它们不是快照的一部分。
 
 要独立检查默认快照，请使用 Helm 版本配置的确切 `sandbox-host` 容器映像。如果您镜像镜像，请使用您的私人注册表中的`images.sandboxHostImage`中的参考。
 
@@ -143,7 +143,7 @@ console.log(snapshot.id);
 
 ### 为 CPU 架构构建
 
-每个快照都是针对一种 CPU 架构（`amd64` (x86-64) 或 `arm64`）构建的，并且从中创建的沙箱在该架构上运行。设置`architecture`来选择它。省略时，LangSmith 为部署的默认架构构建快照，即 LangSmith 云上的 `amd64`。在LangSmith云上，`arm64`快照只能在AWS美国区域构建（将`LANGSMITH_ENDPOINT`设置为`https://aws.api.smith.langchain.com`），BYOC数据平面仅构建`amd64`快照。在自托管部署中，可用的架构取决于您运行的沙箱主机。
+每个快照都是针对一种 CPU 架构（`amd64` (x86-64) 或 `arm64`）构建的，并且从中创建的沙箱在该架构上运行。设置`architecture`来选择它。省略时，LangSmith 为部署的默认架构构建快照，即LangSmith 云上的 `amd64`。在LangSmith云上，`arm64`快照只能在AWS美国区域构建（将`LANGSMITH_ENDPOINT`设置为`https://aws.api.smith.langchain.com`），BYOC数据平面仅构建`amd64`快照。在自托管部署中，可用的架构取决于您运行的沙箱主机。
 
 容器镜像必须包含该架构的构建，就像 `python:3.12-slim` 等多平台镜像一样。 LangSmith 拒绝没有图像的图像。
 
@@ -179,7 +179,7 @@ LangSmith 在沙箱启动时单独提供其所需的运行时工具。它们不�
 
 要从私有注册表中提取数据，请使用其凭据创建一次注册表，然后在构建快照时通过 ID 引用它。注册表会持续存在，因此可以跨快照重复使用注册表。
 
-#### 查找存储库和标签在 LangSmith UI 中，**Container Image URI** 字段建议来自 Docker Hub 或所选私有注册表的存储库和标签。搜索行为取决于注册表提供商和身份验证方法：
+#### 查找存储库和标签在 LangSmith UI 中，**容器映像 URI** 字段建议来自 Docker Hub 或所选私有注册表的存储库和标签。搜索行为取决于注册表提供商和身份验证方法：
 
 |来源 |存储库发现 |标签发现 |
 | - | - | - |
@@ -240,7 +240,7 @@ const snapshot = await sandboxes.createSnapshot(
 
 > [!注意]
 >
-> 仅当您的 LangSmith 部署支持时，**AWS IAM 角色**身份验证方法才会出现。如果该选项不可用，请使用用户名和密码身份验证。
+> 仅当您的 LangSmith 部署支持时，才会显示 **AWS IAM 角色** 身份验证方法。如果该选项不可用，请使用用户名和密码身份验证。
 
 > [!注意]
 >
@@ -355,7 +355,7 @@ console.log(snapshot.id);
 
 > [!注意]
 >
-> `dockerfile` 相对于 `context` 进行解析，除非您传递绝对路径，并且它必须位于上下文目录内。 `.git` 目录会自动从上传的上下文中排除。要构建特定的[CPU architecture](#build-for-a-cpu-architecture)，请传递`architecture`。构建器沙箱在该架构上运行并为其构建映像，因此 `Dockerfile` 中的每个基础映像都必须有一个针对它的构建。
+> `dockerfile` 相对于 `context` 解析，除非您传递绝对路径，并且它必须位于上下文目录内。 `.git` 目录会自动从上传的上下文中排除。要针对特定​​的 [CPU architecture](#build-for-a-cpu-architecture) 进行构建，请传递 `architecture`。构建器沙箱在该架构上运行并为其构建映像，因此 `Dockerfile` 中的每个基础映像都必须有一个针对它的构建。
 
 ### 构建参数和目标阶段
 
@@ -510,7 +510,7 @@ const snapshot = await sb.captureSnapshot("ml-ready-v2", { timeout: 600 });
 
 > [!注意]
 >
-> 内存快照仅可通过 REST API 获取。 `langsmith.sandbox` Python 和 TypeScript 客户端尚未公开这些字段。
+> Python 和 TypeScript 沙箱助手无法捕获内存。将 REST API 与 `include_memory` 或 [CLI](/langsmith/sandbox-cli) 与 `snapshot capture --include-memory` 结合使用。帮助器在创建时支持 `restore_memory` 和 `preserve_memory_on_stop`（如 TypeScript 中的 `restoreMemory` 和 `preserveMemoryOnStop`）。
 
 通过在捕获上设置 `include_memory` 来捕获内存：
 
@@ -524,12 +524,12 @@ curl -X POST \
 
 当内存被捕获时，响应报告`memory_snapshot_size_bytes`。 `include_memory` 需要一个正在运行或停止的沙箱，并且它不能与 `checkpoint` 或 `docker_image` 结合使用。
 
-一些沙箱在无法携带内存映像的覆盖文件系统运行时上运行。捕获一个返回`include_memory is not supported for overlay-rootfs sandboxes`。 LangSmith 分配该运行时，因此它不是您为每个沙箱选择的东西。
+一些沙箱在无法携带内存映像的覆盖文件系统运行时上运行。捕获一个会返回`include_memory is not supported for overlay-rootfs sandboxes`。 LangSmith 分配该运行时，因此它不是您为每个沙箱选择的东西。
 
 create 上的两个字段控制另一半：|领域 |它有什么作用 |
 | - | - |
 | `restore_memory` |当快照有它时忽略它以从内存中恢复，而在没有它时冷启动。 `true` 需要内存，如果快照没有内存，则请求失败。 `false` 始终冷启动。 |
-| `preserve_memory_on_stop` | `true` 在自愿停止（空闲超时或显式停止）时暂停 RAM，以便沙箱在下次唤醒时从中断处恢复，而不是冷启动。默认为`false`，仅保留文件系统。无论哪种方式，由基础设施维护触发的重新启动都会保留内存。 |
+| `preserve_memory_on_stop` | `true` 在自愿停止（空闲超时或显式停止）时暂停 RAM，以便沙箱在下次唤醒时可以恢复（如果保存的内存仍然可恢复）。默认为`false`，仅保留文件系统。无论哪种方式，由基础设施维护触发的重新启动都会保留内存。 |
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -X POST "$LANGSMITH_ENDPOINT/api/v2/sandboxes/boxes" \
@@ -543,7 +543,11 @@ curl -X POST "$LANGSMITH_ENDPOINT/api/v2/sandboxes/boxes" \
   }'
 ```
 
-仅当使用 `preserve_memory_on_stop` 创建沙箱时，才能从 **已停止的** 沙箱捕获内存。如果没有它，停止会丢弃 RAM，并且没有任何内容可捕获。
+要从 **停止** 沙箱捕获内存，请使用 `preserve_memory_on_stop` 创建它，并在其保存的内存仍然可恢复时捕获它。
+
+### 记忆保留计划
+
+在 LangSmith Cloud 上，LangSmith 跟踪从捕获时间开始捕获的快照内存的年龄以及从停止时间开始停止的沙箱保存的内存的年龄。默认情况下，达到 7 天不会阻止 LangSmith 恢复保存的内存。不要依赖内存来保持持久状态。将需要恢复的数据保存到文件系统。在强制内存过期的工作区中，内存在 7 天后将不再可恢复。 LangSmith 稍后清理过期内存而不删除文件系统。当内存过期时正常启动或创建冷启动。如果请求的快照内存已过期，则使用 `restore_memory: true` 创建将返回 `400`。如果保存的内存已过期，使用 `include_memory: true` 捕获停止的沙箱也会返回 `400`。系统快照内存不会因时间而过期。
 
 ## 列出、获取和删除快照
 
@@ -583,7 +587,9 @@ await sandboxes.deleteSnapshot(snapshot.id);
 > const page = await sandboxes.listSnapshots({ nameContains: "ml", limit: 100 });
 > ```
 
-## 停止沙箱停止的沙箱会保留其文件系统，下一个请求会自动唤醒它。您不需要自己启动它：发送您想要运行的命令，沙箱就会回来为其提供服务。
+## 停止沙箱
+
+停止的持久沙箱会保留其文件系统。当您发送命令时，LangSmith唤醒沙箱来运行它。获取 [download link to a stored copy](/langsmith/sandbox-download-links#fetch-a-link) 不会唤醒它。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 sb = sandboxes.create_sandbox(snapshot_id=snapshot.id, name="my-vm")
@@ -607,7 +613,7 @@ const result = await sb.run("cat /tmp/state.txt");
 console.log(result.stdout.trim()); // "hello"
 ```
 
-停止后的第一个请求会支付启动成本，因此它比后面的请求慢。使用 `preserve_memory_on_stop` 到 [resume from memory](#resume-from-memory) 创建沙箱，而不是冷启动。
+唤醒沙箱的第一个请求需要更长的时间，因为沙箱必须启动。当其保存的内存仍可恢复时，使用`preserve_memory_on_stop`至[resume from memory](#resume-from-memory)创建它。
 
 ## 后续步骤
 
@@ -615,8 +621,6 @@ console.log(result.stdout.trim()); // "hello"
 * [Expose HTTP services with Service URLs](/langsmith/sandbox-service-urls)
 * [Inject credentials via the Auth proxy](/langsmith/sandbox-auth-proxy)
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/sandbox-snapshots.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

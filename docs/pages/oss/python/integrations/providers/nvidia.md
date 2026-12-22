@@ -214,8 +214,10 @@ app = graph.compile(optimization=OptimizationConfig(enable_parallel=True))
 
 Or wrap an existing `StateGraph`:
 
-```
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_nvidia_langgraph.graph import with_app_compile
 from langgraph.graph import StateGraph as LangGraphStateGraph
+
 graph = LangGraphStateGraph(AgentState)
 app = with_app_compile(graph).compile(optimization=OptimizationConfig(enable_parallel=True))
 ```

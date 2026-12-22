@@ -14,7 +14,7 @@
 
 对话历史是短期记忆最常见的形式。长时间的对话对当今的法学硕士提出了挑战；完整的历史记录可能不适合法学硕士的上下文窗口，从而导致上下文丢失或错误。
 
-即使您的模型支持完整的上下文长度，大多数法学硕士在长上下文中仍然表现不佳。他们会被陈旧或偏离主题的内容“分散注意力”，同时还要承受响应时间较慢和成本较高的问题。聊天模型使用[messages](/oss/python/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，从而导致消息列表随着时间的推移而变长。由于上下文窗口有限，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
+即使您的模型支持完整的上下文长度，大多数法学硕士在长上下文中仍然表现不佳。他们会被陈旧或偏离主题的内容“分散注意力”，同时还要承受响应时间较慢和成本较高的问题。聊天模型使用[messages](/oss/python/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，导致消息列表随着时间的推移而变长。由于上下文窗口是有限的，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
 
 > [!提示]
 >
@@ -32,7 +32,7 @@
 >
 > 当调用代理或完成一个步骤（如工具调用）时，短期内存会更新，并且在每个步骤开始时读取状态。
 
-```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
@@ -64,7 +64,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
@@ -96,7 +96,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
@@ -128,7 +128,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
@@ -160,7 +160,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
@@ -192,7 +192,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
@@ -224,7 +224,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
@@ -256,7 +256,7 @@ response = agent.invoke(
 print(response)  # "You are Bob!"
 ```
 
-```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```python Vercel AI Gateway theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import os
 
 from langchain_openai import ChatOpenAI
@@ -379,7 +379,7 @@ result = agent.invoke(
 
 > [卡][Delete messages](#delete-messages)
 >
-> 永久删除LangGraph状态的消息
+> 从当前图形状态中删除消息而不更改早期检查点。
 
 > [卡][Summarize messages](#summarize-messages)
 >
@@ -395,9 +395,7 @@ result = agent.invoke(
 
 大多数法学硕士都有最大支持的上下文窗口（以令牌计价）。
 
-决定何时截断消息的一种方法是计算消息历史记录中的标记，并在接近该限制时进行截断。如果您使用LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的`strategy`（例如，保留最后一个`max_tokens`）。
-
-要修剪代理中的消息历史记录，请使用 [⟦T37⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model) 中间件装饰器：
+决定何时截断消息的一种方法是计算消息历史记录中的标记，并在接近该限制时进行截断。如果您使用 LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的 `strategy`（例如，保留最后一个 `max_tokens`）。要修剪代理中的消息历史记录，请使用 [⟦T37⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model) 中间件装饰器：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.messages import RemoveMessage
@@ -452,7 +450,9 @@ If you'd like me to call you a nickname or use a different name, just say the wo
 """
 ```
 
-### 删除消息您可以从图形状态中删除消息以管理消息历史记录。
+### 删除消息
+
+您可以从图形状态中删除消息以管理消息历史记录。
 
 当您想要删除特定消息或清除整个消息历史记录时，这非常有用。
 
@@ -560,9 +560,7 @@ for event in agent.stream(
 如上所示，修剪或删除消息的问题是您可能会因消息队列的剔除而丢失信息。
 因此，一些应用程序受益于使用聊天模型总结消息历史记录的更复杂的方法。
 
-![Summary](https://mintcdn.com/langchain-5e9cc07a/ybiAaBfoBvFquMDz/oss/images/summary.png?fit=max\&auto=format\&n=ybiAaBfoBvFquMDz\&q=85\&s=c8ed3facdccd4ef5c7e52902c72ba938)
-
-要汇总代理中的消息历史记录，请使用内置的 [⟦T45⟧](/oss/python/langchain/middleware#summarization)：
+![Summary](https://mintcdn.com/langchain-5e9cc07a/ybiAaBfoBvFquMDz/oss/images/summary.png?fit=max\&auto=format\&n=ybiAaBfoBvFquMDz\&q=85\&s=c8ed3facdccd4ef5c7e52902c72ba938)要汇总代理中的消息历史记录，请使用内置的 [⟦T45⟧](/oss/python/langchain/middleware#summarization)：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -600,7 +598,9 @@ Your name is Bob!
 """
 ```
 
-更多配置选项请参见[⟦T46⟧](/oss/python/langchain/middleware#summarization)。## 访问内存
+更多配置选项请参见[⟦T46⟧](/oss/python/langchain/middleware#summarization)。
+
+## 访问内存
 
 您可以通过多种方式访问和修改代理的短期记忆（状态）：
 
@@ -915,8 +915,6 @@ agent = create_agent(
 )
 ```
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/short-term-memory.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

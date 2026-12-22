@@ -143,7 +143,7 @@ GKE 工作负载身份联合允许这些自托管 LangSmith 服务调用 Vertex 
 
 * [Model providers](/langsmith/playground-model-providers#gemini-enterprise-agent-platform)：在 Playground 中选择 Vertex AI 模型。
 * [Enable Fleet on self-hosted LangSmith](/langsmith/enable-self-hosted-fleet)：安装Fleet，这是本页面Fleet设置所需要的。
-* [Provider authentication](/langsmith/llm-gateway-provider-authentication#configure-gemini-enterprise-agent-platform)：向 Vertex AI 验证 LLM 网关，这仍然需要服务帐户密钥。
+* [Provider authentication](/langsmith/llm-gateway-provider-authentication#configure-gemini-enterprise-agent-platform)：使用服务帐户密钥或工作负载身份联合对 Vertex AI 的 LLM 网关进行身份验证。 GKE 工作负载身份不涵盖网关。
 * [Configure model providers for Engine](/langsmith/engine-self-hosted-model-providers#use-cloud-identity-for-your-model-providers)：为Engine设置工作负载身份，它使用自己的Helm设置。
 
 ***

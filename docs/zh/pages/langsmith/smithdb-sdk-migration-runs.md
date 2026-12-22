@@ -81,7 +81,7 @@
 > |之前 (`readRun`) |之后（`client.runs.retrieve`）|笔记|
 > | - | - | - |
 > | `runId` | `runId` |不变（位置参数）|
-> | `options.loadChildRuns` | *（已删除）* |使用 `client.traces.listRuns` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs)|
+> | `options.loadChildRuns` | *（已删除）* |使用 `client.traces.listRuns` 获取跟踪的运行并按 `parent_run_ids` 进行过滤。参见[Load a run's child runs](#load-a-runs-child-runs) |
 > | *（不可用）* | `project_id` | **必填**—`snake_case`；拥有运行的项目的 UUID |
 > | *（不可用）* | `start_time` |可选—`snake_case`；运行的开始时间（RFC3339）；提供它可以加快检索速度。 v0.18 以下仅限 SmithDB 自托管所需 |
 > | *（默认返回所有字段）* | `selects` |现场投影；仅默认为`["ID"]`；字段名称均为大写 |> [选项卡] Java
@@ -95,15 +95,15 @@
 > | `runId()` | `runId()` |不变 |
 > | `sessionId()` | *（已删除）* |替换为`projectId()` |
 > | `startTime()` | `startTime()` |仍然是可选的；提供它可以加快检索速度。 v0.18 以下仅限 SmithDB 自托管所需 |
-> | `excludeS3StoredAttributes()` | *（已删除）* |没有同等的 |
-> | `excludeSerialized()` | *（已删除）* |没有同等的 |
+> | `excludeS3StoredAttributes()` | *（已删除）* |没有同等的|
+> | `excludeSerialized()` | *（已删除）* |没有同等的|
 > | `includeMessages()` | *（已删除）* |没有同等的|
 > | *（不可用）* | `projectId()` | **必需** - 拥有运行的项目的 UUID |
 > | *（默认返回所有字段）* | `selects()` |现场投影；仅默认为`["ID"]`；字段名称均为大写 |> [选项卡] 前往
 >
 >> [!警告]
 >>
->> `GetV2()` 需要`ProjectID`，它取代了删除的`SessionID`。 `StartTime` 仍然是可选的——只要它可以加快检索速度，但不是必需的。
+>> `GetV2()` 需要 `ProjectID`，它取代了删除的 `SessionID`。 `StartTime` 仍然是可选的——只要它可以加快检索速度，但不是必需的。
 >
 > |之前 (`RunGetParams`) |之后（`RunGetV2Params`）|笔记|
 > | - | - | - |
@@ -137,7 +137,7 @@
 > | - | - | - |
 > | `run.id` | `run.id` |不变；当省略 `selects` 时默认返回。通过`selects`后，添加`"ID"`或`run.id`是`None`|
 > | `run.name` | `run.name` |不变 |
-> | `run.run_type` | `run.run_type` |值现在为大写文字：`"LLM"`、`"CHAIN"` 等 |
+> | `run.run_type` | `run.run_type` | API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `run.status` | `run.status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.start_time` | `run.start_time` |不变 |
 > | `run.end_time` | `run.end_time` |不变 |
@@ -150,12 +150,12 @@
 > | `run.events` | `run.events` |不变 |
 > | `run.reference_example_id` | `run.reference_example_id` |不变 |
 > | `run.trace_id` | `run.trace_id` |不变 |
-> | `run.dotted_order` | `run.dotted_order` |不变 |> | `run.parent_run_id` | *（已删除）* |使用`run.parent_run_ids`（所有祖先UUID的列表，根在前）|
+> | `run.dotted_order` | `run.dotted_order` |不变 |> | `run.parent_run_id` | *（已删除）* | Use `run.parent_run_ids` (list of all ancestor UUIDs, root first) |
 > | `run.parent_run_ids` | `run.parent_run_ids` |不变 |
 > | `run.session_id` | `run.project_id` |更名； `session_id` 是项目 UUID |
 > | `run.feedback_stats` | `run.feedback_stats` |不变 |
 > | `run.app_path` | `run.app_path` |不变 |
-> | `run.attachments` | `run.attachments` | v2 返回预签名的下载 URL，而不是原始字节 |
+> | `run.attachments` | `run.attachments` | v2 returns pre-signed download URLs instead of raw bytes |
 > | `run.total_tokens` | `run.total_tokens` |不变 |
 > | `run.prompt_tokens` | `run.prompt_tokens` |不变 |
 > | `run.completion_tokens` | `run.completion_tokens` |不变 |
@@ -163,23 +163,23 @@
 > | `run.prompt_cost` | `run.prompt_cost` |不变 |
 > | `run.completion_cost` | `run.completion_cost` |不变 |
 > | `run.first_token_time` | `run.first_token_time` |不变 |
-> | `run.latency`（属性）| `run.latency_seconds` |更名；是一个计算的 `timedelta` 属性，现在是一个原生的 `float` 字段 |
+> | `run.latency` (property) | `run.latency_seconds` |更名； was a computed `timedelta` property, now a native `float` field |
 > | `run.in_dataset` | `run.is_in_dataset` |更名|
-> | `run.child_run_ids` | *（已删除）* |过滤 `parent_run_ids` 上的跟踪运行。参见[Load a run's child runs](#load-a-runs-child-runs)|
-> | `run.child_runs` | *（已删除）* |按 `parent_run_ids` 中的最后一个条目对跟踪运行进行分组。参见[Load a run's child runs](#load-a-runs-child-runs)|
+> | `run.child_run_ids` | *（已删除）* |过滤 `parent_run_ids` 上的跟踪运行。 See [Load a run's child runs](#load-a-runs-child-runs) |
+> | `run.child_runs` | *（已删除）* | Group the trace's runs by the last entry in `parent_run_ids`. See [Load a run's child runs](#load-a-runs-child-runs) |
 > | `run.serialized` | *（已删除）* |使用`run.manifest` |
 > | `run.manifest_id` | *（已删除）* |使用`run.manifest` |
 > | *（不可用）* | `run.is_root` |新 |
-> | *（不可用）* | `run.manifest` |新：完整清单对象（替换`serialized`和`manifest_id`）|
+> | *（不可用）* | `run.manifest` | New: full manifest object (replaces `serialized` and `manifest_id`) |
 > | *（不可用）* | `run.error_preview` |新：截断的错误片段 |> | *（不可用）* | `run.inputs_preview` |新：截断的输入预览 |
 > | *（不可用）* | `run.outputs_preview` |新：截断的输出预览 |
 > | *（不可用）* | `run.thread_id` |新：对话线程 UUID |
 > | *（不可用）* | `run.reference_dataset_id` |新：参考示例的数据集 UUID |
-> | *（不可用）* | `run.share_url` |新功能：公共共享 URL（仅在共享运行时设置）|
-> | `run.prompt_token_details` | `run.prompt_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变）|
-> | `run.completion_token_details` | `run.completion_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变）|
-> | `run.prompt_cost_details` | `run.prompt_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|
-> | `run.completion_cost_details` | `run.completion_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|> [选项卡] TypeScript
+> | *（不可用）* | `run.share_url` | New: public share URL (only set when the run has been shared) |
+> | `run.prompt_token_details` | `run.prompt_token_details.raw` |字段现在包裹了字典； access `.raw` to get `dict[str, int]` (element type unchanged) |
+> | `run.completion_token_details` | `run.completion_token_details.raw` |字段现在包裹了字典； access `.raw` to get `dict[str, int]` (element type unchanged) |
+> | `run.prompt_cost_details` | `run.prompt_cost_details.raw` |字段现在包裹了字典； access `.raw` to get `dict[str, float]` (was `dict[str, Decimal]`) |
+> | `run.completion_cost_details` | `run.completion_cost_details.raw` |字段现在包裹了字典； access `.raw` to get `dict[str, float]` (was `dict[str, Decimal]`) |> [选项卡] TypeScript
 >
 > 将 SCREAMING_SNAKE_CASE 字符串传递给`selects`（例如`"ID"`、`"NAME"`、`"STATUS"`）以控制返回的`Run`上填充哪些字段。默认 `selects` 仅包含 `"ID"`。
 >
@@ -187,7 +187,7 @@
 > | - | - | - |
 > | `run.id` | `run.id` |不变 |
 > | `run.name` | `run.name` |不变 |
-> | `run.runType` | `run.run_type` |更名为`snake_case`；值现在为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run.runType` | `run.run_type` |更名为`snake_case`。 The API returns the stored casing, for example `"llm"` or `"chain"` |
 > | `run.status` | `run.status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.startTime` | `run.start_time` |更名为`snake_case` |
 > | `run.endTime` | `run.end_time` |更名为`snake_case` |
@@ -201,7 +201,7 @@
 > | `run.referenceExampleId` | `run.reference_example_id` |更名为`snake_case` |
 > | `run.traceId` | `run.trace_id` |更名为`snake_case` |
 > | `run.dottedOrder` | `run.dotted_order` |更名为`snake_case` |
-> | `run.parentRunId` | *（已删除）* |使用`run.parent_run_ids`（所有祖先UUID的列表，根在前）|
+> | `run.parentRunId` | *（已删除）* | Use `run.parent_run_ids` (list of all ancestor UUIDs, root first) |
 > | `run.parentRunIds` | `run.parent_run_ids` |更名为`snake_case` |
 > | `run.sessionId` | `run.project_id` |更名； `sessionId` 是项目 UUID |> | `run.feedbackStats` | `run.feedback_stats` |更名为`snake_case` |
 > | `run.appPath` | `run.app_path` |更名为`snake_case` |
@@ -213,7 +213,7 @@
 > | `run.promptCost` | `run.prompt_cost` |更名为`snake_case` |
 > | `run.completionCost` | `run.completion_cost` |更名为`snake_case` |
 > | `run.firstTokenTime` | `run.first_token_time` |更名为`snake_case` |
-> | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒） |
+> | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒）|
 > | `run.inDataset` | `run.is_in_dataset` |更名|
 > | `run.child_run_ids` | *（已删除）* |过滤 `parent_run_ids` 上的跟踪运行。请参阅[Load a run's child runs](#load-a-runs-child-runs) |
 > | `run.child_runs` | *（已删除）* |按 `parent_run_ids` 中的最后一个条目对跟踪运行进行分组。请参阅[Load a run's child runs](#load-a-runs-child-runs) |
@@ -238,7 +238,7 @@
 > | - | - | - |
 > | `run.id()` | `run.id()` |不变 |
 > | `run.name()` | `run.name()` |不变 |
-> | `run.runType()` | `run.runType()` |值现在为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run.runType()` | `run.runType()` | API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `run.status()`​​ | `run.status()` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.startTime()` | `run.startTime()` |不变 |
 > | `run.endTime()` | `run.endTime()` |不变 |
@@ -300,7 +300,7 @@
 > | - | - | - |
 > | `run.ID` | `run.ID` |不变 |
 > | `run.Name` | `run.Name` |不变 |
-> | `run.RunType` | `run.RunType` |值更改为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run.RunType` | `run.RunType` | API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `run.Status` | `run.Status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.TraceID` | `run.TraceID` |不变 |
 > | `run.DottedOrder` | `run.DottedOrder` |不变 |
@@ -309,7 +309,7 @@
 > | `run.EndTime` | `run.EndTime` |不变 |
 > | `run.Error` | `run.Error` |不变 |
 > | `run.Events` | `run.Events` |不变；元素类型现在为 `RunEvent`（原为 `map[string]interface{}`）|
-> | `run.Extra` | `run.Extra` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`）|
+> | `run.Extra` | `run.Extra` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`） |
 > | `run.FeedbackStats` | `run.FeedbackStats` |不变；元素类型现在为 `RunFeedbackStat` |
 > | `run.FirstTokenTime` | `run.FirstTokenTime` |不变 |
 > | `run.Inputs` | `run.Inputs` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`）|
@@ -323,7 +323,7 @@
 > | `run.PromptTokens` | `run.PromptTokens` |不变 |
 > | `run.CompletionCost` | `run.CompletionCost` |不变 |
 > | `run.CompletionCostDetails` | `run.CompletionCostDetails.Raw` |字段现在包裹了地图；访问`.Raw`以获得`map[string]float64`（原为`map[string]string`）|
-> | `run.CompletionTokenDetails` | `run.CompletionTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变） |
+> | `run.CompletionTokenDetails` | `run.CompletionTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变）|
 > | `run.CompletionTokens` | `run.CompletionTokens` |不变 |
 > | `run.TotalCost` | `run.TotalCost` |不变 |
 > | `run.TotalTokens` | `run.TotalTokens` |不变 |
@@ -366,7 +366,7 @@
 > | - | - | - |
 > | `id` | `id` |不变 |
 > | `name` | `name` |不变 |
-> | `run_type` | `run_type` |值更改为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run_type` | `run_type` | API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `status` | `status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `trace_id` | `trace_id` |不变 |
 > | `dotted_order` | `dotted_order` |不变 |
@@ -385,11 +385,11 @@
 > | `parent_run_ids` | `parent_run_ids` |不变 |
 > | `price_model_id` | `price_model_id` |不变 |
 > | `prompt_cost` | `prompt_cost` |不变 |
-> | `prompt_cost_details` | `prompt_cost_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数字值（是字符串） |> | `prompt_token_details` | `prompt_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
+> | `prompt_cost_details` | `prompt_cost_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数字值（是字符串）|> | `prompt_token_details` | `prompt_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变） |
 > | `prompt_tokens` | `prompt_tokens` |不变 |
 > | `completion_cost` | `completion_cost` |不变 |
 > | `completion_cost_details` | `completion_cost_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数值（是字符串） |
-> | `completion_token_details` | `completion_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
+> | `completion_token_details` | `completion_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变） |
 > | `completion_tokens` | `completion_tokens` |不变 |
 > | `total_cost` | `total_cost` |不变 |
 > | `total_tokens` | `total_tokens` |不变 |
@@ -436,7 +436,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> | |之前 (`client.readRun()`) |之后(`client.runs.retrieve()`)|
+> | |之前 (`client.readRun()`) |之后(`client.runs.retrieve()`) |
 > | - | - | - |
 > |限制|每 60 秒 30 个请求 |每 10 秒 300 个请求 |
 
@@ -448,7 +448,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 前往
 >
-> | |之前 (`client.Runs.Get()`) |之后(`client.Runs.GetV2()`)|
+> | |之前 (`client.Runs.Get()`) |之后(`client.Runs.GetV2()`) |
 > | - | - | - |
 > |限制|每 60 秒 30 个请求 |每 10 秒 300 个请求 |
 
@@ -1272,7 +1272,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 >
 >> [!注意]
 >>
->> Java SDK 没有用于检索运行的 UI URL 的传统等效项。
+>> Java SDK 没有用于检索运行的 UI URL 的旧版等效项。
 >
 > |之前 |之后|
 > | - | - |
@@ -1339,7 +1339,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > | *（无遗留方法）* | `traceId()` | **必需的**;运行的跟踪 UUID |
 > | *（无遗留方法）* | `startTime()` |选修的;运行的开始时间（RFC3339）；如果未知则省略 |> [选项卡] 前往
 >
-> |之前 |之后(`RunGetURLParams`) |笔记|
+> |之前 |之后(`RunGetURLParams`)|笔记|
 > | - | - | - |
 > | *（无遗留方法）* | `runID`（位置）| **必需的**;运行的 ID |
 > | *（无遗留方法）* | `ProjectID` | **必需的**;项目（会话）UUID |

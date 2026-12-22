@@ -52,7 +52,7 @@ flowchart TD
 * **有效扩展** - 添加数十或数百项技能，而无需压倒上下文
 * **简化对话历史记录** - 单个代理具有一个对话线程
 
-**什么是技能：** 正如克劳德·代码 (Claude Code) 所推广的那样，技能主要是基于提示的：针对特定业务任务的专门指令的独立单元。在 Claude Code 中，技能被公开为文件系统上包含文件的目录，通过文件操作发现。技能通过提示指导行为，并可以提供有关工具使用的信息或包括供编码代理执行的示例代码。
+**什么是技能：** 正如克劳德·代码 (Claude Code) 所推广的那样，技能主要是基于提示的：针对特定业务任务的专门指令的独立单元。在 Claude Code 中，技能被公开为文件系统上包含文件的目录，通过文件操作发现。技能通过提示指导行为，并可以提供有关工具使用情况的信息或包括供编码代理执行的示例代码。
 
 > [!提示]
 >
@@ -189,19 +189,19 @@ process.env.LANGSMITH_API_KEY = "...";
 > 👉 阅读[Azure chat model integration docs](/oss/javascript/integrations/chat/azure/)
 >
 > ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> npm install @langchain/azure
+> npm install @langchain/openai
 > ```
 >
 > ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> pnpm install @langchain/azure
+> pnpm install @langchain/openai
 > ```
 >
 > ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> yarn add @langchain/azure
+> yarn add @langchain/openai
 > ```
 >
 > ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> bun add @langchain/azure
+> bun add @langchain/openai
 > ```
 >
 > ```typescript initChatModel theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -1066,7 +1066,7 @@ This query:
 > * `load_skill` 按需加载工具
 > * `SkillMiddleware` 将技能描述注入系统提示符中
 > * 使用中间件和检查点创建代理
-> * 示例用法显示代理如何加载技能和编写 SQL 查询
+> * 示例用法显示代理如何加载技能并编写 SQL 查询
 >
 > 要运行此程序，您需要：
 >
@@ -1097,7 +1097,7 @@ This query:
 > * **基于搜索**：在特定技能的内容中搜索相关部分（例如，对技能文件使用 grep/read 操作）
 > * **分层**：首先加载技能概述，然后深入到特定的小节
 >
-> **尺寸注意事项**（未校准的心智模型 - 针对您的系统进行优化）：
+> **尺寸考虑因素**（未校准的心智模型 - 针对您的系统进行优化）：
 >
 > * **小技能** (\< 1K tokens / \~750 words): Can be included directly in system prompt and cached with prompt caching for cost savings and faster responses
 > * **中等技能** (1-10K 令牌/\~750-7.5K 单词)：受益于按需加载以避免上下文开销（本教程）

@@ -108,7 +108,8 @@ Add `parse` to the `lib/orders` file that contains `verify`. Combine the imports
 
 ```python lib/orders.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import json
-from langsmith import uuid7
+import uuid
+
 from managed_deepagents import HttpChannelParseResult, HttpChannelRequest
 
 ORDERS_NAMESPACE = uuid.UUID("6f0c9a3e-8f1a-4f5e-9c2b-7d4e1a2b3c4d")

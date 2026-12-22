@@ -20,7 +20,7 @@
 
 > [!注意]
 >
-> 对于没有任何可渲染消息的线程，“轨迹”选项卡被禁用。侧面板默认为“详细信息”视图。
+> 对于没有任何可渲染消息的线程，“轨迹”选项卡被禁用。侧面板默认为“详细信息”视图。在 LangSmith Cloud 上，[access policies that limit trace reads](/langsmith/abac#threads-under-trace-conditions) 还限制您可以使用哪些线程视图。
 
 使用“轨迹”视图在对话中确定自己的方向并确定要关注的位置，然后切换到“详细信息”视图以检查特定的运行：
 
@@ -28,9 +28,9 @@
 
 打开一个线程并切换到“轨迹”视图以查看完整的对话。
 
-**2.调查**
+**2.调查**扫描轨迹以识别意外行为，例如，错误的工具结果、意外的子代理切换、延迟峰值。
 
-扫描轨迹以识别意外行为，例如，错误的工具结果、意外的子代理切换、延迟峰值。**3.检查运行**
+**3.检查运行**
 
 单击相关消息或工具调用，以在生成该消息或工具的确切运行中打开“详细信息”视图。检查其输入、输出、时间、错误和元数据。
 
@@ -142,7 +142,7 @@ Find 支持渲染消息和结构化字段，包括 JSON 和 YAML 视图。如果
 
 3. 查看表中的匹配行。要更改或删除条件，请编辑 [filters in the search bar](/langsmith/filter-traces)。
 
-在 **运行** 选项卡上，过滤器匹配各个运行。在其他选项卡上，根运行中的选择将在 **根运行** 范围中进行筛选，子运行中的选择将在 **任何运行** 范围中进行筛选。有关更多信息，请参阅[Choose what a filter matches](/langsmith/filter-traces#choose-what-a-filter-matches)。
+在 **运行** 选项卡上，过滤器匹配各个运行。在其他选项卡上，根运行中的选择将在 **根运行** 范围中进行筛选，子运行中的选择将在 **任何运行** 范围中进行筛选。欲了解更多信息，请参阅[Choose what a filter matches](/langsmith/filter-traces#choose-what-a-filter-matches)。
 
 输入和输出选择创建包含文本的过滤器。选择整个元数据值会创建精确值过滤器。选择元数据字符串的一部分会创建一个包含文本的过滤器。
 
@@ -158,7 +158,7 @@ Find 支持渲染消息和结构化字段，包括 JSON 和 YAML 视图。如果
 
 * **共享跟踪：** 生成跟踪的公共链接。参见[Manage a trace](/langsmith/manage-trace#share-a-trace)。
 * **查看服务器日志：** 访问与 LangSmith 部署生成的跟踪关联的服务器日志。参见[Manage a trace](/langsmith/manage-trace#view-server-logs)。
-* **添加到数据集：** 将运行保存为数据集中的示例，以供评估使用。参见[Manage datasets in the application](/langsmith/manage-datasets-in-application#manually-from-an-agent-environment)。
+* **添加到数据集：** 将运行保存为数据集中的示例，以便在评估中使用。参见[Manage datasets in the application](/langsmith/manage-datasets-in-application#manually-from-an-agent-environment)。
 * **添加到注释队列：** 将运行或其整个[thread](/langsmith/observability-concepts#threads)发送到队列以供人工审核和反馈。参考[Annotation queues](/langsmith/annotation-queues#assign-runs-and-threads-to-a-single-run-queue)。
 
 ***

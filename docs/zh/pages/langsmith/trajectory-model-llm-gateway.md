@@ -8,19 +8,20 @@
 
 **raven-1** 是LangChain 的轨迹模型。给定代理[trajectory](/langsmith/observability-concepts#trajectories)和输入的问题，它会返回每个问题的答案，并引用轨迹中的证据。您可以使用 LangSmith API 密钥通过 [LangSmith LLM Gateway](/langsmith/llm-gateway) 调用 raven-1 并自行向其发送轨迹。 raven-1 接受 [LangSmith trajectory format](#langsmith-trajectory-format) 和其他四种格式：OpenAI 聊天完成、OpenAI 响应、Anthropic 消息和 ATIF。
 
-直接调用与 [trajectory model evaluator](/langsmith/online-evaluations-trajectory-model) 不同，[trajectory model evaluator](/langsmith/online-evaluations-trajectory-model) 是您在 LangSmith UI 中或使用 LangSmith API 和 SDK 创建的。评估器从 LangSmith 读取每个线程的轨迹，并将其发送到 [LangSmith trajectory format](#langsmith-trajectory-format) 中的 raven-1，因此您无需向其发送轨迹或选择格式。使用直接调用对您自己发送的轨迹进行评分，包括未存储在LangSmith中的轨迹。要在没有 LangSmith 帐户的情况下调用 raven-1，请使用 [OpenRouter](/langsmith/trajectory-model-openrouter) 或 [Vercel AI Gateway](/langsmith/trajectory-model-vercel)。
+直接调用不同于 [trajectory model evaluator](/langsmith/online-evaluations-trajectory-model)，您可以在 LangSmith UI 中或使用 LangSmith API 和 SDK 创建。评估器从 LangSmith 读取每个线程的轨迹，并将其发送到 [LangSmith trajectory format](#langsmith-trajectory-format) 中的 raven-1，因此您无需向其发送轨迹或选择格式。使用直接调用对您自己发送的轨迹进行评分，包括未存储在LangSmith中的轨迹。要在没有 LangSmith 帐户的情况下调用 raven-1，请使用 [OpenRouter](/langsmith/trajectory-model-openrouter) 或 [Vercel AI Gateway](/langsmith/trajectory-model-vercel)。
 
 > [!注意]
 >
-> raven-1 位于 **[beta](/langsmith/release-stages)**。 raven-1 在 UTC 时间 2027 年 1 月 1 日 00:00 之前免费。有关LangSmith基本费率，请参阅[LangSmith pricing](https://www.langchain.com/pricing)。
+> raven-1 位于 **[beta](/langsmith/release-stages)**。 raven-1 在 2027 年 1 月 1 日 00:00 UTC 之前免费。有关LangSmith基本费率，请参阅[LangSmith pricing](https://www.langchain.com/pricing)。
 
 ## 开始之前通过 LLM 网关调用 raven-1 需要以下内容：
 
+* **计划**：A LangSmith 加上或更高[plan](/langsmith/pricing-plans)。
 * **Beta 访问**：您的组织必须有权访问 raven-1 beta。
 * **组织设置**：[organization admin](/langsmith/rbac#organization-admin)必须[turn on raven-1](/langsmith/online-evaluations-trajectory-model#turn-on-raven-1)。
 * **美国网关**：只有美国网关`https://gateway.smith.langchain.com`为raven-1提供服务。 [Regional gateways](/langsmith/llm-gateway-how-it-works#use-a-regional-gateway) 没有。
 
-如果没有 Beta 访问权限或组织设置，网关会返回 `404`，表示该模型不可用。
+如果您的组织不满足计划、测试版访问或选择加入要求，网关将返回 `404`，表示该模型不可用。
 
 ## 发送请求
 
@@ -143,7 +144,7 @@ console.log(JSON.stringify(result.answers, null, 2));
 | - | - | - |
 | `noul` | `yes` 和 `no` |选修的。具有 `true` 和 `false` 描述的对象。 |
 | `choice` | `options` |必需的。将 2 到 16 个选项名称映射到其描述的对象。 |
-| `score` | `levels` |必需的。 2 到 16 级描述的列表，从低到低。每个级别的分数是其在列表中的位置。 |
+| `score` | `levels` |必需的。 2 到 16 级描述的列表，最低的在前。每个级别的分数是其在列表中的位置。 |
 
 ## 阅读回复
 
@@ -157,7 +158,7 @@ console.log(JSON.stringify(result.answers, null, 2));
 
 Noul 答案限制在 0.01 到 0.99 之间，概率、置信度和分数四舍五入到小数点后两位。
 
-每个答案还可以包括`evidence`，即轨迹中引用的段落列表。每个段落都有以下字段：* **`text`**：引用的摘录。
+每个答案还可以包括`evidence`，即轨迹引用的段落列表。每个段落都有以下字段：* **`text`**：引用的摘录。
 * **`score`**：该段落的证据分数。分数越高意味着证据越有力。
 * **`start`** 和 **`end`**：偏移到 raven-1 读取的文本中，而不是你的 `state` 中。要查找输入中的段落，请使用 `sources`。
 * **`sources`**：摘录来自您发送的`state`中的位置。
@@ -219,11 +220,11 @@ raven-1 读取以下内容块：
 * **文件**：它的`filename`和`file_id`，加上内联数据的类型和大小，例如`[file: report.pdf]`。
 * **语音助理回复**：是`transcript`，或者没有的`[audio reply]`。工具调用的 `arguments` 在编码对象时被解析为 JSON。证据源路径以消息索引开头，例如`[3, "content"]`或`[1, "content", 0, "text"]`，当`state`是请求正文时，首先是`"messages"`。工具调用中的源指向调用的 `name` 或 `arguments`，例如 `[2, "tool_calls", 0, "function", "arguments"]`，并带有发送时的 `arguments` 字符串的偏移量。媒体占位符的源指向其部分，例如 `[0, "content", 1]`，没有偏移。看起来像 JSON 的字符串 `content` 被读取为文字文本。
 
-如果您从 LangChain 消息对象开始，请先使用 `convert_to_openai_messages` 转换它们。 LangChain 的本机转储格式使用 `type` 而不是 `role`，并被 `422` 拒绝。
+如果您从 LangChain 消息对象开始，请先使用 `convert_to_openai_messages` 转换它们。 LangChain​​ 的本机转储格式使用 `type` 而不是 `role`，并被拒绝为 `422`。
 
 ### OpenAI 回复
 
-发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受来自 OpenAI​​ Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作 |
+发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受来自 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括`function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作 |
 | - | - | - |
 |顶级`instructions`|字符串 |系统消息|
 | `message`，或仅包含 `role` 和 `content` 的物品 | `role`（`user`、`assistant`、`system`或`developer`）和`content`，作为字符串或`input_text`、`output_text`、`text`，以及`refusal` 零件 |用户、代理或系统消息 |
@@ -286,7 +287,7 @@ raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配项：1. 
 
 ## 数据处理
 
-raven-1 符合零数据保留 (ZDR) 标准。运行 raven-1 的基础设施不存储其处理的轨迹、问题或答案。 raven-1 由 LangChain 及其 [subprocessors](https://trust.langchain.com/subprocessors) 在美国托管，因此您发送到 raven-1 的数据将在美国处理。与其他网关请求一样，直接调用将跟踪到工作区的网关项目。跟踪内容默认处于关闭状态，因此这些跟踪仅记录元数据，除非数据策略打开[Store trace content](/langsmith/llm-gateway-data-policy#store-trace-content)。有关 raven-1 存储、培训和合规性的信息，请参阅[raven-1 security](/langsmith/online-evaluations-trajectory-model-security)。
+raven-1 符合零数据保留 (ZDR) 标准。运行 raven-1 的基础设施不存储其处理的轨迹、问题或答案。 raven-1 由 LangChain 及其 [subprocessors](https://trust.langchain.com/subprocessors) 在美国托管，因此您发送到 raven-1 的数据将在美国处理。与其他网关请求一样，直接调用将跟踪到工作区的网关项目。跟踪内容默认处于关闭状态，因此这些跟踪仅记录元数据，除非数据策略打开 [Store trace content](/langsmith/llm-gateway-data-policy#store-trace-content)。有关 raven-1 存储、培训和合规性的信息，请参阅[raven-1 security](/langsmith/online-evaluations-trajectory-model-security)。
 
 ## 另请参阅
 

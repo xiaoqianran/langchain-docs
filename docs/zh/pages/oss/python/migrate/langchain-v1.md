@@ -30,7 +30,7 @@ v1 中的 `langchain` 包命名空间已显着减少，以专注于代理的基�
 | [⟦T102⟧](https://reference.langchain.com/python/langchain/agents) | [⟦T103⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)、[⟦T104⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentState) |核心代理创建功能 |
 | [⟦T105⟧](https://reference.langchain.com/python/langchain/messages) |消息类型，[content blocks](https://reference.langchain.com/python/langchain-core/messages/content/ContentBlock)，[⟦T106⟧](https://reference.langchain.com/python/langchain-core/messages/utils/trim_messages) |从`langchain-core`转口|
 | [⟦T108⟧](https://reference.langchain.com/python/langchain/tools) | [⟦T109⟧](https://reference.langchain.com/python/langchain-core/tools/convert/tool)、[⟦T110⟧](https://reference.langchain.com/python/langchain-core/tools/base/BaseTool)、注射助手 |从`langchain-core`转口|
-| [⟦T112⟧](https://reference.langchain.com/python/langchain/models) | [⟦T113⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)、[⟦T114⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel) |统一模型初始化|
+| [⟦T112⟧](https://reference.langchain.com/python/langchain/models) | [⟦T113⟧](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model)、[⟦T114⟧](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel) |统一模型初始化 |
 | [⟦T115⟧](https://reference.langchain.com/python/langchain/embeddings) | [⟦T116⟧](https://reference.langchain.com/python/langchain/embeddings/base/init_embeddings)、[⟦T117⟧](https://reference.langchain.com/python/langchain-core/embeddings/embeddings/Embeddings) |嵌入模型|
 
 ### `langchain-classic`
@@ -459,7 +459,7 @@ from typing_extensions import Annotated
 
 from pydantic import BaseModel
 from langgraph.graph import StateGraph
-from langgraph.graph.messages import add_messages
+from langgraph.graph.message import add_messages
 from langchain.messages import AnyMessage
 
 
@@ -642,7 +642,7 @@ agent = create_react_agent(
 
 在 v1 中，有两种新的结构化输出策略：
 
-* `ToolStrategy`使用人工工具调用生成结构化输出
+* `ToolStrategy`使用人工工具调用来生成结构化输出
 * `ProviderStrategy` 使用提供商原生结构化输出生成
 
 ```python v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -759,7 +759,7 @@ result = agent.invoke(
 ### 发生了什么变化
 
 * 规范化内容消息的新 [⟦T198⟧](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) 属性
-* 标准化块形状，记录于[Messages](/oss/python/langchain/messages#standard-content-blocks)
+*标准化块形状，记录在[Messages](/oss/python/langchain/messages#standard-content-blocks)中
 * 标准块可选通过`LC_OUTPUT_VERSION=v1`或`output_version="v1"`序列化为`content`
 
 ### 阅读标准化内容

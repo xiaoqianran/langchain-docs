@@ -1,8 +1,8 @@
-<!-- langchain-docs: translation failed; English fallback -->
+<!-- langchain-docs: machine-translated zh-CN from English source -->
 
 <!-- langchain-docs: Create or replace a tool kit | https://docs.langchain.com/langsmith/tool-gateway-api/exposing-tools/create-or-replace-a-tool-kit -->
 
-# Create or replace a tool kit
+# 创建或替换工具包
 
-/langsmith/tool-gateway-openapi.json put /v1/managed-tools/kits/{kit_id}
-Creates a tool kit under the kit_id you choose, or replaces the one you already have under it, so repeating the same request gives the same tool kit. The body is the whole tool kit, as for create; omitted fields take their defaults. Requires mcp-servers:invoke, plus mcp-servers:create to create a workspace kit and mcp-servers:update to replace one, or mcp-servers:create-personal or mcp-servers:create for a personal kit (scope personal). Call as yourself. A tool kit keeps its scope. Tool kit IDs are unique across all workspaces, so choose a kit_id for each workspace, not one ID for all. Returns 409 if the kit_id is in use by a tool kit you can't see.
+/langsmith/tool-gateway-openapi.json 把 /v1/managed-tools/kits/{kit_id}
+在您选择的 kit_id 下创建一个工具包，或者替换您已经拥有的工具包，因此重复相同的请求会得到相同的工具包。主体是整个工具包，对于创建来说；省略的字段采用默认值。需要 mcp-servers:create 来创建工作区工具包，并需要 mcp-servers:update 来替换工作区工具包，或者需要 mcp-servers:create-personal 或 mcp-servers:create 来创建个人工具包（范围为个人）。以您自己的身份打电话。工具包保持其范围。工具包 ID 在所有工作区中都是唯一的，因此请为每个工作区选择一个 kit_id，而不是为所有工作区选择一个 ID。如果 kit_id 正在被您看不到的工具包使用，则返回 409。

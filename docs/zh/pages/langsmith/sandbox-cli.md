@@ -8,7 +8,7 @@
 
 [LangSmith CLI](/langsmith/langsmith-cli) 包括用于创建快照、启动沙箱、运行命令、打开交互式 shell 以及将 TCP 连接隧道传输到沙箱的沙箱命令。
 
-沙箱 CLI 命令需要 LangSmith CLI `v0.2.26` 或更高版本。
+沙盒 CLI 命令需要 LangSmith CLI `v0.2.26` 或更高版本。
 
 ## 安装并验证
 
@@ -200,13 +200,13 @@ langsmith sandbox console my-vm --forward-ssh-agent
 langsmith sandbox generate-download-url my-vm --path /app/report.csv
 ```
 
-如果没有`--expires-in-seconds`，链接永远不会过期。添加 `--content-type` 和 `--content-disposition inline` 让浏览器渲染文件而不是下载它。之后不要修改文件：链接固定到路径，而不是内容的快照，因此以后的写入可能会也可能不会反映在链接所服务的内容中。参见[Sandbox download links](/langsmith/sandbox-download-links)。
+使用`--expires-in-seconds`设置时间限制。添加 `--content-type` 和 `--content-disposition inline` 让浏览器显示支持的文件类型而不是下载它。在 LangSmith Cloud 上，该链接提供文件的副本。要共享更新，请在文件完成写入后生成新链接。有关限制和遗留行为，请参阅[Sandbox download links](/langsmith/sandbox-download-links)。
 
 ## 隧道 TCP 端口
 
-当您需要转发到沙箱内侦听的服务的本地 TCP 端口时，请使用 `sandbox tunnel`。这对于需要 `localhost` 的数据库、语言服务器、自定义协议或本地工具非常有用。在沙箱中启动一个服务，然后通过隧道连接到它：
+当您需要转发到沙箱内侦听的服务的本地 TCP 端口时，请使用 `sandbox tunnel`。这对于需要 `localhost` 的数据库、语言服务器、自定义协议或本地工具非常有用。
 
-```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+在沙箱中启动一个服务，然后通过隧道连接到它：```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 langsmith sandbox exec my-vm -- sh -c 'cd /tmp && nohup python -m http.server 8000 > /tmp/http.log 2>&1 &'
 langsmith sandbox tunnel my-vm --remote-port 8000 --local-port 18000
 ```
@@ -254,11 +254,11 @@ langsmith sandbox ssh-setup my-vm --identity ~/.ssh/id_ed25519.pub
 ssh sandbox-my-vm
 ```
 
-沙盒映像必须在端口 `22` 上运行 `sshd`。如果 `sshd` 未运行，`ssh-setup` 会发出警告，并且 SSH 连接将无法工作，直到您在沙箱内启动它。> [!警告]
->
-> `ssh-setup` 修改本地 SSH 配置并编写调用 `langsmith sandbox tunnel` 的 `ProxyCommand`。根据 CLI 的身份验证方式，生成的块可能包含凭据或对凭据的引用。仅在受信任的计算机上运行它，并且不要提交或共享生成的 SSH 配置块。
+沙盒映像必须在端口 `22` 上运行 `sshd`。如果 `sshd` 未运行，`ssh-setup` 会发出警告，并且 SSH 连接将无法工作，直到您在沙箱内启动它。
 
-## 命令参考
+> [!警告]
+>
+> `ssh-setup` 修改本地 SSH 配置并编写调用 `langsmith sandbox tunnel` 的 `ProxyCommand`。根据 CLI 的身份验证方式，生成的块可能包含凭据或对凭据的引用。仅在受信任的计算机上运行它，并且不要提交或共享生成的 SSH 配置块。## 命令参考
 
 |命令|描述 |
 | - | - |
@@ -279,6 +279,8 @@ ssh sandbox-my-vm
 | `langsmith sandbox tunnel <name> --remote-port <port>` |将本地 TCP 端口转发到沙箱端口。 |
 | `langsmith sandbox ssh-setup <name>` |通过`sandbox tunnel --stdio`配置本地SSH访问。 |
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***
+
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/sandbox-cli.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

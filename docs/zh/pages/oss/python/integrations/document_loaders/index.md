@@ -71,7 +71,7 @@ for document in loader.lazy_load():
 | [Firecrawl](https://docs.firecrawl.dev) |通过抓取/抓取/地图/提取/搜索将网站转变为干净的、可供法学硕士使用的数据 |应用程序接口 |
 | [Hyperbrowser](https://docs.hyperbrowser.ai) |用于运行和扩展无头浏览器的平台，可用于抓取/爬行任何网站 |应用程序接口 |
 | [OpeddFeedLoader](https://opedd.com/for-ai-agents) |将获得许可的 Opedd 内容目录加载为具有许可来源的文档 |应用程序接口 |
-| [ProxyHatLoader](https://docs.proxyhat.com) |通过 ProxyHat 住宅代理加载网页作为文档 |应用程序接口 || [AgentQL](https://docs.agentql.com/) |使用 AgentQL 查询或自然语言提示从任何网页进行 Web 交互和结构化数据提取 |应用程序接口 |
+| [ProxyHatLoader](https://github.com/ProxyHatCom/langchain-proxyhat#readme) |通过 ProxyHat 住宅代理加载网页作为文档 |应用程序接口 || [AgentQL](https://docs.agentql.com/) |使用 AgentQL 查询或自然语言提示从任何网页进行 Web 交互和结构化数据提取 |应用程序接口 |
 | [CRW](https://fastcrw.com) |通过本地二进制文件或 fastcrw.com 云实现与 Firecrawl 兼容的开源网络抓取工具 |套餐 |
 | [Plasmate](https://docs.plasmate.app/integration-langchain) |具有标记集 (SOM) 结构化 UI 提取功能的代理原生无头浏览器 |套餐 |
 | [Spidra](https://docs.spidra.io) |具有真实浏览器、验证码解决和结构化数据提取的人工智能网络抓取工具 |应用程序接口 |
@@ -83,7 +83,7 @@ for document in loader.lazy_load():
 
 ### PDF
 
-PDF 文件的合作伙伴和社区加载程序。首先列出托管合作伙伴指南。随后是 [⟦T14⟧](https://pypi.org/project/langchain-community/) 的经典加载程序和其他社区包。如需完整下载分类目录，请参阅[All document loaders](#all-document-loaders)。|文档加载器|描述 |包/API |
+PDF 文件的合作伙伴和社区加载程序。首先列出托管合作伙伴指南。随后是来自 [⟦T14⟧](https://pypi.org/project/langchain-community/) 的经典加载器和其他社区包。如需完整下载分类目录，请参阅[All document loaders](#all-document-loaders)。|文档加载器|描述 |包/API |
 | - | - | - |
 | [Unstructured](/oss/python/integrations/document_loaders/unstructured_file) |使用Unstructed的开源库加载PDF |套餐 |
 | [Upstage Document Parse Loader](/oss/python/integrations/document_loaders/upstage) |使用 UpstageDocumentParseLoader 加载 PDF 文件 |套餐 |
@@ -120,7 +120,7 @@ PDF 文件的合作伙伴和社区加载程序。首先列出托管合作伙伴�
 
 以下文档加载器允许您从常见数据格式加载数据。
 
-|文档加载器|数据类型|
+|文档加载器|数据类型 |
 | - | - |
 | [⟦T30⟧](/oss/python/integrations/document_loaders/unstructured_file) |许多文件类型（请参阅[https://docs.unstructured.io/platform/supported-file-types](https://docs.unstructured.io/platform/supported-file-types)）|
 | [⟦T31⟧](https://github.com/jaypakdevkr/HWP-Loader) | HWP/HWPX 文件 |
@@ -132,101 +132,105 @@ PDF 文件的合作伙伴和社区加载程序。首先列出托管合作伙伴�
 
 ## 所有文档加载器
 
-|整合|下载 |
+|整合 |下载 |
 | :- | :- |
-| [⟦T39⟧](/oss/python/integrations/document_loaders/google_bigquery) | [  ⟦T133⟧](https://pypi.org/project/langchain-google-community/) |
-| [⟦T40⟧](/oss/python/integrations/document_loaders/google_cloud_storage_directory) | [  ⟦T134⟧](https://pypi.org/project/langchain-google-community/) |
-| [⟦T41⟧](/oss/python/integrations/document_loaders/google_cloud_storage_file) | [  ⟦T135⟧](https://pypi.org/project/langchain-google-community/) |
-| [⟦T42⟧](/oss/python/integrations/document_loaders/google_drive) | [  ⟦T136⟧](https://pypi.org/project/langchain-google-community/) |
-| [⟦T43⟧](/oss/python/integrations/document_loaders/google_speech_to_text) | [  ⟦T137⟧](https://pypi.org/project/langchain-google-community/) |
-| [⟦T44⟧](/oss/python/integrations/document_loaders/astradb) | [  ⟦T138⟧](https://pypi.org/project/langchain-astradb/) |
-| [⟦T45⟧](/oss/python/integrations/document_loaders/oracleai) | [  ⟦T139⟧](https://pypi.org/project/langchain-oracledb/) |
-| [⟦T46⟧](/oss/python/integrations/document_loaders/oracleadb_loader) | [  ⟦T140⟧](https://pypi.org/project/langchain-oracledb/) |
-| [⟦T47⟧](/oss/python/integrations/document_loaders/unstructured_file) | [  ⟦T141⟧](https://pypi.org/project/langchain-unstructured/) |
-| [⟦T48⟧](/oss/python/integrations/document_loaders/google_alloydb) | [  ⟦T142⟧](https://pypi.org/project/langchain-google-alloydb-pg/) |
-| [⟦T49⟧](/oss/python/integrations/document_loaders/docling) | [  ⟦T143⟧](https://pypi.org/project/langchain-docling/) |
-| [⟦T50⟧](/oss/python/integrations/document_loaders/upstage) | [  ⟦T144⟧](https://pypi.org/project/langchain-upstage/) |
-| [⟦T51⟧](https://github.com/pymupdf/langchain-pymupdf4llm) | [  ⟦T145⟧](https://pypi.org/project/langchain-pymupdf4llm/) |
-| [⟦T52⟧](https://docs.cloud.google.com/sql/docs/postgres) | [  ⟦T146⟧](https://pypi.org/project/langchain-google-cloud-sql-pg/) |
-| [⟦T53⟧](https://docs.apify.com/integrations/langchain) | [  ⟦T147⟧](https://pypi.org/project/langchain-apify/) |
-| [⟦T54⟧](https://docs.apify.com/integrations/langchain) | [  ⟦T148⟧](https://pypi.org/project/langchain-apify/) |
-| [⟦T55⟧](/oss/python/integrations/document_loaders/google_firestore) | [  ⟦T149⟧](https://pypi.org/project/langchain-google-firestore/) |
-| [⟦T56⟧](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/integrations.md#langchain) | [  ⟦T150⟧](https://pypi.org/project/opendockit/) |
-| [⟦T57⟧](https://docs.firecrawl.dev) | [  ⟦T151⟧](https://pypi.org/project/langchain-firecrawl/) |
-| [⟦T58⟧](https://github.com/docling-project/docling.rs/blob/master/crates/docling-py/README.md#langchain) | [  ⟦T152⟧](https://pypi.org/project/langchain-docling-rs/) |
-| [⟦T59⟧](/oss/python/integrations/document_loaders/google_spanner) | [  ⟦T153⟧](https://pypi.org/project/langchain-google-spanner/) |
-| [⟦T60⟧](/oss/python/integrations/document_loaders/azure_blob_storage) | [  ⟦T154⟧](https://pypi.org/project/langchain-azure-storage/) |
-| [⟦T61⟧](https://github.com/opendataloader-project/langchain-opendataloader-pdf) | [  ⟦T155⟧](https://pypi.org/project/langchain-opendataloader-pdf/) |
-| [⟦T62⟧](https://dev.writer.com/api-reference/tool-api/pdf-parser#parse-pdf) | [  ⟦T156⟧](https://pypi.org/project/langchain-writer/) |
-| [⟦T63⟧](/oss/python/integrations/document_loaders/docugami) | [  ⟦T157⟧](https://pypi.org/project/docugami-langchain/) |
-| [⟦T64⟧](https://github.com/flatmark-dev/flatmark-integrations/blob/main/langchain/README.md) | [  ⟦T158⟧](https://pypi.org/project/langchain-flatmark/) |
-| [⟦T65⟧](https://www.hyperbrowser.ai/docs/home) | [  ⟦T159⟧](https://pypi.org/project/langchain-hyperbrowser/) |
-| [⟦T66⟧](https://www.importly.io/docs/integrations/langchain) | [  ⟦T160⟧](https://pypi.org/project/langchain-importly/) |
-| [⟦T67⟧](https://pymupdf.readthedocs.io/en/latest/langchain) | [  ⟦T161⟧](https://pypi.org/project/langchain-pymupdf-layout/) |
-| [⟦T68⟧](https://github.com/arsbr/Veritensor) | [  ⟦T162⟧](https://pypi.org/project/veritensor/) |
-| [⟦T69⟧](https://github.com/singlestore-labs/langchain-singlestore/) | [  ⟦T163⟧](https://pypi.org/project/langchain-singlestore/) |
-| [⟦T70⟧](https://docs.spidra.io) | [  ⟦T164⟧](https://pypi.org/project/langchain-spidra/) |
-| [⟦T71⟧](https://github.com/aqib0770/langchain-yt-dlp) | [  ⟦T165⟧](https://pypi.org/project/langchain-yt-dlp/) |
-| [⟦T72⟧](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader) | [  ⟦T166⟧](https://pypi.org/project/langchain-agentreader/) |
-| [⟦T73⟧](https://cellprose.com/guide/) | [  ⟦T167⟧](https://pypi.org/project/langchain-cellprose/) |
-| [⟦T74⟧](https://fastcrw.com) | [  ⟦T168⟧](https://pypi.org/project/langchain-crw/) |
-| [⟦T75⟧](https://github.com/diffbot/langchain-diffbot#crawl-a-site) | [  ⟦T169⟧](https://pypi.org/project/langchain-diffbot/) |
-| [⟦T76⟧](https://github.com/diffbot/langchain-diffbot#extract-a-url) | [  ⟦T170⟧](https://pypi.org/project/langchain-diffbot/) |
-| [⟦T77⟧](https://developer.box.com/) | [  ⟦T171⟧](https://pypi.org/project/langchain-box/) |
-| [⟦T78⟧](https://readanydoc.com/docs/guides/integrations/) | [  ⟦T172⟧](https://pypi.org/project/langchain-readanydoc/) |
-| [⟦T79⟧](https://github.com/Omniwot/section-anything/tree/main/packages/langchain-section-anything) | [  ⟦T173⟧](https://pypi.org/project/langchain-section-anything/) |
-| [⟦T80⟧](https://docs.xns.tech) | [  ⟦T174⟧](https://pypi.org/project/langchain-xns/) |
-| [⟦T81⟧](https://docs.xns.tech) | [  ⟦T175⟧](https://pypi.org/project/langchain-xns/) |
-| [⟦T82⟧](/oss/python/integrations/document_loaders/google_bigtable) | [  ⟦T176⟧](https://pypi.org/project/langchain-google-bigtable/) |
-| [⟦T83⟧](https://transcriptfetch.com/docs/langchain) | [  ⟦T177⟧](https://pypi.org/project/langchain-transcriptfetch/) || [⟦T84⟧](https://github.com/10Pines/langchain-outline) | [  ⟦T178⟧](https://pypi.org/project/langchain-outline/) |
-| [⟦T85⟧](/oss/python/integrations/document_loaders/google_cloud_sql_mysql) | [  ⟦T179⟧](https://pypi.org/project/langchain-google-cloud-sql-mysql/) |
-| [⟦T86⟧](https://mineru.net) | [  ⟦T180⟧](https://pypi.org/project/langchain-mineru/) |
-| [⟦T87⟧](https://datainsight.polarisoffice.com/playground) | [  ⟦T181⟧](https://pypi.org/project/langchain-polaris-ai-datainsight/) |
-| [⟦T88⟧](https://opedd.com/for-ai-agents) | [  ⟦T182⟧](https://pypi.org/project/langchain-opedd/) |
-| [⟦T89⟧](https://replylayer.ai/docs/guides/langchain) | [  ⟦T183⟧](https://pypi.org/project/langchain-replylayer/) |
-| [⟦T90⟧](https://docs.hydrafetch.com) | [  ⟦T184⟧](https://pypi.org/project/langchain-hydrafetch/) |
-| [⟦T91⟧](https://github.com/fastocr-org/langchain-fastocr#readme) | [  ⟦T185⟧](https://pypi.org/project/langchain-fastocr/) |
-| [⟦T92⟧](https://anakin.io/docs/documentation) | [  ⟦T186⟧](https://pypi.org/project/langchain-anakin/) |
-| [⟦T93⟧](https://github.com/dong7812/dompruner-py) | [  ⟦T187⟧](https://pypi.org/project/dompruner/) |
-| [⟦T94⟧](https://github.com/jaypakdevkr/HWP-Loader) | [  ⟦T188⟧](https://pypi.org/project/langchain-hwp-hwpx-loader/) |
-| [⟦T95⟧](https://www.easytranscriber.com/docs/langchain) | [  ⟦T189⟧](https://pypi.org/project/langchain-easytranscriber/) |
-| [⟦T96⟧](/oss/python/integrations/document_loaders/google_classroom) | [  ⟦T190⟧](https://pypi.org/project/langchain-google-classroom/) |
-| [⟦T97⟧](https://www.paddleocr.com) | [  ⟦T191⟧](https://pypi.org/project/langchain-paddleocr/)​​ |
-| [⟦T98⟧](https://github.com/undacmic/langchain-pdf-inspector) | [  ⟦T192⟧](https://pypi.org/project/langchain-pdf-inspector/) |
-| [⟦T99⟧](https://github.com/kineticadb/langchain-kinetica) | [  ⟦T193⟧](https://pypi.org/project/langchain-kinetica/) |
-| [⟦T100⟧](/oss/python/integrations/document_loaders/google_datastore) | [  ⟦T194⟧](https://pypi.org/project/langchain-google-datastore/) |
-| [⟦T101⟧](/oss/python/integrations/document_loaders/google_cloud_sql_mssql) | [  ⟦T195⟧](https://pypi.org/project/langchain-google-cloud-sql-mssql/) |
-| [⟦T102⟧](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader) | [  ⟦T196⟧](https://pypi.org/project/langchain-getyoutubetranscript/) |
-| [⟦T103⟧](/oss/python/integrations/document_loaders/google_memorystore_redis) | [  ⟦T197⟧](https://pypi.org/project/langchain-google-memorystore-redis/) |
-| [⟦T104⟧](https://lyrenth.com/docs/integrations) | [  ⟦T198⟧](https://pypi.org/project/langchain-lyrenth/) |
-| [⟦T105⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Loader.md#alfrescoloader) | [  ⟦T199⟧](https://pypi.org/project/langchain-opendma/) |
-| [⟦T106⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Loader.md) | [  ⟦T200⟧](https://pypi.org/project/langchain-opendma/) |
-| [⟦T107⟧](https://webcrawlerapi.com/docs/sdk/langchain) | [  ⟦T201⟧](https://pypi.org/project/webcrawlerapi-langchain/) |
-| [⟦T108⟧](https://docs.agentql.com/home) | [  ⟦T202⟧](https://pypi.org/project/langchain-agentql/) |
-| [⟦T109⟧](https://superpdf.ai/docs/python/langchain-llamaindex#langchain) | [  ⟦T203⟧](https://pypi.org/project/langchain-superpdf/) |
-| [⟦T110⟧](https://github.com/pdfluent/pdfluent-sdk/tree/main/integrations/langchain-pdfluent#readme) | [  ⟦T204⟧](https://pypi.org/project/langchain-pdfluent/) |
-| [⟦T111⟧](https://github.com/lfpalomaresg/tablewise-integrations/tree/main/langchain-tablewise) | [  ⟦T205⟧](https://pypi.org/project/langchain-tablewise/) |
-| [⟦T112⟧](https://cvfile.org) | [  ⟦T206⟧](https://pypi.org/project/langchain-cvfile/) |
-| [⟦T113⟧](https://mesharc.dev/docs/langchain) | [  ⟦T207⟧](https://pypi.org/project/langchain-mesharc/) |
-| [⟦T114⟧](https://docs.airbyte.com/integrations/) | [  ⟦T208⟧](https://pypi.org/project/langchain-airbyte/) |
-| [⟦T115⟧](https://docs.proxyhat.com) | [  ⟦T209⟧](https://pypi.org/project/langchain-proxyhat/) |
-| [⟦T116⟧](https://pypi.org/project/langchain-anytomarkdown/) | [  ⟦T210⟧](https://pypi.org/project/langchain-anytomarkdown/) |
-| [⟦T117⟧](https://soniox.com/docs/stt/concepts/supported-languages) | [  ⟦T211⟧](https://pypi.org/project/langchain-soniox/) |
-| [⟦T118⟧](https://undatas.io) | [  ⟦T212⟧](https://pypi.org/project/langchain-undatasio/) |
-| [⟦T119⟧](https://docs.plasmate.app/integration-langchain) | [  ⟦T213⟧](https://pypi.org/project/langchain-plasmate/) |
-| [⟦T120⟧](https://github.com/agentmail-to/langchain-agentmail) | [  ⟦T214⟧](https://pypi.org/project/langchain-agentmail/) |
-| [⟦T121⟧](https://comment-scraper.com/langchain) | [  ⟦T215⟧](https://pypi.org/project/langchain-comment-scraper/) |
-| [⟦T122⟧](https://github.com/casperkwok/pdfmuse) | [  ⟦T216⟧](https://pypi.org/project/langchain-pdfmuse/) |
-| [⟦T123⟧](https://quanticdata.io/docs/) | [  ⟦T217⟧](https://pypi.org/project/langchain-quanticdata/) |
-| [⟦T124⟧](https://github.com/enconvert/langchain-enconvert) | [  ⟦T218⟧](https://pypi.org/project/langchain-enconvert/) |
-| [⟦T125⟧](https://proxmint.com/docs/langchain) | [  ⟦T219⟧](https://pypi.org/project/langchain-proxmint/) |
-| [⟦T126⟧](https://github.com/bzsanti/oxidize-pdf-integrations/tree/main/langchain) | [  ⟦T220⟧](https://pypi.org/project/langchain-oxidize-pdf/) |
-| [⟦T127⟧](https://github.com/googleapis/langchain-google-el-carro-python/) | [  ⟦T221⟧](https://pypi.org/project/langchain-google-el-carro/) |
-| [⟦T128⟧](https://capslane.com/integrations/langchain) | [  ⟦T222⟧](https://pypi.org/project/capslane/) |
-| [⟦T129⟧](https://github.com/KrushnaVardhanReddy/PaperPilot/tree/main/integrations/langchain-paperpilot#readme) | [  ⟦T223⟧](https://pypi.org/project/langchain-paperpilot/) |
-| [⟦T130⟧](/oss/python/integrations/document_loaders/powerscale) | [  ⟦T224⟧](https://pypi.org/project/powerscale-rag-connector/) |
-| [⟦T131⟧](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme) | [  ⟦T225⟧](https://pypi.org/project/web2md-client/) |
-| [⟦T132⟧](/oss/python/integrations/document_loaders/langsmith) |不适用 |
+| [⟦T39⟧](/oss/python/integrations/document_loaders/google_bigquery) | [  ⟦T137⟧](https://pypi.org/project/langchain-google-community/) |
+| [⟦T40⟧](/oss/python/integrations/document_loaders/google_cloud_storage_directory) | [  ⟦T138⟧](https://pypi.org/project/langchain-google-community/) |
+| [⟦T41⟧](/oss/python/integrations/document_loaders/google_cloud_storage_file) | [  ⟦T139⟧](https://pypi.org/project/langchain-google-community/) |
+| [⟦T42⟧](/oss/python/integrations/document_loaders/google_drive) | [  ⟦T140⟧](https://pypi.org/project/langchain-google-community/) |
+| [⟦T43⟧](/oss/python/integrations/document_loaders/google_speech_to_text) | [  ⟦T141⟧](https://pypi.org/project/langchain-google-community/) |
+| [⟦T44⟧](/oss/python/integrations/document_loaders/astradb) | [  ⟦T142⟧](https://pypi.org/project/langchain-astradb/) |
+| [⟦T45⟧](/oss/python/integrations/document_loaders/oracleai) | [  ⟦T143⟧](https://pypi.org/project/langchain-oracledb/) |
+| [⟦T46⟧](/oss/python/integrations/document_loaders/oracleadb_loader) | [  ⟦T144⟧](https://pypi.org/project/langchain-oracledb/) |
+| [⟦T47⟧](/oss/python/integrations/document_loaders/unstructured_file) | [  ⟦T145⟧](https://pypi.org/project/langchain-unstructured/) |
+| [⟦T48⟧](/oss/python/integrations/document_loaders/google_alloydb) | [  ⟦T146⟧](https://pypi.org/project/langchain-google-alloydb-pg/) |
+| [⟦T49⟧](/oss/python/integrations/document_loaders/docling) | [  ⟦T147⟧](https://pypi.org/project/langchain-docling/) |
+| [⟦T50⟧](/oss/python/integrations/document_loaders/upstage) | [  ⟦T148⟧](https://pypi.org/project/langchain-upstage/) |
+| [⟦T51⟧](https://github.com/pymupdf/langchain-pymupdf4llm) | [  ⟦T149⟧](https://pypi.org/project/langchain-pymupdf4llm/) |
+| [⟦T52⟧](https://docs.cloud.google.com/sql/docs/postgres) | [  ⟦T150⟧](https://pypi.org/project/langchain-google-cloud-sql-pg/) |
+| [⟦T53⟧](https://docs.apify.com/integrations/langchain) | [  ⟦T151⟧](https://pypi.org/project/langchain-apify/) |
+| [⟦T54⟧](https://docs.apify.com/integrations/langchain) | [  ⟦T152⟧](https://pypi.org/project/langchain-apify/) |
+| [⟦T55⟧](/oss/python/integrations/document_loaders/google_firestore) | [  ⟦T153⟧](https://pypi.org/project/langchain-google-firestore/) |
+| [⟦T56⟧](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/integrations.md#langchain) | [  ⟦T154⟧](https://pypi.org/project/opendockit/) |
+| [⟦T57⟧](https://docs.firecrawl.dev) | [  ⟦T155⟧](https://pypi.org/project/langchain-firecrawl/) |
+| [⟦T58⟧](https://github.com/docling-project/docling.rs/blob/master/crates/docling-py/README.md#langchain) | [  ⟦T156⟧](https://pypi.org/project/langchain-docling-rs/) |
+| [⟦T59⟧](/oss/python/integrations/document_loaders/google_spanner) | [  ⟦T157⟧](https://pypi.org/project/langchain-google-spanner/) |
+| [⟦T60⟧](/oss/python/integrations/document_loaders/azure_blob_storage) | [  ⟦T158⟧](https://pypi.org/project/langchain-azure-storage/) |
+| [⟦T61⟧](https://github.com/opendataloader-project/langchain-opendataloader-pdf) | [  ⟦T159⟧](https://pypi.org/project/langchain-opendataloader-pdf/) |
+| [⟦T62⟧](https://dev.writer.com/api-reference/tool-api/pdf-parser#parse-pdf) | [  ⟦T160⟧](https://pypi.org/project/langchain-writer/) |
+| [⟦T63⟧](/oss/python/integrations/document_loaders/docugami) | [  ⟦T161⟧](https://pypi.org/project/docugami-langchain/) |
+| [⟦T64⟧](https://github.com/flatmark-dev/flatmark-integrations/blob/main/langchain/README.md) | [  ⟦T162⟧](https://pypi.org/project/langchain-flatmark/) |
+| [⟦T65⟧](https://www.hyperbrowser.ai/docs/home) | [  ⟦T163⟧](https://pypi.org/project/langchain-hyperbrowser/) |
+| [⟦T66⟧](https://www.importly.io/docs/integrations/langchain) | [  ⟦T164⟧](https://pypi.org/project/langchain-importly/) |
+| [⟦T67⟧](https://pymupdf.readthedocs.io/en/latest/langchain) | [  ⟦T165⟧](https://pypi.org/project/langchain-pymupdf-layout/) |
+| [⟦T68⟧](https://github.com/arsbr/Veritensor) | [  ⟦T166⟧](https://pypi.org/project/veritensor/) |
+| [⟦T69⟧](https://github.com/singlestore-labs/langchain-singlestore/) | [  ⟦T167⟧](https://pypi.org/project/langchain-singlestore/) |
+| [⟦T70⟧](https://docs.spidra.io) | [  ⟦T168⟧](https://pypi.org/project/langchain-spidra/) |
+| [⟦T71⟧](https://github.com/aqib0770/langchain-yt-dlp) | [  ⟦T169⟧](https://pypi.org/project/langchain-yt-dlp/) |
+| [⟦T72⟧](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader) | [  ⟦T170⟧](https://pypi.org/project/langchain-agentreader/) |
+| [⟦T73⟧](https://cellprose.com/guide/) | [  ⟦T171⟧](https://pypi.org/project/langchain-cellprose/) |
+| [⟦T74⟧](https://fastcrw.com) | [  ⟦T172⟧](https://pypi.org/project/langchain-crw/) |
+| [⟦T75⟧](https://github.com/diffbot/langchain-diffbot#crawl-a-site) | [  ⟦T173⟧](https://pypi.org/project/langchain-diffbot/) |
+| [⟦T76⟧](https://github.com/diffbot/langchain-diffbot#extract-a-url) | [  ⟦T174⟧](https://pypi.org/project/langchain-diffbot/) |
+| [⟦T77⟧](https://developer.box.com/) | [  ⟦T175⟧](https://pypi.org/project/langchain-box/) |
+| [⟦T78⟧](https://docs.otari.ai/guides/integrations/langchain#images-and-audio) | [  ⟦T176⟧](https://pypi.org/project/langchain-otari/) |
+| [⟦T79⟧](https://docs.otari.ai/guides/integrations/langchain#retrieve-snippets-and-load-pages) | [  ⟦T177⟧](https://pypi.org/project/langchain-otari/) |
+| [⟦T80⟧](https://readanydoc.com/docs/guides/integrations/) | [  ⟦T178⟧](https://pypi.org/project/langchain-readanydoc/) |
+| [⟦T81⟧](https://github.com/Omniwot/section-anything/tree/main/packages/langchain-section-anything) | [  ⟦T179⟧](https://pypi.org/project/langchain-section-anything/) |
+| [⟦T82⟧](https://docs.xns.tech) | [  ⟦T180⟧](https://pypi.org/project/langchain-xns/) |
+| [⟦T83⟧](https://docs.xns.tech) | [  ⟦T181⟧](https://pypi.org/project/langchain-xns/) || [⟦T84⟧](/oss/python/integrations/document_loaders/google_bigtable) | [  ⟦T182⟧](https://pypi.org/project/langchain-google-bigtable/) |
+| [⟦T85⟧](https://transcriptfetch.com/docs/langchain) | [  ⟦T183⟧](https://pypi.org/project/langchain-transcriptfetch/) |
+| [⟦T86⟧](https://github.com/nace-ai/langchain-nace#documents-ndi) | [  ⟦T184⟧](https://pypi.org/project/langchain-nace/) |
+| [⟦T87⟧](https://github.com/10Pines/langchain-outline) | [  ⟦T185⟧](https://pypi.org/project/langchain-outline/) |
+| [⟦T88⟧](/oss/python/integrations/document_loaders/google_cloud_sql_mysql) | [  ⟦T186⟧](https://pypi.org/project/langchain-google-cloud-sql-mysql/) |
+| [⟦T89⟧](https://mineru.net) | [  ⟦T187⟧](https://pypi.org/project/langchain-mineru/) |
+| [⟦T90⟧](https://datainsight.polarisoffice.com/playground) | [  ⟦T188⟧](https://pypi.org/project/langchain-polaris-ai-datainsight/) |
+| [⟦T91⟧](https://opedd.com/for-ai-agents) | [  ⟦T189⟧](https://pypi.org/project/langchain-opedd/) |
+| [⟦T92⟧](https://replylayer.ai/docs/guides/langchain) | [  ⟦T190⟧](https://pypi.org/project/langchain-replylayer/) |
+| [⟦T93⟧](https://docs.hydrafetch.com) | [  ⟦T191⟧](https://pypi.org/project/langchain-hydrafetch/)​​ |
+| [⟦T94⟧](https://github.com/fastocr-org/langchain-fastocr#readme) | [  ⟦T192⟧](https://pypi.org/project/langchain-fastocr/) |
+| [⟦T95⟧](https://anakin.io/docs/documentation) | [  ⟦T193⟧](https://pypi.org/project/langchain-anakin/) |
+| [⟦T96⟧](https://github.com/dong7812/dompruner-py) | [  ⟦T194⟧](https://pypi.org/project/dompruner/) |
+| [⟦T97⟧](https://github.com/jaypakdevkr/HWP-Loader) | [  ⟦T195⟧](https://pypi.org/project/langchain-hwp-hwpx-loader/) |
+| [⟦T98⟧](https://www.easytranscriber.com/docs/langchain) | [  ⟦T196⟧](https://pypi.org/project/langchain-easytranscriber/) |
+| [⟦T99⟧](/oss/python/integrations/document_loaders/google_classroom) | [  ⟦T197⟧](https://pypi.org/project/langchain-google-classroom/) |
+| [⟦T100⟧](https://www.paddleocr.com) | [  ⟦T198⟧](https://pypi.org/project/langchain-paddleocr/) |
+| [⟦T101⟧](https://github.com/undacmic/langchain-pdf-inspector) | [  ⟦T199⟧](https://pypi.org/project/langchain-pdf-inspector/) |
+| [⟦T102⟧](https://github.com/kineticadb/langchain-kinetica) | [  ⟦T200⟧](https://pypi.org/project/langchain-kinetica/) |
+| [⟦T103⟧](/oss/python/integrations/document_loaders/google_datastore) | [  ⟦T201⟧](https://pypi.org/project/langchain-google-datastore/) |
+| [⟦T104⟧](/oss/python/integrations/document_loaders/google_cloud_sql_mssql) | [  ⟦T202⟧](https://pypi.org/project/langchain-google-cloud-sql-mssql/) |
+| [⟦T105⟧](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader) | [  ⟦T203⟧](https://pypi.org/project/langchain-getyoutubetranscript/) |
+| [⟦T106⟧](/oss/python/integrations/document_loaders/google_memorystore_redis) | [  ⟦T204⟧](https://pypi.org/project/langchain-google-memorystore-redis/) |
+| [⟦T107⟧](https://lyrenth.com/docs/integrations) | [  ⟦T205⟧](https://pypi.org/project/langchain-lyrenth/) |
+| [⟦T108⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Loader.md#alfrescoloader) | [  ⟦T206⟧](https://pypi.org/project/langchain-opendma/) |
+| [⟦T109⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Loader.md) | [  ⟦T207⟧](https://pypi.org/project/langchain-opendma/) |
+| [⟦T110⟧](https://webcrawlerapi.com/docs/sdk/langchain) | [  ⟦T208⟧](https://pypi.org/project/webcrawlerapi-langchain/) |
+| [⟦T111⟧](https://docs.agentql.com/home) | [  ⟦T209⟧](https://pypi.org/project/langchain-agentql/) |
+| [⟦T112⟧](https://superpdf.ai/docs/python/langchain-llamaindex#langchain) | [  ⟦T210⟧](https://pypi.org/project/langchain-superpdf/) |
+| [⟦T113⟧](https://github.com/pdfluent/pdfluent-sdk/tree/main/integrations/langchain-pdfluent#readme) | [  ⟦T211⟧](https://pypi.org/project/langchain-pdfluent/) |
+| [⟦T114⟧](https://github.com/lfpalomaresg/tablewise-integrations/tree/main/langchain-tablewise) | [  ⟦T212⟧](https://pypi.org/project/langchain-tablewise/) |
+| [⟦T115⟧](https://cvfile.org) | [  ⟦T213⟧](https://pypi.org/project/langchain-cvfile/) |
+| [⟦T116⟧](https://mesharc.dev/docs/langchain) | [  ⟦T214⟧](https://pypi.org/project/langchain-mesharc/) |
+| [⟦T117⟧](https://docs.airbyte.com/integrations/) | [  ⟦T215⟧](https://pypi.org/project/langchain-airbyte/) |
+| [⟦T118⟧](https://pypi.org/project/langchain-anytomarkdown/) | [  ⟦T216⟧](https://pypi.org/project/langchain-anytomarkdown/) |
+| [⟦T119⟧](https://soniox.com/docs/stt/concepts/supported-languages) | [  ⟦T217⟧](https://pypi.org/project/langchain-soniox/) |
+| [⟦T120⟧](https://undatas.io) | [  ⟦T218⟧](https://pypi.org/project/langchain-undatasio/) |
+| [⟦T121⟧](https://docs.plasmate.app/integration-langchain) | [  ⟦T219⟧](https://pypi.org/project/langchain-plasmate/) |
+| [⟦T122⟧](https://github.com/agentmail-to/langchain-agentmail) | [  ⟦T220⟧](https://pypi.org/project/langchain-agentmail/) |
+| [⟦T123⟧](https://comment-scraper.com/langchain) | [  ⟦T221⟧](https://pypi.org/project/langchain-comment-scraper/) |
+| [⟦T124⟧](https://github.com/casperkwok/pdfmuse) | [  ⟦T222⟧](https://pypi.org/project/langchain-pdfmuse/) |
+| [⟦T125⟧](https://quanticdata.io/docs/) | [  ⟦T223⟧](https://pypi.org/project/langchain-quanticdata/) |
+| [⟦T126⟧](https://github.com/enconvert/langchain-enconvert) | [  ⟦T224⟧](https://pypi.org/project/langchain-enconvert/) |
+| [⟦T127⟧](https://proxmint.com/docs/langchain) | [  ⟦T225⟧](https://pypi.org/project/langchain-proxmint/) |
+| [⟦T128⟧](https://github.com/bzsanti/oxidize-pdf-integrations/tree/main/langchain) | [  ⟦T226⟧](https://pypi.org/project/langchain-oxidize-pdf/) |
+| [⟦T129⟧](https://github.com/ProxyHatCom/langchain-proxyhat#readme) | [  ⟦T227⟧](https://pypi.org/project/langchain-proxyhat/) |
+| [⟦T130⟧](https://github.com/googleapis/langchain-google-el-carro-python/) | [  ⟦T228⟧](https://pypi.org/project/langchain-google-el-carro/) |
+| [⟦T131⟧](https://capslane.com/integrations/langchain) | [  ⟦T229⟧](https://pypi.org/project/capslane/) |
+| [⟦T132⟧](https://github.com/KrushnaVardhanReddy/PaperPilot/tree/main/integrations/langchain-paperpilot#readme) | [  ⟦T230⟧](https://pypi.org/project/langchain-paperpilot/) |
+| [⟦T133⟧](https://github.com/guptaprakhariitr/citrel-reader-python#langchain) | [  ⟦T231⟧](https://pypi.org/project/citrel-reader/) |
+| [⟦T134⟧](/oss/python/integrations/document_loaders/powerscale) | [  ⟦T232⟧](https://pypi.org/project/powerscale-rag-connector/) |
+| [⟦T135⟧](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme) | [  ⟦T233⟧](https://pypi.org/project/web2md-client/) |
+| [⟦T136⟧](/oss/python/integrations/document_loaders/langsmith) |不适用 |
 
 ***
 

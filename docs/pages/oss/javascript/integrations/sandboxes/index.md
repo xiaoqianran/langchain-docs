@@ -18,6 +18,12 @@ CreateOS Sandbox
 
 [Open](https://createos.sh/docs/Sandbox/Overview)
 
+![](https://mintcdn.com/langchain-5e9cc07a/PCGxWoo9RtBHvm2B/images/providers/light/fly-io.svg?fit=max\&auto=format\&n=PCGxWoo9RtBHvm2B\&q=85\&s=eba8a2508bfccd3931c478166d74d03b)
+
+Fly.io Sprites
+
+[Open](https://github.com/superfly/sprites-langchain/tree/main/js#readme)
+
 ![](https://mintcdn.com/langchain-5e9cc07a/Tz8fh3A43FeUPf69/images/providers/light/deno.svg?fit=max\&auto=format\&n=Tz8fh3A43FeUPf69\&q=85\&s=8d213b0000104542fcaa7ab160595224)
 
 Deno

@@ -71,7 +71,7 @@ The below document loaders allow you to load webpages.
 | [Firecrawl](https://docs.firecrawl.dev) | Turns websites into clean, LLM-ready data via scrape/crawl/map/extract/search | API |
 | [Hyperbrowser](https://docs.hyperbrowser.ai) | Platform for running and scaling headless browsers, can be used to scrape/crawl any site | API |
 | [OpeddFeedLoader](https://opedd.com/for-ai-agents) | Load a licensed Opedd content catalog as Documents with licensing provenance | API |
-| [ProxyHatLoader](https://docs.proxyhat.com) | Load web pages through ProxyHat residential proxies as Documents | API |
+| [ProxyHatLoader](https://github.com/ProxyHatCom/langchain-proxyhat#readme) | Load web pages through ProxyHat residential proxies as Documents | API |
 | [AgentQL](https://docs.agentql.com/) | Web interaction and structured data extraction from any web page using an AgentQL query or a Natural Language prompt | API |
 | [CRW](https://fastcrw.com) | Open-source Firecrawl-compatible web scraper via local binary or fastcrw.com cloud | Package |
 | [Plasmate](https://docs.plasmate.app/integration-langchain) | Agent-native headless browser with Set of Mark (SOM) structured UI extraction | Package |
@@ -180,12 +180,15 @@ The below document loaders allow you to load data from common data formats.
 | [`DiffbotCrawlLoader`](https://github.com/diffbot/langchain-diffbot#crawl-a-site) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-diffbot/month)](https://pypi.org/project/langchain-diffbot/) |
 | [`DiffbotExtractLoader`](https://github.com/diffbot/langchain-diffbot#extract-a-url) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-diffbot/month)](https://pypi.org/project/langchain-diffbot/) |
 | [`langchain_box`](https://developer.box.com/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-box/month)](https://pypi.org/project/langchain-box/) |
+| [`OtariAudioTranscriptionLoader`](https://docs.otari.ai/guides/integrations/langchain#images-and-audio) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-otari/month)](https://pypi.org/project/langchain-otari/) |
+| [`OtariWebLoader`](https://docs.otari.ai/guides/integrations/langchain#retrieve-snippets-and-load-pages) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-otari/month)](https://pypi.org/project/langchain-otari/) |
 | [`ReadAnyDocLoader`](https://readanydoc.com/docs/guides/integrations/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-readanydoc/month)](https://pypi.org/project/langchain-readanydoc/) |
 | [`SectionAnythingLoader`](https://github.com/Omniwot/section-anything/tree/main/packages/langchain-section-anything) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-section-anything/month)](https://pypi.org/project/langchain-section-anything/) |
 | [`XNSBlobLoader`](https://docs.xns.tech) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-xns/month)](https://pypi.org/project/langchain-xns/) |
 | [`XNSLoader`](https://docs.xns.tech) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-xns/month)](https://pypi.org/project/langchain-xns/) |
 | [`Google bigtable`](/oss/python/integrations/document_loaders/google_bigtable) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-bigtable/month)](https://pypi.org/project/langchain-google-bigtable/) |
 | [`TranscriptFetchLoader`](https://transcriptfetch.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-transcriptfetch/month)](https://pypi.org/project/langchain-transcriptfetch/) |
+| [`NaceDocumentLoader`](https://github.com/nace-ai/langchain-nace#documents-ndi) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nace/month)](https://pypi.org/project/langchain-nace/) |
 | [`Outline`](https://github.com/10Pines/langchain-outline) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-outline/month)](https://pypi.org/project/langchain-outline/) |
 | [`Google cloud SQL for mysql`](/oss/python/integrations/document_loaders/google_cloud_sql_mysql) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-cloud-sql-mysql/month)](https://pypi.org/project/langchain-google-cloud-sql-mysql/) |
 | [`MinerULoader`](https://mineru.net) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mineru/month)](https://pypi.org/project/langchain-mineru/) |
@@ -217,7 +220,6 @@ The below document loaders allow you to load data from common data formats.
 | [`CVFileLoader`](https://cvfile.org) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cvfile/month)](https://pypi.org/project/langchain-cvfile/) |
 | [`MeshArcLoader`](https://mesharc.dev/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mesharc/month)](https://pypi.org/project/langchain-mesharc/) |
 | [`AirbyteLoader`](https://docs.airbyte.com/integrations/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-airbyte/month)](https://pypi.org/project/langchain-airbyte/) |
-| [`ProxyHatLoader`](https://docs.proxyhat.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxyhat/month)](https://pypi.org/project/langchain-proxyhat/) |
 | [`AnyToMarkdownLoader`](https://pypi.org/project/langchain-anytomarkdown/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-anytomarkdown/month)](https://pypi.org/project/langchain-anytomarkdown/) |
 | [`Soniox`](https://soniox.com/docs/stt/concepts/supported-languages) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-soniox/month)](https://pypi.org/project/langchain-soniox/) |
 | [`Undatasio`](https://undatas.io) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-undatasio/month)](https://pypi.org/project/langchain-undatasio/) |
@@ -229,9 +231,11 @@ The below document loaders allow you to load data from common data formats.
 | [`EnconvertLoader`](https://github.com/enconvert/langchain-enconvert) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-enconvert/month)](https://pypi.org/project/langchain-enconvert/) |
 | [`ProxmintLoader`](https://proxmint.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxmint/month)](https://pypi.org/project/langchain-proxmint/) |
 | [`OxidizePdfLoader`](https://github.com/bzsanti/oxidize-pdf-integrations/tree/main/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-oxidize-pdf/month)](https://pypi.org/project/langchain-oxidize-pdf/) |
+| [`ProxyHatLoader`](https://github.com/ProxyHatCom/langchain-proxyhat#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxyhat/month)](https://pypi.org/project/langchain-proxyhat/) |
 | [`Google el carro for Oracle workloads`](https://github.com/googleapis/langchain-google-el-carro-python/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-el-carro/month)](https://pypi.org/project/langchain-google-el-carro/) |
 | [`CapslaneLoader`](https://capslane.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/capslane/month)](https://pypi.org/project/capslane/) |
 | [`PaperPilotLoader`](https://github.com/KrushnaVardhanReddy/PaperPilot/tree/main/integrations/langchain-paperpilot#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-paperpilot/month)](https://pypi.org/project/langchain-paperpilot/) |
+| [`CitrelReaderLoader`](https://github.com/guptaprakhariitr/citrel-reader-python#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/citrel-reader/month)](https://pypi.org/project/citrel-reader/) |
 | [`PowerScaleDocumentLoader`](/oss/python/integrations/document_loaders/powerscale) | [  ![Downloads per month](https://static.pepy.tech/badge/powerscale-rag-connector/month)](https://pypi.org/project/powerscale-rag-connector/) |
 | [`Web2MDLoader`](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/web2md-client/month)](https://pypi.org/project/web2md-client/) |
 | [`LangSmithLoader`](/oss/python/integrations/document_loaders/langsmith) | N/A |

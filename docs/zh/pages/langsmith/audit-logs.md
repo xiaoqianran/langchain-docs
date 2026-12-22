@@ -14,8 +14,8 @@ LangSmith 审核日志提供组织内所采取的管理和配置操作的防篡�
 
 * **谁**删除了 API 密钥、数据集或部署？
 * **什么时候**邀请新成员、修改角色或更新示例？
-* **什么**计费、SSO 或数据保留配置发生了变化？
-* **哪些**数据集、代理、代理环境或提示 Webhooks 被修改？
+* **什么**计费、SSO 或数据保留配置发生了更改？
+* **哪些**数据集、代理、代理环境或提示 Webhook 被修改？
 
 审核日志对于安全审查、合规性要求和一般操作可见性非常有用。
 
@@ -26,13 +26,17 @@ LangSmith 审核日志提供组织内所采取的管理和配置操作的防篡�
 
 ## 记录什么审核日志记录对组织设置、成员资格、凭据、工作区和其他资源的更改。每个事件包括时间戳、参与者、操作名称、受影响的资源以及是否成功。有关操作名称的完整列表，请参阅[Tracked operations reference](#tracked-operations-reference)。
 
+### SSO 配置事件
+
+在 LangSmith 云和自托管 Helm 图表版本 0.19.0-rc.37 或更高版本上，筛选 `provision_sso_user` 以查看 [just-in-time provisioning](/langsmith/jit-invite-sso#jit-provisioning) 在 SSO 登录期间何时创建组织或工作区成员身份。 LangSmith 为新成员记录一个组织范围的事件，并将配置的用户标识为参与者。不创建成员资格的登录不会产生此事件。
+
+在 API 响应中，`unmapped.original_audit_log.enrichments.sso_provisioning` 标识登录方法（`saml`、`oidc` 或 `self_hosted_oidc`），并包含所创建成员资格的角色 ID 和工作区 ID（如果适用）。在没有工作区过滤器的情况下在组织范围内进行查询。即使配置将用户添加到工作区，该事件也没有 `workspace_id`。
+
 ## 在UI中查看审核日志
 
-具有 `organization:audit-logs:read` 的用户可以从 **组织设置 > 审核日志** 浏览审核日志。
+具有 `organization:audit-logs:read` 的用户可以从 **组织设置 > 审核日志** 浏览审核日志。该表显示每个事件的时间、参与者、工作区、操作、状态和受影响的资源。单击一行可查看 JSON 格式的完整原始事件。使用表格上方的过滤器来缩小结果范围。
 
-该表显示每个事件的时间、参与者、工作区、操作、状态和受影响的资源。单击一行可查看 JSON 格式的完整原始事件。使用表格上方的过滤器来缩小结果范围。
-
-审核日志也可通过 [API](#query-audit-logs-via-api) 获得。
+审核日志也可通过 [API](#query-audit-logs-via-api) 获取。
 
 ## 保留
 
@@ -42,7 +46,9 @@ LangSmith 审核日志提供组织内所采取的管理和配置操作的防篡�
 
 审核日志适用于运行 Helm Chart **0.12.33** 或更高版本的 [self-hosted](/langsmith/self-hosted) LangSmith 实例。随着时间的推移，个别业务的覆盖范围不断扩大。介绍各个操作的图表版本请参见[Self-hosted version availability](#self-hosted-version-availability)。
 
-升级后，请使用以下选项之一启用审核日志：* **为特定组织启用：** 针对您的 LangSmith PostgreSQL 数据库运行以下命令，将 `<organization_id>` 替换为从 UI 中的组织设置页面复制的 ID：
+升级后，请使用以下选项之一启用审核日志：
+
+* **为特定组织启用：** 针对您的 LangSmith PostgreSQL 数据库运行以下命令，将 `<organization_id>` 替换为从 UI 中的组织设置页面复制的 ID：
 
   ```sql theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   UPDATE organizations SET config = config || '{"can_use_audit_logs": true}' WHERE id = '<organization_id>' AND NOT is_personal;
@@ -58,11 +64,9 @@ LangSmith 审核日志提供组织内所采取的管理和配置操作的防篡�
   >
   > 此环境变量对个人组织没有影响。
 
-有关自托管版本的更多详细信息，请参阅[self-hosted changelog](/langsmith/self-hosted-changelog)。
+有关自托管版本的更多详细信息，请参阅 [self-hosted changelog](/langsmith/self-hosted-changelog)。
 
-## 通过API查询审计日志
-
-使用 `GET /api/v1/audit-logs` 端点 ([API reference](/langsmith/smith-api/audit-logs/get-audit-logs)) 检索审核日志事件。结果遵循 [OCSF API Activity](https://schema.ocsf.io/1.7.0/classes/api_activity) 模式。
+## 通过API查询审计日志使用 `GET /api/v1/audit-logs` 端点 ([API reference](/langsmith/smith-api/audit-logs/get-audit-logs)) 检索审核日志事件。结果遵循 [OCSF API Activity](https://schema.ocsf.io/1.7.0/classes/api_activity)​​ 模式。
 
 ### 请求示例
 
@@ -81,16 +85,18 @@ curl -G \
 
 ## 响应格式
 
-审核日志事件以 [OCSF v1.7.0 API Activity (Class UID 6003)](https://schema.ocsf.io/1.7.0/classes/api_activity) 格式返回。关键领域：|领域 |描述 |
+审核日志事件以 [OCSF v1.7.0 API Activity (Class UID 6003)](https://schema.ocsf.io/1.7.0/classes/api_activity) 格式返回。关键领域：
+
+|领域 |描述 |
 | - | - |
 | `actor.user.uid` |执行操作的用户的 UUID。 |
-| `actor.user.credential_uid` | UUID of the API key, PAT, or service key used to authenticate the request. `null` if the user authenticated via session (e.g., the UI). |
-| `api.operation` | The LangSmith operation name (e.g., `create_api_key`, `delete_workspace`).有关所有值，请参阅[Tracked operations reference](#tracked-operations-reference)。 |
+| `actor.user.credential_uid` |用于验证请求的 API 密钥、PAT 或服务密钥的 UUID。 `null` 如果用户通过会话（例如 UI）进行身份验证。 |
+| `api.operation` | LangSmith 操作名称（例如，`create_api_key`、`delete_workspace`）。有关所有值，请参阅[Tracked operations reference](#tracked-operations-reference)。 |
 | `status` | `Success`、`Failure` 或 `Unknown`。 |
-| `resources` | List of UUIDs for the resources affected by the operation (e.g., the role that was updated, the workspace that was created). |
+| `resources` |受操作影响的资源的 UUID 列表（例如，更新的角色、创建的工作区）。 |
 | `metadata.uid` |此审核日志事件的唯一标识符。 |
-| `unmapped.original_audit_log` | The full LangSmith-native audit log record, including `organization_id` and `workspace_id`. |
-| `unmapped.original_audit_log.enrichments.resource_owner_ls_user_id` |拥有操作所操作资源的成员的 UUID，用于记录该资源的操作，例如停用或删除个人访问令牌。 A value different from `actor.user.uid` means an administrator acted on another member's resource. |
+| `unmapped.original_audit_log` |完整的LangSmith原生审计日志记录，包括`organization_id`和`workspace_id`。 |
+| `unmapped.original_audit_log.enrichments.resource_owner_ls_user_id` |拥有操作所操作资源的成员的 UUID，用于记录该资源的操作，例如停用或删除个人访问令牌。与`actor.user.uid`不同的值表示管理员对另一个成员的资源进行了操作。 |
 
 ## 转发到外部系统要将审核日志事件转发到外部 SIEM 或日志记录平台，请运行一个计划函数来提取每个新的事件窗口。在当前时间前 2 分钟结束每个窗口，因为事件可能会在请求后大约一分钟出现。有关完整方法和 Splunk 的有效示例，请参阅 [Forward audit logs to a SIEM](/langsmith/audit-logs-siem)。
 
@@ -100,17 +106,17 @@ curl -G \
 
 ## 自托管版本可用性
 
-以下列表提供了介绍每个操作的 [self-hosted](/langsmith/self-hosted) Helm 图表版本。所有后续版本都可以进行操作。本节仅适用于[self-hosted](/langsmith/self-hosted)部署；在 LangSmith [cloud](/langsmith/cloud) 上，所有列出的操作都可用。
+以下列表提供了介绍每个操作的 [self-hosted](/langsmith/self-hosted) Helm 图表版本。所有后续版本都可以进行操作。本节仅适用于[self-hosted](/langsmith/self-hosted)部署；在 LangSmith [cloud](/langsmith/cloud) 上，所有列出的操作都可用。有关 `provision_sso_user` 的预发布报道，请参阅 [SSO provisioning events](#sso-provisioning-events)。
 
 > [!注意]
 >
-> `0.15.0-rc.*` 候选版本中引入的操作可在 `0.15.0` 稳定版本及更高版本中使用。通道详情请参考[Release policy](/langsmith/release-versions)​​。
+> `0.15.0-rc.*` 候选版本中引入的操作可在 `0.15.0` 稳定版本及更高版本中使用。频道详情请参阅[Release policy](/langsmith/release-versions)。
 
 > [手风琴] 0.12.33
 >
 > `add_member_to_workspace`、`add_members_to_workspace_batch`、`cancel_bulk_export`、`create_api_key`、`create_bulk_export`、`create_bulk_export_destination`、`create_personal_access_token`、`create_service_key`、`create_tag_key`、`create_tag_value`、 `create_tagging`、`create_workspace`、`delete_api_key`、`delete_personal_access_token`、`delete_service_key`、`delete_tag_key`、`delete_tag_value`、`delete_tagging`、`delete_usage_limit`、`delete_workspace`、 `delete_workspace_member`、`delete_workspace_pending_member`、`set_tenant_handle`、`unshare_entities`、`update_organization_info`、`update_tag_key`、`update_tag_value`、`update_ttl_settings`、`update_usage_limit`、`update_workspace`、 `update_workspace_member`、`update_workspace_secrets`> [手风琴] 0.12.34
 >
-> `add_basic_auth_users_to_org`、`clone_chart_section`、`confirm_payment_checkout_session`、`create_chart`、`create_chart_section`、`create_deployment`、`create_model_price_map`、`create_org_chart`、`create_org_chart_section`、`create_payment_account_link`、 `create_payment_checkout_session`、`create_payment_setup_intent`、`create_role`、`create_sso_settings`、`delete_chart`、`delete_chart_section`、`delete_deployment`、`delete_model_price_map`、`delete_org_chart`、`delete_org_chart_section`、 `delete_org_member`、`delete_org_pending_member`、`delete_role`、`delete_sso_settings`、`invite_user_to_org`、`invite_users_to_org_batch`、`update_basic_auth_user`、`update_business_info`、`update_chart`、`update_chart_section`、 `update_default_sso_provision_organization`、`update_deployment`、`update_login_methods`、`update_model_price_map`、`update_org_chart`、`update_org_chart_section`、`update_org_member`、`update_payment_method`、`update_payment_plan`、`update_role`、 `update_sso_settings`
+> `add_basic_auth_users_to_org`、`clone_chart_section`、`confirm_payment_checkout_session`、`create_chart`、`create_chart_section`、`create_deployment`、`create_model_price_map`、`create_org_chart`、`create_org_chart_section`、`create_payment_account_link`、 `create_payment_checkout_session`、`create_payment_setup_intent`、`create_role`、`create_sso_settings`、`delete_chart`、`delete_chart_section`、`delete_deployment`、`delete_model_price_map`、`delete_org_chart`、`delete_org_chart_section`、 `delete_org_member`、`delete_org_pending_member`、`delete_role`、`delete_sso_settings`、`invite_user_to_org`、`invite_users_to_org_batch`、`update_basic_auth_user`、`update_business_info`、`update_chart`、`update_chart_section`、 `update_default_sso_provision_organization`、`update_deployment`、`update_login_methods`、`update_model_price_map`、`update_org_chart`、`update_org_chart_section`、`update_org_member`、`update_payment_method`、`update_payment_plan`、 `update_role`、`update_sso_settings`
 
 > [手风琴] 0.13.3
 >
@@ -148,7 +154,7 @@ curl -G \
 
 > [手风琴] 谁可以查看审核日志？
 >
-> 具有`organization:audit-logs:read`的用户可以访问审核日志。 [**Organization Admin**](/langsmith/rbac#organization-admin) 和 [**Organization Operator**](/langsmith/rbac#organization-operator) 角色包含此权限。工作区级别角色不提供审核日志访问权限。> [accordion] Plus 或 Developer 计划中是否提供审核日志？
+> 具有 `organization:audit-logs:read` 的用户可以访问审核日志。 [**Organization Admin**](/langsmith/rbac#organization-admin) 和 [**Organization Operator**](/langsmith/rbac#organization-operator) 角色包含此权限。工作区级别角色不提供审核日志访问权限。> [accordion] Plus 或 Developer 计划中是否提供审核日志？
 >
 > 不需要。审核日志是一项企业功能。计划详情请参阅[pricing](https://www.langchain.com/pricing)。
 

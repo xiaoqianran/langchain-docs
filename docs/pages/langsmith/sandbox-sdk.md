@@ -319,7 +319,7 @@ const link = await sandbox.generateDownloadURL("/app/report.csv", {
 console.log(link.download_url);
 ```
 
-Omit the expiry for a link that never expires. Do not modify the file afterwards: a link is pinned to a path, not to a snapshot of the contents, so a later write may or may not be reflected in what the link serves. See [Sandbox download links](/langsmith/sandbox-download-links) for options and security considerations.
+On LangSmith Cloud, the link serves a copy of the file. To share an update, generate a new link after the file finishes writing. LangSmith stops serving the copy when the link expires or the sandbox is deleted. Cached or downloaded copies can remain accessible. See [Sandbox download links](/langsmith/sandbox-download-links) for limits and legacy behavior.
 
 ## Mount a Context Hub repo
 

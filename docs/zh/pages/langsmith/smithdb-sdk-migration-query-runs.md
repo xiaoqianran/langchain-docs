@@ -40,7 +40,7 @@
 > | - | - |
 > | `client.listRuns()` | `client.runs.query()`（别名为`client.runs.queryV2()`）|
 >
-> 有关完整参数和字段列表，请参阅[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Runs/queryV2)。> [选项卡] Java
+> 完整参数和字段列表请参见[reference](https://reference.langchain.com/javascript/langsmith/_openapi_client/Langsmith/Runs/queryV2)。> [选项卡] Java
 >
 > |之前 |之后|
 > | - | - |
@@ -74,29 +74,32 @@
 >
 >> [!警告]
 >>
->> `min_start_time` 省略时默认为 **1 天前**。没有 `start_time` 的 `list_runs` 返回所有历史运行；没有 `min_start_time` 的 `runs.query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `min_start_time`。
+>> `min_start_time` 省略时默认为 **1 天前**。 `list_runs` 没有 `start_time` 返回所有历史运行；没有 `min_start_time` 的 `runs.query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `min_start_time`。
+>>
+>> 一次查询最多可以跨越401天（`max_start_time`减去`min_start_time`）；更广泛的范围返回 HTTP 400。`min_start_time` 包含在内，`max_start_time` 排除。对于较长的历史记录，请将范围分割为相邻窗口，并将每个窗口的 `max_start_time` 作为下一个窗口的 `min_start_time` 传递。
 >
 > |之前 (`list_runs`) |之后(`runs.query`) |笔记|
-> | - | - | - |
-> | `project_name` | *（已删除）* |将 `project_ids` 与 UUID 一起使用 - 请参阅上面的警告 |
+> | - | - | - |> | `project_name` | *（已删除）* |将 `project_ids` 与 UUID 一起使用 - 请参阅上面的警告 |
 > | `project_id` | `project_ids` |现在拿出一个清单；与 `reference_dataset_id` 互斥 |
-> | `run_type` | `run_type` |值现在必须为大写：`"LLM"`、`"CHAIN"`、`"TOOL"`、`"RETRIEVER"`、`"EMBEDDING"`、`"PROMPT"`、`"PARSER"` |
-> | `trace_id` | `trace_id` |不变 |> | `reference_example_id` | `reference_examples` |现在获取 UUID 列表 |
+> | `run_type` | `run_type` |使用大写 SDK 值：`"LLM"`、`"CHAIN"`、`"TOOL"`、`"RETRIEVER"`、`"EMBEDDING"`、`"PROMPT"`、`"PARSER"` |
+> | `trace_id` | `trace_id` |不变 |
+> | `reference_example_id` | `reference_examples` |现在获取 UUID 列表 |
 > | `query` | *（已删除）* |没有同等的 |
 > | `filter` | `filter` | SmithDB 支持的部署支持 V2 语法 |
 > | `trace_filter` | `trace_filter` |不变 |
 > | `tree_filter` | `tree_filter` |不变 |
 > | `is_root` | `is_root` |不变 |
-> | `parent_run_id` | *（已删除）* |没有同等的 |
-> | `start_time` | `min_start_time` |更名；默认为 1 天前 - 请参阅上面的警告 |
+> | `parent_run_id` | *（已删除）* |没有同等的|
+> | `start_time` | `min_start_time` |更名；包含下限，默认为 1 天前 - 请参阅上面的警告 |
 > | `error` | `has_error` |更名|
 > | `run_ids` | `ids` |更名|
 > | `select` | `selects` |字段名称现在为大写（`"NAME"`、`"STATUS"` 等）|
 > | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 次运行后的 `break` 可以保持“最新的 N”代码正常工作 |
-> | *（不可用）* | `max_start_time` | `start_time` 的上限；默认为现在 |
-> | *（不可用）* | `page_size` |每个请求结果计数（默认 100，最大 1000）|
+> | *（不可用）* | `max_start_time` | `start_time` 的独家上限；默认为现在（从 `min_start_time` 开始最多 401 天）|> | *（不可用）* | `page_size` |每个请求结果计数（默认 100，最大 1000）|
 > | *（不可用）* | `reference_dataset_id` |替代`project_ids`；互斥|
-> | *（不可用）* | `cursor` |从上一个响应中传递 `next_cursor` 以获取下一页 |> [选项卡] TypeScript
+> | *（不可用）* | `cursor` |从上一个响应中传递 `next_cursor` 以获取下一页 |
+
+> [选项卡] TypeScript
 >
 >> [!警告]
 >>
@@ -104,128 +107,137 @@
 >
 >> [!警告]
 >>
->> `min_start_time` 省略时默认为 **1 天前**。没有 `startTime` 的 `listRuns` 返回所有历史运行；没有 `min_start_time` 的 `client.runs.query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `min_start_time`。
+>> `min_start_time` 省略时默认为 **1 天前**。没有 `startTime` 的 `listRuns` 返回所有历史运行；不带 `min_start_time` 的 `client.runs.query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的`min_start_time`。
+>>
+>> 一次查询最多可以跨越401天（`max_start_time`减去`min_start_time`）；更广泛的范围返回 HTTP 400。`min_start_time` 包含在内，`max_start_time` 排除。对于较长的历史记录，请将范围拆分为相邻窗口，并将每个窗口的 `max_start_time` 作为下一个窗口的 `min_start_time` 传递。
 >
-> |之前 (`listRuns`) |之后(`client.runs.query`)|笔记|
+> |之前 (`listRuns`) | (`client.runs.query`)之后|笔记|
 > | - | - | - |
 > | `projectName` | *（已删除）* |将 `project_ids` 与 UUID 一起使用 - 请参阅上面的警告 |
-> | `projectId` | `project_ids` |更名为`snake_case`；现在需要一个列表；与 `reference_dataset_id` 互斥 |
-> | `runType` | `run_type` |更名为`snake_case`；值现在必须为大写：`"LLM"`、`"CHAIN"`、`"TOOL"`、`"RETRIEVER"`、`"EMBEDDING"`、`"PROMPT"`、`"PARSER"` |
+> | `projectId` | `project_ids` |更名为`snake_case`；现在需要一个列表；与 `reference_dataset_id` 互斥 |> | `runType` | `run_type` |更名为`snake_case`。使用大写 SDK 值：`"LLM"`、`"CHAIN"`、`"TOOL"`、`"RETRIEVER"`、`"EMBEDDING"`、`"PROMPT"`、`"PARSER"` |
 > | `traceId` | `trace_id` |更名为`snake_case` |
 > | `referenceExampleId` | `reference_examples` |更名为`snake_case`；现在获取 UUID 列表 |
-> | `query` | *（已删除）* |没有同等的 |
+> | `query` | *（已删除）* |没有同等的|
 > | `filter` | `filter` | SmithDB 支持的部署支持 V2 语法 |
 > | `traceFilter` | `trace_filter` |更名为`snake_case` |
 > | `treeFilter` | `tree_filter` |更名为`snake_case` |
 > | `isRoot` | `is_root` |更名为`snake_case` |
-> | `parentRunId` | *（已删除）* |没有同等的 |> | `startTime` | `min_start_time` |更名为`snake_case`；默认为 1 天前 - 请参阅上面的警告 |
+> | `parentRunId` | *（已删除）* |没有同等的|
+> | `startTime` | `min_start_time` |更名为`snake_case`；包含下限，默认为 1 天前 - 请参阅上面的警告 |
 > | `error` | `has_error` |更名|
 > | `id` | `ids` |更名|
 > | `select` | `selects` |字段名称现在为大写（`"NAME"`、`"STATUS"` 等）|
 > | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 运行后的 `break` 可以保持“最新的 N”代码正常工作 |
-> | `order` | *（已删除）* |没有同等的 |
-> | `executionOrder` | *（已删除）* |没有同等的 |
-> | *（不可用）* | `max_start_time` | `start_time` 的上限；默认为现在 |
-> | *（不可用）* | `page_size` |每个请求结果计数（默认 100，最大 1000）|
+> | `order` | *（已删除）* |没有同等的|
+> | `executionOrder` | *（已删除）* |没有同等的|
+> | *（不可用）* | `max_start_time` | `start_time`的独家上限；默认为现在（从 `min_start_time` 开始最多 401 天）|> | *（不可用）* | `page_size` |每个请求结果计数（默认 100，最大 1000）|
 > | *（不可用）* | `reference_dataset_id` |替代`project_ids`；互斥|
-> | *（不可用）* | `cursor` |从上一个响应中传递 `next_cursor` 以获取下一页 |> [选项卡] Java
+> | *（不可用）* | `cursor` |从上一个响应中传递 `next_cursor` 以获取下一页 |
+
+> [选项卡] Java
 >
 >> [!警告]
 >>
->> `minStartTime()` 省略时默认为 **1 天前**。没有 `startTime()` 的 `query()` 返回所有历史运行；不带 `minStartTime()` 的 `queryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `minStartTime()`。
+>> 省略时，`minStartTime()` 默认为 **1 天前**。没有 `startTime()` 的 `query()` 返回所有历史运行；不带 `minStartTime()` 的 `queryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `minStartTime()`。
+>>
+>> 一次查询最多可以跨越401天（`maxStartTime()`减去`minStartTime()`）；更广泛的范围返回 HTTP 400。`minStartTime()` 包含在内，`maxStartTime()` 排除。对于较长的历史记录，请将范围分割为相邻窗口，并将每个窗口的 `maxStartTime()` 作为下一个窗口的 `minStartTime()` 传递。
 >
-> |之前 (`RunQueryParams`) |之后（`RunQueryV2Params`）|笔记|
+> |之前 (`RunQueryParams`) |之后(`RunQueryV2Params`) |笔记|
 > | - | - | - |
 > | `session()` | `projectIds()` |更名；现在采用显式项目 UUID |
-> | `runType()` | `runType()` |值现在必须为大写 |
+> | `runType()` | `runType()` |使用 `RunType` 常量，例如 `RunType.LLM` |
 > | `trace()` | `traceId()` |更名|
 > | `referenceExample()` | `referenceExamples()` |重命名为复数 |
-> | `query()` | *（已删除）* |没有同等的 |
+> | `query()` | *（已删除）* |没有同等的|
 > | `filter()` | `filter()` | SmithDB 支持的部署支持 V2 语法 |
-> | `traceFilter()` | `traceFilter()` |不变 |
-> | `treeFilter()` | `treeFilter()` |不变 |
+> | `traceFilter()` | `traceFilter()` |不变 |> | `treeFilter()` | `treeFilter()` |不变 |
 > | `isRoot()` | `isRoot()` |不变 |
-> | `parentRun()` | *（已删除）* |没有同等的 |
-> | `startTime()` | `minStartTime()` |更名；默认为 1 天前 - 请参阅上面的警告 |
+> | `parentRun()` | *（已删除）* |没有同等的|
+> | `startTime()` | `minStartTime()` |更名；包含下限，默认为 1 天前 - 请参阅上面的警告 |
 > | `error()` | `hasError()` |更名|
 > | `id()` | `ids()` |更名|
 > | `select()` | `selects()` |字段名称现在为大写 |
 > | `limit()` | *（已删除）* |使用`pageSize()`。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 次运行后的 `break` 可以保持“最新的 N”代码正常工作 |
-> | `order()` | *（已删除）* |没有同等的 |> | `executionOrder()` | *（已删除）* |没有同等的 |
+> | `order()` | *（已删除）* |没有同等的|
+> | `executionOrder()` | *（已删除）* |没有同等的|
 > | `cursor()` | `cursor()` |不变 |
-> | *（不可用）* | `maxStartTime()` |开始时间的上限；默认为现在 |
+> | *（不可用）* | `maxStartTime()` |开始时间的唯一上限；默认为现在（从 `minStartTime()` 开始最多 401 天）|
 > | *（不可用）* | `pageSize()` |每个请求结果计数（默认 100，最大 1000）|
-> | *（不可用）* | `referenceDatasetId()` | `projectIds()` 的替代品 |
-
-> [选项卡] 前往
+> | *（不可用）* | `referenceDatasetId()` | `projectIds()` 的替代方案 |> [选项卡] 前往
 >
 >> [!警告]
 >>
->> `MinStartTime` 省略时默认为 **1 天前**。没有 `StartTime` 的`Query()` 返回所有历史运行；不带 `MinStartTime` 的 `QueryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `MinStartTime`。
+>> `MinStartTime` 省略时默认为 **1 天前**。没有 `StartTime` 的 `Query()` 返回所有历史运行；没有 `MinStartTime` 的 `QueryV2()` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `MinStartTime`。
+>>
+>> 一次查询最多可以跨越401天（`MaxStartTime`减去`MinStartTime`）；更广泛的范围返回 HTTP 400。 `MinStartTime` 包含在内，`MaxStartTime` 排除。对于较长的历史记录，请将范围分割为相邻窗口，并将每个窗口的 `MaxStartTime` 作为下一个窗口的 `MinStartTime` 传递。
 >
-> |之前 (`RunQueryParams`) |之后（`RunQueryV2Params`）|笔记|
+> |之前 (`RunQueryParams`) |之后(`RunQueryV2Params`) |笔记|
 > | - | - | - |
 > | `Session` | `ProjectIDs` |更名；现在采用显式项目 UUID |
-> | `RunType` | `RunType` |值现在必须为大写：`RunQueryV2ParamsRunTypeLLM`、`RunQueryV2ParamsRunTypeChain` 等 |
+> | `RunType` | `RunType` |使用 `RunType` 常量，例如 `RunTypeLlm` |
 > | `Trace` | `TraceID` |更名|
 > | `ReferenceExample` | `ReferenceExamples` |重命名为复数 |
-> | `Query` | *（已删除）* |没有同等的 |
+> | `Query` | *（已删除）* |没有同等的|
 > | `Filter` | `Filter` |不变 |
 > | `TraceFilter` | `TraceFilter` |不变 |
 > | `TreeFilter` | `TreeFilter` |不变 |
 > | `IsRoot` | `IsRoot` |不变 |
-> | `ParentRun` | *（已删除）* |没有同等的 |
-> | `StartTime` | `MinStartTime` |更名；默认为 1 天前 - 请参阅上面的警告 |
+> | `ParentRun` | *（已删除）* |没有同等的|
+> | `StartTime` | `MinStartTime` |更名；包含下限，默认为 1 天前 - 请参阅上面的警告 |
 > | `Error` | `HasError` |更名|
 > | `ID` | `IDs` |更名|> | `Select` | `Selects` |字段名称常量现在为大写（例如，`RunQueryV2ParamsSelectName`）|
-> | `Limit` | *（已删除）* |使用`PageSize`。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 次运行后的 `break` 可以保持“最新的 N”代码正常工作 |
-> | `Order` | *（已删除）* |没有同等的 |
-> | `ExecutionOrder` | *（已删除）* |没有同等的 |
+> | `Limit` | *（已删除）* |使用`PageSize`。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 次运行后的 `break` 可以保持“最新 N”代码正常工作 |
+> | `Order` | *（已删除）* |没有同等的|
+> | `ExecutionOrder` | *（已删除）* |没有同等的|
 > | `Cursor` | `Cursor` |不变 |
-> | *（不可用）* | `MaxStartTime` |开始时间的上限；默认为现在 |
+> | *（不可用）* | `MaxStartTime` |开始时间的唯一上限；默认为现在（从 `MinStartTime` 开始最多 401 天）|
 > | *（不可用）* | `PageSize` |每个请求结果计数（默认 100，最大 1000）|
 > | *（不可用）* | `ReferenceDatasetID` | `ProjectIDs` 的替代方案 |> [选项卡] 卷曲
 >
 >> [!警告]
 >>
 >> `min_start_time` 省略时默认为 **1 天前**。没有 `start_time` 的 `POST /api/v1/runs/query` 返回所有历史运行；没有 `min_start_time` 的 `POST /api/v2/runs/query` 会静默地将查询范围限定为过去 24 小时。如果您需要更宽的窗口，请传递显式的 `min_start_time`。
+>>
+>> 一次查询最多可以跨越401天（`max_start_time`减去`min_start_time`）；更广泛的范围返回 HTTP 400。`min_start_time` 包含在内，`max_start_time` 排除。对于较长的历史记录，请将范围拆分为相邻窗口，并将每个窗口的 `max_start_time` 作为下一个窗口的 `min_start_time` 传递。
 >
-> |之前 (v1 `POST /api/v1/runs/query` 正文字段) |之后 (v2 `POST /api/v2/runs/query` 正文字段) |笔记|
+> |之前（v1 `POST /api/v1/runs/query`正文字段）|之后 (v2 `POST /api/v2/runs/query` 正文字段) |笔记|
 > | - | - | - |
 > | `session` | `project_ids` |更名；两者都采用一系列项目 UUID。 `project_ids` 与 `reference_dataset_id` 互斥 |
-> | `run_type` | `run_type` |值现在必须为大写：`"LLM"`、`"CHAIN"`、`"TOOL"`、`"RETRIEVER"`、`"EMBEDDING"`、`"PROMPT"`、`"PARSER"` |
+> | `run_type` | `run_type` |过滤器不区分大小写，因此 `"llm"` 和 `"LLM"` 匹配相同的运行 |
 > | `trace` | `trace_id` |更名|
 > | `reference_example` | `reference_examples` |重命名为复数；现在采用 UUID 数组 |
-> | `query` | *（已删除）* |没有同等的 |
+> | `query` | *（已删除）* |没有同等的|
 > | `filter` | `filter` | SmithDB 支持的部署支持 V2 语法 |
 > | `trace_filter` | `trace_filter` |不变 |
-> | `tree_filter` | `tree_filter` |不变 |
+> | `tree_filter`​​ | `tree_filter` |不变 |
 > | `is_root` | `is_root` |不变 |
-> | `parent_run` | *（已删除）* |没有同等的 |
-> | `start_time` | `min_start_time` |更名；默认为 1 天前 - 请参阅上面的警告 |
+> | `parent_run` | *（已删除）* |没有同等的|> | `start_time` | `min_start_time` |更名；包含下限，默认为 1 天前 - 请参阅上面的警告 |
 > | `error` | `has_error` |更名|
 > | `id` | `ids` |重命名为复数 |
-> | `select` | `selects` |字段名称现在为大写（`"NAME"`、`"STATUS"` 等）|> | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 运行后的 `break` 可以保持“最新的 N”代码正常工作 |
-> | *（不可用）* | `max_start_time` | `start_time` 的上限；默认为现在 |
+> | `select` | `selects` |字段名称现在为大写（`"NAME"`、`"STATUS"` 等）|
+> | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小。结果首先是最新的（按开始时间），因此 N 的页面大小加上 N 运行后的 `break` 可以保持“最新的 N”代码正常工作 |
+> | *（不可用）* | `max_start_time` | `start_time`的独家上限；默认为现在（从 `min_start_time` 开始最多 401 天）|
 > | *（不可用）* | `page_size` |每个请求结果计数（默认 100，最大 1000）|
 > | *（不可用）* | `reference_dataset_id` |替代`project_ids`；互斥|
 > | *（不可用）* | `cursor` |从上一个响应中传递 `next_cursor` 以获取下一页 |
 
-#### 响应字段> [!警告]
+#### 响应字段
+
+选择 `RUN_TYPE` 以在响应中包含 `run_type`。 API 返回存储的大小写，通常是小写。尽管 OpenAPI 架构列出了大写的 `RunType` 值，但请勿使用该枚举来验证响应大小写。> [!警告]
 >
 > 令牌和成本字段不再包含子运行使用情况。在 v1 中，每个父运行（包括根运行）都包含其下的 LLM 运行的总使用量。在 v2 中，这些字段仅报告运行自身的使用情况。未进行自己的模型调用的根或链运行将返回空（`None`、`null`，或从 JSON 中省略），而不是跟踪总数。
 >
-> 要读取跟踪的总代币和成本，请使用 [Traces: query](/langsmith/smithdb-sdk-migration-traces) 并从 `trace_aggregates` 读取 `total_tokens` 和 `total_cost`。 `trace_aggregates` 没有提示或完成分割。
+> 要读取跟踪的总令牌和成本，请使用 [Traces: query](/langsmith/smithdb-sdk-migration-traces) 并从 `trace_aggregates` 读取 `total_tokens` 和 `total_cost`。 `trace_aggregates` 没有提示或完成分割。
 >
 > 要保留每次运行的求和值，包括提示和完成拆分，请将 `include_subtree_usage` 设置为 `true`。然后，您在根运行和中间运行中选择的令牌和成本字段包括其后代运行的使用情况，甚至是您的过滤器或时间范围排除的后代。该选项在 Python、TypeScript 和 REST API 中为 `include_subtree_usage`，在 Go 中为 `IncludeSubtreeUsage`，在 Java 中为 `includeSubtreeUsage()`。它需要 Python `langsmith>=0.14.14`、TypeScript `langsmith` 0.11.3 或更高版本、Go `langsmith-go` v0.29.2 或更高版本、或者 Java `langsmith-java` 0.1.0-beta.28 或更高版本。自托管 v0.18 及更高版本支持它。> [选项卡] Python
 >
-> 将 SCREAMING_SNAKE_CASE 字符串传递给`selects`（例如`"ID"`、`"NAME"`、`"STATUS"`）以控制每个`Run`上填充哪些字段；只有选定的字段是非`None`。默认 `selects` 仅包含 `"ID"`。
+> 将 SCREAMING_SNAKE_CASE 字符串传递给`selects`（例如`"ID"`、`"NAME"`、`"STATUS"`）来控制每个`Run`上填充哪些字段；只有选定的字段是非`None`。默认 `selects` 仅包含 `"ID"`。
 >
 > |之前（v1 `Run` 属性）| (v2 `Run` 属性) | 之后笔记|
 > | - | - | - |
 > | `run.id` | `run.id` |不变；省略 `selects` 时默认返回 |
 > | `run.name` | `run.name` |不变 |
-> | `run.run_type` | `run.run_type` |值现在为大写文字：`"LLM"`、`"CHAIN"` 等。
+> | `run.run_type` | `run.run_type` | The API returns the stored casing, for example `"llm"` or `"chain"` |
 > | `run.status` | `run.status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.start_time` | `run.start_time` |不变 |
 > | `run.end_time` | `run.end_time` |不变 |
@@ -239,7 +251,7 @@
 > | `run.reference_example_id` | `run.reference_example_id` |不变 |
 > | `run.trace_id` | `run.trace_id` |不变 |
 > | `run.dotted_order` | `run.dotted_order` |不变 |
-> | `run.parent_run_id` | *（已删除）* |使用`run.parent_run_ids`（所有祖先UUID的列表，根在前）|
+> | `run.parent_run_id` | *（已删除）* | Use `run.parent_run_ids` (list of all ancestor UUIDs, root first) |
 > | `run.parent_run_ids` | `run.parent_run_ids` |不变 |
 > | `run.session_id` | `run.project_id` |更名； `session_id` 是项目 UUID |
 > | `run.feedback_stats` | `run.feedback_stats` |不变 |> | `run.app_path` | `run.app_path` |不变 |
@@ -253,10 +265,10 @@
 > | `run.first_token_time` | `run.first_token_time` |不变 |
 > | `run.latency`（属性）| `run.latency_seconds` |更名；是一个计算的 `timedelta` 属性，现在是一个原生的 `float` 字段 |
 > | `run.in_dataset` | `run.is_in_dataset` |更名|
-> | `run.child_run_ids` | *（已删除）* |没有同等的 |
-> | `run.child_runs` | *（已删除）* |没有同等的 |
+> | `run.child_run_ids` | *（已删除）* |没有同等的|
+> | `run.child_runs` | *（已删除）* |没有同等的|
 > | `run.serialized` | *（已删除）* |使用`run.manifest` |
-> | `run.manifest_id` | *（已删除）* |使用`run.manifest`|
+> | `run.manifest_id` | *（已删除）* |使用`run.manifest` |
 > | *（不可用）* | `run.is_root` |新 |
 > | *（不可用）* | `run.manifest` |新：完整清单对象（替换`serialized`和`manifest_id`）|
 > | *（不可用）* | `run.error_preview` |新：截断的错误片段 |
@@ -264,7 +276,7 @@
 > | *（不可用）* | `run.thread_id` |新：对话线程 UUID |
 > | *（不可用）* | `run.reference_dataset_id` |新：参考示例的数据集 UUID |
 > | *（不可用）* | `run.share_url` |新功能：公共共享 URL（仅在共享运行时设置）|
-> | `run.prompt_token_details` | `run.prompt_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变） |
+> | `run.prompt_token_details` | `run.prompt_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变）|
 > | `run.completion_token_details` | `run.completion_token_details.raw` |字段现在包裹了字典；访问`.raw`得到`dict[str, int]`（元素类型不变） |
 > | `run.prompt_cost_details` | `run.prompt_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|
 > | `run.completion_cost_details` | `run.completion_cost_details.raw` |字段现在包裹了字典；访问`.raw`以获得`dict[str, float]`（原为`dict[str, Decimal]`）|> [选项卡] TypeScript
@@ -275,7 +287,7 @@
 > | - | - | - |
 > | `run.id` | `run.id` |不变 |
 > | `run.name` | `run.name` |不变 |
-> | `run.runType` | `run.run_type` |更名为`snake_case`；值现在为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run.runType` | `run.run_type` |更名为`snake_case`。 API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `run.status` | `run.status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.startTime` | `run.start_time` |更名为`snake_case` |
 > | `run.endTime` | `run.end_time` |更名为`snake_case` |
@@ -292,20 +304,20 @@
 > | `run.parentRunId` | *（已删除）* |使用`run.parent_run_ids`（所有祖先UUID的列表，根在前）|
 > | `run.parentRunIds` | `run.parent_run_ids` |更名为`snake_case` |
 > | `run.sessionId` | `run.project_id` |更名； `sessionId` 是项目 UUID |> | `run.feedbackStats` | `run.feedback_stats` |更名为`snake_case` |
-> | `run.appPath` | `run.app_path` |更名为`snake_case` |
+> | `run.appPath` | `run.app_path` | Renamed to `snake_case` |
 > | `run.attachments` | `run.attachments` | v2 返回预签名的下载 URL，而不是原始字节 |
-> | `run.totalTokens` | `run.total_tokens` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
+> | `run.totalTokens` | `run.total_tokens` |更名为`snake_case`； own usage only;不再从子运行中求和|
 > | `run.promptTokens` | `run.prompt_tokens` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
 > | `run.completionTokens` | `run.completion_tokens` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
-> | `run.totalCost` | `run.total_cost` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
-> | `run.promptCost` | `run.prompt_cost` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
+> | `run.totalCost` | `run.total_cost` | Renamed to `snake_case`;仅供自己使用；不再从子运行中求和|
+> | `run.promptCost` | `run.prompt_cost` |更名为`snake_case`； own usage only;不再从子运行中求和|
 > | `run.completionCost` | `run.completion_cost` |更名为`snake_case`；仅供自己使用；不再从子运行中求和|
 > | `run.firstTokenTime` | `run.first_token_time` |更名为`snake_case` |
 > | `run.latency` | `run.latency_seconds` |更名；是一个计算属性，现在是一个本机 `number` 字段（秒） |
 > | `run.inDataset` | `run.is_in_dataset` |更名|
-> | `run.childRunIds` | *（已删除）* |没有同等的 |
-> | `run.childRuns` | *（已删除）* |没有同等的 |
-> | `run.serialized` | *（已删除）* |使用`run.manifest` |
+> | `run.childRunIds` | *（已删除）* |没有同等的|
+> | `run.childRuns` | *（已删除）* |没有同等的|
+> | `run.serialized` | *（已删除）* |使用`run.manifest`|
 > | `run.manifestId` | *（已删除）* |使用`run.manifest` |
 > | `run.shareToken` | *（已删除）* |使用`run.share_url`（完整URL，仅在共享运行时设置）|
 > | *（不可用）* | `run.is_root` |新 |> | *（不可用）* | `run.manifest` |新：完整清单对象（替换`serialized`和`manifestId`）|
@@ -320,13 +332,13 @@
 > | *（不可用）* | `run.prompt_cost_details` |新：按类别提示成本明细 |
 > | *（不可用）* | `run.completion_cost_details` |新：按类别完成成本明细 |> [选项卡] Java
 >
-> 通过`.addSelect(...)`添加`RunQueryV2Params.Select`值（例如`Select.NAME`、`Select.STATUS`）来控制填充哪些字段；未选择的字段返回空 `Optional` 值。 `selects()` 仅默认为 `ID`。
+> 通过`.addSelect(...)`添加`RunQueryV2Params.Select`值（例如`Select.NAME`、`Select.STATUS`）来控制填充哪些字段；未选择的字段返回空 `Optional` 值。 `selects()` 默认为`ID`。
 >
 > |之前（`RunSchema`方法）|之后（`Run`方法）|笔记|
 > | - | - | - |
 > | `run.id()` | `run.id()` |不变 |
 > | `run.name()` | `run.name()` |不变 |
-> | `run.runType()` | `run.runType()` |值现在为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run.runType()` | `run.runType()` | API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `run.status()` | `run.status()` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.startTime()` | `run.startTime()` |不变 |
 > | `run.endTime()` | `run.endTime()` |不变 |
@@ -361,18 +373,18 @@
 > | `run.referenceDatasetId()` | `run.referenceDatasetId()` |不变 |
 > | `run.threadId()` | `run.threadId()` |不变 |
 > | `run.shareToken()` | *（已删除）* |使用`run.shareUrl()`（完整 URL，仅在共享运行时设置）|
-> | `run.childRunIds()` | *（已删除）* |没有同等的 |
-> | `run.directChildRunIds()` | *（已删除）* |没有同等的 |
+> | `run.childRunIds()` | *（已删除）* |没有同等的|
+> | `run.directChildRunIds()` | *（已删除）* |没有同等的|
 > | `run.serialized()` | *（已删除）* |使用`run.manifest()` |
 > | `run.manifestId()` | *（已删除）* |使用`run.manifest()` |
-> | `run.messages()` | *（已删除）* |没有同等的 |
-> | `run.executionOrder()` | *（已删除）* |没有同等的 |> | `run.lastQueuedAt()` | *（已删除）* |没有同等的 |
-> | `run.traceFirstReceivedAt()` | *（已删除）* |没有同等的 |
-> | `run.traceMaxStartTime()` | *（已删除）* |没有同等的 |
-> | `run.traceMinStartTime()` | *（已删除）* |没有同等的 |
-> | `run.traceTier()` | *（已删除）* |没有同等的 |
-> | `run.traceUpgrade()` | *（已删除）* |没有同等的 |
-> | `run.ttlSeconds()` | *（已删除）* |没有同等的 |
+> | `run.messages()` | *（已删除）* |没有同等的|
+> | `run.executionOrder()` | *（已删除）* |没有同等的|> | `run.lastQueuedAt()` | *（已删除）* |没有同等的|
+> | `run.traceFirstReceivedAt()` | *（已删除）* |没有同等的|
+> | `run.traceMaxStartTime()` | *（已删除）* |没有同等的|
+> | `run.traceMinStartTime()` | *（已删除）* |没有同等的|
+> | `run.traceTier()` | *（已删除）* |没有同等的|
+> | `run.traceUpgrade()` | *（已删除）* |没有同等的|
+> | `run.ttlSeconds()` | *（已删除）* |没有同等的|
 > | *（不可用）* | `run.attachments()` |新功能：附件的预签名下载 URL（替换 S3 URL 字段）|
 > | *（不可用）* | `run.latencySeconds()` |新：挂钟持续时间（以秒为单位）|
 > | *（不可用）* | `run.isRoot()` |新 |
@@ -382,13 +394,13 @@
 > | *（不可用）* | `run.shareUrl()` |新功能：公共共享 URL（仅在共享运行时设置）|
 > | *（不可用）* | `run.threadEvaluationTime()` |新 |> [选项卡] 前往
 >
-> 将`RunQueryV2ParamsSelect`常量（例如`RunQueryV2ParamsSelectName`、`RunQueryV2ParamsSelectStatus`）传递给`Selects`来控制填充哪些字段；未选择的字段在返回的结构上为零值。 `Selects` 默认为`ID`。
+> 将`RunQueryV2ParamsSelect`常量（例如`RunQueryV2ParamsSelectName`、`RunQueryV2ParamsSelectStatus`）传递给`Selects`来控制填充哪些字段；未选择的字段在返回的结构上为零值。 `Selects` 仅默认为 `ID`。
 >
 > |之前（`RunSchema`字段）|之后（`Run`字段）|笔记|
 > | - | - | - |
 > | `run.ID` | `run.ID` |不变 |
 > | `run.Name` | `run.Name` |不变 |
-> | `run.RunType` | `run.RunType` |值更改为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run.RunType` | `run.RunType` | API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `run.Status` | `run.Status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `run.TraceID` | `run.TraceID` |不变 |
 > | `run.DottedOrder` | `run.DottedOrder` |不变 |
@@ -397,17 +409,17 @@
 > | `run.EndTime` | `run.EndTime` |不变 |
 > | `run.Error` | `run.Error` |不变 |
 > | `run.Events` | `run.Events` |不变；元素类型现在为 `RunEvent`（原为 `map[string]interface{}`）|
-> | `run.Extra` | `run.Extra` |不变；类型现在为`interface{}`（原为`map[string]interface{}`）|
+> | `run.Extra` | `run.Extra` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`） |
 > | `run.FeedbackStats` | `run.FeedbackStats` |不变；元素类型现在为 `RunFeedbackStat` |
 > | `run.FirstTokenTime` | `run.FirstTokenTime` |不变 |
 > | `run.Inputs` | `run.Inputs` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`）|
 > | `run.InputsPreview` | `run.InputsPreview` |不变 |
-> | `run.Outputs` | `run.Outputs` |不变；类型现在为`interface{}`（原为`map[string]interface{}`）|
+> | `run.Outputs` | `run.Outputs` |不变；类型现在为 `interface{}`（原为 `map[string]interface{}`）|
 > | `run.OutputsPreview` | `run.OutputsPreview` |不变 |
 > | `run.ParentRunIDs` | `run.ParentRunIDs` |不变 |
 > | `run.PriceModelID` | `run.PriceModelID` |不变 |> | `run.PromptCost` | `run.PromptCost` |仅供自己使用；不再从子运行中求和|
 > | `run.PromptCostDetails` | `run.PromptCostDetails.Raw` |字段现在包裹了地图；访问`.Raw`以获得`map[string]float64`（原为`map[string]string`）|
-> | `run.PromptTokenDetails` | `run.PromptTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变） |
+> | `run.PromptTokenDetails` | `run.PromptTokenDetails.Raw` |字段现在包裹了地图；访问`.Raw`得到`map[string]int64`（元素类型不变）|
 > | `run.PromptTokens` | `run.PromptTokens` |仅供自己使用；不再从子运行中求和|
 > | `run.CompletionCost` | `run.CompletionCost` |仅供自己使用；不再从子运行中求和|
 > | `run.CompletionCostDetails` | `run.CompletionCostDetails.Raw` |字段现在包裹了地图；访问`.Raw`以获得`map[string]float64`（原为`map[string]string`）|
@@ -421,24 +433,24 @@
 > | `run.ThreadID` | `run.ThreadID` |不变 |
 > | `run.SessionID` | `run.ProjectID` |更名|
 > | `run.InDataset` | `run.IsInDataset` |更名|
-> | `run.ChildRunIDs` | *（已删除）* |没有同等的 |
-> | `run.DirectChildRunIDs` | *（已删除）* |没有同等的 |
-> | `run.ExecutionOrder` | *（已删除）* |没有同等的 |> | `run.InputsS3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `run.LastQueuedAt` | *（已删除）* |没有同等的 |
+> | `run.ChildRunIDs` | *（已删除）* |没有同等的|
+> | `run.DirectChildRunIDs` | *（已删除）* |没有同等的|
+> | `run.ExecutionOrder` | *（已删除）* |没有同等的|> | `run.InputsS3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
+> | `run.LastQueuedAt` | *（已删除）* |没有同等的|
 > | `run.ManifestID` | *（已删除）* |使用`run.Manifest` |
 > | `run.ManifestS3ID` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `run.Messages` | *（已删除）* |没有同等的 |
+> | `run.Messages` | *（已删除）* |没有同等的|
 > | `run.OutputsS3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `run.ParentRunID` | *（已删除）* |使用`run.ParentRunIDs` |
 > | `run.S3URLs` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `run.Serialized` | *（已删除）* |使用`run.Manifest` |
 > | `run.ShareToken` | *（已删除）* |使用`run.ShareURL` |
-> | `run.TraceFirstReceivedAt` | *（已删除）* |没有同等的 |
-> | `run.TraceMaxStartTime` | *（已删除）* |没有同等的 |
-> | `run.TraceMinStartTime` | *（已删除）* |没有同等的 |
-> | `run.TraceTier` | *（已删除）* |没有同等的 |
-> | `run.TraceUpgrade` | *（已删除）* |没有同等的 |
-> | `run.TtlSeconds` | *（已删除）* |没有同等的 |
+> | `run.TraceFirstReceivedAt` | *（已删除）* |没有同等的|
+> | `run.TraceMaxStartTime` | *（已删除）* |没有同等的|
+> | `run.TraceMinStartTime` | *（已删除）* |没有同等的|
+> | `run.TraceTier` | *（已删除）* |没有同等的|
+> | `run.TraceUpgrade` | *（已删除）* |没有同等的|
+> | `run.TtlSeconds` | *（已删除）* |没有同等的|
 > | *（不可用）* | `run.Attachments` |新功能：将附件文件名映射到预签名的下载 URL |
 > | *（不可用）* | `run.ErrorPreview` |新：截断的错误片段 |
 > | *（不可用）* | `run.IsRoot` |新 |
@@ -457,7 +469,7 @@
 > | - | - | - |
 > | `id` | `id` |不变 |
 > | `name` | `name` |不变 |
-> | `run_type` | `run_type` |值更改为大写：`"LLM"`、`"CHAIN"` 等 |
+> | `run_type` | `run_type` | API 返回存储的大小写，例如 `"llm"` 或 `"chain"` |
 > | `status` | `status` |值：`"SUCCESS"`、`"ERROR"`、`"PENDING"` |
 > | `trace_id` | `trace_id` |不变 |
 > | `dotted_order` | `dotted_order` |不变 |
@@ -475,39 +487,39 @@
 > | `parent_run_ids` | `parent_run_ids` |不变 |
 > | `price_model_id` | `price_model_id` |不变 |
 > | `prompt_cost` | `prompt_cost` |仅供自己使用；不再从子运行中求和|
-> | `prompt_cost_details` | `prompt_cost_details.raw` | Field 现在包裹了对象；阅读 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数字值（是字符串） |
+> | `prompt_cost_details` | `prompt_cost_details.raw` | Field 现在包裹了对象；阅读 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数字值（是字符串）|
 > | `prompt_token_details` | `prompt_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
 > | `prompt_tokens` | `prompt_tokens` |仅供自己使用；不再从子运行中求和|
 > | `completion_cost` | `completion_cost` |仅供自己使用；不再从子运行中求和|
-> | `completion_cost_details` | `completion_cost_details.raw` | Field 现在包裹了对象；阅读 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数值（是字符串） |
-> | `completion_token_details` | `completion_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变）|
+> | `completion_cost_details` | `completion_cost_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: cost}` 映射，现在带有数值（是字符串） |
+> | `completion_token_details` | `completion_token_details.raw` | Field 现在包裹了对象；读取 `.raw` 以获得相同的 `{category: count}` 映射（值不变） |
 > | `completion_tokens` | `completion_tokens` |仅供自己使用；不再从子运行中求和|
 > | `total_cost` | `total_cost` |仅供自己使用；不再从子运行中求和|
 > | `total_tokens` | `total_tokens` |仅供自己使用；不再从子运行中求和|
 > | `reference_dataset_id` | `reference_dataset_id` |不变 |
 > | `reference_example_id` | `reference_example_id` |不变 |
 > | `tags` | `tags` |不变 |
-> | `thread_id` | `thread_id` |不变 |
-> | `session_id` | `project_id` |更名|> | `in_dataset` | `is_in_dataset` |更名|
-> | `child_run_ids` | *（已删除）* |没有同等的 |
-> | `direct_child_run_ids` | *（已删除）* |没有同等的 |
-> | `execution_order` | *（已删除）* |没有同等的 |
+> | `thread_id` | `thread_id` |不变 |> | `session_id` | `project_id` |更名|
+> | `in_dataset` | `is_in_dataset` |更名|
+> | `child_run_ids` | *（已删除）* |没有同等的|
+> | `direct_child_run_ids` | *（已删除）* |没有同等的|
+> | `execution_order` | *（已删除）* |没有同等的|
 > | `inputs_s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `last_queued_at` | *（已删除）* |没有同等的 |
+> | `last_queued_at` | *（已删除）* |没有同等的|
 > | `manifest_id` | *（已删除）* |使用`manifest` |
 > | `manifest_s3_id` | *（已删除）* |内部存储URL； v2 中未公开 |
-> | `messages` | *（已删除）* |没有同等的 |
+> | `messages` | *（已删除）* |没有同等的|
 > | `outputs_s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `parent_run_id` | *（已删除）* |使用`parent_run_ids`|
 > | `s3_urls` | *（已删除）* |内部存储URL； v2 中未公开 |
 > | `serialized` | *（已删除）* |使用`manifest` |
 > | `share_token` | *（已删除）* |使用`share_url`|
-> | `trace_first_received_at` | *（已删除）* |没有同等的 |
-> | `trace_max_start_time` | *（已删除）* |没有同等的 |
-> | `trace_min_start_time` | *（已删除）* |没有同等的 |
-> | `trace_tier` | *（已删除）* |没有同等的 |
-> | `trace_upgrade` | *（已删除）* |没有同等的 |
-> | `ttl_seconds` | *（已删除）* |没有同等的 |
+> | `trace_first_received_at` | *（已删除）* |没有同等的|
+> | `trace_max_start_time` | *（已删除）* |没有同等的|
+> | `trace_min_start_time` | *（已删除）* |没有同等的|
+> | `trace_tier` | *（已删除）* |没有同等的|
+> | `trace_upgrade` | *（已删除）* |没有同等的|
+> | `ttl_seconds` | *（已删除）* |没有同等的|
 > | *（不可用）* | `attachments` |新功能：将附件文件名映射到预签名的下载 URL |
 > | *（不可用）* | `error_preview` |新：截断的错误片段 |
 > | *（不可用）* | `is_root` |新 |> | *（不可用）* | `latency_seconds` |新：挂钟持续时间（以秒为单位）|
@@ -528,7 +540,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> | |之前 (`client.listRuns()`) |之后（`client.runs.query()`）|
+> | |之前 (`client.listRuns()`) |之后 (`client.runs.query()`) |
 > | - | - | - |
 > |限制|每 10 秒 10 个请求 |每 10 秒 300 个请求 |
 
@@ -540,7 +552,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 前往
 >
-> | |之前 (`client.Runs.Query()`) |之后 (`client.Runs.QueryV2()`) |
+> | |之前 (`client.Runs.Query()`) |之后（`client.Runs.QueryV2()`）|
 > | - | - | - |
 > |限制|每 10 秒 10 个请求 |每 10 秒 300 个请求 |> [选项卡] 卷曲
 >
@@ -771,7 +783,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] TypeScript
 >
-> `listRuns` 返回一组默认字段，无需选择。默认情况下，`client.runs.query` 仅返回 `id` — 通过 `selects: [...]` 请求更多。字段名称现在为大写 (`"name"` → `"NAME"`)。
+> `listRuns` 返回一组默认字段，无需选择。默认情况下，`client.runs.query` 仅返回 `id`，请通过 `selects: [...]` 请求更多。字段名称现在为大写 (`"name"` → `"NAME"`)。
 >
 >> [选项卡] 之前
 >>
@@ -963,7 +975,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] Python
 >
-> `start_time` 重命名为 `min_start_time`，`run_type` 值现在为大写 (`"llm"` → `"LLM"`)。
+> `start_time` 重命名为 `min_start_time`，示例使用大写 SDK 值 `"LLM"` 作为 `run_type` 过滤器。
 >
 >> [选项卡] 之前
 >>
@@ -1000,11 +1012,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >
 > >
 > > asyncio.run(main())
-> > ```
-
-> [选项卡] TypeScript
+> > ```> [选项卡] TypeScript
 >
-> `startTime` (camelCase) 变为 `min_start_time`（snake_case，匹配 v2 请求正文），`runType` 值现在为大写 (`"llm"` → `"LLM"`)。
+> `startTime` (camelCase) 变为`min_start_time`（snake_case，匹配 v2 请求正文），并且该示例使用大写 SDK 值 `"LLM"` 作为 `run_type` 过滤器。
 >
 >> [选项卡] 之前
 >>
@@ -1032,7 +1042,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >   min_start_time: oneDayAgo.toISOString(),
 > >   run_type: "LLM",
 > > });
-> > ```> [选项卡] Java
+> > ```
+
+> [选项卡] Java
 >
 > `.startTime()` 重命名为 `.minStartTime()`，`.runType()` 现在采用新的 `RunQueryV2Params.RunType` 枚举而不是 `RunTypeEnum`。
 >
@@ -1148,7 +1160,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 卷曲
 >
-> `start_time` 重命名为 `min_start_time`，`run_type` 值现在为大写 (`"llm"` → `"LLM"`)。
+> `start_time` 更名为`min_start_time`。 `run_type` 过滤器接受 `"llm"` 或 `"LLM"`。
 >
 >> [选项卡] 之前
 >>
@@ -1270,9 +1282,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder().addProjectId(project.id()).isRoot(true).build()
 > > ).items()
-> > ```
-
-> [选项卡] 前往
+> > ```> [选项卡] 前往
 >
 > `IsRoot` 不变。
 >
@@ -1354,9 +1364,11 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
 > >   -H "Content-Type: application/json" \
 > >   -d "$(jq -n --arg pid "$PROJECT_ID" '{"project_ids": [$pid], "is_root": true}')"
-> > ```> [!警告]
+> > ```
+
+> [!警告]
 >
-> 要列出跟踪，请使用 `traces.query` 而不是 `is_root=True`。来自 `runs.query` 的根运行不携带跟踪范围的令牌或成本总计：它们的令牌和成本字段仅涵盖根运行自己的使用情况，并且当根未进行模型调用时为空。 `traces.query` 返回 `trace_aggregates` 下的跟踪范围 `total_tokens` 和 `total_cost`。参见[Traces: query](/langsmith/smithdb-sdk-migration-traces)。
+> 要列出跟踪，请使用 `traces.query` 而不是 `is_root=True`。来自 `runs.query` 的根运行不携带跟踪范围的令牌或成本总计：它们的令牌和成本字段仅涵盖根运行自己的使用情况，并且当根未进行模型调用时为空。 `traces.query` 返回 `trace_aggregates` 下的跟踪范围 `total_tokens` 和 `total_cost`。请参阅[Traces: query](/langsmith/smithdb-sdk-migration-traces)。
 
 #### 通过 ID 列表获取运行
 
@@ -1417,9 +1429,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >   project_ids: [project.id],
 > >   ids: ["<run-id-1>", "<run-id-2>"],
 > > });
-> > ```
-
-> [选项卡] Java
+> > ```> [选项卡] Java
 >
 > `.addId(...)` 未更改 - 每个运行 ID 调用一次。即使按运行 ID 进行过滤，现在也需要 `.addProjectId(...)` — v1 允许省略项目上下文。
 >
@@ -1467,7 +1477,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >         .addId("<run-id-2>")
 > >         .build()
 > > ).items()
-> > ```> [选项卡] 前往
+> > ```
+
+> [选项卡] 前往
 >
 > `ID: [...]` 更名为 `IDs: [...]`。即使按运行 ID 进行过滤，现在也需要 `ProjectIDs` — v1 允许省略项目上下文。
 >
@@ -1529,7 +1541,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 > [选项卡] 卷曲
 >
-> `id` 更名为 `ids`。现在，即使按运行 ID 进行过滤，请求正文中也需要 `project_ids` — v1 允许省略项目上下文。
+> `id` 更名为 `ids`。即使按运行 ID 进行过滤，现在请求正文中也需要 `project_ids` — v1 允许省略项目上下文。
 >
 >> [选项卡] 之前
 >>
@@ -1594,9 +1606,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >
 > >
 > > asyncio.run(main())
-> > ```
-
-> [选项卡] TypeScript
+> > ```> [选项卡] TypeScript
 >
 > `listRuns` 透明地自动分页。 `client.runs.query` 返回单个运行的异步迭代 - 一旦你有足够的，就使用 `for await` 和 `break`。
 >
@@ -1627,7 +1637,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >   runs.push(run);
 > >   if (runs.length >= 150) break;
 > > }
-> > ```> [选项卡] Java
+> > ```
+
+> [选项卡] Java
 >
 > `.autoPager()` 在 `query()` 和 `queryV2()` 上的使用方式相同——一旦运行足够多，就跳出循环。
 >
@@ -1812,9 +1824,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >
 > >
 > > asyncio.run(main())
-> > ```
-
-> [选项卡] TypeScript
+> > ```> [选项卡] TypeScript
 >
 > `error: true/false` 更名为 `has_error: true/false`。
 >
@@ -1878,7 +1888,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder().addProjectId(project.id()).hasError(true).build()
 > > ).items()
-> > ```> [选项卡] 前往
+> > ```
+
+> [选项卡] 前往
 >
 > `Error` 更名为 `HasError`。
 >
@@ -2185,9 +2197,7 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > >
 > >
 > > asyncio.run(main())
-> > ```
-
-> [选项卡] TypeScript
+> > ```> [选项卡] TypeScript
 >
 >> [选项卡] 之前
 >>
@@ -2255,7 +2265,9 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder().addProjectId(project.id()).filter(filterStr).build()
 > > ).items()
-> > ```> [选项卡] 前往
+> > ```
+
+> [选项卡] 前往
 >
 >> [选项卡] 之前
 >>
@@ -2575,4 +2587,4 @@ SmithDB 支持的方法具有比它所替代的方法更高的专用速率限制
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-query-runs.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-query-runs.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

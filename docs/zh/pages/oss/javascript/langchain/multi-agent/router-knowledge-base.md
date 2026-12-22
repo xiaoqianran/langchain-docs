@@ -6,7 +6,7 @@
 
 **路由器模式**是一种[multi-agent](/oss/javascript/langchain/multi-agent)架构，其中路由步骤对输入进行分类并将其定向到专门的代理，并将结果合成为组合响应。当您的组织的知识分布在不同的**垂直领域**（独立的知识领域，每个知识领域都需要自己的代理以及专门的工具和提示）时，此模式非常有用。
 
-在本教程中，您将构建一个多源知识库路由器，通过实际的企业场景演示这些优势。该系统将协调三名专家：
+在本教程中，您将构建一个多源知识库路由器，通过实际的企业场景展示这些优势。该系统将协调三名专家：
 
 * 一个 **GitHub 代理**，用于搜索代码、问题和拉取请求。
 * 一个 **Notion 代理**，用于搜索内部文档和 wiki。
@@ -32,7 +32,7 @@ graph LR
     class B,C,D,E,F process
 ```
 
-### 为什么要使用路由器？
+### Why use a router?
 
 路由器模式有几个优点：* **并行执行**：同时查询多个源，与顺序方法相比减少了延迟。
 * **专业代理**：每个垂直领域都有针对其领域优化的重点工具和提示。
@@ -42,11 +42,11 @@ graph LR
 
 ### 概念
 
-我们将涵盖以下概念：
+We will cover the following concepts:
 
 * [Multi-agent systems](/oss/javascript/langchain/multi-agent)
-* [StateGraph](/oss/javascript/langgraph/graph-api) 用于工作流程编排
-* [Send API](/oss/javascript/langgraph/graph-api#send) 用于并行执行
+* [StateGraph](/oss/javascript/langgraph/graph-api) for workflow orchestration
+* [Send API](/oss/javascript/langgraph/graph-api#send) for parallel execution
 
 > [!提示]
 >
@@ -70,7 +70,7 @@ yarn add langchain @langchain/langgraph
 pnpm add langchain @langchain/langgraph
 ```
 
-欲了解更多详情，请参阅我们的[Installation guide](/oss/javascript/langchain/install)。
+For more details, see our [Installation guide](/oss/javascript/langchain/install).
 
 ### LangSmith设置 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-multi-agent-router-knowledge-base) 来检查代理内部发生的情况。然后设置以下环境变量：
 
@@ -167,19 +167,19 @@ process.env.LANGSMITH_API_KEY = "...";
 > 👉 阅读[Azure chat model integration docs](/oss/javascript/integrations/chat/azure/)
 >
 > ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> npm install @langchain/azure
+> npm install @langchain/openai
 > ```
 >
 > ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> pnpm install @langchain/azure
+> pnpm install @langchain/openai
 > ```
 >
 > ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> yarn add @langchain/azure
+> yarn add @langchain/openai
 > ```
 >
 > ```bash bun theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> bun add @langchain/azure
+> bun add @langchain/openai
 > ```
 >
 > ```typescript initChatModel theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -285,9 +285,9 @@ process.env.LANGSMITH_API_KEY = "...";
 
 首先，定义状态模式。我们使用三种类型：
 
-* **`AgentInput`**：传递给每个子代理的简单状态（只是一个查询）
-* **`AgentOutput`**：每个子代理返回的结果（源名称+结果）
-* **`RouterState`**：主要工作流程状态跟踪查询、分类、结果和最终答案
+* **`AgentInput`**: Simple state passed to each subagent (just a query)
+* **`AgentOutput`**: Result returned by each subagent (source name + result)
+* **`RouterState`**: Main workflow state tracking the query, classifications, results, and final answer
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { StateSchema, ReducedValue } from "@langchain/langgraph";
@@ -314,9 +314,9 @@ const RouterState = new StateSchema({
 });
 ```
 
-`results` 字段使用 **reducer**（Python 中的`operator.add`，JS 中的 concat 函数）将并行代理执行的输出收集到单个列表中。
+The `results` field uses a **reducer** (`operator.add` in Python, a concat function in JS) to collect outputs from parallel agent executions into a single list.
 
-## 2. 为每个垂直领域定义工具为每个知识领域创建工具。在生产系统中，这些将调用实际的 API。在本教程中，我们使用返回模拟数据的存根实现。我们定义了 3 个垂直领域的 7 个工具：GitHub（搜索代码、问题、PR）、Notion（搜索文档、获取页面）和 Slack（搜索消息、获取线程）。
+## 2. 为每个垂直领域定义工具为每个知识领域创建工具。 In a production system, these would call actual APIs.在本教程中，我们使用返回模拟数据的存根实现。我们定义了 3 个垂直领域的 7 个工具：GitHub（搜索代码、问题、PR）、Notion（搜索文档、获取页面）和 Slack（搜索消息、获取线程）。
 
 ```typescript expandable theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -458,12 +458,12 @@ shared knowledge and solutions.
 
 ## 4. 构建路由器工作流程
 
-现在使用 StateGraph 构建路由器工作流程。工作流程有四个主要步骤：
+Now build the router workflow using a StateGraph.工作流程有四个主要步骤：
 
-1. **分类**：分析查询并确定针对哪些子问题调用哪些代理
-2. **路由**：使用`Send`并行扇出到选定的代理
-3. **查询代理**：每个代理接收一个简单的`AgentInput`并返回一个`AgentOutput`
-4. **综合**：将收集到的结果组合成一致的响应
+1. **Classify**: Analyze the query and determine which agents to invoke with what sub-questions
+2. **Route**: Fan out to selected agents in parallel using `Send`
+3. **Query agents**: Each agent receives a simple `AgentInput` and returns an `AgentOutput`
+4. **Synthesize**: Combine collected results into a coherent response
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { StateGraph, START, END, Send } from "@langchain/langgraph";
@@ -570,7 +570,7 @@ async function synthesizeResults(state: typeof RouterState.State) {
 
 ## 5. 编译工作流程
 
-现在通过将节点与边连接来组装工作流程。关键是使用`add_conditional_edges`和路由功能来实现并行执行：
+Now assemble the workflow by connecting nodes with edges. The key is using `add_conditional_edges` with the routing function to enable parallel execution:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const workflow = new StateGraph(RouterState)
@@ -1017,7 +1017,7 @@ documentation, and team discussions.
 });
 ```
 
-这种方法使路由器保持无状态，而会话代理处理内存和上下文。用户可以进行多轮对话，代理会根据需要调用路由器工具。
+This approach keeps the router stateless while the conversational agent handles memory and context.用户可以进行多轮对话，代理会根据需要调用路由器工具。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const config = { configurable: { thread_id: "user-123" } };
@@ -1047,7 +1047,7 @@ console.log(conversationalAgentResult.messages.at(-1)?.content);
 
 > [!提示]
 >
-> 对于大多数用例，建议使用工具包装器方法。它提供了干净的分离：路由器处理多源查询，而会话代理处理上下文和内存。
+> The tool wrapper approach is recommended for most use cases.它提供了干净的分离：路由器处理多源查询，而会话代理处理上下文和内存。
 
 ### 完全持久化方法
 
@@ -1055,12 +1055,12 @@ console.log(conversationalAgentResult.messages.at(-1)?.content);
 >
 > **有状态路由器增加了复杂性。** 当轮流路由到不同的座席时，如果座席具有不同的音调或提示，对话可能会感觉不一致。请考虑使用 [handoffs pattern](/oss/javascript/langchain/multi-agent/handoffs) 或 [subagents pattern](/oss/javascript/langchain/multi-agent/subagents)，两者都为与不同代理的多轮对话提供更清晰的语义。
 
-## 10. 要点
+## 10. Key takeaways
 
 当您满足以下条件时，路由器模式会表现出色：
 
 * **不同的垂直领域**：独立的知识领域，每个领域都需要专门的工具和提示
-* **并行查询需求**：受益于同时查询多个源的问题
+* **并行查询需求**：从同时查询多个源中受益的问题
 * **综合要求**：来自多个来源的结果需要组合成一致的响应
 
 该模式分为三个阶段：**分解**（分析查询并生成目标子问题）、**路由**（并行执行查询）和**合成**（组合结果）。> [!提示]
