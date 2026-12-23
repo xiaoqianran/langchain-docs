@@ -29,7 +29,7 @@
 
 ## 接口
 
-LangChain通过[Embeddings](https://reference.langchain.com/javascript/langchain-core/embeddings/Embeddings)接口为文本嵌入模型（例如，OpenAI、Cohere、Hugging Face）提供标准接口。
+LangChain通过[Embeddings](https://reference.langchain.com/javascript/langchain-core/embeddings/Embeddings)接口为文本嵌入模型（例如OpenAI、Cohere、Hugging Face）提供标准接口。
 
 有两种主要方法可用：
 
@@ -371,27 +371,26 @@ console.log(`Cached creation time: ${Date.now() - tic}ms`);
 
 ## 所有集成|整合|下载 |
 | :- | :- |
-| [⟦T55⟧](/oss/javascript/integrations/embeddings/azure_openai) | [  ⟦T76⟧](https://www.npmjs.com/package/@langchain/openai) |
-| [⟦T56⟧](/oss/javascript/integrations/embeddings/openai) | [  ⟦T77⟧](https://www.npmjs.com/package/@langchain/openai) |
-| [⟦T57⟧](/oss/javascript/integrations/embeddings/bedrock) | [  ⟦T78⟧](https://www.npmjs.com/package/@langchain/aws) |
-| [⟦T58⟧](/oss/javascript/integrations/embeddings/google_generative_ai) | [  ⟦T79⟧](https://www.npmjs.com/package/@langchain/google-genai) |
-| [⟦T59⟧](/oss/javascript/integrations/embeddings/google_vertex_ai) | [  ⟦T80⟧](https://www.npmjs.com/package/@langchain/google-vertexai) |
-| [⟦T60⟧](/oss/javascript/integrations/embeddings/ollama) | [  ⟦T81⟧](https://www.npmjs.com/package/@langchain/ollama) |
-| [⟦T61⟧](/oss/javascript/integrations/embeddings/mistralai) | [  ⟦T82⟧](https://www.npmjs.com/package/@langchain/mistralai) |
-| [⟦T62⟧](/oss/javascript/integrations/embeddings/pinecone) | [  ⟦T83⟧](https://www.npmjs.com/package/@langchain/pinecone) |
-| [⟦T63⟧](/oss/javascript/integrations/embeddings/cohere) | [  ⟦T84⟧](https://www.npmjs.com/package/@langchain/cohere) |
-| [⟦T64⟧](/oss/javascript/integrations/embeddings/voyageai) | [  ⟦T85⟧](https://www.npmjs.com/package/@langchain/mongodb) |
-| [⟦T65⟧](/oss/javascript/integrations/embeddings/cloudflare_ai) | [  ⟦T86⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
-| [⟦T66⟧](/oss/javascript/integrations/embeddings/baidu_qianfan) | [  ⟦T87⟧](https://www.npmjs.com/package/@langchain/baidu-qianfan) |
-| [⟦T67⟧](/oss/javascript/integrations/embeddings/fireworks) | [  ⟦T88⟧](https://www.npmjs.com/package/@langchain/fireworks) |
-| [⟦T68⟧](/oss/javascript/integrations/embeddings/nomic) | [  ⟦T89⟧](https://www.npmjs.com/package/@langchain/nomic) |
-| [⟦T69⟧](/oss/javascript/integrations/embeddings/togetherai) | [  ⟦T90⟧](https://www.npmjs.com/package/@langchain/together-ai) |
-| [⟦T70⟧](/oss/javascript/integrations/embeddings/ibm) | [  ⟦T91⟧](https://www.npmjs.com/package/@langchain/ibm) |
-| [⟦T71⟧](/oss/javascript/integrations/embeddings/mixedbread_ai) | [  ⟦T92⟧](https://www.npmjs.com/package/@langchain/mixedbread-ai) |
-| [⟦T72⟧](https://docs.empiriolabs.ai/integrations#langchain) | [  ⟦T93⟧](https://www.npmjs.com/package/@empiriolabs/langchain) |
-| [⟦T73⟧](https://scx.ai/) | [  ⟦T94⟧](https://www.npmjs.com/package/@scx-ai/langchain) |
-| [⟦T74⟧](/oss/javascript/integrations/embeddings/minimax) |不适用 |
-| [⟦T75⟧](/oss/javascript/integrations/embeddings/oracleai) |不适用 |
+| [⟦T55⟧](/oss/javascript/integrations/embeddings/azure_openai) | [  ⟦T75⟧](https://www.npmjs.com/package/@langchain/openai) |
+| [⟦T56⟧](/oss/javascript/integrations/embeddings/openai) | [  ⟦T76⟧](https://www.npmjs.com/package/@langchain/openai) |
+| [⟦T57⟧](/oss/javascript/integrations/embeddings/bedrock) | [  ⟦T77⟧](https://www.npmjs.com/package/@langchain/aws) |
+| [⟦T58⟧](/oss/javascript/integrations/embeddings/google_generative_ai) | [  ⟦T78⟧](https://www.npmjs.com/package/@langchain/google-genai) |
+| [⟦T59⟧](/oss/javascript/integrations/embeddings/google_vertex_ai) | [  ⟦T79⟧](https://www.npmjs.com/package/@langchain/google-vertexai) |
+| [⟦T60⟧](/oss/javascript/integrations/embeddings/ollama) | [  ⟦T80⟧](https://www.npmjs.com/package/@langchain/ollama) |
+| [⟦T61⟧](/oss/javascript/integrations/embeddings/mistralai) | [  ⟦T81⟧](https://www.npmjs.com/package/@langchain/mistralai) |
+| [⟦T62⟧](/oss/javascript/integrations/embeddings/pinecone) | [  ⟦T82⟧](https://www.npmjs.com/package/@langchain/pinecone) |
+| [⟦T63⟧](/oss/javascript/integrations/embeddings/cohere) | [  ⟦T83⟧](https://www.npmjs.com/package/@langchain/cohere) |
+| [⟦T64⟧](/oss/javascript/integrations/embeddings/voyageai) | [  ⟦T84⟧](https://www.npmjs.com/package/@langchain/mongodb) |
+| [⟦T65⟧](/oss/javascript/integrations/embeddings/cloudflare_ai) | [  ⟦T85⟧](https://www.npmjs.com/package/@langchain/cloudflare) |
+| [⟦T66⟧](/oss/javascript/integrations/embeddings/baidu_qianfan) | [  ⟦T86⟧](https://www.npmjs.com/package/@langchain/baidu-qianfan) |
+| [⟦T67⟧](/oss/javascript/integrations/embeddings/fireworks) | [  ⟦T87⟧](https://www.npmjs.com/package/@langchain/fireworks) |
+| [⟦T68⟧](/oss/javascript/integrations/embeddings/nomic) | [  ⟦T88⟧](https://www.npmjs.com/package/@langchain/nomic) |
+| [⟦T69⟧](/oss/javascript/integrations/embeddings/togetherai) | [  ⟦T89⟧](https://www.npmjs.com/package/@langchain/together-ai) |
+| [⟦T70⟧](/oss/javascript/integrations/embeddings/ibm) | [  ⟦T90⟧](https://www.npmjs.com/package/@langchain/ibm) |
+| [⟦T71⟧](/oss/javascript/integrations/embeddings/mixedbread_ai) | [  ⟦T91⟧](https://www.npmjs.com/package/@langchain/mixedbread-ai) |
+| [⟦T72⟧](https://docs.empiriolabs.ai/integrations#langchain) | [  ⟦T92⟧](https://www.npmjs.com/package/@empiriolabs/langchain) |
+| [⟦T73⟧](https://scx.ai/) | [  ⟦T93⟧](https://www.npmjs.com/package/@scx-ai/langchain) |
+| [⟦T74⟧](/oss/javascript/integrations/embeddings/oracleai) |不适用 |
 
 ***
 

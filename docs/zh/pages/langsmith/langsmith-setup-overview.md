@@ -22,7 +22,7 @@ LangSmith是用于测试、部署、监控和改进代理的平台。此选项�
 
 > [卡][Account](/langsmith/admin)
 >
-> 创建帐户、管理 API 密钥、配置配置文件以及查看定价和使用情况。
+> 创建帐户、管理 API 密钥并查看定价和使用情况。
 
 > [卡][Govern](/langsmith/govern-overview)
 >
@@ -34,6 +34,6 @@ LangSmith是用于测试、部署、监控和改进代理的平台。此选项�
 * [Release stages](/langsmith/release-stages) alpha、beta 和普遍可用的含义
 * [Pricing plans](/langsmith/pricing-plans) 每个计划包含的内容
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/langsmith-setup-overview.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

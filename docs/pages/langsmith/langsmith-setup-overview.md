@@ -20,7 +20,7 @@ Start with [hosting options](/langsmith/platform-setup) if you are deciding wher
 
 > [card] [Account](/langsmith/admin)
 >
-> Create an account, manage API keys, configure profiles, and review pricing and usage.
+> Create an account, manage API keys, and review pricing and usage.
 
 > [card] [Govern](/langsmith/govern-overview)
 >

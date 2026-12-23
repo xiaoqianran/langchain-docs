@@ -6,18 +6,18 @@
 
 安装和使用 Mission Control，这是一个集群内控制台，用于在 Kubernetes 上安装、升级和监控自托管 LangSmith。
 
-Mission Control 是一个集群内控制台，用于在 Kubernetes 上安装、监控、配置和操作LangSmith。它在集群内部运行，默认使用 `kubectl port-forward` 访问，因此不需要入口。
+Mission Control 是一个集群内控制台，用于在 Kubernetes 上安装、监控、配置和操作 LangSmith。它在集群内部运行，默认使用 `kubectl port-forward` 访问，因此不需要入口。
 
 要进行设置，您有两个选择：
 
 * A [mode](#choose-a-mode)，它决定任务控制可以在集群中执行哪些操作。
-* [install method](#choose-an-install-method)，这就是您将任务控制中心放置在那里的方式。
+* [install method](#choose-an-install-method)，这就是您将任务控制放在那里的方式。
 
 ## 选择一种模式
 
 任务控制以三种模式之一运行：|模式|它有什么作用 |
 | - | - |
-| [Install](#install-langsmith-with-the-guided-install)（插件默认）|引导您完成安装LangSmith：许可证密钥、集群检查、一组简短的问题和部署。它会监视部署，直到 LangSmith 正常运行。安装后，它还处理许可证更改、升级和回滚。 |
+| [Install](#install-langsmith-with-the-guided-install)（插件默认）|引导您完成安装LangSmith：许可证密钥、集群检查、一组简短的问题和部署。它会监视部署，直到 LangSmith 运行正常。安装后，它还处理许可证更改、升级和回滚。 |
 | [Manage existing LangSmith](#manage-existing-langsmith) |对于已安装的 LangSmith，使用 Helm 或任何其他方式。阅读其运行状况、诊断和部署历史记录。一旦您[turn on deploy permissions](#turn-on-deploy-permissions)，还可以升级它，更改其许可证密钥，并部署配置更改。 |
 | [Observability](#watch-langsmith-in-observability-mode) |适用于现有 Helm 安装的 LangSmith 的只读控制台：运行状况、诊断、飞行前检查、警报和见解。它没有对您的集群的写访问权限。 |
 
@@ -87,7 +87,7 @@ kubectl langsmith install --namespace langsmith
 | `--langsmith-namespace` | LangSmith 的命名空间（默认：与 `--namespace` 相同）。 |
 | `--mode` | `install`（默认）、`manage`（管理现有LangSmith）或`observability`。 |
 | `--release` |任务控制的 Helm 版本名称（默认为 `mission-control`）。 |
-| `--registry` |您的映像注册表，用于任务控制的映像并预先填写在安装中。 |
+| `--registry` |您的映像注册表，用于任务控制的映像并在安装中预先填写。 |
 | `--registry-username`、`--registry-password-stdin` |使用从标准输入读取的密码登录该注册表。 |
 | `--username`、`--password-stdin` |控制台用户名（默认`admin`），并从标准输入读取控制台密码而不是询问。 |
 | `--chart-version` |任务控制图版本（默认值：与此插件一起发布的版本）。 |
@@ -372,7 +372,7 @@ kubectl port-forward svc/mission-control-frontend 3000:3000 -n langsmith
 2. **许可证密钥。** 该密钥存储在 Kubernetes Secret 中，并且仅显示为最后四个字符。控制台检查`beacon.langchain.com`是否可达。这并不能证明密钥是有效的。
 3. **集群检查。** 这些检查 Kubernetes API 和版本、默认 StorageClass、足够的容量（16 vCPU 和 64 GB）、创建 LangSmith 资源的权限、可用的 LangSmith 命名空间以及您的注册表（如果您选择其中之一）。它们永远不会阻止你继续，并且在最后一步再次检查硬性要求。如果您更了解，例如测试集群小于建议的规模，请选择 **忽略这​​些警告并继续部署**。 LangSmith 可能无法安装或运行。如果您的节点自动缩放，容量检查可以计算：在大小计算器中输入集群可以增长到的最大数量（vCPU 和内存总数），并且当每个池设置它们时，Mission Control 还会读取 Karpenter NodePool 限制。然后检查通过并表示它依赖于集群添加节点，因此 Pod 在节点启动时等待`Pending`。
 4. **配置。** 一组简短的问题。您必须提供管理员电子邮件、密码以及 S3、GCS 或 Azure 中的 Blob 存储桶。可选功能、外部数据库、单点登录和映像注册表都是开关。其他一切都使用默认值，并且为您生成所需的秘密LangSmith。
-5. **审查并部署。** 摘要，生成的`values.yaml`（只读，隐藏秘密），并检查您指定的服务是否可以访问。然后部署。日志实时流式传输，控制台等待LangSmith的每个部分准备就绪。
+5. **审查并部署。** 摘要，生成的`values.yaml`（只读，隐藏秘密），并检查您指定的服务是否可以访问。然后部署。日志实时流式传输，控制台等待，直到 LangSmith 的每个部分都准备好。
 
 如果出现问题，控制台会用简单的文字进行解释并提供合适的解决方案：重试、清理未完成的安装并重新开始，或打开诊断程序。> [!注意]
 >
@@ -382,7 +382,7 @@ Helm 价值观中没有秘密。 Mission Control 将凭证写入 LangSmith 命�
 
 ### 管理现有LangSmith
 
-如果 LangSmith 已安装，请在管理模式下安装 Mission Control：
+如果已安装LangSmith，请在管理模式下安装 Mission Control：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl langsmith install --mode manage --namespace langsmith
@@ -405,7 +405,7 @@ helm upgrade mission-control mission-control \
   --set config.features.deploy=true
 ```
 
-使用随安装的版本名称、命名空间和图表版本（`helm list --namespace langsmith` 显示图表版本）。 `kubectl langsmith upgrade` 保留设置，因为它重用了版本中已有的每个值。该标志授予 [Permissions reference](#feature-gated-permissions) 中`config.features.deploy` 下列出的写入权限。`config.features.deploy` 仅授予对命名空间资源的写访问权限。如果您的 LangSmith 版本包含集群范围的对象，例如 LangSmith 部署安装的 ClusterRoles 和 ClusterRoleBindings，Mission Control 将拒绝使用 `Rendered chart includes cluster-scoped resources` 进行升级，并且消息会命名每个对象。任务控制始终设置`operator.createCRDs: false`，因此操作员的 CRD 不是该检查的一部分。当部署开启且 CRD 丢失时，任务控制会自行安装 CRD，这需要 `deployClusterScopedResources`。如果没有它，操作员将无法启动，并且其日志显示`no matches for apps.langchain.ai/v1alpha1`。您有两个选择：
+使用随安装的版本名称、命名空间和图表版本（`helm list --namespace langsmith` 显示图表版本）。 `kubectl langsmith upgrade` 保留设置，因为它重用了版本中已有的每个值。该标志授予 [Permissions reference](#feature-gated-permissions) 中`config.features.deploy` 下列出的写入权限。`config.features.deploy` 仅授予对命名空间资源的写访问权限。如果您的 LangSmith 版本包含集群范围的对象，例如 LangSmith 部署安装的 ClusterRoles 和 ClusterRoleBindings，Mission Control 将拒绝使用 `Rendered chart includes cluster-scoped resources` 进行升级，并且消息会命名每个对象。任务控制始终设置`operator.createCRDs: false`，因此操作员的 CRD 不是该检查的一部分。当部署开启且 CRD 丢失时，任务控制会自行安装 CRD，这需要 `deployClusterScopedResources`。如果没有它，操作员将无法启动，并且其日志显示为`no matches for apps.langchain.ai/v1alpha1`。您有两个选择：
 
 * **建议：** 让集群管理员提前安装集群范围的对象：操作员的 CRD (`lgps.apps.langchain.ai`)、操作员的 RBAC 以及拒绝消息名称的任何其他对象。在 LangSmith 值中设置 `operator.rbac.create: false`，以便升级不会再次尝试创建 RBAC。
 * **选择加入：** 设置 `config.features.deployClusterScopedResources: true`。操作员的 ClusterRole 也需要`config.features.allowRbacEscalation: true`。该标志在 ClusterRoles 上授予 `escalate` 和 `bind`，这使得 Mission Control 可以向自己授予任何权限，因此仅在交易可接受时才使用它。 `--allow-rbac-escalation` 插件标志未将其设置为管理模式，因此请使用 Helm 进行设置。
@@ -415,25 +415,31 @@ helm upgrade mission-control mission-control \
 #### 使用许可证和升级**许可证和升级**页面的布局与安装模式相同，有两个选项卡：
 
 * **许可证** 显示许可证密钥的保存位置以及管理人员，并且仅显示密钥的最后四个字符。它仅在没有其他方法可以管理它的情况下更改密钥。如果密钥位于普通的 Kubernetes Secret 中，Mission Control 会更新该 Secret 并重新启动读取它的 LangSmith 工作负载。如果 Helm 版本根据其值创建 Secret，Mission Control 将在其所在版本重新部署 LangSmith，仅更改密钥。如果 Argo CD、Flux、External Secrets、Sealed Secrets、Vault 或其他 Helm 版本管理该 Secret，则该密钥将显示为只读，并说明如何在管理它的位置更改它，因为此处所做的更改将被放回。
-* **升级** 是版本列表、发行说明、部署历史记录和升级本身，如[Upgrade LangSmith and change its license](#upgrade-langsmith-and-change-its-license) 中所述。它适用于任何版本的现有安装，例如 0.16 版本。
+* **升级** 是版本列表、发行说明、部署历史记录和升级本身，如[Upgrade LangSmith and change its license](#upgrade-langsmith-and-change-its-license) 中所述。它适用于任何版本的现有安装，例如 0.16 版本。> [!注意]
+>
+> 如果 Helm 版本创建了 Secret，请在更改密钥之前确认其值中设置了 `config.apiKeySalt`。
+>
+> 通过任务控制更换许可证密钥仅更新 LangSmith 的工作负载。如果您的安装运行 [Agent Server hosting](/langsmith/enable-self-hosted-agent-server#enable-langsmith-deployment)，请在 LangSmith 重新启动后为每个现有代理服务器创建一个新修订版，以便它接收新密钥。参见[Propagate a replaced license key](/langsmith/deploy-with-control-plane#propagate-a-replaced-license-key)。
 
 ### 在可观察模式下观看 LangSmith
 
-要查看 LangSmith 的现有 Helm 安装而不进行更改，请在可观察模式下安装 Mission Control。如果您还想升级LangSmith或更改其许可证密钥，请改用[Manage existing LangSmith](#manage-existing-langsmith)。
+要查看 LangSmith 的现有 Helm 安装而不对其进行更改，请在可观察模式下安装 Mission Control。如果您还想升级LangSmith或更改其许可证密钥，请改用[Manage existing LangSmith](#manage-existing-langsmith)。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 kubectl langsmith install --mode observability --namespace langsmith
-```使用 Helm，设置`config.mode: observability`。可观测性模式支持 LangSmith 0.13 及更高版本。
+```
+
+使用 Helm，设置`config.mode: observability`。可观测性模式支持 LangSmith 0.13 及更高版本。
 
 ### 升级LangSmith并更改其许可证
 
-安装LangSmith后，侧栏中的**许可证和升级**页面可让您替换许可证密钥、升级LangSmith，并在升级失败后回滚到之前的工作版本。该页面处于安装模式和管理模式。在管理模式下，升级和许可证更改需要[deploy permissions](#turn-on-deploy-permissions)。可观察性模式是只读的，因此也无法更改。当您选择的版本比已安装的版本多于一个版本时，Mission Control 一次升级一行。例如，从 0.18 到 0.20，它首先经历最新的 0.19 版本。在进行任何更改之前，它会针对您的集群运行第一步的试运行，并显示将应用哪些内容以及将拒绝哪些内容，并且您仅在试运行通过后进行确认。它会在您确认之前显示每个步骤，在开始下一步之前等待LangSmith在每个步骤后保持健康，并在第一个问题处停止，将LangSmith留在最后一个有效的版本上。您可以在当前步骤之后停止。如果任务控制中途重新启动，请再次询问目标版本，然后从 LangSmith 现在的位置继续。如果 LangSmith 本身拒绝某个步骤，例如进行升级前检查，则该步骤的日志会显示该消息，并且 LangSmith 保留在最后一个有效的版本上。
+安装LangSmith后，侧栏中的**许可证和升级**页面可让您替换许可证密钥、升级LangSmith，并在升级失败后回滚到之前的工作版本。该页面处于安装模式和管理模式。在管理模式下，升级和许可证更改需要[deploy permissions](#turn-on-deploy-permissions)。可观察性模式是只读的，因此也无法更改。当您选择的版本比已安装的版本多于一个版本时，Mission Control 一次升级一行。例如，从 0.18 到 0.20，它首先经历最新的 0.19 版本。在进行任何更改之前，它会针对您的集群运行第一步的试运行，并显示将应用哪些内容以及将拒绝哪些内容，并且您仅在试运行通过后进行确认。它会在您确认之前显示每个步骤，在开始下一步之前等待LangSmith在每个步骤后保持健康，并在第一个问题处停止，将LangSmith留在最后一个有效的版本上。您可以在当前步骤之后停止。如果 Mission Control 中途重新启动，请再次询问目标版本，然后从 LangSmith 现在的位置继续。如果 LangSmith 本身拒绝某个步骤，例如进行升级前检查，则该步骤的日志会显示该消息，并且 LangSmith 保留在最后一个有效的版本上。
 
 ### 转向 Helm当 LangSmith 正常时，使用 **Helm** 选项卡将版本交给 Helm。然后，任务控制中心仅监视：其部署、采用、修复和保存控件关闭。您将获得一个没有秘密的值文件以及要运行的 `helm upgrade` 命令。该版本不断读取任务控制中心编写的秘密，因此普通的`helm upgrade`可以继续工作。
 
 ## 升级任务控制
 
-升级任务控制会更新控制台，而不是LangSmith。要升级LangSmith，请参阅[Upgrade LangSmith and change its license](#upgrade-langsmith-and-change-its-license)。使用与安装时相同的方法进行升级。
+升级 Mission Control 会更新控制台，而不是LangSmith。要升级LangSmith，请参阅[Upgrade LangSmith and change its license](#upgrade-langsmith-and-change-its-license)。使用与安装时相同的方法进行升级。
 
 ### 使用 kubectl 插件升级
 
@@ -443,7 +449,7 @@ kubectl langsmith upgrade
 
 该命令保留控制台的模式、命名空间、注册表、登录名以及版本中的所有其他值。它永远不会安装新的控制台，也不会触及LangSmith。当发布更新的任务控制时，控制台还会显示通知，但它永远不会自行升级。
 
-### 使用 Helm 升级从 2.0.0 之前的版本升级后，所有人都会退出一次，因为会话签名密钥现在是图表生成的随机密钥。如果您使用渲染时不读取集群的工具（例如 Argo CD）进行部署，请设置您自己的 `config.auth.jwtSecretKey`。现在，以带引号的字符串形式编写的开关（例如 `"false"`）现在会被拒绝并显示明确的消息，而不是被读取为 true。
+### 使用 Helm 升级从 2.0.0 之前的版本升级后，所有人都会退出一次，因为会话签名密钥现在是图表生成的随机密钥。如果您使用渲染时不读取集群的工具（例如 Argo CD）进行部署，请设置您自己的 `config.auth.jwtSecretKey`。现在，以带引号字符串形式编写的开关（例如 `"false"`）会被拒绝，并显示明确的消息，而不是被读取为 true。
 
 下载最新的公共值文件，合并您需要的任何本地更改，然后运行：
 
@@ -481,7 +487,7 @@ helm upgrade --install mission-control . \
 kubectl langsmith uninstall --namespace langsmith
 ```
 
-这将删除任务控制版本及其为自己创建的 Secrets。它保留 LangSmith、其所有数据和卷以及命名空间。它显示列表并首先询问。添加 `--keep-secrets` 以保留任务控制的秘密，以便重新安装从上次停止的地方继续。要也删除 LangSmith，请运行 `helm uninstall langsmith -n <namespace>`。
+这将删除任务控制版本及其为自己创建的 Secrets。它保留 LangSmith、其所有数据和卷以及命名空间。它显示列表并首先询问。添加 `--keep-secrets` 以保留任务控制的秘密，以便重新安装从上次停止的地方继续。要同时删除 LangSmith，请运行 `helm uninstall langsmith -n <namespace>`。
 
 ### 使用 Helm 卸载
 
@@ -518,8 +524,8 @@ kubectl delete secret -n langsmith \
 | `kubectl auth can-i ...` 返回 `no` |请求集群管理员授予安装时 RBAC 或为您运行安装。 |
 |豆荚停留 `Pending` |使用`kubectl describe pod -n langsmith <pod>`检查命名空间`ResourceQuota`、节点容量和PVC/存储类事件。 |
 |图像拉取错误 |确认集群可以在您的图表版本的标签处拉取 `langchain/mission-control-backend` 和 `langchain/mission-control-frontend`（图像遵循图表的 `appVersion`），或者从您自己的注册表（如果您设置了）。 |
-| 0.18 升级停止，因为升级前的 pod 无法启动，`secret "langsmith-rustfs" not found` | LangSmith 0.18 将 blob 保留在捆绑的 RustFS 中，除非您配置 blob 存储，并且在升级之前运行的检查会读取该存储的凭证 Secret。该图表仅在检查后创建 Secret，因此从 0.17 升级后它还不存在。 LangSmith 保留最后一个有效的版本。在您的值中配置 blob 存储（`config.blobStorage`；0.18 需要它），或者首先创建 Secret `kubectl create secret generic langsmith-rustfs -n <namespace> --from-literal=access_key=langsmith --from-literal=secret_key="$(openssl rand -hex 20)"`，在您的值中设置 `rustfs.existingSecretName: langsmith-rustfs`，然后重试。 |
-| “无法到达任务控制后端” |后端可能需要一分钟才能启动。该页面重试约 90 秒，然后提供 **重试**。如果问题仍然存在，请检查 `kubectl get pods -n langsmith` 和后端 pod 的日志。 || LangSmith升级停在一个步骤|打开该步骤的日志。 LangSmith自己的升级前检查会打印他们拒绝的原因。 LangSmith 保留在最后一个有效的版本上，并且在启动失败的步骤后没有任何内容。如果日志显示 `last_successful_app_version` 标记丢失，则 LangSmith 尚未记录其运行的版本已成功启动，这是其升级检查在允许下一个版本行之前需要的。全新安装时可能会发生这种情况。重新启动平台后端 Pod (`kubectl rollout restart deploy/<release>-platform-backend -n <namespace>`)，等待推出，然后重试。 |
+| 0.18 升级停止，因为升级前的 pod 无法启动，`secret "langsmith-rustfs" not found` | LangSmith 0.18 将 blob 保留在捆绑的 RustFS 中，除非您配置 blob 存储，并且在升级之前运行的检查会读取该存储的凭证 Secret。该图表仅在检查后创建 Secret，因此从 0.17 升级后它还不存在。 LangSmith 保留最后一个有效的版本。在您的值中配置 blob 存储（`config.blobStorage`；0.18 需要它），或者首先创建 Secret，`kubectl create secret generic langsmith-rustfs -n <namespace> --from-literal=access_key=langsmith --from-literal=secret_key="$(openssl rand -hex 20)"`，在您的值中设置 `rustfs.existingSecretName: langsmith-rustfs`，然后重试。 |
+| “无法到达任务控制后端” |后端可能需要一分钟才能启动。该页面重试约 90 秒，然后提供 **重试**。如果问题仍然存在，请检查 `kubectl get pods -n langsmith` 和后端 pod 的日志。 || LangSmith 升级停在一个步骤 |打开该步骤的日志。 LangSmith自己的升级前检查会打印他们拒绝的原因。 LangSmith 保留在最后一个有效的版本上，并且在启动失败的步骤后没有任何内容。如果日志显示 `last_successful_app_version` 标记丢失，则 LangSmith 尚未记录其运行的版本已成功启动，这是其升级检查在允许下一个版本行之前需要的。全新安装时可能会发生这种情况。重新启动平台后端 Pod (`kubectl rollout restart deploy/<release>-platform-backend -n <namespace>`)，等待推出，然后重试。 |
 |登录失败 |确认 `mission-control-auth` 存在于同一命名空间中，并且具有 `username` 和 `password` 键。 |
 |浏览器无法连接 |确认 port-forward 命令仍在运行，并且没有其他本地进程正在使用端口 `3000`。 |
 
@@ -532,7 +538,7 @@ Helm 图表创建一个名为 `mission-control` 的 `ServiceAccount`、`ClusterR
 `config.mode` 选择任务控制的运行方式。将其留空（Helm 的默认值），`config.features.*` 和 `config.strictReadOnly` 决定一切。该模式是图表设置，而不是按钮：任务控制无法扩大或缩小其自身的权限。| `config.mode` |控制台可以做什么 |权限|
 | - | - | - |
 | `""`（默认）|无论 `config.features.*` 能够实现什么 |如下所述|
-| `manage` |管理现有的LangSmith。使用`config.features.deploy: true`，还可以升级它、更改其许可证密钥并进行部署。需要登录 |与`""`相同：除非您设置，否则`config.features.deploy`将关闭 |
+| `manage` |管理现有的LangSmith。使用 `config.features.deploy: true`，还可以升级它、更改其许可证密钥并进行部署。需要登录 |与`""`相同：除非您设置，否则`config.features.deploy`将关闭 |
 | `observability` |只读，同`config.strictReadOnly: true` |仅只读基础：在任何地方都不能创建、更新、修补或删除动词 |
 | `install` |运行引导安装并管理版本。需要登录 | `features.deploy`、`features.deployClusterScopedResources`、`features.configSave` 强制开启。命名空间 Role 还允许它按名称（`mission-control-install-state`、`-license`、`-install-config`）更新和删除自己的 Secret，以及镜像拉取 Secret `langsmith-registry-pull` |
 
@@ -558,7 +564,7 @@ Helm 图表创建一个名为 `mission-control` 的 `ServiceAccount`、`ClusterR
 | - | - | - |
 | `config.features.configSave` |秘密 (`mission-control-draft`) |创建、更新、删除 |
 | `config.features.alerts` |秘密 (`mission-control-alerts-*`) |创建、更新、删除 |
-| `config.features.fixIssue` |豆荚 |删除|
+| `config.features.fixIssue` |豆荚 |删除 |
 | `config.features.allowRbacEscalation`（默认关闭）|集群角色 |升级、绑定（仅适用于 `deploy` 和 `deployClusterScopedResources`）|
 | `config.features.adopt` |秘密、配置映射、服务帐户、部署、状态集 |补丁|
 | `config.auth.enabled` |秘密（`mission-control-auth`，设置令牌），后端状态集 |创建、更新、删除、修补 |
@@ -566,7 +572,7 @@ Helm 图表创建一个名为 `mission-control` 的 `ServiceAccount`、`ClusterR
 | `config.features.deploy` |仅命名空间：工作负载、网络、角色、角色绑定、自定义资源、Helm 发布机密 |创建、更新、修补、删除 |
 | `config.features.deployClusterScopedResources`（默认关闭；在安装模式下打开）|命名空间、集群角色、集群角色绑定、自定义资源定义 |创建（命名空间）；创建、更新、修补、删除（其他）。仅限`deploy` |LangSmith 部署安装一个 Operator，其 ClusterRole 授予对 Pod、服务、部署等的写入权限。 Kubernetes 只允许已经拥有这些权限或具有 `escalate` 和 `bind` 动词的人创建角色，因此默认情况下，包含该权限的部署会被拒绝，并显示“尝试授予当前未持有的 RBAC 权限”。 `kubectl langsmith install --allow-rbac-escalation`（或`config.features.allowRbacEscalation: true`）为任务控制提供了这两个动词。这让它可以创建任何 ClusterRole，这与能够授予自己任何权限相同，因此仅在可接受的情况下使用它。另一种方法不需要扩展：集群管理员安装操作员的 RBAC 一次，然后您在 LangSmith 值中设置 `operator.rbac.create: false`。
 
-将 `values.yaml` 中的功能标志设置为 `false` 以删除相应的写入动词。禁用所有功能标志后，任务控制实际上是只读的，除了 `config.auth.enabled: true` 时的身份验证设置权限之外。
+将`values.yaml`中的功能标志设置为`false`以删除相应的写入动词。禁用所有功能标志后，任务控制实际上是只读的，除了 `config.auth.enabled: true` 时的身份验证设置权限之外。
 
 ***
 

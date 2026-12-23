@@ -3,4 +3,4 @@
 # Create an alert rule
 
 /langsmith/langsmith-platform-openapi.json post /api/v1/platform/alerts/{session_id}
-Creates a new alert rule. The request body must be a JSON-encoded alert rule object that follows the CreateAlertRuleRequest schema.
+Creates an alert rule on a tracing project, with the actions it notifies when it fires. A project can have at most 30 rules by default. Requires runs:read on the project; a Dynatrace or PagerDuty action that uses a workspace secret also requires workspaces:manage-secrets.

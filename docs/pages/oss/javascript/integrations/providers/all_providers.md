@@ -290,10 +290,6 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Enterprise embedding models through Gemini Enterprise Agent Platform.
 
-> [card] [Minimax](/oss/javascript/integrations/embeddings/minimax)
->
-> Minimax's text embedding and representation models.
-
 > [card] [Mistral](/oss/javascript/integrations/embeddings/mistralai)
 >
 > Mistral's efficient embedding models.
@@ -607,10 +603,6 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [KtemiaToolkit](https://www.ktemia.com/docs/langchain/)
 >
 > Flight, hotel and car rental search tools that compare prices across airlines, booking sites and rental companies.
-
-> [card] [Lambda Agent](/oss/javascript/integrations/tools/lambda_agent)
->
-> Execute code in AWS Lambda functions.
 
 > [card] [Magic Hour](https://docs.magichour.ai)
 >

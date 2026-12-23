@@ -4903,8 +4903,12 @@
           "rel": "langsmith/smith-api/alert_rules/get-an-alert-rule.md"
         },
         {
-          "title": "Test an alert action to determine if configuration is valid",
-          "rel": "langsmith/smith-api/alert_rules/test-an-alert-action-to-determine-if-configuration-is-valid.md"
+          "title": "List alert rules",
+          "rel": "langsmith/smith-api/alert_rules/list-alert-rules.md"
+        },
+        {
+          "title": "Send a test alert",
+          "rel": "langsmith/smith-api/alert_rules/send-a-test-alert.md"
         },
         {
           "title": "Update an alert rule",

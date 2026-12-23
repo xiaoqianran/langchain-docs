@@ -258,25 +258,25 @@ print(f"Second call took: {time.time() - tic:.2f} seconds")
 | [⟦T112⟧](https://docs.tokenfactory.nebius.com/quickstart) | [  ⟦T175⟧](https://pypi.org/project/langchain-nebius/) |
 | [⟦T113⟧](https://opensolr.com/langchain) | [  ⟦T176⟧](https://pypi.org/project/langchain-opensolr/) |
 | [⟦T114⟧](https://docs.singlestore.com/cloud/ai/ai-ml-functions/ai-functions/#embed-text) | [  ⟦T177⟧](https://pypi.org/project/langchain-singlestore/) |
-| [⟦T115⟧](https://sovereigneg.com/docs/langchain) | [  ⟦T178⟧](https://pypi.org/project/langchain-sovereigneg/) |
-| [⟦T116⟧](https://localai.io/features/embeddings/index.html) | [  ⟦T179⟧](https://pypi.org/project/langchain-localai/) |
-| [⟦T117⟧](https://docs.empiriolabs.ai) | [  ⟦T180⟧](https://pypi.org/project/langchain-empiriolabs/) |
-| [⟦T118⟧](https://docs.doubleword.ai/inference-api/intro-to-doubleword-inference) | [  ⟦T181⟧](https://pypi.org/project/langchain-doubleword/) |
-| [⟦T119⟧](https://docs.predictionguard.com/api-reference/api-reference/embeddings) | [  ⟦T182⟧](https://pypi.org/project/langchain-predictionguard/) |
-| [⟦T120⟧](https://docs.aimlapi.com/) | [  ⟦T183⟧](https://pypi.org/project/langchain-aimlapi/) |
-| [⟦T121⟧](https://app.brainiall.com/docs) | [  ⟦T184⟧](https://pypi.org/project/langchain-brainiall/) |
-| [⟦T122⟧](https://www.modelscope.cn/docs/sdk/pipelines) | [  ⟦T185⟧](https://pypi.org/project/langchain-modelscope-integration/) |
-| [⟦T123⟧](https://github.com/polardb/langchain-polardb-pg) | [  ⟦T186⟧](https://pypi.org/project/langchain-polardb-pg/) |
-| [⟦T124⟧](https://voxell.ai/forge) | [  ⟦T187⟧](https://pypi.org/project/langchain-voxell/) |
-| [⟦T125⟧](https://github.com/kosa8ai/langchain-llamay#readme) | [  ⟦T188⟧](https://pypi.org/project/langchain-llamay/) |
-| [⟦T126⟧](https://github.com/sbryngelson/langchain-aneforge) | [  ⟦T189⟧](https://pypi.org/project/langchain-aneforge/) |
-| [⟦T127⟧](https://github.com/Keirolabs-API/langchain-keiro) | [  ⟦T190⟧](https://pypi.org/project/langchain-keiro/) |
-| [⟦T128⟧](https://isaacus.com/docs) | [  ⟦T191⟧](https://pypi.org/project/langchain-isaacus/) |
-| [⟦T129⟧](https://github.com/protagolabs/langchain-netmind) | [  ⟦T192⟧](https://pypi.org/project/langchain-netmind/) |
-| [⟦T130⟧](https://greennode.ai/) | [  ⟦T193⟧](https://pypi.org/project/langchain-greennode/) |
-| [⟦T131⟧](https://developers.telnyx.com/docs/inference/models) | [  ⟦T194⟧](https://pypi.org/project/langchain-telnyx/) |
-| [⟦T132⟧](https://help.aliyun.com/en/lindorm/product-overview/product-introduction-overview) | [  ⟦T195⟧](https://pypi.org/project/langchain-lindorm-integration/) |
-| [⟦T133⟧](https://docs.otari.ai/guides/integrations/langchain) | [  ⟦T196⟧](https://pypi.org/project/langchain-otari/) |
+| [⟦T115⟧](https://docs.aimlapi.com/) | [  ⟦T178⟧](https://pypi.org/project/langchain-aimlapi/) |
+| [⟦T116⟧](https://docs.otari.ai/guides/integrations/langchain) | [  ⟦T179⟧](https://pypi.org/project/langchain-otari/) |
+| [⟦T117⟧](https://localai.io/features/embeddings/index.html) | [  ⟦T180⟧](https://pypi.org/project/langchain-localai/) |
+| [⟦T118⟧](https://voxell.ai/forge) | [  ⟦T181⟧](https://pypi.org/project/langchain-voxell/) |
+| [⟦T119⟧](https://docs.empiriolabs.ai) | [  ⟦T182⟧](https://pypi.org/project/langchain-empiriolabs/) |
+| [⟦T120⟧](https://docs.doubleword.ai/inference-api/intro-to-doubleword-inference) | [  ⟦T183⟧](https://pypi.org/project/langchain-doubleword/) |
+| [⟦T121⟧](https://docs.predictionguard.com/api-reference/api-reference/embeddings) | [  ⟦T184⟧](https://pypi.org/project/langchain-predictionguard/) |
+| [⟦T122⟧](https://sovereigneg.com/docs/langchain) | [  ⟦T185⟧](https://pypi.org/project/langchain-sovereigneg/) |
+| [⟦T123⟧](https://app.brainiall.com/docs) | [  ⟦T186⟧](https://pypi.org/project/langchain-brainiall/) |
+| [⟦T124⟧](https://www.modelscope.cn/docs/sdk/pipelines) | [  ⟦T187⟧](https://pypi.org/project/langchain-modelscope-integration/) |
+| [⟦T125⟧](https://github.com/polardb/langchain-polardb-pg) | [  ⟦T188⟧](https://pypi.org/project/langchain-polardb-pg/) |
+| [⟦T126⟧](https://isaacus.com/docs) | [  ⟦T189⟧](https://pypi.org/project/langchain-isaacus/) |
+| [⟦T127⟧](https://github.com/kosa8ai/langchain-llamay#readme) | [  ⟦T190⟧](https://pypi.org/project/langchain-llamay/) |
+| [⟦T128⟧](https://github.com/sbryngelson/langchain-aneforge) | [  ⟦T191⟧](https://pypi.org/project/langchain-aneforge/) |
+| [⟦T129⟧](https://github.com/Keirolabs-API/langchain-keiro) | [  ⟦T192⟧](https://pypi.org/project/langchain-keiro/) |
+| [⟦T130⟧](https://github.com/protagolabs/langchain-netmind) | [  ⟦T193⟧](https://pypi.org/project/langchain-netmind/) |
+| [⟦T131⟧](https://greennode.ai/) | [  ⟦T194⟧](https://pypi.org/project/langchain-greennode/) |
+| [⟦T132⟧](https://developers.telnyx.com/docs/inference/models) | [  ⟦T195⟧](https://pypi.org/project/langchain-telnyx/) |
+| [⟦T133⟧](https://help.aliyun.com/en/lindorm/product-overview/product-introduction-overview) | [  ⟦T196⟧](https://pypi.org/project/langchain-lindorm-integration/) |
 
 ***
 

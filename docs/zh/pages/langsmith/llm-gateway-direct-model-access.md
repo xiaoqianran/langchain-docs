@@ -37,7 +37,7 @@
 
 每个路径都使用存储在调用者工作区中的提供者密钥。对于秘密名称，请参阅[Provider authentication](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。
 
-[Gateway Credits models](/langsmith/llm-gateway-credits) 使用标准端点而不是特定于提供商的路径。这些托管模型不需要您自己的提供商秘密。
+[Gateway Credits models](/langsmith/llm-gateway-credits) 使用标准端点而不是特定于提供者的路径。这些托管模型不需要您自己的提供商机密。
 
 ## 配置提供商 SDK
 
@@ -108,11 +108,36 @@ Groq SDK 将 `/openai/v1` 附加到其基本 URL，因此将 SDK 的基本 URL �
 
 ## 调用原生Gemini API
 
-对于原生双子座一代，请使用`POST /gemini/v1/models/{model}:generateContent`或`POST /gemini/v1beta/models/{model}:generateContent`。两个版本都接受 `streamGenerateContent` 操作。设置[⟦T36⟧ as a workspace secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。使用您的 LangSmith API 密钥对网关进行身份验证。
+对于原生双子座一代，请使用`POST /gemini/v1/models/{model}:generateContent`或`POST /gemini/v1beta/models/{model}:generateContent`。两个版本都接受 `streamGenerateContent` 操作。设置[⟦T37⟧ as a workspace secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。使用您的 LangSmith API 密钥对网关进行身份验证。
 
 ### 使用显式上下文缓存
 
 显式上下文缓存将上下文存储在 Gemini 中，以便以后的请求可以重用它。使用 `POST /gemini/v1beta/cachedContents` 创建缓存。将返回的缓存名称传递到同一模型的 `generateContent` 请求中的 `cachedContent` 中。缓存仅适用于创建它的模型，因此引用缓存的请求永远不会回退到 [model route](/langsmith/llm-gateway-fallbacks) 中的另一个模型。缓存创建通过网关策略运行并显示在跟踪中。如果适用的[data protection policy](/langsmith/llm-gateway-data-policy)启用检测，则缓存创建将返回`501`，因为网关无法一致地编辑存储的内容。列出、获取、更新和删除缓存请求将通过您的工作区密钥传递给 Google。网关不会强制执行策略或为这些操作创建 LangSmith 跟踪。
+
+## 在Gemini企业代理平台上调用OpenAI模型
+
+Gemini Enterprise Agent Platform 仅通过 OpenAI 响应 API 服务 [OpenAI partner models](https://docs.cloud.google.com/gemini/platform/models/partner-models/openai)，例如 GPT 6.3 Astra 和 GPT 6.2 Sol。将这些请求发送至`POST /vertex/v1/responses`。网关使用与其他 `/vertex` 请求相同的 [Gemini Enterprise Agent Platform credentials](/langsmith/llm-gateway-provider-authentication#configure-gemini-enterprise-agent-platform) 将它们转发到 Google Cloud 项目中的 `openai` 发布者。
+
+在发送请求之前：* 通过您的 Google Cloud 帐户团队申请访问权限。 OpenAI 审核每份申请。然后通过 Google Cloud Marketplace 购买模型，并在 [Model Garden](https://docs.cloud.google.com/gemini/platform/models/partner-models/enable-partner-models) 中为网关调用的项目启用它。 Google 的 [prerequisites](https://docs.cloud.google.com/gemini/platform/models/partner-models/openai/responses#before-you-begin) 还列出了所需的 API、IAM 角色和组织策略。
+* 保留默认位置`global`，或将其设置为`us`。位置为`VERTEX_WIF_LOCATION`，其中[workload identity](/langsmith/llm-gateway-provider-authentication#use-workload-identity-federation)，否则为`VERTEX_LOCATION`。 Google 仅在这些端点上为 OpenAI 模型提供响应 API，因此任何其他位置的请求都会返回 `400`。
+* 如果工作区同时具有工作负载身份和服务帐户密钥，则令牌交换失败 [falls back to the key](/langsmith/llm-gateway-provider-authentication#understand-which-credential-the-gateway-uses)，它会在 `VERTEX_LOCATION` 中调用 `VERTEX_PROJECT`。在两个项目中启用模型，并将两个位置设置为`global`或`us`。
+
+使用不带前缀的型号 ID，例如 `gpt-6.2-sol`。网关不会转换请求或重写模型 ID。适用的 [data protection policy](/langsmith/llm-gateway-data-policy#how-redaction-works) 仍然可以在请求到达 Google 之前编辑内容。
+
+```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+curl https://gateway.smith.langchain.com/vertex/v1/responses \
+  --header "Authorization: Bearer $LANGSMITH_API_KEY" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "model": "gpt-6.2-sol",
+    "input": "ping",
+    "store": false
+  }'
+```
+
+设置`"store": false`使请求无状态。它不会启用 Google 的 [zero data retention](https://docs.cloud.google.com/gemini/platform/models/partner-models/openai#zero-data-retention)，也不会更改 LangSmith 在跟踪中存储的内容，而由 [data policies](/langsmith/llm-gateway-data-policy#store-trace-content) 控制。设置`"stream": true`以接收服务器发送的事件。 Google 不支持这些模型的后台模式、流式恢复、输入令牌计数或托管工具（例如网络搜索和代码解释器）。有关完整列表，请参阅 Google 的 [feature availability for OpenAI models](https://docs.cloud.google.com/gemini/platform/models/partner-models/openai#feature-availability)。
+
+这些请求通过网关策略运行并出现在跟踪中。
 
 ## 创建嵌入
 
@@ -122,8 +147,8 @@ Groq SDK 将 `/openai/v1` 附加到其基本 URL，因此将 SDK 的基本 URL �
 | - | - | - |
 | OpenAI | `POST /openai/v1/embeddings` | `model` 和 `input`。 |
 | Azure 铸造厂 | `POST /azure/v1/embeddings` | `model`（部署名称）和`input`。 |
-| Gemini企业代理平台| `POST /vertex/v1/publishers/google/models/{model}:embedContent` | `content.parts`。 |
-| Gemini企业代理平台 | `POST /vertex/v1/publishers/google/models/{model}:batchEmbedContents` | `requests`，每个包含`content.parts`。 |
+| Gemini企业代理平台 | `POST /vertex/v1/publishers/google/models/{model}:embedContent` | `content.parts`。 |
+| Gemini企业代理平台| `POST /vertex/v1/publishers/google/models/{model}:batchEmbedContents` | `requests`，每个包含`content.parts`。 |
 | Gemini企业代理平台 | `POST /vertex/v1/publishers/google/models/{model}:predict` | `instances`，每个包含`content`。仅`gemini-embedding-*`型号。 |
 
 ### 致电 OpenAI 或 Azure Foundry
@@ -240,7 +265,7 @@ export LANGSMITH_GATEWAY_API_KEY="$LANGSMITH_API_KEY"
 
 * [Send your first LLM Gateway request](/langsmith/llm-gateway-first-request)：使用标准API跨提供商调用模型。
 * [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：配置提供商机密和访问权限。
-* [View LLM Gateway traces](/langsmith/llm-gateway-traces)：查看网关痕迹出现的位置以及谁可以查看它们。
+* [View LLM Gateway traces](/langsmith/llm-gateway-traces)：查看网关跟踪出现的位置以及谁可以查看它们。
 
 ***
 

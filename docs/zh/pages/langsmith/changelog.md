@@ -56,7 +56,7 @@ LangSmith 云每周更新
 * 您现在可以在 BYOC AWS 集群中按名称和所有者账户选择 Karpenter AMI，使用 `amiSelector` 与 `name` 和 `owner` 作为 `amiId` 的替代方案。 Karpenter 使用最新的匹配 AMI，并在出现新节点时替换节点。
 * AWS BYOC 操作员可以设置 `spec.langsmith.runRulesQueryLookbackSec` 以扩大在每个评估窗口之前运行规则使用的 ClickHouse 回溯。取消设置保留默认30秒，其他数据平面和SaaS不受影响。
 * 红队现在可以从您的特工过去的真实对话中发起攻击。每次攻击都会在代理到达门控工具的位置进行攻击，因此代理具有其早期的上下文，无需进行任何设置。* 代理服务器线程工具现在可在 LangSmith MCP 服务器中使用。使用 get_runtime_thread、get_runtime_thread_state 和 list_runtime_thread_runs 检查活动线程并在已部署代理的运行时上运行。默认情况下会省略值以保持较小的响应。
-* 现在删除 Linear 应用程序会撤销其在 Linear 的 OAuth 令牌。以前，已删除的应用程序的令牌会一直有效，直到过期，并且刷新令牌可以不断更新它们。代理身份验证无法读取的令牌，或者通过租户删除或删除一个安装而删除的令牌，仍然会自行过期。
+* 现在删除 Linear 应用程序会撤销其在 Linear 的 OAuth 令牌。以前，已删除应用程序的令牌在过期之前一直有效，而刷新令牌可以不断更新它们。代理身份验证无法读取的令牌，或者通过租户删除或删除一个安装而删除的令牌，仍然会自行过期。
 * 部署运行时密钥现在只能更改其自己的代理凭据，因此一个部署的密钥无法再在另一个代理的 GitHub 应用程序连接上启动会话或替换其安装令牌。
 * 存储 API 密钥连接现在需要工作区：凭据：管理权限，或部署：更新代理拥有的凭据的目标部署。没有该权限的成员会在创建连接对话框中看到禁用的 API 密钥选项。除非调用者是 LangSmith 服务，否则内联机密无法附加到现有内部连接。* 外部身份的主体解析现在受到限制：具有Deployments:create的调用者只能解析自己的LangSmith主体，而具有workspaces:integrations:manage的调用者可以解析任何身份。
 * 现在，使用不与用户绑定的 API 密钥对旧版 OAuth 身份验证端点进行请求时，当用户命名 `user_id` 时，会返回 403，因此工作区密钥无法再读取其他成员的 OAuth 令牌。请改用该用户的个人访问令牌。
@@ -124,9 +124,9 @@ LangSmith 云每周更新
 * Playground 现在会阻止将工作区机密发送到未获准使用该工作区的主机。使用工作区机密的自定义端点必须先获得该机密的批准才能工作。
 
 ## 评估者* 调整评估器在 GCP EU 和 GCP APAC 区域不可用。运行调整评估器的规则将被跳过，并且您无法附加新的规则。经过调整的评估器在美国地区仍然可用。
-* 评估器、自动化和警报现在显示为页面标题下的选项卡，如“跟踪”。切换选项卡会保留您选择的代理，并且代理选择器不再跳转到所有代理。
+* 评估器、自动化和警报现在显示为页面标题下的选项卡，就像跟踪一样。切换选项卡会保留您选择的代理，并且代理选择器不再跳转到所有代理。
 * 决策模型评估器现在拒绝 HTTP 端点。使用非 HTTPS 端点保存或测试评估器会返回 422 错误，要求您使用 https\:// URL。
-* Raven-1 现在接受最长 512 个标记的较长 H-Select 问题，并且现在可用于所有工作区。这么晚了，共享证据窗口在问题之间的分配更加公平，但相关工具结果不再被早期的低分窗口挤出。
+* 在 LangSmith 中，raven-1 beta 需要 Plus 计划或更高版本。每个问题最多可以有 500 个标记，包括其说明和标准。这么晚了，共享证据窗口在问题之间的分配更加公平，但相关工具结果不再被早期的低分窗口挤出。
 * SystemOne 现在每个请求最多接受 10 个问题，其中选择和评分问题每个最多支持 16 个选项或级别，并在解析之前使用 HTTP 413 拒绝超过 40 MiB 的请求正文。* 您的 `/v1/systemone` 请求现在可以包含通过 `langchain-typesafe` 的 `TypeSafeClassifier` 发送的图像。以前这些请求因 422 错误而失败；现在他们返回结果，并且图像出现在证据来源中。
 * 保存旧元数据 JSON 过滤器的规则（例如 `has(metadata, '{"surface": "account-chat"}')`）现在在保存时返回 `422` 错误，而不是每次运行时保存然后失败。该错误链接到过滤器语法文档，您可以使用`eq(metadata_key, ...)`和`eq(metadata_value, ...)`重写过滤器。
 * `langsmith_run_rule` Terraform 资源现在接受 `group_by = "trajectory_id"`，因此您可以在 Terraform 中管理轨迹规则。将 `group_by` 更改为 `trajectory_id` 或从 `trajectory_id` 替换该规则。
@@ -137,7 +137,7 @@ LangSmith 云每周更新
 > * Playground 错误不再显示内部异常文本或堆栈详细信息；您现在会看到一条简短的、可操作的消息，例如超时、无法访问的模型端点或内容过滤器停止，并且不支持的附件错误显示允许哪些文件类型。
 > * Playground 和 LLM-as-judge 在启用思维的直接 Anthropic 模型上运行，并且在 claude-fable-5-1、claude-fable-5-2、claude-mythos-5-2、claude-opus-5-5 和 claude-sonnet-5-5 上运行，不再因 `OutputParserException` 失败。结构化输出现在使用本机 JSON 架构输出来进行这些运行。
 > * 登录查看者现在可以在 Playground 中运行共享跟踪和数据集。 Start 不再返回 401 错误，并且运行使用您自己的工作区。
-> * 修复了当两个本地开发服务器在 Windows 上共享一个 SQLite 文件时出现“数据库被锁定”错误的问题。本地 SQLite 数据库现在使用 WAL 日志记录，因此并发提交不再超时。
+> * 修复了当两个本地开发服务器在 Windows 上共享一个 SQLite 文件时出现“数据库已锁定”错误的问题。本地 SQLite 数据库现在使用 WAL 日志，因此并发提交不再超时。
 > * 打开从没有输入变量的集线器提示构建的评估器不再将页面替换为错误屏幕。> * 升级到 Plus 后，您的 raven-1 评估者不再被拒绝。现在，从评估器页面添加或打开 raven-1 评估器会在阻止操作之前检查您当前的计划。
 > * 决策模型评估器运行现在会在输出列中显示其答案。以前每行显示模型版本，例如`jev-1.14.0`，而不是决策。
 > * 线程、跟踪和 LLM 运行的过滤列表现在会在有限制的分页时返回每个匹配的项目，而不是删除页面之间的项目。
@@ -156,7 +156,7 @@ LangSmith 云每周更新
 
 ## 亮点
 
-* **沙箱回调密钥移至其自己的 JWKS**：LangSmith 现在在 API 主机上的 `/api/v2/sandboxes/jwks.json` 处发布用于签署沙箱代理回调的密钥（即 `X-LangSmith-Signature-JWT` 标头），除了用于签署 LangSmith 登录名和用户令牌的密钥之外。早在世界标准时间 2026 年 12 月 10 日 16:00，`/.well-known/jwks.json` 的平台 JWKS 就停止列出沙箱回调密钥，并且针对其检查的回调签名失败。在此之前，如果您使用 `SandboxTokenVerifier`，请升级到 Python SDK `langsmith` 0.16.8、JavaScript SDK `langsmith` 0.14.5 或 Go SDK `langsmith-go` v0.35.0 或更高版本。如果您自己验证回调，请从新 URL 读取密钥。切勿接受沙箱回调 JWKS 中的密钥作为登录密钥或用户令牌密钥。不验证沙箱回调或服务 URL 用户令牌的应用程序无需更改。自托管 LangSmith 在 v0.19 中进行了相同的更改。 [Learn more](/langsmith/sandbox-auth-proxy#verify-callback-requests)。
+* **沙箱回调密钥移至其自己的 JWKS**：LangSmith 现在在 API 主机上的 `/api/v2/sandboxes/jwks.json` 发布签署沙箱代理回调的密钥（`X-LangSmith-Signature-JWT` 标头），除了签署 LangSmith 登录名和用户令牌的密钥之外。早在世界标准时间 2026 年 12 月 10 日 16:00，`/.well-known/jwks.json` 的平台 JWKS 就停止列出沙箱回调密钥，并且针对其检查的回调签名失败。在此之前，如果您使用 `SandboxTokenVerifier`，请升级到 Python SDK `langsmith` 0.16.8、JavaScript SDK `langsmith` 0.14.5 或 Go SDK `langsmith-go` v0.35.0 或更高版本。如果您自己验证回调，请从新 URL 读取密钥。切勿接受沙箱回调 JWKS 中的密钥作为登录密钥或用户令牌密钥。不验证沙箱回调或服务 URL 用户令牌的应用程序无需更改。自托管 LangSmith 在 v0.19 中进行了相同的更改。 [Learn more](/langsmith/sandbox-auth-proxy#verify-callback-requests)。
 * **访问令牌中更简单的代理身份**：代理访问令牌和云令牌现在将每个代理环境标识为`agent:<agent_uuid>:env:<env>`，环境为小写，工作空间从身份中删除。令牌仍然带有 `ls_workspace_id` 中的工作区，因此无论您在哪里匹配身份，请检查该声明以及 `sub`。代理 API `identifier` 字段和工作负载身份设置步骤使用新值。 AWS、Azure 和 GCP 步骤现在会生成凭证名称和 GCP 条件，并且 GCP 条件通过 `ls_workspace_id` 限制对工作区的访问。 [Learn more](/langsmith/fleet/agent-identity)。
 * **LangSmith Chat 使用 LangSmith MCP 工具**：LangSmith Chat 现在从 LangSmith 的 MCP 服务器、Web 面板和 Slack 中加载每个工具，并使用您自己的 LangSmith 权限调用每个工具。它涵盖计费和使用、组织成员、审核日志、部署、提示历史记录、Context Hub、模型价格和沙箱等领域。更改数据的工具会等待您的确认，而具有工具搜索功能的模型仅在需要时才加载工具。 [Learn more](/langsmith/langsmith-remote-mcp)。* **按操作拆分的沙箱 MCP 工具**：LangSmith 远程 MCP 现在将沙箱生命周期、快照、服务 URL 和长时间运行的命令操作公开为单独的工具，例如 `create_sandbox`、`stop_sandbox`、`capture_sandbox_snapshot` 和 `create_sandbox_service_url`。每个工具都有自己的模式，并拒绝它未声明的参数，因此客户端不再传递 `action` 参数。使用 `start_sandbox_command` 启动命令并使用 `get_sandbox_command_output` 读取其输出现在是单独的工具，调用 `sandbox_control`、`sandbox_snapshot_control`、`sandbox_service_url` 或 `sandbox_exec_stream` 的客户端必须切换到新工具名称。 [Learn more](/langsmith/langsmith-remote-mcp)。
 
@@ -189,10 +189,10 @@ LangSmith 云每周更新
 * Amazon Ergo 1.0 现已在 Amazon Bedrock 上提供，并提供全球和区域定价。具有 `global.` ID 和裸 ID 的基岩模型使用全球费率，`us.`、`eu.` 和 `apac.` ID 使用区域费率。
 * 您现在可以使用 `langsmith_model_price` Terraform 资源管理自定义模型价格。为组织中的一个工作区或每个工作区设置价格，LangSmith 使用它来计算运行成本。
 
-## 数据集和实验* 您现在可以在使用 `langsmith experiments run` 的数据集上运行您的应用程序，并将结果记录为实验。每个示例的输入都会转到 stdin 上的命令，其 JSON 输出将保存为运行的输出。命令返回后，数据集评估器对实验进行评分。
+## 数据集和实验* 您现在可以在使用 `langsmith experiments run` 的数据集上运行您的应用程序，并将结果记录为实验。每个示例的输入都会发送到 stdin 上的命令，其 JSON 输出将保存为运行的输出。命令返回后，数据集评估器对实验进行评分。
 * 任务集包现在一次携带任务集的世界，而不是将其复制到每个任务中，因此包含许多任务的大型任务集在试验开始之前不再因“包大于运行者接受的”而失败。
 * 模拟运行现在命名其任务所针对的部署修订版，并且代理根据构建该修订版的提交进行构建。新线程需要 `source_deployment_revision_id`，并且在固定线程上命名不同版本的运行会失败并返回 409。
-* 除了运行读取访问之外，现在启动模拟运行还需要对跟踪项目的输入和输出进行读取访问。现在，无法看到运行输入或输出的调用者在开始运行、取消运行或读取该项目上的模拟线程时会收到 403。* 数据集克隆现在默认进行一次尝试，因此超时或 5xx 响应不再将示例再次复制到目标数据集中。您仍然可以选择在 Go 中使用 `WithMaxRetries` 或 Java 中使用 `maxRetries` 重试每次调用。
+* 除了运行读取访问之外，现在启动模拟运行还需要对跟踪项目的输入和输出进行读取访问。现在，无法看到运行输入或输出的调用者在开始运行、取消运行或读取该项目上的模拟线程时会收到 403。* 数据集克隆现在默认进行一次尝试，因此超时或 5xx 响应不再将示例再次复制到目标数据集中。您仍然可以选择使用 Go 中的 `WithMaxRetries` 或 Java 中的 `maxRetries` 重试每次调用。
 
 ## 评估者
 
@@ -221,7 +221,7 @@ LangSmith 云每周更新
 * 自托管平台部署现在在 `/metrics` 端点上公开 `langsmith_license_expiration_timestamp_seconds` 指标，以便您可以在许可证过期之前发出警报。当没有可用的验证过期时，该指标不存在。* Terraform 提供程序现在通过 `langsmith_managed_tool_server_credential` 资源管理秘密托管工具服务器的工作区凭据。存储工作区凭据会删除该服务器上的所有其他凭据，并且如果更换服务器，下一次应用会再次存储它。
 * 自定义应用程序现在可以在应用程序工作区旁边的 LangSmith 聊天面板中继续其创建对话，编辑器的空聊天提供三个建议行，这些建议行预填充可编辑提示，以改进布局、添加搜索和过滤器以及查找和修复问题。
 * 自定义应用程序编辑凭据现在仅适用于自定义应用程序编辑器向其发出的请求，其他路由会使用 403 拒绝它们。编辑凭据也仅限于为其颁发的沙箱或自定义应用程序，并且不再具有广泛的服务权限。
-* 将`langsmith apps get`添加到CLI，它按ID或名称返回自定义应用程序；传递 `--include-files` 也返回应用程序的捆绑包。 Go SDK 现在包含一个`CustomApps` 客户端，用于创建、获取、更新、列出和删除自定义应用程序。* 当在 `POST /v1/managed-tools/servers` 或 `PATCH /v1/managed-tools/servers/{id}` 设置 `connection.scopes` 时，客户端凭据连接上的工具网关服务器现在会返回 400 错误。工作区管理员设置该连接令牌的范围，并且使用 `[]` 清除范围仍然有效。
+* 将`langsmith apps get`添加到CLI，它按ID或名称返回自定义应用程序；传递 `--include-files` 也返回应用程序的捆绑包。 Go SDK 现在包含一个 `CustomApps` 客户端，用于创建、获取、更新、列出和删除自定义应用程序。* 当在 `POST /v1/managed-tools/servers` 或 `PATCH /v1/managed-tools/servers/{id}` 设置 `connection.scopes` 时，客户端凭据连接上的工具网关服务器现在会返回 400 错误。工作区管理员设置该连接令牌的范围，并且使用 `[]` 清除范围仍然有效。
 * OAuth MCP 服务器现在在每次调用时发送其自定义标头（例如环境或公司名称）以及 OAuth 令牌，包括已保存在现有服务器上的标头。添加 MCP 服务器在 **OAuth** 下显示可选的 **自定义标头**，并且 `POST /v1/managed-tools/servers` 在 `connection.headers` 中接受它们。
 * 工具网关 MCP 请求和回复现在最多可达 25 MiB，而请求大小为 1 MiB，回复大小为 8 MiB。返回大型结果（例如大型 API 响应）的工具调用不再因“大于 8 MB”错误而失败。
 * 自托管部署现在可以在 **工具** > **策略** 中定位舰队代理，包括所有舰队代理、指定舰队代理或通用代理。在前端将 `VITE_FLEET_AGENT_POLICIES_ENABLED` 设置为 `true`，以在策略编辑器中显示 **舰队代理** 代替 **代理**。
@@ -242,7 +242,7 @@ LangSmith 云每周更新
 * 在云中运行的 LangSmith 部署现在可以将对端点的入站访问限制为 IP 地址和 CIDR 范围列表，与组织 IP 允许列表分开。在`PATCH /v2/deployments/{id}`上设置`allowed_ip_ranges`列表，这需要`workspaces:security-policy:manage`权限，并发送一个空列表以允许每个地址。
 * 对于尚未选择视图的工作区，Studio 现在默认在聊天中打开。图形视图仍然只需单击一下即可，并且选择图形的工作区会保留它。跟踪和数据集的链接在图形视图中打开，因为聊天视图不显示它们。* Cron 创建端点接受可选的 `cron_id` 和 `if_exists`（`raise` 或 `do_nothing`），因此您可以幂等地创建 cron。当 `cron_id` 已被占用时，使用 `do_nothing` 来取回现有的 cron，而不是使用 `409`。
 * 现在可以使用`runtime.schedules.list`中的新`threadId`选项按线程过滤计划，并且`runtime.schedules.create`接受带有`ifExists`的`key`，因此重复创建将返回现有计划或引发`ScheduleExistsError`而不是复制。
-* TokenReview 模式下的代理身份验证现在向自托管 LangSmith 部署 Pod 颁发代理令牌，而不仅仅是舰队 Pod。在 Agent Auth 的命名空间中作为其部署的代理服务帐户运行且其 Deployment 由部署的 LGP 拥有的 pod 会获取一个命名部署代理的令牌。现在，该命名空间中的自托管部署将显示 **禁用** 选项。
+* TokenReview 模式下的代理身份验证现在向自托管 LangSmith 部署 Pod 颁发代理令牌，而不仅仅是 Fleet Pod。在 Agent Auth 的命名空间中作为其部署的代理服务帐户运行且其 Deployment 由部署的 LGP 拥有的 pod 会获取一个命名部署代理的令牌。现在，该命名空间中的自托管部署将显示 **禁用** 选项。
 * 具有沙箱的代理现在将图像（例如粘贴图像和浏览器屏幕截图）保存在线程的沙箱中，而不是线程状态中，并且仪表板从那里显示它们。* 托管 Deep Agents 转向现在采用排队的后续运行，这些运行报告到与活动运行相同的 Webhook，因此后续运行会在已经进行中的运行中得到答复。现在保留已获取消息的元数据，例如 `additional_kwargs` 和 `name`。受信任的后端可以发送 `x-mda-tenant-id` 标头将其线程范围限定为租户，因此一个部署可以为多个租户提供服务，每个租户只能看到自己的线程。
 * TypeScript 运行时现在提供 pi 和 pi-durable 适配器，因此程序可以运行 pi 编码代理或持久 pi 线束作为其处理程序。
 * 组织数据平面现在作为 `data_planes` 资源在 Go、Java、Python 和 TypeScript SDK 中提供。您可以使用类型化请求正文创建 AWS、Azure 和 GCP 数据平面，并通过 MCP 服务器列出和检索它们。 CLI 尚不支持它们。
@@ -280,10 +280,10 @@ LangSmith 云每周更新
 > * 自定义应用程序聊天不再因代理服务器上的 `TypeError` 有关 `eager_start` 失败，因此自定义应用程序页面上的每条消息现在都会运行。代理服务器现在使用 uvloop 0.23.0，图形可以在 Python 3.14 上调用`asyncio.create_task(..., eager_start=True)`。
 > * 聊天答案现在变得更短更快，大多数结束答案都在 120 个单词左右，长聊天的摘要会保留您原来的问题而不是丢弃它。答案中的链接标签现在最多显示 48 个字符，因此每个标签的更多内容是可读的。
 > * 聊天在压缩长线程后不再立即失败并显示 400，因此您的下一条消息会得到响应。
-> * 聊天任务子代理现在使用与主代理相同的工具和指令，因此它们不再因登录过期或单个失败的工具调用而失败。> * 聊天不再运行因输出限制而被切断的回复中的最后一个工具调用，这已保存了半个文件。现在它返回一个错误，要求模型以更少的内容再次调用。
-> * 修复了 Agent Builder 轮流显示选择按钮而其上方没有问题的问题。您的代理现在会写一个简短的回复，说明提议的内容，并询问按钮回答的问题。
+> * 聊天任务子代理现在使用与主代理相同的工具和指令，因此它们不再因登录过期或单个失败的工具调用而失败。> * 聊天不再运行因输出限制而被切断的回复中的最后一个工具调用，这已保存了半个文件。现在，它返回一个错误，要求模型以更少的内容再次调用。
+> * 修复了 Agent Builder 轮流显示选择按钮而其上方没有问题的问题。您的代理现在会写一个简短的回复，说明提议的内容并询问按钮回答的问题。
 > * LangSmith 聊天中的平台错误现在包括告诉您如何解决问题的补救措施。例如，每月引擎 LCU 支出限制错误现在会因组织管理员采取提高限制所需的操作而结束。
-> * LangSmith Chat 注释队列上的自定义视图再次保存并显示在队列页面上，Chat 直接读取正在审核的运行，而不是搜索队列。
+> * LangSmith Chat 注释队列上的自定义视图保存并再次显示在队列页面上，Chat 直接读取正在审核的运行，而不是搜索队列。
 > * 在目标板的后续页面上关闭或重新打开问题不再移动问题或显示成功更改的错误，并且失败的关闭和重新打开操作现在会显示后端错误消息。
 > * 引擎运行现在会在运行期间刷新其 LangSmith、GitHub 和存储凭据，因此持续时间超过一小时的运行仍可继续工作。> * 当流结束时，流式 Anthropic 调用不再引发 `TypeError`，并且跟踪现在记录完整输出，包括跨块分割的工具参数以及令牌使用情况。
 > * 最新跟踪已超过 30 天的项目现在显示其运行表，而不是跟踪快速入门。
@@ -304,8 +304,8 @@ LangSmith 云每周更新
 
 * 您列出数据集的请求现在受到 GCP、AWS 和 Azure 上每个 API 密钥和每个用户的速率限制，因此数据集查找的爆发会在降低工作空间速度之前返回 `429`。
 * 数据集示例上的实验预览和运行选项卡现在使用 v2 过滤器编辑器，当您在 **Traces** 和 **Runs** 之间切换时，它会保留您的过滤器和范围。数据集示例运行选项卡不显示保存的视图，公共共享数据集页面保留之前的过滤栏。
-* 现在，您可以使用 `langsmith examples create --from-run <run-id>` 将失败的运行添加到数据集，它会复制运行的输入和输出，并将新示例链接到该运行。传递 `--skip-duplicates` 跳过输入已存在于数据集中的运行。* 您现在可以运行 `langsmith experiments compare BASELINE CANDIDATE` 来比较同一数据集上的两个实验。输出显示了两个实验中发生变化的每个反馈分数和运行统计数据，以及变得更糟的示例，上限为`--limit`​​。
-* 您的任务集运行现在会在完成时上传其工件，并且您可以从运行的 API 路径`GET /v1/platform/tasksets/{taskset_id}/runs/{run_id}/artifacts` 下载存档。运行 show `has_artifacts`，下载需要运行源和相关部署上的 `deployments:read`。
+* 现在，您可以使用 `langsmith examples create --from-run <run-id>` 将失败的运行添加到数据集，它会复制运行的输入和输出，并将新示例链接到该运行。传递 `--skip-duplicates` 跳过输入已存在于数据集中的运行。* 您现在可以运行 `langsmith experiments compare BASELINE CANDIDATE` 来比较同一数据集上的两个实验。输出显示了两个实验中发生变化的每个反馈分数和运行统计数据，以及变得更糟的示例，上限为 `--limit`​​。
+* 现在，您的任务集运行会在完成时上传其工件，并且您可以从运行的 API 路径`GET /v1/platform/tasksets/{taskset_id}/runs/{run_id}/artifacts` 下载存档。运行 show `has_artifacts`，下载需要运行源和相关部署上的 `deployments:read`。
 * 发布草稿任务集版本以在构建任务时运行和测试任务，而无需更改默认运行使用的版本。任务读取并运行该名称，无版本现在使用非草稿的最新版本，并且任务集报告 `head_version_id` 用于构建写入。
 
 ## 部署* 代理服务器现在将代理的访问令牌添加到对 LLM 网关、托管工具和代理身份验证进行的调用中，以便这些服务可以识别哪个代理正在调用。已经携带令牌的调用将保留它。
@@ -330,7 +330,7 @@ LangSmith 云每周更新
 * 评估器规​​则现在包括一个 **Trigger On** 部分，其中包含 **Threads**、**Traces** 和 **Runs** 选项卡，以及范围仅限于所选跟踪项目的已保存过滤器。项目运行规则的决策模型评估器还支持 V2 运行过滤器。
 * 使用 `langsmith evaluators upload` 上传整个评估器文件并保留其导入和辅助函数，然后添加 `--advanced` 创建在沙箱中运行的高级评估器。 `--function` 现在是可选的并且已弃用。
 * Python 评估器现在支持 `import yaml` 并预安装了 PyYAML 包，因此您的评估器代码无需任何额外设置即可解析 YAML。
-* 您对决策模型网关的 SystemOne 请求现在可以发送 LangSmith 轨迹对象及其消息和 message_locations，以代替聊天完成消息。图像、音频和文件部分不再导致 422；它们显示为短占位符，自定义工具调用和函数调用显示为工具调用。* SystemOne 问题现在可以在网关上使用模型 ID `raven-1` 以及 `latest`，并且默认情况下都会发送到 prod 中的同一最新检查点。省略模型的请求仍然使用`latest`。
+* 您对决策模型网关的 SystemOne 请求现在可以发送 LangSmith 轨迹对象及其消息和消息位置，以代替聊天完成消息。图像、音频和文件部分不再导致 422；它们显示为短占位符，自定义工具调用和函数调用显示为工具调用。* SystemOne 问题现在可以在网关上使用模型 ID `raven-1` 以及 `latest`，并且默认情况下都会发送到 prod 中的同一最新检查点。省略模型的请求仍然使用`latest`。
 * 当 `filter`、`trace_filter` 或 `tree_filter` 具有超过 500 个条件时，规则创建和更新请求现在会返回 400 错误。当过滤器未更改时，仍可以编辑具有较大过滤器的现有规则。
 
 ## 网关
@@ -361,7 +361,7 @@ LangSmith 云每周更新
 ## 沙箱* 实例管理员现在可以使用 `/api/v1/platform/ops/sandbox-clusters` API 或 **设置** > **基础设施** > **沙箱集群** 页面在多个沙箱集群上运行沙箱，并将工作区映射到其中之一。未映射的工作区会像以前一样继续创建沙箱，并且您的 API 调用不需要更改。
 * 沙箱现在可以阻止，直到它们准备好为止。将`--wait`传递给`langsmith sandboxes create`以在打印之前等待沙箱，并使用`--timeout`（默认5m）设置等待多长时间。 `langsmith sandboxes start` 现在默认等待并接受 `--wait=false` 立即返回。两个命令在失败或超时时都以非零值退出，并命名接下来要检查的命令。注意：`start`之前无限制等待，现在5m后停止，除非你经过更长的`--timeout`。
 * 具有联合凭证的沙箱，包括角色支持的 S3 挂载、AWS 角色身份验证以及 GCP 或 Azure 工作负载身份，现在可以在主机耗尽时进行实时迁移，而不是暂停。您的沙箱在整个移动过程中持续运行，并且其凭据在目的地上持续有效。* 已完成的 GitHub Actions 运行器框现已停止而不是删除，因此它们的 CPU 和内存指标在框页面上保持可见状态 7 天。停止的盒子不会产生计算费用，并且会在 7 天后自动删除。
-* 共享沙箱服务 URL 现在接受 `Authorization: Bearer` 标头中的 LangSmith OAuth 访问令牌，因此 API 客户端无需浏览器登录流程即可调用它们。为其他资源发行的令牌获得`401`，API 密钥和其他范围令牌获得`403`。
+* 共享沙箱服务 URL 现在接受 `Authorization: Bearer` 标头中的 LangSmith OAuth 访问令牌，因此 API 客户端无需浏览器登录流程即可调用它们。为其他资源颁发的令牌获得`401`，API 密钥和其他范围令牌获得`403`。
 * 沙箱不再有计数限制。您的工作区现在仅受总 CPU 和内存的限制，因此创建、启动和唤醒不再因为运行的沙箱过多而被拒绝。 **沙箱**概述显示没有沙箱限制，并且`GET /v2/sandboxes/usage`返回`sandboxes_limit: 0`。
 
 ＃＃ 行政* 一旦您将服务器及其客户端 ID 添加到自托管或 BYOC 部署中，外部 MCP 服务器现在就可以为其自己的资源请求 LangSmith 令牌，并且您的 OAuth 客户端可以在 `/userinfo` 使用这些令牌。
@@ -369,11 +369,11 @@ LangSmith 云每周更新
 * 代理现在可以使用 LangSmith MCP 服务器以`call_operation` 和 `charts.preview` 的时间序列形式获取指标。响应具有与仪表板显示的相同的存储数据。
 * 具有 `organization:read-metadata` 权限的 API 密钥和浏览器会话现在可以从 `GET /api/v1/orgs/permissions` 检索组织权限列表。受限成员和残疾组织的成员也可以检索此列表。
 * `GET /api/v1/workspaces/{workspace_id}` 上的无效 `include_deleted` 或 `data_plane_id` 值现在返回 422 响应作为 RFC 7807 问题详细信息，并使用 `errors` 列表命名每个无效参数。* 自定义角色编辑器现在为舰队代理、技能、沙箱和 MCP 服务器以及`runs:create-public-link`、`datasets:create-public-link` 和 `prompts:make-public` 提供按资源共享权限。可以更新舰队代理或舰队技能的现有自定义角色会自动接收匹配的共享权限。
-* 现在，您只能在禁用停止新运行的情况下禁用代理环境；如果没有，禁用请求将返回 409，并说明原因和下一步操作。
-* 2026 年 12 月 7 日至 2026 年 12 月 31 日期间的 New Plus 升级包括第一个月的一个免费座位。您的 Plus 发票在免费月份结束之前会减少一个座位的费用，然后从该日期起按比例收取完整座位数的费用。
+* 现在，您只能在禁用停止新运行的情况下禁用代理环境；如果没有，禁用请求将返回 409，并说明原因以及下一步要做什么。
+* 2026 年 12 月 7 日至 2026 年 12 月 31 日期间的 New Plus 升级包括第一个月的一个免费座位。您的 Plus 发票将在免费月份结束之前减少一个席位的计费，然后从该日期起按比例计费完整席位数。
 * 托管聊天津贴现在每个 UTC 月更新一次，企业组织可以在其包含的津贴之外使用聊天，从他们的承诺和合同超额条款中提取。组织管理员可以设置每月付费使用上限，当尚未配置企业 Chat 计费时，Chat 会显示计费设置消息。* 计划的 Slack 检查现在从您线程中的 LangSmith Chat 运行：要求 LangSmith Chat 稍后或按定期计划检查某些内容，并且仅在有新闻时才会发布。计划使用 UTC cron 表达式，代理会从您的 Slack 时区转换本地时间。
 * 聊天中的图表现在包括热图、迷你图、顶部列表和堆叠水平条，折线图和面积图可以标记部署和事件。图表还可以绘制目标范围，折线图和条形图可以为另一个单位的数字绘制第二个轴，例如迹线计数旁边的 P99 延迟。
-* 仅当应用程序的当前捆绑包中存在该文件时，自定义应用程序现在才可以更新到新的入口点。对缺失、不安全或空路径的仅入口点更新现在会返回 400 错误，而不是破坏应用程序。
+* 仅当应用程序的当前捆绑包中存在该文件时，自定义应用程序现在才能更新到新的入口点。对缺失、不安全或空路径的仅入口点更新现在会返回 400 错误，而不是破坏应用程序。
 * 设置 `LANGSMITH_EXIT_CODES=detailed` 以使 CLI 退出时带有不同的代码，包括输入错误、身份验证、未找到、冲突或计划限制、`--wait` 超时、服务器或连接错误以及速率限制。诸如`langsmith traces lst`之类的错误子命令现在会失败并显示建议，而不是打印帮助并退出0，并且破坏性命令会提示确认或接受`--yes`。* 标准输出保持干净：现在，当保存多个配置文件时、当更多项目匹配时 JSON 列表停止于 `--limit` 以及当运行或跟踪列表仅搜索默认的 7 天窗口时，CLI 现在会为每个命令写入一次 stderr 注释。在 `--format json` 或 `--jq` 下，每个注释都是一个带有 `notice` 字段的 JSON 对象。
 * 现在每个 `langsmith` 命令都接受 `--json` 作为 `--format json` 的简写。将 `--json` 与不同的 `--format`（例如 `pretty` 或 `yaml`）组合，会返回错误。 `--json=false` 保持输出格式不变。
 * 将 `--if-not-exists` 传递给 `langsmith datasets create`、`langsmith prompt create` 或 `langsmith agents create` 以返回现有资源，而不是因 409 冲突而失败。该命令以相同的输出形状打印它并退出 0。
@@ -386,13 +386,13 @@ LangSmith 云每周更新
 ## 引擎
 
 * 同时获取新问题和新跟踪通知的 Slack 通道现在将新跟踪作为问题卡线程中的回复发布，因此它们不再在每个新问题旁边显示为单独的消息。
-* 一旦存在拉取请求，该问题的 PR 芯片将显示 **查看 PR**，并且不再警告尚未打开的引擎修复。 Engine 的修复现在位于具有您自己的拉取请求的存储库中的 *​​Engine PR** 披露项下，并且每个未打开的修复都有其自己的 **Open PR** 按钮。
+* 一旦存在拉取请求，该问题的 PR 芯片将显示“**查看 PR**”，并且不再警告尚未打开的引擎修复。 Engine 的修复现在位于具有您自己的拉取请求的存储库中的 *​​Engine PR** 披露项下，并且每个未打开的修复都有其自己的 **Open PR** 按钮。
 
 ## 修复和改进> [手风琴] 显示所有修复
 >
 > * 多回合 Gemini 轨迹现在显示 **线程** 消息视图中的每个回合，而不是仅第一个回合。
 > * 使用 getLangchainCallbacks(runTree) 对 LangChain 模型和链的调用现在显示为您传递的 RunTree 的子运行，而不是开始新的跟踪。
-> * Gateway Credits 上的 Kimi K3 现在可以在 Responses API 上运行。以前，请求失败并显示“此操作被您组织的数据策略阻止”。
+> * Gateway Credits 上的 Kimi K3 现在可以在 Responses API 上运行。以前，请求失败并显示“此操作被组织的数据策略阻止”。
 > * 现在可以在 Playground 中使用工具调用重放 Gemini 3 跟踪，而不是因错误而失败，因为模型从跟踪中接收思想签名。
 > * 在 Amazon Bedrock 上使用 Claude Opus 5.5 或 Sonnet 5.5 评分的评估器现在已完成，而不是因 400 错误而失败。他们的运行和成本显示在评估者页面上。
 > * 在 Amazon Bedrock 上使用 OpenAI 的 gpt-oss 模型的评估者现在记录支出和运行情况。此前，这些评估者显示 $0 支出和 0 次运行。现在，对于使用 API 密钥连接 Bedrock 的工作区，它们会通过网关进行路由，就像 Claude-on-Bedrock 评估者所做的那样。> * 在大型工作区中查找运行反馈时，在线评估不再因超时错误而失败。批处理现已完成，超时错误显示底层数据库原因而不是空白消息。
@@ -404,26 +404,26 @@ LangSmith 云每周更新
 > * 现在，通过中断停止回复会以 **取消** 的方式结束，因此它不再首先传输瞬态 `error` 状态。显示错误或提供重试的客户端不会在每次停止时触发。
 > * 使用客户端凭据或 GitHub 应用程序的工具服务器现在在访问令牌过期后仍保持**连接**。代理身份验证会在下一次工具调用时更新令牌。如果提供商在续订期间拒绝客户端密钥，服务器将显示 **重新连接** 并且您必须重新连接它。
 > * Connect 现在适用于客户端凭据 OAuth 连接上的服务器。管理员可以在“工具”页面上为工作区连接一次服务器，成员可以使用工作区令牌而无需连接自己的帐户。> * GitHub 的凭据现在会在刷新令牌过期或被撤销时提示重新连接。以前，令牌读取失败并出现 502 错误，并以“凭据验证暂时不可用”结束运行。您的运行现在会显示重新连接这些凭据的提示，并且令牌读取会返回 409 并显示“需要 OAuth 授权”。
-> * Adding a custom MCP server whose authorization server URL ends in a trailing slash, such as Carta, no longer fails with **502 OAuth provider request failed**.现在开始为这些服务器进行 OAuth 设置。
+> * 添加授权服务器 URL 以尾部斜杠结尾的自定义 MCP 服务器（例如 Carta）不再失败并显示 **502 OAuth 提供程序请求失败**。现在开始为这些服务器进行 OAuth 设置。
 > * 来自您断开连接的服务器的工具不再立即出现在您的工具包中；下一个列表提供了其连接工具，而不是连接时缓存的工具。
-> * Creating or updating an alert rule with a webhook whose **headers** or **body** is not a JSON-encoded string now returns a 400 error that names the invalid field, instead of an empty 200 response that created no rule.
+> * 使用 **headers** 或 **body** 不是 JSON 编码字符串的 Webhook 创建或更新警报规则现在会返回指定无效字段的 400 错误，而不是未创建任何规则的空 200 响应。
 
 **2026 年 11 月 16 日至 23 日**
 
 ## 亮点* **沙盒卷、批量删除和 CLI 选项**：沙盒卷（测试版）和LangSmith登录服务 URL 现在可用于每个工作区，包括自托管和 BYOC 部署。您可以创建、列出、克隆和删除卷，在一个请求中删除多个沙箱，并通过 `langsmith sandboxes` CLI 和 SDK 检查工作区限制的使用情况。 CLI 还添加了用于文件的 `cp` 和 `ls`、`--preserve-memory-on-stop` 以保持跨站运行的进程，以及 `snapshot capture --include-memory`，以便新的沙箱从保存的内存中恢复。 [Learn more](/langsmith/sandbox-cli)。
-* **默认情况下可用的高级代码评估器**：高级代码评估器现在默认可用，因此您无需选择即可创建和运行它们。在 BYOC 和自托管 LangSmith 上，只要启用了沙箱，它们就可用，并且 `SANDBOX_FEATURE_ENABLED` 设置在自托管安装上控制这一点。没有沙箱的部署不会显示高级评估器控件或接受高级评估器创建，并且 BYOC `codeEvaluatorV2Enabled` 选择加入字段已被弃用和忽略。 [Learn more](/langsmith/advanced-code-evaluators)。* **用户组重命名已完成**：用户组现在跨权限、网关跟踪和网关策略使用一组名称。 `organization:user-groups:*` 和 `workspaces:user-groups:*` 权限取代了 `teams` 权限，并且网关跟踪携带支出图表读取的 `gateway.user_group_ids`。 This is a breaking change, so update clients that send the `X-LangSmith-Team-Tags` header or `ls_team:` tags, gateway policies with a `team_id` matcher, custom roles that use `teams:*` permissions, and saved trace filters on `gateway.team_ids`, because none of these work any longer. [Learn more](/langsmith/user-groups)。
-* **Runs resume after replica shutdown**: When a replica shuts down, Agent Server on Postgres hands in-flight runs back to the queue at step boundaries.然后，检查点线程在另一个工作线程上恢复，而不是以错误结束。 Agent Server 现在附带 LangGraph 1.2.20，恢复耗尽的运行需要 LangGraph 1.2.15 或更高版本。 [Learn more](/langsmith/scalability-and-resilience)。
+* **默认情况下可用的高级代码评估器**：高级代码评估器现在默认可用，因此您无需选择即可创建和运行它们。在 BYOC 和自托管 LangSmith 上，只要启用了沙箱，它们就可用，并且 `SANDBOX_FEATURE_ENABLED` 设置在自托管安装上控制这一点。没有沙箱的部署不会显示高级评估器控件或接受高级评估器创建，并且 BYOC `codeEvaluatorV2Enabled` 选择加入字段已被弃用和忽略。 [Learn more](/langsmith/advanced-code-evaluators)。* **用户组重命名已完成**：用户组现在跨权限、网关跟踪和网关策略使用一组名称。 `organization:user-groups:*` 和 `workspaces:user-groups:*` 权限取代了 `teams` 权限，并且网关跟踪携带支出图表读取的 `gateway.user_group_ids`。这是一项重大更改，因此请更新发送 `X-LangSmith-Team-Tags` 标头或 `ls_team:` 标签的客户端、使用 `team_id` 匹配器的网关策略、使用 `teams:*` 权限的自定义角色以及在 `gateway.team_ids` 上保存的跟踪过滤器，因为这些都不再起作用。 [Learn more](/langsmith/user-groups)。
+* **副本关闭后运行恢复**：当副本关闭时，Postgres 上的代理服务器会在步骤边界处将运行中的任务返回到队列。然后，检查点线程在另一个工作线程上恢复，而不是以错误结束。 Agent Server 现在附带 LangGraph 1.2.20，恢复耗尽的运行需要 LangGraph 1.2.15 或更高版本。 [Learn more](/langsmith/scalability-and-resilience)。
 
-## 部署* Your deployments now compress JSON responses with brotli or gzip when your client sends an `Accept-Encoding` header, which makes large responses from `GET /threads/{thread_id}/state` and `GET /threads/{thread_id}/history` much smaller.来自 `/runs/stream` 的流式响应未压缩。
-* Cloud SQL deployments now show a Postgres Out-of-Memory Restarts chart on the Monitoring tab, and the deployment page warns you when Postgres ran out of memory in the last 24 hours.当您可以调整数据库大小时，警告会包含“更改数据库大小”按钮。
-* You can now create an agent environment with a personal or service key, so `mda dev` creates a local environment for your agent instead of falling back to a plain `<agent>-local` project.密钥需要项目创建权限。跟踪密钥无法创建环境。
-* Deployment metrics now include per-priority charts for the Workers section when your deployment sets a priority callback: **Longest Wait to Start by Priority**, **Runs Ready to Start by Priority**, and **Running Runs by Priority**, each with one line per priority level.没有优先级回调的部署不会有任何变化。* 当工具调用需要批准时，Studio 的默认聊天现在会显示批准、编辑和拒绝卡，而不是原始 JSON 编辑器。建议的文件写入和替换在这些卡内显示为差异，并且在发送之前检查编辑的参数。
-* 云部署不再返回可部署的机密。 Requests to the **deployable secrets** and legacy `secrets` routes now return 404 for Cloud deployments, and listener-managed deployments continue to work.
+## 部署* 现在，当您的客户端发送 `Accept-Encoding` 标头时，您的部署会使用 brotli 或 gzip 压缩 JSON 响应，这使得来自 `GET /threads/{thread_id}/state` 和 `GET /threads/{thread_id}/history` 的大型响应变得更小。来自 `/runs/stream` 的流式响应未压缩。
+* Cloud SQL 部署现在在“监控”选项卡上显示 Postgres 内存不足重新启动图表，并且当 Postgres 在过去 24 小时内内存不足时，部署页面会向您发出警告。当您可以调整数据库大小时，警告会包含“更改数据库大小”按钮。
+* 您现在可以使用个人或服务密钥创建代理环境，因此 `mda dev` 为您的代理创建本地环境，而不是退回到普通的 `<agent>-local` 项目。密钥需要项目创建权限。跟踪密钥无法创建环境。
+* 当您的部署设置优先级回调时，部署指标现在包括“工作程序”部分的按优先级图表：**按优先级启动的最长等待时间**、**按优先级运行准备启动**和**按优先级运行运行**，每个优先级各有一行。没有优先级回调的部署不会有任何变化。* 当工具调用需要批准时，Studio 的默认聊天现在会显示批准、编辑和拒绝卡，而不是原始 JSON 编辑器。建议的文件写入和替换在这些卡内显示为差异，并且在发送之前检查编辑的参数。
+* 云部署不再返回可部署的机密。对 **可部署机密** 和旧版 `secrets` 路由的请求现在针对云部署返回 404，并且侦听器管理的部署继续工作。
 * 修订表格不再显示存储的秘密值。保存修订可以保留您未触及的任何秘密的存储值。
-* GCP data planes now pull their add-on images (cert-manager, External Secrets, Istio, KEDA, and the Cloud SQL setup Jobs) from Artifact Registry at `us-docker.pkg.dev/langchain-artifacts/langsmith-byoc`, so your firewall allowlist needs only Google endpoints, the LangSmith control plane, Let's Encrypt, and your LLM providers.现有数据平面在下次协调时采用新注册表，并且完成的设置作业不会重新运行。* 现在可以使用 GCP 数据平面的默认拒绝出口防火墙。 Set `spec.network.egressFirewall.enabled` to `true` on **LangsmithGcp** to allow only the internal ranges, Google APIs, your `allowedCidrs`, and HTTPS to your `allowedDomains`, with all other outbound traffic denied and logged. Turning it on requires `privateGoogleApis`, and it needs the patched compute provider image (`gcpProviders.computeRuntimeImage`) until a provider release can create the policy association.
+* GCP 数据平面现在从 `us-docker.pkg.dev/langchain-artifacts/langsmith-byoc` 的 Artifact Registry 提取其附加映像（cert-manager、External Secrets、Istio、KEDA 和 Cloud SQL 设置作业），因此您的防火墙白名单只需要 Google 端点、LangSmith 控制平面、Let's Encrypt 和您的 LLM 提供商。现有数据平面在下次协调时采用新注册表，并且完成的设置作业不会重新运行。* 现在可以使用 GCP 数据平面的默认拒绝出口防火墙。在 **LangsmithGcp** 上将 `spec.network.egressFirewall.enabled` 设置为 `true`，以仅允许内部范围、Google API、您的 `allowedCidrs` 和 HTTPS 到您的 `allowedDomains`，拒绝并记录所有其他出站流量。打开它需要 `privateGoogleApis`，并且需要修补的计算提供程序映像 (`gcpProviders.computeRuntimeImage`)，直到提供程序版本可以创建策略关联。
 * 现在，当您在自托管安装或 BYOC 数据平面上创建部署时，您可以选择 Kubernetes 命名空间。该列表仅显示管理员允许您的工作区使用的命名空间，并且命名空间在创建后无法更改。
-* Agent Server images now declare port 8000 with `EXPOSE`, so tools that read an image's declared ports, such as sandbox snapshots, can find the server port.运行 `docker run -P` 或 Compose `publish_all` 现在会发布端口 8000。
-* Workload identity for AWS, Azure, and GCP now uses the pod token of your deployment, so your deployment no longer sends its API key to get cloud tokens.如果代理身份验证拒绝 Pod 令牌，部署将继续使用其 API 密钥。* 现在，您可以在创建 GCP 数据平面时设置可选的 VPC 网络 MTU（例如 1440）以匹配对等集线器或互连。将该字段留空以保留 GCP 的默认值 1460。现有数据平面保留其当前的 MTU。仅当节点池滚动后，更改 MTU 才会在节点上生效。
+* 代理服务器映像现在使用 `EXPOSE` 声明端口 8000，因此读取映像声明端口的工具（例如沙箱快照）可以找到服务器端口。运行 `docker run -P` 或 Compose `publish_all` 现在会发布端口 8000。
+* AWS、Azure 和 GCP 的工作负载身份现在使用您部署的 pod 令牌，因此您的部署不再发送其 API 密钥来获取云令牌。如果代理身份验证拒绝 Pod 令牌，部署将继续使用其 API 密钥。* 现在，您可以在创建 GCP 数据平面时设置可选的 VPC 网络 MTU（例如 1440）以匹配对等集线器或互连。将该字段留空以保留 GCP 的默认值 1460。现有数据平面保留其当前的 MTU。仅当节点池滚动后，更改 MTU 才会在节点上生效。
 * 新的私有 AWS 数据平面在内部入口负载均衡器上仅接受来自 VPC 及其节点子网的流量，而不是来自任何地址的流量。现有数据平面保留其当前规则，对等 VPC、Transit Gateway 或 VPN 中的呼叫者需要在 **allowedSourceRanges** 中列出。
 * 新的 GCP 数据平面从您的网络 CIDR 中划分出其 GKE Pod 范围，并为服务提供 Google 的托管范围，因此到您专用范围的 Pod 流量可以保留您的地址空间；现有数据平面不变。
 * GCP 专用部署的 Cloud SQL 备份现在保留在实例的区域中，例如 `us-central1` 或 `northamerica-northeast1`，而不是 `us` 或 `eu` 多区域。新实例自动使用该区域，现有备份保留在其原始位置，直到过期。* 新的 BYOC 数据平面从其云的最新稳定模板快照开始。如果您的云还没有稳定的快照，则在配置之前创建会返回 503 错误。
@@ -431,7 +431,7 @@ LangSmith 云每周更新
 * 代理服务器现在有一个 `GET /threads/{thread_id}/transcript` 端点，它以轮流的方式返回线程的对话，最新的在前。每个页面都包含一个 `position`，您可以使用它来重放较新的流事件。具有错误 `limit`、`format`、`cursor` 或 `position` 的请求返回 422，不再位于线程活动分支上的游标返回 410。
 * 多进程部署现在在 Prometheus 中公开一个公共 `lg_api_run_success_counter_total` 指标，对成功完成的运行进行计数，以便您可以根据 SLA 跟踪运行成功率。
 * 现在，当同一环境变量名称出现多次时，部署创建和修订请求会返回 400 错误，并且该错误会列出重复的名称。以前，最后一个值默默地替换了前面的值。现在，将 .env 文件粘贴到变量表单中会更新具有相同名称的现有行，而不是添加重复项。* 缩放至零现在适用于使用 `byoIam` 的 AWS 和 GCP 数据平面，因此您可以使用自己的 IAM 设置启用 `langsmith.scaleToZero`。在 GCP 上，在启用 BYOC Terraform 模块之前应用 `scale_to_zero`。
-* 托管 Deep Agents 现在可供每个具有 LangSmith 部署访问权限的组织使用。您无需单独的授权即可部署托管 Deep Agents。
+* 托管 Deep Agents 现在可供每个具有 LangSmith 部署访问权限的组织使用。您可以部署托管 Deep Agents，无需单独的权利。
 * 托管 Deep Agents 沙箱选项现在可以在每次运行时解析：`defineSandbox` / `define_sandbox` 上的 `resolve` 函数选择每个运行的沙箱大小和代理，或返回 `null` 以使运行没有沙箱，因此编译一次的图形仍然可以调整每个运行的沙箱大小。
 * 当代理服务器的 `A2A_ALLOWED_DATA_MIME_TYPES` 设置中列出了数据内容块的 MIME 类型时，代理现在可以在 A2A 响应中返回类型化 JSON 作为 DataPart。具有列出的 MIME 类型的数据块将其元数据保存在最终响应、流式工件、所需输入的消息和历史记录中。将 `A2A_ALLOWED_DATA_MIME_TYPES` 设置为以逗号分隔的 MIME 类型列表；默认为空。
 * 您现在可以从创建模式创建 DEV 层 AWS 数据平面。 DEV 使用较小的单可用区数据库和单个 Redis 节点，成本较低，但可用性不高。* 托管 Deep Agents 应用程序现在会在 `on_event` 处理程序运行之前，在验证后立即回复 GitHub、Linear 和 Slack 交付，因此速度较慢的处理程序不会再导致交付超时。 `allow_bot_triggers` 打开且 `trigger_mode` 设置为 `all` 的 Slack 应用程序现在会获取其频道中的每条机器人消息（无论是否提及），因此它们的处理程序应决定要回答哪些机器人。
@@ -455,7 +455,7 @@ LangSmith 云每周更新
 * Insights 现在需要为每个 Vertex 模型绑定 Vertex AI 凭证。依赖于工作人员自己的 Google 身份的模型将被拒绝，并且自托管 ADC 端点必须是 googleapis.com。还涵盖通过 Google GenAI、Anthropic 和 LangChain 包装器使用 Vertex AI 的模型。* LangSmith 现在，当有需要时，Chat 会在其回复下方显示本机 Slack 图表或表格。随着时间的推移，趋势以图表的形式出现，要比较或查找的确切数字以表格的形式出现。
 * 已禁用的代理环境现在会停止其代理：使用 `agent_disabled` 拒绝新的代理访问令牌，并且 LLM 网关、托管工具和工具网关使用 403 `agent_disabled` 拒绝其 API 密钥、访问令牌和队列调用。再次启用环境即可恢复访问。
 * API 密钥现在显示在个人、服务和跟踪密钥的一个列表中。使用新的“类型”、“创建者”和“工作空间”过滤器来缩小列表范围，并且 CSV 导出包括显示的每个键。
-* 成员资格选取器中的角色列表现在按显示名称的字母顺序排序，然后按创建时间排序。角色 API 现在接受可选的 `sort_by` 和 `sort_order` 参数，以便您可以选择角色列表的字段和方向。没有 `sort_by` 的请求按照与之前相同的顺序返回角色。
+* 成员资格选择器中的角色列表现在按显示名称的字母顺序排序，然后按创建时间排序。角色 API 现在接受可选的 `sort_by` 和 `sort_order` 参数，以便您可以选择角色列表的字段和方向。没有 `sort_by` 的请求按照与之前相同的顺序返回角色。
 * 线性应用程序现在通过客户端凭据获取令牌，因此工作区管理员不再需要批准安装。代理身份验证会为您续订令牌，现有应用程序会保留它们已使用的审批流程。* **使用情况仪表板**现在在每个图表进入视图时独立加载它，因此缓慢或失败的图表不再阻碍其他图表。日期范围选择器（默认为过去六个月）设置图表和 CSV 导出的时间段，并且您选择的类别和日期保留在 URL 中。
 * 使用 LangSmith MCP 服务器的代理现在可以使用 `report_feedback` 工具向 LangSmith 团队报告错误、缺失功能和可用性问题。仅发送消息和可选的`category`，并且不收集本地文件、环境变量或跟踪。
 * 启用 `LLM_AUTH_PROXY_FORWARD_IDP_TOKEN` 后，在 **评估模式** 下从 **Playground** 运行的实验将不再接收您的 IdP 令牌。舰队特工仍然会收到它。
@@ -497,10 +497,10 @@ LangSmith 云每周更新
 * 现在仅针对强制反馈配置验证反馈，因此您未强制执行的反馈配置不再拒绝超出其范围的分数。您的反馈键还可以有第二个反馈配置，例如用于注释队列的反馈配置，除非该键已经具有强制配置。
 * 注释队列现在在队列列表中具有**概述**按钮，因此您可以直接打开队列的概述页面。概述页面的后退箭头可将您返回到带有排序和过滤器的队列列表，或者返回审阅视图（如果您从那里打开它）。
 
-## 网关* 即使代码对提供商 URL 进行硬编码或跳过 SDK，来自代理的模型调用也会到达LangSmith 网关。 OpenAI、Anthropic、Gemini、Vertex AI、Mistral、Groq、Fireworks 和 xAI 将其网关路由与您的工作区提供商密钥一起使用。 OpenRouter 和 Together 使用自定义提供程序路由，这需要一个具有该名称的自定义模型配置文件，其基本 URL 是提供程序的 OpenAI 兼容 URL。
+## 网关* 即使代码对提供商 URL 进行硬编码或跳过 SDK，来自代理的模型调用也会到达 LangSmith 网关。 OpenAI、Anthropic、Gemini、Vertex AI、Mistral、Groq、Fireworks 和 xAI 将其网关路由与您的工作区提供商密钥一起使用。 OpenRouter 和 Together 使用自定义提供程序路由，这需要一个具有该名称的自定义模型配置文件，其基本 URL 是提供程序的 OpenAI 兼容 URL。
 * 您可以使用 `me` 作为套件 ID 来调用 MCP 端点，以列出和调用您可以使用的每个 MCP 服务器，包括工作区服务器、个人服务器和启用的内置服务器，而无需保存套件。保存的工具包还会在`GET /kits/{kit_id}/connections`报告每个服务器的连接状态，并且MCP应用程序UI现在通过工具包呈现。
 * 车队代理政策现在适用于个人代理和通用代理，而不仅仅是共享代理。角色和用户组规则也适用于队列呼叫，因此“除 X 组之外的每个队列代理”不再阻止 X 组的成员。
-* 网关后备路由现在默认避免处于冷却状态的模型。将 `GATEWAY_COOLDOWN_LEARN_ENABLED` 和 `GATEWAY_COOLDOWN_ENFORCE_ENABLED` 设置为 `false` 以关闭任一行为。* 当提供商 API 设置为响应时，保存的 Azure OpenAI 配置现在会调用响应 API，因此 Claude Code 可与较新的 Azure 模型配合使用，这些模型拒绝在聊天完成上进行推理工作的函数工具。网关还在 POST /azure/v1/embeddings 处提供嵌入服务，并且这些请求出现在带有令牌使用情况的跟踪中。
+* 网关后备路由现在默认避免处于冷却状态的模型。将 `GATEWAY_COOLDOWN_LEARN_ENABLED` 和 `GATEWAY_COOLDOWN_ENFORCE_ENABLED` 设置为 `false` 以关闭任一行为。* 当提供商 API 设置为响应时，保存的 Azure OpenAI 配置现在会调用响应 API，因此 Claude Code 可与较新的 Azure 模型配合使用，这些模型拒绝在聊天完成上进行推理的函数工具。网关还在 POST /azure/v1/embeddings 处提供嵌入服务，并且这些请求出现在带有令牌使用情况的跟踪中。
 * Playground 现在可以针对带有 `X-LangSmith-Provider-Key` 标头的单个请求发送您自己的提供商 API 密钥。网关使用该密钥而不是OpenAI、Anthropic、Groq、xAI 和 DeepSeek 路由的工作区密钥。来自其他调用者的请求，或者在其他路由上使用此标头的请求，将返回 400 或 403 错误。
 * 内置和个人 MCP 服务器的“在此工作区可用”开关现在可用于每个工作区，包括自托管部署。关闭服务器以阻止其工具调用，并在**工具** > **服务器**下查看其关闭状态和其他成员的个人服务器。* 非管理员成员和工作区管理员现在只能在 **工具** > **策略** 和代理策略 API 中看到组织范围的代理策略以及自己工作区的策略。组织管理员仍然可以看到每项策略。通过 ID 请求另一个工作区的策略会返回 `404`。
 * Terraform 中的托管工具服务器现在接受 `logo_path` 属性，因此您可以从最大 1 MiB 和 2048 x 2048 像素的 PNG 或 JPEG 文件设置服务器徽标。更改文件会更新徽标，而无需更换服务器。
@@ -516,13 +516,13 @@ LangSmith 云每周更新
 > * 使用 **GET /api/v1/runs/rules** 过滤运行规则现在会应用您提供的每个过滤器，因此您只能获得与所有 `dataset_id`、`session_id`、`name_contains`、`id` 和 `evaluator_id` 匹配的规则。
 > * 保存的内存无法加载到当前 CPU 上的沙箱现在可以从磁盘启动而不是失败，因此在 Intel 主机上挂起的沙箱可以在 AMD 主机上干净地重新启动。
 > * 打开 **使用 AI 网关** 时保存的 Databricks 模型配置现在可以在 Playground 和评估器中使用。请求到达 MLflow AI Gateway 路由，您保存的令牌用于身份验证。
-> * 使用 `model` 字段保存的 Bedrock Converse 和 ChatBedrock 配置现在可以在 Playground 中打开，其模型和 ARN 完好无损。之前，模型被默认值覆盖。
+> * 使用 `model` 字段保存的 Bedrock Converse 和 ChatBedrock 配置现在可以在 Playground 中打开，并且其模型和 ARN 完好无损。之前，模型被默认值覆盖。
 > * 当代理拥有多个环境时，“警报”选项卡现在会显示来自每个环境的警报，而不是不显示任何内容。> * 对当前请求之外的运行的反馈现在适用于在没有 ClickHouse 的情况下从 SmithDB 读取的租户。反馈创建和多部分摄取首先在 SmithDB 中查找运行坐标，因此当 ClickHouse 关闭时它们不再失败或排队。
 > * 当请求失败时，主页、入职和代理概述现在会显示带有 **重试** 按钮的错误状态，而不是误导性的空状态或永不停止的旋转器。
 > * 您的首次 SAML 登录现在会立即显示您的组织和租户，因此您不再需要注销并重新登录即可查看您的组织访问权限。
 > * LangSmith 在运行流消息时，`TypeError` 聊天不再崩溃，因此会通过多个工具调用进行完整渲染。
 > * 当请求失败时，计费和跟踪使用限制页面现在会显示“无法加载”消息以及“重试”按钮，而不是“找不到组织”或“无限制”支出限制。
-> * 一旦锁清除，在另一个请求正在写入的线程上创建运行现在就会成功，而不是因 500 错误而失败。如果线程在所有 3 次尝试中都保持锁定状态，您的请求将返回 503 错误，并且不会保存任何运行。> * 现在，当 X 因 invalid_request 错误而拒绝刷新令牌时，代理身份验证会要求您重新连接。您的 MCP 调用会返回带有 verify_url 的 428，而不是永久的 502。
+> * 一旦锁清除，在另一个请求正在写入的线程上创建运行现在就会成功，而不是因 500 错误而失败。如果线程在所有 3 次尝试中都保持锁定状态，您的请求将返回 503 错误，并且不会保存任何运行。> * 现在，当 X 因 invalid_request 错误而拒绝刷新令牌时，代理身份验证会要求您重新连接。您的 MCP 调用会返回带有 Verification_url 的 428，而不是永久的 502。
 > * 当您的订阅无法在某个区域中创建默认的 Standard_D2s_v6 时，您的 BYOC Azure 数据平面现在会使用另一个 2 vCPU、8 GiB VM 大小创建其 AKS 系统池。创建数据平面不再因有关 VM 大小的错误而失败。
 > * 修复了使用 `SandboxUnavailableError: not ready after 30s` 恢复时挂起的沙箱。恢复的沙箱现在已完成启动。
 > * 修复了导致 **Chat** 无法读取 GitHub 拉取请求事件问题的错误。这些问题现在会加载，并且它们的拉取请求链接和状态更新会正确显示。
@@ -569,7 +569,7 @@ LangSmith 云每周更新
 * 组织管理员现在可以为其组织设置默认的每月跟踪限制，新的工作区将从该限制开始。使用**应用于现有工作区**来更新没有自身限制的工作区。
 * 新 Plus 订阅者现在可以选择 2026 年 11 月 Plus 计划，其中包括截至 12 月 31 日每月最多 1,000 个 LSU 的免费引擎使用量。现有 Plus 计划无法切换到该计划。
 * 工作区管理员现在可以从 Python、JavaScript、Go 和 Java SDK 列出、创建或更新以及删除工作区机密。该列表仅返回密钥，并且 `include_configs` 添加每个密钥允许的主机。在更新插入时省略 `value` 会保留当前值，并且删除丢失的键会成功。* 组织管理员现在可以在 **设置** > **安全联系人** 中设置多个安全联系人，每个组织最多 10 个电子邮件地址，并且自托管部署会将这些联系人报告给 LangChain，以便安全通知到达每个地址。
-* 在区域 Slack 应用程序启动之前连接 Slack 应用程序的工作空间现在可以移至新应用程序：**组织设置** > **集成** 为每个工作区显示一个 **可用更新** 徽章和一个 **重新安装** 按钮，重新安装后，LangSmith 要求私人频道`/invite` 新机器人。
+* 在区域 Slack 应用程序启动之前连接 Slack 应用程序的工作空间现在可以移至新应用程序：**组织设置** > **集成** 为每个工作区显示一个 **可用更新** 徽章和一个 **重新安装** 按钮，并且在重新安装后，LangSmith 要求私人频道`/invite` 新机器人。
 * 代理访问令牌铸币现在作为 `mint_agent_access_token` 条目显示在您组织的审核日志中，因此您可以查看哪些代理收到令牌以及何时收到令牌。通过该操作过滤`GET /api/v1/audit-logs`以找到它们。
 * 访问策略中的根运行元数据条件现已普遍可用。启用 ABAC 的组织可以编写策略，在 SaaS、自托管和 BYOC 部署上按根运行元数据过滤跟踪。* 访问策略现在在“设置”中有自己的页面，与“角色”分开，并且在行滚动时选项卡工具栏保持在原位。资源标签在具有紧凑资源徽章的可搜索表中按键分组，标签模式通过可搜索复选框面板列出资源类型。
 * Terraform 提供程序现在管理托管工具服务器、配置文件、配置文件凭据和套件，并且 OAuth 连接接受 `grant_type = "client_credentials"`，因此 LangSmith 无需浏览器步骤即可从客户端 ID 和密钥获取令牌。现在，更改 OAuth 连接的提供程序设置会将其更新到位，因此现有的用户授权保持不变。
@@ -612,7 +612,7 @@ LangSmith 云每周更新
 * BYOC 数据平面现在可以运行专用部署：通过 v2 API 创建一个，并将 `deployment_type` 设置为 `prod`，并从 `DEDICATED_S` 层开始。您可以使用 `PATCH` 或 `/resource-tiers` 端点更改专用部署的层。
 * BYOC 数据平面现在接受基于 AWS、Azure 和 GCP 构建的 `langgraph deploy`。本地构建 (`internal_docker`) 可在 AWS 和 Azure 上使用，GCP 数据平面仅采用远程构建 (`internal_source`)，因此请在那里使用 `langgraph deploy --remote`。
 * BYOC 数据平面的部署日志和指标现在从您自己的云帐户中读取：修订日志、日志搜索、构建日志以及部署 CPU 和内存图表适用于设置部署可观察性的 AWS、Azure 和 GCP 数据平面。* Azure 和 GCP BYOC 部署现在仅接受 TLS 1.2 或更高版本的传入 HTTPS 连接，因此仅支持 TLS 1.0 或 1.1 的客户端无法连接。 Azure PostgreSQL 服务器现在需要 TLS 1.2 或更高版本以及安全连接，并且 Azure 将对 `require_secure_transport` 和 `ssl_min_protocol_version` 的手动更改恢复为这些值。
-* Azure BYOC 集群现在加密主机上的节点磁盘，包括临时和临时操作系统磁盘。您的订阅必须首先注册`Microsoft.Compute/EncryptionAtHost`功能。
+* Azure BYOC 群集现在加密主机上的节点磁盘，包括临时和临时操作系统磁盘。您的订阅必须首先注册`Microsoft.Compute/EncryptionAtHost`功能。
 * 您现在可以使用自己的 KMS 密钥加密新的 AWS 数据平面：在创建数据平面时为所有服务设置单个密钥或为每个服务设置单独的密钥（S3、EBS、EKS 密钥、RDS 和 ElastiCache）。您未列出的服务将保留 AWS 托管的加密。密钥必须位于数据平面区域中，并且创建表单的 **加密密钥** 部分现在接受这些密钥。
 * Playground 和 LLM 网关现在可以在 BYOC AWS 数据平面上承担您的客户 Bedrock IAM 角色。用 `LangSmithBedrock=true` 标记每个角色并设置外部 ID 来使用它。* 您现在可以限制对 AWS 数据平面负载均衡器的入站访问。在 API 中或在数据平面设置中的 **设置** > **入口** 下设置允许的源 CIDR。内部负载均衡器始终保留来自数据平面 VPC CIDR 的访问。
 * Azure 数据平面现在可以使用您自己创建的身份。创建 Azure 数据平面时，将 `byoiam.is_enabled` 设置为 `true`，并且 LangSmith 使用订阅中的 `langsmith-<name>-identity` 身份和角色分配，而不是创建自己的身份和角色分配。
@@ -652,7 +652,7 @@ LangSmith 云每周更新
 ## 修复和改进> [手风琴] 显示所有修复
 >
 > * 现在，当运行列表无法返回所选运行时，会加载运行详细信息页面，而不是无限期地显示加载框架。
-> * 现在，摄取后升级的跟踪附件会在其短暂副本过期后下载，而不是返回 404 错误。
+> * 摄取后升级的跟踪附件现在会在其短暂副本过期后下载，而不是返回 404 错误。
 > * 现在可以使用 JavaScript SDK 发送的纪元号 `start_time` 创建反馈，而之前它会因 `400 Invalid feedback request` 错误而失败。
 > * SSO 设置页面现在会在另一个页面已加载您组织的角色后打开时保留您保存的 **默认工作区角色**。在此修复之前，角色显示为“选择角色...”，并且保存其他 SSO 更改失败并显示“需要默认角色”，直到管理员重新选择它为止。这适用于 OIDC SSO 表单和使用角色选择的邀请流程。
 > * ACE 评估器上的分组代码规则现在失败，并在规则日志中显示明显错误，而不是重试每个窗口，直到规则报告达到最大尝试次数。该错误说明此代码评估器无法评估线程或轨迹，并且您可以打开评估器的高级功能并将其保存以修复规则。> * 现在，即使您已经位于“监控”页面上，单击“入门”核对表中的“添加警报”也会打开创建警报窗格，并选择您的代理项目，并且每次关闭该窗格后再次单击该窗格时，该窗格都会重新打开。
@@ -664,8 +664,8 @@ LangSmith 云每周更新
 > * 存档注释队列项目现在会在 **completed_by** 中列出完成它们的审阅者，因此您可以看到完成项目的每个审阅者。
 > * 当线程等待中断时从检查点分叉运行现在从该检查点开始新的运行，而不是在多个中断挂起时应答中断或被拒绝。
 > * 修复了当运行时上下文包含嵌套 Pydantic 模型时 gRPC 检查点写入失败并出现 `TypeError: Type is not JSON serializable` 的问题。使用嵌套 Pydantic 上下文进行检查点写入现在成功。
-> * 当另一个请求短暂持有同一线程上的锁时，线程更新不再失败并出现 500 错误。现在，您对线程的 PATCH 在返回错误之前会自动重试一小段时间。
-> * 存储读取大于 4 MiB 的项目（包括 `asearch` 页），不再因 `RESOURCE_EXHAUSTED: Received message larger than max` 失败。> * 在数据库连接上停止的检查点写入现在会在 `CHECKPOINT_BATCH_TIMEOUT`（默认 2m）之后失败，而不是阻塞副本上的每个后续写入。当先前的尝试已提交时，重试的检查点写入也会成功。
+> * 当另一个请求短暂持有同一线程上的锁时，线程更新不再失败并出现 500 错误。您对线程的 PATCH 现在会在返回错误之前自动重试一小段时间。
+> * 存储读取大于 4 MiB 的项目（包括 `asearch` 页），不再因 `RESOURCE_EXHAUSTED: Received message larger than max` 而失败。> * 在数据库连接上停止的检查点写入现在会在 `CHECKPOINT_BATCH_TIMEOUT`（默认 2m）之后失败，而不是阻塞副本上的每个后续写入。当先前的尝试已提交时，重试的检查点写入也会成功。
 > * 保存的 Azure OpenAI 模型配置现在可以再次在 `custom/<config>` 上使用。之前的请求在到达您的资源之前因“DNS 解析失败”SSRF 错误而失败，现在已完成。
 > * 当请求来自 Claude Code 时，Azure 部署不再因 `reasoning_effort` 的 400 错误而失败。现在，对已保存的 Azure 配置的请求会删除 `reasoning_effort`、`reasoning` 以及不提供 o 系列或 `gpt-5` 型号的部署的详细信息。将配置的 `model` 设置为部署所服务的 OpenAI 模型以保留这些控件。
 
@@ -673,7 +673,7 @@ LangSmith 云每周更新
 
 ## 亮点* **编码代理跟踪 GitHub 拉取请求结果**：编码代理现在显示 GitHub 拉取请求结果以及代理概述上的支出。您可以在创建代理时或从代理操作菜单中将代理的类型设置为编码，然后从概述标题中打开 GitHub 连接对话框以连接 GitHub 帐户、添加另一个帐户、选择存储库访问权限或重复使用已链接到工作区中另一个代理的安装。使用情况直接显示在概览上，并显示**尚无痕迹**状态，直到最近 30 天内生产有痕迹为止。 [Learn more](/langsmith/coding-agent-metadata-contract)。
 * **具有连续分析功能的在线见解**：见解现在可以连续分析您的跟踪并保持其类别最新，因此您不再需要等待预定的批量报告。提出问题来创建见解，在运行之前使用 **配置** 调整其设置，然后查看顶级类别、7、14 或 30 天范围内的类别趋势，以及包含子类别、反馈、延迟和成本指标的可扩展细分。新的见解每周对大约 1,000 条跟踪进行采样，并且返回数组的分类现在可以正确保存。 [Learn more](/langsmith/insights)。* **追踪项目的完整人工智能搜索**：您可以在追踪项目中用简单的语言描述您想要查找的内容，人工智能搜索将其转化为结构化过滤器、语义过滤器和时间限制。它选择是否搜索运行、跟踪或线程，将结果应用到您的视图，并显示应用的过滤器。当请求不明确时，AI 搜索会在 **您是指吗？** 下提供两种或三种解释，以便您可以选择一种解释而无需运行另一次搜索。 [Learn more](/langsmith/filter-traces-in-application)。
-* **带有公关支出的编码代理使用情况仪表板**：“编码代理使用情况”选项卡现在针对每个结果、用户和模型都有一张卡片。每张卡都可以进行分组，一张 **按对话长度计算的成本** 卡和一张 **按成本计算的热门 PR** 卡列出了您最昂贵的拉取请求以及 GitHub 的链接。您可以使用共享日期范围选择器选择时间范围，该选择器接受预设、输入的持续时间和特定日期。拉取请求支出归因于生成它的提交和分支，因此您可以看到每个编码代理更改的成本。 [Learn more](/langsmith/coding-agent-metadata-contract)。* **具有调用批准的作用域工具策略**：工具策略现在允许您阻止工具调用或要求调用者首先批准它们，并且当两者匹配同一调用时，阻止策略获胜。您可以将每项策略的范围限定为每个工作区、一个工作区或特定的代理环境，并且还会根据该代理的策略检查使用代理的 API 密钥进行的调用。工作区管理员可以从“策略”选项卡创建、编辑和删除自己工作区的策略，而组织管理员则管理所有策略。
+* **带有公关支出的编码代理使用情况仪表板**：“编码代理使用情况”选项卡现在针对每个结果、用户和模型都有一张卡片。每张卡都可以进行分组，一张 **按对话长度计算的成本** 卡和一张 **按成本计算的热门 PR** 卡列出了您最昂贵的拉取请求以及 GitHub 的链接。您可以使用共享日期范围选择器选择时间范围，该选择器接受预设、输入的持续时间和特定日期。拉取请求支出归因于生成它的提交和分支，因此您可以查看每个编码代理更改的成本。 [Learn more](/langsmith/coding-agent-metadata-contract)。* **具有调用批准的作用域工具策略**：工具策略现在允许您阻止工具调用或要求调用者首先批准它们，并且当两者匹配同一调用时，阻止策略获胜。您可以将每项策略的范围限定为每个工作区、一个工作区或特定的代理环境，并且还会根据该代理的策略检查使用代理的 API 密钥进行的调用。工作区管理员可以从“策略”选项卡创建、编辑和删除自己工作区的策略，而组织管理员则管理所有策略。
 * **网关请求显示为一个跟踪**：每个 LLM 网关请求现在显示为单个跟踪，每次尝试运行一次，因此回退到另一个模型的请求会在一个位置显示两次尝试，而不是两个单独的跟踪。运行记录每次尝试的结果、提供程序、模型和上游状态，并在任何提供程序调用仍获得跟踪之前拒绝请求。拒绝或限制请求的策略检查和修改或阻止内容的数据策略扫描在尝试下显示为它们自己的运行。 [Learn more](/langsmith/llm-gateway-traces)。
 
 ## 追踪* 您的工作区现在对持久字节、摄取运行的完整大小（包括大字段和附件）有每小时限制。一旦工作区超过其 `max_hourly_persisted_bytes` 值（默认为 100 GB），摄取就会被拒绝。
@@ -681,7 +681,7 @@ LangSmith 云每周更新
 * 会话端点现在包括 `GET /api/v2/sessions`，它列出了带有光标分页的项目和针对 `PROJECT`、`AGENT` 和 `EXPERIMENT` 的 `type` 过滤器，以及 `GET /api/v2/sessions/{session_id}`，它返回一个带有 RFC 7807 错误响应的项目​​。 Python 和 TypeScript SDK 现在包括 `sessions.delete` 和 `sessions.retrieve`。
 * `POST /v1/trajectories/query` 现在返回对话键、消息键、消息类型、点序、锚点 ID、代理类型、插入时间以及您在 `message_select` 中选择的消息的可用工具。将 `Accept: text/event-stream` 作为 JSON 补丁事件发送到来自 `POST /v1/trajectories/query` 或 `GET /v1/trajectory/{scope_id}/stats` 的流结果，统计响应现在包含一个 `tools` 列表，其中包含每个工具的调用计数和延迟。* 每个打印 JSON 的 LangSmith CLI 命令现在都接受 `--jq` 以使用 jq 表达式过滤输出，因此您可以在不安装 `jq` 的情况下修剪结果。字符串、数字和布尔值直接打印，对象和数组则打印为紧凑的 JSON。
 * 您现在可以使用 `--cursor` 翻阅 `langsmith runs list`、`traces list`、`prompt list`、`prompt commits` 和 `hub list`，因此您不再需要猜测偏移量。在第一次调用时传递 `--cursor ""` 以在 JSON 输出中获取 `cursors.next`，然后将该值传回以在最后一项之后立即恢复。
-* 您现在可以在 LangSmith 云上的跟踪 ID 上运行 `langsmith traces get`，而无需 `--project`。 CLI 在您的工作区中找到跟踪，并在无法运行该查找的部署上请求 `--project` 或 `--project-id`。
+* 您现在可以在 LangSmith 云上的跟踪 ID 上运行 `langsmith traces get`，而无需使用 `--project`。 CLI 在您的工作区中找到跟踪，并在无法运行该查找的部署上请求 `--project` 或 `--project-id`。
 * `langsmith self-update` 现在可以检测 CLI 何时与 pip、pipx 或 uv 一起安装，并打印该安装的升级命令，而不是替换二进制文件。无论如何，请使用`--force`就地更新。
 * 现在可以在 Go SDK 中调用`instrumentation.WithoutContent(ctx)`来跟踪 LLM 调用，而无需记录提示或完成情况，因此 span 可以保留模型、使用情况、计时和状态，并在高并发下使用更少的内存。* 仪表板图表过滤器现在可以对运行、根运行和任意运行范围使用 v2 过滤器语法。图表保存拒绝运行过滤器和操作数过滤器混合旧语法和 v2 语法或其组合过滤器无效的比率度量。
 * 现在，您可以将最多 2,000 次运行的完整跟踪下载为单个 JSON 文件（以前为 1,000 次）。运行次数超过 2,000 次的跟踪显示错误，必须逐次下载。
@@ -705,7 +705,7 @@ LangSmith 云每周更新
 * BYOC 部署现在为代理服务器和数据库标准单元支付 SaaS 费率的 60%，这将 BYOC 资源费用降低了 40%。 SaaS、旧版 LCU 和 LSU 仪表、数据库存储和自托管代理运行定价保持不变。* 基于阈值的模型定价现在可在 BYOC 数据平面上使用。超过模型令牌阈值的运行（例如长上下文输入）将以较高的费率定价。 `0.18.18`及以上数据机按此定价；在 **设置** > **数据平面** 下检查您的版本。
 * Dynatrace 和 PagerDuty 警报操作现在需要 `workspaces:manage-secrets` 权限才能使用工作区机密。 Dynatrace 操作只能发送到与密钥绑定的确切主机，并且跨主机重定向被阻止。
 
-## 部署* 现在 Postgres 部署默认启用延迟检查点删除。线程删除和修剪接受`sync_checkpoint_delete=true`以在请求返回之前删除检查点数据。
+## 部署* Postgres 部署现在默认启用延迟检查点删除。线程删除和修剪接受`sync_checkpoint_delete=true`以在请求返回之前删除检查点数据。
 * 达到流大小限制的运行现在会发送一个间隙事件来代替丢弃的事件，因此您的客户端知道它错过了更新，而不是默默地保持以前的状态。
 * 运行流现在以报告运行最终状态的 `end` 事件结束：`success`、`error`、`timeout`、`interrupted` 或 `rollback`（对于无状态运行）。如果流在没有 `end` 或 `error` 事件的情况下关闭，请运行运行以查看其如何结束。
 * 在标准路由接受`lifecycle`上运行流，它在每个子代理启动和结束时发送一个事件，并带有启动它的工具调用的ID。这些路由上的工具事件现在以 v1 React hook 解析的形式到达。
@@ -750,7 +750,7 @@ LangSmith 云每周更新
 * 注释队列自定义视图现在内嵌显示每个运行的图像附件，因此您可以在不打开运行的情况下标记产品照片。来自其他远程来源的图像仍然无法加载。
 
 ## 网关* 您现在可以通过 LLM 网关 (`/groq/v1/chat/completions` 和 `/mistral/v1/chat/completions`) 调用 Groq 和 Mistral 聊天完成，并跟踪每次调用的使用情况和支出。将 `groq` 或 `mistral` 添加到您的模型访问策略中以允许这些路由。
-* Vertex AI 上的 DeepSeek、Groq、Mistral、Azure OpenAI、Anthropic 保存的模型配置和 Databricks 现在通过 `custom/<configName>` 运行。 DeepSeek、Groq 和 Mistral 请求始终转到每个提供商自己的 API，因此会忽略保存的基本 URL。
+* Vertex AI 上的 DeepSeek、Groq、Mistral、Azure OpenAI、Anthropic 和 Databricks 保存的模型配置现在通过 `custom/<configName>` 运行。 DeepSeek、Groq 和 Mistral 请求始终转到每个提供商自己的 API，因此会忽略保存的基本 URL。
 * 回退链形式中的回退触发器现在按错误类型分组，例如速率限制和过载、服务器错误和请求超时。选择一个组以启用其所有状态代码，或单击单个代码以对其进行微调。第一次输出的时间现在是一个字段，将其留空会关闭超时。
 * Kimi K3 在网关型号列表、Gateway Credits 模型访问、Playground Fireworks 下拉列表和托管 Deep Agents 模型选择中取代了 Kimi K2.6。 Kimi K2.6 不再提供，因为 Fireworks 已停用它。* 支出上限现在可以计算 Anthropic OAuth 使用情况。在支出上限的 **订阅设置（可选）** 中启用 **计数 Anthropic OAuth 支出**，以将 OAuth 请求包含在上限和“使用情况”选项卡中。对于固定费率订阅，请将其关闭。
 * 您现在可以设置支出限额，该限额按一个 API 密钥、用户、工作区或组织的自定义标头进行划分，因此该标头的每个值仅针对该主题获得自己的限制。在支出限额表单中选择一个主题，然后选中**通过自定义标题分隔限额**来创建它。
@@ -792,20 +792,20 @@ LangSmith 云每周更新
 > * 上传空 CSV、仅包含标题行的 CSV 或缺少请求的输入或输出列的 CSV 现在会返回带有明确消息的 400 错误，而不是 500 错误。
 > * 当您的组织设置最长服务密钥过期时间时，创建 BYOC 数据平面不再因 500 错误而失败。数据平面的代理密钥现在不受该策略的约束，并且创建成功。> * 具有深层堆栈的覆盖沙箱的快照捕获不再因超过截止日期而失败。捕获请求现在需要 20 分钟，因此大型沙箱可以在单个请求中完成。失败的捕获不再处于待处理状态。
 > * 自定义输出渲染器现在出现在启用了自定义输出渲染的注释队列中。没有保存**经典跟踪视图**设置的队列现在默认在经典视图中打开。
-> * 当您的优先级回调返回 `fairness_weight` 键时，运行在第一次执行时不再失败。服务器忽略该键并记录警告，并且运行使用`priority`和`fairness_group`。
+> * 当您的优先级回调返回 `fairness_weight` 键时，运行不再在首次执行时失败。服务器忽略该键并记录警告，并且运行使用`priority`和`fairness_group`。
 
 **2026年10月26日至11月2日**
 
 ## 亮点* **精细的工作区管理权限**：您现在可以通过操作委派工作区管理，而不是授予广泛的 `workspaces:manage` 权限。新权限涵盖设置、保留、使用控制、安全策略、资源标签、集成、沙箱代理配置文件、凭据、受限角色分配和工作区删除，并且 UI 根据角色拥有的权限显示控件。具有 `workspaces:manage` 的现有自定义角色会自动接收新权限并保留其当前访问权限，内置的工作区管理员角色包括它们。 [Learn more](/langsmith/rbac)。
 * **用于委派管理的组织自定义角色**：您现在可以创建仅限于您的组织的自定义角色，并将其分配给成员、待处理的邀请和服务帐户密钥。组织角色允许您委派精细管理，而无需授予管理员或操作员权限。自定义组织角色不能包含旧版 `organization:manage`、访问控制管理、身份验证管理或 Teams 管理权限，并且默认情况下它们受到限制。拥有`organization:members:manage`的会员可以邀请或分配不受限制的角色，而受限角色则需要`organization:access-control:manage`。 [Learn more](/langsmith/rbac)。* **使用优先级回调对运行进行优先级**：您可以向 `langgraph.json` 添加一个 `priority` 部分来命名回调，并在第一次运行时将每个线程的优先级从 -5 设置为 5。当每个worker都忙时，低级别的运行先开始，同级别的运行则先老的开始。运行返回`priority`，线程返回`run_priority`和`fairness_group`，指标报告队列深度和每个级别的等待时间。当您的部署使用 Redis 时，排序适用，并且删除 `priority` 部分会关闭级别。回调需要 langgraph-sdk 0.4.9 和 langgraph-cli 0.4.38 或更高版本。 [Learn more](/langsmith/agent-server-scale)。
-* **MCP 上的人机交互提示**：修订版 2026-07-28 支持表单导出的 MCP 客户端现在会在图形暂停时要求输入，并且工具调用将恢复并提供答案。支持文本问题、`response_schema` 中断、从 MCP 工具转发的表单和 URL 问题以及用于批准、编辑、拒绝或回答的LangChain 人机交互审核。未声明所需诱导功能的客户端会收到缺失功能错误`-32021`，该错误指出了要启用的功能。 [Learn more](/langsmith/server-mcp-elicitation)。* **审查轨迹中的排队运行**：注释队列中的运行项目现在在运行轨迹中打开，滚动到正在评分的回合，因此审阅者可以按照跟踪中显示的方式阅读对话，而不是原始输入和输出。消息使用与跟踪页面相同的解析器，因此提供者本机内容（例如 Anthropic `tool_use` 块）可以正确呈现。孩子跑步，并且没有轨迹地跑步，按对话顺序显示他们的输入和输出，每个工具调用都折叠成一行。新视图是只读的。要在将运行添加到数据集之前编辑运行的输入和输出，请在队列的数据格式设置中打开 **经典跟踪视图**。 [Learn more](/langsmith/annotation-queues#data-formatting)。* **注释队列的自定义视图**：您现在可以将注释队列中间窗格中的默认跟踪视图替换为您向 LangSmith 聊天描述的自定义视图，例如没有工具调用的聊天记录。聊天会预览当前队列项目上的每个草稿，并且在您单击“**保存**”之前不会保存任何内容。一个视图可以服务多个队列，审阅者可以使用 **自定义视图** 切换器在默认视图和自定义视图之间切换。自定义视图仅用于显示，无法调用LangSmith API。自定义视图继承自定义输出渲染，这将被弃用。 [Learn more](/langsmith/annotation-queue-custom-views)。
+* **MCP 上的人机交互提示**：修订版 2026-07-28 支持表单导出的 MCP 客户端现在会在图形暂停时要求输入，并且工具调用将恢复并提供答案。支持文本问题、`response_schema` 中断、从 MCP 工具转发的表单和 URL 问题，以及用于批准、编辑、拒绝或回答的LangChain 人机交互审核。未声明所需诱导功能的客户端会收到缺失功能错误`-32021`，该错误指出了要启用的功能。 [Learn more](/langsmith/server-mcp-elicitation)。* **审查轨迹中的排队运行**：注释队列中的运行项目现在在运行轨迹中打开，滚动到正在评分的回合，因此审阅者可以按照跟踪中显示的方式阅读对话，而不是原始输入和输出。消息使用与跟踪页面相同的解析器，因此提供者本机内容（例如 Anthropic `tool_use` 块）可以正确呈现。孩子跑步，并且没有轨迹地跑步，按对话顺序显示他们的输入和输出，每个工具调用都折叠成一行。新视图是只读的。要在将运行添加到数据集之前编辑运行的输入和输出，请在队列的数据格式设置中打开 **经典跟踪视图**。 [Learn more](/langsmith/annotation-queues#data-formatting)。* **注释队列的自定义视图**：您现在可以将注释队列中间窗格中的默认跟踪视图替换为您向 LangSmith 聊天描述的自定义视图，例如没有工具调用的聊天记录。聊天会预览当前队列项目上的每个草稿，并且在您单击“**保存**”之前不会保存任何内容。一个视图可以服务多个队列，审阅者可以使用 **自定义视图** 切换器在默认视图和自定义视图之间切换。自定义视图仅用于显示，无法调用LangSmith API。自定义视图继承自定义输出渲染，这将被弃用。 [Learn more](/langsmith/annotation-queue-custom-views)。
 
 ## 追踪* 多部分和 OTel 批量摄取现在强制执行所有短期使用限制，因此您对每分钟事件、每小时请求或每小时字节限制的跟踪将获得 429 响应。对 `/runs/batch` 的批量请求现在也计入这些限制。
 * 新租户和现有租户的默认摄取限制现在为每分钟 300,000 个事件、每小时 1,000,000 个跟踪请求以及每小时 15 GB 的跟踪负载。仍使用以前默认值的租户将移至新限制，而自定义值保持原样。
 * 您现在可以从 Python、JavaScript、Go 和 Java SDK 以及 CLI 流式传输 v2 运行、线程和跟踪查询。使用新的 `streaming` 方法和 `ai_search` 来获取服务器发送事件的结果。
 * 运行查询现在返回根运行和中间运行中令牌和成本字段的子树总计。运行表中的父运行显示包括其后代运行的使用情况。即使过滤器或时间范围将这些后代从结果中排除，后代使用也会计数。* 代理服务器和跟踪集成现在接受代理 `address` 代替项目名称，因此您可以将 Claude Agent SDK、Google ADK、OpenAI Agents SDK、OpenAI Realtime 和 Gemini Live 的根运行发送到代理环境。设置 `address` 和项目名称都会被拒绝。
 * 当请求包含 `langsmith-trace` 和 `baggage` 标头时，工具网关现在可以将每个工具调用作为调用运行下的子运行写入到 LangSmith 跟踪中。每次运行都会记录工具、服务器、套件、调用的身份、结果和时间，但不会记录工具参数或结果。工作区管理员还可以在“工具”页面上新的“使用情况”选项卡中打开“记录工具调用跟踪”，其中列出了最近的工具调用并打开每个工具的跟踪。
-* OpenAI 的托管代理 API 的跟踪现已在测试版中通过 `wrap_openai` 提供：每个已完成的会话轮次显示在 LangSmith 中作为跟踪，每个模型调用、工具调用和子代理运行一次，并且每个会话都是一个线程。轮流在该运行下的 `@traceable` 函数嵌套内开始。* `POST /api/v1/runs/group` 端点现已弃用，并将于 2027 年 1 月 31 日停用。请改用 `POST /api/v2/threads/query` 查询线程。在此之前，端点将继续工作。
+* OpenAI 托管代理 API 的跟踪现已在测试版中通过 `wrap_openai` 提供：每个已完成的会话轮次显示在 LangSmith 中作为跟踪，每个模型调用、工具调用和子代理运行一次，并且每个会话都是一个线程。轮流在该运行下的 `@traceable` 函数嵌套内开始。* `POST /api/v1/runs/group` 端点现已弃用，并将于 2027 年 1 月 31 日停用。请改用 `POST /api/v2/threads/query` 查询线程。在此之前，端点将继续工作。
 * 当您从自己的应用代码中调用 `list_runs()`、`read_run()` 和其他方法时，Python SDK 现在会显示弃用警告，这些方法将于 2027 年 1 月 31 日删除。要隐藏它们，请将 `-W ignore::DeprecationWarning` 传递给 Python。
 * 您的 AI 搜索解析请求现在每个源 IP 的速率限制为每分钟 25 个请求，超出的请求会收到 HTTP 429。旋转 `x-api-key` 或 `x-user-id` 标头不再重置此限制。
 * 您的 `POST /api/v1/sessions` 和 `PATCH /api/v1/sessions/{session_id}` 响应现在返回完整的会话，包括 `last_run_start_time`，与默认 GET 相同的字段。 Python SDK 的 `sessions.create()` 和 `sessions.update()` 返回 `TracerSession`，TypeScript SDK 的 `sessions.update()` 返回已弃用的 `TracerSessionWithoutVirtualFields`。
@@ -817,10 +817,10 @@ LangSmith 云每周更新
 * 现在，在日期时间范围日历中选择的一天涵盖了全天，从午夜到 23:59:59。如果结束日是今天，则范围将在当前时间结束。
 * 批量导出现在在 SmithDB 支持的部署上接受 v2 过滤器语法，例如 `run_type:llm`。创建导出时会检查过滤器，因此无效的过滤器会返回 400 错误及其原因。
 
-## 评估者* 现在，您可以在一次 API 调用中创建决策模型评估器，选择 Jev、SemIf、OpenAI 决策、TypeSafe 兼容端点或已保存的模型配置。每个问题都会成为您附加到的项目或数据集的反馈键。
+## 评估者* 现在，您可以在一次 API 调用中创建决策模型评估器，选择 Jev、SemIf、OpenAI 决策、TypeSafe 兼容端点或保存的模型配置。每个问题都会成为您附加到的项目或数据集的反馈键。
 * 新评估器开始时**跟踪评估器运行**关闭，因此除非您将其打开，否则不会跟踪它们的运行。现有评估器保持当前设置。
 * LLM-as-judge 评估器现在在您使用没有模型或没有输出架构的提示保存它们时返回 400 错误，包括当您重用现有评估器时。每次运行不再因原始 langchain_core 错误而失败，并且该消息会告诉您选择模型或添加输出模式，例如 `score: bool`。
-* 线程评估器现在允许您在轨迹预览上设置从齿轮压缩，这样您的评估器就可以对压缩轨迹进行评分，而无需单独的选取器选项。该变量的名称仍为 `trajectory`，并且当压缩开启时，自定义徽章会对其进行标记。* 您现在可以列出评估程序、按 ID 获取单个评估程序以及列出来自 MCP 客户端的运行规则。评估器列出了省略代码，您可以使用 `get_evaluator` 来阅读。运行规则响应会屏蔽 Webhook 标头值和警报路由键，并仅显示每个 Webhook URL 的主机。
+* 线程评估器现在允许您在轨迹预览上设置从齿轮压缩，这样您的评估器就可以对压缩轨迹进行评分，而无需单独的选择器选项。该变量的名称仍为 `trajectory`，并且当压缩开启时，自定义徽章会对其进行标记。* 您现在可以列出评估程序、按 ID 获取单个评估程序以及列出来自 MCP 客户端的运行规则。评估器列出了省略代码，您可以使用 `get_evaluator` 来阅读。运行规则响应会屏蔽 Webhook 标头值和警报路由键，并仅显示每个 Webhook URL 的主机。
 * 现在，您可以在“配置评估器”选择器中按名称、描述、类型或类别以及“评估器”页面上的空状态搜索评估器模板。匹配的模板会在您键入时出现，并且当没有匹配的内容时，清除搜索按钮会恢复完整的图库。
 * 您现在可以使用 `langsmith online-evaluators bulk-delete` 从 LangSmith CLI 批量删除在线评估器，为每个评估器传递一个 `--evaluator-id`。该命令在删除之前会要求您确认，`--yes` 会跳过提示。
 
@@ -833,7 +833,7 @@ LangSmith 云每周更新
 * 注释队列在 **协作者设置** 下有一个新的 **向其他审阅者显示审阅者注释** 设置。当它打开时，您的审阅窗格会将每次运行中其他审阅者的注释列为只读条目及其姓名。默认情况下它处于关闭状态，因此除非您将其打开，否则队列会保持盲审。* 现在可以使用新的 `required_if` 和 `visible_if` 字段，根据先前项目的答案来要求或隐藏注释队列中的 Rubric 项目。规则只能引用标题中位于其之前的项目，并且省略任一字段都会保留其存储的值。
 * 在运行中添加反馈选择器现在首先在**此项目中最近使用的**下列出当前项目中具有人工反馈的键，并从反馈部分中删除虚线建议芯片。
 
-## 提示和游乐场* 新的Anthropic和Anthropic兼容模型配置以最大输出标记默认值`8192`而不是`1024`开始，并且重置最大输出标记字段将恢复`8192`为Anthropic配置。现有保存的配置和显式令牌限制保持不变。
+## 提示和游乐场* 新的Anthropic和Anthropic兼容模型配置以最大输出标记默认值`8192`而不是`1024`开始，并且重置最大输出标记字段会恢复`8192`为Anthropic配置。现有保存的配置和显式令牌限制保持不变。
 * 已弃用的 LangServe 提供程序不再出现在 Playground、评估器或保存的模型配置中的提供程序选择器中。您现有的 LangServe 配置将继续工作，并且自动默认模型选择不再选择 LangServe。
 * 现在，您可以通过选择 `gpt-6.1-terra`，从 Playground、模型配置和模型访问建议的 OpenAI 模型下拉列表中选择 GPT-6.1 Terra。
 * `langsmith` CLI 的提示集线器错误现在遵循 RFC 7807 问题详细信息，提交端点上有 `application/problem+json` 正文，以及 `errors` 中的每字段消息，用于来自存储库端点的 `422` 响应。删除不存在的存储库现在会返回 `200` 而不是 `404`，因此重试删除是安全的。
@@ -843,9 +843,9 @@ LangSmith 云每周更新
 
 ## 部署* 创建 Azure 数据平面现在需要在资源组中为 LangSmith 进行直接角色分配，以使用组织的外部 ID 作为其描述。如果不这样做，则创建会失败并出现 403 错误，`azure_external_id_mismatch`。在创建新数据平面之前，使用您的外部 ID 重新应用 LangSmith BYOC Terraform 模块，并且在没有它的情况下删除现有数据平面仍然有效。
 * 您现在可以通过 `spec.vpc.byoVpcSecurityGroupIds` 为 AWS EKS 集群、Postgres、SmithDB 元存储、Redis 和入口 NLB 提供自己的安全组，每个角色有 1-5 个 ID。然后，Crossplane 不会为这些角色创建安全组或规则，这有助于拒绝 `CreateSecurityGroup` 和 `Revoke*` 的帐户。您还可以设置 `karpenter.amiId` 一次，以应用于每个未设置自己的 `amiId` 的节点类。
-* GCP 数据平面现在采用 `spec.langsmith.images` 下的每个服务映像版本，与 AWS 和 Azure 数据平面的方式相同。现在，将 LangSmith 镜像推出到 GCP 数据平面会将每项服务移至新的发布标签，并且第三方镜像保留自己的标签。* 自带云 (BYOC) Azure 数据平面现在可以通过群集上的专用终结点访问专用 AKS 群集 API，而无需访问 AKS 节点资源组。您的集群不需要 API 服务器 VNet 集成子网，并且您不再需要创建 **专用链接** 子网的委派。 Azure 需要端点的批准，LangSmith 自动请求。
+* GCP 数据平面现在采用 `spec.langsmith.images` 下的每个服务映像版本，与 AWS 和 Azure 数据平面的方式相同。现在，将 LangSmith 映像推出到 GCP 数据平面会将每个服务移至新的发布标签，并且第三方映像保留自己的标签。* 自带云 (BYOC) Azure 数据平面现在可以通过群集上的专用终结点访问专用 AKS 群集 API，而无需访问 AKS 节点资源组。您的集群不需要 API 服务器 VNet 集成子网，并且您不再需要创建 **专用链接** 子网的委派。 Azure 需要端点的批准，LangSmith 自动请求。
 * Azure BYOC 集群现在在专用节点池上运行数据库 Pod，SmithDB 查询、摄取和压缩工作线程在本地 NVMe 磁盘上缓存数据。新元存储默认为 PostgreSQL 18。默认情况下，您的系统池保留在三个固定节点上。
-* Azure BYOC 拆卸现在保留您的资源组、Key Vault 以及跟踪和 SmithDB Blob 存储。拆卸会删除 AKS 群集、PostgreSQL、Redis、沙盒存储、网络资源和私有 DNS。* 现在，您的 BYOC Azure 数据平面创建在启动之前会检查系统节点池的区域和 VM 系列 vCPU 配额，如果配额不足，则会停止并显示错误。仅当所选区域和大小支持跨两个区域时，该检查还启用 PostgreSQL 区域冗余高可用性，否则将创建单个服务器。
+* Azure BYOC 拆卸现在保留您的资源组、Key Vault 以及跟踪和 SmithDB Blob 存储。拆卸会删除 AKS 群集、PostgreSQL、Redis、沙箱存储、网络资源和私有 DNS。* 现在，您的 BYOC Azure 数据平面创建在启动之前会检查系统节点池的区域和 VM 系列 vCPU 配额，如果配额不足，则会停止并显示错误。仅当所选区域和大小支持跨两个区域时，该检查还启用 PostgreSQL 区域冗余高可用性，否则将创建单个服务器。
 * Azure 上的新 BYOC 数据平面现在从三个固定的 `Standard_D2s_v6` 系统节点开始，每个节点都有 2 个 vCPU 和 8 GiB 内存，以匹配 AWS 系统节点组。现有数据平面保持当前系统节点大小。
 * 使用自定义启动模板的自托管和 BYOC 系统节点现在需要 IMDSv2 并始终加密节点卷。使用自定义启动模板的现有节点组将滚动到新模板版本。
 * AWS BYOC 部署中的内部和公共负载均衡器现在仅在端口 `443` 上公开 HTTPS。直接在端口 `15021` 上调用负载均衡器的监控必须使用不同的路径，因为运行状况检查仍会到达该端口上的网关 Pod。* 新的 GCP 和 Azure 数据平面保留在与其**模块版本**匹配的 Crossplane 组合修订版上，因此应用新的 Crossplane 版本不再移动它们。在 GCP 版本应用于合并之前，现有的 GCP 数据平面需要对同一选择器进行一次性更新。
@@ -865,7 +865,7 @@ LangSmith 云每周更新
 * GCP 数据平面现在允许自动配置节点最多使用 512 个 vCPU 和 2048 GB 内存，而之前的上限为 96 个 vCPU 和 384 GB。完整的 LangSmith 安装的滚动更新不再因旧上限导致的 Pending Pod 错误而失败。
 * 新配置的 AWS BYOC 数据平面现在以更大的默认 CPU 和内存分配启动其后端和侦听器服务。现有数据平面保留其配置的资源。* 美国控制平面上的 GCP BYOC 数据平面现在可以在 **us-west1** 中运行。客户在创建数据平面时可以选择该区域。
 * 当管理员启用该设置时，自托管数据平面现在可以使用 `dev_zero` 和 `dev_free_zero` 运行规模至零部署。从没有 `deployment_type` 的映像创建的部署仍然保持非零值。
-* 一旦您的工作区启用了网关并允许使用 Google 表格，您的代理现在可以通过 LangSmith 工具网关加载 Google 表格。该代理直接读取电子表格，并且每个表格编辑（例如写入范围、添加表格或创建图表）都会在运行之前等待您的批准。仅当您要求时，连接表格才会启动 Google 登录。
+* 一旦您的工作区启用了网关并允许使用 Google 表格，您的代理现在就可以通过 LangSmith 工具网关加载 Google 表格。该代理直接读取电子表格，并且每个表格编辑（例如写入范围、添加表格或创建图表）都会在运行之前等待您的批准。仅当您要求时，连接表格才会启动 Google 登录。
 * 线程存储端点`GET /threads/{id}/storage`现在返回SQLite部署上线程的存储使用情况，与Postgres匹配。
 
 ＃＃ 引擎* 现在可以撤消从问题中删除引擎证据跟踪的操作。单击“从问题中删除跟踪”提示框或灰色卡片本身上的“撤消”，将跟踪及其原始原因放回到问题上。撤消删除也会将其拒绝从问题历史记录中恢复，因此引擎不会将删除视为更正。
@@ -886,11 +886,11 @@ LangSmith 云每周更新
 * 非持久性沙箱现在可供所有租户使用。创建沙箱时将`persistent`设置为`false`，以获得一次性沙箱，其写入在停止时被丢弃。省略 `persistent` 的创建将保持持久性，并且将 `persistent: false` 与 `preserve_memory_on_stop` 组合或快照捕获仍会被拒绝。
 * 沙盒代理规则现在可以使用 `rewrite` 规则将 HTTPS 请求重写到不同的目标。设置 `host` 将匹配的请求发送到 HTTPS 目标，或设置 `sandbox` 和 `port` 通过现有沙箱链接将它们发送到工作区中的另一个沙箱。使用 `credentials` 选择是剥离传入凭证标头（默认）、编辑还是保留。* 代理支持的 AWS 角色规则现在接受 `session_tags`，因此您的角色策略可以使用 `${aws:PrincipalTag/...}` 确定每个沙箱的范围，而不会在您添加挂载时达到 2,048 个字符的会话策略限制。标签在创建时固定，并且您的角色的信任策略必须允许 LangSmith 主体使用 `sts:TagSession`。
 * 批量删除沙箱现在会跳过编辑范围之外的任何沙箱，将其报告为`sandbox not found`，而不是删除它。您可以编辑的沙箱仍会被删除。
-*“指标”选项卡上的沙箱内存历史记录现在会报告来宾 RAM，因此读取其共享基础的覆盖沙箱不再显示高于其配置限制的内存。覆盖沙箱主机升级前记录的内存历史记录将被清除。
+*“指标”选项卡上的沙箱内存历史记录现在会报告来宾 RAM，因此读取其共享基础的覆盖沙箱不再显示高于其配置限制的内存。覆盖沙盒主机升级前记录的内存历史记录将被清除。
 * 沙箱现在可在新的 Azure BYOC 数据平面上使用。沙箱在具有自己的工作负载标识的专用节点上运行，并且您的数据平面将沙箱文件存储在其自己的 Blob 存储中。
-* 命令历史记录现已在欧盟、亚太地区和 AWS 生产区域的沙箱中提供。您的沙箱捕获命令历史记录，经过身份验证的历史记录端点将返回它以进行列表、详细信息和输出读取。* Go SDK 现在通过 `Run` 上的新 `Argv` 字段在没有 shell 的情况下在沙箱中运行命令，并且 `Timeout` 字段现在设置您请求的超时，而不是回退到服务器默认值。
+* 命令历史记录现已在欧盟、亚太地区和 AWS 生产区域的沙箱中提供。您的沙箱捕获命令历史记录，经过身份验证的历史记录端点返回它以进行列表、详细信息和输出读取。* Go SDK 现在通过 `Run` 上的新 `Argv` 字段在没有 shell 的情况下在沙箱中运行命令，并且 `Timeout` 字段现在设置您请求的超时，而不是回退到服务器默认值。
 * 当沙箱运行时落后于或领先于控制平面的发布时，或者当沙箱主机停止报告时，自托管 LangSmith 安装现在会向组织管理员和操作员显示一个横幅，并且横幅会指定要更改的设置。
-* 沙盒浏览器已推出测试版。浏览器是一个沙箱，运行一个持久的 Chrome，您可以保持登录到您的网站并将其借给您的代理。每个附加的沙箱都通过 Chrome DevTools 协议驱动自己的窗口，您可以在 LangSmith 中观看每个窗口，接管一个窗口来登录或输入详细信息，然后将其交还。重新启动后登录仍然有效。通过 `/v2/sandboxes/browsers` API 或 Go SDK 管理浏览器，并通过每个附件的 `api_cdp_url` 连接沙箱外部的客户端，例如笔记本电脑上的 Playwright。 [Learn more](/langsmith/sandboxes)。
+* 沙盒浏览器已推出测试版。浏览器是一个沙箱，运行一个持久的 Chrome，您可以保持登录到您的网站并将其借给您的代理。每个附加的沙箱都通过 Chrome DevTools 协议驱动自己的窗口，您可以在 LangSmith 中观看每个窗口，接管一个窗口以登录或输入详细信息，然后将其交还。重新启动后登录仍然有效。通过 `/v2/sandboxes/browsers` API 或 Go SDK 管理浏览器，并通过每个附件的 `api_cdp_url` 连接沙箱外部的客户端，例如笔记本电脑上的 Playwright。 [Learn more](/langsmith/sandboxes)。
 
 ＃＃ 行政* 具有自定义角色的组织成员无法再对组织管理员或操作员进行降级、删除、重命名或重置密码。只有组织管理员可以管理组织管理员，管理员和操作员可以管理操作员并重置其他用户的基本身份验证密码。
 * 现在，您可以在创建或编辑组织查看器或受限组织时将其分配给工作区范围的服务键。工作区访问仅限于您选择的工作区。
@@ -902,7 +902,7 @@ LangSmith 云每周更新
 * 模型价格等级现在可以通过上下文长度来定义：您的工作区可以通过 `/api/v1/model-price-map` 设置模型价格的 `prompt_tokens_above` 阈值，并且等级按照标准行旁边的阈值进行定价。
 * 组织管理员现在可以在邀请成员时上传电子邮件地址的 CSV，并且当您的列表超过剩余席位或 500 个邀请限制时，邀请表单会显示清晰的警报，其中包含要删除的号码。
 * 没有存档卡的付费组织现在会在计费页面上看到“无存档付款方式”消息和 **设置计费** 按钮。添加卡会保留您当前的计划，并且当没有可删除的卡时，开发者组织将不再看到“删除付款方式”操作。
-* 通过远程 MCP 服务器连接的代理现在可以创建、更新和删除自定义模型价格，并按 `provider` 过滤模型价格表，以便您可以按照自己的协商价格为模型定价。* 现在，您可以使用 `--id` 标志作为工作区 ID，通过 `langsmith workspaces retrieve`、`langsmith workspaces update` 和 `langsmith workspaces delete` 从 LangSmith CLI 检索、重命名和删除工作区。删除在运行之前仍然要求确认。
+* 通过远程 MCP 服务器连接的代理现在可以创建、更新和删除自定义模型价格，并按 `provider` 过滤模型价格表，以便您可以按照自己的协商价格为模型定价。* 现在，您可以使用工作区 ID 的 `--id` 标志，通过 `langsmith workspaces retrieve`、`langsmith workspaces update` 和 `langsmith workspaces delete` 从 LangSmith CLI 检索、重命名和删除工作区。删除在运行之前仍然要求确认。
 * 自定义应用程序编辑器现在会在您离开编辑模式时放弃未部署的更改：重新打开编辑器会加载应用程序的最新部署版本，并且退出对话框会如此说明。
 
 ## 修复和改进
@@ -924,7 +924,7 @@ LangSmith 云每周更新
 > * 快照现在已就绪并在同一步骤中获得其标签，因此在快照显示就绪后立即由 name:tag 创建的框不再返回 404 `snapshot "<name>:<tag>" not found` 错误。其标签被命名规则拒绝的构建现在会立即失败并且不会重试。
 > * 带有 LangSmith 徽标的入职电子邮件和邀请电子邮件现在再次发送。此前，他们未能发送并导致徽标丢失。> * 在 `updateRun` 或 `RunTree` 补丁上作为 `attachments` 传递的文件现在随运行一起存储在 JavaScript SDK 中，而不是默默地删除。
 > * 评估者表现在显示适用于每个 LLM 规则的支出限制，包括规则首次进行评估者调用后组织的默认每周限制。没有自身限制的规则不再在评估者页面和项目的 **评估者** 选项卡中的 **每周限制** 和 **支出限制百分比** 下显示 N/A。从不调用评估器模型的规则（例如代码评估器）仍然显示 N/A。 `effective_spend_limit` 字段在规则响应中返回。
-> * 连接 GitLab 令牌和计划的令牌轮换现在适用于将令牌生命周期限制在一年以下的实例。轮换周期逐渐减少为 180 天、90 天、60 天、30 天、14 天、7 天和 2 天，并保持实例接受的最长生命周期。之前在上限降低后每 15 分钟就会失败的代币现在会在下一次扫描时轮换。
+> * 连接 GitLab 令牌和计划的令牌轮换现在适用于将令牌生命周期限制在一年以下的实例。轮换周期逐步缩短为 180 天、90 天、60 天、30 天、14 天、7 天和 2 天，并保持实例接受的最长生命周期。之前在上限降低后每 15 分钟就会失败的代币现在会在下一次扫描时轮换。
 
 **2026 年 10 月 19 日至 26 日**
 
@@ -1052,7 +1052,7 @@ LangSmith 云每周更新
 * 代理身份验证现在可以从应用程序清单创建代理拥有的 GitHub 应用程序，或者通过其应用程序 ID 和私钥引入现有的 GitHub 应用程序，然后通过应用程序连接上的会话安装它。代理可以读取应用程序的 GitHub 状态、更改其 Webhook URL 并将其删除，这还会从安装该应用程序的每个帐户中将其卸载。
 * 自托管和 BYOC 安装现在可以从组织设置配置自己的 Slack 应用程序，凭证范围仅限于每个数据平面，并且在 BYOC 数据平面中提供 Slack 通知。* 设备激活现在会在您批准之前显示请求代码的应用程序的名称、徽标和链接，并预选您上次选择的组织和默认工作区。选择 **更改** 以打开其中任一选项的可搜索选择器。
 * 每次传递失败超过 24 小时的 Webhook 目标现在只会接收每个事件一次，无需重试。目的地在下一次成功传送后恢复重试。
-* 现在，您可以在工作区中根据需要创建任意数量的 Context Hub Webhook；每个工作区的限制不再适用，并且 Context Hub 页面不再显示 Webhook 计数。 Prompt Hub Webhook 限制保持不变。
+* 现在，您可以在工作区中根据需要创建任意数量的 Context Hub Webhooks；每个工作区的限制不再适用，并且 Context Hub 页面不再显示 Webhook 计数。 Prompt Hub Webhook 限制保持不变。
 * 您现在可以按提供商过滤 **设置** > **模型定价** 列表，并按开始日期对其进行排序，这两个设置都保留在页面 URL 中，以便您可以共享过滤后的视图或为过滤后的视图添加书签。
 * Plus 计划的 Startup 计划客户现在转至 2026 年 10 月 Startup 计划并保留当前期限。 Plus 计划现在在定价、会员和升级页面上将其工作空间限制列为“最多 3 个工作空间”。
 
@@ -1108,8 +1108,8 @@ LangSmith 云每周更新
 
 * 代码评估器现在可以使用工作区机密：在高级功能面板中选择一个机密，沙箱代理将其标头发送到允许该机密的主机，因此机密值永远不会进入评估器代码。当机密没有允许的主机、没有标头或无法在组织的受限出口设置下使用时，保存会失败并出现明显错误。
 * 评估者页面上的评估者支出图表、统计卡和支出限制监控现在仅显示您所选代理的评估者支出，而不是应用程序标签过滤器。 SDK 中还可以通过新的 `agent_id` 参数按代理过滤**评估者**支出数据。* 现在，您可以使用新的 **添加现有评估程序** 按钮，将现有工作区评估程序从评估程序页面的空状态附加到代理。数据集附加流程中的评估器现在会列出所有工作区评估器，并且将数据集附加到评估器也会将该数据集附加到您的代理。
-* 要求LangSmith Chat 从 Playground 的评估模式创建评估器，现在它会为所选数据集打开“新评估器”面板，其中包含基于每个示例的参考输出的草拟评判；您仍然按**创建**来保存它。在评估模式之外，LangSmith Chat 查找并确认数据集，将 Playground 切换到评估模式，然后打开相同的面板。
-* 关闭的规则不再会计入您的运行规则限制，因此您可以保留禁用的规则而无需耗尽插槽。现在，当您的租户已启用最大数量的已启用运行规则时，启用规则或创建已启用的规则会返回错误。* 现在，一旦线程超出大小限制，线程规则就会停止获取窗口，记录该窗口的错误，然后继续处理下一个窗口，而不是让工作线程耗尽内存。当项目的最近线程太大而无法评估时，评估器验证会返回明确的消息。
+* 要求 LangSmith Chat 从 Playground 的评估模式创建评估器，现在它会为所选数据集打开“新评估器”面板，其中包含基于每个示例的参考输出的起草法官；您仍然按**创建**来保存它。在评估模式之外，LangSmith Chat 查找并确认数据集，将 Playground 切换到评估模式，然后打开相同的面板。
+* 关闭的规则不再计入您的运行规则限制，因此您可以保留禁用的规则而无需耗尽插槽。当您的租户已拥有最大数量的已启用运行规则时，启用规则或创建已启用的规则现在会返回错误。* 现在，一旦线程超出大小限制，线程规则就会停止获取窗口，记录该窗口的错误，然后继续处理下一个窗口，而不是让工作线程耗尽内存。当项目的最近线程太大而无法评估时，评估器验证会返回明确的消息。
 
 ## 反馈
 
@@ -1152,7 +1152,7 @@ LangSmith 云每周更新
 * 您现在可以从 **设置** 页面将组织成员和 API 密钥导出到 CSV。导出包括与当前选项卡、搜索和工作区过滤器匹配的每一行，包括其他页面上的行。* 现在可以在 **设置** > **角色** 中授予自定义角色引擎权限，所有四个引擎权限都显示在角色编辑器中并与角色一起保存。
 * 来自企业计划和自托管部署的跟踪现在按每个跟踪 0.0075 LSU 统一计费，没有延长保留附加费，除非您的合同设置了不同的费率。
 * 批量导出现在通过 Metronome 中的使用情况报告按每个已完成的导出分区的未压缩字节进行计费，因此一旦为您的环境启用了该功能，分区使用情况就会显示在您的计费记录中。
-* LangSmith 隧道后面的自定义 MCP 服务器现在接受诸如 `x-api-key` 和 `Cookie` 之类的标头，与隧道外部的服务器完全相同，因此客户不再需要重命名它们，并且受 OAuth 保护的 MCP 服务器可以将隧道用于其令牌、注册和受保护资源端点。隧道后面的授权端点在提供程序创建和更新时被拒绝，并出现 400 错误，因为浏览器无法访问它。
+* LangSmith 隧道后面的自定义 MCP 服务器现在接受诸如 `x-api-key` 和 `Cookie` 之类的标头，就像隧道外的服务器一样，因此客户不再需要重命名它们，并且受 OAuth 保护的 MCP 服务器可以将隧道用于其令牌、注册和受保护资源端点。隧道后面的授权端点在提供程序创建和更新时被拒绝，并出现 400 错误，因为浏览器无法访问它。
 * 托管的 LangSmith MCP 服务器现在接受为 LangSmith API 颁发的访问令牌，因此一项 OAuth 授权可同时用于 API 和 MCP。其他代币受众仍然被拒绝。* 代理身份验证现在会生成 GitHub 应用程序安装令牌，因此代理可以在 `github_app` 连接上调用 `connections.get`，并接收具有您允许的权限的工作令牌，并在过期前自动续订。
 
 ## 部署
@@ -1166,12 +1166,12 @@ LangSmith 云每周更新
 * 现在，您可以将 `exclude_metadata` 传递给 `POST /threads/search` 和 `POST /threads/count`，以忽略元数据与您列出的任何对象匹配的线程，例如 Open SWE 侧栏中的自动化线程。
 * 在第一个检查点之前取消或回滚运行后，暂停的线程不再显示为`idle`；当中断待处理时，它们保持`interrupted`。取消的运行现在会在 `cancel_reason` 中报告原因，并且线程 `error` 仅保存真正的失败。
 * 部署日志请求现在每次调用最多从日志后端读取五个页面，因此稀疏过滤器返回得更快；当响应很短或为空时，请使用 **Search old** 跟随返回的光标或保持实时尾部运行以获取更多行。
-* Studio 聊天现在接受 TXT、CSV、TSV、Markdown 和 JSON 文件，并将它们作为文本发送，因此当您附加文件时，“发送”不再不执行任何操作。* Studio 的顶部栏现在显示已部署代理的 **连接** 按钮，该按钮可打开该部署的代理服务器 URL 和自定义标头。被拒绝的部署的失败屏幕提供 **设置自定义标头**，它将标头保存到该部署并重试。标头编辑器还获得一个 **批量编辑** 选项，该选项接受 YAML、JSON 或粘贴的 cURL 命令，并从命令导入 `-H` 标头。
+* Studio 聊天现在接受 TXT、CSV、TSV、Markdown 和 JSON 文件，并以文本形式发送它们，因此当您附加文件时，“发送”不再执行任何操作。* Studio 的顶部栏现在显示已部署代理的 **连接** 按钮，该按钮可打开该部署的代理服务器 URL 和自定义标头。被拒绝的部署的失败屏幕提供 **设置自定义标头**，它将标头保存到该部署并重试。标头编辑器还获得一个 **批量编辑** 选项，该选项接受 YAML、JSON 或粘贴的 cURL 命令，并从命令导入 `-H` 标头。
 
 ## 网关
 
 * 网关回退模拟允许您通过在模拟器中选择一个模型并为链中的每个模型选择运行状况、速率限制或中断行为来测试工作区回退链，以便您可以查看哪个模型响应以及每个回退增加了多少延迟。
-* 在 `/openai/v1/decisions` 和 `/openai/decisions` 处向网关添加了 OpenAI 决策，因此您可以通过应用了模型访问策略的网关发送本机问答请求，并以不变的方式获取键入的答案。决策请求现在显示为 LangSmith 中的跟踪，包含答案和令牌使用情况，并计入网关支出上限。* 缩小压缩、提取、分类、总结和决策请求现在会在 LangSmith 中生成具有输入和输出令牌计数的跟踪，并且模型的定价为每百万输入令牌 0.05 美元。
+* 在 `/openai/v1/decisions` 和 `/openai/decisions` 处向网关添加了 OpenAI 决策，因此您可以通过应用了模型访问策略的网关发送本机问答请求，并获得未更改的键入答案。决策请求现在在 LangSmith 中显示为跟踪，包含答案和令牌使用情况，并计入网关支出上限。* 缩小压缩、提取、分类、总结和决策请求现在会在 LangSmith 中生成具有输入和输出令牌计数的跟踪，并且模型的定价为每百万输入令牌 0.05 美元。
 * 您现在可以选择自动、基岩运行时或基岩地幔作为 LLM 网关中基岩模型的首选基岩端点。自动根据模型 ID 保持当前路由，因此您只需为两个基岩表面可用的模型选择一个端点。
 * 网关跟踪现在在 **使用** 旁边有自己的 **跟踪** 选项卡，因此您可以浏览、过滤和扩展通过 LLM 网关发送的请求，而无需离开网关页面。 **使用**选项卡中的链接会打开此选项卡并应用相同的过滤器。
 * 您现在可以添加自定义正则表达式模式来保护网关中的策略，这样您就可以在请求到达上游模型之前从请求中编辑匹配的文本。使用最多 512 字节的单个 Go 正则表达式（RE2 语法）在保护策略配置的 `detect.custom` 字段中添加模式。* 现在，您可以通过在 X-Agent-Auth-Principal-Authorization 标头中发送来自工作区 OIDC 身份提供商的访问令牌来调用托管工具 MCP 服务器和网关。工作区管理员可以在 **设置** > **工具** > **配置 OIDC** 下链接一个提供程序。
@@ -1184,7 +1184,7 @@ LangSmith 云每周更新
 * Azure 上的自托管客户现在可以禁用 Azure 托管 Redis 上的访问密钥，但仍然可以通过将 `sandboxes.juicefs.redis.iamAuthProvider` 设置为 `azure` 来运行沙箱，因此沙箱文件元数据与 Microsoft Entra ID 而不是密码连接。沙盒主机和格式化程序作业需要 Azure 工作负载标识，并且该标识需要 Redis 实例上的数据访问策略。* 沙箱文件系统容量现在默认上限为 640 GiB，因此创建或调整沙箱大小使其超过该限制会返回验证错误，而不是稍后失败。操作员可以使用`SANDBOX_MAX_FS_CAPACITY_BYTES`更改限制，现有沙箱保持当前大小。
 * 现在，您可以通过将 `spec.sandboxes.host.suspended` 设置为 `true` 来暂停沙箱主机池，这会停止沙箱主机并隐藏沙箱 UI，同时保持托管存储和配置就位。将其设置回 `false` 可恢复沙箱 UI 和主机容量，并且主机自动缩放器恢复对副本的控制。
 
-## 追踪* 不属于 LangSmith 架构的 OpenTelemetry 跨度属性现在存储在美国、欧盟、AWS、Azure 和 GCP APAC 生产环境中所有租户的运行元数据中，因此它们出现在每个跟踪的 **元数据** 部分中。
+## 追踪* 不属于 LangSmith 架构的 OpenTelemetry 范围属性现在存储在美国、欧盟、AWS、Azure 和 GCP APAC 生产环境中所有租户的运行元数据中，因此它们出现在每个跟踪的 **元数据** 部分中。
 * 自定义图表现在支持令牌和成本详细指标，包括缓存创建和读取、推理、音频、图像和视频，以及总和、最小值、最大值和百分位聚合。提示缓存命中率图表模板可用于跟踪项目，这些指标仅出现在报告令牌详细信息支持的数据平面上。
 * 现在，您可以将任何代理的任何环境添加到仪表板图表，包括属于当前所选代理以外的代理的环境。
 * 添加 `GET /api/v1/sessions/resolutions`，它采用代理环境、实验 ID 或工作区的评估器，并返回该地址的跟踪项目 `session_id`，以便您可以将其传递到接受项目 ID 的任何端点。您无法读取的地址返回 404，BYOC 工作区暂时返回 501。* 分段运行上传和 OTEL 跟踪批次现在计入跟踪字节、跟踪请求和每分钟事件的短期摄取限制。现在，一旦达到每月唯一跟踪限制，OTEL 跟踪批次也会以 429 停止，而不是写入超过该限制。
@@ -1204,7 +1204,7 @@ LangSmith 云每周更新
 * 板跟踪过滤器现在显示过去 30 天内有多少跟踪与您键入的条件匹配，并且当不匹配任何跟踪时，**添加** 将被禁用，因此子运行上的过滤器不再保存零跟踪。
 * 引擎代理现在可以读取存储库的完整提交历史记录，并通过 GitHub REST API 从其沙箱（包括私有存储库）比较提交，因此它可以跟踪 50 次提交克隆的根之后的问题。访问权限是只读的，令牌永远不会进入沙箱。
 * 拉取请求的已关闭问题现在保留一个仅供查看的 PR 链接，历史记录行会命名解决该问题的合并 PR 或线性同步，并且问题板和LangSmith 聊天中的“观看”现在变为“保存以供稍后使用”。* 问题验证现在会根据其修复预览部署重放每个源运行，因此当原始运行使用非聊天输入、检查点状态或仅跟踪聊天重建无法重现的代理类型配置时，验证不再失败。无法重播的根会报告稳定的失败原因，而不是进行判断。
-* 自托管部署现在可以拉取符合 FIPS 的 Insights Engine 映像 `langsmith-insights-engine-fips` 以及现有的 Insights 和 LangSmith Chat FIPS 映像。
+* 自托管部署现在可以拉取符合 FIPS 标准的 Insights Engine 映像 `langsmith-insights-engine-fips`，以及现有的 Insights 和 LangSmith Chat FIPS 映像。
 
 ## 评估者
 
@@ -1250,7 +1250,7 @@ LangSmith 云每周更新
 * 现在，定价页面上每个 OpenAI 型号的成本均已确定，包括仅在“所有型号”下列出的型号，例如 GPT-5.6 Luna 和 Terra。每日价格同步之前仅读取页面默认显示的型号，因此其余部分保留陈旧的价格。 [Learn more](/langsmith/cost-tracking)。
 * 现在通过模型即服务解决开放模型 Vertex AI 主机的成本：DeepSeek、Qwen、GLM、Kimi、MiniMax 和 GPT-OSS。 [Learn more](/langsmith/cost-tracking)。
 * 消息视图现在显示 OpenAI 响应 API 调用上的用户消息，该调用将其作为纯字符串发送，这就是与 `previous_response_id` 链接的调用或对话发送每个新回合的方式。
-* 消息视图请求较小的页面，因此长线程不再因响应大小错误而失败。* 当跟踪或线程过滤器失败时，LangSmith 在过滤器下方显示错误，并保持所选运行详细信息打开，因此您无需离开页面即可编辑或清除过滤器。
+* 消息视图请求较小的页面，因此长线程不再因响应大小错误而失败。* 当跟踪或线程过滤器失败时，LangSmith 在过滤器下方显示错误，并保持所选运行详细信息打开，以便您无需离开页面即可编辑或清除过滤器。
 * 创建公共跟踪或线程共享链接现在需要读取运行的权限，包括其输入和输出。
 * LangSmith 聊天模型选择器现在提供 Claude Sonnet 5.5。 Sonnet 5 保持默认状态。
 * LangSmith 聊天现在可以在一轮中执行大约四倍的步骤，因此大型自定义应用程序构建完成，而不是以“达到递归限制 250”错误结束。
@@ -1272,7 +1272,7 @@ LangSmith 云每周更新
 * 现在，当输出是单个消息时，将运行从注释队列添加到数据集可以保存您的编辑，并且如果无法创建示例，则显示错误。
 
 ### 提示和游乐场* GPT-6.1-Sol 可用，并且默认选择用于 Playground 中的新 OpenAI 提示和新模型配置。
-* Claude Sonnet 5.5 可用于 Anthropic、Amazon Bedrock 和 Vertex AI 的 Playground 和模型配置。
+* Claude Sonnet 5.5 可在 Anthropic、Amazon Bedrock 和 Vertex AI 的 Playground 和模型配置中使用。
 * Gemini 3.7 Flash 和 Gemini 3.8 Flash 在 Google Gemini 和 Vertex AI 模型选择器中可用。
 * LangSmith MCP 的`get_prompt_by_name` 现在返回提示模板。新工具允许代理推送提示版本、浏览提交、管理提交标签、更新或删除提示以及读取和提交 Context Hub 代理和技能文件。
 * 编辑 Context Hub Webhook 现在会加载其保存的自定义标头，因此保存不再覆盖它们。
@@ -1297,7 +1297,7 @@ LangSmith 云每周更新
 * 在运行时拍摄快照的内存保留沙箱现在可以在下次停止和启动后恢复其所有内存。
 * 短暂的存储后端错误不再使沙箱的文件系统在重新启动之前返回 I/O 错误。
 
-＃＃ 行政* 在 **设置** > **OAuth 应用程序** 下注册的 OAuth 应用程序可以对 LangSmith API 和远程 MCP 服务器使用一个访问令牌，而不是分别授权。
+＃＃ 行政* 在 **设置** > **OAuth 应用程序** 下注册的 OAuth 应用程序可以对 LangSmith API 和远程 MCP 服务器使用一个访问令牌，而不是分别对两者进行授权。
 * 通过 LangSmith 托管工具的调用现在在审核日志中显示为 `invoke_mcp_server` 或 `invoke_mcp_gateway`，并包含所调用的服务器或网关和工具。审核日志条目还包括请求的持续时间和用户代理。
 * 从键盘搜索组织和工作区设置，并在 Mac 上使用 Command + 逗号或在 Windows 和 Linux 上使用 Ctrl + 逗号打开 **设置**。
 * 在角色预览和角色编辑器中按组、名称或标识符搜索权限。
@@ -1315,18 +1315,18 @@ LangSmith 云每周更新
 
 ### 追踪* 轨迹视图可供所有人使用，具有转弯导航、可扩展消息和一致的轨迹详细信息。
 * 跟踪快速入门和引导入门现在涵盖 Claude Code、OpenAI Codex、VS Code Copilot 和 Cursor，并为您的项目和区域生成插件安装和环境设置。 [Learn more](/langsmith/trace-claude-code)。
-* Gemini 运行现在会报告成本，无论哪个 SDK 跟踪它们。此前，通过`google_genai`以外的客户端追踪的 Gemini 呼叫显示没有任何费用。 [Learn more](/langsmith/cost-tracking)。
+* Gemini 运行现在会报告成本，无论哪个 SDK 跟踪它们。此前，通过`google_genai`以外的客户端追踪的 Gemini 呼叫显示没有费用。 [Learn more](/langsmith/cost-tracking)。
 * 跟踪现在最多可以包含 100,000 次运行。
 * 只要启用 SmithDB 查询，就可以使用改进的跟踪过滤器，无需单独的功能标志。
 * **Error** 列再次直接在跟踪表中显示错误描述。
 * 跟踪 **工具** 选项卡显示功能工具以及提供商服务器工具，例如 OpenAI `tool_search`。
 * 通过`DELETE /api/v1/bulk-exports/destinations/{destination_id}`删除没有批量导出使用的批量导出目的地。批量导出仍引用的目的地将被拒绝。
 * 自定义模型价格条目现在具有 **克隆** 操作，就像内置条目一样。
-* 超过两分钟的运行延迟值以分钟显示。* LangSmith 聊天模型选择器现在提供 Claude Opus 5.5 和 Gemini 3.8 Flash，Gemini 模型可以完成回合，而不是在收到第一条消息时失败。
+* 超过两分钟的运行延迟值以分钟为单位显示。* LangSmith 聊天模型选择器现在提供 Claude Opus 5.5 和 Gemini 3.8 Flash，Gemini 模型可以完成回合，而不是在收到第一条消息时失败。
 * 将图像拖放到LangSmith聊天面板中的任何位置。
 * LangSmith 聊天列出了运行及其输入和输出的预览，并且仅在需要时才打开完整运行，因此大型项目不再使聊天和自定义应用程序构建失败并显示“发生内部错误”。
 * LangSmith 聊天会在长时间的回合中更新其访问权限，因此对队列、数据集和运行的读取将继续工作，而不是以“无效令牌”错误结束回合。
-* LangSmith 在构建自定义应用程序时，聊天将三个或更多连续探索操作分组。当操作失败或需要注意时，组会自动打开。
+* LangSmith 在构建自定义应用程序时，聊天将三个或更多连续的探索操作分组。当操作失败或需要注意时，组会自动打开。
 * 当工作区模型配置指向 Vertex AI 上的 Gemini 时，聊天在第一次工具调用后继续工作。
 
 ### 数据集和实验* 现在可以通过删除 API 从队列的单个项目和批量视图中删除已完成的注释队列项目。
@@ -1373,7 +1373,7 @@ LangSmith 云每周更新
 * 服务器日志包括其 pod 名称被 Kubernetes 缩短的 AWS 部署的 API 和工作线程日志。
 * Studio 等待部署详细信息加载，而不是短暂显示连接错误，并在无法加载部署时显示原因。
 
-## 沙箱* 沙箱创建上的`access_delegation` 现在可以使用工作区服务密钥，因此仅持有服务密钥的部署可以为其沙箱提供上限为 LangSmith 的访问权限。缩小密钥的作用会缩小沙箱的范围，而删除密钥则会撤销它。
+## 沙箱* 沙箱创建上的`access_delegation` 现在可与工作区服务密钥配合使用，因此仅持有服务密钥的部署可以为其沙箱提供上限为 LangSmith 的访问权限。缩小密钥的作用会缩小沙箱的范围，而删除密钥则会撤销它。
 * 通过沙盒下载链接共享的每个文件都由其自己的主机提供服务，并且 `csp_sandbox_flags` 接受 `allow-same-origin`，因此 HTML 页面可以使用 `localStorage` 和 IndexedDB，而无需其他文件读取它们。
 * 当没有可用主机时，沙盒调用会返回带有 `Retry-After` 标头的 503，而不是 502，因此重试 503 的客户端会在主机维护期间恢复。
 * 从没有 `linux/amd64` 变体的映像创建快照（例如在 Apple Silicon 上构建的仅限 arm64 的映像）现在会立即失败，并显示一条命名该映像平台的消息。
@@ -1458,7 +1458,7 @@ LangSmith 云每周更新
 * 缩放至零部署拒绝回滚到低于 LangGraph API 0.13.0 或没有已知兼容版本的修订版。回滚对话框会指导您使用受支持的版本重建目标提交。
 * 现在，无论您如何创建，您的计划中包含的免费无服务器部署都会自动分配。以前，只有通过 Web 应用程序创建的部署才会占用免费插槽，因此即使有可用的免费插槽，通过 CLI 或 API 创建的第一个部署也会计费。
 * 在提及模式下新创建的 Slack 应用程序会响应组 DM 及其线程中的显式提及，从而防止重叠事件导致重复运行。一对一DM和全消息模式继续接收普通消息。
-* 代理概述卡和网关连接面板中的部分分隔线在明暗模式下具有更强的对比度。* 当您滚动浏览长内存项目时，Studio 内存编辑器保持其关闭按钮可见。
+* 代理概述卡和网关连接面板中的部分分隔线在明暗模式下具有更强的对比度。* 当您滚动长内存项目时，Studio 内存编辑器保持其关闭按钮可见。
 * 按创建者过滤自定义应用程序列表，并在页面 URL 中保留选择。
 * 创建开发部署现在会显示您的组织还剩下多少免费部署，并自动使用可用的空闲插槽。单独的免费部署选项已被删除。
 * 自托管升级可以重新运行使用计量迁移，而不会重复触发错误或用默认费率替换现有模型定价。
@@ -1508,7 +1508,7 @@ LangSmith 云每周更新
 
 * 从 2026 年 9 月 14 日开始，引入 LangSmith SaaS 并延长保留的痕迹最多保留 180 天。超过 180 天的现有延长保留设置将应用为新跟踪的 180 天，超过 180 天的新设置将被拒绝。自托管和 BYOC 部署保持不变。 [Learn more](/langsmith/usage-and-billing#data-retention)。
 * 跟踪项目上的聊天现在会读取屏幕上的过滤器、视图、时间窗口和选择，按所询问的内容而不是按为它们提供服务的应用程序来命名运行和线程，并在推理时说出正在处理的内容。
-* 与侧边栏中的 LangSmith 聊天进行交互，包括对话历史记录和模型选择，使查看的运行或线程窗格保持打开状态。单击窗格外部并聊天仍会关闭该窗格。* 设置 Vertex AI 多区域位置（例如 `us` 或 `eu`）的模型配置现在可以到达正确的 Google 端点，而不是失败并返回 400。使用单个区域或 `global` 的配置不受影响。
+* 与侧边栏中的LangSmith聊天进行交互，包括对话历史记录和模型选择，使查看的运行或线程窗格保持打开状态。单击窗格外部并聊天仍会关闭该窗格。* 设置 Vertex AI 多区域位置（例如 `us` 或 `eu`）的模型配置现在可以到达正确的 Google 端点，而不是失败并返回 400。使用单个区域或 `global` 的配置不受影响。
 * LangSmith MCP 现在包含一个 `list_model_price_maps` 工具，用于在工作区中搜索模型定价规则并对其进行分页。
 * 跟踪树连接器线现在在行之间平滑连接。
 
@@ -1543,7 +1543,7 @@ LangSmith 云每周更新
 
 * GET /v1/models 现在仅返回模型访问策略允许的模型，因此网关不再通告调用时会被拒绝的模型。
 * 新模型访问策略现在包含生成的策略名称，您可以在创建之前保留或编辑该名称。
-* 在选择后备时，LLM Gateway 使用每个已保存模型配置的提供程序和 API 首选项，因此 Bedrock Claude 模型使用消息 API，而不是OpenAI 兼容端点。
+* 选择后备时，LLM Gateway 使用每个已保存模型配置的提供程序和 API 首选项，因此 Bedrock Claude 模型使用消息 API，而不是OpenAI 兼容端点。
 * 数据策略对话框现在在每个组织的数据保护下显示个人身份信息 (PII) 选项。没有 PII 权利的组织会发现它被锁定，并带有请求访问的链接。* LLM 网关在统一请求的 `x-langsmith-gateway-metadata` 响应标头中返回已解析的模型名称和成本跟踪提供商身份，包括配置的模型和后备。客户端跟踪可以使用这些值作为 `ls_model_name` 和 `ls_provider` 来准确定价，同时在回退中保留标准化定价模型名称。
 * 模型访问策略现在可以通过启用新的“模型配置”提供程序来允许工作区保存的模型配置（全部或选定的几个）。到达配置的请求（包括解析为配置的后备候选者）对于调用凭据的工作区是允许的，而之前任何模型访问策略都会阻止它们。
 
@@ -1593,14 +1593,14 @@ LangSmith 云每周更新
 
 * 商业私有 ECR 注册表现在可以按需承担 AWS IAM 角色，支持存储库和标签搜索，同时避免保存的授权令牌过期。
 
-＃＃ 行政* 自托管 LangSmith 运营商可以配置许可证到期前多少天会出现警告横幅并显示 `LICENSE_EXPIRATION_WARNING_DAYS`。默认保留 7 天。
+＃＃ 行政* 自托管 LangSmith 运营商可以配置在许可证到期前多少天，警告横幅会与 `LICENSE_EXPIRATION_WARNING_DAYS` 一起出现。默认保留 7 天。
 * OAuth 授权会话现在接受 `owner_type` 和 `owner_id`，因此人员可以为用户或代理授权托管凭据。
 * 工作区编辑者现在可以从“设置”>“资源标签”将资源分配给应用程序标签值，而不必遇到权限错误。 [Learn more](/langsmith/set-up-resource-tags)
 * 工作区切换器现在除了工作区名称之外还接受工作区 ID，这样在仅知道工作区 ID 的情况下可以更轻松地找到工作区。
-* OAuth 授权会话现在接受工作区所有者，从而允许在工作区中共享一个托管 OAuth 凭据。
+* OAuth 授权会话现在接受工作区所有者，允许在工作区中共享一个托管 OAuth 凭据。
 
 ### 法学硕士网关* 在 OpenAI 兼容模型配置上设置 `ls_provider`，以填充跟踪元数据并通过 LLM 网关将自定义模型与提供商特定的定价进行匹配。 [Learn more](/langsmith/ls-metadata-parameters#ls_provider)
-* 当候选者在配置的超时内未返回响应标头时，LLM 网关后备链现在可以前进到下一个模型。标头到达后，活动响应流继续。
+* 当候选者未在配置的超时内返回响应标头时，LLM 网关后备链现在可以前进到下一个模型。标头到达后，活动响应流继续。
 * 使用会话或 OAuth 持有者令牌进行身份验证的网关请求在内部路由中保留其身份验证和工作区上下文，包括模型回退。当请求需要另一个网关跃点时，这可以防止身份验证失败。
 
 **2026 年 8 月 24 日至 31 日**
@@ -1731,7 +1731,7 @@ LangSmith 云每周更新
 
 ## 管理
 
-* 组织管理员现在可以从角色设置页面删除自定义角色。在重新分配之前，无法删除用户、SCIM 组或 SSO 设置仍在使用的角色。
+* 组织管理员现在可以从角色设置页面删除自定义角色。用户、SCIM 组或 SSO 设置仍在使用的角色在重新分配之前无法删除。
 * 组织设置中的每个数据平面卡现在其名称旁边都有一个复制按钮，因此您无需打开开发工具即可获取数据平面 ID。
 * 自定义角色现在可以独立于反馈提交授予feedback-configs:create、feedback-configs:update 和feedback-configs:delete，因此角色的范围可以限定为提交反馈，而无法创建、编辑或删除反馈配置（标题）定义。
 * 计费设置现在将两个信用选项卡命名为“信用使用”（以前称为“合同使用”）和“信用授予”（以前称为“信用”）。信用使用情况根据您的预付费网关信用来跟踪燃尽情况。
@@ -1748,7 +1748,7 @@ LangSmith 云每周更新
 * Gateway Credits 余额、保单支出和 Gateway Monitoring 的支出统计数据、图表和表格现在显示 `&lt;$0.01` 对于低于 1 美分的正金额，而不是将其四舍五入到 `$0.00`，因此少量支出不再看起来像什么都没有发生。
 * LLM Gateway 现在为每个组织转发 Claude Code Max OAuth 凭据，无需工作区 Anthropic API 密钥。* LLM Gateway 支出控制和数据保护策略现在在重点侧窗格中打开，使操作在标题中可见，并在丢弃未保存的更改之前发出警告。
 * 网关跟踪现在带有一个 `gateway.credential_source` 元数据字段，命名为每个上游 LLM 调用付费的凭证（`credits`、`byok`、`subscription_oauth` 或 `platform_managed`），允许您分别过滤和绘制网关积分使用情况与自带密钥使用情况，以及`gateway.provider` 字段命名为呼叫提供服务的提供商路由。
-* 默认网关支出和速率限制可以跟踪并为配置的 X-Gateway 请求标头的每个值强制执行单独的存储桶。
+* 默认网关支出和速率限制可以跟踪并为配置的 X-Gateway 请求标头的每个值强制实施单独的存储桶。
 * LLM Gateway 速率限制创建和策略编辑现在使用带有未保存更改警告的重点侧窗格。新策略接收描述性生成的名称，并且可选的自定义标头条件分组在高级部分下。
 * 网关支出限制表单可以配置自定义标头存储桶，成本策略表显示哪个标头分隔每个默认限制。
 * LLM Gateway 现在通过本机和统一的响应和聊天完成端点支持 xAI API 密钥和 Grok 模型，并具有跟踪和支出归因。 [Learn more](/langsmith/llm-gateway)。* LLM 网关后备策略现在可以通过原生提供者模型和保存的模型配置的有序链路由失败的提供者模型请求。配置哪些 HTTP 状态代码前进到下一个候选状态代码，而成功的请求则直接继续到原始模型。
@@ -1760,7 +1760,7 @@ LangSmith 云每周更新
 ## 可观察性和评估
 
 ### 数据集和实验* 注释队列表现在将队列内容标记为项目而不是运行，涵盖单运行和成对队列。
-* 输入、输出或元数据键包含冒号的数据集现在可以导出为 CSV。这会解锁从带有反馈的运行构建的数据集，其中反馈存储在`source_run_feedback:<key>`元数据密钥下。
+* 输入、输出或元数据键包含冒号的数据集现在可以导出为 CSV。这会解锁从带有反馈的运行中构建的数据集，其中反馈存储在`source_run_feedback:<key>`元数据密钥下。
 * 托管评估器配置不再显示评估器跟踪控件。
 * 数据集和实验表现在使用数据集列标题标记数据集名称，使数据集和实验之间的关系更加清晰。
 
@@ -1779,7 +1779,7 @@ LangSmith 云每周更新
 * Engine 现在仅在其公告区域中突出显示 Slack 通知，并继续尊重之前的解雇通知。
 * 未读引擎问题现在会在标题右侧显示一个较浅的品牌点，因此新问题更容易扫描，而不会与标题竞争。
 
-### 追踪* 线程详细信息中的轮数视图已被弃用，取而代之的是消息或详细信息视图，LangSmith Cloud 于 2026 年 10 月 31 日删除了它，而自托管则在 v17 中删除了它。
+### 追踪* 线程详细信息中的轮次视图已被弃用，取而代之的是消息或详细信息视图，LangSmith Cloud 于 2026 年 10 月 31 日删除了它，而自托管则在 v17 中删除了它。
 * 线程注释队列和 webhook 自动化现在需要 SmithDB 查询。
 * LangSmith Chat 现在除了现有的 OpenAI 型号外，还提供 GPT-5.6 Sol、GPT-5.6 Terra 和 GPT-5.6 Luna。
 * LangSmith 现在可以识别包含时间戳前缀的运行和跟踪 ID 的旧跟踪链接。
@@ -1787,7 +1787,7 @@ LangSmith 云每周更新
 * 跟踪详细信息现在会在专门的网关部分中显示 LLM 网关结果、策略限制、所选模型和回退尝试。被网关阻止的错误 LLM 运行也会在跟踪树中显示“已阻止”徽章。
 
 ## 部署* LangSmith 服务现在接受 IPv4 和 IPv6 连接。
-* 部署现在可以更可靠地解析最新的代理服务器版本，防止由于请求超时而导致修订创建速度缓慢和重复修订，尤其是在亚太地区。
+* 部署现在可以更可靠地解析最新的代理服务器版本，防止由于请求超时而导致修订创建缓慢和重复修订，尤其是在亚太地区。
 * LangSmith 使用 Microsoft Entra ID 身份验证进行独立 Redis 的工作人员现在可以成功启动，并在事件循环启动后继续刷新凭据。
 
 ## 沙箱
@@ -1851,7 +1851,7 @@ LangSmith 云每周更新
 * LangSmith Chat 现在尊重工作区 OpenAI 模型配置上的提供商 API 设置。为响应 API 配置的模型不再回退到聊天完成，这会导致在设置推理工作时较新的推理模型失败。
 * 消息上的大型 PDF、JSON 和 CSV 预览现在呈现，而不是显示空框架，并且 PDF 和 JSON 预览在扩展控件旁边获得了在新选项卡中打开控件。
 * 跟踪视图现在从 SmithDB 获取令牌和反馈统计信息，而无需尝试不可用的 ClickHouse 查询。
-* 线程详细信息中的瀑布式过滤器现在可以保持深度嵌套的匹配可见，并在新摄取的跟踪仍然出现时保留过滤器控件。* LangSmith MCP 的`fetch_runs` 工具现在可以包含调用参数，包括发送到 LLM 的工具和函数模式，以便更轻松地进行工具调用诊断。
+* 线程详细信息中的瀑布式过滤器现在可以保持深度嵌套的匹配可见，并在新摄取的跟踪仍然出现时保留过滤器控件。* LangSmith MCP 的`fetch_runs` 工具现在可以包含调用参数，包括发送到 LLM 的工具和函数架构，以便更轻松地进行工具调用诊断。
 * PDF 附件图标现在与附件列表中的其他文件类型保持一致。
 * 线程查询 API 现在通过 `trace_filter`、`tree_filter` 和 `thread_filter` 支持跟踪、运行树和线程级过滤表达式。
 * 当跟踪查询超时时，公共共享跟踪链接现在会显示“暂时不可用，请重试”消息，而不是误导性的“未找到跟踪，请请求所有者重新共享”消息。
@@ -1874,18 +1874,18 @@ LangSmith 云每周更新
 * 现在，回滚从上传的源存档创建的部署会重新部署该修订版的存档，而不是最新的存档。
 * 托管深度代理部署的详细信息侧边栏现在链接到保存其部署指令、技能和内存的 Context Hub 存储库。存档的存储库带有标签，因此上下文何时不再存在非常清楚。
 
-## 沙箱* 恢复暂停的沙箱现在会检查组织的实际沙箱配额，包括特定于计划的限制，而不是默认上限。真正超过配额的请求将返回 429 和配额消息，而不是 502 Bad Gateway。
+## 沙箱* 恢复暂停的沙箱现在会检查组织的实际沙箱配额，包括特定于计划的限制，而不是默认上限。真正超出配额的请求将返回 429 和配额消息，而不是 502 Bad Gateway。
 * 自托管 LangSmith 现在仅当部署许可证包含沙箱访问时才启用沙箱 API 和 UI 访问。
-* 在线自托管 LangSmith 安装现在可在启用回拨使用报告时报告最终的沙箱正常运行时间和资源使用情况以进行计费。离线安装和选择退出安装不会发送沙箱使用情况。
+* 在线自托管 LangSmith 安装现在可在启用回拨使用情况报告时报告最终的沙箱正常运行时间和资源使用情况以进行计费。离线安装和选择退出安装不会发送沙箱使用情况。
 
 ＃＃ 行政* 现在，当您将鼠标悬停在页脚菜单中的组织行上时，会打开组织子菜单。
 * 自托管部署每 5 分钟而不是每 24 小时刷新一次许可证，因此权利更改会在更改后立即生效。失败的刷新不再重新启动服务，它会继续使用上次验证的许可证，直到该许可证到期。调整旋钮现在为 LICENSE_REFRESH_INTERVAL_SECONDS（默认 300），取代了 LICENSE_REFRESH_INTERVAL_HOURS。
 * 使用 Cmd+K 搜索工作区现在会突出显示组织标题中的查询，从而清楚地表明为什么与组织名称匹配的术语会返回该组织的所有工作区。
-* 帐户菜单现在提供“获取帮助”。企业用户可以在LangSmith提交支持请求，而其他云用户则被定向到支持门户。
+* 帐户菜单现在提供“获取帮助”。企业用户可以在LangSmith提交支持请求，而其他云用户则被引导至支持门户。
 * 计划和定价页面现在保留浏览器后退和前进触控板手势并将计划卡居中。
 
 ## 法学硕士网关* 现在，当以用户跟踪代码发送时，通过 LLM 网关中的网关信用模型向 Moonshotai/kimi-k3 和 Moonshotai/kimi-k2.6 发出的请求将与价格图进行匹配。
-* LLM Gateway Use 现在提供交互式支出图例、一致的图表布局和可见的工具提示。单系列视图清楚地解释了与用户无关的支出，而不是显示空图表。
+* LLM Gateway Use 现在提供交互式支出图例、一致的图表布局以及保持可见的工具提示。单系列视图清楚地解释了与用户无关的支出，而不是显示空图表。
 * 您现在可以购买低至 4.50 美元的 Gateway Credits，相当于 3 个 LCU。
 * 通过 LLM 网关的 Bedrock 请求现在使用 Amazon Bedrock 价格图，以便正确计算其成本。
 * 信用余额现在显示在连接卡上方，并且成本控制、模型回退和支出监控的快捷方式卡保持可见（锁定，并带有“升级计划”提示），而不是对于开发人员计划组织消失。
@@ -1927,7 +1927,7 @@ LangSmith 云每周更新
 * 自托管部署现在可以弥补丢失的跟踪项目上次运行时间戳，因此项目排序可以反映最近的历史活动。
 * 运行过滤器现在支持跨路由查询后端一致的总数、提示和完成令牌计数和成本。
 * 令牌计数/成本过滤器现在默认为总令牌/成本，而不是输入令牌。输入和输出令牌/成本细分在选择器中仍然可用。
-* 在跟踪项目中，重置视图现在会将线程/跟踪/运行切换器与显示的行同步移动。以前，当桌子已经返回跟踪状态时，切换器可以保持在运行状态。
+* 在跟踪项目中，重置视图现在会将线程/跟踪/运行切换器与显示的行同步移动。以前，当表已经返回到跟踪时，切换器可以保持在运行状态。
 
 ＃＃＃ 反馈* 注释队列项端点现在记录在 /api/v1/platform 下的服务路径中，因此生成的用于列出、添加、更新、计数、删除和放置队列项的 SDK 方法将到达 API，而不是返回 404。
 * 附加到消息的 PDF 和其他文档现在呈现在全宽预览框架中，并带有标题控件，可以几乎全屏打开它们，而不是折叠到缩略图大小的框。
@@ -1943,7 +1943,7 @@ LangSmith 云每周更新
 
 ## 部署* 当提交的值验证失败（例如无效的图像路径）时，“创建新部署”表单现在会显示清晰的每个字段消息，而不是原始后端错误负载。
 * 现在，删除 LangGraph 部署仍在其删除后保留窗口内的跟踪项目会计划将项目与部署一起删除，并在错误消息中进行解释，而不是要求您删除已删除的部署。
-* LangGraph 部署的删除确认现在表明，在您确认后将运行底层数据库的清理，并且已删除部署的名称将保持保留状态，直到清理完成。
+* LangGraph 部署的删除确认现在表示，在您确认后将运行底层数据库的清理，并且已删除部署的名称将保持保留状态，直到清理完成。
 
 ## 沙箱* 对于无法持有 WebSocket 的客户端，沙箱接受新的流式执行请求，该请求将 stdout 和 stderr 作为服务器发送的事件返回。传递命令 ID 重用正在运行的命令，并且单独的恢复请求会继续中断的流，而不是再次运行该命令。
 * 沙箱现在在 PATH 上附带 `langsmith` CLI，因此代理可以查询跟踪、运行和数据集，而无需先安装它。
@@ -1955,7 +1955,7 @@ LangSmith 云每周更新
 * 在使用 OAuth/SSO 进行身份验证的自托管安装中，远程 MCP 授权端点返回 400，因为 SSO 登录路由对其进行了隐藏。 OAuth 客户端现在可以完成授权步骤并连接到远程 MCP 服务器。
 * 具有在线许可证密钥（信标访问）的自托管部署现在可以自动查看每月组织使用情况图表，而无需enable_monthly_usage_charts 组织配置。离线部署现在指向“粒度使用”选项卡，以获取本地记录的计费使用情况。
 * 当路线没有特定于工作区的资源 ID 时，切换工作区或组织可让您保持在同一页面上。引用特定资源的路由将继续打开目标工作区主页。
-* LangSmith 现在会刷新过期的浏览器会话并重试中断的 API 请求，然后再要求您再次登录。
+* LangSmith 现在会刷新过期的浏览器会话并在要求您再次登录之前重试中断的 API 请求。
 
 ### 法学硕士网关* 具有空白或仅空白名称的网关策略现在会回退到显示策略 ID，而不是呈现空名称单元格，并且策略更新端点现在会像创建时一样拒绝空白名称。
 * 网关使用支出图表现在显示每个存储桶中排名前 12 的个人支出者，将其余的滚动到“其他”系列中，其悬停工具提示会立即列出每个贡献者，并将存储桶总额固定在其下方。
@@ -1987,14 +1987,14 @@ LangSmith 云每周更新
 * 项目设置现在需要至少两分钟的线程空闲时间，以确保线程评估包括所有摄取的运行。
 * 注释队列项目添加请求现在始终对运行和线程强制执行 100 项限制。超限错误清楚地显示配置的限制。
 * `GET /annotation-queues/{id}/items` 返回 RUN 和 THREAD 项的 Postgres 成员资格元数据，而不从 ClickHouse 或 SmithDB 中水合嵌套运行或线程有效负载。孤立队列行仍保持列出状态。 include_stats 查询参数已删除。通过 get-one / review API 注释有效负载负载。
-* 当您从跟踪项目批量添加运行时，其默认数据集现在首先出现在数据集选取器中。* 注释队列审查列表现在将未命名的运行行标记为`Run <ID>`，匹配线程行并使混合队列更易于扫描。
+* 当您从跟踪项目批量添加运行时，其默认数据集现在首先出现在数据集选取器中。* 注释队列审查列表现在将未命名的运行行标记为 `Run <ID>`，匹配线程行并使混合队列更易于扫描。
 * 当两个比较的运行来自同一实验时，从成对注释队列打开成对实验比较不会再导致页面崩溃。
 
 ### 追踪
 
 * 见解报告窗格现在可以折叠，为报告详细信息提供更多空间。
-* 见解集群摘要列现在可以扩展以显示每个摘要的更多内容。
-* 当为获取的运行记录该值时，LangSmith MCP 的 `fetch_runs` 工具现在会返回 `first_token_time`，无需单独的 SDK 查询即可进行 TTFT 分析。
+* 见解集群摘要列现在可以展开以显示每个摘要的更多信息。
+* LangSmith MCP 的 `fetch_runs` 工具现在在为获取的运行记录该值时返回 `first_token_time`，无需单独的 SDK 查询即可进行 TTFT 分析。
 * 旧版运行 URL 现在解析运行元数据并重定向到 SmithDB 跟踪视图，而不是显示错误。
 * 跟踪使用限制横幅现在仅针对已超出用户范围限制的工作区成员显示。
 * 跟踪项目页面上的部署按钮现在可在应用程序内打开部署页面，而不是重新加载 UI。
@@ -2018,7 +2018,7 @@ LangSmith 云每周更新
 * 带有存储库自述文件的提示现在将其显示在提示视图的专用自述文件部分中。
 * Gemini 3.6 Flash 和 Gemini 3.5 Flash Lite 现已在 Fleet、Agent Builder 和 Playground 模型选择器中提供，并提供使用定价支持。
 * 将内容粘贴到富文本编辑器中，例如提示游乐场和代理聊天，现在可以再次可靠地工作。
-* 运行完整实验后预览单个数据集行现在可以解析该行的评估器分数，而不是显示无限加载的反馈单元格，并且生成的反馈芯片会以其正确的颜色进行渲染。* LangSmith在切换OpenAI提示推理模型时不再保留系统添加的top_p值，防止无效的调用参数。仍然需要 top_p 的用户可以将其添加为支持的非推理模型的额外模型参数。
+* 运行完整实验后预览单个数据集行现在可以解析该行的评估器分数，而不是显示无限加载的反馈单元格，并且生成的反馈芯片会以其正确的颜色进行渲染。* LangSmith在切换OpenAI提示推理模型时不再保留系统添加的top_p值，防止调用参数无效。仍然需要 top_p 的用户可以将其添加为支持的非推理模型的额外模型参数。
 
 ### 引擎
 
@@ -2081,7 +2081,7 @@ LangSmith 云每周更新
 * 添加`langsmith evaluator create-llm`，以根据提示、模式和模型配置文件定义结构化的 LLM 作为法官评估器规则，针对项目或数据集。* 从 [source runs](/langsmith/manage-datasets) 创建 [dataset examples](/langsmith/manage-datasets) 现在可以正确获取 SmithDB 支持的运行输入和输出，并且如果无法找到多个源运行之一，则整个请求不再失败。
 * 多轮评估器现在包含一个测试操作，可在保存规则之前针对示例线程运行评估器。
 * 使用 POST /annotation-queues//items 将 RUN 项目添加到单个 [annotation queue](/langsmith/annotation-queues)。服务器通过 ClickHouse 或 SmithDB 解析运行并返回标准形状的项目信封； THREAD 支持将在后续版本中提供。
-* 现在，当使用 `evaluator upload --replace` 时，LangSmith CLI 会更新现有的代码评估器规则，避免在替换上传失败时出现“创建前删除”窗口。
+* 现在，当使用 `evaluator upload --replace` 时，LangSmith CLI 会更新现有的代码评估器规则，从而避免在替换上传失败时出现“创建前删除”窗口。
 * 将读取数据集拆分为新的下载数据集权限。  在应用程序和 API 中强制执行此新权限。  对于没有下载权限的用户，下载按钮将被禁用。 [Learn more](/langsmith/organization-workspace-operations#datasets)。
 * 当实验运行时，公共数据集实验跟踪可以正确打开，通过 v2 响应形状提供其项目标识符。* 采样率为 0 的运行规则不会处理任何运行，但调度程序仍会在每个周期内枚举它。调度程序查询现在会跳过抽样率 0 的规则（与 is_enabled 检查奇偶校验），因此永远不会调度它们。
 * 数据集和实验表现在会截断长输入和参考输出文本，并将检测到的 Base64 图像显示为小缩略图，并带有延迟的较大预览，从而避免出现过大的隐藏 DOM 内容。
@@ -2098,7 +2098,7 @@ LangSmith 云每周更新
 * OpenTelemetry 资源属性（通过 OTEL_RESOURCE_ATTRIBUTES 设置）现在作为 otel.resource.\* 下命名空间的元数据显示在跟踪上，因此您可以附加用户 ID 等详细信息，而无需更改跟踪器发出跨度的方式。
 * 跟踪视图中的 LLM 跨度现在显示模型提供商的品牌徽标（OpenAI、Anthropic、Google/Gemini、Azure、Mistral、DeepSeek、xAI 和语音提供商），从运行的 ls_provider 元数据解析。
 * 修复了非原始元数据值未出现在运行详细信息中的错误。* 运行统计数据的范围限定为显式运行 ID 列表（例如 Insights 每个集群的统计数据），现在在 SmithDB 上计算，它将结果限定在这些运行范围内，而不是回退到项目范围的总计。
-* 组织模型设置现在允许您按模型名称、匹配规则或提供商搜索定价规则。分页加载会在您滚动时获取其他规则，从而使大量模型价格图变得易于管理。
+* 组织模型设置现在允许您按模型名称、匹配规则或提供商搜索定价规则。分页加载会在您滚动时获取其他规则，从而使大量模型价格图易于管理。
 * 携带工具调用的助理消息在 v2 消息视图中呈现两次，以获取 @anthropic-ai/sdk JavaScript SDK 生成的跟踪。 Dedup 现在规范了内容块字段顺序，因此作为 LLM 输出发出并在下一回合作为输入重播的相同消息会折叠为单行。
 * 堆栈跟踪完全转义（没有真正的换行符）的运行错误现在呈现为格式正确的多行文本，而不是一长换行。
 * LangSmith MCP 的 `fetch_runs` 工具现在接受 `min_start_time` 和 `max_start_time` 参数，因此代理可以在默认的最近窗口之外搜索跟踪。
@@ -2123,7 +2123,7 @@ LangSmith 云每周更新
 ＃＃＃ 反馈* 当 SmithDB 查询被禁用时，通过按键端点将运行添加到注释队列现在会回退到 ClickHouse 运行查找，因此无论是否启用 SmithDB，SDK 的注释队列添加都会起作用。
 * POST /feedback/eager 端点已弃用，取而代之的是 POST /feedback，并计划于 2026 年 8 月 10 日删除。更新任何调用 /feedback/eager 的直接集成以使用 POST /feedback。
 * 反馈创建现在接受线程标识符，使反馈能够与对话线程关联，而不仅仅是单独的运行或会话。
-* GET 反馈请求现在可以按项目内的线程 ID 进行过滤，从而无需先解决运行即可检索线程级反馈。
+* GET 反馈请求现在可以按项目内的线程 ID 进行过滤，从而无需首先解决运行即可检索线程级反馈。
 * 注释队列标题反馈现在加载线程队列项的线程范围反馈。
 * 注释队列标题反馈现在针对线程队列项目的选定线程进行保存。
 
@@ -2146,12 +2146,12 @@ LangSmith 云每周更新
 
 ## 沙箱
 
-* 沙箱现在可以选择在停止时保留其内存，因此下次启动时会从上次停止的地方恢复，而不是冷启动。创建沙箱时设置preserve_memory_on_stop；它默认为关闭。
+* 沙箱现在可以选择在停止时保留其内存，因此下次启动时会从上次停止的位置恢复，而不是冷启动。创建沙箱时设置preserve_memory_on_stop；它默认为关闭。
 
 ## 管理
 
 * 现在，当可见标签被截断时，工作区切换器标签会在悬停时显示完整的工作区名称。这使得类似前缀的工作区名称更容易区分。
-* 一些新用户可能会陷入最后一个入职步骤，加载旋转器永远无法完成。现在这个问题已经解决了。
+* 一些新用户可能会陷入最后一个入职步骤，加载旋转器永远不会完成。现在这个问题已经解决了。
 * 组织管理员现在可以直接从设置中的组织切换器重命名其组织。
 * 组织管理员现在可以直接从“设置”>“访问和安全”生成、查看和删除 SCIM 不记名令牌，而不是使用 API，通过其身份提供商设置 SCIM 配置。 [Learn more](/langsmith/user-management#set-up-scim-for-your-organization)。
 
@@ -2190,7 +2190,7 @@ LangSmith 云每周更新
 * 跟踪视图中的所有时间过滤器现在查询完整的保留窗口，而不是回退到较短的后端默认值。这可以在扩展时间范围时保持跟踪、线程和运行结果的一致性。
 * 来自 VS Code Copilot Chat 的 OpenTelemetry 跟踪现在在每个用户回合中呈现为一个干净的嵌套跟踪。辅助标题/摘要调用和孤立的工具跨度被抑制，消息角色被更正，令牌计数被重复删除，并且标准化元数据（集成、代理运行时、线程 ID、repo/git 详细信息）被自动附加。
 * Insights 集群运行统计信息（运行计数、延迟、令牌和反馈）现在仅反映每个集群中的运行，而不是显示每个集群的相同项目范围总计。
-* LangSmith Chat 现在在搜索文档时使用访客令牌对 Chat LangChain 进行身份验证，因此文档答案可以在 Chat LangChain 加强身份验证时继续工作。* 跟踪消息查看器现在可以识别包括中间件护栏或子代理侧面对话的跟踪的“主要”对话，因此消息列表仅显示主要交互，而不是交错的中间件/子代理分区。正确性通过扩展的快照套件进行验证，该套件涵盖 LangChain、OpenAI Agents SDK、Vercel AI SDK、Claude Agent SDK、deepagents 和原始提供商包装器的 11 个集成。
+* LangSmith Chat 现在在搜索文档时使用访客令牌对 Chat LangChain 进行身份验证，因此当 Chat LangChain 加强身份验证时，文档答案将继续工作。* 跟踪消息查看器现在可以识别包括中间件护栏或子代理侧面对话的跟踪的“主要”对话，因此消息列表仅显示主要交互，而不是交错的中间件/子代理分区。正确性通过扩展的快照套件进行验证，该套件涵盖 LangChain、OpenAI Agents SDK、Vercel AI SDK、Claude Agent SDK、deepagents 和原始提供商包装器的 11 个集成。
 * 自定义仪表板图表现在可以查询 P50 和 P99 的输入和输出成本，而不会失败运行分析请求。
 * 线程统计 API 现在接受 `filter` 查询参数，让您可以将聚合统计信息范围限定为与 LangSmith 过滤器表达式匹配的跟踪（例如开始时间或跟踪 ID）。
 * LangSmith Chat 现在在搜索文档时从 Chat LangChain LangGraph 主机 (`POST /identity/guest`) 铸造托管深度代理访客令牌，而不是旧版 Chat LangChain 前端访客路由。
@@ -2206,7 +2206,7 @@ LangSmith 云每周更新
 
 * 自托管 Playground 和评估器出站模型调用现在支持代理环境变量，同时保留每个请求的 SSRF 验证。
 * 现在，在 Context Hub 搜索框中键入工作区成员的姓名或电子邮件也会返回他们创建的提示和资源。
-* 现在，使用 IAM 受信任实体对 Amazon Bedrock 的 Playground 和评估程序调用会解析正确的 LangSmith AWS 凭证，然后再在 AWS 托管的 LangSmith 中承担客户角色。这修复了在承担客户角色之前报告“无法承担角色”的故障。
+* Playground 和评估程序使用 IAM 受信任实体对 Amazon Bedrock 进行调用，现在可以在承担 AWS 托管的 LangSmith 中的客户角色之前解析正确的 LangSmith AWS 凭证。这修复了在承担客户角色之前报告“无法承担角色”的故障。
 * 通过转发代理路由的出站模型调用现在在代理 CONNECT 隧道中发送原始主机名，而不是已解析的 IP，因此按域将隧道目标列入白名单的代理不再拒绝它们。这修复了自托管 Playground 和评估器对只能通过此类代理访问的内部OpenAI兼容端点的调用。* 现在查看提示提交会显示模型上设置的每个额外参数（例如详细程度），而不仅仅是固定子集。
 
 ### 反馈
@@ -2229,7 +2229,7 @@ LangSmith 云每周更新
 * 当主机有闲置容量时，沙箱现在可以将 CPU 突发至其请求分配的 2 倍，并且您可以请求低至 0.05 的分数（子核）vCPU。
 * 自托管 LangSmith 安装现在显示沙箱导航项并使用实例级沙箱标志打开沙箱页面。
 * 沙箱内的 shell 和工具现在将沙箱的名称报告为主机名，而不是通用默认值，并且该名称从沙箱内解析。
-* 自托管 LangSmith 安装可以打开沙箱页面，而无需启用部署前端。
+* 自托管 LangSmith 安装可以打开沙盒页面，而无需启用部署前端。
 * 沙箱现在默认设置常见的 CA 捆绑包环境变量，因此 Python、Node、Deno、curl 和 git 工具会自动信任沙箱的出口代理证书，并且在代理其流量时不再因 TLS 证书验证错误而失败。
 
 ＃＃ 行政* 当角色数量超出屏幕显示范围时，组织角色设置页面上的角色表现在可以正确滚动。
@@ -2245,7 +2245,7 @@ LangSmith 云每周更新
 
 ### 法学硕士网关* LLM 网关现在支持`POST /openai/v1/responses/compact`（以及旧版`/responses/compact`），通过聊天形状响应处理程序路由它。
 * 当网关支出上限策略针对多个用户、工作区或 API 密钥时，创建/编辑策略表单现在会解释该限制适用于所选实体而不是每个实体的组合支出。
-* LLM 网关现在将其不直接处理的每个记录的 OpenAI API 路由（模型、文件、批次、图像等）转发给上游提供商，因此客户端可以通过网关到达完整的 OpenAI 表面。兼容 OpenAI 的自定义提供程序继承相同的直通路由。
+* LLM 网关现在将其不直接处理的每个已记录的 OpenAI API 路由（模型、文件、批次、图像等）转发给上游提供商，因此客户端可以通过网关到达完整的 OpenAI 表面。兼容 OpenAI 的自定义提供程序继承相同的直通路由。
 * LLM Gateway 策略页面现在允许您按支出限制或使用百分比对每个部分进行排序，并筛选到特定的工作区、用户或 API 密钥。
 * LLM 网关数据保护修订现在在修订的消息文本前面添加了简短的免责声明，以便模型知道 SAFE_TO_USE 占位符可以安全地逐字重用。
 * LLM 网关现在代理 Anthropic 的文件和托管代理端点，因此您可以将它们与网关管理的工作区密钥以及消息和模型一起使用。* 创建 LLM Gateway 支出或数据保护策略现在适用于您登录的组织，将组织下拉列表替换为当前组织的只读显示。
@@ -2288,7 +2288,7 @@ LangSmith 云每周更新
 ### 引擎
 
 * 当引擎项目达到每月支出限额时，下次运行状态芯片和项目支出卡现在会显示清晰的“已达到每月支出限额”状态，并带有一个按钮，可直接提高限额。
-* LangSmith 通过托管 [MCP tools](/langsmith/langsmith-mcp-server) 和生成的 SDK 方法公开引擎问题列表和检索。代理和API客户端可以直接通过`issue ID`获取问题详细信息，或按项目、状态、严重性、标签和更新时间过滤问题。
+* LangSmith 通过托管的 [MCP tools](/langsmith/langsmith-mcp-server) 和生成的 SDK 方法公开引擎问题列表和检索。代理和API客户端可以直接通过`issue ID`获取问题详细信息，或按项目、状态、严重性、标签和更新时间过滤问题。
 * 新的引擎板标注将您指向跟踪范围设置，您可以在其中将引擎的审查限制为与运行名称或元数据值匹配的运行。
 
 ### 提示和游乐场* 自托管 [Playground](/langsmith/playground-model-providers) 和评估器出站模型调用现在支持代理环境变量，同时保留每个请求的 SSRF 验证。
@@ -2312,7 +2312,7 @@ LangSmith 云每周更新
 * 现在，打开或关闭在线评估器或自动化可以保存任何可以编辑规则的角色，而不是为没有保留配置权限的成员默默地恢复。
 
 ## 部署* 自托管部署现在可以请求高于之前 8/16 核和 32/16 GB 云限制的 CPU 和内存，仅受集群容量限制。下限、128 的倍数粒度和 Redis 内存排序仍然强制执行。
-* 自定义 Slack 应用程序触发器现在可以选择让第三方机器人触发代理。在注册上启用允许机器人触发器切换以接受来自外部机器人的事件；来自您自己和其他 LangSmith 注册机器人的回声仍会被丢弃以防止循环。
+* 自定义 Slack 应用程序触发器现在可以选择让第三方机器人触发代理。在注册上启用允许机器人触发器切换以接受来自外部机器人的事件；来自您自己的和其他LangSmith注册的机器人的回声仍然会被丢弃以防止循环。
 * 代理现在会立即跳过无法访问或配置错误的非默认 MCP 服务器，而不是重试它们，从而消除了工具加载步骤中的缓慢往返并缩短了首次令牌的时间。
 * 当副本报告跨单独的使用情况报告运行的重叠间隔时，LangGraph 的待机（正常运行时间）分钟数可能会多次对平台部署进行计费。现在，报告会在运行过程中每分钟进行重复数据删除，因此最多计费一次。
 
@@ -2589,7 +2589,7 @@ LangSmith 云每周更新
 
 ## 部署
 
-* [Studio](/langsmith/studio) 现在包含跟踪模式，可直接在 Studio 中显示您的 LangSmith 跟踪，并支持注释运行并将其添加到数据集以进行评估。
+* [Studio](/langsmith/studio) 现在包含跟踪模式，可直接在 Studio 中显示您的 LangSmith 跟踪，并支持注释运行并将其添加到数据集进行评估。
 
 **2025 年 7 月 28 日至 8 月 1 日**
 

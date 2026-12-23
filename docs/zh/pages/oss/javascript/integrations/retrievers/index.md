@@ -14,7 +14,7 @@
 
 有关如何使用检索器的具体信息，请参阅[relevant how-to guides here](/oss/javascript/deepagents/retrieval)。
 
-请注意，所有 [vector stores](/oss/javascript/integrations/vectorstores) 都可以是 [cast to retrievers](/oss/javascript/deepagents/retrieval)。
+请注意，所有[vector stores](/oss/javascript/integrations/vectorstores)都可以是[cast to retrievers](/oss/javascript/deepagents/retrieval)。
 请参阅向量存储 [integration docs](/oss/javascript/integrations/vectorstores/) 了解可用的向量存储检索器。
 
 ## 所有猎犬
@@ -28,10 +28,10 @@
 | [⟦T9⟧](https://github.com/ClickHouse/loom/blob/v1.3.0-rc.1/docs/features/integrations/frameworks.md#langchain) | ✅ | | [⟦T10⟧](https://www.npmjs.com/package/@clickhouse/loom) | [  ⟦T36⟧](https://www.npmjs.com/package/@clickhouse/loom) |
 | [⟦T11⟧](https://github.com/ClickHouse/loom/blob/v1.3.0-rc.1/docs/features/integrations/frameworks.md#langchain) | ✅ | | [⟦T12⟧](https://www.npmjs.com/package/@clickhouse/loom) | [  ⟦T37⟧](https://www.npmjs.com/package/@clickhouse/loom) |
 | [⟦T13⟧](/oss/javascript/integrations/retrievers/perplexity_search) | | | [⟦T14⟧](https://www.npmjs.com/package/@langchain/perplexity) | [  ⟦T38⟧](https://www.npmjs.com/package/@langchain/perplexity) |
-| [⟦T15⟧](https://github.com/diffbot/langchain-diffbot-typescript) | | | [⟦T16⟧](https://www.npmjs.com/package/@diffbot/langchain) | [  ⟦T39⟧](https://www.npmjs.com/package/@diffbot/langchain) |
-| [⟦T17⟧](https://github.com/diffbot/langchain-diffbot-typescript) | | | [⟦T18⟧](https://www.npmjs.com/package/@diffbot/langchain) | [  ⟦T40⟧](https://www.npmjs.com/package/@diffbot/langchain) |
-| [⟦T19⟧](/oss/javascript/integrations/retrievers/sourcey) | | | [⟦T20⟧](https://www.npmjs.com/package/langchain-sourcey) | [  ⟦T41⟧](https://www.npmjs.com/package/langchain-sourcey) |
-| [⟦T21⟧](https://foxnose.net/docs/integrations/langchain-js) | ❌ | ✅ | [⟦T22⟧](https://www.npmjs.com/package/@foxnose/langchain) | [  ⟦T42⟧](https://www.npmjs.com/package/@foxnose/langchain) |
+| [⟦T15⟧](/oss/javascript/integrations/retrievers/sourcey) | | | [⟦T16⟧](https://www.npmjs.com/package/langchain-sourcey) | [  ⟦T39⟧](https://www.npmjs.com/package/langchain-sourcey) |
+| [⟦T17⟧](https://foxnose.net/docs/integrations/langchain-js) | ❌ | ✅ | [⟦T18⟧](https://www.npmjs.com/package/@foxnose/langchain) | [  ⟦T40⟧](https://www.npmjs.com/package/@foxnose/langchain) |
+| [⟦T19⟧](https://github.com/diffbot/langchain-diffbot-typescript) | | | [⟦T20⟧](https://www.npmjs.com/package/@diffbot/langchain) | [  ⟦T41⟧](https://www.npmjs.com/package/@diffbot/langchain) |
+| [⟦T21⟧](https://github.com/diffbot/langchain-diffbot-typescript) | | | [⟦T22⟧](https://www.npmjs.com/package/@diffbot/langchain) | [  ⟦T42⟧](https://www.npmjs.com/package/@diffbot/langchain) |
 | [⟦T23⟧](https://getalchemystai.com/docs) | | | [⟦T24⟧](https://www.npmjs.com/package/@alchemystai/langchain-js) | [  ⟦T43⟧](https://www.npmjs.com/package/@alchemystai/langchain-js) |
 | [⟦T25⟧](https://github.com/hackcat29/axonio-sdk/tree/main/adapters/langchain#readme) | | | [⟦T26⟧](https://www.npmjs.com/package/axonio-langchain) | [  ⟦T44⟧](https://www.npmjs.com/package/axonio-langchain) |
 | [⟦T27⟧](https://recallmem.dev/guides/langchain) | ✅ | ✅ | [⟦T28⟧](https://www.npmjs.com/package/@recall-memory/langchain) | [  ⟦T45⟧](https://www.npmjs.com/package/@recall-memory/langchain) |

@@ -46,7 +46,7 @@ LangSmith 可以在任何符合要求的 Kubernetes 集群上运行。它已经�
 
   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   openssl rand -base64 32
-  ```* **Insights 和 Engine 聊天加密密钥**：Insights 和 Engine 聊天（以前称为 LangSmith Chat 和 Polly）在 Helm 图表版本 0.15.1 或更高版本中默认启用。每个在安装时都需要 Fernet 加密密钥。 Fernet 密钥是采用 URL 安全的 base64 编码的 32 个随机字节。为每个功能生成单独的密钥：
+  ```* **洞察和引擎聊天加密密钥**：在 Helm 图表版本 0.15.1 或更高版本中默认启用洞察和引擎聊天（以前称为 LangSmith Chat 和 Polly）。每个在安装时都需要 Fernet 加密密钥。 Fernet 密钥是采用 URL 安全的 base64 编码的 32 个随机字节。为每个功能生成单独的密钥：
 
   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   openssl rand -base64 32 | tr '+/' '-_'
@@ -79,7 +79,7 @@ LangSmith 可以在任何符合要求的 Kubernetes 集群上运行。它已经�
    * 为了实现持久性，LangSmith 尝试为集群中运行的任何数据存储配置卷。
    * 如果您在集群中使用 PV，请在生产环境中设置备份。
    * **使用 SSD 支持的存储类别以获得更好的性能。 LangChain 建议 7000 IOPS 和 1000 MiB/s 吞吐量。**
-   * 在 EKS 上，您可能需要安装和配置 `ebs-csi-driver` 进行动态配置。更多信息请参阅[EBS CSI Driver documentation](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html)。
+   * 在 EKS 上，您可能需要安装和配置 `ebs-csi-driver` 进行动态配置。请参阅[EBS CSI Driver documentation](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html)了解更多信息。
 
    要验证，请运行：
 
@@ -136,7 +136,7 @@ LangSmith 可以在任何符合要求的 Kubernetes 集群上运行。它已经�
 
    > [!警告]
    >
-   > 设置`apiKeySalt`一次，请勿更改。该值用于对所有静态 API 密钥进行哈希处理。轮换它会使组织中的每个现有 API 密钥永久失效，从而要求所有用户重新生成其密钥。
+   > 设置`apiKeySalt`一次，请勿更改。 LangSmith 使用该值对所有 API 密钥进行哈希处理，并从中派生加密工作区机密的密钥。更改它会使每个现有的 API 密钥失效，因此所有用户都必须重新生成其密钥。它还使得存储的工作区机密不可读。欲了解更多信息，请参阅[Use an existing secret for your installation](/langsmith/self-host-using-an-existing-secret)。
 
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    config:
@@ -158,11 +158,15 @@ LangSmith 可以在任何符合要求的 Kubernetes 集群上运行。它已经�
      encryptionKey: "<polly-encryption-key>"
    ```
 
-   要将密钥存储在现有 Secret 中，或者禁用 Insights 或 Engine 聊天，请参阅 [Configure Insights and Engine chat](/langsmith/self-host-insights-chat)。
+   要将密钥存储在现有 Secret 中，或者禁用 Insights 或 Engine 聊天，请参阅 [Configure Insights and Engine chat](/langsmith/self-host-insights-chat)。> [!注意]
+   >
+   > 如果您稍后将 `config.langsmithLicenseKey` 替换为新的键值，请首先确认`config.apiKeySalt` 已设置。由自承载控制平面管理的现有代理服务器保留先前的密钥。升级后为每个现有代理服务器创建新版本。参见[Propagate a replaced license key](/langsmith/deploy-with-control-plane#propagate-a-replaced-license-key)。
 
 3. 如果您使用外部数据存储，请添加其连接详细信息。
 
-### 配置签名 JWKS自托管 LangSmith 使用 Ed25519 JSON Web 密钥集 (JWKS) 为其 OAuth 授权服务器和 LLM 身份验证代理签署令牌。配置此密钥可启用自托管 OAuth 登录，包括 `langsmith auth login` 和远程 MCP 身份验证，并允许 LangSmith 对通过 LLM 身份验证代理发送的请求进行签名。
+### 配置签名 JWKS
+
+自托管 LangSmith 使用 Ed25519 JSON Web 密钥集 (JWKS) 为其 OAuth 授权服务器和 LLM 身份验证代理签署令牌。配置此密钥可启用自托管 OAuth 登录，包括 `langsmith auth login` 和远程 MCP 身份验证，并允许 LangSmith 对通过 LLM 身份验证代理发送的请求进行签名。
 
 JWKS 包含私钥。将其存储在 Kubernetes Secret 中并在升级过程中保持稳定。 LangSmith 派生公钥并从 `/.well-known/jwks.json` 提供公钥，因此 LLM 身份验证代理等客户端可以在不接收私钥的情况下验证令牌。
 
@@ -177,19 +181,19 @@ TMPDIR_KEYS="$(mktemp -d)"
 step crypto jwk create "$TMPDIR_KEYS/pub.json" "$TMPDIR_KEYS/priv.json" \
   --kty OKP --crv Ed25519 --no-password --insecure
 SIGNING_JWKS=$(jq -c '{keys: [.]}' "$TMPDIR_KEYS/priv.json")
-```
-
-`step crypto jwk create` 将 `use` 设置为 `sig`，将 `alg` 设置为 `EdDSA`，并将 `kid` 设置为密钥的指纹。如果您以其他方式生成密钥，请将第一个密钥指定为非空 `kid`。 [Sandbox service URLs](/langsmith/enable-self-hosted-sandboxes#optional-enable-service-urls)需要它。
+````step crypto jwk create` 将 `use` 设置为 `sig`，将 `alg` 设置为 `EdDSA`，并将 `kid` 设置为密钥的指纹。如果您以其他方式生成密钥，请将第一个密钥指定为非空 `kid`。 [Sandbox service URLs](/langsmith/enable-self-hosted-sandboxes#optional-enable-service-urls) 需要它。
 
 选择以下存储选项之一：
 
-* **图表管理的秘密**：在您的 LangSmith `langsmith_config.yaml` 中设置 `config.signingJwks`。该图表将值存储在其托管的 Kubernetes Secret 中。
+* **图表管理的秘密**：在您的 LangSmith `langsmith_config.yaml` 中设置 `config.signingJwks`。 The chart stores the value in its managed Kubernetes Secret.
 
   ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   config:
     signingJwks: |
       {"keys":[...]}
-  ```* **现有 Secret**：如果您的安装已使用 `config.existingSecretName`，请将生成的 JWKS 添加到该 Secret 的确切密钥 `langsmith_signing_jwks` 下：
+  ```
+
+* **现有 Secret**：如果您的安装已使用 `config.existingSecretName`，请将生成的 JWKS 添加到该 Secret 的确切密钥 `langsmith_signing_jwks` 下：
 
   ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
   # Add this key to the existing chart-wide Kubernetes Secret.
@@ -207,15 +211,15 @@ SIGNING_JWKS=$(jq -c '{keys: [.]}' "$TMPDIR_KEYS/priv.json")
 
 > [!警告]
 >
-> 从图表版本 0.16.0 开始，图表拥有 `LANGSMITH_SIGNING_JWKS`。从早期图表版本升级时，请从 `commonEnv` 和 `platformBackend.deployment.extraEnv` 中删除此环境变量。将其设置在那里会导致重复的环境变量错误。如果您之前从单独的 Secret（例如 `langsmith-signing-jwks`）加载它，请将值移动到图表配置中并删除该引用。通过`config.signingJwks`或`config.existingSecretName`中的`langsmith_signing_jwks`键进行配置。
-
-配置 JWKS 后应用 Helm 版本。如果您更新外部管理的 Secret 而不更改 Helm 值，请重新启动平台后端 pod，以便它们加载新的环境变量。
+> 从图表版本 0.16.0 开始，图表拥有 `LANGSMITH_SIGNING_JWKS`。从早期图表版本升级时，请从 `commonEnv` 和 `platformBackend.deployment.extraEnv` 中删除此环境变量。将其设置在那里会导致重复的环境变量错误。如果您之前从单独的 Secret（例如 `langsmith-signing-jwks`）加载它，请将值移动到图表配置中并删除该引用。通过`config.signingJwks`或`config.existingSecretName`中的`langsmith_signing_jwks`键进行配置。配置 JWKS 后应用 Helm 版本。如果您更新外部管理的 Secret 而不更改 Helm 值，请重新启动平台后端 pod，以便它们加载新的环境变量。
 
 从您的 LangSmith 安装请求公共 JWKS 以验证配置：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl https://<your-langsmith-host>/.well-known/jwks.json
-```响应包含公共验证密钥，不包含私有 `d` 字段。
+```
+
+响应包含公共验证密钥，不包含私有 `d` 字段。
 
 ## 部署到 Kubernetes
 
@@ -242,7 +246,7 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
 3. 找到最新版本的图表。您可以在[Helm Chart repository](https://github.com/langchain-ai/helm/releases)中找到可用的版本。
 
    * LangChain建议使用最新版本。
-   * 您还可以运行`helm search repo langchain/langsmith --versions`来查看可用的版本。输出看起来像这样：
+   * 您还可以运行`helm search repo langchain/langsmith --versions`查看可用版本。输出看起来像这样：
 
    ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
     langchain/langsmith              	0.13.0      	0.13.1    	Helm chart to deploy the langsmith application ...
@@ -252,10 +256,10 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
     langchain/langsmith              	0.12.31      	0.12.69    	Helm chart to deploy the langsmith application ...
    ```
 
-4.运行`helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --version <version> -n <namespace> --wait --debug`
+4.运行`helm upgrade -i langsmith langchain/langsmith --values langsmith_config.yaml --version <version> -n <namespace> --wait --debug`* 将 `<namespace>` 替换为您想要部署 LangSmith 的命名空间。
+   * 将 `<version>` 替换为上一步中您要安装的 LangSmith 版本。大多数用户应该安装可用的最新版本。
 
-   * 将 `<namespace>` 替换为您想要部署 LangSmith 的命名空间。
-   * 将 `<version>` 替换为上一步中您要安装的 LangSmith 版本。大多数用户应该安装可用的最新版本。> [!注意]
+   > [!注意]
    >
    > 最新稳定图表在v17线上（`0.17.x`）。为 v16 行写入的值可能无法在 v17 上呈现。如果您要升级现有的 v16 安装而不是安装新安装，请先按照 [Upgrade from v16 to v17](/langsmith/self-host-upgrades#upgrade-from-v16-to-v17) 操作。
 
@@ -276,7 +280,7 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
 
    这可能需要几分钟才能完成，因为它会创建多个 Kubernetes 资源并运行多个作业来初始化数据库和其他服务。
 
-5. 运行`kubectl get pods`。输出现在应如下所示（确切的 Pod 名称可能会根据您使用的版本和配置而有所不同）：
+5. Run `kubectl get pods`.输出现在应如下所示（确切的 Pod 名称可能会根据您使用的版本和配置而有所不同）：
 
    ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
     langsmith-ace-backend-98fbd468c-x9gjl         1/1     Running   0
@@ -293,7 +297,7 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
 
 ## 验证您的部署
 
-1.运行`kubectl get services`
+1. Run `kubectl get services`
 
    输出应该类似于：
 
@@ -307,9 +311,7 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
     langsmith-playground         ClusterIP      172.20.142.121   <none>                                                                        1988/TCP                     1m
     langsmith-postgres           ClusterIP      172.20.226.128   <none>                                                                        5432/TCP                     1m
     langsmith-redis              ClusterIP      172.20.57.248    <none>                                                                        6379/TCP                     1m
-   ```
-
-2、curl`langsmith-frontend`服务的外部IP：
+   ```2、curl`langsmith-frontend`服务的外部IP：
 
    ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    curl <external ip>/api/tenants
@@ -327,7 +329,9 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
 
    ![Langsmith ui](https://mintcdn.com/langchain-5e9cc07a/4kN8yiLrZX_amfFn/langsmith/images/langsmith-ui.png?fit=max\&auto=format\&n=4kN8yiLrZX_amfFn\&q=85\&s=5310f686e7b9eebaaee4fe2a152a8675)
 
-## 后续步骤完成本指南后，您的 LangSmith 实例应该正在运行，但可能尚未完全配置。
+## 后续步骤
+
+完成本指南后，您的 LangSmith 实例应该正在运行，但可能尚未完全配置。
 
 1. 使用您在`langsmith_config.yaml`中设置的管理员电子邮件地址和密码登录。
 
@@ -342,9 +346,7 @@ curl https://<your-langsmith-host>/.well-known/jwks.json
    * 使用 [Single Sign-On](/langsmith/self-host-sso) 配置 LangSmith 以保护您的 LangSmith 实例。
    * 设置[blob storage](/langsmith/self-host-blob-storage)来存储大文件。
 
-5. 可选：添加沙箱、引擎、队列或代理服务器托管。仅遵循 [Configure additional self-hosted features](/langsmith/self-host-additional-features) 中您的用例所需的设置指南。
-
-6. 可选：使用集群内控制台[Mission Control](/langsmith/self-hosted-mission-control)监控实例，以进行运行状况、诊断、预检和警报。要还升级此实例并从控制台更改其许可证密钥，请将其安装在 [manage mode](/langsmith/self-hosted-mission-control#manage-existing-langsmith) 和 [turn on its deploy permissions](/langsmith/self-hosted-mission-control#turn-on-deploy-permissions) 中。要监视实例而不授予 Mission Control 对集群的写访问权限，请使用 [observability mode](/langsmith/self-hosted-mission-control#watch-langsmith-in-observability-mode)。
+5. 可选：添加沙箱、引擎、队列或代理服务器托管。仅遵循 [Configure additional self-hosted features](/langsmith/self-host-additional-features) 中您的用例所需的设置指南。6. 可选：使用集群内控制台[Mission Control](/langsmith/self-hosted-mission-control)监控实例，以进行运行状况、诊断、预检和警报。要还升级此实例并从控制台更改其许可证密钥，请将其安装在 [manage mode](/langsmith/self-hosted-mission-control#manage-existing-langsmith) 和 [turn on its deploy permissions](/langsmith/self-hosted-mission-control#turn-on-deploy-permissions) 中。要监视实例而不授予 Mission Control 对集群的写访问权限，请使用 [observability mode](/langsmith/self-hosted-mission-control#watch-langsmith-in-observability-mode)。
 
 ***
 

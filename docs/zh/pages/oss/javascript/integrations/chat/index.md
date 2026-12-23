@@ -195,7 +195,7 @@
 
 > [!注意]
 >
-> **虽然这些 LangChain 类支持指定的高级功能**，但您可能需要参考特定于提供商的文档来了解哪些托管模型或后端支持该功能。
+> **虽然这些 LangChain 类支持指定的高级功能**，但您可能需要参考特定于提供商的文档以了解哪些托管模型或后端支持该功能。
 
 |型号|流 | [Tool Calling](/oss/javascript/langchain/tools/) | [⟦T30⟧](/oss/javascript/langchain/models#structured-output) | [⟦T31⟧](/oss/javascript/langchain/messages#multimodal) |下载 |
 | :- | :- | :- | :- | :- | :- |
@@ -249,18 +249,18 @@
 | [⟦T70⟧](/oss/javascript/integrations/chat/togetherai) | ✅ | ✅ | ✅ | ✅ | [  ⟦T120⟧](https://www.npmjs.com/package/@langchain/together-ai) |
 | [⟦T71⟧](/oss/javascript/integrations/chat/ibm) | ✅ | ✅ | ✅ | ✅ | [  ⟦T121⟧](https://www.npmjs.com/package/@langchain/ibm) |
 | [⟦T72⟧](/oss/javascript/integrations/chat/perplexity) | ✅ | ❌ | ✅ | ❌ | [  ⟦T122⟧](https://www.npmjs.com/package/@langchain/perplexity) |
-| [⟦T73⟧](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-ts) | ✅ | ✅ | ✅ | ❌ | [  ⟦T123⟧](https://www.npmjs.com/package/langchain-exaone) |
-| [⟦T74⟧](/oss/javascript/integrations/chat/yandex) | | | | | [  ⟦T124⟧](https://www.npmjs.com/package/@langchain/yandex) |
+| [⟦T73⟧](/oss/javascript/integrations/chat/yandex) | | | | | [  ⟦T123⟧](https://www.npmjs.com/package/@langchain/yandex) |
+| [⟦T74⟧](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-ts) | ✅ | ✅ | ✅ | ❌ | [  ⟦T124⟧](https://www.npmjs.com/package/langchain-exaone) |
 | [⟦T75⟧](https://github.com/profullstack/langchain-c0mpute#readme) | ✅ | ✅ | ❌ | ❌ | [  ⟦T125⟧](https://www.npmjs.com/package/@profullstack/langchain-c0mpute) |
-| [⟦T76⟧](https://github.com/ykoh42/web-llm-adapters/blob/main/packages/langchain-web-llm/README.md) | ✅ | ✅ | ✅ | | [  ⟦T126⟧](https://www.npmjs.com/package/langchain-web-llm) |
-| [⟦T77⟧](https://github.com/terracore-kr/belcore-integrations#langchainjs) | | ❌ | ❌ | | [  ⟦T127⟧](https://www.npmjs.com/package/@belcore/langchain) |
-| [⟦T78⟧](https://interfaze.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T128⟧](https://www.npmjs.com/package/@interfaze-ai/langchain) |
-| [⟦T79⟧](https://github.com/diffbot/langchain-diffbot-typescript) | ✅ | ❌ | | | [  ⟦T129⟧](https://www.npmjs.com/package/@diffbot/langchain) |
-| [⟦T80⟧](https://leanroute.dev/docs/integrations/langchain) | ✅ | ✅ | ✅ | | [  ⟦T130⟧](https://www.npmjs.com/package/@leanroute/langchain) |
+| [⟦T76⟧](https://interfaze.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ⟦T126⟧](https://www.npmjs.com/package/@interfaze-ai/langchain) |
+| [⟦T77⟧](https://github.com/ykoh42/web-llm-adapters/blob/main/packages/langchain-web-llm/README.md) | ✅ | ✅ | ✅ | | [  ⟦T127⟧](https://www.npmjs.com/package/langchain-web-llm) |
+| [⟦T78⟧](https://github.com/terracore-kr/belcore-integrations#langchainjs) | | ❌ | ❌ | | [  ⟦T128⟧](https://www.npmjs.com/package/@belcore/langchain) |
+| [⟦T79⟧](https://leanroute.dev/docs/integrations/langchain) | ✅ | ✅ | ✅ | | [  ⟦T129⟧](https://www.npmjs.com/package/@leanroute/langchain) |
+| [⟦T80⟧](https://github.com/diffbot/langchain-diffbot-typescript) | ✅ | ❌ | | | [  ⟦T130⟧](https://www.npmjs.com/package/@diffbot/langchain) |
 | [⟦T81⟧](https://github.com/Obscurify-ai/langchain-obscurify) | ✅ | ✅ | ✅ | | [  ⟦T131⟧](https://www.npmjs.com/package/@obscurify/langchain) |
 | [⟦T82⟧](https://docs.empiriolabs.ai/integrations#langchain) | ✅ | ✅ | ✅ | ✅ | [  ⟦T132⟧](https://www.npmjs.com/package/@empiriolabs/langchain) || [⟦T83⟧](https://gitlab.com/bitkaio/langchain/kserve-provider) | ✅ | ✅ | ✅ | ✅ | [  ⟦T133⟧](https://www.npmjs.com/package/@bitkaio/langchain-kserve) |
-| [⟦T84⟧](https://scx.ai/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T134⟧](https://www.npmjs.com/package/@scx-ai/langchain) |
-| [⟦T85⟧](https://recallmem.dev/guides/langchain) | | | | | [  ⟦T135⟧](https://www.npmjs.com/package/@recall-memory/langchain) |
+| [⟦T84⟧](https://recallmem.dev/guides/langchain) | | | | | [  ⟦T134⟧](https://www.npmjs.com/package/@recall-memory/langchain) |
+| [⟦T85⟧](https://scx.ai/) | ✅ | ✅ | ✅ | ✅ | [  ⟦T135⟧](https://www.npmjs.com/package/@scx-ai/langchain) |
 | [⟦T86⟧](https://auxen.ai) | ✅ | ✅ | ✅ | ❌ |不适用 |
 | [⟦T87⟧](/oss/javascript/integrations/chat/fake) | | | | |不适用 |
 | [⟦T88⟧](https://www.tuningengines.com/) | ✅ | ✅ | ✅ | ❌ |不适用 |

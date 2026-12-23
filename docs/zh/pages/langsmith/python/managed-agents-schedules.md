@@ -6,7 +6,7 @@
 
 按计划运行 LangSmith 托管代理，以便代理在没有用户消息的情况下使用静态声明或运行时工具进行操作。
 
-时间表使托管代理具有主动性：它可以在没有用户消息的情况下运行。在 `schedules/` 中声明固定计划，或者让代理通过您公开的工具在运行时创建重复性和一次性计划。
+计划允许托管代理在没有新用户消息的情况下运行。在`schedules/`中声明固定时间表，或添加[built-in schedule tools](#add-built-in-schedule-tools)，以便代理可以在用户要求时安排工作。
 
 当您部署项目时，`mda deploy` 在部署上线后将 `schedules/` 中的每个声明设置为 LangSmith cron。
 
@@ -67,7 +67,7 @@ schedule = define_schedule(
 )
 ```
 
-`cron` 必须是标准的五字段 cron 表达式：分钟、小时、月份中的某一天、月份和星期几。如果省略 `timezone`，则LangSmith crons 使用 UTC。
+`cron` 必须是标准的五字段 cron 表达式：分钟、小时、月份中的某一天、月份和星期几。如果省略 `timezone`，则 LangSmith crons 使用 UTC。
 
 ## 选择线程行为
 
@@ -95,7 +95,7 @@ schedule = define_schedule(
 
 ## 将结果发送到 Slack
 
-设置 `deliver_to` 通过配置的 [Slack channel](/langsmith/python/managed-agents-channels-slack) 发布最终响应。
+设置 `deliver_to` 以通过配置的 [Slack channel](/langsmith/python/managed-agents-channels-slack) 发布最终响应。
 
 使用 Slack 通道 ID，因为计划运行没有原始线程。
 
@@ -139,7 +139,7 @@ Slack 机器人必须有权访问目的地。
 
 ## 部署计划
 
-使用[⟦T32⟧](/langsmith/python/managed-agents-cli#develop-locally)在本地测试项目，然后使用[⟦T33⟧](/langsmith/python/managed-agents-deploy)进行部署。在LangSmith中打开部署跟踪以检查模型调用、工具调用、错误和延迟。
+使用[⟦T33⟧](/langsmith/python/managed-agents-cli#develop-locally)在本地测试项目，然后使用[⟦T34⟧](/langsmith/python/managed-agents-deploy)进行部署。在LangSmith中打开部署跟踪以检查模型调用、工具调用、错误和延迟。
 
 当部署达到 `DEPLOYED` 时，`mda deploy` 会删除早期 `schedules/` 声明创建的 cron 作业，并为当前声明创建 cron 作业。删除本地计划文件并重新部署会删除相应的托管 cron。在运行时创建的计划不受影响。
 
@@ -153,13 +153,42 @@ Slack 机器人必须有权访问目的地。
 
 `schedules/` 中的声明在部署时已修复。 `runtime.schedules` 在代理运行时创建计划，因此代理可以设置重复性或一次性工作来响应对话。它在工具和[middleware](/langsmith/python/managed-agents-middleware)接收的运行时上可用，并且它充当当前运行的调用者。每个计划都属于当前用户或代理。
 
-代理只能通过您编写的工具来访问此 API。公开代理需要的呼叫，并忽略不应该接通的呼叫。
+使用内置工具进行个人提醒和重复任务。当您需要代理拥有的计划或内置工具未公开的选项时，编写一个调用`runtime.schedules`的自定义工具。
 
-当工具在 [channel](/langsmith/python/managed-agents-channels) 运行期间创建计划（例如 Slack 对话）时，计划将继承该通道。每次运行都会将其最终答案发回给它。新线程发布新的 Slack 消息，当前线程在现有 Slack 线程中回复。
+当工具在 [channel](/langsmith/python/managed-agents-channels) 运行期间创建计划（例如 Slack 对话）时，该计划将继承该通道。每次运行都会将其最终答案发回给它。新线程发布新的 Slack 消息，当前线程在现有 Slack 线程中回复。
 
 `new_thread` 决定时间表使用两者中的哪一个。
 
-### 创建定期计划`remind_me` 为代理提供了一种为其正在交谈的人设置重复提醒的方法。代理调用它时会提示运行提示以及运行频率的 cron 表达式。每次 cron 触发时，都会开始新的运行，并以该提示作为其用户消息。代理决定每个计划的运行被要求做什么。
+### 添加内置日程工具
+
+内置的计划工具让客服人员可以创建和管理个人提醒和重复任务，而无需自定义代码。
+
+> [!注意]
+>
+> 内置日程工具需要`managed-deepagents` 0.11.6 或更高版本。这些工具仅对当前运行中[verified person](/langsmith/python/managed-agents-identity) 拥有的计划起作用。他们无法管理代理拥有的时间表。在没有经过验证的人员的情况下运行，例如从未链接的帐户运行 Slack，无法使用这些工具。
+
+将工具添加到代理定义中的 `tools` 列表中：
+
+```python agent.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from managed_deepagents import define_deep_agent, schedule_tools
+
+agent = define_deep_agent(name="assistant", tools=[*schedule_tools()])
+```
+
+要仅公开子集，请单独导入工具：`create_schedule`、`list_schedules`、`update_schedule` 或 `delete_schedule`。
+
+该模型在两种语言中看到相同的工具名称：
+
+|工具|行为 |
+| - | - |
+| `create_schedule` |采用 `task` 以及 `in_minutes`、`at` 或 `cron` 之一。一次性运行会继续当前线程。每次重复运行都会启动一个新线程，并在 Slack 中在原始对话中发布一条新消息。 |
+| `list_schedules` |不接受任何争论。在通道运行中，仅列出传递到当前线程或其匹配通道目标的调用者的调度。 |
+| `update_schedule` |获取`schedule_id`并更改任务或计时，或将`paused`设置为`true`以暂停或设置`false`以恢复。更新不会更改交付目的地。 |
+| `delete_schedule` |删除具有给定 `schedule_id` 的计划。 |使用正整数表示 `in_minutes` 或带有 UTC 偏移量的 ISO 8601 时间戳，或使用 `Z` 表示 `at`。对于 `cron`，使用五字段表达式并可选择将 `timezone` 设置为 IANA 时区。省略时，时区默认为 UTC。
+
+### 创建定期计划
+
+`remind_me` 为代理提供了一种为其正在交谈的人设置重复提醒的方法。代理调用它时会提示运行提示以及运行频率的 cron 表达式。每次 cron 触发时，都会开始新的运行，并以该提示作为其用户消息。代理决定每个计划的运行被要求做什么。
 
 ```python tools/schedules.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import tool
@@ -180,11 +209,11 @@ async def remind_me(
     return f"Created schedule {item['id']}."
 ```
 
-当要求在 Slack 中每个工作日发送站立提醒时，客服人员会致电 `remind_me`。它传递了自己的措辞和 cron `0 9 * * 1-5` 的提示。每个工作日运行都会将其对 Slack 对话的答案作为新消息发布，因为 `cron` 会默认安排到新线程。
+当要求 Slack 每个工作日发送站立提醒时，客服人员会致电 `remind_me`。它传递了自己的措辞和 cron `0 9 * * 1-5` 的提示。每个工作日运行都会将其对 Slack 对话的答案作为新消息发布，因为 `cron` 会默认安排到新线程。
 
 ### 创建一次性计划
 
-对于运行一次的工作，通过 `at` 代替 `cron`。 `follow_up_later` 为代理提供了一种设置单个后续操作的方法，例如在部署完成后检查部署。
+对于运行一次的工作，传递 `at` 代替 `cron`。 `follow_up_later` 为代理提供了一种设置单个后续操作的方法，例如在部署完成后检查部署。
 
 ```python tools/follow_up.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from datetime import datetime, timedelta, timezone
@@ -204,29 +233,29 @@ async def follow_up_later(prompt: str, hours: int, runtime: ManagedDeepAgentRunt
     return f"Scheduled a one-time follow-up: {item['id']}."
 ```
 
-一次性计划默认为当前线程，因此它的运行将继续创建它的对话并在同一 Slack 线程中进行回复。
+一次性计划默认为当前线程，因此它的运行会继续创建它的对话并在同一个 Slack 线程中进行回复。### 创建选项
 
-### 创建选项
+**所有者** `object` *必填*
 
-**所有者** `object` *必填*`{ type: "user" }` 选择当前运行的经过身份验证的人员，并且计划以该人员身份运行。可选的 `id` 必须与该人匹配。 `{ type: "agent" }` 选择代理拥有的计划，这些计划作为代理的服务身份运行。
+`{ type: "user" }` 选择当前运行的经过身份验证的人员，并且计划以该人员身份运行。可选的 `id` 必须与该人匹配。 `{ type: "agent" }` 选择代理拥有的计划，这些计划作为代理的服务身份运行。
 
 **计划** `string`
 
 用于循环计划的五字段 cron 表达式。请准确给出 `cron` 和 `at` 之一。
 
-**在** `datetime | str`
+**at** `datetime | str`
 
-带有时区的 `datetime`，或以 `Z` 或 UTC 偏移量结尾的 ISO 8601 时间戳。该计划运行一次。运行时将其四舍五入到下一整分钟。必须是至少一分钟、最多 365 天的未来。
+带有时区的 `datetime`，或以 `Z` 或 UTC 偏移量结尾的 ISO 8601 时间戳。该计划运行一次。运行时将其四舍五入到下一整分钟。它必须是至少一分钟、最多 365 天的未来。
 
 **时区** `string`（默认：UTC）
 
 `cron` 的 IANA 时区，例如 `America/Los_Angeles`。不要用`at`通过。
 
-**提示** `string`
+**prompt** `string`
 
 每次运行都会收到作为用户消息的提示。请准确给出 `prompt` 和 `input` 之一。
 
-**输入** `object | object[]`
+**input** `object | object[]`
 
 每次运行的结构化LangGraph输入。
 
@@ -238,11 +267,11 @@ async def follow_up_later(prompt: str, hours: int, runtime: ManagedDeepAgentRunt
 
 创建计划而不运行它。
 
-**元数据** `object`
+**元数据** `object`JSON 元数据供您自己使用。以`mda_`开头的键被保留。
 
-JSON 元数据供您自己使用。以 `mda_` 开头的键被保留。
+**钥匙** `string`
 
-**钥匙** `string`可选的稳定密钥，用于跨线程识别每个代理和所有者一次的调度。使用相同的键重复创建会引发`ScheduleExistsError`，除非`if_exists`是`"do_nothing"`。需要 `managed-deepagents` 版本 0.11 或更高版本。
+可选的稳定密钥，用于跨线程识别每个代理和所有者一次的调度。使用相同的键重复创建会引发`ScheduleExistsError`，除非`if_exists`是`"do_nothing"`。需要 `managed-deepagents` 版本 0.11 或更高版本。
 
 **if_exists** `"raise" | "do_nothing"`（默认值：“raise”）
 

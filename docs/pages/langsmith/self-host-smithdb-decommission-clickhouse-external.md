@@ -2,9 +2,9 @@
 
 # Decommission self-managed external ClickHouse
 
-Disconnect self-hosted LangSmith from a ClickHouse deployment you run, then back up and remove that deployment.
+Disconnect self-hosted LangSmith from a ClickHouse deployment you run, then remove that deployment.
 
-This guide disconnects LangSmith from an external ClickHouse deployment that you run, such as one managed by a Kubernetes operator or your own ClickHouse Cloud service, then removes it. You run the backup and removal with your own tooling. For in-cluster or LangSmith-managed ClickHouse, see [Identify your ClickHouse deployment](/langsmith/self-host-smithdb-decommission-clickhouse#identify-your-clickhouse-deployment).
+This guide disconnects LangSmith from an external ClickHouse deployment that you run, such as one managed by a Kubernetes operator or your own ClickHouse Cloud service, then removes it. You run the removal with your own tooling. For in-cluster or LangSmith-managed ClickHouse, see [Identify your ClickHouse deployment](/langsmith/self-host-smithdb-decommission-clickhouse#identify-your-clickhouse-deployment).
 
 Before you start [Step 4](#step-4-move-the-credentials-into-your-own-secret), complete [Steps 1 to 3](/langsmith/self-host-smithdb-decommission-clickhouse#prepare-every-deployment) in Decommission ClickHouse. The **ClickHouse** section of **Settings** > **Infrastructure** > **Instance** must show **Safe to turn off**. Apply each change to a staging installation before production.
 
@@ -104,22 +104,21 @@ Change your LangSmith Helm values as follows:
 
 > [!WARNING]
 >
-> This step **permanently** deletes the ClickHouse data. After it, a rollback requires restoring every volume from backup.
+> This step **permanently** deletes the ClickHouse data. You cannot roll back afterward.
 
-After the [rollback window](/langsmith/self-host-smithdb-decommission-clickhouse#before-you-begin) ends, remove the ClickHouse deployment:
+If [several installations share the ClickHouse deployment](/langsmith/self-host-smithdb-decommission-clickhouse#prepare-every-deployment), disconnect all of them first. Until then, the deployment keeps running, and you can roll back each installation on its own. Removing the deployment deletes the data of every installation that uses it.
 
-1. Take a final backup. LangSmith no longer writes to ClickHouse, so the data does not change. Snapshot every ClickHouse and ClickHouse Keeper volume, or use your ClickHouse service's backup feature. Keep a copy of the ClickHouse credentials for as long as you keep the backups.
-2. Wait until the backup completes, and confirm it is usable.
-3. Remove the ClickHouse cluster resources and wait until their pods are gone.
-4. If a Kubernetes operator manages ClickHouse, remove the operator last. If you remove the operator first, the cluster resources can get stuck on their finalizers.
-5. If your StorageClass uses `reclaimPolicy: Retain`, the disks remain after the PVCs are deleted. Delete the disks, backups, and credentials Secret when you no longer need a way back.
-6. If your top-level `commonEnv` list has a `CLICKHOUSE_QUERY_ENABLED` entry, remove it, keep the other entries, and apply the release.
+After the rollback window of the last installation ends, remove the ClickHouse deployment:
+
+1. Remove the ClickHouse cluster resources and wait until their pods are gone.
+2. If a Kubernetes operator manages ClickHouse, remove the operator last. If you remove the operator first, the cluster resources can get stuck on their finalizers.
+3. If your StorageClass uses `reclaimPolicy: Retain`, the disks remain after the PVCs are deleted. Delete them.
+4. Delete the `CLICKHOUSE_SECRET_NAME` Secret.
+5. If your top-level `commonEnv` list has a `CLICKHOUSE_QUERY_ENABLED` entry, remove it, keep the other entries, and apply the release.
 
 ## Roll back
 
-A rollback re-enables ClickHouse but keeps queries on SmithDB. Traces ingested while ClickHouse was disabled exist only in SmithDB.
-
-If you already completed [Step 7](#step-7-delete-the-clickhouse-data), first restore the ClickHouse and ClickHouse Keeper volumes from your backups, then redeploy the operator and the ClickHouse cluster. Contact LangChain through the [Support Portal](https://support.langchain.com/) before you attempt this.
+You can roll back until you complete [Step 7](#step-7-delete-the-clickhouse-data). A rollback re-enables ClickHouse but keeps queries on SmithDB. Traces ingested while ClickHouse was disabled exist only in SmithDB.
 
 1. Confirm that the credentials Secret still exists.
 

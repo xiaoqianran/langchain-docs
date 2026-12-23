@@ -4,9 +4,9 @@
 
 # 将计划添加到托管代理
 
-按计划运行 LangSmith 托管代理，以便代理无需用户消息即可使用静态声明或运行时工具进行操作。
+按计划运行 LangSmith 托管代理，以便代理在没有用户消息的情况下使用静态声明或运行时工具进行操作。
 
-时间表使托管代理具有主动性：它可以在没有用户消息的情况下运行。在 `schedules/` 中声明固定计划，或者让代理通过您公开的工具在运行时创建重复性和一次性计划。
+计划允许托管代理在没有新用户消息的情况下运行。在`schedules/`中声明固定时间表，或添加[built-in schedule tools](#add-built-in-schedule-tools)，以便代理可以在用户要求时安排工作。
 
 当您部署项目时，`mda deploy` 在部署上线后将 `schedules/` 中的每个声明设置为 LangSmith cron。
 
@@ -18,7 +18,7 @@
 * **跟进和提醒**：运行时工具会在用户请求时创建一次性或重复的计划。参见[Create schedules at runtime](#create-schedules-at-runtime)。
 * **编排签入**：后台作业或子代理完成后，一次性计划会唤醒代理。参见[Create a one-time schedule](#create-a-one-time-schedule)。> [!注意]
 >
-> LangSmith 托管代理位于 [beta](/langsmith/release-stages)、[LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
+> LangSmith 托管代理位于 [beta](/langsmith/release-stages) 上的 [LangSmith Cloud](/langsmith/cloud)、[Bring Your Own Cloud (BYOC)](/langsmith/byoc) 和 [self-hosted LangSmith v0.18 or later](/langsmith/javascript/managed-agents-deploy#select-a-self-hosted-instance)。对于 BYOC，使用托管代理 CLI 和 SDK v0.10 或更高版本；对于自托管，使用 v0.11 或更高版本。
 
 ## 项目结构
 
@@ -35,7 +35,7 @@ my-agent/
 
 文件名成为托管计划名称。
 
-调度模块必须导出命名的`schedule`声明。
+调度模块必须导出一个命名的`schedule`声明。
 
 ```ts schedules/daily-digest.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { defineSchedule } from "managed-deepagents";
@@ -67,7 +67,7 @@ export const schedule = defineSchedule({
 });
 ```
 
-`cron` 必须是标准的五字段 cron 表达式：分钟、小时、月份中的某一天、月份和星期几。如果省略 `timezone`，LangSmith crons 使用 UTC。
+`cron` 必须是标准的五字段 cron 表达式：分钟、小时、月份中的某一天、月份和星期几。如果省略 `timezone`，则 LangSmith crons 使用 UTC。
 
 ## 选择线程行为
 
@@ -133,11 +133,11 @@ Slack 机器人必须有权访问目的地。
 
 TypeScript 开发服务器不运行 cron 作业。 `mda dev` 在启动时列出每个计划，并警告计划在本地未激活。
 
-要测试计划触发的代理行为，请将计划的 `prompt` 或 `input` 直接发送到本地 Studio 中的代理。要测试计划本身，请将项目部署到开发部署。
+要测试计划触发的代理行为，请将计划的 `prompt` 或 `input` 直接在本地 Studio 中发送到代理。要测试计划本身，请将项目部署到开发部署。
 
 ## 部署计划
 
-使用[⟦T28⟧](/langsmith/javascript/managed-agents-cli#develop-locally)在本地测试项目，然后使用[⟦T29⟧](/langsmith/javascript/managed-agents-deploy)进行部署。在LangSmith中打开部署跟踪以检查模型调用、工具调用、错误和延迟。
+使用[⟦T29⟧](/langsmith/javascript/managed-agents-cli#develop-locally)在本地测试项目，然后使用[⟦T30⟧](/langsmith/javascript/managed-agents-deploy)进行部署。在LangSmith中打开部署跟踪以检查模型调用、工具调用、错误和延迟。
 
 当部署达到 `DEPLOYED` 时，`mda deploy` 会删除早期 `schedules/` 声明创建的 cron 作业，并为当前声明创建 cron 作业。删除本地计划文件并重新部署会删除相应的托管 cron。在运行时创建的计划不受影响。> [!警告]
 >
@@ -151,15 +151,45 @@ TypeScript 开发服务器不运行 cron 作业。 `mda dev` 在启动时列出�
 
 `schedules/` 中的声明在部署时已修复。 `runtime.schedules` 在代理运行时创建计划，因此代理可以设置重复性或一次性工作来响应对话。它在工具和[middleware](/langsmith/javascript/managed-agents-middleware)接收的运行时上可用，并且它充当当前运行的调用者。每个计划都属于当前用户或代理。
 
-代理只能通过您编写的工具来访问此 API。公开代理需要的呼叫，并忽略不应该接通的呼叫。
+使用内置工具进行个人提醒和重复任务。当您需要代理拥有的计划或内置工具未公开的选项时，编写一个调用`runtime.schedules`的自定义工具。
 
-当工具在 [channel](/langsmith/javascript/managed-agents-channels) 运行期间创建计划（例如 Slack 对话）时，计划会继承该通道。每次运行都会将其最终答案发回给它。新线程发布新的 Slack 消息，当前线程在现有 Slack 线程中回复。
+当工具在 [channel](/langsmith/javascript/managed-agents-channels) 运行期间创建计划（例如 Slack 对话）时，计划将继承该通道。每次运行都会将其最终答案发回给它。新线程发布新的 Slack 消息，当前线程在现有 Slack 线程中回复。
 
 `newThread` 决定时间表使用两者中的哪一个。LangSmith 托管代理在每个工具和中间件运行时设置 `runtime.schedules`。它的 TypeScript 类型是可选的，只是因为带注释的工具仍然必须匹配 LangChain 的本机运行时类型，因此示例使用 `runtime.schedules!`。
 
-### 创建定期计划
+### 添加内置日程工具
 
-`remind_me` 为代理提供了一种为其正在交谈的人设置重复提醒的方法。代理调用它时会提示运行提示以及运行频率的 cron 表达式。每次 cron 触发时，都会开始新的运行，并以该提示作为其用户消息。代理决定每个计划的运行被要求做什么。
+内置的计划工具让客服人员可以创建和管理个人提醒和重复任务，而无需自定义代码。
+
+> [!注意]
+>
+> 内置日程工具需要 `managed-deepagents` 0.11.6 或更高版本。
+
+这些工具仅对当前运行中[verified person](/langsmith/javascript/managed-agents-identity) 拥有的计划起作用。他们无法管理代理拥有的时间表。在没有经过验证的人员的情况下运行，例如从未链接的帐户运行 Slack，无法使用这些工具。
+
+将工具添加到代理定义中的 `tools` 列表中：
+
+```ts agent.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+import { defineDeepAgent, scheduleTools } from "managed-deepagents";
+
+export const agent = defineDeepAgent({
+  name: "assistant",
+  tools: [...scheduleTools()],
+});
+```
+
+要仅公开子集，请单独导入工具：`createSchedule`、`listSchedules`、`updateSchedule` 或 `deleteSchedule`。
+
+该模型在两种语言中看到相同的工具名称：|工具|行为 |
+| - | - |
+| `create_schedule` |采用 `task` 以及 `in_minutes`、`at` 或 `cron` 之一。一次性运行会继续当前线程。每次重复运行都会启动一个新线程，并在 Slack 中在原始对话中发布一条新消息。 |
+| `list_schedules` |不接受任何争论。在通道运行中，仅列出传递到当前线程或其匹配通道目标的调用者的调度。 |
+| `update_schedule` |获取`schedule_id`并更改任务或时间，或将`paused`设置为`true`以暂停或设置`false`以恢复。更新不会更改交付目的地。 |
+| `delete_schedule` |删除具有给定 `schedule_id` 的计划。 |
+
+使用正整数表示 `in_minutes` 或带有 UTC 偏移量的 ISO 8601 时间戳，或使用 `Z` 表示 `at`。对于 `cron`，使用五字段表达式并可选择将 `timezone` 设置为 IANA 时区。省略时，时区默认为 UTC。
+
+### 创建定期计划`remind_me` 为代理提供了一种为其正在交谈的人设置重复提醒的方法。代理调用它时会提示运行提示以及运行频率的 cron 表达式。每次 cron 触发时，都会开始新的运行，并以该提示作为其用户消息。代理决定每个计划的运行被要求做什么。
 
 ```ts tools/schedules.ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool } from "langchain";
@@ -188,7 +218,7 @@ export const remindMe = tool(
 );
 ```
 
-当要求 Slack 每个工作日发送站立提醒时，客服人员会致电 `remind_me`。它传递了自己的措辞和 cron `0 9 * * 1-5` 的提示。每个工作日的运行都会将其对 Slack 对话的答案作为新消息发布，因为 `cron` 会默认安排到新线程。
+当要求 Slack 每个工作日发送站立提醒时，客服人员会致电 `remind_me`。它传递了自己的措辞和 cron `0 9 * * 1-5` 的提示。每个工作日运行都会将其对 Slack 对话的答案作为新消息发布，因为 `cron` 会默认安排到新线程。
 
 ### 创建一次性计划
 
@@ -219,11 +249,11 @@ export const followUpLater = tool(
 );
 ```
 
-一次性计划默认为当前线程，因此它的运行将继续创建它的对话并在同一 Slack 线程中进行回复。
+一次性计划默认为当前线程，因此它的运行会继续创建它的对话并在同一个 Slack 线程中进行回复。
 
-### 创建选项**所有者** `object` *必填*
+### 创建选项
 
-`{ type: "user" }` 选择当前运行的经过身份验证的人员，并且计划以该人员身份运行。可选的 `id` 必须与该人匹配。 `{ type: "agent" }` 选择代理拥有的计划，这些计划作为代理的服务身份运行。
+**所有者** `object` *必填*`{ type: "user" }` 选择当前运行的经过身份验证的人员，并且计划以该人员身份运行。可选的 `id` 必须与该人匹配。 `{ type: "agent" }` 选择代理拥有的计划，这些计划作为代理的服务身份运行。
 
 **计划** `string`
 
@@ -231,7 +261,7 @@ export const followUpLater = tool(
 
 **在** `Date | string`
 
-`Date`，或以 `Z` 或 UTC 偏移量结尾的 ISO 8601 时间戳。该计划运行一次。运行时将其四舍五入到下一整分钟。必须是至少一分钟、最多 365 天的未来。
+`Date`，或以 `Z` 或 UTC 偏移量结尾的 ISO 8601 时间戳。该计划运行一次。运行时将其四舍五入到下一整分钟。它必须是至少一分钟、最多 365 天的未来。
 
 **时区** `string`（默认：UTC）
 
@@ -255,7 +285,7 @@ export const followUpLater = tool(
 
 **元数据** `object`
 
-JSON 元数据供您自己使用。以 `mda_` 开头的键被保留。
+JSON 元数据供您自己使用。以`mda_`开头的键被保留。
 
 **钥匙** `string`可选的稳定密钥，用于跨线程识别每个代理和所有者一次的调度。使用相同的键重复创建会抛出`ScheduleExistsError`，除非`ifExists`是`"do_nothing"`。需要 `managed-deepagents` 版本 0.11 或更高版本。
 

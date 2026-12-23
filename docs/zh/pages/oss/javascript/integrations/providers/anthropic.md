@@ -41,7 +41,7 @@ const model = new ChatAnthropic({});
 下面是执行此操作的示例：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { ChatPromptTemplate } from "@langchain/classic/prompts";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
 
 const prompt = ChatPromptTemplate.fromMessages([
   ["system", "You are a helpful chatbot"],

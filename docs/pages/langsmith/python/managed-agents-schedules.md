@@ -4,7 +4,7 @@
 
 Run LangSmith Managed Agents on a schedule so agents act without a user message, with static declarations or runtime tools.
 
-Schedules make a managed agent proactive: it can run without a user message. Declare fixed schedules in `schedules/`, or let the agent create recurring and one-time schedules at runtime through tools you expose.
+Schedules let a managed agent run without a new user message. Declare fixed schedules in `schedules/`, or add [built-in schedule tools](#add-built-in-schedule-tools) so the agent can schedule work when a user asks.
 
 When you deploy the project, `mda deploy` provisions each declaration in `schedules/` as a LangSmith cron after the deployment is live.
 
@@ -159,11 +159,42 @@ When the deployment reaches `DEPLOYED`, `mda deploy` deletes the cron jobs that 
 
 Declarations in `schedules/` are fixed when you deploy. `runtime.schedules` creates schedules while the agent runs, so the agent can set up recurring or one-time work in response to a conversation. It is available on the runtime that tools and [middleware](/langsmith/python/managed-agents-middleware) receive, and it acts for the caller of the current run. Each schedule belongs to the current user or to the agent.
 
-The agent reaches this API only through tools that you write. Expose the calls the agent needs, and leave out the ones it should not reach.
+Use the built-in tools for personal reminders and recurring tasks. Write a custom tool that calls `runtime.schedules` when you need agent-owned schedules or options the built-in tools do not expose.
 
 When a tool creates a schedule during a [channel](/langsmith/python/managed-agents-channels) run, such as a Slack conversation, the schedule inherits that channel. Each run posts its final answer back to it. A new thread posts a new Slack message, and the current thread replies in the existing Slack thread.
 
 `new_thread` decides which of the two a schedule uses.
+
+### Add built-in schedule tools
+
+Built-in schedule tools let the agent create and manage personal reminders and recurring tasks without custom code.
+
+> [!NOTE]
+>
+> Built-in schedule tools require `managed-deepagents` version 0.11.6 or later.
+
+The tools act only on schedules owned by the [verified person](/langsmith/python/managed-agents-identity) in the current run. They cannot manage agent-owned schedules. Runs without a verified person, such as Slack runs from an unlinked account, cannot use these tools.
+
+Add the tools to the `tools` list in your agent definition:
+
+```python agent.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from managed_deepagents import define_deep_agent, schedule_tools
+
+agent = define_deep_agent(name="assistant", tools=[*schedule_tools()])
+```
+
+To expose only a subset, import the tools individually: `create_schedule`, `list_schedules`, `update_schedule`, or `delete_schedule`.
+
+The model sees the same tool names in both languages:
+
+| Tool | Behavior |
+| - | - |
+| `create_schedule` | Takes a `task` and exactly one of `in_minutes`, `at`, or `cron`. A one-time run continues the current thread. Each recurring run starts a new thread and, in Slack, posts a new message in the originating conversation. |
+| `list_schedules` | Takes no arguments. In a channel run, lists only the caller's schedules that deliver to the current thread or its matching channel destination. |
+| `update_schedule` | Takes a `schedule_id` and changes the task or timing, or sets `paused` to `true` to pause or `false` to resume. Updates do not change the delivery destination. |
+| `delete_schedule` | Deletes the schedule with the given `schedule_id`. |
+
+Use a positive integer for `in_minutes` or an ISO 8601 timestamp with a UTC offset or `Z` for `at`. For `cron`, use a five-field expression and optionally set `timezone` to an IANA time zone. When omitted, the time zone defaults to UTC.
 
 ### Create a recurring schedule
 

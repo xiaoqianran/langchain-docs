@@ -5,4 +5,4 @@
 # 撤销授权应用
 
 /langsmith/langsmith-platform-openapi.json 删除 /api/v1/platform/oauth/authorized-apps/{clientID}
-撤销经过身份验证的用户对应用程序的授权，并使该应用程序的用户活动令牌无效。
+撤销经过身份验证的用户对应用程序的授权，并使该应用程序的用户活动令牌无效。如果应用程序尚未获得授权，则成功。

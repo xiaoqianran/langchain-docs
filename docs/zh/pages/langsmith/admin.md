@@ -4,9 +4,9 @@
 
 # 账户
 
-设置您的 LangSmith 帐户，包括 API 密钥、配置文件配置、集成和定价等级。
+设置您的 LangSmith 帐户，创建 API 密钥并比较定价计划。
 
-设置您的 LangSmith 帐户：创建 API 密钥、配置您的个人资料、连接集成并选择正确的定价层。
+创建一个 LangSmith 帐户和 API 密钥，然后比较您团队的定价计划。
 
 ## 开始吧
 
@@ -21,14 +21,6 @@
 复制密钥并安全保存。
 
 ## 探索
-
-> [卡][Profile configuration](/langsmith/profile-configuration)
->
-> 配置您的个人帐户设置和首选项。
-
-> [卡][Integrations](/langsmith/get-started-integrations)
->
-> 将 LangSmith 连接到您现有的工具和服务。
 
 > [卡][Pricing plans](/langsmith/pricing-plans)
 >

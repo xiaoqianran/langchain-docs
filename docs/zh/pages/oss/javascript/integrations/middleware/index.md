@@ -21,16 +21,16 @@
 > 打开文档存储库的 PR，将您的中间件添加到下表中。
 
 ## 官方集成|供应商|可用的中间件 |来源 |下载 |
-| :- | :-| :-| :- |
+| :- | :- | :- | :- |
 | [⟦T0⟧](/oss/javascript/integrations/middleware/aws) |提示缓存 | [⟦T1⟧](https://github.com/langchain-ai/langchain-aws) | [  ⟦T29⟧](https://www.npmjs.com/package/@langchain/aws) |
 | [⟦T2⟧](https://github.com/newmean-ai/pii/blob/main/js/README.md#langchainjs) |代理消息的设备上 PII 屏蔽：WebAssembly 中的小型多语言模型（54 种语言）屏蔽每个模型调用接收的内容。 | [⟦T3⟧](https://github.com/newmean-ai/pii/tree/main/js) | [  ⟦T30⟧](https://www.npmjs.com/package/@newmean-ai/pii) |
 | [⟦T4⟧](https://github.com/canblmz1/prefix-safe-json#langchainjs--langgraphjs) |当流未确认完成时，在 ToolNode 运行它们之前拒绝LangGraph.js 代理中的流式 ChatOpenAI 工具调用。 | [⟦T5⟧](https://github.com/canblmz1/prefix-safe-json) | [  ⟦T31⟧](https://www.npmjs.com/package/prefix-safe-json) |
 | [⟦T6⟧](https://www.npmjs.com/package/@sanity/context-langchain) | Sanity Context 的代理中间件：引用根据您的内容或实时 Sanity 数据集构建的知识库中的事实。 | [⟦T7⟧](https://github.com/sanity-io/context/tree/main/packages/langchain) | [  ⟦T32⟧](https://www.npmjs.com/package/@sanity/context-langchain) |
-| [⟦T8⟧](https://github.com/lx1112/token-safety-check#use-it-in-langchain-js) | createAgent 中间件，可在汇款工具调用（OFAC、drainers）运行前对其接收者进行筛选，此外还有令牌安全工具。 | [⟦T9⟧](https://github.com/lx1112/token-safety-check) | [  ⟦T33⟧](https://www.npmjs.com/package/token-safety-check) |
-| [⟦T10⟧](https://github.com/nace-ai/langchain-nace-js#readme) | Drex 决策模型返回带有校准概率的键入答案，用于模型路由和来自文本和图像的工具调用门控。 | [⟦T11⟧](https://github.com/nace-ai/langchain-nace-js) | [  ⟦T34⟧](https://www.npmjs.com/package/@nace-ai/langchain-nace) |
+| [⟦T8⟧](https://github.com/nace-ai/langchain-nace-js#readme) | Drex 决策模型返回带有校准概率的键入答案，用于模型路由和来自文本和图像的工具调用门控。 | [⟦T9⟧](https://github.com/nace-ai/langchain-nace-js) | [  ⟦T33⟧](https://www.npmjs.com/package/@nace-ai/langchain-nace) |
+| [⟦T10⟧](https://github.com/lx1112/token-safety-check#use-it-in-langchain-js) | createAgent 中间件，可在汇款工具调用（OFAC、drainers）运行前对其接收者进行筛选，此外还有令牌安全工具。 | [⟦T11⟧](https://github.com/lx1112/token-safety-check) | [  ⟦T34⟧](https://www.npmjs.com/package/token-safety-check) |
 | [⟦T12⟧](https://github.com/moltbot-den/openentity/tree/main/integrations/langchain) |代理中间件，根据 Pydantic 或 JSON Schema 验证工具和 HTTP 响应并引发违规。 | [⟦T13⟧](https://github.com/moltbot-den/openentity/tree/main/integrations/langchain) | [  ⟦T35⟧](https://www.npmjs.com/package/@openentity/langchain) || [⟦T14⟧](https://github.com/contactkontey-dotcom/langchain-brydge#readme) |监督代理工具与 BRYDGE 的调用，并检查目标系统自己的记录，以报告每个操作是否在允许的情况下发生。 | [⟦T15⟧](https://github.com/contactkontey-dotcom/langchain-brydge) | [  ⟦T36⟧](https://www.npmjs.com/package/brydge-langchain) |
-| [⟦T16⟧](https://recallmem.dev/guides/langchain) |聊天消息历史记录存储在 Recall 会话中，因此 Recall 还可以从中了解用户。 | [⟦T17⟧](https://github.com/recallmem/recall) | [  ⟦T37⟧](https://www.npmjs.com/package/@recall-memory/langchain) |
-| [⟦T18⟧](https://recallmem.dev/guides/langchain) | create_agent 代理的长期记忆：将 Recall 了解到的有关用户的信息添加到系统提示中并记录每次交换。 | [⟦T19⟧](https://github.com/recallmem/recall) | [  ⟦T38⟧](https://www.npmjs.com/package/@recall-memory/sdk) |
+| [⟦T16⟧](https://recallmem.dev/guides/langchain) | create_agent 代理的长期记忆：将 Recall 了解到的有关用户的信息添加到系统提示中并记录每次交换。 | [⟦T17⟧](https://github.com/recallmem/recall) | [  ⟦T37⟧](https://www.npmjs.com/package/@recall-memory/sdk) |
+| [⟦T18⟧](https://recallmem.dev/guides/langchain) |聊天消息历史记录存储在 Recall 会话中，因此 Recall 还可以从中了解用户。 | [⟦T19⟧](https://github.com/recallmem/recall) | [  ⟦T38⟧](https://www.npmjs.com/package/@recall-memory/langchain) |
 | [⟦T20⟧](/oss/javascript/integrations/middleware/anthropic) |提示缓存 | [⟦T21⟧](https://github.com/langchain-ai/langchainjs/tree/main/libs/langchain/src/agents/middleware/provider/anthropic) |不适用 |
 
 ## 社区整合

@@ -55,7 +55,7 @@
 >>
 >> 如果您的工作区不在 GCP US 中，请在运行命令之前将 `LANGSMITH_ENDPOINT` 设置为您所在区域的 API URL。参见[Select a SaaS region](/langsmith/javascript/managed-agents-deploy#select-a-saas-region)。
 >
-> 出现提示时登录，或设置 `LANGSMITH_API_KEY`。有关环境文件选项，请参阅[CLI authentication](/langsmith/javascript/managed-agents-cli#authentication)。
+> 出现提示时登录，或设置 `LANGSMITH_API_KEY`。
 
 ## 查看生成的项目
 
@@ -83,11 +83,13 @@ LANGSMITH_ENDPOINT="<LANGSMITH_ENDPOINT>"
 LANGSMITH_WORKSPACE_ID="<WORKSPACE_ID>"
 ```
 
-将 `LANGSMITH_API_KEY` 和直接提供者凭据添加到此文件。 Slack 部署需要用户拥有的 API 密钥。网关型号使用[workspace provider secrets](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。 Shell 变量覆盖 `.env` 值。
+将任何直接提供商凭据添加到`.env`。网关型号使用[workspace provider secrets](/langsmith/llm-gateway-provider-authentication#add-a-provider-key)。有关浏览器登录、API 密钥和凭据优先级，请参阅 [CLI authentication](/langsmith/javascript/managed-agents-cli#authentication)。
+
+使用托管代理 CLI v0.11.3 或更高版本，使用浏览器登录或用户拥有的 API 密钥来设置 LangSmith 托管的 Slack 应用程序。您可以使用服务密钥重新部署现有的 Slack 通道。参见[Deploy the agent to Slack](/langsmith/javascript/managed-agents-channels-slack#deploy-the-agent)。
 
 > [!警告]
 >
-> 浏览器登录会创建一个 CLI 密钥，该密钥会在大约两小时后过期。部署前将其替换为[personal API key](/langsmith/create-account-api-key)。不要提交`.env`。
+> 不要提交`.env`。
 
 ## 运行并部署
 

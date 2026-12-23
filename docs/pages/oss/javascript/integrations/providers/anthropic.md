@@ -39,7 +39,7 @@ When working with ChatModels, it is preferred that you design your prompts as `C
 Here is an example below of doing that:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { ChatPromptTemplate } from "@langchain/classic/prompts";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
 
 const prompt = ChatPromptTemplate.fromMessages([
   ["system", "You are a helpful chatbot"],

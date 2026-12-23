@@ -146,7 +146,7 @@ For the minimum supported version of each datastore, refer to [Minimum versions 
 
    > [!WARNING]
    >
-   > Set `apiKeySalt` once and do not change it. This value is used to hash all API keys at rest. Rotating it permanently invalidates every existing API key in your organization, requiring all users to regenerate their keys.
+   > Set `apiKeySalt` once and do not change it. LangSmith hashes all API keys with this value and derives the key that encrypts workspace secrets from it. Changing it invalidates every existing API key, so all users must regenerate their keys. It also makes stored workspace secrets unreadable. For more information, see [Use an existing secret for your installation](/langsmith/self-host-using-an-existing-secret).
 
    ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
    config:
@@ -169,6 +169,10 @@ For the minimum supported version of each datastore, refer to [Minimum versions 
    ```
 
    To store the keys in an existing Secret, or to disable Insights or Engine chat, see [Configure Insights and Engine chat](/langsmith/self-host-insights-chat).
+
+   > [!NOTE]
+   >
+   > If you later replace `config.langsmithLicenseKey` with a new key value, confirm first that `config.apiKeySalt` is set. Existing Agent Servers managed by the self-hosted control plane keep the previous key. Create a new revision for each existing Agent Server after upgrading. See [Propagate a replaced license key](/langsmith/deploy-with-control-plane#propagate-a-replaced-license-key).
 
 3. If you use external datastores, add their connection details.
 

@@ -2,9 +2,9 @@
 
 # Account
 
-Set up your LangSmith account, including API keys, profile configuration, integrations, and pricing tiers.
+Set up your LangSmith account, create an API key, and compare pricing plans.
 
-Set up your LangSmith account: create API keys, configure your profile, connect integrations, and choose the right pricing tier.
+Create a LangSmith account and API key, then compare pricing plans for your team.
 
 ## Get started
 
@@ -19,14 +19,6 @@ Go to your [Settings page](https://smith.langchain.com/settings) > **API Keys** 
 Copy the key and save it securely.
 
 ## Explore
-
-> [card] [Profile configuration](/langsmith/profile-configuration)
->
-> Configure your personal account settings and preferences.
-
-> [card] [Integrations](/langsmith/get-started-integrations)
->
-> Connect LangSmith to your existing tools and services.
 
 > [card] [Pricing plans](/langsmith/pricing-plans)
 >

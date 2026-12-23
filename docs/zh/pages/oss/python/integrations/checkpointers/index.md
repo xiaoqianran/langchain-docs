@@ -25,16 +25,16 @@
 | [⟦T1⟧](https://reference.langchain.com/python/langgraph.checkpoint.postgres/PostgresSaver) | [  ⟦T25⟧](https://pypi.org/project/langgraph-checkpoint-postgres/) |
 | [⟦T2⟧](https://reference.langchain.com/python/langgraph.checkpoint.sqlite/SqliteSaver) | [  ⟦T26⟧](https://pypi.org/project/langgraph-checkpoint-sqlite/) |
 | [⟦T3⟧](https://github.com/redis-developer/langgraph-redis) | [  ⟦T27⟧](https://pypi.org/project/langgraph-checkpoint-redis/) |
-| [⟦T4⟧](https://github.com/langchain-ai/langchain-aws/tree/main/libs/langgraph-checkpoint-aws) | [  ⟦T28⟧](https://pypi.org/project/langgraph-checkpoint-aws/) |
+| [⟦T4⟧](/oss/python/integrations/memory/mongodb-short-term-memory) | [  ⟦T28⟧](https://pypi.org/project/langgraph-checkpoint-mongodb/) |
 | [⟦T5⟧](https://github.com/langchain-ai/langchain-aws/tree/main/libs/langgraph-checkpoint-aws) | [  ⟦T29⟧](https://pypi.org/project/langgraph-checkpoint-aws/) |
-| [⟦T6⟧](/oss/python/integrations/memory/mongodb-short-term-memory) | [  ⟦T30⟧](https://pypi.org/project/langgraph-checkpoint-mongodb/) |
+| [⟦T6⟧](https://github.com/langchain-ai/langchain-aws/tree/main/libs/langgraph-checkpoint-aws) | [  ⟦T30⟧](https://pypi.org/project/langgraph-checkpoint-aws/) |
 | [⟦T7⟧](https://github.com/langchain-ai/langchain-aws/tree/main/libs/langgraph-checkpoint-aws) | [  ⟦T31⟧](https://pypi.org/project/langgraph-checkpoint-aws/) |
 | [⟦T8⟧](https://skamalj.github.io/agentstate-reducer/langgraph/firestore/) | [  ⟦T32⟧](https://pypi.org/project/langgraph-checkpoint-firestore/) |
 | [⟦T9⟧](https://github.com/langchain-ai/langchain-azure/tree/main/libs/azure-cosmosdb) | [  ⟦T33⟧](https://pypi.org/project/langchain-azure-cosmosdb/) |
 | [⟦T10⟧](https://skamalj.github.io/agentstate-reducer/langgraph/cosmosdb/) | [  ⟦T34⟧](https://pypi.org/project/langgraph-checkpoint-cosmosdb/) |
 | [⟦T11⟧](https://skamalj.github.io/agentstate-reducer/langgraph/dynamodb/) | [  ⟦T35⟧](https://pypi.org/project/langgraph-dynamodb-checkpoint/) |
-| [⟦T12⟧](/oss/python/integrations/providers/cockroachdb#langgraph-checkpointer) | [  ⟦T36⟧](https://pypi.org/project/langchain-cockroachdb/) |
-| [⟦T13⟧](https://docs.olivia-db.com/latest/framework-adapters/) | [  ⟦T37⟧](https://pypi.org/project/oliviadb-langgraph/) |
+| [⟦T12⟧](https://docs.olivia-db.com/latest/framework-adapters/) | [  ⟦T36⟧](https://pypi.org/project/oliviadb-langgraph/) |
+| [⟦T13⟧](/oss/python/integrations/providers/cockroachdb#langgraph-checkpointer) | [  ⟦T37⟧](https://pypi.org/project/langchain-cockroachdb/) |
 | [⟦T14⟧](https://github.com/Sud0x67/lg-flink-state-saver/blob/main/README.en.md) | [  ⟦T38⟧](https://pypi.org/project/lg-flink-state-saver/) |
 | [⟦T15⟧](https://polign.com/docs/integrations/langgraph) | [  ⟦T39⟧](https://pypi.org/project/recall-langgraph/) |
 | [⟦T16⟧](/oss/python/integrations/providers/aerospike#langgraph-checkpointer) | [  ⟦T40⟧](https://pypi.org/project/langgraph-checkpoint-aerospike/) |
@@ -42,9 +42,9 @@
 | [⟦T18⟧](https://pypi.org/project/langgraph-checkpoint-gridgain/) | [  ⟦T42⟧](https://pypi.org/project/langgraph-checkpoint-gridgain/) |
 | [⟦T19⟧](https://www.tigrisdata.com/docs/) | [  ⟦T43⟧](https://pypi.org/project/langgraph-checkpoint-tigris/) |
 | [⟦T20⟧](https://github.com/Tghez/langgraph-checkpoint-supabase) | [  ⟦T44⟧](https://pypi.org/project/langgraph-checkpoint-supabase/) |
-| [⟦T21⟧](https://typedb.com/docs) | [  ⟦T45⟧](https://pypi.org/project/langgraph-checkpoint-typedb/) |
+| [⟦T21⟧](https://docs.scylladb.com) | [  ⟦T45⟧](https://pypi.org/project/langgraph-checkpoint-scylladb/) |
 | [⟦T22⟧](https://dancenitra.github.io/inspeximus/) | [  ⟦T46⟧](https://pypi.org/project/langgraph-checkpoint-inspeximus/) |
-| [⟦T23⟧](https://docs.scylladb.com) | [  ⟦T47⟧](https://pypi.org/project/langgraph-checkpoint-scylladb/) |
+| [⟦T23⟧](https://typedb.com/docs) | [  ⟦T47⟧](https://pypi.org/project/langgraph-checkpoint-typedb/) |
 
 ***
 

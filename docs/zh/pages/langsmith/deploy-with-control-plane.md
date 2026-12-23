@@ -31,7 +31,7 @@
 
 * [Agent Server hosting enabled](/langsmith/enable-self-hosted-agent-server#enable-langsmith-deployment) 在您的自托管 LangSmith 实例上。
 * 在启用代理服务器托管的情况下访问[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-deploy-with-control-plane)。
-* Kubernetes 集群可访问的容器注册表。如果使用需要身份验证的私有注册表，则必须将映像拉取机密配置为基础架构设置的一部分。参考[Private registry authentication](#private-registry-authentication)。
+* Kubernetes 集群可访问的容器注册表。如果使用需要身份验证的私有注册表，则必须将映像拉取机密配置为基础架构设置的一部分。参见[Private registry authentication](#private-registry-authentication)。
 
 ## 步骤1.本地测试
 
@@ -53,7 +53,7 @@ langgraph build -t my-image
 
 构建命令选项包括：|选项|默认 |描述 |
 | - | - | - |
-| `-t, --tag TEXT` |必填 | Docker 镜像的标签 |
+| `-t, --tag TEXT` |必填| Docker 镜像的标签 |
 | `--platform TEXT` | |要构建的目标平台（例如，`linux/amd64,linux/arm64`）|
 | `--pull / --no-pull` | `--pull` |使用最新的远程 Docker 镜像构建 |
 | `-c, --config FILE` | `langgraph.json` |配置文件路径 |
@@ -72,7 +72,7 @@ langgraph build --platform linux/amd64 -t my-image:v1.0.0
 
 > [!提示]
 >
-> 使用版本信息标记您的映像（例如 `my-registry.com/my-app:v1.0.0`），以便更轻松地回滚。
+> 使用版本信息标记您的映像（例如，`my-registry.com/my-app:v1.0.0`），以便更轻松地回滚。
 
 ## 步骤 4. 使用控制平面 UI 进行部署
 
@@ -86,7 +86,7 @@ langgraph build --platform linux/amd64 -t my-image:v1.0.0
    * 根据需要进行其他代理服务器设置。
 4. 选择**提交**。
 
-控制平面将与您的 [data plane](/langsmith/data-plane) 侦听器协调来部署您的应用程序。
+控制平面将与您的 [data plane](/langsmith/data-plane) 监听器协调来部署您的应用程序。
 
 创建代理服务器后，基础架构为[provisioned asynchronously](/langsmith/control-plane#asynchronous-deployment)。部署可能需要长达几分钟的时间，由于数据库创建，初始部署需要更长的时间。
 
@@ -102,12 +102,32 @@ langgraph build --platform linux/amd64 -t my-image:v1.0.0
 
 1. 在左侧导航面板中，选择“**代理服务器**”。
 2. 选择现有的代理服务器。
-3. 在“代理服务器”视图中，选择右上角的“**+ 新修订版**”。
+3. 在代理服务器视图中，选择右上角的 **+ 新修订版**。
 4.更新配置：
    * 将**图像 URL** 更新为您的新图像版本。
    * 如果需要更新环境变量。
    * 根据需要调整其他设置。
 5. 选择**提交**。
+
+### 传播替换的许可证密钥
+
+当您将安装密钥替换为新值时，由自承载控制平面管理的现有代理服务器将保留其先前的许可证密钥。这适用于离线续订和新颁发的替换密钥。单独重新启动 LangSmith 或代理服务器 Pod 不会更新现有部署上的密钥。
+
+> [!注意]
+>
+> 如果您的续订保留相同的许可证密钥值，则不需要新的修订。> [!警告]
+>
+> 当未设置 `config.existingSecretName` 时，Helm 图表会创建您的 LangSmith Secret。在这种情况下，请在替换许可证密钥之前确认您的值中已设置 `config.apiKeySalt`。当 `config.apiKeySalt` 未设置时，较旧的图表版本会回退到 `api_key_salt` 的许可证密钥，因此替换密钥也会更改盐。更改盐会使每个 API 密钥失效，并使存储的工作区机密不可读。如果未设置 `config.apiKeySalt`，请将其设置为当前许可证密钥值，而不是替换密钥。
+
+要将替换许可证密钥传播到现有代理服务器：1. 更新自托管 LangSmith 安装上的许可证密钥并确认控制平面重新加载它：
+   * **Helm 值**：确认`config.apiKeySalt`已设置，然后更新`config.langsmithLicenseKey`并运行`helm upgrade`。
+   * **现有 Kubernetes Secret**：更新 `config.existingSecretName` 命名的 Secret 中的 `langsmith_license_key`，而不更改 `api_key_salt`，然后重新启动读取它的 LangSmith 工作负载。参见[Use an existing secret for your installation](/langsmith/self-host-using-an-existing-secret#replace-the-license-key)。
+   * **任务控制**：更新**许可证和升级**页面上的密钥。参见[Upgrade LangSmith and change its license](/langsmith/self-hosted-mission-control#upgrade-langsmith-and-change-its-license)。
+2. 等待控制平面 Pod 完成转出。
+3. 使用[Update an Agent Server](#update-deployment) 中的步骤为每个现有代理服务器创建新版本。如果您的应用程序代码未更改，请保留提供流量的修订版本的映像和设置。 **+ 新修订** 表单从最新修订开始，即使该修订失败。在这种情况下，请输入服务修订版本的图像，而不是接受默认值。
+4. 等待每个新修订版达到 **已部署** 状态。
+
+要通过 [control plane API](/langsmith/api-ref-control-plane) 创建修订，请将 `secrets` 保留在请求之外，以便每个修订保留其当前的环境变量。参见[Secrets](/langsmith/api-ref-control-plane#secrets)。省略的图像来自最新版本。如果该修订版失败，请将 `source_revision_config.image_uri` 设置为服务修订版的映像。在没有控制平面的情况下运行的独立代理服务器在启动时从其自己的环境中读取`LANGGRAPH_CLOUD_LICENSE_KEY`。更新该变量并重新启动它们。参见[Self-host standalone servers](/langsmith/deploy-standalone-server)。
 
 ## 私有注册中心认证
 
@@ -115,7 +135,9 @@ langgraph build --platform linux/amd64 -t my-image:v1.0.0
 
 > [!注意]
 >
-> **此配置是在基础架构级别完成的，而不是针对每个代理服务器。** 配置完成后，所有代理服务器都会自动继承注册表凭据。在 LangSmith Helm 图表的 `values.yaml` 文件中配置 `imagePullSecrets`。详细步骤请参见[Enable Agent Server hosting guide](/langsmith/enable-self-hosted-agent-server#enable-langsmith-deployment)。
+> **此配置是在基础架构级别完成的，而不是针对每个代理服务器。** 配置完成后，所有代理服务器都会自动继承注册表凭据。
+
+在 LangSmith Helm 图表的 `values.yaml` 文件中配置 `imagePullSecrets`。详细步骤请参见[Enable Agent Server hosting guide](/langsmith/enable-self-hosted-agent-server#enable-langsmith-deployment)。
 
 有关为不同注册表提供商创建镜像拉取机密的详细步骤，请参阅[Kubernetes documentation on pulling images from private registries](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/)。
 
@@ -129,6 +151,4 @@ langgraph build --platform linux/amd64 -t my-image:v1.0.0
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
-
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/deploy-with-control-plane.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/deploy-with-control-plane.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

@@ -53,10 +53,10 @@
       <td>
         `https://apac.api.host.langchain.com`
       </td>
-    </tr>
+    </tr><tr>
+      <td>AWS 美国</td>
 
-    <tr>
-      <td>AWS 美国</td><td>
+      <td>
         `https://aws.api.host.langchain.com`
       </td>
     </tr>
@@ -66,7 +66,7 @@
   </tbody>
 </table>
 
-**注意**：LangSmith的自托管部署将为控制平面提供一个自定义主机。控制平面API可以通过路径`/api-host`访问。例如，`http(s)://<host>/api-host/v2/deployments`。更多详情请参见[the self-host usage guide](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)。
+**注意**：LangSmith 的自托管部署将为控制平面提供一个自定义主机。控制平面API可以通过路径`/api-host`访问。例如，`http(s)://<host>/api-host/v2/deployments`。更多详情请参见[the self-host usage guide](/langsmith/self-host-usage#configuring-the-application-you-want-to-use-with-langsmith)。
 
 ## 身份验证
 
@@ -106,7 +106,19 @@ curl --request GET \
 
 在配置了允许的命名空间的自托管安装和 BYOC 数据平面上，调用 `GET /v2/deployments/namespaces` 列出它们。创建部署时设置`source_config.k8s_namespace`。远程侦听器和缩放至零部署不支持此设置。版本要求和设置请参见[Deployment namespaces](/langsmith/self-hosted-deployment-namespaces)。
 
-## 示例代码下面是示例 Python 代码，演示如何编排控制平面 API 来创建部署、更新部署和删除部署。
+## 秘密`secrets` 列表包含部署的所有环境变量，无论是否秘密。每个创建修订的 `PATCH /v2/deployments/{deployment_id}` 或 `POST /v2/deployments/{deployment_id}/revisions` 请求都会按如下方式处理列表：
+
+* **保留 `secrets` 保留当前值**：新版本保留部署现在拥有的每个环境变量。空列表的行为方式相同。要仅部署新映像，请发送 `source_revision_config.image_uri`，而不发送 `secrets`。
+* **发送 `secrets` 替换整个集合**：列表不会与存储的值合并。新版本删除了您遗漏的所有变量。要更改一个变量，请发送完整列表。
+* **`***` 保留存储的秘密值**： `secret` 值在未经许可的情况下对调用者读取为 `***`。发回 `***` 保留存储的值。
+
+如果您的 CI 管道在每次重新部署时重新发送完整的部署规范，请删除 `secrets` 和 `resource_spec`，除非您打算更改它们。
+
+在自托管安装中，新版本还会获取替换的安装许可证密钥。参见[Propagate a replaced license key](/langsmith/deploy-with-control-plane#propagate-a-replaced-license-key)。
+
+## 示例代码
+
+下面是示例 Python 代码，演示如何编排控制平面 API 来创建部署、更新部署和删除部署。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import os
@@ -319,8 +331,6 @@ if __name__ == "__main__":
     delete_deployment(deployment_id)
 ```
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/api-ref-control-plane.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

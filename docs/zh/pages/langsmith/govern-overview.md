@@ -28,7 +28,7 @@
 
 > [卡][Account setup](/langsmith/admin)
 >
-> 创建帐户、管理 API 密钥、配置配置文件并查看定价等级。
+> 创建帐户、管理 API 密钥并查看定价等级。
 
 > [卡][LLM Gateway](/langsmith/llm-gateway)
 >

@@ -66,101 +66,101 @@
 | [⟦T49⟧](/oss/python/integrations/retrievers/ibm_watsonx_ranker) | | | [⟦T50⟧](https://reference.langchain.com/python/langchain-ibm) | [  ⟦T263⟧](https://pypi.org/project/langchain-ibm/) |
 | [⟦T51⟧](/oss/python/integrations/retrievers/graph_rag) | | | [⟦T52⟧](https://pypi.org/project/langchain-graph-retriever/) | [  ⟦T264⟧](https://pypi.org/project/langchain-graph-retriever/) |
 | [⟦T53⟧](/oss/python/integrations/retrievers/elasticsearch_retriever) | ✅ | ✅ | [⟦T54⟧](https://reference.langchain.com/python/langchain-elasticsearch/retrievers/ElasticsearchRetriever) | [  ⟦T265⟧](https://pypi.org/project/langchain-elasticsearch/) |
-| [⟦T55⟧](/oss/python/integrations/retrievers/parallel) | ❌ | ✅ | [⟦T56⟧](https://reference.langchain.com/python/langchain-parallel/retrievers/ParallelSearchRetriever) | [  ⟦T266⟧](https://pypi.org/project/langchain-parallel/) |
-| [⟦T57⟧](https://docs.apify.com/integrations/langchain) | | | [⟦T58⟧](https://pypi.org/project/langchain-apify/) | [  ⟦T267⟧](https://pypi.org/project/langchain-apify/) |
-| [⟦T59⟧](https://docs.getsemantica.ai/integrations/langchain) | ✅ | ❌ | [⟦T60⟧](https://pypi.org/project/semantica/) | [  ⟦T268⟧](https://pypi.org/project/semantica/) |
-| [⟦T61⟧](https://wikivectors.com/docs/frameworks) | | | [⟦T62⟧](https://pypi.org/project/wikivectors/) | [  ⟦T269⟧](https://pypi.org/project/wikivectors/) |
+| [⟦T55⟧](https://docs.apify.com/integrations/langchain) | | | [⟦T56⟧](https://pypi.org/project/langchain-apify/) | [  ⟦T266⟧](https://pypi.org/project/langchain-apify/) |
+| [⟦T57⟧](/oss/python/integrations/retrievers/parallel) | ❌ | ✅ | [⟦T58⟧](https://reference.langchain.com/python/langchain-parallel/retrievers/ParallelSearchRetriever) | [  ⟦T267⟧](https://pypi.org/project/langchain-parallel/) |
+| [⟦T59⟧](https://wikivectors.com/docs/frameworks) | | | [⟦T60⟧](https://pypi.org/project/wikivectors/) | [  ⟦T268⟧](https://pypi.org/project/wikivectors/) |
+| [⟦T61⟧](https://docs.getsemantica.ai/integrations/langchain) | ✅ | ❌ | [⟦T62⟧](https://pypi.org/project/semantica/) | [  ⟦T269⟧](https://pypi.org/project/semantica/) |
 | [⟦T63⟧](https://giulioder.github.io/RE-call/integrations.html) | ✅ | ❌ | [⟦T64⟧](https://pypi.org/project/recall-rag/) | [  ⟦T270⟧](https://pypi.org/project/recall-rag/) |
 | [⟦T65⟧](/oss/python/integrations/retrievers/ragatouille) | | | [⟦T66⟧](https://pypi.org/project/ragatouille/) | [  ⟦T271⟧](https://pypi.org/project/ragatouille/) |
 | [⟦T67⟧](https://pypi.org/project/langchain-hana/) | | | [⟦T68⟧](https://pypi.org/project/langchain-hana/) | [  ⟦T272⟧](https://pypi.org/project/langchain-hana/) |
-| [⟦T69⟧](https://github.com/skynetcmd/m3-memory/blob/main/docs/integrations/LANGCHAIN.md) | ✅ | ❌ | [⟦T70⟧](https://pypi.org/project/m3-memory/) | [  ⟦T273⟧](https://pypi.org/project/m3-memory/) |
-| [⟦T71⟧](https://github.com/wiiiktor/chopper_demo/tree/main/integrations/chopper-rag) | | | [⟦T72⟧](https://pypi.org/project/chopper-rag/) | [  ⟦T274⟧](https://pypi.org/project/chopper-rag/) |
+| [⟦T69⟧](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langchain-retriever-and-tools) | | | [⟦T70⟧](https://pypi.org/project/ampup-memory/) | [  ⟦T273⟧](https://pypi.org/project/ampup-memory/) |
+| [⟦T71⟧](https://github.com/skynetcmd/m3-memory/blob/main/docs/integrations/LANGCHAIN.md) | ✅ | ❌ | [⟦T72⟧](https://pypi.org/project/m3-memory/) | [  ⟦T274⟧](https://pypi.org/project/m3-memory/) |
 | [⟦T73⟧](https://github.com/ClickHouse/loom/blob/v1.3.0-rc.1/docs/features/integrations/frameworks.md#langchain) | ✅ | | [⟦T74⟧](https://pypi.org/project/clickhouse-loom/) | [  ⟦T275⟧](https://pypi.org/project/clickhouse-loom/) |
 | [⟦T75⟧](https://github.com/ClickHouse/loom/blob/v1.3.0-rc.1/docs/features/integrations/frameworks.md#langchain) | ✅ | | [⟦T76⟧](https://pypi.org/project/clickhouse-loom/) | [  ⟦T276⟧](https://pypi.org/project/clickhouse-loom/) |
 | [⟦T77⟧](https://docs.tokenfactory.nebius.com/quickstart) | | | [⟦T78⟧](https://pypi.org/project/langchain-nebius/) | [  ⟦T277⟧](https://pypi.org/project/langchain-nebius/) |
 | [⟦T79⟧](https://cortexdb.ai/docs/integrations/langchain?utm_source=langchain\&utm_medium=organic\&utm_campaign=G07) | | | [⟦T80⟧](https://pypi.org/project/cortexdbai/) | [  ⟦T278⟧](https://pypi.org/project/cortexdbai/) |
-| [⟦T81⟧](https://specstream.ai/docs/langchain) | | | [⟦T82⟧](https://pypi.org/project/langchain-specstream/) | [  ⟦T279⟧](https://pypi.org/project/langchain-specstream/) |
-| [⟦T83⟧](https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/LANGCHAIN.md) | ✅ | ❌ | [⟦T84⟧](https://pypi.org/project/llmslim/) | [  ⟦T280⟧](https://pypi.org/project/llmslim/) |
-| [⟦T85⟧](https://github.com/LinkupPlatform/langchain-linkup) | | | [⟦T86⟧](https://pypi.org/project/langchain-linkup/) | [  ⟦T281⟧](https://pypi.org/project/langchain-linkup/) |
-| [⟦T87⟧](https://github.com/singlestore-labs/langchain-singlestore/) | ✅ | ✅ | [⟦T88⟧](https://pypi.org/project/langchain-singlestore/) | [  ⟦T282⟧](https://pypi.org/project/langchain-singlestore/) |
-| [⟦T89⟧](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langchain-retriever-and-tools) | | | [⟦T90⟧](https://pypi.org/project/ampup-memory/) | [  ⟦T283⟧](https://pypi.org/project/ampup-memory/) || [⟦T91⟧](/oss/python/integrations/retrievers/box) | | | [⟦T92⟧](https://pypi.org/project/langchain-box/) | [  ⟦T284⟧](https://pypi.org/project/langchain-box/) |
-| [⟦T93⟧](https://github.com/diffbot/langchain-diffbot#quickstart--knowledge-graph-retriever) | | | [⟦T94⟧](https://pypi.org/project/langchain-diffbot/) | [  ⟦T285⟧](https://pypi.org/project/langchain-diffbot/) |
-| [⟦T95⟧](https://github.com/diffbot/langchain-diffbot#web-search) | | | [⟦T96⟧](https://pypi.org/project/langchain-diffbot/) | [  ⟦T286⟧](https://pypi.org/project/langchain-diffbot/) |
-| [⟦T97⟧](https://foxnose.net/docs/integrations/langchain) | ❌ | ✅ | [⟦T98⟧](https://pypi.org/project/langchain-foxnose/) | [  ⟦T287⟧](https://pypi.org/project/langchain-foxnose/) |
-| [⟦T99⟧](https://github.com/unibaseio/membase/tree/main/integrations/langchain#readme) | | ✅ | [⟦T100⟧](https://pypi.org/project/langchain-membase/) | [  ⟦T288⟧](https://pypi.org/project/langchain-membase/) |
-| [⟦T101⟧](https://docs.nimbleway.com/integrations/connectors/langchain) | | | [⟦T102⟧](https://pypi.org/project/langchain-nimble/) | [  ⟦T289⟧](https://pypi.org/project/langchain-nimble/) |
-| [⟦T103⟧](https://docs.nimbleway.com/integrations/connectors/langchain) | | | [⟦T104⟧](https://pypi.org/project/langchain-nimble/) | [  ⟦T290⟧](https://pypi.org/project/langchain-nimble/) |
-| [⟦T105⟧](https://docs.otari.ai/guides/integrations/langchain#rerank-retrieved-documents) | | | [⟦T106⟧](https://pypi.org/project/langchain-otari/) | [  ⟦T291⟧](https://pypi.org/project/langchain-otari/) |
-| [⟦T107⟧](https://docs.otari.ai/guides/integrations/langchain#retrieve-snippets-and-load-pages) | | | [⟦T108⟧](https://pypi.org/project/langchain-otari/) | [  ⟦T292⟧](https://pypi.org/project/langchain-otari/) |
-| [⟦T109⟧](https://docs.permit.io/) | | | [⟦T110⟧](https://pypi.org/project/langchain-permit/) | [  ⟦T293⟧](https://pypi.org/project/langchain-permit/) |
-| [⟦T111⟧](https://maximem.ai) | | | [⟦T112⟧](https://pypi.org/project/maximem-synap-langchain/) | [  ⟦T294⟧](https://pypi.org/project/maximem-synap-langchain/) |
+| [⟦T81⟧](https://github.com/Thanatos9404/llmslim/blob/main/docs/integrations/LANGCHAIN.md) | ✅ | ❌ | [⟦T82⟧](https://pypi.org/project/llmslim/) | [  ⟦T279⟧](https://pypi.org/project/llmslim/) |
+| [⟦T83⟧](https://specstream.ai/docs/langchain) | | | [⟦T84⟧](https://pypi.org/project/langchain-specstream/) | [  ⟦T280⟧](https://pypi.org/project/langchain-specstream/) |
+| [⟦T85⟧](https://docs.threatrecall.ai/how-to/integrate-with-langchain/) | | | [⟦T86⟧](https://pypi.org/project/zettelforge/) | [  ⟦T281⟧](https://pypi.org/project/zettelforge/) |
+| [⟦T87⟧](https://github.com/wiiiktor/chopper_demo/tree/main/integrations/chopper-rag) | | | [⟦T88⟧](https://pypi.org/project/chopper-rag/) | [  ⟦T282⟧](https://pypi.org/project/chopper-rag/) |
+| [⟦T89⟧](/oss/python/integrations/retrievers/box) | | | [⟦T90⟧](https://pypi.org/project/langchain-box/) | [  ⟦T283⟧](https://pypi.org/project/langchain-box/) |
+| [⟦T91⟧](https://github.com/LinkupPlatform/langchain-linkup) | | | [⟦T92⟧](https://pypi.org/project/langchain-linkup/) | [  ⟦T284⟧](https://pypi.org/project/langchain-linkup/) || [⟦T93⟧](https://docs.permit.io/) | | | [⟦T94⟧](https://pypi.org/project/langchain-permit/) | [  ⟦T285⟧](https://pypi.org/project/langchain-permit/) |
+| [⟦T95⟧](https://github.com/singlestore-labs/langchain-singlestore/) | ✅ | ✅ | [⟦T96⟧](https://pypi.org/project/langchain-singlestore/) | [  ⟦T286⟧](https://pypi.org/project/langchain-singlestore/) |
+| [⟦T97⟧](https://maximem.ai) | | | [⟦T98⟧](https://pypi.org/project/maximem-synap-langchain/) | [  ⟦T287⟧](https://pypi.org/project/maximem-synap-langchain/) |
+| [⟦T99⟧](https://foxnose.net/docs/integrations/langchain) | ❌ | ✅ | [⟦T100⟧](https://pypi.org/project/langchain-foxnose/) | [  ⟦T288⟧](https://pypi.org/project/langchain-foxnose/) |
+| [⟦T101⟧](https://docs.hydrafetch.com) | | | [⟦T102⟧](https://pypi.org/project/langchain-hydrafetch/) | [  ⟦T289⟧](https://pypi.org/project/langchain-hydrafetch/) |
+| [⟦T103⟧](https://github.com/unibaseio/membase/tree/main/integrations/langchain#readme) | | ✅ | [⟦T104⟧](https://pypi.org/project/langchain-membase/) | [  ⟦T290⟧](https://pypi.org/project/langchain-membase/) |
+| [⟦T105⟧](https://docs.nimbleway.com/integrations/connectors/langchain) | | | [⟦T106⟧](https://pypi.org/project/langchain-nimble/) | [  ⟦T291⟧](https://pypi.org/project/langchain-nimble/) |
+| [⟦T107⟧](https://docs.nimbleway.com/integrations/connectors/langchain) | | | [⟦T108⟧](https://pypi.org/project/langchain-nimble/) | [  ⟦T292⟧](https://pypi.org/project/langchain-nimble/) |
+| [⟦T109⟧](https://docs.otari.ai/guides/integrations/langchain#rerank-retrieved-documents) | | | [⟦T110⟧](https://pypi.org/project/langchain-otari/) | [  ⟦T293⟧](https://pypi.org/project/langchain-otari/) |
+| [⟦T111⟧](https://docs.otari.ai/guides/integrations/langchain#retrieve-snippets-and-load-pages) | | | [⟦T112⟧](https://pypi.org/project/langchain-otari/) | [  ⟦T294⟧](https://pypi.org/project/langchain-otari/) |
 | [⟦T113⟧](https://you.com/docs/integrations/langchain) | ❌ | ✅ | [⟦T114⟧](https://pypi.org/project/langchain-youdotcom/) | [  ⟦T295⟧](https://pypi.org/project/langchain-youdotcom/) |
-| [⟦T115⟧](https://github.com/tonydzi/langchain-sqlite-graph-memory#readme) | | | [⟦T116⟧](https://pypi.org/project/langchain-sqlite-graph-memory/) | [  ⟦T296⟧](https://pypi.org/project/langchain-sqlite-graph-memory/) |
-| [⟦T117⟧](https://github.com/SecAI-Lab/RAGDefender/blob/main/docs/integrations.md#langchain) | | | [⟦T118⟧](https://pypi.org/project/ragdefender/) | [  ⟦T297⟧](https://pypi.org/project/ragdefender/) |
-| [⟦T119⟧](https://github.com/Yarmoluk/langchain-ckg) | | | [⟦T120⟧](https://pypi.org/project/langchain-ckg/) | [  ⟦T298⟧](https://pypi.org/project/langchain-ckg/) |
-| [⟦T121⟧](https://sourcey.com/docs/guides/guide-langchain-retriever) | | | [⟦T122⟧](https://pypi.org/project/langchain-sourcey/) | [  ⟦T299⟧](https://pypi.org/project/langchain-sourcey/) |
-| [⟦T123⟧](https://github.com/authzed/langchain-spicedb) | | | [⟦T124⟧](https://pypi.org/project/langchain-spicedb/) | [  ⟦T300⟧](https://pypi.org/project/langchain-spicedb/) |
-| [⟦T125⟧](https://docs.contextual.ai/) | | | [⟦T126⟧](https://pypi.org/project/langchain-contextual/) | [  ⟦T301⟧](https://pypi.org/project/langchain-contextual/) |
-| [⟦T127⟧](https://harny.ai/integrations/langchain) | | | [⟦T128⟧](https://pypi.org/project/langchain-harny/) | [  ⟦T302⟧](https://pypi.org/project/langchain-harny/) |
-| [⟦T129⟧](https://docs.valyu.ai/overview) | | | [⟦T130⟧](https://pypi.org/project/langchain-valyu/) | [  ⟦T303⟧](https://pypi.org/project/langchain-valyu/) |
-| [⟦T131⟧](https://docs.threatrecall.ai/how-to/integrate-with-langchain/) | | | [⟦T132⟧](https://pypi.org/project/zettelforge/) | [  ⟦T304⟧](https://pypi.org/project/zettelforge/) |
-| [⟦T133⟧](https://docs.dappier.com/) | | | [⟦T134⟧](https://pypi.org/project/langchain-dappier/) | [  ⟦T305⟧](https://pypi.org/project/langchain-dappier/) |
+| [⟦T115⟧](https://github.com/Yarmoluk/langchain-ckg) | | | [⟦T116⟧](https://pypi.org/project/langchain-ckg/) | [  ⟦T296⟧](https://pypi.org/project/langchain-ckg/) |
+| [⟦T117⟧](https://docs.contextual.ai/) | | | [⟦T118⟧](https://pypi.org/project/langchain-contextual/) | [  ⟦T297⟧](https://pypi.org/project/langchain-contextual/) |
+| [⟦T119⟧](https://sourcey.com/docs/guides/guide-langchain-retriever) | | | [⟦T120⟧](https://pypi.org/project/langchain-sourcey/) | [  ⟦T298⟧](https://pypi.org/project/langchain-sourcey/) |
+| [⟦T121⟧](https://harny.ai/integrations/langchain) | | | [⟦T122⟧](https://pypi.org/project/langchain-harny/) | [  ⟦T299⟧](https://pypi.org/project/langchain-harny/) |
+| [⟦T123⟧](https://docs.valyu.ai/overview) | | | [⟦T124⟧](https://pypi.org/project/langchain-valyu/) | [  ⟦T300⟧](https://pypi.org/project/langchain-valyu/) |
+| [⟦T125⟧](https://mnemoverse.com/docs/api/langchain) | | | [⟦T126⟧](https://pypi.org/project/langchain-mnemoverse/) | [  ⟦T301⟧](https://pypi.org/project/langchain-mnemoverse/) |
+| [⟦T127⟧](https://docs.dappier.com/) | | | [⟦T128⟧](https://pypi.org/project/langchain-dappier/) | [  ⟦T302⟧](https://pypi.org/project/langchain-dappier/) |
+| [⟦T129⟧](https://github.com/diffbot/langchain-diffbot#quickstart--knowledge-graph-retriever) | | | [⟦T130⟧](https://pypi.org/project/langchain-diffbot/) | [  ⟦T303⟧](https://pypi.org/project/langchain-diffbot/) |
+| [⟦T131⟧](https://github.com/diffbot/langchain-diffbot#web-search) | | | [⟦T132⟧](https://pypi.org/project/langchain-diffbot/) | [  ⟦T304⟧](https://pypi.org/project/langchain-diffbot/) |
+| [⟦T133⟧](https://github.com/PranavMotarwar/langchain-raglineage/blob/main/README.md) | | | [⟦T134⟧](https://pypi.org/project/langchain-raglineage/) | [  ⟦T305⟧](https://pypi.org/project/langchain-raglineage/) |
 | [⟦T135⟧](https://replylayer.ai/docs/guides/langchain) | ❌ | ✅ | [⟦T136⟧](https://pypi.org/project/langchain-replylayer/) | [  ⟦T306⟧](https://pypi.org/project/langchain-replylayer/) |
-| [⟦T137⟧](https://docs.hydrafetch.com) | | | [⟦T138⟧](https://pypi.org/project/langchain-hydrafetch/) | [  ⟦T307⟧](https://pypi.org/project/langchain-hydrafetch/) |
-| [⟦T139⟧](https://blopus.ai/docs/) | | | [⟦T140⟧](https://pypi.org/project/langchain-blopus/) | [  ⟦T308⟧](https://pypi.org/project/langchain-blopus/) |
-| [⟦T141⟧](https://github.com/PranavMotarwar/langchain-raglineage/blob/main/README.md) | | | [⟦T142⟧](https://pypi.org/project/langchain-raglineage/) | [  ⟦T309⟧](https://pypi.org/project/langchain-raglineage/) |
-| [⟦T143⟧](https://github.com/Veroq-ai/polaris-sdks/tree/main/python/langchain_polaris) | | | [⟦T144⟧](https://pypi.org/project/langchain-polaris/) | [  ⟦T310⟧](https://pypi.org/project/langchain-polaris/) |
-| [⟦T145⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T146⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T311⟧](https://pypi.org/project/langchain-youtube/) |
-| [⟦T147⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T148⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T312⟧](https://pypi.org/project/langchain-youtube/) |
-| [⟦T149⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T150⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T313⟧](https://pypi.org/project/langchain-youtube/) |
-| [⟦T151⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T152⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T314⟧](https://pypi.org/project/langchain-youtube/) |
-| [⟦T153⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T154⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T315⟧](https://pypi.org/project/langchain-youtube/) |
-| [⟦T155⟧](https://github.com/kineticadb/langchain-kinetica) | | | [⟦T156⟧](https://pypi.org/project/langchain-kinetica/) | [  ⟦T316⟧](https://pypi.org/project/langchain-kinetica/) |
-| [⟦T157⟧](https://github.com/SpaceFrontiers/machinelibrary-integrations/tree/main/python/langchain-machinelibrary) | | | [⟦T158⟧](https://pypi.org/project/langchain-machinelibrary/) | [  ⟦T317⟧](https://pypi.org/project/langchain-machinelibrary/) |
-| [⟦T159⟧](https://axiora.dev/docs) | ❌ | ✅ | [⟦T160⟧](https://pypi.org/project/langchain-axiora/) | [  ⟦T318⟧](https://pypi.org/project/langchain-axiora/) || [⟦T161⟧](https://getalchemystai.com/docs) | ❌ | ✅ | [⟦T162⟧](https://pypi.org/project/alchemyst-langchain/) | [  ⟦T319⟧](https://pypi.org/project/alchemyst-langchain/) |
-| [⟦T163⟧](https://mengram.io/docs) | ✅ | ✅ | [⟦T164⟧](https://pypi.org/project/langchain-mengram/) | [  ⟦T320⟧](https://pypi.org/project/langchain-mengram/) |
+| [⟦T137⟧](https://blopus.ai/docs/) | | | [⟦T138⟧](https://pypi.org/project/langchain-blopus/) | [  ⟦T307⟧](https://pypi.org/project/langchain-blopus/) |
+| [⟦T139⟧](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-a-retriever) | | | [⟦T140⟧](https://pypi.org/project/langchain-pastdotdev/) | [  ⟦T308⟧](https://pypi.org/project/langchain-pastdotdev/) |
+| [⟦T141⟧](https://github.com/Veroq-ai/polaris-sdks/tree/main/python/langchain_polaris) | | | [⟦T142⟧](https://pypi.org/project/langchain-polaris/) | [  ⟦T309⟧](https://pypi.org/project/langchain-polaris/) |
+| [⟦T143⟧](https://github.com/SecAI-Lab/RAGDefender/blob/main/docs/integrations.md#langchain) | | | [⟦T144⟧](https://pypi.org/project/ragdefender/) | [  ⟦T310⟧](https://pypi.org/project/ragdefender/) |
+| [⟦T145⟧](https://github.com/tonydzi/langchain-sqlite-graph-memory#readme) | | | [⟦T146⟧](https://pypi.org/project/langchain-sqlite-graph-memory/) | [  ⟦T311⟧](https://pypi.org/project/langchain-sqlite-graph-memory/) |
+| [⟦T147⟧](https://axiora.dev/docs) | ❌ | ✅ | [⟦T148⟧](https://pypi.org/project/langchain-axiora/) | [  ⟦T312⟧](https://pypi.org/project/langchain-axiora/) |
+| [⟦T149⟧](https://mengram.io/docs) | ✅ | ✅ | [⟦T150⟧](https://pypi.org/project/langchain-mengram/) | [  ⟦T313⟧](https://pypi.org/project/langchain-mengram/) |
+| [⟦T151⟧](/oss/python/integrations/retrievers/egnyte) | | | [⟦T152⟧](https://pypi.org/project/egnyte-langchain-connector/) | [  ⟦T314⟧](https://pypi.org/project/egnyte-langchain-connector/) |
+| [⟦T153⟧](https://github.com/kineticadb/langchain-kinetica) | | | [⟦T154⟧](https://pypi.org/project/langchain-kinetica/) | [  ⟦T315⟧](https://pypi.org/project/langchain-kinetica/) |
+| [⟦T155⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T156⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T316⟧](https://pypi.org/project/langchain-youtube/) |
+| [⟦T157⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T158⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T317⟧](https://pypi.org/project/langchain-youtube/) |
+| [⟦T159⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T160⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T318⟧](https://pypi.org/project/langchain-youtube/) |
+| [⟦T161⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T162⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T319⟧](https://pypi.org/project/langchain-youtube/) || [⟦T163⟧](https://github.com/urraf/langchain-youtube#readme) | | | [⟦T164⟧](https://pypi.org/project/langchain-youtube/) | [  ⟦T320⟧](https://pypi.org/project/langchain-youtube/) |
 | [⟦T165⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Retriever.md#alfrescoretriever) | ✅ | ❌ | [⟦T166⟧](https://pypi.org/project/langchain-opendma/) | [  ⟦T321⟧](https://pypi.org/project/langchain-opendma/) |
 | [⟦T167⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Retriever.md#documentumretriever) | ✅ | ❌ | [⟦T168⟧](https://pypi.org/project/langchain-opendma/) | [  ⟦T322⟧](https://pypi.org/project/langchain-opendma/) |
 | [⟦T169⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Retriever.md#filenetp8retriever) | ✅ | ❌ | [⟦T170⟧](https://pypi.org/project/langchain-opendma/) | [  ⟦T323⟧](https://pypi.org/project/langchain-opendma/) |
 | [⟦T171⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Retriever.md#onbaseretriever) | ✅ | ❌ | [⟦T172⟧](https://pypi.org/project/langchain-opendma/) | [  ⟦T324⟧](https://pypi.org/project/langchain-opendma/) |
 | [⟦T173⟧](https://github.com/OpenDMA/langchain-opendma/blob/main/docs/Retriever.md) | ✅ | ❌ | [⟦T174⟧](https://pypi.org/project/langchain-opendma/) | [  ⟦T325⟧](https://pypi.org/project/langchain-opendma/) |
-| [⟦T175⟧](https://memstate.ai/docs/integrations/langchain) | ❌ | ✅ | [⟦T176⟧](https://pypi.org/project/langchain-memstate/) | [  ⟦T326⟧](https://pypi.org/project/langchain-memstate/) |
-| [⟦T177⟧](/oss/python/integrations/retrievers/egnyte) | | | [⟦T178⟧](https://pypi.org/project/egnyte-langchain-connector/) | [  ⟦T327⟧](https://pypi.org/project/egnyte-langchain-connector/) |
-| [⟦T179⟧](https://docs.kapa.ai/retrieval/frameworks/langchain) | | | [⟦T180⟧](https://pypi.org/project/langchain-kapa-ai/) | [  ⟦T328⟧](https://pypi.org/project/langchain-kapa-ai/) |
-| [⟦T181⟧](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-a-retriever) | | | [⟦T182⟧](https://pypi.org/project/langchain-pastdotdev/) | [  ⟦T329⟧](https://pypi.org/project/langchain-pastdotdev/) |
-| [⟦T183⟧](https://alphai.io/developers#langchain) | | | [⟦T184⟧](https://pypi.org/project/langchain-alphai/) | [  ⟦T330⟧](https://pypi.org/project/langchain-alphai/) |
-| [⟦T185⟧](https://recallmem.dev/guides/langchain) | ✅ | ✅ | [⟦T186⟧](https://pypi.org/project/langchain-recall/) | [  ⟦T331⟧](https://pypi.org/project/langchain-recall/) |
-| [⟦T187⟧](https://www.high-snr.com/docs.html) | ❌ | ✅ | [⟦T188⟧](https://pypi.org/project/langchain-highsnr/) | [  ⟦T332⟧](https://pypi.org/project/langchain-highsnr/) |
-| [⟦T189⟧](https://github.com/priya-sundaram-dev/whoosh/tree/main/integrations/langchain-whoosh#readme) | ✅ | ❌ | [⟦T190⟧](https://pypi.org/project/langchain-whoosh/) | [  ⟦T333⟧](https://pypi.org/project/langchain-whoosh/) |
-| [⟦T191⟧](https://coalent.ai/docs) | ✅ | ❌ | [⟦T192⟧](https://pypi.org/project/langchain-coalent/) | [  ⟦T334⟧](https://pypi.org/project/langchain-coalent/) |
-| [⟦T193⟧](https://smabbler.gitbook.io/smabbler/api-rag/smabblers-api-rag) | | | [⟦T194⟧](https://pypi.org/project/langchain-galaxia-retriever/) | [  ⟦T335⟧](https://pypi.org/project/langchain-galaxia-retriever/) |
-| [⟦T195⟧](https://docs.igpt.ai/docs/sdks/langchain#igpt-search-retriever) | | | [⟦T196⟧](https://pypi.org/project/langchain-igpt/) | [  ⟦T336⟧](https://pypi.org/project/langchain-igpt/) |
-| [⟦T197⟧](https://github.com/meetdewey/langchain-dewey) | ❌ | ✅ | [⟦T198⟧](https://pypi.org/project/langchain-dewey/) | [  ⟦T337⟧](https://pypi.org/project/langchain-dewey/) |
-| [⟦T199⟧](https://github.com/agentmail-to/langchain-agentmail) | | | [⟦T200⟧](https://pypi.org/project/langchain-agentmail/) | [  ⟦T338⟧](https://pypi.org/project/langchain-agentmail/) |
-| [⟦T201⟧](https://github.com/ashishsinha1602/langchain-schemagate#readme) | | | [⟦T202⟧](https://pypi.org/project/langchain-schemagate/) | [  ⟦T339⟧](https://pypi.org/project/langchain-schemagate/) |
-| [⟦T203⟧](https://j1c.github.io/langchain-arxiv-retriever) | | | [⟦T204⟧](https://pypi.org/project/langchain-arxiv-retriever/) | [  ⟦T340⟧](https://pypi.org/project/langchain-arxiv-retriever/) |
-| [⟦T205⟧](https://docs.vectorize.io/rag-pipelines/retrieval-endpoint#access-tokens) | | | [⟦T206⟧](https://pypi.org/project/langchain-vectorize/) | [  ⟦T341⟧](https://pypi.org/project/langchain-vectorize/) |
-| [⟦T207⟧](https://docs.cognee.ai/) | | | [⟦T208⟧](https://pypi.org/project/langchain-cognee/) | [  ⟦T342⟧](https://pypi.org/project/langchain-cognee/) |
-| [⟦T209⟧](https://github.com/urraf/langchain-stackoverflow#readme) | | | [⟦T210⟧](https://pypi.org/project/langchain-stackoverflow/) | [  ⟦T343⟧](https://pypi.org/project/langchain-stackoverflow/) |
+| [⟦T175⟧](https://getalchemystai.com/docs) | ❌ | ✅ | [⟦T176⟧](https://pypi.org/project/alchemyst-langchain/) | [  ⟦T326⟧](https://pypi.org/project/alchemyst-langchain/) |
+| [⟦T177⟧](https://memstate.ai/docs/integrations/langchain) | ❌ | ✅ | [⟦T178⟧](https://pypi.org/project/langchain-memstate/) | [  ⟦T327⟧](https://pypi.org/project/langchain-memstate/) |
+| [⟦T179⟧](https://github.com/authzed/langchain-spicedb) | | | [⟦T180⟧](https://pypi.org/project/langchain-spicedb/) | [  ⟦T328⟧](https://pypi.org/project/langchain-spicedb/) |
+| [⟦T181⟧](https://github.com/SpaceFrontiers/machinelibrary-integrations/tree/main/python/langchain-machinelibrary) | | | [⟦T182⟧](https://pypi.org/project/langchain-machinelibrary/) | [  ⟦T329⟧](https://pypi.org/project/langchain-machinelibrary/) |
+| [⟦T183⟧](https://recallmem.dev/guides/langchain) | ✅ | ✅ | [⟦T184⟧](https://pypi.org/project/langchain-recall/) | [  ⟦T330⟧](https://pypi.org/project/langchain-recall/) |
+| [⟦T185⟧](https://www.high-snr.com/docs.html) | ❌ | ✅ | [⟦T186⟧](https://pypi.org/project/langchain-highsnr/) | [  ⟦T331⟧](https://pypi.org/project/langchain-highsnr/) |
+| [⟦T187⟧](https://docs.kapa.ai/retrieval/frameworks/langchain) | | | [⟦T188⟧](https://pypi.org/project/langchain-kapa-ai/) | [  ⟦T332⟧](https://pypi.org/project/langchain-kapa-ai/) |
+| [⟦T189⟧](https://smabbler.gitbook.io/smabbler/api-rag/smabblers-api-rag) | | | [⟦T190⟧](https://pypi.org/project/langchain-galaxia-retriever/) | [  ⟦T333⟧](https://pypi.org/project/langchain-galaxia-retriever/) |
+| [⟦T191⟧](https://alphai.io/developers#langchain) | | | [⟦T192⟧](https://pypi.org/project/langchain-alphai/) | [  ⟦T334⟧](https://pypi.org/project/langchain-alphai/) |
+| [⟦T193⟧](https://coalent.ai/docs) | ✅ | ❌ | [⟦T194⟧](https://pypi.org/project/langchain-coalent/) | [  ⟦T335⟧](https://pypi.org/project/langchain-coalent/) |
+| [⟦T195⟧](https://j1c.github.io/langchain-arxiv-retriever) | | | [⟦T196⟧](https://pypi.org/project/langchain-arxiv-retriever/) | [  ⟦T336⟧](https://pypi.org/project/langchain-arxiv-retriever/) |
+| [⟦T197⟧](https://github.com/priya-sundaram-dev/whoosh/tree/main/integrations/langchain-whoosh#readme) | ✅ | ❌ | [⟦T198⟧](https://pypi.org/project/langchain-whoosh/) | [  ⟦T337⟧](https://pypi.org/project/langchain-whoosh/) |
+| [⟦T199⟧](https://docs.igpt.ai/docs/sdks/langchain#igpt-search-retriever) | | | [⟦T200⟧](https://pypi.org/project/langchain-igpt/) | [  ⟦T338⟧](https://pypi.org/project/langchain-igpt/) |
+| [⟦T201⟧](https://github.com/meetdewey/langchain-dewey) | ❌ | ✅ | [⟦T202⟧](https://pypi.org/project/langchain-dewey/) | [  ⟦T339⟧](https://pypi.org/project/langchain-dewey/) |
+| [⟦T203⟧](https://docs.vectorize.io/rag-pipelines/retrieval-endpoint#access-tokens) | | | [⟦T204⟧](https://pypi.org/project/langchain-vectorize/) | [  ⟦T340⟧](https://pypi.org/project/langchain-vectorize/) |
+| [⟦T205⟧](https://docs.cognee.ai/) | | | [⟦T206⟧](https://pypi.org/project/langchain-cognee/) | [  ⟦T341⟧](https://pypi.org/project/langchain-cognee/) |
+| [⟦T207⟧](https://github.com/ashishsinha1602/langchain-schemagate#readme) | | | [⟦T208⟧](https://pypi.org/project/langchain-schemagate/) | [  ⟦T342⟧](https://pypi.org/project/langchain-schemagate/) |
+| [⟦T209⟧](https://github.com/agentmail-to/langchain-agentmail) | | | [⟦T210⟧](https://pypi.org/project/langchain-agentmail/) | [  ⟦T343⟧](https://pypi.org/project/langchain-agentmail/) |
 | [⟦T211⟧](https://github.com/urraf/langchain-stackoverflow#readme) | | | [⟦T212⟧](https://pypi.org/project/langchain-stackoverflow/) | [  ⟦T344⟧](https://pypi.org/project/langchain-stackoverflow/) |
-| [⟦T213⟧](https://pypi.org/project/langchain-hugging-bay/0.1.0/) | | | [⟦T214⟧](https://pypi.org/project/langchain-hugging-bay/) | [  ⟦T345⟧](https://pypi.org/project/langchain-hugging-bay/) |
-| [⟦T215⟧](https://quanticdata.io/docs/) | | | [⟦T216⟧](https://pypi.org/project/langchain-quanticdata/) | [  ⟦T346⟧](https://pypi.org/project/langchain-quanticdata/) |
+| [⟦T213⟧](https://github.com/urraf/langchain-stackoverflow#readme) | | | [⟦T214⟧](https://pypi.org/project/langchain-stackoverflow/) | [  ⟦T345⟧](https://pypi.org/project/langchain-stackoverflow/) |
+| [⟦T215⟧](https://pypi.org/project/langchain-hugging-bay/0.1.0/) | | | [⟦T216⟧](https://pypi.org/project/langchain-hugging-bay/) | [  ⟦T346⟧](https://pypi.org/project/langchain-hugging-bay/) |
 | [⟦T217⟧](https://github.com/Keirolabs-API/langchain-keiro) | ❌ | ✅ | [⟦T218⟧](https://pypi.org/project/langchain-keiro/) | [  ⟦T347⟧](https://pypi.org/project/langchain-keiro/) |
-| [⟦T219⟧](https://github.com/urraf/langchain-playstore#readme) | | | [⟦T220⟧](https://pypi.org/project/langchain-playstore/) | [  ⟦T348⟧](https://pypi.org/project/langchain-playstore/) |
-| [⟦T221⟧](https://github.com/urraf/langchain-playstore#readme) | | | [⟦T222⟧](https://pypi.org/project/langchain-playstore/) | [  ⟦T349⟧](https://pypi.org/project/langchain-playstore/) |
-| [⟦T223⟧](https://github.com/urraf/langchain-reddit#readme) | | | [⟦T224⟧](https://pypi.org/project/langchain-reddit/) | [  ⟦T350⟧](https://pypi.org/project/langchain-reddit/) |
+| [⟦T219⟧](https://github.com/urraf/langchain-hackernews#readme) | | | [⟦T220⟧](https://pypi.org/project/langchain-hackernews/) | [  ⟦T348⟧](https://pypi.org/project/langchain-hackernews/) |
+| [⟦T221⟧](https://github.com/urraf/langchain-hackernews#readme) | | | [⟦T222⟧](https://pypi.org/project/langchain-hackernews/) | [  ⟦T349⟧](https://pypi.org/project/langchain-hackernews/) |
+| [⟦T223⟧](https://github.com/urraf/langchain-hackernews#readme) | | | [⟦T224⟧](https://pypi.org/project/langchain-hackernews/) | [  ⟦T350⟧](https://pypi.org/project/langchain-hackernews/) |
 | [⟦T225⟧](https://github.com/urraf/langchain-reddit#readme) | | | [⟦T226⟧](https://pypi.org/project/langchain-reddit/) | [  ⟦T351⟧](https://pypi.org/project/langchain-reddit/) |
-| [⟦T227⟧](https://github.com/urraf/langchain-reddit#readme) | | | [⟦T228⟧](https://pypi.org/project/langchain-reddit/) | [  ⟦T352⟧](https://pypi.org/project/langchain-reddit/) || [⟦T229⟧](https://github.com/Xylos-Labs/langchain-agent-memory-mini#retriever) | ✅ | ❌ | [⟦T230⟧](https://pypi.org/project/langchain-agent-memory-mini/) | [  ⟦T353⟧](https://pypi.org/project/langchain-agent-memory-mini/) |
-| [⟦T231⟧](https://github.com/urraf/langchain-hackernews#readme) | | | [⟦T232⟧](https://pypi.org/project/langchain-hackernews/) | [  ⟦T354⟧](https://pypi.org/project/langchain-hackernews/) |
-| [⟦T233⟧](https://github.com/urraf/langchain-hackernews#readme) | | | [⟦T234⟧](https://pypi.org/project/langchain-hackernews/) | [  ⟦T355⟧](https://pypi.org/project/langchain-hackernews/) |
-| [⟦T235⟧](https://github.com/urraf/langchain-hackernews#readme) | | | [⟦T236⟧](https://pypi.org/project/langchain-hackernews/) | [  ⟦T356⟧](https://pypi.org/project/langchain-hackernews/) |
-| [⟦T237⟧](https://docs.cala.ai) | ❌ | ✅ | [⟦T238⟧](https://pypi.org/project/langchain-cala/) | [  ⟦T357⟧](https://pypi.org/project/langchain-cala/) |
-| [⟦T239⟧](https://github.com/jfouret/langchain-imap) | | | [⟦T240⟧](https://pypi.org/project/langchain-imap/) | [  ⟦T358⟧](https://pypi.org/project/langchain-imap/) |
-| [⟦T241⟧](https://greennode.ai/) | | | [⟦T242⟧](https://pypi.org/project/langchain-greennode/) | [  ⟦T359⟧](https://pypi.org/project/langchain-greennode/) |
-| [⟦T243⟧](https://engram.ai/) | | | [⟦T244⟧](https://pypi.org/project/langchain-engram/) | [  ⟦T360⟧](https://pypi.org/project/langchain-engram/) |
-| [⟦T245⟧](https://perigon.io/docs/api/intro) | | | [⟦T246⟧](https://pypi.org/project/langchain-perigon/) | [  ⟦T361⟧](https://pypi.org/project/langchain-perigon/) |
-| [⟦T247⟧](https://github.com/TimBMK/langchain-zotero-retriever) | | | [⟦T248⟧](https://pypi.org/project/langchain-zotero-retriever/) | [  ⟦T362⟧](https://pypi.org/project/langchain-zotero-retriever/) |
-| [⟦T249⟧](https://mnemoverse.com/docs/api/langchain) | | | [⟦T250⟧](https://pypi.org/project/langchain-mnemoverse/) | [  ⟦T363⟧](https://pypi.org/project/langchain-mnemoverse/) |
+| [⟦T227⟧](https://github.com/urraf/langchain-reddit#readme) | | | [⟦T228⟧](https://pypi.org/project/langchain-reddit/) | [  ⟦T352⟧](https://pypi.org/project/langchain-reddit/) |
+| [⟦T229⟧](https://github.com/urraf/langchain-reddit#readme) | | | [⟦T230⟧](https://pypi.org/project/langchain-reddit/) | [  ⟦T353⟧](https://pypi.org/project/langchain-reddit/) || [⟦T231⟧](https://greennode.ai/) | | | [⟦T232⟧](https://pypi.org/project/langchain-greennode/) | [  ⟦T354⟧](https://pypi.org/project/langchain-greennode/) |
+| [⟦T233⟧](https://github.com/urraf/langchain-playstore#readme) | | | [⟦T234⟧](https://pypi.org/project/langchain-playstore/) | [  ⟦T355⟧](https://pypi.org/project/langchain-playstore/) |
+| [⟦T235⟧](https://github.com/urraf/langchain-playstore#readme) | | | [⟦T236⟧](https://pypi.org/project/langchain-playstore/) | [  ⟦T356⟧](https://pypi.org/project/langchain-playstore/) |
+| [⟦T237⟧](https://quanticdata.io/docs/) | | | [⟦T238⟧](https://pypi.org/project/langchain-quanticdata/) | [  ⟦T357⟧](https://pypi.org/project/langchain-quanticdata/) |
+| [⟦T239⟧](https://github.com/Xylos-Labs/langchain-agent-memory-mini#retriever) | ✅ | ❌ | [⟦T240⟧](https://pypi.org/project/langchain-agent-memory-mini/) | [  ⟦T358⟧](https://pypi.org/project/langchain-agent-memory-mini/) |
+| [⟦T241⟧](https://docs.cala.ai) | ❌ | ✅ | [⟦T242⟧](https://pypi.org/project/langchain-cala/) | [  ⟦T359⟧](https://pypi.org/project/langchain-cala/) |
+| [⟦T243⟧](https://github.com/jfouret/langchain-imap) | | | [⟦T244⟧](https://pypi.org/project/langchain-imap/) | [  ⟦T360⟧](https://pypi.org/project/langchain-imap/) |
+| [⟦T245⟧](https://engram.ai/) | | | [⟦T246⟧](https://pypi.org/project/langchain-engram/) | [  ⟦T361⟧](https://pypi.org/project/langchain-engram/) |
+| [⟦T247⟧](https://perigon.io/docs/api/intro) | | | [⟦T248⟧](https://pypi.org/project/langchain-perigon/) | [  ⟦T362⟧](https://pypi.org/project/langchain-perigon/) |
+| [⟦T249⟧](https://github.com/TimBMK/langchain-zotero-retriever) | | | [⟦T250⟧](https://pypi.org/project/langchain-zotero-retriever/) | [  ⟦T363⟧](https://pypi.org/project/langchain-zotero-retriever/) |
 | [⟦T251⟧](https://github.com/nullure/langchain-openmemory) | | | [⟦T252⟧](https://pypi.org/project/langchain-openmemory/) | [  ⟦T364⟧](https://pypi.org/project/langchain-openmemory/) |
 
 ***
