@@ -6,7 +6,7 @@
 
 代理的环境如何划分其踪迹、如何选择一个踪迹以及该组的哪些部分是固定的。
 
-*环境*记录代理在生成跟踪时运行的位置。 [agent](/langsmith/agent-registry#agent) 记录的每条踪迹都准确地落在其一个环境中，该环境是从固定的四个环境中提取的。
+*环境*记录代理在生成跟踪时运行的位置。 [agent](/langsmith/agent-registry#agent) 记录的每一条轨迹都准确地落在其一个环境中，该环境是从固定的四个环境中提取的。
 
 由于环境随跟踪一起移动，因此代理运行的位置是跟踪本身的属性。
 
@@ -21,9 +21,9 @@
 
 代理拥有四个中的多少个取决于[how it was created](/langsmith/create-an-agent)。代理[built in LangSmith Studio](/langsmith/build-an-agent)仅从**生产**开始，其他每个代理都会在第一次向其发送跟踪时出现。以任何其他方式创建的代理都从所有四个开始。
 
-除了保持每个环境的痕迹分开之外，LangSmith 不为选择附加任何行为。环境不会改变代理的检测方式，并且相同的构建可以通过更改其[agent addressing](/langsmith/log-traces-to-agent)来报告到不同的环境。
+LangSmith 保持每个环境的痕迹分离。您也可以[scope LLM Gateway policies by environment](/langsmith/llm-gateway-spend-policies#target-agents-and-environments)。环境不会改变代理的检测方式，并且相同的构建可以通过更改其[agent addressing](/langsmith/log-traces-to-agent)来报告到不同的环境。
 
-## 选择环境无论 LangSmith 需要一个环境而不是所有环境，它都会使用相同的控件：一个显示当前环境的按钮，用于打开列表。它按上面的顺序列出代理的环境。
+## 选择环境无论 LangSmith 需要一个环境而不是所有环境，它都会使用相同的控件：一个显示当前环境的按钮，该按钮可打开列表。它按上面的顺序列出代理的环境。
 
 您到达时选择的环境取决于部分：
 

@@ -22,11 +22,11 @@
 | - | - |
 |缓慢摄取|将挂起的任务和重试与[Queues](#queues)中的繁忙和总工作线程槽进行比较。 |
 |慢查询 |将 [LangSmith request latency](#langsmith-services) 与 [SmithDB](#smithdb) 入学等待和拒绝进行比较。 |
-|数据库瓶颈 |检查[PostgreSQL](#postgresql)连接、锁定和 I/O 时间。 |
+|数据库瓶颈 |检查[PostgreSQL](#postgresql)连接、锁和I/O时间。 |
 |内存压力|将 [Redis](#redis) 逐出与内存使用情况进行比较，或检查 [SmithDB](#smithdb) pod 内存与其限制。 |
 |储存压力|检查 [ClickHouse](#clickhouse) 可用磁盘空间或 [SmithDB](#smithdb) 压缩积压。 |
 |迁移停滞 |比较 [SmithDB migration](#smithdb-migration) 中已完成的任务和迁移的行。 |
-|评估失败或延迟 |检查 [automation rule](#automation-rules) 结果和拾取延迟。 |
+|评估失败或延迟 |检查 [automation rule](#automation-rules) 结果和接听延迟。 |
 
 ## 本地监控您的实例
 
@@ -54,7 +54,7 @@ LangSmith 查询配置的 PostgreSQL 数据库和 Redis 实例的队列。您的
 
 * **`env`和`self_hosted.env`**：收集器将原始`env`（默认`ls_self_hosted`）复制到`self_hosted.env`，并将`env`设置为`self_hosted`。
 * **`customer.id` 和 `customer.name`**：收集器从您的许可证中获取这些值。 LangSmith v0.18 及更早版本也可以将它们包含在出站负载中。
-* **`installation.id` 和 `installation.name`**：LangSmith v0.19 及更高版本发送安装 ID，如果您设置了 `config.installationName`，则发送安装名称。
+* **`installation.id` 和 `installation.name`**：LangSmith v0.19 及更高版本发送安装 ID，如果设置 `config.installationName`，则发送安装名称。
 
 收集器仅保留这些数据点属性：
 
@@ -80,6 +80,7 @@ LangSmith 查询配置的 PostgreSQL 数据库和 Redis 实例的队列。您的
 | `self_hosted_langsmith_pg_pool_idle` |仪表|服务的 PostgreSQL 连接池中的空闲连接。 |
 | `self_hosted_langsmith_pg_pool_used` |仪表|服务的 PostgreSQL 连接池中已使用的连接。 |
 | `self_hosted_langsmith_runs_batch_count` |直方图|每个摄取批次处理的运行。 |
+| `self_hosted_langsmith_ingest_request_decompressed_bytes_total` |专柜|解压后读取的跟踪摄取请求正文字节。 |
 | `self_hosted_langsmith_upserted_feedbacks` |专柜|更新插入的反馈总数。 |
 | `self_hosted_langsmith_upserted_runs` |专柜|更新插入的运行总数。 |
 
@@ -96,7 +97,7 @@ LangSmith 工作线程消耗的 Redis 支持的队列的深度。|公制|类型 
 | `self_hosted_langsmith_asynq_ingestion_worker_slots_busy` |仪表| v0.19 |占用运行摄取队列的工作线程上正在使用的任务槽。 |
 | `self_hosted_langsmith_asynq_adhoc_queue_pending` |仪表| |后台作业队列中处于挂起状态的任务。 |
 | `self_hosted_langsmith_asynq_adhoc_queue_active` |仪表| |后台作业队列中处于活动状态的任务。 |
-| `self_hosted_langsmith_asynq_adhoc_queue_scheduled` |仪表| |后台作业队列中处于预定状态的任务。 |
+| `self_hosted_langsmith_asynq_adhoc_queue_scheduled` |仪表| |后台作业队列中处于调度状态的任务。 |
 | `self_hosted_langsmith_asynq_adhoc_queue_retry` |仪表| |后台作业队列中处于重试状态的任务。 |
 | `self_hosted_langsmith_asynq_github_outcomes_queue_pending` |仪表| | GitHub 结果队列中处于待处理状态的任务。 |
 | `self_hosted_langsmith_asynq_github_outcomes_queue_active` |仪表| | GitHub 结果队列中处于活动状态的任务。 |
@@ -241,7 +242,7 @@ LangSmith 收集迁移指标，而 `smithdb.langsmith.migration.enabled` 是 `tr
 | `self_hosted_pg_idle_in_transaction_max_age_seconds` |仪表| v0.19 |事务中连接空闲的最长时间。 |
 | `self_hosted_pg_active_sessions` |仪表| v0.19 |按等待事件类型划分的活动会话。 `CPU` 表示运行时没有等待事件。 |
 | `self_hosted_pg_xid_age` |仪表| v0.19 |服务器上所有数据库的最高冻结事务 ID 期限。 |
-| `self_hosted_pg_replication_lag_seconds` |仪表| v0.19 |备用数据库的复制重播延迟，或主数据库上报告的最高副本延迟。仅当数据库角色可以从连接的副本读取非空重播延迟时，主节点才会发送此指标。具有 `pg_read_all_stats` 权限的超级用户和角色（包括 `pg_monitor`）可以读取所有复制会话的重播延迟。 |
+| `self_hosted_pg_replication_lag_seconds` |仪表| v0.19 |备用数据库的复制重播延迟，或主数据库上报告的最高副本延迟。仅当数据库角色可以从连接的副本读取非空重播延迟时，主节点才会发送此指标。具有 `pg_read_all_stats` 权限（包括 `pg_monitor`）的超级用户和角色可以读取所有复制会话的重播延迟。 |
 
 ### Redis
 

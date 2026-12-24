@@ -5,4 +5,4 @@
 # 列出工具包
 
 /langsmith/tool-gateway-openapi.json 获取 /v1/managed-tools/kits
-按 ID 顺序列出工作区的工具包和您的个人工具包，这是使用 POST 创建的工具包的创建顺序。需要 mcp 服务器：读取。以您自己的身份打电话。物品省略工具；获取一个套件来查看其工具。
+按 ID 顺序列出工作区的工具包和您的个人工具包，这是使用 POST 创建的工具包的创建顺序。需要工具包：read 或 mcp-servers：read。以您自己的身份打电话。物品省略工具；获取一个套件来查看其工具。

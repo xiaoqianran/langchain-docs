@@ -64,7 +64,7 @@ LLM 网关记录其路由的每个请求，因此您可以监控代理的花费�
 
 * **每小时、每日或每周平均**：实体的总支出除以时间段数量。
 * **支出份额**：实体支出的百分比。
-* **总支出**：实体在选定时间范围内的总支出。要下载该表，请单击时间范围旁边的 **导出 CSV** 图标。该文件涵盖当前细分、过滤器和时间范围的每个实体，包括表尚未加载的行，最多 100 个实体。来自任何其他实体的支出都显示在 **其他** 行中，因此文件的总计与摘要卡匹配。
+* **总支出**：实体在选定时间范围内的总支出。要下载该表，请单击时间范围旁边的 **导出 CSV** 图标。该文件涵盖当前细分、过滤器和时间范围的每个实体，包括表尚未加载的行，最多 100 个实体。来自任何其他实体的支出都会显示在 **其他** 行中，因此文件的总计与摘要卡相匹配。
 
 要向下钻取，请选择一行以打开该实体的详细视图。从**分组依据**中选择一个维度以进一步细分其支出，例如按用户或自定义标头划分的 API 密钥支出。详细视图有自己的过滤器、时间范围和粒度控件，这些控件不会更改主视图上的控件。
 
@@ -90,7 +90,7 @@ LLM 网关记录其路由的每个请求，因此您可以监控代理的花费�
 添加图表需要`charts:create`权限：
 
 1. 在 LLM 网关中，选择 **监控** 选项卡。
-2. 单击“**+ 图表**”打开图表创建窗格，或将“**图表**”拖到仪表板上所需的位置。
+2. 单击**+ 图表** 打开图表创建窗格，或将**图表** 拖至仪表板上所需的位置。
 3. 配置图表的指标、过滤器、分组和可视化。此仪表板上的图表读取自 `gateway` 项目。对于每个选项，请参阅[Chart configuration](/langsmith/dashboards#chart-configuration)。
 4. 单击“**创建**”。要在图表之间添加注释，请单击或拖动 **+ 文本**。要重新排序图表或设置仪表板的时间范围，请参阅[Arrange your dashboard](/langsmith/dashboards#arrange-your-dashboard)。
 
@@ -108,7 +108,7 @@ LLM 网关中的 **警报** 选项卡在工作区的 `gateway` 跟踪项目上�
 4. 定义条件和通知渠道。这些警报的工作方式与任何其他警报相同。对于每个选项，请参阅 [Step 3: Define alert conditions](/langsmith/alerts#step-3-define-alert-conditions) 和 [Step 4: Configure notification channel](/langsmith/alerts#step-4-configure-notification-channel)。
 5. 单击**创建警报**。
 
-## 另请参阅* [Spend policies](/langsmith/llm-gateway-spend-policies)：组织、工作区、用户和 API 密钥的支出上限。
+## 另请参阅* [Spend policies](/langsmith/llm-gateway-spend-policies)：组织、工作区或 API 密钥等范围的支出上限。
 * [Header-based policies](/langsmith/llm-gateway-header-policies)：发送**自定义维度**分组所依据的请求标头，并限制每个标头值的支出。
 * [View LLM Gateway traces](/langsmith/llm-gateway-traces)：检查支出和图表背后的各个请求。
 * [Monitor agents with dashboards](/langsmith/dashboards)：构建和配置自定义仪表板。

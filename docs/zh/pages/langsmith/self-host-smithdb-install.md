@@ -16,9 +16,8 @@
 >
 > 在开始将现有安装迁移到 SmithDB 之前，请完成 [SDK and API migration](/langsmith/smithdb-sdk-migration)。在 ClickHouse 仍在使用的情况下，升级 SDK 并替换已弃用的 SDK 方法和直接 API 调用。
 >
-> 在 LangSmith v0.18 或更高版本上，管理员可以 [identify callers and contact their owners](/langsmith/smithdb-sdk-migration#find-callers-of-deprecated-endpoints)。* 在开始之前通过 [Support Portal](https://support.langchain.com/) 联系 LangChain，以便团队可以审查您的基础设施计划。
-* 在开始之前设置[SmithDB observability](/langsmith/self-host-smithdb-observability)。以下步骤使用指标来验证每个阶段。
-* 从 Kubernetes 上正在运行的 LangSmith 安装开始。对于LangSmith 0.17 上的新安装，请参阅[Install without ClickHouse](#install-without-clickhouse)。
+> 在 LangSmith v0.18 或更高版本上，管理员可以 [identify callers and contact their owners](/langsmith/smithdb-sdk-migration#find-callers-of-deprecated-endpoints)。* 在开始之前设置[SmithDB observability](/langsmith/self-host-smithdb-observability)。以下步骤使用指标来验证每个阶段。
+* 从 Kubernetes 上运行的 LangSmith 安装开始。对于LangSmith 0.17 上的新安装，请参阅[Install without ClickHouse](#install-without-clickhouse)。
 * 一次升级一个主要版本，直到安装满足 [cloud support](/langsmith/self-host-smithdb#cloud-support) 最低要求：AWS (EKS) 和 GCP (GKE) 上使用 Helm 图表 `0.16.14` 或更高版本的 LangSmith 0.16，或 Azure (AKS) 上的 LangSmith 0.17。遵循[upgrade guide](/langsmith/self-host-upgrades)。
 * 保留当前安装的 Helm 值。本指南向其中添加 SmithDB 配置。
 * 确认您可以直接或通过 GitOps 工作流程将 LangSmith Helm 版本应用到集群。
@@ -29,12 +28,12 @@
 
 ### 步骤 1. 准备支持基础设施
 
-按照[Prepare SmithDB supporting infrastructure](/langsmith/self-host-smithdb-infrastructure)提供：* 专用的 PostgreSQL 18 或更高版本元存储
+按照[Prepare SmithDB supporting infrastructure](/langsmith/self-host-smithdb-infrastructure)提供：
+
+* 专用的 PostgreSQL 18 或更高版本元存储
 * 具有工作负载身份或等效凭证的专用对象存储
 * SmithDB 的缓存存储：网络连接磁盘或本地 SSD，以获得最佳缓存性能
-* 网络连接和包含元存储连接详细信息的 Kubernetes Secret
-
-记录 Helm 图表所需的对象存储配置、元存储 Secret 和键映射、服务帐户身份以及缓存设置。
+* 网络连接和包含元存储连接详细信息的 Kubernetes Secret记录 Helm 图表所需的对象存储配置、元存储 Secret 和键映射、服务帐户身份以及缓存设置。
 
 在此步骤结束时，SmithDB Helm 值的共享基础设施部分可能如下所示。保持 SmithDB 禁用直到第 3 步。
 
@@ -105,7 +104,9 @@
 >         accessKeySecretKey: ""
 > ```
 
-### 步骤2.升级到所需的LangSmith版本SmithDB 需要 [Cloud support](/langsmith/self-host-smithdb#cloud-support) 中列出的 LangSmith 版本。在启用 SmithDB 之前升级到它。保留现有的 ClickHouse 配置并禁用 SmithDB：
+### 步骤2.升级到所需的LangSmith版本
+
+SmithDB 需要 [Cloud support](/langsmith/self-host-smithdb#cloud-support) 中列出的 LangSmith 版本。在启用 SmithDB 之前升级到它。保留现有的 ClickHouse 配置并禁用 SmithDB：
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 smithdb:
@@ -114,9 +115,7 @@ smithdb:
 
 应用升级并验证现有 LangSmith Pod 是否正在运行并且迁移作业是否已完成。在继续之前解决升级失败的问题。
 
-### 步骤 3. 配置和部署 SmithDB 服务
-
-在启用 SmithDB 之前，请选择 [deployment mode](/langsmith/self-host-smithdb-scale#choose-a-deployment-mode) 和从 [Configure SmithDB for scale](/langsmith/self-host-smithdb-scale) 中经过测试的基线。配置其副本计数以及每个副本的 CPU、内存和缓存大小，并确认集群可以配置总数。
+### 步骤 3. 配置和部署 SmithDB 服务在启用 SmithDB 之前，请选择 [deployment mode](/langsmith/self-host-smithdb-scale#choose-a-deployment-mode) 和从 [Configure SmithDB for scale](/langsmith/self-host-smithdb-scale) 中经过测试的基线。配置其副本计数以及每个副本的 CPU、内存和缓存大小，并确认集群可以配置总数。
 
 将步骤 1 中准备的基础设施值和您选择的规模基准合并到现有 LangSmith 值中。保持现有 ClickHouse 配置不变，然后启用 SmithDB 服务而不更改 LangSmith 摄取或查询：
 
@@ -141,7 +140,9 @@ kubectl get job -n NAMESPACE HELM_RELEASE-smithdb-metastore-migration
 
 SmithDB 组件在启动时验证元存储和对象存储连接，因此正在运行的 pod 已经确认了两者。卡在 `Pending` 或 `CrashLoopBackOff` 的 Pod 则不会。参见[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting#supporting-infrastructure)。
 
-在这些检查通过之前，请勿启用 LangSmith 集成标志。### 步骤 4. 启用双重摄取
+在这些检查通过之前，请勿启用 LangSmith 集成标志。
+
+### 步骤 4. 启用双重摄取
 
 开始写入 SmithDB，同时继续写入 ClickHouse：
 
@@ -156,9 +157,7 @@ smithdb:
       enabled: false
 ```
 
-按以下顺序验证双摄取路径：
-
-1. **路由**：`sdb_ingestion_enabled`为`true`，`sdb_query_enabled`为`false`。
+按以下顺序验证双摄取路径：1. **路由**：`sdb_ingestion_enabled`为`true`，`sdb_query_enabled`为`false`。
 2. **流量**：当流量到达时，`ingest_flush_count` 增加。平坦计数器意味着写入未到达对象存储。
 3. **容量**：`langsmith_asynq_ingestion_queue_pending`在包括流量高峰的时期保持较低且稳定。持续增长意味着摄入量不足。在步骤5或步骤6之前用[Configure SmithDB for scale](/langsmith/self-host-smithdb-scale)解决。
 
@@ -177,7 +176,9 @@ curl -s https://LANGSMITH_HOST/api/v1/info | jq '.instance_flags | {sdb_ingestio
 * **迁移**：按照[Migrate ClickHouse history to SmithDB](/langsmith/self-host-smithdb-migrate)，然后返回此处进行查询割接。
 * **将其留在 ClickHouse**：跳过迁移。现有数据保留在 ClickHouse 中，但在割接后无法通过LangSmith 查询，除非查询定向回 ClickHouse。
 
-### 步骤 6. 将查询切换到 SmithDB在双摄取正常且任何 ClickHouse 迁移完成后，启用 SmithDB 支持的查询：
+### 步骤 6. 将查询切换到 SmithDB
+
+在双摄取正常且任何 ClickHouse 迁移完成后，启用 SmithDB 支持的查询：
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 smithdb:
@@ -194,13 +195,11 @@ smithdb:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl -s https://LANGSMITH_HOST/api/v1/info | jq '.instance_flags | {sdb_ingestion_enabled, sdb_query_enabled}'
-```
-
-然后在 LangSmith UI 和 API 中验证跟踪、项目、过滤器和时间范围，并继续监控摄取和查询错误。
+```然后在 LangSmith UI 和 API 中验证跟踪、项目、过滤器和时间范围，并继续监控摄取和查询错误。
 
 > [!警告]
 >
-> 此步骤不要禁用 ClickHouse。要从现有安装中删除 ClickHouse，请按照 LangSmith 0.18 上的 [Decommission ClickHouse](/langsmith/self-host-smithdb-decommission-clickhouse) 操作。
+> 此步骤不要禁用 ClickHouse。要从现有安装中删除 ClickHouse，请按照 LangSmith 0.18 上的 [Decommission ClickHouse](/langsmith/self-host-smithdb-decommission-clickhouse) 进行操作。
 
 ## 不使用 ClickHouse 安装
 
@@ -224,7 +223,7 @@ smithdb:
 
 ## 故障排除
 
-如果安装期间或安装后出现故障，请参阅[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting)或通过[Support Portal](https://support.langchain.com/)联系LangChain。
+如果安装过程中或安装后出现故障，请参阅[Troubleshoot SmithDB](/langsmith/self-host-smithdb-troubleshooting)或通过[Support Portal](https://support.langchain.com/)联系LangChain。
 
 ***
 

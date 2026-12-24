@@ -8,7 +8,7 @@ LangSmith Cloud sends and receives traffic on static IP addresses. Allowlist the
 
 > [!NOTE]
 >
-> To limit which addresses can reach your LangSmith organization, see [Restrict access with an IP allowlist](/langsmith/ip-allowlist). To limit which addresses can reach an Agent Server you deploy on LangSmith Cloud, see [Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist).
+> To limit which addresses can reach your LangSmith organization, see [Restrict access with an IP allowlist](/langsmith/ip-allowlist). To limit which addresses can reach an Agent Server you deploy in a GCP region of LangSmith Cloud, see [Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist).
 
 ## Egress from LangChain SaaS
 

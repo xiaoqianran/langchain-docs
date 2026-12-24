@@ -5355,6 +5355,28 @@
           "rel": "langsmith/smith-api/custom-apps/update-a-custom-app.md"
         }
       ],
+      "custom_views": [
+        {
+          "title": "Create a thread details view",
+          "rel": "langsmith/smith-api/custom_views/create-a-thread-details-view.md"
+        },
+        {
+          "title": "Delete a thread details view",
+          "rel": "langsmith/smith-api/custom_views/delete-a-thread-details-view.md"
+        },
+        {
+          "title": "Get a tracing view",
+          "rel": "langsmith/smith-api/custom_views/get-a-tracing-view.md"
+        },
+        {
+          "title": "List workspace or agent tracing views",
+          "rel": "langsmith/smith-api/custom_views/list-workspace-or-agent-tracing-views.md"
+        },
+        {
+          "title": "Update a thread details view",
+          "rel": "langsmith/smith-api/custom_views/update-a-thread-details-view.md"
+        }
+      ],
       "data_planes": [
         {
           "title": "Create a new data plane",

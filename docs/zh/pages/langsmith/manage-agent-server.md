@@ -6,7 +6,7 @@
 
 为LangSmith云上的代理服务器配置存储库、分支和自动更新，或将其删除。
 
-管理LangSmith云上代理服务器的存储库、分支和自动更新设置。您还可以在不再需要代理服务器时将其删除。
+管理 LangSmith 云上代理服务器的存储库、分支和自动更新设置。您还可以在不再需要代理服务器时将其删除。
 
 ## 配置代理服务器设置
 
@@ -17,10 +17,10 @@
 3. （可选）要从不同的 GitHub 存储库进行构建，请选择 **更改存储库** 并选择存储库。详情请参见[Change the repository](#change-the-repository)。
 4. 根据需要更新 **Git Ref（分支或标签）**。输入分支名称或完整标签引用，例如 `refs/tags/v1.0.0`。
 5. 对于分支，启用或禁用**推送时部署**。此选项对标签不可用。
-6. （可选）要限制哪些 IP 地址可以访问代理服务器，请将它们添加到 **网络访问** 下。详情请参见[Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist)。
-7.（可选）要使用您拥有的子域，[set up a custom domain](/langsmith/agent-server-custom-domain)。
+6. （可选）要限制哪些 IP 地址可以访问代理服务器，请将它们添加到 **网络访问** 下。此设置仅适用于 LangSmith 云的 GCP 区域中的代理服务器。详情请参见[Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist)。
+7.（可选）要使用您拥有的子域，[set up a custom domain](/langsmith/agent-server-custom-domain)。分支和标签创建或删除事件不会触发修订。仅推送到现有分支会触发更新。
 
-分支和标签创建或删除事件不会触发修订。仅推送到现有分支会触发更新。当多次推送快速连续发生时，LangSmith 将更新排队。当前构建完成后，LangSmith构建最近的提交并跳过其他排队的提交。
+当多次推送快速连续发生时，LangSmith 将更新排队。当前构建完成后，LangSmith构建最近的提交并跳过其他排队的提交。
 
 在旧版本关闭之前，更新会耗尽或等待活动后台运行。有关恢复行为和推出指南，请参阅[Update an Agent Server with active runs](/langsmith/agent-server-revisions#update-an-agent-server-with-active-runs)。
 
@@ -32,15 +32,15 @@
 
 要通过 API 更改存储库，请在 `PATCH /v2/deployments/{deployment_id}` 请求中发送 `source_config.repo_url`。欲了解更多信息，请参阅[Control plane API reference](/langsmith/api-ref-control-plane)。
 
-## 删除代理服务器
-
-> [选项卡] LangSmith 用户界面
+## 删除代理服务器> [标签] LangSmith 用户界面
 >
 > 删除代理服务器：
 >
 > 1. 从[LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-manage-agent-server)，选择**代理服务器**。
 > 2. 选择代理服务器的菜单图标，然后选择**删除**。
-> 3. 在确认模式中，选择**删除**。> [选项卡] LangGraph CLI
+> 3. 在确认模式中，选择**删除**。
+
+> [选项卡] LangGraph CLI
 >
 > 要查找代理服务器 ID，请运行：
 >

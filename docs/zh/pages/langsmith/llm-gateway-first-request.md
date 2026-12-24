@@ -86,7 +86,7 @@
 
 ## 故障排除
 
-对于`401`和`403`错误，请参阅[Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。对于 `424` 错误，请参阅 [Fix provider credential errors](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors)。模拟器会发出缺少权限的信号，但不会显示错误代码：
+对于`401`和`403`错误，请参阅[Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。对于 `424` 错误，请参阅 [Fix provider credential errors](/langsmith/llm-gateway-provider-authentication#fix-provider-credential-errors)。模拟器会发出缺少权限的信号，但不显示错误代码：
 
 |症状|原因 |修复 |
 | - | - | - |
@@ -97,7 +97,7 @@
 
 现在您可以通过网关发送请求，探索它的其他功能：
 
-* [Set a spend limit](/langsmith/llm-gateway-spend-policies)：按组织、工作区、API 密钥或用户划分的支出上限。
+* [Set a spend limit](/langsmith/llm-gateway-spend-policies)：工作空间或 API 密钥等范围的支出上限。
 * [Configure model routing](/langsmith/llm-gateway-fallbacks)：在**模型路由**选项卡中设置备份模型。
 * [API formats](/langsmith/llm-gateway-api-formats)：发送聊天完成、消息或响应请求。
 * [Set up coding agents](/langsmith/llm-gateway-coding-agents)：通过网关路由 Claude Code、Codex、Gemini CLI 或 Deep Agents Code。

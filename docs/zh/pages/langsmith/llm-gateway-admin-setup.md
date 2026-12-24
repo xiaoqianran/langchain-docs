@@ -46,11 +46,11 @@ API密钥需要`gateway:invoke`和`workspaces:read`权限才能调用网关。�
 
 可用政策：|政策 |它控制什么 |
 | - | - |
-| [Spend limits](/langsmith/llm-gateway-spend-policies) |组织、用户组、工作区、API 密钥或用户级​​别的硬上限。您的组织可能已在 **策略** 选项卡上设置了默认限制。 |
+| [Spend limits](/langsmith/llm-gateway-spend-policies) |组织、工作区或 API 密钥等范围的硬上限。您的组织可能已在 **策略** 选项卡上设置了默认限制。 |
 | [Rate limits](/langsmith/llm-gateway-rate-limit-policies) |时间窗口内的请求或令牌限制。 |
-| [Model access](/langsmith/llm-gateway-model-access-policies) |用户可以调用哪些型号。 |
+| [Model access](/langsmith/llm-gateway-model-access-policies) |呼叫者可以使用哪些型号。 |
 | [Header-based policies](/langsmith/llm-gateway-header-policies) |支出上限、速率限制和模型访问范围由自定义请求标头（例如客户、租户或成本中心标识符）确定。 |
-| [Data policies](/langsmith/llm-gateway-data-policy) |请求到达模型之前的 PII 和秘密检测和编辑，以及是否跟踪请求和响应正文。 |
+| [Data policies](/langsmith/llm-gateway-data-policy) |请求到达模型之前的 PII 和秘密检测和编辑，以及是否跟踪请求和响应主体。 |
 
 在企业计划中，创建、更新和删除策略记录在[audit logs](/langsmith/audit-logs)中。
 

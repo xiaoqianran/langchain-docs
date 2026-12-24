@@ -12,7 +12,7 @@
 
 基于标头的策略通过应用程序发送的请求标头（例如客户、租户或成本中心标识符）来确定网关策略的范围。使用 1 为每个标头值赋予其自己的限制，而无需为每个值发出单独的 [LangSmith API key](/langsmith/create-account-api-key)。
 
-相同的标题还可以归因于退款的支出。在“使用情况”选项卡上，“自定义维度”按标题值细分组支出。有关此方法以及其他归因支出的方法，请参阅[Attribute spend for chargebacks](/langsmith/llm-gateway-monitoring#attribute-spend-for-chargebacks)。
+相同的标题还可以归因于退款的支出。在“使用情况”选项卡上，“自定义维度”按标题值细分组支出。对于此方法以及其他归因支出的方法，请参阅[Attribute spend for chargebacks](/langsmith/llm-gateway-monitoring#attribute-spend-for-chargebacks)。
 
 策略通过以下两种方式之一使用标头：* **默认由标头分隔**：默认的 [spend](/langsmith/llm-gateway-spend-policies) 或 [rate limit](/langsmith/llm-gateway-rate-limit-policies) 策略将其限制独立应用于每个标头值。例如，由 `X-Gateway-Customer-Id` 分隔的默认工作空间支出限制在每个 [workspace](/langsmith/administration-overview#workspaces) 内给出 `acme` 和 `globex` 独立限制。默认值适用于其类型的每个主题，除非您将其固定到一个用户组、工作区、用户或 API 密钥。
 * **显式标头条件**：支出、速率限制或[model access](/langsmith/llm-gateway-model-access-policies)策略与一个确切的标头值匹配。例如，条件为`X-Gateway-Customer-Id: acme`的策略仅限制携带该值的请求。
@@ -34,7 +34,7 @@
 * **来电身份**：`organization_id`、`workspace_id`、`workspace_handle`、`user_id`、`user_email`、`api_key_id`、`api_key_short` 和 `auth_mode`。
 * **凭证和客户端**：`credential_source`、`provider_key_hint` 和 `user_agent`。
 * **适用政策**：`applied_policy_ids` 和 `applied_policy_names`。
-* **代理**：`agent_uuid`、`agent_id`和`agent_environment_id`。
+* **代理**：`agent_uuid`、`agent_id`、`agent_environment` 和 `agent_environment_id`。
 * **网关前缀密钥**：规范化名称以 `gateway` 开头的任何密钥。
 
 将 `ls_metadata_only` 或 `content_quota_exceeded` 设置为标头或 `X-Gateway-Metadata` 密钥的请求将被拒绝并显示 `400` 错误，因为网关自行设置这些密钥。> [!警告]
@@ -69,25 +69,25 @@ UI 仅针对默认支出限制提供标头分隔。要按标题分隔默认支�
 明确的支出、速率限制或模型访问策略可以匹配一个精确的标头值。使用显式策略为不同的标头值分配不同的限制。
 
 显式标头条件遵循以下规则：* **每个策略一个条件**：策略接受一个标头名称和一个值。
-* **一个主题范围**：将条件与组织、用户组、工作区、用户或 API 密钥范围相结合。主题方接受多个值并匹配其中的任何一个。
+* **一个主题范围**：将条件与组织、用户组、工作区、代理、用户或 API 密钥范围相结合。该策略与任何选定的主题相匹配。对于 **代理** 范围，如果您同时选择代理和环境，则请求必须与其中之一匹配。
 * **缺少标头不匹配**：没有配置标头的请求与策略不匹配。
-* **强制执行每个匹配策略**：同时匹配普通主题策略和具有标头条件的策略的请求对两者都计数，并且任何一个都可以阻止它。
-* **最多 10 个条件**：一份保单包含的主题条件总数不超过 10 个。
+* **限制堆栈**：同时匹配普通支出或速率限制以及具有标头条件的请求将对两者都计数。任何一种政策都可以阻止它。
+* **最多 10 个条件**：一个策略最多接受 10 个匹配器条目，包括标头条件。
 
-UI 提供了有关支出限制和费率限制的明确标头条件，但不提供默认标头条件。添加一个：1. 转至 **LLM Gateway** 并选择 **策略** 选项卡。
+UI 提供了有关支出限制和速率限制的明确标头条件，但不提供默认标头条件。添加一个：1. 转至 **LLM Gateway** 并选择 **策略** 选项卡。
 2. 单击**+ 策略**。
 3. 在**保单类型**下，选择**支出限额**或**费率限制**。
-4. 在**范围**下，选择主题类型，然后选择一个或多个主题。清除 **默认情况下应用于每个...** 复选框，因为选择它会隐藏标题条件。对于一个主题的支出限制，还请清除**自定义标题的单独限制**。
+4. 在**范围**下，选择主题类型，然后选择其目标。具有**代理**范围，[select agents, environments, or both](/langsmith/llm-gateway-spend-policies#target-agents-and-environments)。如果出现 **默认情况下应用于每个...** 复选框，请将其保留为清除状态。对于一个主题的支出限制，还请清除**自定义标题的单独限制**。
 5. 在 **自定义标头条件（可选）** 下，输入不带 `X-Gateway-` 前缀的 **标头名称**（例如，`Customer-Id`）和要匹配的 **标头值**（例如，`acme`）。
 6. 设置限制，然后单击“**创建策略**”。
 
-策略表的 **自定义维度** 列显示标题名称和值，例如 `Customer-Id: acme`。
+策略表的 **自定义维度** 列显示标头名称和值，例如 `Customer-Id: acme`。
 
 创建策略后，您无法在 UI 中编辑标头条件。要更改它，请删除策略并创建新策略，或通过 API 更新 `subject_matchers`。模型访问策略仅通过 API 接受标头条件。该条件缩小了策略范围，但不更改其层：模型访问策略的范围仅限于工作区，标头与其他工作区策略一起排名，因此匹配的请求必须满足所有这些策略。有关层如何相互覆盖的信息，请参阅[Policy overrides](/langsmith/llm-gateway-model-access-policies#policy-overrides)。 **模型访问**表显示工作区名称旁边的标题值。编辑表单不显示标题条件，但在 UI 中编辑策略会保留它。
 
 ## 每个最终客户的支出上限
 
-经销商或多租户应用程序通常从自己的后端调用网关，使用一个代表许多最终客户的[workspace-scoped API key](/langsmith/llm-gateway-authentication#use-a-workspace-scoped-key)。当每个客户需要不同的上限时，请使用显式标头条件。如果每个顾客都使用相同的盖子，则改为[separate one default spend limit by header](#separate-a-default-limit-by-header)。
+经销商或多租户应用程序通常从自己的后端调用网关，使用代表许多最终客户的一个[workspace-scoped API key](/langsmith/llm-gateway-authentication#use-a-workspace-scoped-key)。当每个客户需要不同的上限时，请使用显式标头条件。如果每个顾客都使用相同的盖子，则改为[separate one default spend limit by header](#separate-a-default-limit-by-header)。
 
 ### 步骤 1. 在每次通话时发送客户标头
 
@@ -312,10 +312,10 @@ curl -X POST "https://api.smith.langchain.com/v1/platform/gateway-policies" \
 
 支出上限和费率限制是不同的系列，因此最终客户可以在同一标头值上分别持有其中一项。
 
-## 另请参阅* [Spend policies](/langsmith/llm-gateway-spend-policies)：为组织、用户组、工作区、用户和 API 密钥设置成本上限。
+## 另请参阅* [Spend policies](/langsmith/llm-gateway-spend-policies)：为组织、工作区或 API 密钥等范围设置成本上限。
 * [Rate limit policies](/langsmith/llm-gateway-rate-limit-policies)：在滚动窗口中限制请求和令牌。
 * [Model access policies](/langsmith/llm-gateway-model-access-policies)：控制每个主体可以调用哪些模型。
-* [Monitor LLM Gateway activity](/langsmith/llm-gateway-monitoring)：按标题值细分支出并将其归因于退款。
+* [Monitor LLM Gateway activity](/langsmith/llm-gateway-monitoring)：按标头值细分支出并将其归因于退款。
 * [View LLM Gateway traces](/langsmith/llm-gateway-traces)：了解网关追踪到的地点以及谁可以配置策略。
 
 ***

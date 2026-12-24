@@ -10,7 +10,7 @@ LangSmith 云在静态 IP 地址上发送和接收流量。将它们列入您的
 
 > [!注意]
 >
-> 要限制哪些地址可以到达您的 LangSmith 组织，请参阅 [Restrict access with an IP allowlist](/langsmith/ip-allowlist)。要限制哪些地址可以到达您在LangSmith云上部署的代理服务器，请参阅[Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist)。
+> 要限制哪些地址可以到达您的 LangSmith 组织，请参阅 [Restrict access with an IP allowlist](/langsmith/ip-allowlist)。要限制哪些地址可以到达您在LangSmith云的 GCP 区域中部署的代理服务器，请参阅[Restrict inbound access to an Agent Server](/langsmith/deployment-ip-allowlist)。
 
 ## 来自 LangChain SaaS 的出站流量
 
@@ -78,6 +78,6 @@ GCP 美国、欧盟和亚太地区正在移至最后一行中的其他地址（`
 
 此列表仅适用于LangSmith云。 BYOC 或自托管部署在您自己的环境中使用负载均衡器。如果您的专用网络通过公共互联网（包括通过 BYOC 控制平面连接）到达云，请将您所在区域的云地址列入白名单。 AWS PrivateLink、GCP Private Service Connect 和 Azure Private Link 不使用这些地址。
 
-***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/cloud-ip-allowlist.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
