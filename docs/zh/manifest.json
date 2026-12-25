@@ -8716,10 +8716,10 @@
       "translatedAt": "2026-12-24T15:59:36.122Z"
     }
   },
-  "updatedAt": "2026-12-24T15:59:40.705Z",
+  "updatedAt": "2026-12-25T16:04:03.834Z",
   "stats": {
-    "translated": 31,
-    "skipped": 1893,
+    "translated": 0,
+    "skipped": 1924,
     "failed": 0,
     "total": 1924
   }
