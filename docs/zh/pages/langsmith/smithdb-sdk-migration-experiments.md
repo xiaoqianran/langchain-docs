@@ -30,7 +30,7 @@
 
 > [选项卡] TypeScript
 >
-> |之前 |之后 |
+> |之前 |之后|
 > | - | - |
 > | *（没有遗留的公共`Client`方法）* | `client.datasets.experimentRuns.query()` |
 >
@@ -82,13 +82,13 @@
 >>
 >> `experiment_ids` 是必需的并替换 `session_ids`。值仍然是实验跟踪项目 UUID - 如果您只知道实验名称，请先解析它：`(await client.readProject({ projectName: "my-experiment" })).id`。
 >
-> |之前 |之后（`datasets.experimentRuns.query`）|笔记|
+> |之前 |之后(`datasets.experimentRuns.query`) |笔记|
 > | - | - | - |
 > | *（没有遗留的公共`Client`方法）* | `experiment_ids` |必填且非空 |
 > | *（没有遗留的公共`Client`方法）* | `page_size` |默认为 20，最大 100 |
 > | *（没有遗留的公共`Client`方法）* | `cursor` |传递上一页的 `next_cursor` 而不是数字偏移量 |
 > | *（没有遗留的公共`Client`方法）* | `selects` |省略 `selects` 仅返回运行 ID；使用 `INPUTS_PREVIEW` 和 `OUTPUTS_PREVIEW` 进行预览，或使用 `INPUTS` 和 `OUTPUTS` 进行完整有效负载 |
-> | *（没有遗留的公共`Client`方法）* | `sort` |使用`{ by, order }`进行反馈分数排序 |
+> | *（没有遗留的公共`Client`方法）* | `sort` |使用`{ by, order }`进行反馈分数排序|
 > | *（没有遗留的公共`Client`方法）* | `filters` |将实验 UUID 字符串映射到过滤表达式 |
 > | *（没有遗留的公共`Client`方法）* | `comparative_experiment_id` |范围成对注释反馈 |
 > | *（没有遗留的公共`Client`方法）* | `example_ids` |可选示例 UUID 过滤器，最大 1000 |> [选项卡] Java
@@ -113,7 +113,7 @@
 >
 >> [!警告]
 >>
->> `ExperimentIDs` 是必需的并替换 `SessionIDs`。值仍然是实验跟踪项目 UUID - 如果您只知道实验名称，请先解析它：列出按 `Name` 过滤的会话，并获取第一个结果的 `ID`。
+>> `ExperimentIDs` 是必需的并替换 `SessionIDs`。 Values are still experiment tracing-project UUIDs—if you only know the experiment's name, resolve it first: list sessions filtered by `Name` and take the first result's `ID`.
 >
 > |之前 (`DatasetRunQueryParams`) |之后（`DatasetExperimentRunQueryParams`）|笔记|
 > | - | - | - |
@@ -133,14 +133,14 @@
 >>
 >> `experiment_ids` 是必需的并替换 `session_ids`。值仍然是实验跟踪项目 UUID — 如果您只知道实验名称，请先解析它：`GET /api/v1/sessions?name=my-experiment` 并采用 `.[0].id`。
 >
-> |之前（`POST /api/v1/datasets/{dataset_id}/runs`本体）|之后（`POST /api/v2/datasets/{dataset_id}/experiment-runs`本体）|笔记|
+> | Before (`POST /api/v1/datasets/{dataset_id}/runs` body) | After (`POST /api/v2/datasets/{dataset_id}/experiment-runs` body) |笔记|
 > | - | - | - |
 > | `session_ids` | `experiment_ids` |更名；必填且非空 |
-> | `limit` | *（已删除）* |使用 `page_size` 作为每个请求的批量大小 |
+> | `limit` | *（已删除）* | Use `page_size` for per-request batch size |
 > | *（不可用）* | `page_size` |每个请求结果计数（默认 20，最大 100）|
 > | `offset` | `cursor` |传递上一页的 `next_cursor` 而不是数字偏移量 |
-> | `preview` | `selects` |省略 `selects` 仅返回运行 ID；使用 `INPUTS_PREVIEW` 和 `OUTPUTS_PREVIEW` 进行预览，或使用 `INPUTS` 和 `OUTPUTS` 进行完整有效负载 |
-> | `sort_params` | `sort` |形状从`{sort_by, sort_order}`更改为`{by, order}` |
+> | `preview` | `selects` | Omitted `selects` returns only run IDs;使用 `INPUTS_PREVIEW` 和 `OUTPUTS_PREVIEW` 进行预览，或使用 `INPUTS` 和 `OUTPUTS` 进行完整有效负载 |
+> | `sort_params` | `sort` | Shape changed from `{sort_by, sort_order}` to `{by, order}` |
 > | `filters` | `filters` |不变；将实验 UUID 字符串映射到过滤器表达式 |
 > | `comparative_experiment_id` | `comparative_experiment_id` |不变 |
 > | `example_ids` | `example_ids` |不变，最多 1000 |
@@ -153,7 +153,7 @@
 >
 > `get_experiment_results` 使用`examples_with_runs` 迭代器返回实验结果。 `datasets.experiment_runs.query` 返回分页页面对象（`page.items`、`page.next_cursor`）；每个项目有：
 >
-> |领域|笔记|
+> |领域 |笔记|
 > | - | - |
 > | `id` |数据集示例 UUID |
 > | `dataset_id` |父数据集 UUID |
@@ -167,7 +167,7 @@
 >
 > 旧数据集运行端点未在公共 TypeScript `Client` 上公开。 `datasets.experimentRuns.query` 返回分页页面（`page.getPaginatedItems()`、`page.next_cursor`）；每个项目有：
 >
-> |领域|笔记|
+> |领域 |笔记|
 > | - | - |
 > | `id` |数据集示例 UUID |
 > | `dataset_id` |父数据集 UUID |
@@ -183,7 +183,7 @@
 >
 > `runs().query` 返回一个可选列表。 `experimentRuns().query` 返回页面对象（`items()`，`nextCursor()`）；每个项目有：
 >
-> |领域|笔记|
+> |领域 |笔记|
 > | - | - |
 > | `id()` |数据集示例 UUID |
 > | `datasetId()` |父数据集 UUID |
@@ -197,7 +197,7 @@
 >
 > `Datasets.Runs.Query` 返回一个切片指针。 `Datasets.ExperimentRuns.Query` 返回`ItemsCursorPostPagination` (`Items`, `NextCursor`)；每个项目有：
 >
-> |领域|笔记|
+> |领域 |笔记|
 > | - | - |
 > | `ID` |数据集示例 UUID |
 > | `DatasetID` |父数据集 UUID |
@@ -213,7 +213,7 @@
 >
 > `POST /api/v1/datasets/{dataset_id}/runs` 返回一个 JSON 数组。 `POST /api/v2/datasets/{dataset_id}/experiment-runs` 返回`{ "items": [...], "next_cursor": "..." }`；每个项目有：
 >
-> |领域|笔记|
+> |领域 |笔记|
 > | - | - |
 > | `id` |数据集示例 UUID |
 > | `dataset_id` |父数据集 UUID |
@@ -826,14 +826,26 @@
 > >   }')"
 > > ```
 
+### 共享数据集
+
+这些端点读取公共共享数据集的实验运行。它们在路径中获取数据集共享令牌，并且不需要 LangSmith API 密钥。将共享令牌视为秘密，因为拥有该令牌的任何人都可以读取共享数据集。 LangSmith SDK 没有用于这些端点的方法，因此通过 HTTP 调用它们。
+
+|运营|之前 |之后 |
+| - | - | - |
+|查询示例及其运行 | `POST /api/v1/public/{share_token}/examples/runs` | `POST /api/v2/datasets/public/{share_token}/experiment-runs` |
+|查询运行 | `POST /api/v1/public/{share_token}/datasets/runs/query` | `POST /api/v1/platform/public/{share_token}/datasets/runs/v2/query` |
+|检索运行 | `GET /api/v1/public/{share_token}/datasets/runs/{run_id}` | `POST /api/v1/platform/public/{share_token}/datasets/runs/v2/query` 与 `"ids": ["<run_id>"]` |
+
+* **查询示例及其运行**：请求和响应发生变化，如 [Query parameters](#query-parameters) 和 [Response fields](#response-fields) 的 cURL 选项卡中所述。例如，`session_ids` 变为`experiment_ids`。
+* **查询运行**：`session` 变为`project_ids`。当省略时，LangSmith 搜索共享数据集的每个实验。响应返回 `items` 而不是 `runs`。其他请求和响应的变更请参见[Query runs](/langsmith/smithdb-sdk-migration-query-runs)。
+* **检索运行**：该运行是`items`中的唯一条目。每次运行仅包含`selects`中列出的字段。省略时，仅返回 `id`。
+
 ## 另请参阅
 
 * [Threads](/langsmith/smithdb-sdk-migration-threads)
 * [Feedback and annotation queues](/langsmith/smithdb-sdk-migration-feedback)
 * [Migration overview](/langsmith/smithdb-sdk-migration)
 
-***
-
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+***[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-experiments.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

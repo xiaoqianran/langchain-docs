@@ -10,7 +10,7 @@
 >
 > LLM 网关位于[beta](/langsmith/release-stages)。
 
-提供者身份验证是[LLM Gateway](/langsmith/llm-gateway)用来代表您调用模型提供者的凭证。由于 LangSmith 持有该凭证，因此开发人员和代理永远不需要提供者密钥的副本。
+提供者身份验证是 [LLM Gateway](/langsmith/llm-gateway) 用于代表您调用模型提供者的凭证。由于 LangSmith 持有该凭证，因此开发人员和代理永远不需要提供者密钥的副本。
 
 每个网关请求都会经过两层身份验证：
 
@@ -19,10 +19,10 @@
 
 ## 选择凭证来源
 
-每个请求都使用这些凭证源之一。每个来源都有不同的计费所有者：|来源 |谁持有该凭证|谁来计费 |设置 |
+每个请求都使用这些凭证源之一。每个来源都有不同的计费所有者：|来源 |谁持有该凭证|谁来计费 |设置|
 | - | - | - | - |
 |您的提供商密钥 | LangSmith，作为工作空间秘密 |提供商，在您的帐户上 | [Add a provider key](#add-a-provider-key) |
-|工作负载身份联合 |没有人。提供商信任LangSmith签名的代币 |提供商，在您的帐户上 | [Use workload identity federation](#use-workload-identity-federation) |
+|工作负载身份联合 |没有人。提供商信任 LangSmith 签名的代币 |提供商，在您的帐户上 | [Use workload identity federation](#use-workload-identity-federation) |
 | [Model configuration](/langsmith/llm-gateway-model-configurations) (`custom/<name>`) | LangSmith，作为配置名称的秘密 |提供商，在您的帐户上 |创建配置 |
 | [Gateway Credits](/langsmith/llm-gateway-credits) | LangChain | LangSmith，在您的 LangSmith 帐户上 |没有提供者凭证 |
 | [Claude subscription](/langsmith/llm-gateway-coding-agents#use-claude-subscription-oauth) |用户的 Claude 代码登录信息，随每个请求一起发送 | Anthropic，关于用户的订阅 |仅克劳德代码 |
@@ -34,50 +34,52 @@
 
 ## 添加提供商密钥网关从调用者的 API 密钥所属的工作区的机密中读取提供程序密钥。每个调用提供程序的工作区都需要该提供程序密钥的自己的副本。对于 `<provider>/<model>` 呼叫，网关不会回退到组织提供商密钥。组织机密仅适用于[organization-scoped model configurations](/langsmith/llm-gateway-model-configurations)和[workload identity set up for the organization](#use-workload-identity-federation)。
 
-添加提供者密钥需要该工作区中的[permission to manage secrets](/langsmith/workspace-secrets#required-permission)。 [Add a workspace secret](/langsmith/workspace-secrets#add-a-secret) 并在**Provider**下选择提供商，填写秘密名称。
+添加提供程序密钥需要该工作区中的 [permission to manage secrets](/langsmith/workspace-secrets#required-permission)。 [Add a workspace secret](/langsmith/workspace-secrets#add-a-secret) 并在**Provider**下选择提供商，填写秘密名称。
 
 网关读取这些秘密名称：
 
 |供应商|秘密名字|
 | - | - |
 | Anthropic | `ANTHROPIC_API_KEY`，或[workload identity](#use-workload-identity-federation) |
-| AWS 基岩 | `AWS_IAM_ROLE_ARN`，访问密钥，`AWS_BEARER_TOKEN_BEDROCK`，或工作负载身份。参见[Configure Amazon Bedrock](#configure-amazon-bedrock)。 |
+| AWS 基岩 | `AWS_IAM_ROLE_ARN`、访问密钥、`AWS_BEARER_TOKEN_BEDROCK` 或工作负载身份。参见[Configure Amazon Bedrock](#configure-amazon-bedrock)。 |
 | Azure 铸造厂 | `AZURE_FOUNDRY_API_KEY` 和 `AZURE_FOUNDRY_RESOURCE_NAME`。有关 Entra ID 或工作负载身份，请参阅[Configure Azure Foundry](#configure-azure-foundry)。 |
 |巴斯坦| `BASETEN_API_KEY` |
-|深度搜索 | `DEEPSEEK_API_KEY` |
+|深基础设施 | `DEEPINFRA_API_KEY` |
+|深度搜索| `DEEPSEEK_API_KEY` |
 |烟花| `FIREWORKS_API_KEY` |
-| Gemini企业代理平台 | `GOOGLE_VERTEX_AI_WEB_CREDENTIALS`，或工作负载标识。参见[Configure Gemini Enterprise Agent Platform](#configure-gemini-enterprise-agent-platform)。 |
+| Gemini企业代理平台| `GOOGLE_VERTEX_AI_WEB_CREDENTIALS`，或工作负载标识。参见[Configure Gemini Enterprise Agent Platform](#configure-gemini-enterprise-agent-platform)。 |
 |谷歌双子座 | `GOOGLE_API_KEY` |
 |格罗克 | `GROQ_API_KEY` |
 |米斯特拉尔| `MISTRAL_API_KEY` |
 | OpenAI | `OPENAI_API_KEY`，或[workload identity](#use-workload-identity-federation) |
 |缩小| `SCALEDOWN_API_KEY` |
 |类型安全 | `TYPESAFE_API_KEY` |
-| xAI | `XAI_API_KEY` |如果工作区没有提供程序密钥或工作负载身份（无论是其自己的还是组织的），模拟器会将该提供程序的模型标记为 **需要密钥** 并在运行请求之前要求提供密钥。它将密钥保存为当前工作空间中的工作空间机密。
+| xAI | `XAI_API_KEY` |网关检查每个工作区秘密的[allowed hosts](/langsmith/workspace-secrets#configure-allowed-hosts)。在 LangSmith Cloud 上，尝试向未列出的主机发送机密的请求将被阻止；在自托管和 BYOC 部署中，不匹配会被记录而不会阻塞。大多数固定主机提供程序密钥包括内置默认主机，而每个资源提供程序（例如 Azure Foundry）、自定义终结点、`DEEPINFRA_API_KEY` (`api.deepinfra.com`) 和 `SCALEDOWN_API_KEY` (`api.scaledown.xyz`) 需要在 **允许的主机** 下添加其目标主机名。
+
+如果工作区没有提供程序密钥或工作负载身份（无论是其自己的还是组织的），模拟器会将该提供程序的模型标记为 **需要密钥** 并在运行请求之前要求提供密钥。它将密钥保存为当前工作空间中的工作空间机密。
 
 ## 使用工作负载身份联合
 
-通过工作负载身份联合，LangSmith 不存储提供者凭证。对于每次调用，网关都会签署一个短期令牌，该令牌命名您的工作区或组织，并在提供商处将其交换为短期访问令牌。您在提供商处设置对 LangSmith 令牌的信任，然后将提供商提供给您的 ID 作为秘密保存。这些 ID 不是凭证。
+通过工作负载身份联合，LangSmith 不存储提供者凭证。对于每次调用，网关都会签署一个短期令牌，该令牌命名您的工作区或组织，并在提供商处将其交换为短期访问令牌。您在提供商处设置对 LangSmith 令牌的信任，然后将提供商提供给您的 ID 作为秘密保存。这些 ID 不是凭据。该网关支持OpenAI、Anthropic、Azure Foundry、Amazon Bedrock 和 Gemini Enterprise Agent Platform 的工作负载身份。只有网关读取工作负载身份密钥，因此[Playground](/langsmith/playground-model-providers)和评估器继续使用提供者密钥。
 
-该网关支持OpenAI、Anthropic、Azure Foundry、Amazon Bedrock 和 Gemini Enterprise Agent Platform 的工作负载身份。只有网关读取工作负载身份密钥，因此[Playground](/langsmith/playground-model-providers)和评估器继续使用提供者密钥。
+### 建立信任
 
-### 建立信任1. 在LangSmith中，打开调用提供者的工作空间[secrets page](/langsmith/workspace-secrets#open-the-secrets-page)，点击**+ Secret**。要覆盖组织中的每个工作区，请改用组织的机密页面。
+1. 在LangSmith中，打开调用提供者的工作空间[secrets page](/langsmith/workspace-secrets#open-the-secrets-page)，点击**+ Secret**。要覆盖组织中的每个工作区，请改用组织的机密页面。
 2. 在 **提供程序** 下，选择提供程序，然后选择 **工作负载身份** 方法。该表格显示了提供商需要信任的值LangSmith：
    * **发行者**：对令牌进行签名的 LangSmith URL。
    * **受众**：提供商的默认受众。 Gemini Enterprise Agent Platform 使用您创建的工作负载身份提供商的受众。
    * **主题**：`ws:<workspace-id>:gateway` 适用于工作空间，或 `org:<organization-id>:gateway` 适用于组织。
-3. 在提供商处，使用这些值创建信任，如下表中针对每个提供商所述。限制对主体的信任，使其不接受其他 LangSmith 工作空间或组织。
-4. 输入提供商提供给您的 ID，然后单击“**验证**”。网关使用这些 ID 运行令牌交换并报告提供商是否接受它。通过检查确认交换，而不是访问模型。对于 Azure Foundry，它不检查资源名称。对于 Gemini Enterprise Agent Platform，它不会检查项目或位置。
-5. 单击**保存**。每个提供商都需要自己的信任并返回自己的 ID。下表列出了在每个提供商处创建的内容以及保存 ID 的机密：
+3. 在提供商处，使用这些值创建信任，如下表中针对每个提供商所述。限制对主体的信任，使其不接受其他 LangSmith 工作空间或组织。4. 输入提供商提供给您的 ID，然后单击 **验证**。网关使用这些 ID 运行令牌交换并报告提供商是否接受它。通过检查确认交换，而不是访问模型。对于 Azure Foundry，它不检查资源名称。对于 Gemini Enterprise Agent Platform，它不会检查项目或位置。
+5. 单击**保存**。
 
-|供应商|信任在提供商处创建 |秘密 |
+每个提供商都需要自己的信任并返回自己的 ID。下表列出了在每个提供商处创建的内容以及保存 ID 的机密：|供应商|信任在提供商处创建 |秘密 |
 | - | - | - |
 | OpenAI |在OpenAI仪表板中，发行者的身份提供商和信任它的服务帐户。 | `OPENAI_WIF_IDENTITY_PROVIDER_ID`、`OPENAI_WIF_SERVICE_ACCOUNT_ID` |
-| Anthropic |在Anthropic控制台中，信任发行者的联合规则。该规则决定网关充当的服务帐户。 | `ANTHROPIC_WIF_ORGANIZATION_ID`（UUID），`ANTHROPIC_WIF_FEDERATION_RULE_ID`（`fdrl_...`）。可选 `ANTHROPIC_WIF_SERVICE_ACCOUNT_ID` (`svac_...`) 和 `ANTHROPIC_WIF_WORKSPACE_ID` (`wrkspc_...`)，当规则覆盖多个 Anthropic 工作区时，这是必需的。 |
+| Anthropic |在Anthropic控制台中，信任发行者的联合规则。该规则决定网关充当的服务帐户。 | `ANTHROPIC_WIF_ORGANIZATION_ID`（UUID）、`ANTHROPIC_WIF_FEDERATION_RULE_ID`（`fdrl_...`）。可选 `ANTHROPIC_WIF_SERVICE_ACCOUNT_ID` (`svac_...`) 和 `ANTHROPIC_WIF_WORKSPACE_ID` (`wrkspc_...`)，当规则覆盖多个 Anthropic 工作区时，这是必需的。 |
 | Azure 铸造厂 |在 Microsoft Entra ID 中，应用程序注册或用户分配的托管标识上与 **其他颁发者** 方案的联合凭据。为其分配[Use an Entra ID service principal](#use-an-entra-id-service-principal)中描述的角色。 | `AZURE_WIF_TENANT_ID`、`AZURE_WIF_CLIENT_ID`、`AZURE_WIF_RESOURCE_NAME`（默认为`AZURE_FOUNDRY_RESOURCE_NAME`）|
-|亚马逊基岩 |在 AWS IAM 中，发行者和受众的 OpenID Connect 提供商以及信任它的角色，对受众和主题有条件 (`<issuer-host>:sub`)。授予角色[Use an IAM role](#use-an-iam-role)中的权限。 | `AWS_WIF_ROLE_ARN`。可选`AWS_WIF_REGION`。 || Gemini企业代理平台 |在 Google Cloud 中，发行者的 OIDC 工作负载身份池提供商，具有默认受众且 `google.subject` 映射到 `assertion.sub`。仅向主题授予可调用 Gemini Enterprise Agent Platform 的服务帐户上的 Workload Identity User 角色。 | `VERTEX_WIF_PROVIDER`、`VERTEX_WIF_SERVICE_ACCOUNT`、`VERTEX_WIF_PROJECT`。可选`VERTEX_WIF_LOCATION`。 |
+|亚马逊基岩 | In AWS IAM, an OpenID Connect provider for the issuer and audience, and a role that trusts it, with conditions on the audience and on the subject (`<issuer-host>:sub`).授予角色[Use an IAM role](#use-an-iam-role)中的权限。 | `AWS_WIF_ROLE_ARN`。可选`AWS_WIF_REGION`。 || Gemini企业代理平台|在 Google Cloud 中，发行者的 OIDC 工作负载身份池提供商，具有默认受众且 `google.subject` 映射到 `assertion.sub`。仅向主题授予可调用 Gemini Enterprise Agent Platform 的服务帐户上的 Workload Identity User 角色。 | `VERTEX_WIF_PROVIDER`, `VERTEX_WIF_SERVICE_ACCOUNT`, `VERTEX_WIF_PROJECT`.可选`VERTEX_WIF_LOCATION`。 |
 
-### 了解网关使用哪个凭证
+### Understand which credential the gateway uses
 
 当工作区同时具有工作负载身份和同一提供程序的提供程序密钥时，网关将使用工作负载身份。如果令牌交换失败，例如由于信任尚不存在或设置不完整，网关将改用该调用的密钥。如果交换成功并且提供者拒绝请求，则网关返回提供者的错误并且不使用密钥。因此，您可以在提供商建立信任之前保存 ID。
 
@@ -150,7 +152,7 @@
 
 Azure Foundry 支持 API 密钥、Microsoft Entra ID 服务主体或[workload identity federation](#use-workload-identity-federation)。服务主体身份验证和工作负载身份让您可以使用[disable local authentication](https://learn.microsoft.com/en-us/azure/ai-services/disable-local-auth) 的资源。
 
-API密钥和服务主体方法需要`AZURE_FOUNDRY_RESOURCE_NAME`。工作负载标识读取为 `AZURE_WIF_RESOURCE_NAME`，未设置时使用 `AZURE_FOUNDRY_RESOURCE_NAME`。设置为 Azure 资源名称，而不是 URL 或部署名称。网关向 Azure 公有云中的`<resource-name>.openai.azure.com`发送请求。
+API密钥和服务主体方法需要`AZURE_FOUNDRY_RESOURCE_NAME`。工作负载标识读取 `AZURE_WIF_RESOURCE_NAME`，未设置时使用 `AZURE_FOUNDRY_RESOURCE_NAME`。设置为 Azure 资源名称，而不是 URL 或部署名称。网关向 Azure 公有云中的`<resource-name>.openai.azure.com`发送请求。
 
 对于 API 密钥身份验证，请通过 Azure Foundry 提供程序表单添加 `AZURE_FOUNDRY_API_KEY` 和 `AZURE_FOUNDRY_RESOURCE_NAME`，如 [Add a provider key](#add-a-provider-key) 中所述。
 
@@ -216,20 +218,21 @@ curl https://gateway.smith.langchain.com/azure/v1/chat/completions \
 
 ## 修复提供商凭证错误
 
-网关将提供者错误传递给调用者，因此大多数凭据问题显示为提供者自己的状态代码和错误正文。 [⟦T112⟧](/langsmith/llm-gateway-api-formats#read-response-metadata) 响应标头区分了两者：对于提供者错误，它包括 `"outcome":"upstream_error"` 和 `"upstream_error_source":"provider_response"`，提供者的状态为 `upstream_status_code`。
+网关将提供者错误传递给调用者，因此大多数凭据问题显示为提供者自己的状态代码和错误正文。 [⟦T117⟧](/langsmith/llm-gateway-api-formats#read-response-metadata) 响应标头区分了两者：对于提供者错误，它包括 `"outcome":"upstream_error"` 和 `"upstream_error_source":"provider_response"`，提供者的状态为 `upstream_status_code`。
 
-要查看调用者的工作区可以访问哪些提供商，请调用 [⟦T116⟧](/langsmith/llm-gateway-api-formats#list-models)。它仅列出工作区可以通过提供程序密钥或工作负载身份访问的提供程序的 `<provider>/<model>` ID。|现状和回应|原因 |修复|
+要查看调用者的工作区可以访问哪些提供商，请调用 [⟦T121⟧](/langsmith/llm-gateway-api-formats#list-models)。它仅列出工作区可以通过提供程序密钥或工作负载身份访问的提供程序的 `<provider>/<model>` ID。|现状和回应|原因 |修复 |
 | - | - | - |
 | `424` 与 `Required workspace secret "<SECRET_NAME>" is missing.` |调用者的 API 密钥所属的工作区在模型 ID 中没有提供者的密钥。 | [Add the provider key](#add-a-provider-key) 到该工作区，或使用具有 API 密钥的工作区中的 API 密钥。 |
 | `424` 与 `incomplete <provider> workload identity configuration` |工作区或组织拥有提供者的一些工作负载身份机密，但不是所有必需的机密。 |将缺少的机密添加到错误名称中，如 [Set up the trust](#set-up-the-trust) 中所列，或添加提供程序密钥。 |
+| `403` 与`secret_host_not_allowed`（LangSmith 云端）|目标主机未在工作区机密的允许主机中列出。 |编辑密钥并在 [Allowed hosts](/langsmith/workspace-secrets#configure-allowed-hosts) 下添加目标主机名。添加新主机需要重新输入秘密值。 |
 |来自提供商的 API 密钥错误，例如 OpenAI 的 `Incorrect API key provided: sk-...`，或来自 xAI 的 `400` 和 `Incorrect API key provided.` | LangSmith 中存储的提供商密钥无效或已撤销。 |替换存储的提供商密钥。 |
 | Anthropic 的 `invalid x-api-key`，客户端的基本 URL 设置为网关 |存储的Anthropic密钥无效或已撤销。 |更换存储的`ANTHROPIC_API_KEY`。 |
 
-Amazon Bedrock 和 Gemini Enterprise Agent Platform 返回 `400` 命名丢失的凭证，而不是 `424`。参见[Verify the Bedrock setup](#verify-the-bedrock-setup)。
+Amazon Bedrock 和 Gemini Enterprise Agent Platform 返回 `400` 命名丢失的凭证，而不是 `424`。参见[Verify the Bedrock setup](#verify-the-bedrock-setup)。对于来自调用方的 LangSmith API 密钥的错误，例如 `401` 和 `403`，或来自绕过网关的客户端的 `invalid x-api-key`，请参阅 [Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。
 
-对于来自调用者的 LangSmith API 密钥的错误，例如 `401` 和 `403`，或来自绕过网关的客户端的 `invalid x-api-key`，请参阅 [Fix authentication errors](/langsmith/llm-gateway-authentication#fix-authentication-errors)。
+## 另请参阅
 
-## 另请参阅* [Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)：选择并发送调用者使用的LangSmith API 密钥。
+* [Authenticate to the LLM Gateway](/langsmith/llm-gateway-authentication)：选择并发送调用者使用的LangSmith API 密钥。
 * [Set up the LLM Gateway](/langsmith/llm-gateway-admin-setup)：为您的组织设置提供商密钥、权限和策略。
 * [Direct model access](/langsmith/llm-gateway-direct-model-access)：通过提供商特定的网关路径调用提供商 API。
 * [Self-hosted LLM Gateway](/langsmith/llm-gateway-self-hosted)：在自托管LangSmith上启用网关。

@@ -19,5 +19,4 @@
 要对一个保存的模型配置而不是模型名称进行定价，请设置
 `model_config_id` 并省略 `match_pattern`。配置必须
 属于该工作空间，调用者也需要有编辑权限
-它：`prompts:update`，加上`workspaces:manage-model-configs`，就可以了
-配置。
+它：`prompts:update`和`workspaces:manage-model-configs`。

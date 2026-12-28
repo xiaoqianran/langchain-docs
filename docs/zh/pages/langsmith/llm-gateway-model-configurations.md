@@ -15,8 +15,8 @@
 ## 了解网关的用途
 
 自带密钥网关调用通常针对具有提供商前缀 ID（例如 `openai/gpt-5.4-mini`）的模型。当型号 ID 为 `custom/<name>` 时，网关会从保存的配置中读取以下内容：* **提供者和模型**：网关向上游发送配置的模型名称，替换请求正文中的 `custom/<name>` 值。
-* **提供者凭据**：网关从工作区或组织中读取配置中指定的机密，具体取决于配置的范围。
-* **连接设置**：基本 URL、为 OpenAI 或 Azure 选择的提供商 API、Vertex AI 项目和位置，以及提供商使用它们的 Amazon Bedrock 的 **首选 Bedrock 端点**。只有网关读取 Bedrock 端点设置。
+* **提供者凭据**：网关从工作区或组织中读取配置中指定的机密，具体取决于配置的范围。在 LangSmith 云上，使用自定义端点或每个资源提供程序时，请确保每个密钥的 [allowed hosts](/langsmith/workspace-secrets#configure-allowed-hosts) 包含目标主机名。
+* **连接设置**：基本 URL、为 OpenAI 或 Azure 选择的提供商 API、Vertex AI 项目和位置，以及提供商使用它们的 Amazon Bedrock 的 **首选 Bedrock 端点**。只有网关读取基岩端点设置。
 
 对于聊天请求，如果请求省略这些设置，网关将使用保存的输出令牌限制和推理工作作为默认值。在每个请求中传递其他生成设置，例如温度和顶部 P。网关忽略它们保存的值。
 
@@ -38,9 +38,9 @@
 | DeepSeek、Groq 和 Mistral |使用配置的 API 密钥秘密调用提供商的聊天完成 API。忽略已保存的基本 URL。 |
 | Claude 谈 Gemini 企业代理平台 (Vertex AI) |需要 Google 凭据、项目和位置以及 Claude 模型 ID。调用上游消息 API。 |
 
-在 **模型访问** 建议中查找受支持的已保存聊天配置，如果您可以使用自己的提供商密钥，请在 **模拟器** 中查找。两者都使用当前工作区。在 **模型路由** 中，主要选取器和后备选取器使用为路由选择的工作区。 DeepSeek、Groq 和 Mistral 配置不会出现在这些列表中，但您可以使用 `custom/<name>` 调用它们。
+在 **模型访问** 建议中查找受支持的已保存聊天配置，如果您可以使用自己的提供商密钥，请在 **模拟器** 中查找。两者都使用当前工作空间。在 **模型路由** 中，主要选取器和后备选取器使用为路由选择的工作区。 DeepSeek、Groq 和 Mistral 配置不会出现在这些列表中，但您可以使用 `custom/<name>` 调用它们。
 
-## 通过网关调用配置使用 `custom/<name>` 作为模型 ID，将 `<name>` 替换为配置的确切名称。在[workspace](/langsmith/model-configurations#workspace-scoped-model-configurations)或[organization](/langsmith/model-configurations#organization-scoped-model-configurations)配置列表中查找名称。如果您无法打开这些设置，请向创建配置的管理员询问其名称。
+## 通过网关调用配置使用 `custom/<name>` 作为模型 ID，将 `<name>` 替换为配置的确切名称。在 [workspace](/langsmith/model-configurations#workspace-scoped-model-configurations) 或 [organization](/langsmith/model-configurations#organization-scoped-model-configurations) 配置列表中查找名称。如果您无法打开这些设置，请向创建配置的管理员询问其名称。
 
 对于 TypeSafe 和 TypeSafe 兼容配置，请使用 [System One endpoint](/langsmith/llm-gateway-decision-models#use-typesafe-jev) (`POST /v1/systemone`)，而不是聊天端点。
 
@@ -55,9 +55,9 @@ curl https://gateway.smith.langchain.com/v1/responses \
 
 本例调用LangSmith云上的美国网关。对于其他区域、BYOC 和自托管安装，请参阅 [Check availability](/langsmith/llm-gateway-how-it-works#check-availability)。
 
-网关在 API 密钥工作区中按名称查找配置，包括 [organization-scoped configurations](/langsmith/model-configurations#organization-scoped-model-configurations)，将请求路由到配置的提供程序和端点，并在客户端使用的 [API format](/langsmith/llm-gateway-api-formats) 中返回响应。当工作区配置和组织范围的配置共享名称时，网关将使用工作区配置。
+网关在 API 密钥的工作区中按名称查找配置，包括 [organization-scoped configurations](/langsmith/model-configurations#organization-scoped-model-configurations)，将请求路由到配置的提供程序和端点，并在客户端使用的 [API format](/langsmith/llm-gateway-api-formats) 中返回响应。当工作区配置和组织范围的配置共享名称时，网关将使用工作区配置。
 
-路由到已保存的配置时，网关不会检查[Feature Access](/langsmith/model-configurations#feature-access)。它不使用保存在配置上的[OAuth client credentials](/langsmith/model-configurations#oauth-client-credentials)。
+网关在路由到保存的配置时不会检查[Feature Access](/langsmith/model-configurations#feature-access)。它不使用保存在配置上的[OAuth client credentials](/langsmith/model-configurations#oauth-client-credentials)。
 
 保存的配置不会出现在`GET /v1/models`列表中，因此请直接与开发人员共享配置名称。如果 [model access policy](/langsmith/llm-gateway-model-access-policies#allow-saved-model-configurations) 适用于请求，则策略必须允许保存的模型配置，否则网关将返回 `403` 响应。
 

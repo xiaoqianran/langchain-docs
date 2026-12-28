@@ -26,7 +26,7 @@
 
 #### 方法名称> [选项卡] Python
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.list_runs(is_root=True)`（通用）| `client.traces.query()` |
 >
@@ -38,7 +38,7 @@
 
 > [选项卡] TypeScript
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.listRuns({ isRoot: true })`（通用）| `client.traces.query()` |
 >
@@ -46,7 +46,7 @@
 
 > [选项卡] Java
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.runs().query()`（通用、`isRoot(true)`）| `client.traces().query()` |
 >
@@ -54,7 +54,7 @@
 
 > [选项卡] 前往
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.Runs.Query()`（通用，`IsRoot: true`）| `client.Traces.Query()` |
 >
@@ -62,7 +62,7 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `POST /api/v1/runs/query` (`is_root=true`) | `POST /api/v2/traces/query` |
 
@@ -1078,7 +1078,7 @@
 
 > [选项卡] Python
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.list_runs(trace_id=...)`（通用）| `client.traces.list_runs()` |
 >
@@ -1090,7 +1090,7 @@
 
 > [选项卡] TypeScript
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.listRuns({ traceId })`（通用）| `client.traces.listRuns()` |
 >
@@ -1098,7 +1098,7 @@
 
 > [选项卡] Java
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.runs().query()`（通用，`.trace(traceId)`）| `client.traces().listRuns()` |
 >
@@ -1106,7 +1106,7 @@
 
 > [选项卡] 前往
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `client.Runs.Query()`（通用，`Trace: traceID`）| `client.Traces.ListRuns()` |
 >
@@ -1114,9 +1114,10 @@
 
 > [选项卡] 卷曲
 >
-> |之前 |之后|
+> |之前 |之后 |
 > | - | - |
 > | `POST /api/v1/runs/query`（`trace`字段）| `GET /api/v2/traces/{trace_id}/runs` |
+> | `GET /api/v1/traces/{trace_id}/runs` | `GET /api/v2/traces/{trace_id}/runs` |
 
 #### 查询参数> [选项卡] Python
 >
@@ -1148,8 +1149,9 @@
 > * `MinStartTime`/`MaxStartTime` 是新的。与`Traces.Query()`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
 > * `Select` 更名为 `Selects`。> [选项卡] 卷曲
 >
-> * `trace` 从主体字段移动到路径段，`{trace_id}`。
+> * `trace` 从主体字段移动到路径段`{trace_id}`。
 > * `project_id` 是新的并且**必需**（SmithDB 分区键）； `POST /api/v1/runs/query`不需要它。
+> * 如果您调用`GET /api/v1/traces/{trace_id}/runs`，请将`session_id`重命名为`project_id`、`start_time`重命名为`min_start_time`、`end_time`重命名为`max_start_time`。当省略 `end_time` 时，v1 端点使用当前时间。 v2 端点需要两个边界或两者都不需要。
 > * `filter` 支持 SmithDB 支持的部署上的 v2 语法。
 > * `min_start_time`/`max_start_time` 是新的。与`traces.query`不同，两者都没有默认值：省略两者并且运行根本不按时间过滤。它们是单独可选的，但如果设置了其中一个，则必须一起传递。
 > * `select` 更名为 `selects`。
@@ -1166,9 +1168,7 @@
 
 > [选项卡] Java
 >
-> 响应有一个 `items()` 方法，返回 `Optional<List<Run>>`：跟踪按 `start_time` 顺序运行，与 [Runs: query](/langsmith/smithdb-sdk-migration-query-runs) 响应形状相同。
-
-> [选项卡] 前往
+> 响应有一个 `items()` 方法，返回 `Optional<List<Run>>`：跟踪按 `start_time` 顺序运行，与 [Runs: query](/langsmith/smithdb-sdk-migration-query-runs) 响应形状相同。> [选项卡] 前往
 >
 > 响应有一个 `Items` 字段，类型为 `[]Run`：跟踪按 `start_time` 顺序运行，形状与 [Runs: query](/langsmith/smithdb-sdk-migration-query-runs) 响应相同。
 
@@ -1176,7 +1176,9 @@
 >
 > JSON 响应有一个 `items` 数组字段：跟踪按 `start_time` 顺序运行，形状与 [Runs: query](/langsmith/smithdb-sdk-migration-query-runs) 响应相同。
 
-### 示例#### 列出跟踪中的每个运行
+### 示例
+
+#### 列出跟踪中的每个运行
 
 给定跟踪 ID，获取属于一个跟踪的所有运行。
 
@@ -1574,9 +1576,7 @@
 > >         .addSelect(TraceListRunsParams.Select.STATUS)
 > >         .build()
 > > )
-> > ```
-
-> [选项卡] 前往
+> > ```> [选项卡] 前往
 >
 >> [选项卡] 之前
 >>
@@ -1694,6 +1694,6 @@
 
 ***
 
-通过 MCP [Connect these docs](/use-these-docs) 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/smithdb-sdk-migration-traces.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

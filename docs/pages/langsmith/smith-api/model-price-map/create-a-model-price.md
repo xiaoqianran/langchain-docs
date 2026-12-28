@@ -17,5 +17,4 @@ threshold.
 To price one saved model configuration instead of a model name, set
 `model_config_id` and leave out `match_pattern`. The configuration must
 belong to this workspace, and the caller also needs permission to edit
-it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple
-configuration.
+it: `prompts:update` and `workspaces:manage-model-configs`.

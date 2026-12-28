@@ -4641,8 +4641,8 @@
       "translatedAt": "2026-11-23T20:44:36.408Z"
     },
     "langsmith/smithdb-sdk-migration.md": {
-      "hash": "e1de8a3230844d4e47bb9e539db6e21446e006a7",
-      "translatedAt": "2026-12-11T02:10:03.213Z"
+      "hash": "1bcfa37f31f12bc0835391188a06981bc45b3bc6",
+      "translatedAt": "2026-12-28T19:34:18.499Z"
     },
     "oss/javascript/deepagents/frontend/subagent-streaming.md": {
       "hash": "4bbe0973c11a94eb7d2f1ab0cf6b4f4812d66257",
@@ -6349,12 +6349,12 @@
       "translatedAt": "2026-11-22T16:50:38.327Z"
     },
     "langsmith/smithdb-sdk-migration-experiments.md": {
-      "hash": "5180f31bd72d1b88be6255d9a7da8e9e6d816d39",
-      "translatedAt": "2026-11-04T16:44:20.191Z"
+      "hash": "8bd10d337c2becc828d84c12050851b04339faa4",
+      "translatedAt": "2026-12-28T19:34:07.636Z"
     },
     "langsmith/smithdb-sdk-migration-feedback.md": {
-      "hash": "86ea0028f10cc987e2533e5d72711717f70afad5",
-      "translatedAt": "2026-12-18T15:35:23.000Z"
+      "hash": "50e5431dd3703088ac4d3c41c50a57861192853e",
+      "translatedAt": "2026-12-28T19:34:11.709Z"
     },
     "langsmith/smithdb-sdk-migration-runs.md": {
       "hash": "6406d24816810cb46ae3e12bf304dc7938a8caae",
@@ -6365,8 +6365,8 @@
       "translatedAt": "2026-12-22T16:20:25.243Z"
     },
     "langsmith/smithdb-sdk-migration-traces.md": {
-      "hash": "ed8ff8f1b278ef33f51ae3d25bfe02374ebd389b",
-      "translatedAt": "2026-12-19T14:49:55.935Z"
+      "hash": "9cbda7d0e796de000ac4a932585aacee301a617f",
+      "translatedAt": "2026-12-28T19:34:15.257Z"
     },
     "langsmith/smithdb-sdk-migration-threads.md": {
       "hash": "9950a5e607f19e2818531e12b81ad73eb3cfc4c6",
@@ -6907,16 +6907,16 @@
       "translatedAt": "2026-12-03T10:50:49.639Z"
     },
     "langsmith/llm-gateway-model-configurations.md": {
-      "hash": "a22f3facb5e62824a4a9d529e04e1c7029fe6447",
-      "translatedAt": "2026-12-24T15:59:30.848Z"
+      "hash": "e406a80a3928677bae00acb795784d0f49434653",
+      "translatedAt": "2026-12-28T19:34:01.194Z"
     },
     "langsmith/smith-api/workspaces/delete-current-workspace-secret.md": {
       "hash": "1ae5c7ebb1b64bad32f5e485051eba03f4e949df",
       "translatedAt": "2026-11-17T18:03:21.584Z"
     },
     "langsmith/smith-api/workspaces/put-current-workspace-secret.md": {
-      "hash": "d485c75380178d3a5dace3fd7b0ebf09d2efa460",
-      "translatedAt": "2026-11-17T18:03:23.187Z"
+      "hash": "8757996d73e6e2f525154d550c92c9059581c48a",
+      "translatedAt": "2026-12-28T19:33:56.825Z"
     },
     "oss/python/concepts/human-in-the-loop.md": {
       "hash": "1b6396f13245add341c844d256b2e006712fd45f",
@@ -6959,8 +6959,8 @@
       "translatedAt": "2026-11-13T16:52:47.144Z"
     },
     "langsmith/llm-gateway-provider-authentication.md": {
-      "hash": "9c279a62665562eefbafdf20d113a60b21a7d70b",
-      "translatedAt": "2026-12-22T16:18:54.674Z"
+      "hash": "4e79dc4695d11443cece4acdb8f03c7aff394102",
+      "translatedAt": "2026-12-28T19:34:08.329Z"
     },
     "oss/openwiki/search-and-link.md": {
       "hash": "342c158c2e5b28a7a0c1dcc0c07d1632ece9af0e",
@@ -7108,8 +7108,8 @@
       "translatedAt": "2026-12-09T23:49:20.571Z"
     },
     "langsmith/smith-api/model-price-map/create-a-model-price.md": {
-      "hash": "a1e3c591ab02b0d33f5a20b381dec41033182798",
-      "translatedAt": "2026-12-09T23:49:41.414Z"
+      "hash": "db17af744298de62da7a6ea6278478bb8e61ee6d",
+      "translatedAt": "2026-12-28T19:33:56.488Z"
     },
     "langsmith/smith-api/model-price-map/delete-a-model-price.md": {
       "hash": "a2c3760b1f87b92ab98b5f7e411498b9001b733c",
@@ -7922,8 +7922,8 @@
       "translatedAt": "2026-12-22T16:19:53.896Z"
     },
     "langsmith/workspace-secrets.md": {
-      "hash": "7ba1ee5f01a2d55bc75d066a03e9f72c4d366c5d",
-      "translatedAt": "2026-12-22T16:20:49.126Z"
+      "hash": "d7e3feb20cccb13eb9732cb1d53e41a07b5f12c0",
+      "translatedAt": "2026-12-28T19:34:16.173Z"
     },
     "api-reference/deployments-v2/add-domain.md": {
       "hash": "e69676486a6b76c6592597fbdc8c88972d72052b",
@@ -8716,10 +8716,10 @@
       "translatedAt": "2026-12-24T15:59:36.122Z"
     }
   },
-  "updatedAt": "2026-12-27T15:46:31.423Z",
+  "updatedAt": "2026-12-28T19:34:18.499Z",
   "stats": {
-    "translated": 0,
-    "skipped": 1924,
+    "translated": 9,
+    "skipped": 1915,
     "failed": 0,
     "total": 1924
   }
