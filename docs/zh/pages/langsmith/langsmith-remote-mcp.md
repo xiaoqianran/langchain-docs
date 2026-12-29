@@ -84,7 +84,7 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
 3. 客户端收到访问令牌和刷新令牌。
 4. 访问令牌过期后由客户端自动刷新。
 
-该会话的范围仅限于您的 LangSmith 用户和工作区权限 - 通过 MCP 服务器的调用只能查看您的帐户有权查看的内容。
+该会话使用您的 LangSmith 用户和工作区权限。工具只能读取或更改您的帐户有权访问的数据。
 
 ### API 密钥
 
@@ -102,6 +102,38 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
 
 ## 快速入门
 
+### 克劳德和 ChatGPT如果 LangSmith 列表在您的 Claude 或 ChatGPT 目录中可用，请选择它并登录到 LangSmith。目录连接使用 `https://api.smith.langchain.com/mcp?toolset=core` 来表示 GCP US 中的 LangSmith Cloud 工作区。
+
+#### 添加自定义连接
+
+如果您没有看到该列表或者您的工作区位于其他区域，请添加自定义连接。将 [LangSmith Cloud endpoint](#langsmith-cloud) 用于您的工作区并附加 `?toolset=core`。如果没有该参数，端点将使用完整的工具集而不是[core toolset](#core-toolset)。
+
+* **GCP 欧盟**：`https://eu.api.smith.langchain.com/mcp?toolset=core`
+* **GCP 亚太地区**：`https://apac.api.smith.langchain.com/mcp?toolset=core`
+
+使用 OAuth 登录LangSmith。不要在聊天中输入 LangSmith API 密钥。
+
+**克劳德**1. 打开您的计划的连接器设置：
+   * 对于个人计划，请转至 [**Connectors**](https://claude.ai/customize/connectors) 并选择 **添加** > **添加自定义连接器**。
+   * 在团队或企业中，组织所​​有者在 [**Organization settings** > **Connectors**](https://claude.ai/admin-settings/connectors) 中添加连接器。在 Enterprise 上，有权管理组织库的成员也可以添加它。选择 **添加** 并选择自定义连接器选项。如果提示输入连接器类型，请选择 **Web**。
+2. 输入端点并选择 **OAuth**。对于 OAuth 客户端，如果出现提示，请选择 **自动注册 (DCR)**。选择**添加**。
+3. 在 [**Your connectors**](https://claude.ai/customize/connectors/yours) 中，为 LangSmith 连接器选择 **连接** 并登录。在团队和企业中，每个成员使用自己的 LangSmith 帐户完成此步骤。
+
+有关计划限制和备用对话框标签，请参阅[Claude's custom connector guide](https://claude.com/docs/connectors/custom/add-unlisted)。
+
+**聊天GPT**
+
+创建自定义 MCP 连接需要 ChatGPT Web 上的商业、企业或教育计划。在 Business 中，只有工作区管理员和所有者才能创建一个。在 Enterprise 和 Edu 上，管理员还可以向成员授予此权限。这些要求适用于自定义安装，不适用于安装目录列表。1. 在[**Plugins**](https://chatgpt.com/plugins)中，选择加号按钮，然后选择**添加自定义 MCP 服务器**。
+2. 输入名称和端点。选择带有动态客户端注册的 **OAuth**，然后查看并确认连接警告。
+3. 选择 **创建为插件** 并在出现提示时登录 LangSmith。
+4.安装插件。在新聊天中，输入 `@` 并选择它。
+
+创建和测试自定义插件不会将其发布到工作区。请参阅 [OpenAI's custom MCP server guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) 了解工作区权限和备用设置步骤。
+
+#### 检查连接
+
+要求 Claude 或 ChatGPT 列出您的 LangSmith 工作区中的跟踪项目。如果项目丢失，请验证您是否登录到正确的 LangSmith 帐户并选择了正确的工作区。
+
 ### 克劳德·代码
 
 将服务器添加到项目的 `.mcp.json` （或运行 `claude mcp add --transport http -s user langsmith https://api.smith.langchain.com/mcp` 以在用户范围内安装它）：
@@ -115,11 +147,13 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
     }
   }
 }
-```然后运行 ​​`/mcp` 并选择 **langsmith** 以完成 OAuth 流程。工具以 `mcp__langsmith__<tool_name>` 形式提供。
+```
+
+然后运行 `/mcp` 并选择 **langsmith** 以完成 OAuth 流程。工具以 `mcp__langsmith__<tool_name>` 形式提供。
 
 ### Deep Agents 代码 (`dcode`)
 
-将服务器添加到用户级 `~/.deepagents/.mcp.json` 文件中，以使其在每个 Deep Agents 代码项目中可用，或者将其添加到仅该项目的项目级 `.mcp.json` 文件中。有关发现位置和优先规则，请参阅[Deep Agents Code MCP tools docs](/oss/deepagents/code/mcp-tools)。
+将服务器添加到您的用户级 `~/.deepagents/.mcp.json` 文件中，以使其在每个 Deep Agents 代码项目中可用，或者将其添加到仅该项目的项目级 `.mcp.json` 文件中。有关发现位置和优先规则，请参阅[Deep Agents Code MCP tools docs](/oss/deepagents/code/mcp-tools)。
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -131,9 +165,7 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
     }
   }
 }
-```
-
-然后通过以下两种方式之一完成 OAuth 登录流程：
+```然后通过以下两种方式之一完成 OAuth 登录流程：
 
 * 在Deep Agents Code TUI 中，运行`/mcp`，选择**langsmith**，然后按照登录提示操作。
 * 从你的 shell 中运行：
@@ -162,7 +194,7 @@ LangSmith 远程 MCP 是由 LangSmith 托管的 [Model Context Protocol](https:/
 
 ### LangSmith CLI
 
-[LangSmith CLI](/langsmith/langsmith-cli) 针对同一个 OAuth 服务器进行身份验证，因此 `langsmith auth login` 通过 OAuth 设备流让您登录 — 无需 API 密钥：
+[LangSmith CLI](/langsmith/langsmith-cli) 针对同一个 OAuth 服务器进行身份验证，因此 `langsmith auth login` 通过 OAuth 设备流让您登录，无需 API 密钥：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # LangSmith Cloud
@@ -174,7 +206,9 @@ langsmith auth login --api-url https://<your-langsmith-host>/api
 
 CLI 打印激活 URL；打开它，批准，CLI 完成登录并将每个配置文件的令牌存储在 `~/.langsmith/config.json` 中。然后，它针对与远程 MCP 服务器相同的项目、跟踪、运行、数据集、实验和线程进行工作。
 
-### 人工智能 SDK对于从 [AI SDK](https://ai-sdk.dev/) 进行编程使用，请通过 `X-Api-Key` 标头和内置 `http`（可流式 HTTP）传输使用 API 密钥进行身份验证：
+### 人工智能 SDK
+
+对于从 [AI SDK](https://ai-sdk.dev/) 进行编程使用，请通过 `X-Api-Key` 标头和内置 `http`（可流式 HTTP）传输使用 API 密钥进行身份验证：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createMCPClient } from "@ai-sdk/mcp";
@@ -190,38 +224,40 @@ const client = await createMCPClient({
 const tools = await client.tools();
 ```
 
-通过`tools`直接到达`streamText`或`generateText`。远程 MCP 是无状态的，并通过标准可流式 HTTP 传输以 JSON 进行响应，因此内置传输按原样工作 — 您不需要自定义传输。
+通过`tools`直接到达`streamText`或`generateText`。远程 MCP 是无状态的，并通过标准可流式 HTTP 传输以 JSON 进行响应，因此内置传输按原样工作 — 您不需要自定义传输。### 其他客户
 
-### 其他客户
-
-任何支持 [Streamable HTTP transport](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) 的 MCP 客户端都可以仅使用上面的 URL 进行连接 - 使用具有动态客户端注册的 OAuth 2.1，或`X-Api-Key` 标头中的 LangSmith API 密钥。
-
-## 已知的客户端不兼容性
+任何支持 [Streamable HTTP transport](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) 的 MCP 客户端都可以仅使用上面的 URL 进行连接 - 使用具有动态客户端注册的 OAuth 2.1，或 `X-Api-Key` 标头中的 LangSmith API 密钥。
 
 > [!注意]
 >
-> **OpenAI Codex CLI** 不适用于 LangSmith 远程 MCP。 Codex 在 OAuth 流程期间省略了 [MCP authorization spec](https://modelcontextprotocol.io/specification/draft/basic/authorization) 所需的 [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) `resource` 参数，因此登录看似成功，但颁发的令牌未绑定到 LangSmith MCP，并且 `initialize` 失败并出现需要身份验证的错误。两个上游问题影响 Codex 中的令牌交换和授权请求（请参阅[openai/codex#20729](https://github.com/openai/codex/issues/20729) 和 [openai/codex#13891](https://github.com/openai/codex/issues/13891)）。同时，使用 Codex 中的[LangSmith CLI](/langsmith/langsmith-cli)。 LangSmith CLI 支持与 MCP 服务器相同的项目、跟踪、运行、数据集、实验和线程，并具有本机 OAuth 登录。
+> 如果在 OpenAI Codex CLI 中远程 MCP 登录失败，请使用 Codex 中的 [LangSmith CLI](/langsmith/langsmith-cli)。 LangSmith CLI 支持 OAuth 登录，并提供对项目、跟踪、运行、数据集、实验和线程的访问。
 
-## 可用工具远程 MCP 包括 [standalone server](/langsmith/langsmith-mcp-server#available-tools) 中的以下工具：
+## 可用工具
 
-* **对话和话题：** `get_thread_history`
-* **及时管理：** `list_prompts`、`get_prompt_by_name`、`push_prompt`
-* **跟踪和运行：** `fetch_runs`、`list_projects`
-* **数据集和示例：** `list_datasets`、`list_examples`、`read_dataset`、`read_example`、`create_dataset`、`update_examples`
-* **实验和评估：** `list_experiments`、`run_experiment`
-* **计费：** `get_billing_usage`
+工具可用性取决于您的端点、工具集和安装的版本。检查服务器的 `tools/list` 响应以获取可用的工具、参数和注释。 [standalone LangSmith MCP Server](/langsmith/langsmith-mcp-server) 有一个单独的工具目录。
 
-有关这些工具的参数和分页详细信息，请参阅[standalone server reference](/langsmith/langsmith-mcp-server#available-tools)。
+### 核心工具集
+
+将 `?toolset=core` 附加到 LangSmith Cloud MCP 端点以限制与以下工具的连接。核心工具集不包括沙箱、计费和通用 API 工具。它可以创建无代码代理，但无法编辑或删除现有数据。|使用案例 |工具|
+| - | - |
+|查找工作区并跟踪项目 | `list_workspaces`、`list_projects` |
+|检查跟踪、运行和线程 | `query_traces`、`query_runs`、`query_run_stats`、`query_threads`、`get_thread_history`、`get_trace_messages` |
+|检查数据集和评估 | `list_datasets`、`read_dataset`、`list_examples`、`read_example`、`list_experiments`、`list_evaluators` |
+|检查提示和提交 | `list_prompts`、`get_prompt_by_name`、`get_prompt_commit` |
+|检查问题 | `list_issues`、`get_issue` |
+|阅读LangSmith技能 | `list_skills`、`get_skill` |
+|检查代理商和可用型号 | `list_agents`、`get_agent_runtime`、`list_agent_models` |
+|创建无代码代理 | `create_no_code_agent` |
 
 ### 管理沙箱
 
-沙盒工具管理 [sandboxes](/langsmith/sandboxes)、[snapshots](/langsmith/sandbox-snapshots)、[service URLs](/langsmith/sandbox-service-urls) 和命令。
+沙箱工具管理 [sandboxes](/langsmith/sandboxes)、[snapshots](/langsmith/sandbox-snapshots)、[service URLs](/langsmith/sandbox-service-urls) 和命令。
 
 > [!注意]
 >
-> 工具的可用性取决于您的部署和版本。仅当您的服务器的 MCP `tools/list` 响应通告以下特定于操作的名称时，此部分才适用。自托管 LangSmith v0.16 或更高版本中的远程 MCP 可用性并不意味着这些沙箱工具的可用性。如果您的服务器公布旧名称，请使用其公布的架构，直到升级到公开新名称的版本为止。
+> 工具的可用性取决于您的部署和版本。仅当您的服务器的 MCP `tools/list` 响应通告以下特定于操作的名称时，此部分才适用。自托管 LangSmith v0.16 或更高版本中的远程 MCP 可用性并不意味着这些沙箱工具的可用性。如果您的服务器公布旧名称，请使用其公布的架构，直到升级到公开新名称的版本为止。每个特定于操作的工具都没有 `action` 参数。要迁移公布这些工具的服务器上的现有调用，请使用以下映射。删除 `action` 并保留其他参数，除了下面描述的命令拆分之外。
 
-每个特定于操作的工具都没有 `action` 参数。要迁移公布这些工具的服务器上的现有调用，请使用以下映射。删除 `action` 并保留其他参数，除了下面描述的命令拆分之外。|上一个工具 |之前的操作或使用 |工具|
+|上一个工具 |之前的操作或使用 |工具|
 | - | - | - |
 | `sandbox_control` | `get` | `get_sandbox` |
 | `sandbox_control` | `status` | `get_sandbox_status` |
@@ -247,6 +283,10 @@ const tools = await client.tools();
 
 这两个工具都接受 `wait_seconds`、`max_output_bytes` 和可选的 `workspace_id` 上下文。迁移命令调用时保留这些参数。
 
+## 控制您分享的内容
+
+当您的 MCP 客户端调用工具时，它将工具参数发送到 LangSmith。 LangSmith 将结果返回给该客户端。结果可以包括工作区数据，例如跟踪输入和输出、对话消息、数据集示例或提示内容。使用您有权与客户共享的工作空间和记录。请勿在工具输入中包含凭据、机密或敏感个人数据。要停止将来从客户端调用工具，请断开或删除该客户端中的连接器。这不会删除客户端已收到的数据。使用客户端的数据控件来管理其副本。对于LangSmith中存储的数据，请参阅[data retention and deletion](/langsmith/data-purging-compliance)。
+
 ## 重新验证
 
 如果客户端丢失会话（例如，撤销 LangSmith 帐户的访问权限后，或者刷新令牌无效），请触发客户端的重新身份验证：
@@ -259,14 +299,14 @@ const tools = await client.tools();
 
 v0.16 或更高版本上的[Self-hosted LangSmith](/langsmith/self-hosted) 部署在`https://<your-langsmith-host>/api/mcp` 公开远程 MCP。启用后，身份验证将像在LangSmith 云上一样工作。可用工具取决于安装的版本；检查服务器的 MCP `tools/list` 响应。
 
-### 启用远程 MCP设置 `config.hostname` 时，远程 MCP 及其 OAuth 授权服务器会自动连接，但它们保持**惰性 (404)** 直到您提供签名 JWKS。按照[Configure a signing JWKS](/langsmith/kubernetes#configure-a-signing-jwks)，然后在你的LangSmith`values.yaml`中设置安装主机名：
+### 启用远程 MCP
+
+设置 `config.hostname` 时，远程 MCP 及其 OAuth 授权服务器会自动连接，但它们保持**惰性 (404)** 直到您提供签名 JWKS。按照[Configure a signing JWKS](/langsmith/kubernetes#configure-a-signing-jwks)，然后在你的LangSmith`values.yaml`中设置安装主机名：
 
 ```yaml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 config:
   hostname: "your-langsmith-host"
-```
-
-升级后，OAuth 发现端点和`/api/mcp` 上线。验证：
+```升级后，OAuth 发现端点和`/api/mcp` 上线。验证：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl https://<your-langsmith-host>/api/.well-known/oauth-protected-resource/mcp
