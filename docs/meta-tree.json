@@ -489,6 +489,12 @@
           "rel": "langsmith/agent-access-tokens.md"
         }
       ],
+      "agent-auth-overview": [
+        {
+          "title": "Agent Auth and identity",
+          "rel": "langsmith/agent-auth-overview.md"
+        }
+      ],
       "agent-auth-verify-page": [
         {
           "title": "Build a verify page for connect links",
@@ -547,6 +553,12 @@
         {
           "title": "Configure Agent Server for scale",
           "rel": "langsmith/agent-server-scale.md"
+        }
+      ],
+      "agent-workload-identity": [
+        {
+          "title": "Configure outbound workload identity for an agent",
+          "rel": "langsmith/agent-workload-identity.md"
         }
       ],
       "alerts": [
@@ -6931,6 +6943,10 @@
         {
           "title": "Set who controls a browser window (Beta)",
           "rel": "langsmith/smith-api/sandboxes/set-who-controls-a-browser-window-beta.md"
+        },
+        {
+          "title": "Start a detached sandbox command",
+          "rel": "langsmith/smith-api/sandboxes/start-a-detached-sandbox-command.md"
         },
         {
           "title": "Start a sandbox",

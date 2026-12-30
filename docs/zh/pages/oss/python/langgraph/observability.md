@@ -14,7 +14,7 @@
 
 在开始之前，请确保您具备以下条件：
 
-* **LangSmith帐户**：注册（免费）或登录[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability)。
+* **LangSmith帐户**：注册（免费）或在[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability)登录。
 * **A LangSmith API 密钥**：遵循 [Create an API key](/langsmith/create-account-api-key) 指南。
 
 ## 启用跟踪
@@ -98,7 +98,7 @@ with ls.tracing_context(
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain_core.tracers.langchain import LangChainTracer
-from langgraph.graph import StateGraph, MessagesState
+from langgraph.graph import START, MessagesState, StateGraph
 from langsmith import Client
 from langsmith.anonymizer import create_anonymizer
 
@@ -109,10 +109,15 @@ anonymizer = create_anonymizer([
 
 tracer_client = Client(anonymizer=anonymizer)
 tracer = LangChainTracer(client=tracer_client)
+
+def respond(state: MessagesState):
+    return {"messages": [{"role": "assistant", "content": "Hello!"}]}
+
 # Define the graph
 graph = (
     StateGraph(MessagesState)
-    ...
+    .add_node("respond", respond)
+    .add_edge(START, "respond")
     .compile()
     .with_config({'callbacks': [tracer]})
 )

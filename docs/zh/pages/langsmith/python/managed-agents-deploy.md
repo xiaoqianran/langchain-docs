@@ -20,11 +20,11 @@
 
 * LangSmith 云、[BYOC data plane](/langsmith/byoc-onboarding-aws) 或[self-hosted instance](#select-a-self-hosted-instance) 上的工作区。
 
-* `.env` 或您的 shell 环境中的该工作空间的 [LangSmith API key](/langsmith/create-account-api-key)。在交互式终端上，`mda deploy` 会提示您输入密钥或通过浏览器登录。
+* [LangSmith API key](/langsmith/create-account-api-key) 用于该工作区，位于 `.env` 或您的 shell 环境中。在交互式终端上，`mda deploy` 会提示您输入密钥或通过浏览器登录。
 
 * 从 `managed-deepagents` 安装`mda` CLI。* 使用 `uv sync` 安装生成的 Python 项目的项目依赖项。
 
-* 模型提供者凭据，例如 `.env`、您的 shell 环境中的 `OPENAI_API_KEY` 或 LangSmith 工作区机密。
+* 直接调用其提供者的模型的模型提供者凭据，例如`.env`中的`OPENAI_API_KEY`。使用您自己的提供商密钥的 [Gateway model](/langsmith/python/managed-agents-agent-definition#use-llm-gateway) 需要 [provider secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 来代替。
 
 ## 选择 SaaS 区域
 
@@ -141,11 +141,11 @@ python-version = "3.14"
 MDA_PYTHON_VERSION=3.12 uv run mda deploy
 ```
 
-`requires-python` 排除的目标构建失败。相反，依赖于图像的确切补丁版本的警告会发出警告，因为图像标签不会固定补丁版本。`python-version` 仅控制部署映像。本地构建、`mda dev`、Harbor 任务镜像和[execution sandboxes](/langsmith/python/managed-agents-sandboxes) 分别选择它们的解释器。
+`requires-python` 排除的目标无法构建。相反，依赖于图像的确切补丁版本的警告会发出警告，因为图像标签不会固定补丁版本。`python-version` 仅控制部署映像。本地构建、`mda dev`、Harbor 任务镜像和[execution sandboxes](/langsmith/python/managed-agents-sandboxes) 分别选择它们的解释器。
 
 ## 秘密和环境文件
 
-对于每个设置 `mda deploy` 读取，Shell 变量都胜过项目 `.env`，例如 `LANGSMITH_API_KEY` 和 `LANGSMITH_ENDPOINT`。使用 `.env` 作为 LangSmith API 密钥来验证部署以及托管部署所需的运行时机密：
+Shell 变量赢得了项目 `.env` 的设置 `mda deploy` 用于验证和路由部署的设置，例如 `LANGSMITH_API_KEY` 和 `LANGSMITH_ENDPOINT`。部署机密是例外：`mda deploy` 仅从项目 `.env` 上传它们，而不是从您的 shell 上传它们。使用 `.env` 作为 LangSmith API 密钥来验证部署以及托管部署所需的运行时机密：
 
 ```text .env theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 LANGSMITH_API_KEY=<LANGSMITH_API_KEY>
@@ -157,9 +157,9 @@ MDA_INGRESS_SECRET=<MDA_INGRESS_SECRET>
 
 仅当项目声明[backend identity](/langsmith/python/managed-agents-identity#configure-identity-with-your-own-backend)时才需要`MDA_INGRESS_SECRET`。当存在该声明且缺少该值时，部署将在预检中失败。
 
-`LANGSMITH_API_KEY`、`LANGGRAPH_HOST_API_KEY`、`LANGCHAIN_API_KEY`等平台变量被保留。 `LANGSMITH_API_KEY` 对部署进行身份验证。它们都不会作为用户管理的部署机密上传。
+`LANGSMITH_API_KEY`、`LANGGRAPH_HOST_API_KEY`、`LANGCHAIN_API_KEY`等平台变量被保留。 `LANGSMITH_API_KEY` 对部署进行身份验证。它们都不会作为用户管理的部署机密上传。当 `mda deploy` 创建或更新部署时，非保留的 `.env` 条目（例如模型提供程序密钥、MCP 令牌和自定义工具凭证）将作为托管部署机密转发。如果直接调用其提供者的模型需要密钥，则部署在上传之前会失败，除非该密钥位于 `.env` 中。仅在 shell 中导出的密钥不会上传，因此将其移至 `.env` 中。使用您自己的提供商密钥的 [Gateway model](/langsmith/python/managed-agents-agent-definition#use-llm-gateway) 需要 [provider secret](/langsmith/llm-gateway-provider-authentication#add-a-provider-key) 来代替。 `.env` 中的钥匙不算数。
 
-当 `mda deploy` 创建或更新部署时，非保留的 `.env` 条目（例如模型提供程序密钥、MCP 令牌和自定义工具凭证）将作为托管部署机密转发。如果配置的模型需要提供程序密钥，则部署在上传之前会失败，除非该密钥可从 `.env`、shell 环境或 LangSmith 工作区密钥获得。当提供程序密钥仅位于 shell 环境中时，`mda deploy` 将其作为该部署的机密转发。保留的平台变量、空值、`.env`和`.env.*`文件不会复制到已编译的构建存档中。
+保留的平台变量、空值、`.env`和`.env.*`文件不会复制到已编译的构建存档中。
 
 有关身份验证密钥顺序和保留变量，请参阅[CLI reference](/langsmith/python/managed-agents-cli#authentication)。
 
@@ -169,15 +169,15 @@ LangSmith Studio 在 **现成代理** 下列出了预构建的托管代理模板
 
 模型密钥步骤接受 Anthropic 或 OpenAI API 密钥并将其存储为工作区机密（`ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`）。
 
-预构建模板在 BYOC 上不可用。要自行部署模板的存储库，请参阅 [design agent](/langsmith/python/managed-agents-design-agent) 和 [Persistent Agent](https://github.com/langchain-samples/Persistent-Agent) 模板。
-
-## 从 GitHub 部署
+预构建模板在 BYOC 上不可用。要自行部署模板的存储库，请参阅 [design agent](/langsmith/python/managed-agents-design-agent) 和 [Persistent Agent](https://github.com/langchain-samples/Persistent-Agent) 模板。## 从 GitHub 部署
 
 从LangSmith云中的 GitHub 存储库构建和部署代理，并可选择在分支推送时自动重建。首先为您的存储库授权 GitHub 应用程序。参见[Manage GitHub repository access](/langsmith/deploy-to-cloud#manage-github-repository-access)。
 
-从 GitHub 部署：1. 将您的 [Managed Agent project](/langsmith/python/managed-agents-project-structure) 推送到 GitHub。不要提交`.env`或`.mda/build/`。
+从 GitHub 部署：
+
+1. 将您的 [Managed Agent project](/langsmith/python/managed-agents-project-structure) 推送到 GitHub。不要提交`.env`或`.mda/build/`。
 2. 在[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-agents-deploy)中，打开**代理服务器**并选择**+代理服务器**。选择您的存储库，命名部署，然后设置分支或标签。
-3. 选择 **这是托管代理项目** 并将 **项目目录** 设置为包含 `agent.py` 或 `agent.ts` 的路径（`.` 表示存储库根）。
+3. 选择 **这是托管代理项目** 并将 **项目目录** 设置为包含 `agent.py` 或 `agent.ts` 的路径（`.` 表示存储库根目录）。
 4. 为 [Agent Server type](/langsmith/cloud-platform-features#deployment-types) 选择 **无服务器** 或 **专用**，并可选择启用推送自动更新。
 5. 在 **环境变量** 下添加模型提供程序密钥和其他机密，然后选择 **提交**。
 
@@ -189,9 +189,7 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 如果部署达到`BUILD_FAILED`或`DEPLOY_FAILED`，请打开LangSmith中打印的部署URL并检查修订日志。
 
-## 后续步骤
-
-> [卡][Agent Server](/langsmith/agent-server)
+## 后续步骤> [卡][Agent Server](/langsmith/agent-server)
 >
 > 探索托管部署的运行时。
 
@@ -205,7 +203,9 @@ LangSmith 在构建期间编译项目，将 `instructions.md` 和 `skills/` 从�
 
 > [卡][Schedules](/langsmith/python/managed-agents-schedules)
 >
-> 根据托管 cron 计划运行代理。> [卡][Custom tools](/langsmith/python/managed-agents-tools)
+> 根据托管 cron 计划运行代理。
+
+> [卡][Custom tools](/langsmith/python/managed-agents-tools)
 >
 > 将创作的 LangChain 工具添加到代理定义中。
 

@@ -14,20 +14,21 @@
 
 迁移仅影响从LangSmith读回数据或调用[affected methods and endpoints](#affected-methods-and-endpoints)的代码。发送跟踪不受影响：仅跟踪的代码（例如使用`@traceable`、`traceable`、框架集成或 OpenTelemetry）无需对此迁移进行任何更改，也无需升级 SDK。如果相同的代码还查询运行、评估现有实验、创建反馈、共享运行或使用注释队列，请迁移这些调用。> [!注意]
 >
-> 在自托管上，无论您的部署将跟踪存储在 ClickHouse 还是 SmithDB 中，新方法都需要 LangSmith 0.16 或更高版本。您不需要先安装 SmithDB。升级到 0.16 后立即开始迁移代码。某些操作需要更高版本或额外参数：
+> 在自托管上，新方法需要 LangSmith 版本 0.16 或更高版本，无论您的部署将跟踪存储在 ClickHouse 还是 SmithDB 中。您不需要先安装 SmithDB。升级到 0.16 后立即开始迁移代码。某些操作需要更高版本或额外参数：
 >
 > * **注释队列项目**：项目端点需要 v0.16.14 到 v0.17.1，具体取决于方法。参见[Annotation queues: add runs](/langsmith/smithdb-sdk-migration-feedback#annotation-queues-add-runs)和[Annotation queues: read runs](/langsmith/smithdb-sdk-migration-feedback#annotation-queues-read-runs)。
-> * **`runs.retrieve`**：在 v0.18 以下的仅限 SmithDB 的部署中，传递 `start_time`。请参阅[Runs: retrieve](/langsmith/smithdb-sdk-migration-runs#runs-retrieve)。
+> * **`runs.retrieve`**：在 v0.18 以下的仅限 SmithDB 的部署中，传递 `start_time`。参见[Runs: retrieve](/langsmith/smithdb-sdk-migration-runs#runs-retrieve)。
 > * **反馈创建**：在 v0.18 以下的仅限 SmithDB 的部署中，传递运行的 `start_time`。参见[Feedback: create](/langsmith/smithdb-sdk-migration-feedback#feedback-create)。
+> * **预签名反馈令牌**：创建令牌时传递项目 ID 和开始时间需要 v0.19 或更高版本。参见[Feedback: create](/langsmith/smithdb-sdk-migration-feedback#feedback-create)。
 
 ## 为什么要迁移
 
 * SmithDB 上的查询运行速度提高了 12 倍。请参阅[benchmarks](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs#performance)。
 * 在LangSmith云上，新的查询端点比已弃用的查询端点具有更高的速率限制。
-* [traces](/langsmith/smithdb-sdk-migration-traces)和[threads](/langsmith/smithdb-sdk-migration-threads)的专用方法取代手动过滤运行。
-* 已弃用的方法将于 2027 年 2 月 15 日在LangSmith Cloud 上停止工作，并且当 ClickHouse 在自托管上关闭时，最迟在 v0.19 中停止工作。尽早迁移可以避免最后一刻的匆忙。
+* [traces](/langsmith/smithdb-sdk-migration-traces)和[threads](/langsmith/smithdb-sdk-migration-threads)的专用方法取代了手动过滤运行。
+* 已弃用的方法将于 2027 年 2 月 15 日在LangSmith Cloud 上停止工作，并且当 ClickHouse 在自托管上关闭时，最迟在 v0.19 中停止工作。尽早迁移可以避免最后一刻的匆忙。## 使用 AI 代理进行迁移
 
-## 使用 AI 代理进行迁移将以下提示复制到您的编码代理中。它首先用简单的文字总结出变化并等待您的操作。然后，它会找到每个 SDK 方法以及对已弃用端点的直接 API 调用，等待您的批准，并将它们迁移到本地。仅当您批准时，它才会推送并打开拉取请求。
+将以下提示复制到您的编码代理中。它首先用简单的文字总结出变化并等待您的操作。然后，它会找到每个 SDK 方法以及对已弃用端点的直接 API 调用，等待您的批准，并将它们迁移到本地。仅当您批准时，它才会推送并打开拉取请求。
 
 迁移已弃用的 LangSmith 端点
 
@@ -58,17 +59,19 @@
 
 * Python、TypeScript/JavaScript、Go 和 Java/Kotlin 中的 SDK 调用。在 Go 和 Java 中，一些替代品会在新服务下保留相似的名称，因此请根据指南的之前/之后进行匹配，而不仅仅是名称。
 * 反馈创建（`create_feedback`、`createFeedback`、`Feedback.New`、`feedback().create()`）：方法和端点保留其名称，但现在需要项目（会话）ID。列出每个未通过的调用。
-* 在原始或构建的 URL 以及任何 HTTP 客户端（请求、httpx、fetch、axios、net/http、OkHttp、curl）中直接对已弃用的路径进行 HTTP 调用，无论是否带有`/api/v1`。
-* 测试、固定装置、模板或任务文件夹下的文件如果针对真实的LangSmith（脚本、构建步骤、笔记本）运行，则算作调用站点。
-* 匹配方法名称，而不是调用语法：方法可以作为引用传递（`asyncio.to_thread`、`functools.partial`、回调、`getattr`），后面不带括号。将原始 HTTP 调用保留为原始 HTTP 调用：仅更改路径、请求正文、响应处理和分页，遵循指南的 cURL 示例。请注意，对于第 4 阶段，使用 SDK 方法会更简单的每个原始调用。
+* 预签名反馈令牌创建（`create_presigned_feedback_token`、`create_presigned_feedback_tokens`、`createPresignedFeedbackToken`、`Feedback.Tokens.New`、`feedback().tokens().create()`、`POST /feedback/tokens`）：也在此处传递项目（会话）ID 和运行的开始时间。这需要 Python `langsmith>=0.18.4` 或 TypeScript `langsmith>=0.16.3`，以及自托管的 v0.19 或更高版本。如果安装的Go或Java SDK没有令牌的项目ID字段，请改为使用`session_id`和`start_time`调用`POST /api/v1/feedback/tokens`。列出每个未通过的调用。
+* 在原始或构建的 URL 以及任何 HTTP 客户端（请求、httpx、fetch、axios、net/http、OkHttp、curl）中，直接对已弃用的路径进行 HTTP 调用，无论是否带有`/api/v1`。* 测试、固定装置、模板或任务文件夹下的文件如果针对真实的LangSmith（脚本、构建步骤、笔记本）运行，则算作调用站点。
+* 匹配方法名称，而不是调用语法：方法可以作为引用传递（`asyncio.to_thread`、`functools.partial`、回调、`getattr`），后面不带括号。
+
+将原始 HTTP 调用保留为原始 HTTP 调用：仅更改路径、请求正文、响应处理和分页，遵循指南的 cURL 示例。请注意，对于第 4 阶段，使用 SDK 方法会更简单的每个原始调用。
 
 显示表格：文件：行、语言、SDK 或 HTTP、当前调用、替换、风险。
 
 标记为风险：从运行查询中读取 `total_tokens`、`total_cost`、`prompt_*` 或 `completion_*` 的代码（不再包括子运行；传递 `include_subtree_usage` 以通过提示和完成拆分保留每次运行总计，或使用跟踪查询及其聚合来获取跟踪总计）、运行不传递开始时间的查询（v2 默认为最后一次运行）天，v1 搜索了所有历史记录），并捕获了围绕迁移调用的旧异常类（在 Python 中，方法仍然直接在 `Client` 或 `AsyncClient` 上调用，继续引发 `langsmith.utils` 类；请参阅指南的异常部分）。
 
-每种语言的列表：当前版本、最新稳定版、最低指南。
+每种语言的列表：当前版本、最新稳定版、最低指南。如果您发现超过 20 个调用站点，建议按区域将工作分成单独的 PR（每个文件夹、服务或包），并列出每个 PR 的调用站点计数，并询问先执行哪一个。第 3 阶段仅涵盖我选择的 PR。
 
-如果您发现超过 20 个调用站点，建议按区域将工作分成单独的 PR（每个文件夹、服务或包），并列出每个 PR 的调用站点计数，并询问先执行哪一个。第 3 阶段仅涵盖我选择的 PR。在 Python 中，将每个在事件循环内或跨线程（同步 Web 处理程序、线程池、同步 LangGraph 节点等）运行的同步代码的调用站点标记为一个决策：新方法在那里是异步的。
+在 Python 中，将每个在事件循环内或跨线程（同步 Web 处理程序、线程池、同步 LangGraph 节点等）运行的同步代码的调用站点标记为一个决策：新方法在那里是异步的。
 
 对您需要我做出的每个决定（1、2、3...）进行编号，每个决定都包含您提出的答案，以便我可以一一批准或拒绝它们（例如“1 是，2 否，3 是”）。
 
@@ -109,9 +112,9 @@
 |打字稿 | `langsmith` | `>=0.8.9` |
 |爪哇 | `langsmith-java` | `0.1.0-beta.22` |
 |去 | `langsmith-go` | `v0.25.4` |
-|命令行 | `langsmith-cli` | `v0.2.44` |
+|命令行| `langsmith-cli` | `v0.2.44` |
 
-[LangSmith CLI](/langsmith/langsmith-cli) 查询相同的 SmithDB 支持的端点，并需要 `v0.2.44` 或更高版本。从 `langsmith` 0.12.0 开始，Python 包依赖于 [⟦T54⟧](https://pypi.org/project/httpx2/)（`httpx` 的分支），并且不再安装 `httpx`。新方法使用 `httpx2` 发送请求。如果您的代码导入 `httpx` 而不声明它，或者在测试中模拟 HTTP 调用，请参阅 [Mocking the new methods in tests](#mocking-the-new-methods-in-tests)。
+[LangSmith CLI](/langsmith/langsmith-cli) 查询相同的 SmithDB 支持的端点，并需要 `v0.2.44` 或更高版本。从 `langsmith` 0.12.0 开始，Python 包依赖于 [⟦T65⟧](https://pypi.org/project/httpx2/)（`httpx` 的分支），并且不再安装 `httpx`。新方法使用 `httpx2` 发送请求。如果您的代码导入 `httpx` 而不声明它，或者在测试中模拟 HTTP 调用，请参阅 [Mocking the new methods in tests](#mocking-the-new-methods-in-tests)。
 
 ## 关于自托管
 
@@ -133,7 +136,7 @@
 
 每种方法的更改前后都记录在其区域的页面上。
 
-> [卡] [Query runs](/langsmith/smithdb-sdk-migration-query-runs)
+> [卡][Query runs](/langsmith/smithdb-sdk-migration-query-runs)
 >
 > 搜索项目中的运行：过滤器、字段投影、排序和分页。迁移中表面积最大。
 
@@ -239,7 +242,7 @@
 |已弃用 |更换|面积 |
 | - | - | - |
 | `POST /runs/query` | `POST /api/v2/runs/query` | [Query runs](/langsmith/smithdb-sdk-migration-query-runs) |
-| `GET /runs/{run_id}` | `GET /api/v2/runs/{run_id}` | [Retrieve runs](/langsmith/smithdb-sdk-migration-runs) |
+| `GET /runs/{run_id}` | `GET /api/v2/runs/{run_id}` | [Retrieve runs](/langsmith/smithdb-sdk-migration-runs)​​ |
 | `GET /traces/{trace_id}/runs` | `GET /api/v2/traces/{trace_id}/runs` | [Traces](/langsmith/smithdb-sdk-migration-traces#traces-list-runs) |
 | `POST /runs/group` | `POST /api/v2/threads/query` | [Threads](/langsmith/smithdb-sdk-migration-threads) |
 | `GET /runs/{run_id}/share` | `GET /api/v2/runs/{run_id}?selects=SHARE_URL` | [Feedback and sharing](/langsmith/smithdb-sdk-migration-feedback) |
@@ -251,9 +254,9 @@
 | `GET /public/{share_token}/datasets/runs/{run_id}` | `POST /api/v1/platform/public/{share_token}/datasets/runs/v2/query` 与 `ids` | [Dataset experiment runs](/langsmith/smithdb-sdk-migration-experiments#shared-datasets) |
 | `GET /public/{share_token}/run` | `POST /api/v2/public/{share_token}/runs/query`。它返回跟踪中的每次运行。根运行有`is_root: true`。 | [Feedback and sharing](/langsmith/smithdb-sdk-migration-feedback) |
 | `GET /public/{share_token}/run/{run_id}` | `GET /api/v2/public/{share_token}/run/{run_id}` | [Feedback and sharing](/langsmith/smithdb-sdk-migration-feedback) |
-| `POST /public/{share_token}/runs/query` | `POST /api/v2/public/{share_token}/runs/query` | [Feedback and sharing](/langsmith/smithdb-sdk-migration-feedback)​​ |注释队列运行端点移动到`/api/v1/platform/annotation-queues`下的队列项API。要将运行添加到队列，请参阅[Annotation queues: add runs](/langsmith/smithdb-sdk-migration-feedback#annotation-queues-add-runs)。有关列出和计数队列项目的信息，请参阅[Annotation queues: read runs](/langsmith/smithdb-sdk-migration-feedback#annotation-queues-read-runs)。对于其他端点，请参阅请求和响应形状的[API reference](/langsmith/smith-api)。
+| `POST /public/{share_token}/runs/query` | `POST /api/v2/public/{share_token}/runs/query` | [Feedback and sharing](/langsmith/smithdb-sdk-migration-feedback) |注释队列运行端点移动到`/api/v1/platform/annotation-queues`下的队列项API。要将运行添加到队列，请参阅[Annotation queues: add runs](/langsmith/smithdb-sdk-migration-feedback#annotation-queues-add-runs)。有关列出和计数队列项目的信息，请参阅[Annotation queues: read runs](/langsmith/smithdb-sdk-migration-feedback#annotation-queues-read-runs)。对于其他端点，请参阅请求和响应形状的[API reference](/langsmith/smith-api)。
 
-|已弃用 (`/annotation-queues/...`) |更换（`/api/v1/platform/annotation-queues/...`）|
+|已弃用 (`/annotation-queues/...`) |替换品（`/api/v1/platform/annotation-queues/...`）|
 | - | - |
 | `POST /{queue_id}/runs`、`POST /{queue_id}/runs/by-key` | `POST /{queue_id}/items` |
 | `GET /{queue_id}/runs`、`GET /{queue_id}/run/{index}` | `GET /{queue_id}/items` |
@@ -273,7 +276,7 @@ v2 端点采用项目 ID，而不是名称。要解析名称，请调用 `GET /a
 >
 > 只有新方法（`client.runs.*` 和本指南中的其他替代方法）会引发这些类。直接在 `Client` 或 `AsyncClient` 上调用的方法（例如 `read_project()`）仍会引发 `langsmith.utils` 的方法。请参阅 [Python troubleshooting](#python-troubleshooting) 来了解两者。
 >
-> |之前 (`langsmith.utils`) |之后(`langsmith`) |笔记|
+> |之前 (`langsmith.utils`) |之后 (`langsmith`) |笔记|
 > | - | - | - |
 > | `LangSmithError` | `LangsmithError` | SDK的异常基类；外壳已更改 |
 > | `LangSmithAPIError` | `InternalServerError` | 5xx |
@@ -284,8 +287,8 @@ v2 端点采用项目 ID，而不是名称。要解析名称，请调用 `GET /a
 > | `LangSmithNotFoundError` | `NotFoundError` | 404 | 404
 > | `LangSmithConflictError` | `ConflictError` | 409 | 409
 > | `LangSmithConnectionError` | `APIConnectionError` |当客户端无法连接到 API 时引发 |
-> | `LangSmithExceptionGroup` | *（已删除）* |没有同等的 |
-> | *（不可用）* | `APIError` |新增：所有与 API 相关的错误的基类，具有 `message`、`request` 和 `body` 属性 |
+> | `LangSmithExceptionGroup` | *（已删除）* |没有同等的|
+> | *（不可用）* | `APIError` |新增：所有 API 相关错误的基类，具有 `message`、`request` 和 `body` 属性 |
 > | *（不可用）* | `APIStatusError` |新：所有 4xx/5xx 状态错误的基类 |> | *（不可用）* | `BadRequestError` |新：400 |
 > | *（不可用）* | `PermissionDeniedError` |新：403 |
 > | *（不可用）* | `UnprocessableEntityError` |新：422 |
@@ -295,7 +298,7 @@ v2 端点采用项目 ID，而不是名称。要解析名称，请调用 `GET /a
 >
 > SmithDB 支持的方法引发新的异常类，而不是普通的 `Error`。
 >
-> |之前（普通`Error`）|之后（`langsmith`）|笔记|
+> |之前（普通`Error`）|之后(`langsmith`) |笔记|
 > | - | - | - |
 > | *（不可用）* | `LangsmithError` |所有 SDK 错误的基类 |
 > | *（不可用）* | `InternalServerError` | 5xx |
@@ -329,11 +332,11 @@ v2 端点采用项目 ID，而不是名称。要解析名称，请调用 `GET /a
 
 |蟒蛇 |打字稿 |
 | - | - |
-| [⟦T316⟧](https://reference.langchain.com/python/langsmith/client/Client/list_feedback_formulas) |不适用 |
-| [⟦T317⟧](https://reference.langchain.com/python/langsmith/client/Client/get_feedback_formula_by_id) |不适用 |
-| [⟦T318⟧](https://reference.langchain.com/python/langsmith/client/Client/create_feedback_formula) |不适用 |
-| [⟦T319⟧](https://reference.langchain.com/python/langsmith/client/Client/update_feedback_formula) |不适用 |
-| [⟦T320⟧](https://reference.langchain.com/python/langsmith/client/Client/delete_feedback_formula) |不适用 |
+| [⟦T327⟧](https://reference.langchain.com/python/langsmith/client/Client/list_feedback_formulas) |不适用 |
+| [⟦T328⟧](https://reference.langchain.com/python/langsmith/client/Client/get_feedback_formula_by_id) |不适用 |
+| [⟦T329⟧](https://reference.langchain.com/python/langsmith/client/Client/create_feedback_formula) |不适用 |
+| [⟦T330⟧](https://reference.langchain.com/python/langsmith/client/Client/update_feedback_formula) |不适用 |
+| [⟦T331⟧](https://reference.langchain.com/python/langsmith/client/Client/delete_feedback_formula) |不适用 |
 
 ## Python 故障排除
 
@@ -349,7 +352,7 @@ v2 端点采用项目 ID，而不是名称。要解析名称，请调用 `GET /a
 
 * 同步脚本：将迁移的调用放在一个`async def`中，并与`asyncio.run()`一起运行一次。
 * 笔记本、异步函数、FastAPI `async def` 处理程序、异步 LangGraph 节点，...：对分页结果的所有页面使用 `async for`，或对首页或非分页调用使用 `await`。
-* `asyncio.run()` 当事件循环已经运行时引发 `RuntimeError: asyncio.run() cannot be called from a running event loop`。直接使用`async for`或`await`代替。
+* 当事件循环已经运行时，`asyncio.run()`会引发`RuntimeError: asyncio.run() cannot be called from a running event loop`。直接使用`async for`或`await`代替。
 * 来自共享 `Client` 的多个线程（线程池、FastAPI `def` 处理程序、同步负载下的 LangGraph 节点，...）的 `asyncio.run()` 可能会因 `Event loop is closed` 而失败。该调用路径需要做出决定：使其异步，或者在一个 `asyncio.run()` 中使用 `asyncio.gather()` 批量调用。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -384,7 +387,7 @@ except (NotFoundError, LangSmithNotFoundError):
 
 ### 在测试中模拟新方法
 
-从`langsmith` 0.12.0开始，新方法使用[⟦T349⟧](https://pypi.org/project/httpx2/)而不是`httpx`发送请求，因此`respx`、`pytest-httpx`和`httpx.MockTransport`不会拦截它们。使用 `AsyncMock` 来修补 `client.runs`（或其他资源）上的方法：
+从`langsmith` 0.12.0开始，新方法使用[⟦T360⟧](https://pypi.org/project/httpx2/)而不是`httpx`发送请求，因此`respx`、`pytest-httpx`和`httpx.MockTransport`不会拦截它们。使用 `AsyncMock` 来修补 `client.runs`（或其他资源）上的方法：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from unittest.mock import AsyncMock, patch

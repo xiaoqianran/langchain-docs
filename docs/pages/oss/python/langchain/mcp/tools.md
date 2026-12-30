@@ -41,6 +41,8 @@ async def run_agent(server) -> dict:
 >
 > Open a public LangSmith run for this example.
 
+To expose a subset of tools, filter the discovered list by exact `tool.name` before creating the agent. For example, a server key `calendar` with tools `get_event` and `get_events` adapts to `calendar_get_event` and `calendar_get_events`. A prefix match for the first selects both. Use the names returned by discovery, including any [server prefix](/oss/python/langchain/mcp/connections#multiple-servers).
+
 For general guidance on defining, binding, and using LangChain tools, see [Tools](/oss/python/langchain/tools). For several MCP servers and their namespaced tool catalogs, see [Connections](/oss/python/langchain/mcp/connections#multiple-servers).
 
 ## Handle tool outputs

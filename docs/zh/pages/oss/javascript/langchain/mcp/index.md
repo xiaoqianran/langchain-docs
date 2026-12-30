@@ -69,7 +69,7 @@ async function main() {
 await main();
 ```
 
-> [卡片][View example trace](https://smith.langchain.com/public/f2a6b07a-439a-4af9-9e3f-468ec0e1f6fb/r)
+> [卡][View example trace](https://smith.langchain.com/public/f2a6b07a-439a-4af9-9e3f-468ec0e1f6fb/r)
 >
 > 为此示例打开公共 LangSmith 运行。> [手风琴] LangChain 文档 MCP 服务器
 >
@@ -119,11 +119,11 @@ await main();
 > | `query_docs_filesystem_docs_by_lang_chain` |通过虚拟文件系统（`rg`、`head`、`cat`以及相关命令）读取或搜索文档。 |
 > | `submit_feedback` |报告文档页面的问题。 |
 >
-> `MCPAdapter` 使用服务器名称前缀公开这些工具，例如 `docs_search_docs_by_lang_chain`。
+> `MCPAdapter` 默认添加一个 [server prefix](/oss/javascript/langchain/mcp/connections#multiple-servers)。检查 `listTools()` 结果中的 `tool.name` 以获取确切名称。
 
 ## 交通
 
-[⟦T24⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter) 接受命名服务器定义的映射。它从每个定义中选择传输，因此一个适配器可以同时连接到本地 stdio 服务器和远程 HTTP 服务器：
+[⟦T25⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter) 接受命名服务器定义的映射。它从每个定义中选择传输，因此一个适配器可以同时连接到本地 stdio 服务器和远程 HTTP 服务器：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { MCPAdapter } from "@langchain/mcp-adapters";

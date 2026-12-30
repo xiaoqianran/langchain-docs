@@ -947,7 +947,7 @@ print(structured_response)
 >
 > 为此示例打开公共 LangSmith 运行。
 
-使用[provider strategy](/oss/python/langchain/structured-output#provider-strategy)，从最终状态读取相同的字段。此策略不使用工具调用来返回结构化响应。
+使用[provider strategy](/oss/python/langchain/structured-output#provider-strategy)，从最终状态读取相同的字段。该策略不使用工具调用来返回结构化响应。
 
 ### 流工具调用
 
@@ -1080,7 +1080,15 @@ def safety_guardrail(state: AgentState, runtime: Runtime) -> dict[str, Any] | No
 
     tool_call = result.tool_calls[0]
     if tool_call["args"]["evaluation"] == "unsafe":
-        last_message.content = "I cannot provide that response. Please rephrase your request."
+        # Reuse the message ID to replace the response in the agent state
+        return {
+            "messages": [
+                AIMessage(
+                    id=last_message.id,
+                    content="I cannot provide that response. Please rephrase your request.",
+                )
+            ]
+        }
 
     return None
 ```
@@ -1091,7 +1099,7 @@ def safety_guardrail(state: AgentState, runtime: Runtime) -> dict[str, Any] | No
 from typing import Any
 
 from langchain.agents import create_agent
-from langchain.messages import AIMessageChunk, AIMessage, AnyMessage
+from langchain.messages import AIMessageChunk, AIMessage, AnyMessage, ToolMessage
 
 
 def get_weather(city: str) -> str:

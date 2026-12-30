@@ -171,6 +171,10 @@ Certain model providers offer endpoints that are compatible with OpenAI's [Chat 
 | [`ChatTelnyx`](https://developers.telnyx.com/docs/inference/models) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-telnyx/month)](https://pypi.org/project/langchain-telnyx/) |
 | [`ChatSeekrFlow`](https://github.com/benfaircloth/langchain-seekrflow) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-seekrflow/month)](https://pypi.org/project/langchain-seekrflow/) |
 | [`ChatNeuralwatt`](https://neuralwatt.com) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-neuralwatt/month)](https://pypi.org/project/langchain-neuralwatt/) |
+| [`ChatNodecode`](https://nodecode.ai/docs/cyber-langchain) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nodecode/month)](https://pypi.org/project/langchain-nodecode/) |
+| [`ChatQubrid`](https://www.qubrid.com/docs/langchain) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-qubrid/month)](https://pypi.org/project/langchain-qubrid/) |
+| [`ChatSuperToken`](https://github.com/yanstd888/langchain-supertoken) | ✅ | ✅ | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-supertoken/month)](https://pypi.org/project/langchain-supertoken/) |
+| [`ChatBeatAPI`](https://beatapi.io/docs) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/beatapi-langchain/month)](https://pypi.org/project/beatapi-langchain/) |
 | [`1Claw`](https://docs.1claw.xyz) | ✅ | ✅ | ✅ | ❌ | N/A |
 | [`API-Route`](https://www.api-route.com/docs/overview) | | | | | N/A |
 | [`Auxen`](https://auxen.ai) | ✅ | ✅ | ✅ | ❌ | N/A |

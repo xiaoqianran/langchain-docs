@@ -18,64 +18,90 @@ This is useful when:
 
 ## Create a presigned feedback token
 
-Use [`create_presigned_feedback_token()`](https://reference.langchain.com/python/langsmith/client/Client/create_presigned_feedback_token) / [`createPresignedFeedbackToken`](https://reference.langchain.com/javascript/classes/langsmith.client.Client.html#createpresignedfeedbacktoken) to generate a token for a specific run and feedback key. The returned object includes a `url` that clients can call to submit feedback:
+Use [`create_presigned_feedback_token()`](https://reference.langchain.com/python/langsmith/client/Client/create_presigned_feedback_token) / [`createPresignedFeedbackToken`](https://reference.langchain.com/javascript/classes/langsmith.client.Client.html#createpresignedfeedbacktoken) to generate a token for a specific run and feedback key. The returned object includes a `url` that clients can call to submit feedback.
+
+Passing the project ID (`session_id`), as in the following examples, requires `langsmith>=0.18.4` (Python) or `langsmith>=0.16.3` (TypeScript). Self-hosted LangSmith requires v0.19 or later. Earlier versions ignore the project ID.
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from datetime import datetime
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 token = client.create_presigned_feedback_token(
     run_id,
     feedback_key="user_score",
+    session_id=session_id,
+    start_time=start_time,
 )
 
 print(token.url)
 # https://api.smith.langchain.com/api/v1/feedback/tokens/<token_id>
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Client } from "langsmith";
 
 const client = new Client();
+let runId = "<run_id>";
+let sessionId = "<session_id>";
+let startTime = "2026-12-29T12:00:00Z";
 
-const runId = "<run_id>";
-
-const token = await client.createPresignedFeedbackToken(runId, "user_score");
+const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+  sessionId,
+  startTime,
+});
 
 console.log(token.url);
 // https://api.smith.langchain.com/api/v1/feedback/tokens/<token_id>
 ```
+
+### Pass the project ID and start time
+
+`session_id` / `sessionId` is the UUID of the project that contains the run. LangSmith uses it to find the run when a client submits feedback. If you do not have the UUID, look it up by project name with `client.read_project()` / `client.readProject()`.
+
+The project ID is optional, but the SDK logs a warning when you omit it. Without it, submitting feedback more than a few hours after the run can fail with HTTP 501 after the [SmithDB migration](/langsmith/smithdb-sdk-migration-feedback#feedback-create). You cannot add a project ID to an existing token, so create a new token instead.
+
+Also pass the run's start time as `start_time` / `startTime`. LangSmith uses it to find the run faster, and in some cases cannot find the run without it.
 
 ### Set token expiration
 
 Tokens expire after 3 hours by default. Pass `expiration` to customize this with either a `timedelta` (relative) or a `datetime` (absolute):
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import datetime
+from datetime import datetime, timedelta
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 token = client.create_presigned_feedback_token(
     run_id,
     feedback_key="user_score",
-    expiration=datetime.timedelta(hours=24),
+    session_id=session_id,
+    start_time=start_time,
+    expiration=timedelta(hours=24),
 )
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Client } from "langsmith";
 
 const client = new Client();
-
-const runId = "<run_id>";
+let runId = "<run_id>";
+let sessionId = "<session_id>";
+let startTime = "2026-12-29T12:00:00Z";
 
 const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+  sessionId,
+  startTime,
   expiration: { hours: 24 },
 });
 ```
@@ -85,15 +111,20 @@ const token = await client.createPresignedFeedbackToken(runId, "user_score", {
 Pass `feedback_config` to restrict what values clients can submit. This is useful for enforcing a specific feedback schema (e.g., thumbs up/down, 1–5 stars, or categorical labels):
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from datetime import datetime
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 token = client.create_presigned_feedback_token(
     run_id,
     feedback_key="user_score",
+    session_id=session_id,
+    start_time=start_time,
     feedback_config={
         "type": "continuous",
         "min": 0,
@@ -102,14 +133,17 @@ token = client.create_presigned_feedback_token(
 )
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Client } from "langsmith";
 
 const client = new Client();
-
-const runId = "<run_id>";
+let runId = "<run_id>";
+let sessionId = "<session_id>";
+let startTime = "2026-12-29T12:00:00Z";
 
 const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+  sessionId,
+  startTime,
   feedbackConfig: {
     type: "continuous",
     min: 0,
@@ -123,15 +157,20 @@ const token = await client.createPresignedFeedbackToken(runId, "user_score", {
 Use `create_presigned_feedback_tokens` (plural) to generate tokens for multiple feedback keys in a single call:
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from datetime import datetime
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 tokens = client.create_presigned_feedback_tokens(
     run_id,
     feedback_keys=["thumbs_up", "thumbs_down"],
+    session_id=session_id,
+    start_time=start_time,
 )
 
 for token in tokens:

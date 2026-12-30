@@ -109,9 +109,9 @@ LangChain 帮助组建了生成人工智能领域最大的开发者社区，并�
 >>
 >> 构建 LangChain 集成指南
 >
->>【卡牌】[Deep Agents sandboxes](/oss/javascript/contributing/integrations-langchain)
+>>【卡牌】[Deep Agents sandboxes](/oss/javascript/contributing/standard-tests-langchain#sandbox-integrations)
 >>
->> 构建沙盒集成指南
+>> 沙箱集成测试指南
 
 ## 问题和拉取请求要求您可以直接提交针对拼写错误和小修复的拉取请求，无需出现问题、事先得到维护者批准或分配。
 

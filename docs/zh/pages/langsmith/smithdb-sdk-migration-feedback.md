@@ -54,7 +54,7 @@
 
 该请求采用项目列表（每次调用最多 100 个）而不是运行 ID 列表。每次运行都会成为一项：
 
-|领域 |价值|
+|领域|价值|
 | - | - |
 | `item_type` | `RUN` |
 | `run_id` |运行 ID |
@@ -102,7 +102,7 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 
 > [选项卡] Python
 >
-> 每次运行从您已有的运行对象中构建一个 `RUN` 项目。
+> 每次运行从您已有的运行对象构建一个 `RUN` 项目。
 >
 >> [选项卡] 之前
 >>
@@ -375,11 +375,11 @@ items API 返回 `{"items": [...]}`，每个输入创建一个队列项目（`id
 
 ## 注释队列：读取运行
 
-列出注释队列中的运行并对其进行计数。旧版 `GET /api/v1/annotation-queues/{queue_id}/runs`、`GET /api/v1/annotation-queues/{queue_id}/run/{index}` 和 `GET /api/v1/annotation-queues/{queue_id}/size` 端点已弃用，`total_size` 和 `total_archived` 也是如此。请改用注释队列项目 API：列出或计数处于一个审阅状态的项目，然后使用其项目上的查找键获取每次运行。
+列出注释队列中的运行并对其进行计数。旧的 `GET /api/v1/annotation-queues/{queue_id}/runs`、`GET /api/v1/annotation-queues/{queue_id}/run/{index}` 和 `GET /api/v1/annotation-queues/{queue_id}/size` 端点已弃用，`total_size` 和 `total_archived` 也是如此。请改用注释队列项目 API：列出或计数处于一个审阅状态的项目，然后使用其项目上的查找键获取每次运行。
 
 > [!注意]
 >
-> 在 Python 和 TypeScript 中，项目 API 位于新的客户端资源 (`client.annotation_queues.items` / `client.annotationQueues.items`) 上。 [Exceptions](/langsmith/smithdb-sdk-migration#exceptions) 表适用于它们。在自托管上，列出项目需要 LangSmith v0.16.17 或更高版本。 `retrieve_placement` 需要 v0.16.20 或更高版本。计数端点需要 v0.17.1 或更高版本。 0.16 版本中没有包含它。
+> 在 Python 和 TypeScript 中，项目 API 位于新的客户端资源上 (`client.annotation_queues.items` / `client.annotationQueues.items`)。 [Exceptions](/langsmith/smithdb-sdk-migration#exceptions) 表适用于它们。在自托管上，列出项目需要 LangSmith v0.16.17 或更高版本。 `retrieve_placement` 需要 v0.16.20 或更高版本。计数端点需要 v0.17.1 或更高版本。 0.16 版本中没有包含它。
 
 ### 主要变化
 
@@ -802,11 +802,11 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >
 > 1. 调用 `client.public.runs.query(share_token, selects=["ID", "START_TIME", "IS_ROOT"])` 并在 `is_root` 为 `True` 的位置进行运行。
 >
-> 2. 使用该运行的 `id` 和 `start_time` 调用 `client.public.runs.retrieve()`。将`INPUTS`和`OUTPUTS`添加到`selects`即可读取它们。
+> 2. 使用该运行的 `id` 和 `start_time` 调用 `client.public.runs.retrieve()`。将 `INPUTS` 和 `OUTPUTS` 添加到 `selects` 即可读取它们。
 >
 >> [!注意]
 >>
->> v2 资源方法是异步的。使用 `await` 致电他们。> [选项卡] TypeScript
+>> v2 资源方法是异步的。用`await`打电话给他们。> [选项卡] TypeScript
 >
 > |之前 |之后 |
 > | - | - |
@@ -820,11 +820,11 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 > [选项卡] Java
 >
-> Java SDK 没有传统的方便迁移方法。使用 [⟦T243⟧](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/runs/ShareService.html) 和公共 [⟦T244⟧](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/public_/RunService.html) 进行 v2 访问。 Kotlin 使用 Java SDK；没有单独的 Kotlin 参考站点。
+> Java SDK 没有传统的方便迁移方法。使用 [⟦T249⟧](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/runs/ShareService.html) 和公共 [⟦T250⟧](https://javadoc.io/doc/com.langchain.smith/langsmith-java/latest/com/langchain/smith/services/blocking/public_/RunService.html) 进行 v2 访问。 Kotlin 使用 Java SDK；没有单独的 Kotlin 参考站点。
 
 > [选项卡] 前往
 >
-> Go SDK 没有传统的便捷迁移方法。使用 [⟦T245⟧](https://pkg.go.dev/github.com/langchain-ai/langsmith-go#RunShareService) 和 [⟦T246⟧](https://pkg.go.dev/github.com/langchain-ai/langsmith-go#PublicRunService) 进行 v2 访问。> [选项卡] 卷曲
+> Go SDK 没有传统的便捷迁移方法。使用 [⟦T251⟧](https://pkg.go.dev/github.com/langchain-ai/langsmith-go#RunShareService) 和 [⟦T252⟧](https://pkg.go.dev/github.com/langchain-ai/langsmith-go#PublicRunService) 进行 v2 访问。> [选项卡] 卷曲
 >
 > |运营|之前 |之后 |
 > | - | - | - |
@@ -835,10 +835,10 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 > |检索公开运行 | `GET /api/v1/public/{share_token}/run/{run_id}` | `GET /api/v2/public/{share_token}/run/{run_id}` |
 > |阅读分享状态 | `GET /api/v1/runs/{run_id}/share` | `GET /api/v2/runs/{run_id}?selects=SHARE_URL` |
 >
-> 如果您拨打 `GET /api/v1/public/{share_token}/run`，请使用两次电话：
+> 如果您呼叫 `GET /api/v1/public/{share_token}/run`，请使用两次呼叫：
 >
-> 1. 在`selects`中用`ID`、`START_TIME`和`IS_ROOT`调用`POST /api/v2/public/{share_token}/runs/query`，并在`is_root`为`true`的地方进行运行。
-> 2. 使用该运行的 `id` 和 `start_time` 调用 `GET /api/v2/public/{share_token}/run/{run_id}`。将`INPUTS`和`OUTPUTS`添加到`selects`即可读取它们。
+> 1. 在`selects`中使用`ID`、`START_TIME`和`IS_ROOT`调用`POST /api/v2/public/{share_token}/runs/query`，并在`is_root`为`true`的位置进行运行。
+> 2. 使用该运行的 `id` 和 `start_time` 调用 `GET /api/v2/public/{share_token}/run/{run_id}`。将 `INPUTS` 和 `OUTPUTS` 添加到 `selects` 即可读取它们。
 
 #### 共享和取消共享参数
 
@@ -855,13 +855,13 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 > [选项卡] 卷曲
 >
 > * v2共享请求体包含`session_id`和`trace_id`。
-> * v2 取消共享路径标识根跟踪。其请求体包含`session_id`。
-> * v2 取消共享操作是幂等的并返回`204 No Content`。
+> * v2 取消共享路径标识根跟踪。其请求正文包含`session_id`。
+> * v2 取消共享操作是幂等的并返回 `204 No Content`。
 
 尽管生成的参数类型可能会将这些坐标标记为可选，但在共享时提供 `session_id` 和 `trace_id`，在取消共享时提供 `session_id`。 SmithDB 使用这些坐标进行查找。
 
 #### 公共读取参数* `public.runs.query` 获取共享代币和`selects` 列表。该令牌将查询范围限定为完整的共享跟踪。旧版运行 ID 过滤器和游标响应已被删除。
-* `public.runs.retrieve` 需要运行 ID、共享令牌、精确运行 `start_time` 和 `selects` 列表。从`public.runs.query`获取准确存储的开始时间。
+* `public.runs.retrieve` 需要运行 ID、共享代币、精确运行 `start_time` 和 `selects` 列表。从`public.runs.query`获取准确存储的开始时间。
 * 公共点读取仅返回选定的字段。对于以下示例，请使用 `ID`、`NAME`、`RUN_TYPE`、`STATUS` 和 `START_TIME`。
 * 要检索经过身份验证的运行的公共 URL，请使用 `selects=["SHARE_URL"]` 调用 `runs.retrieve`，然后读取 `run.share_url`。提供 `start_time` 可以为 SmithDB 提供最高效的查找。
 
@@ -1096,7 +1096,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >
 >> [!注意]
 >>
->> 将项目 UUID 作为 `session_id` 传递，而不是 `project_id`。 `project_id` 用于对项目或实验本身的反馈（例如，实验摘要指标），如果您将其与 `run_id` 或 `trace_id` 一起传递，SDK 会引发错误。> [选项卡] TypeScript
+> > 将项目 UUID 作为 `session_id` 传递，而不是 `project_id`。 `project_id` 用于对项目或实验本身的反馈（例如，实验摘要指标），如果您将其与 `run_id` 或 `trace_id` 一起传递，SDK 会引发错误。> [选项卡] TypeScript
 >
 >> [!警告]
 >>
@@ -1109,7 +1109,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 >
 >> [!注意]
 >>
->> 将项目 UUID 作为 `sessionId` 传递，而不是 `projectId`。 `projectId` 用于对项目或实验本身的反馈（例如，实验摘要指标），如果您将其与运行 ID 一起传递，则 SDK 会引发错误。
+> > 将项目 UUID 作为 `sessionId` 传递，而不是 `projectId`。 `projectId` 用于对项目或实验本身的反馈（例如，实验摘要指标），如果您将其与运行 ID 一起传递，则 SDK 会引发错误。
 
 > [选项卡] Java
 >
@@ -1152,7 +1152,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 > [选项卡] Python
 >
-> `create_feedback` 现在除了 `run_id` 之外还需要 `session_id`。
+> 除了 `run_id` 之外，`create_feedback` 现在还需要 `session_id`。
 >
 >> [选项卡] 之前
 >>
@@ -1186,7 +1186,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 > [选项卡] TypeScript
 >
-> `client.createFeedback` 现在除了 `runId` 之外还需要 `sessionId`。
+> 除了 `runId` 之外，`client.createFeedback` 现在还需要 `sessionId`。
 >
 >> [选项卡] 之前
 >>
@@ -1260,7 +1260,7 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 
 > [选项卡] 前往
 >
-> 除了 `RunID` 之外，`Feedback.New` 现在还需要 `SessionID`。
+> `Feedback.New` 现在除了 `RunID` 之外还需要 `SessionID`。
 >
 >> [选项卡] 之前
 >>
@@ -1342,6 +1342,113 @@ items API 返回运行和线程。将 `item_type` 作为 `RUN` 传递以仅列�
 > >   -H "Content-Type: application/json" \
 > >   -d "$(jq -n --arg run "$RUN_ID" --arg session "$SESSION_ID" '{"run_id": $run, "key": "user_feedback", "score": 1, "session_id": $session}')"
 > > ```
+
+#### 创建预签名反馈令牌时提供`session_id`和`start_time`
+
+[Presigned feedback tokens](/langsmith/presigned-feedback-tokens) 让客户无需 API 密钥即可提交反馈。创建令牌时传递项目 UUID 和运行的开始时间。如果没有项目 UUID，运行后几个小时后提交反馈可能会失败并显示 HTTP 501。这适用于仅 SmithDB 自托管部署，以及自 2027 年 2 月 15 日起的LangSmith 云。|语言 |使用 | 创建令牌项目 UUID |开始时间 |最低版本 |
+| - | - | - | - | - |
+|蟒蛇 | `create_presigned_feedback_token`、`create_presigned_feedback_tokens` | `session_id` | `start_time` | `langsmith>=0.18.4` |
+|打字稿 | `client.createPresignedFeedbackToken` | `sessionId` | `startTime` | `langsmith>=0.16.3` |
+|卷曲 | `POST /api/v1/feedback/tokens` | `session_id`​​ | `start_time` |无 |
+
+如果您的 Go 或 Java SDK 版本没有令牌的项目 UUID 字段，请改为调用 REST 端点。
+
+自托管 LangSmith 需要 v0.19 或更高版本。早期版本忽略令牌上的项目 UUID。
+
+> [选项卡] Python
+>
+>> [选项卡] 之前
+>>
+>> ```python Before theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > from langsmith import Client
+> >
+> > client = Client()
+> > run_id = "<run-id>"
+> >
+> > token = client.create_presigned_feedback_token(
+> >     run_id,
+> >     feedback_key="user_score",
+> > )
+> > ```
+>
+>> [选项卡] 之后
+>>
+>> ```python After theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > from datetime import datetime
+> >
+> > from langsmith import Client
+> >
+> > client = Client()
+> > run_id = "<run-id>"
+> > session_id = "<session-id>"
+> > start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
+> >
+> > token = client.create_presigned_feedback_token(
+> >     run_id,
+> >     feedback_key="user_score",
+> >     session_id=session_id,
+> >     start_time=start_time,
+> > )
+> > ```
+
+> [选项卡] TypeScript
+>
+>> [选项卡] 之前
+>>
+>> ```ts Before theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > import { Client } from "langsmith";
+> >
+> > const client = new Client();
+> > let runId = "<run-id>";
+> >
+> > const token = await client.createPresignedFeedbackToken(runId, "user_score");
+> > ```
+>
+>> [选项卡] 之后
+>>
+>> ```ts After theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > import { Client } from "langsmith";
+> >
+> > const client = new Client();
+> > let runId = "<run-id>";
+> > let sessionId = "<session-id>";
+> > let startTime = "2026-12-29T12:00:00Z";
+> >
+> > const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+> >   sessionId,
+> >   startTime,
+> > });
+> > ```
+
+> [选项卡] 卷曲
+>
+>> [选项卡] 之前
+>>
+>> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > RUN_ID="<run-id>"
+> >
+> > curl --fail-with-body -X POST "https://api.smith.langchain.com/api/v1/feedback/tokens" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" \
+> >   -H "Content-Type: application/json" \
+> >   -d "$(jq -n --arg run "$RUN_ID" '{"run_id": $run, "feedback_key": "user_score", "expires_in": {"hours": 3}}')"
+> > ```
+>
+>> [选项卡] 之后
+>>
+>> ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > RUN_ID="<run-id>"
+> > SESSION_ID="<session-id>"
+> > START_TIME="2026-12-29T12:00:00Z"
+> >
+> > curl --fail-with-body -X POST "https://api.smith.langchain.com/api/v1/feedback/tokens" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" \
+> >   -H "Content-Type: application/json" \
+> >   -d "$(jq -n --arg run "$RUN_ID" --arg session "$SESSION_ID" --arg start "$START_TIME" '{"run_id": $run, "feedback_key": "user_score", "expires_in": {"hours": 3}, "session_id": $session, "start_time": $start}')"
+> > ```
+
+您无法将项目 UUID 添加到现有令牌。相反，创建一个新令牌。
+
+有关过期、反馈配置和批量创建的信息，请参阅[Create a presigned feedback token](/langsmith/presigned-feedback-tokens#create-a-presigned-feedback-token)。
 
 ## 另请参阅
 

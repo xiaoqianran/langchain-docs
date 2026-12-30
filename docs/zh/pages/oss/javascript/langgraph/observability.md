@@ -4,11 +4,11 @@
 
 # LangSmith 可观测性
 
-跟踪是代理从输入到输出所采取的一系列步骤。每个单独的步骤都由一次运行表示。您可以使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability)来可视化这些执行步骤。要使用它，[enable tracing for your agent](/langsmith/trace-with-langgraph)。这使您能够执行以下操作：
+跟踪是代理从输入到输出所采取的一系列步骤。每个单独的步骤都由一次运行表示。您可以使用[LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability)来可视化这些执行步骤。 To use it, [enable tracing for your agent](/langsmith/trace-with-langgraph).这使您能够执行以下操作：
 
-* [Debug a locally running agent](/langsmith/observability-studio#debug-langsmith-traces)。
-* [Evaluate the agent performance](/oss/javascript/langchain/test/evals)。
-* [Monitor the agent](/langsmith/dashboards)。
+* [Debug a locally running agent](/langsmith/observability-studio#debug-langsmith-traces).
+* [Evaluate the agent performance](/oss/javascript/langchain/test/evals).
+* [Monitor the agent](/langsmith/dashboards).
 
 ## 先决条件
 
@@ -17,7 +17,7 @@
 * **LangSmith帐户**：注册（免费）或登录[smith.langchain.com](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability)。
 * **A LangSmith API 密钥**：遵循 [Create an API key](/langsmith/create-account-api-key) 指南。
 
-## 启用跟踪
+## Enable tracing
 
 > [!注意]
 >
@@ -36,7 +36,7 @@ export LANGSMITH_API_KEY=<your-api-key>
 
 有关更多信息，请参阅[Trace with LangGraph](/langsmith/trace-with-langgraph)。
 
-## 有选择地跟踪
+## Trace selectively
 
 要跟踪特定调用，请在 `callbacks` 选项中传递 `LangChainTracer`：
 
@@ -62,11 +62,11 @@ await agent.invoke(
 
 ## 选择代理和环境
 
-使用`LANGSMITH_AGENT_ID`和`LANGSMITH_AGENT_ENVIRONMENT`选择注册的代理和环境。对于每个请求路由，请在代码中传递代理地址。参见[Log traces to an agent](/langsmith/log-traces-to-agent)。
+使用`LANGSMITH_AGENT_ID`和`LANGSMITH_AGENT_ENVIRONMENT`选择注册的代理和环境。对于每个请求路由，请在代码中传递代理地址。 See [Log traces to an agent](/langsmith/log-traces-to-agent).
 
-对于需要 `project_name` 的集成，请使用环境的 [⟦T11⟧](/langsmith/create-an-agent#use-an-environment-project)。## 将元数据添加到跟踪中
+对于需要 `project_name` 的集成，请使用环境的 [⟦T11⟧](/langsmith/create-an-agent#use-an-environment-project)。## Add metadata to traces
 
-您可以使用自定义元数据和标签来注释您的跟踪：
+You can annotate your traces with custom metadata and tags:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { LangChainTracer } from "@langchain/core/tracers/tracer_langchain";
@@ -89,16 +89,16 @@ await agent.invoke(
 
 ```
 
-此自定义元数据和标签将附加到 LangSmith 中的跟踪。
+This custom metadata and tags will be attached to the trace in LangSmith.
 
 > [!提示]
 >
-> 要了解有关如何使用跟踪来调试、评估和监控代理的更多信息，请参阅 [LangSmith documentation](/langsmith/observability)。
+> To learn more about how to use traces to debug, evaluate, and monitor your agents, see the [LangSmith documentation](/langsmith/observability).
 
-## 使用匿名器来防止在跟踪中记录敏感数据
+## Use anonymizers to prevent logging of sensitive data in traces
 
-您可能想要屏蔽敏感数据以防止其被记录到LangSmith。您可以创建 [anonymizers](/langsmith/mask-inputs-outputs#rule-based-masking-of-inputs-and-outputs) 并将其应用到
-您的图表使用配置。此示例将从发送到 LangSmith 的跟踪中编辑与社会保障号格式 XXX-XX-XXXX 匹配的任何内容。
+You may want to mask sensitive data to prevent it from being logged to LangSmith. You can create [anonymizers](/langsmith/mask-inputs-outputs#rule-based-masking-of-inputs-and-outputs) and apply them to
+your graph using configuration. This example will redact anything matching the Social Security Number format XXX-XX-XXXX from traces sent to LangSmith.
 
 ```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { StateGraph } from "@langchain/langgraph";
@@ -109,7 +109,7 @@ import { Client } from "langsmith"
 
 const anonymizer = createAnonymizer([
   // Matches SSNs
-  { pattern: /\b\d{3}-?\d{2}-?\d{4}\b/, replace: "<ssn>" }
+  { pattern: /\b\d{3}-?\d{2}-?\d{4}\b/g, replace: "<ssn>" }
 ])
 
 const langsmithClient = new Client({ anonymizer })

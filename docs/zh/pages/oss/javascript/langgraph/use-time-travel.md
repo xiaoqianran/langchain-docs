@@ -29,7 +29,7 @@ LangGraph支持通过[checkpoints](/oss/javascript/langgraph/checkpointers#check
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { v7 as uuid7 } from "uuid";
-import { StateGraph, MemorySaver, START } from "@langchain/langgraph";
+import { Annotation, StateGraph, MemorySaver, START } from "@langchain/langgraph";
 
 const StateAnnotation = Annotation.Root({
   topic: Annotation<string>(),
@@ -74,7 +74,7 @@ Fork 从过去的检查点创建一个具有修改状态的新分支。在先前
 
 ![Fork](https://mintcdn.com/langchain-5e9cc07a/-_xGPoyjhyiDWTPJ/oss/images/checkpoints_full_story.jpg?fit=max\&auto=format\&n=-_xGPoyjhyiDWTPJ\&q=85\&s=a52016b2c44b57bd395d6e1eac47aa36)> [!警告]
 >
-> `update_state` **不**回滚线程。它创建一个从指定点分支的新检查点。原始的执行历史保持不变。
+> `update_state` does **not** roll back a thread.它创建一个从指定点分支的新检查点。 The original execution history remains intact.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // Find checkpoint before writeJoke
@@ -101,7 +101,7 @@ console.log(forkResult.joke); // A joke about chickens, not socks
 
 默认情况下，LangGraph从检查点的版本历史记录中推断出`as_node`。当从特定检查点分叉时，这个推论几乎总是正确的。
 
-在以下情况下明确指定 `as_node`：
+Specify `as_node` explicitly when:
 
 * **并行分支**：多个节点在同一步骤中更新状态，并且LangGraph无法确定哪一个是最后一个（`InvalidUpdateError`）。
 * **没有执行历史**：在新线程上设置状态（常见于[testing](/oss/javascript/langgraph/test)）。
@@ -124,18 +124,40 @@ const forkConfig = await graph.updateState(
 如果您的图表将 [⟦T19⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt) 用于 [human-in-the-loop](/oss/javascript/langgraph/interrupts) 工作流程，则在时间旅行期间始终会重新触发中断。包含中断的节点重新执行，并且`interrupt()`暂停以等待新的`Command(resume=...)`。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import { interrupt, Command } from "@langchain/langgraph";
+import {
+  Annotation,
+  Command,
+  interrupt,
+  MemorySaver,
+  START,
+  StateGraph,
+} from "@langchain/langgraph";
 
-function askHuman(state: { value: string[] }) {
+const StateAnnotation = Annotation.Root({
+  // The reducer appends each update instead of overwriting the list
+  value: Annotation<string[]>({
+    reducer: (left, right) => left.concat(right),
+    default: () => [],
+  }),
+});
+
+function askHuman(state: typeof StateAnnotation.State) {
   const answer = interrupt("What is your name?");
   return { value: [`Hello, ${answer}!`] };
 }
 
-function finalStep(state: { value: string[] }) {
+function finalStep(state: typeof StateAnnotation.State) {
   return { value: ["Done"] };
 }
 
-// ... build graph with checkpointer ...
+const graph = new StateGraph(StateAnnotation)
+  .addNode("askHuman", askHuman)
+  .addNode("finalStep", finalStep)
+  .addEdge(START, "askHuman")
+  .addEdge("askHuman", "finalStep")
+  .compile({ checkpointer: new MemorySaver() });
+
+const config = { configurable: { thread_id: "1" } };
 
 // First run: hits interrupt
 await graph.invoke({ value: [] }, config);
@@ -180,13 +202,13 @@ const result = await graph.invoke(null, forkConfig);
 
 ## 子图
 
-[subgraphs](/oss/javascript/langgraph/use-subgraphs) 的时间旅行取决于子图是否有自己的检查点。这决定了您可以进行时间旅行的检查点的粒度。
+Time travel with [subgraphs](/oss/javascript/langgraph/use-subgraphs) depends on whether the subgraph has its own checkpointer.这决定了您可以进行时间旅行的检查点的粒度。
 
-> [tab] 继承的检查点（默认）
+> [tab] Inherited checkpointer (default)
 >
 > 默认情况下，子图继承父图的检查点。父级将整个子图视为**单个超级步骤** - 整个子图执行只有一个父级检查点。从子图重新执行之前开始的时间旅行。
 >
-> 您无法时间旅行到默认子图中*节点之间的点 - 您只能从父级开始时间旅行。
+> You cannot time travel to a point *between* nodes in a default subgraph — you can only time travel from the parent level.
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > // Subgraph without its own checkpointer (default)
@@ -220,11 +242,11 @@ const result = await graph.invoke(null, forkConfig);
 > // You cannot time travel to a point between stepA and stepB
 > ```
 
-> [tab] 子图检查点
+> [tab] Subgraph checkpointer
 >
-> 在子图上设置 `checkpointer=True` 以赋予其自己的检查点历史记录。这会在子图**内**的每个步骤创建检查点，允许您从子图中的特定点进行时间旅行 - 例如，在两个中断之间。
+> Set `checkpointer=True` on the subgraph to give it its own checkpoint history.这会在子图**内**的每个步骤创建检查点，允许您从子图中的特定点进行时间旅行 - 例如，在两个中断之间。
 >
-> 使用 [⟦T23⟧](https://reference.langchain.com/javascript/langchain-langgraph/pregel/Pregel/getState) 和 `subgraphs=True` 访问子图自己的检查点配置，然后从中分叉：
+> Use [⟦T23⟧](https://reference.langchain.com/javascript/langchain-langgraph/pregel/Pregel/getState) with `subgraphs=True` to access the subgraph's own checkpoint config, then fork from it:
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > // Subgraph with its own checkpointer
@@ -258,4 +280,4 @@ const result = await graph.invoke(null, forkConfig);
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/use-time-travel.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/use-time-travel.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

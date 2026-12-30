@@ -87,7 +87,7 @@ async function listServerTools(calendarUrl: string, filesServerPath: string) {
 
 `listToolsets()` 按服务器名称对工具进行分组。 `listTools()` 返回一个数组；传递服务器名称或名称数组来选择它返回的工具。选择会过滤结果，但发现仍然会联系每个已配置的服务器。未选择的服务器出现故障可能会使呼叫失败。
 
-默认情况下，适配器会为其工具名称添加服务器名称前缀，例如 `calendar_search` 和 `files_search`。设置 `prefixToolNameWithServerName: false` 以保留原始名称。如果所选工具包含重复名称，则`listTools()`抛出异常。OpenAI 和 Anthropic 工具名称 (`^[a-zA-Z0-9_-]+$`) 中仅接受字母、数字、`_` 和 `-`，OpenAI 最多 64 个字符，Anthropic 最多 128 个字符。适配器不会重命名违反这些限制的前缀名称，因此请保持服务器名称简短且不含点和空格。
+默认情况下，适配器会在工具名称前添加其服务器名称作为前缀。 2.0.0 版本使用两个下划线 (`calendar__search`)。 2.0.1 及更高版本使用一个 (`calendar_search`)。设置 `prefixToolNameWithServerName: false` 以保留原始名称。如果所选工具包含重复名称，则`listTools()`抛出异常。OpenAI 和 Anthropic 工具名称 (`^[a-zA-Z0-9_-]+$`) 中仅接受字母、数字、`_` 和 `-`，OpenAI 最多 64 个字符，Anthropic 最多 128 个字符。适配器不会重命名违反这些限制的前缀名称，因此请保持服务器名称简短且不含点和空格。
 
 在顶层设置`defaultToolTimeout`（以毫秒为单位），将其应用于每个服务器的工具；它战胜了服务器自己的`defaultToolTimeout`。
 

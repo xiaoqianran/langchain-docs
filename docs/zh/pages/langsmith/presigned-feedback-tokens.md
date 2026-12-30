@@ -20,80 +20,109 @@
 
 ## 创建一个预签名的反馈令牌
 
-使用 [⟦T14⟧](https://reference.langchain.com/python/langsmith/client/Client/create_presigned_feedback_token) / [⟦T15⟧](https://reference.langchain.com/javascript/classes/langsmith.client.Client.html#createpresignedfeedbacktoken) 为特定运行和反馈密钥生成令牌。返回的对象包含一个 `url` ，客户端可以调用它来提交反馈：
+使用 [⟦T14⟧](https://reference.langchain.com/python/langsmith/client/Client/create_presigned_feedback_token) / [⟦T15⟧](https://reference.langchain.com/javascript/classes/langsmith.client.Client.html#createpresignedfeedbacktoken) 为特定运行和反馈密钥生成令牌。返回的对象包括一个`url`，客户端可以调用它来提交反馈。传递项目 ID (`session_id`)（如以下示例所示）需要 `langsmith>=0.18.4` (Python) 或 `langsmith>=0.16.3` (TypeScript)。自托管 LangSmith 需要 v0.19 或更高版本。早期版本忽略项目 ID。
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from datetime import datetime
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 token = client.create_presigned_feedback_token(
     run_id,
     feedback_key="user_score",
+    session_id=session_id,
+    start_time=start_time,
 )
 
 print(token.url)
 # https://api.smith.langchain.com/api/v1/feedback/tokens/<token_id>
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Client } from "langsmith";
 
 const client = new Client();
+let runId = "<run_id>";
+let sessionId = "<session_id>";
+let startTime = "2026-12-29T12:00:00Z";
 
-const runId = "<run_id>";
-
-const token = await client.createPresignedFeedbackToken(runId, "user_score");
+const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+  sessionId,
+  startTime,
+});
 
 console.log(token.url);
 // https://api.smith.langchain.com/api/v1/feedback/tokens/<token_id>
 ```
 
-### 设置令牌过期时间默认情况下，令牌会在 3 小时后过期。传递 `expiration` 以使用 `timedelta`（相对）或 `datetime`（绝对）进行自定义：
+### 传递项目ID和开始时间
+
+`session_id` / `sessionId` 是包含运行的项目的 UUID。当客户提交反馈时，LangSmith 使用它来查找运行。如果您没有 UUID，请使用 `client.read_project()` / `client.readProject()` 按项目名称查找。
+
+项目 ID 是可选的，但如果省略，SDK 会记录警告。如果没有它，在运行后几个小时内提交反馈可能会失败，并在[SmithDB migration](/langsmith/smithdb-sdk-migration-feedback#feedback-create)之后出现 HTTP 501。您无法将项目 ID 添加到现有令牌，因此请创建一个新令牌。
+
+还将运行的开始时间传递为​​ `start_time` / `startTime`。 LangSmith 使用它可以更快地找到运行，并且在某些情况下没有它就无法找到运行。
+
+### 设置令牌过期时间
+
+默认情况下，令牌会在 3 小时后过期。传递 `expiration` 以使用 `timedelta`（相对）或 `datetime`（绝对）进行自定义：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import datetime
+from datetime import datetime, timedelta
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 token = client.create_presigned_feedback_token(
     run_id,
     feedback_key="user_score",
-    expiration=datetime.timedelta(hours=24),
+    session_id=session_id,
+    start_time=start_time,
+    expiration=timedelta(hours=24),
 )
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Client } from "langsmith";
 
 const client = new Client();
-
-const runId = "<run_id>";
+let runId = "<run_id>";
+let sessionId = "<session_id>";
+let startTime = "2026-12-29T12:00:00Z";
 
 const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+  sessionId,
+  startTime,
   expiration: { hours: 24 },
 });
 ```
 
-### 约束反馈值
-
-通过 `feedback_config` 来限制客户端可以提交的值。这对于实施特定的反馈模式非常有用（例如，赞成/反对、1-5 颗星或分类标签）：
+### 约束反馈值通过 `feedback_config` 来限制客户端可以提交的值。这对于执行特定的反馈模式非常有用（例如，赞成/反对、1-5 颗星或分类标签）：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from datetime import datetime
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 token = client.create_presigned_feedback_token(
     run_id,
     feedback_key="user_score",
+    session_id=session_id,
+    start_time=start_time,
     feedback_config={
         "type": "continuous",
         "min": 0,
@@ -102,14 +131,17 @@ token = client.create_presigned_feedback_token(
 )
 ```
 
-```typescript TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Client } from "langsmith";
 
 const client = new Client();
-
-const runId = "<run_id>";
+let runId = "<run_id>";
+let sessionId = "<session_id>";
+let startTime = "2026-12-29T12:00:00Z";
 
 const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+  sessionId,
+  startTime,
   feedbackConfig: {
     type: "continuous",
     min: 0,
@@ -123,15 +155,20 @@ const token = await client.createPresignedFeedbackToken(runId, "user_score", {
 使用 `create_presigned_feedback_tokens`（复数）在一次调用中为多个反馈键生成令牌：
 
 ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from datetime import datetime
+
 from langsmith import Client
 
 client = Client()
-
 run_id = "<run_id>"
+session_id = "<session_id>"
+start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
 
 tokens = client.create_presigned_feedback_tokens(
     run_id,
     feedback_keys=["thumbs_up", "thumbs_down"],
+    session_id=session_id,
+    start_time=start_time,
 )
 
 for token in tokens:
@@ -156,9 +193,9 @@ curl --request POST \
     "score": 1,
     "comment": "This response was helpful!"
   }'
-```### 获取请求
+```
 
-在电子邮件或 Slack 消息中嵌入反馈链接时使用 `GET`。用户的点击触发请求。 `GET` 支持`score`、`value`、`comment`、`correction` 作为查询参数。 `GET` 不支持`metadata`。
+### 获取请求在电子邮件或 Slack 消息中嵌入反馈链接时使用 `GET`。用户的点击触发请求。 `GET` 支持`score`、`value`、`comment`、`correction` 作为查询参数。 `GET` 不支持`metadata`。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request GET \

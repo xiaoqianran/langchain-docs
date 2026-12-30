@@ -60,7 +60,7 @@ Choose the hooks your middleware needs. You can choose between node-style hooks 
 >
 > @after_model
 > def log_response(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
->     print(f"Model returned: {state['messages'][-1].content}")
+>     print(f"Model returned: {state['messages'][-1].text}")
 >     return None
 > ```
 
@@ -87,7 +87,7 @@ Choose the hooks your middleware needs. You can choose between node-style hooks 
 >         return None
 >
 >     def after_model(self, state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
->         print(f"Model returned: {state['messages'][-1].content}")
+>         print(f"Model returned: {state['messages'][-1].text}")
 >         return None
 > ```
 
@@ -389,7 +389,7 @@ class LoggingMiddleware(AgentMiddleware):
         return None
 
     def after_model(self, state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
-        print(f"Model returned: {state['messages'][-1].content}")
+        print(f"Model returned: {state['messages'][-1].text}")
         return None
 
     async def abefore_model(
@@ -402,7 +402,7 @@ class LoggingMiddleware(AgentMiddleware):
         self, state: AgentState, runtime: Runtime
     ) -> dict[str, Any] | None:
         # Async version of after_model
-        print(f"Model returned: {state['messages'][-1].content}")
+        print(f"Model returned: {state['messages'][-1].text}")
         return None
 
 
@@ -588,9 +588,15 @@ To exit early from middleware, return a dictionary with `jump_to`:
 > @hook_config(can_jump_to=["end"])
 > def check_for_blocked(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
 >     last_message = state["messages"][-1]
->     if "BLOCKED" in last_message.content:
+>     if "BLOCKED" in last_message.text:
+>         # Reuse the message ID to replace the response in the agent state
 >         return {
->             "messages": [AIMessage("I cannot respond to that request.")],
+>             "messages": [
+>                 AIMessage(
+>                     id=last_message.id,
+>                     content="I cannot respond to that request.",
+>                 )
+>             ],
 >             "jump_to": "end"
 >         }
 >     return None
@@ -608,9 +614,15 @@ To exit early from middleware, return a dictionary with `jump_to`:
 >     @hook_config(can_jump_to=["end"])
 >     def after_model(self, state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
 >         last_message = state["messages"][-1]
->         if "BLOCKED" in last_message.content:
+>         if "BLOCKED" in last_message.text:
+>             # Reuse the message ID to replace the response in the agent state
 >             return {
->                 "messages": [AIMessage("I cannot respond to that request.")],
+>                 "messages": [
+>                     AIMessage(
+>                         id=last_message.id,
+>                         content="I cannot respond to that request.",
+>                     )
+>                 ],
 >                 "jump_to": "end"
 >             }
 >         return None

@@ -15,23 +15,23 @@
 * [Multimodality](#multimodal) - 处理并返回文本以外的数据，例如图像、音频和视频。
 * [Reasoning](#reasoning) - 模型执行多步骤推理以得出结论。
 
-模型是[agents](/oss/javascript/langchain/agents)的推理引擎。它们驱动代理的决策过程，确定调用哪些工具、如何解释结果以及何时提供最终答案。您选择的模型的质量和功能直接影响代理的基线可靠性和性能。不同的模型擅长不同的任务——一些模型更擅长遵循复杂的指令，另一些模型更擅长结构化推理，还有一些模型支持更大的上下文窗口来处理更多信息。
+模型是[agents](/oss/javascript/langchain/agents)的推理引擎。它们驱动代理的决策过程，确定调用哪些工具、如何解释结果以及何时提供最终答案。The quality and capabilities of the model you choose directly impact your agent's baseline reliability and performance.不同的模型擅长不同的任务——一些模型更擅长遵循复杂的指令，另一些模型更擅长结构化推理，还有一些模型支持更大的上下文窗口来处理更多信息。
 
 LangChain 的标准模型接口使您可以访问许多不同的提供商集成，这使得您可以轻松地试验模型并在模型之间切换，以找到最适合您的用例的模型。
 
-有关特定于提供商的集成信息和功能，请参阅提供商的 [chat model page](/oss/javascript/integrations/chat)。
+For provider-specific integration information and capabilities, see the provider's [chat model page](/oss/javascript/integrations/chat).
 
 > [!提示]
 >
-> [LangSmith](/langsmith/observability) 跟踪每个模型调用，以便您可以比较提供程序、检查工具路由和调试故障。按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
+> [LangSmith](/langsmith/observability) traces each model call so you can compare providers, inspect tool routing, and debug failures.按照[tracing quickstart](/langsmith/trace-with-langchain)进行设置。
 >
-> 我们建议您还设置 [LangSmith Engine](/langsmith/engine) 来监控您的痕迹、检测问题并提出修复建议。
+> We recommend you also set up [LangSmith Engine](/langsmith/engine) which monitors your traces, detects issues, and proposes fixes.
 
 ## 基本用法
 
 模型可以通过两种方式使用：
 
-1. **使用代理** - 创建[agent](/oss/javascript/langchain/agents#model)时可以动态指定模型。
+1. **With agents** - Models can be dynamically specified when creating an [agent](/oss/javascript/langchain/agents#model).
 2. **独立** - 可以直接调用模型（在代理循环之外）来执行文本生成、分类或提取等任务，无需代理框架。相同的模型界面适用于两种上下文，这使您可以灵活地从简单开始并根据需要扩展到更复杂的基于代理的工作流程。
 
 ### 初始化模型
@@ -241,7 +241,7 @@ const response = await model.invoke("Why do parrots talk?");
 
 浏览 [full list of supported providers](/oss/javascript/integrations/providers/overview)，或参阅 [Providers and models](/oss/javascript/concepts/providers-and-models) 了解提供程序、包和模型名称如何在 LangChain 中协同工作的概念概述。
 
-### 关键方法
+### Key methods
 
 > [卡][Invoke](#invoke)
 >
@@ -259,7 +259,7 @@ const response = await model.invoke("Why do parrots talk?");
 >
 > 除了聊天模型之外，LangChain还提供对其他相邻技术的支持，例如嵌入模型和向量存储。详情请参阅[integrations page](/oss/javascript/integrations/providers/overview)。
 
-## 参数
+## Parameters
 
 聊天模型采用可用于配置其行为的参数。支持的全套参数因型号和提供商而异，但标准参数包括：
 
@@ -269,9 +269,9 @@ const response = await model.invoke("Why do parrots talk?");
 
 与模型提供者进行身份验证所需的密钥。这通常是在您注册访问模型时发出的。通常通过设置环境变量来访问（其值在程序外部设置的变量，通常通过操作系统或微服务内置的功能）。
 
-**温度** `number`
+**temperature** `number`
 
-控制模型输出的随机性。数字越高，反应越有创意；较低的值使它们更具确定性。
+Controls the randomness of the model's output. A higher number makes responses more creative; lower ones make them more deterministic.
 
 **最大代币数量** `number`
 
@@ -281,11 +281,11 @@ const response = await model.invoke("Why do parrots talk?");
 
 取消请求之前等待模型响应的最长时间（以秒为单位）。
 
-**最大重试次数** `number`（默认值：6）如果由于网络超时或速率限制等问题导致请求失败，系统将尝试重新发送请求的最大次数。重试使用带有抖动的指数退避。网络错误、速率限制 (429) 和服务器错误 (5xx) 会自动重试。不会重试 401（未经授权）或 404 等客户端错误。对于不可靠网络上长时间运行的 [agent](/oss/javascript/deepagents/overview) 任务，请考虑将其增加到 10-15。
+**maxRetries** `number` (default: 6)The maximum number of attempts the system will make to resend a request if it fails due to issues like network timeouts or rate limits. Retries use exponential backoff with jitter. Network errors, rate limits (429), and server errors (5xx) are retried automatically. Client errors such as 401 (unauthorized) or 404 are not retried. For long-running [agent](/oss/javascript/deepagents/overview) tasks on unreliable networks, consider increasing this to 10–15.
 
-在支持它的提供程序上，[model retry middleware](/oss/javascript/langchain/middleware/built-in#model-retry) 接管对其包装的调用的重试，并且此值不适用于它们。
+On providers that support it, [model retry middleware](/oss/javascript/langchain/middleware/built-in#model-retry) takes over retries for the calls it wraps, and this value does not apply to them.
 
-使用 `initChatModel`，将这些参数作为内联参数传递：
+Using `initChatModel`, pass these parameters as inline parameters:
 
 ```typescript Initialize using model parameters theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const model = await initChatModel(
@@ -294,13 +294,13 @@ const model = await initChatModel(
 )
 ```
 
-### 连接弹性
+### Connection resilience
 
-大多数 LangChain 聊天模型集成会通过指数退避自动重试失败的 API 请求。它们重试网络错误、速率限制 (429) 和服务器错误 (5xx)。不会重试 401（未经授权）或 404 等客户端错误。
+Most LangChain chat model integrations automatically retry failed API requests with exponential backoff. They retry network errors, rate limits (429), and server errors (5xx). Client errors like 401 (unauthorized) or 404 are not retried.
 
-默认情况下，模型最多重试 **6 次**。
+By default, models retry up to **6 times**.
 
-您可以在创建模型时调整`maxRetries`和`timeout`，然后将该实例传递给`createAgent`、`createDeepAgent`，或将其独立调用：
+You can adjust `maxRetries` and `timeout` when creating a model, then pass that instance to `createAgent`, `createDeepAgent`, or call it standalone:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain";
@@ -327,7 +327,7 @@ const model = await initChatModel("google:gemini-4-hydrogen", {
 
 必须调用聊天模型才能生成输出。共有三种主要的调用方法，每种方法适合不同的用例。
 
-### 调用
+### Invoke
 
 调用模型最直接的方法是将 [⟦T85⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/invoke) 与单个消息或消息列表一起使用。
 
@@ -366,13 +366,13 @@ const response = await model.invoke(conversation);
 console.log(response);  // AIMessage("J'adore créer des applications.")
 ```> [!注意]
 >
-> 如果您的调用的返回类型是字符串，请确保您使用的是聊天模型而不是 LLM。传统的文本完成法学硕士直接返回字符串。 LangChain 聊天模型以“Chat”为前缀，例如 [⟦T86⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)(/oss/integrations/chat/openai)。
+> If the return type of your invocation is a string, ensure that you are using a chat model as opposed to an LLM. Legacy, text-completion LLMs return strings directly. LangChain chat models are prefixed with "Chat", e.g., [⟦T86⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)(/oss/integrations/chat/openai).
 
 ### 流
 
-大多数模型可以在生成输出内容时流式传输。通过逐步显示输出，流式传输显着改善了用户体验，特别是对于较长的响应。
+Most models can stream their output content while it is being generated. By displaying output progressively, streaming significantly improves user experience, particularly for longer responses.
 
-调用 [⟦T87⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/stream) 返回一个迭代器（按顺序逐步提供对集合中每个项目的访问的对象。），该迭代器在生成输出块时生成输出块。您可以使用循环来实时处理每个块：
+调用 [⟦T87⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/stream) 返回一个迭代器（按顺序逐步提供对集合中每个项目的访问的对象。），该迭代器在生成输出块时生成输出块。 You can use a loop to process each chunk in real-time:
 
 ```typescript Basic text streaming theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const stream = await model.stream("Why do parrots have colorful feathers?");
@@ -398,7 +398,7 @@ for await (const chunk of stream) {
 }
 ```
 
-与 [⟦T88⟧](#invoke) 不同，[⟦T88⟧](#invoke) 在模型完成生成完整响应后返回单个 [⟦T89⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)，`stream()` 返回多个 [⟦T91⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessageChunk) 对象，每个对象包含输出文本的一部分。重要的是，流中的每个块都被设计为通过求和收集成完整的消息：
+与 [⟦T88⟧](#invoke) 不同，[⟦T88⟧](#invoke) 在模型完成生成完整响应后返回单个 [⟦T89⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)，`stream()` 返回多个 [⟦T91⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessageChunk) 对象，每个对象包含输出文本的一部分。 Importantly, each chunk in a stream is designed to be gathered into a full message via summation:
 
 ```typescript Construct AIMessage theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 let full: AIMessageChunk | null = null;
@@ -422,12 +422,12 @@ console.log(full.contentBlocks);
 >
 > 仅当程序中的所有步骤都知道如何处理块流时，流式处理才有效。例如，不支持流处理的应用程序需要将整个输出存储在内存中才能进行处理。
 
-> [手风琴] 高级流媒体主题
+> [accordion] Advanced streaming topics
 >
->> [手风琴] 流媒体事件
+> > [accordion] Streaming events
 >>
 >> LangChain 聊天模型还可以使用流语义事件
-> > \[`streamEvents()`]\[BaseChatModel.streamEvents]。
+> > \[`streamEvents()`]\[BaseChatModel.streamEvents].
 >>
 >> 这简化了基于事件类型和其他元数据的过滤，并将在后台聚合完整消息。请参阅下面的示例。
 >>
@@ -460,20 +460,20 @@ console.log(full.contentBlocks);
 >>
 >> 有关事件类型和其他详细信息，请参阅[⟦T94⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/streamEvents) 参考。
 >
->> [手风琴]“自动直播”聊天模式
->>>> LangChain 通过在某些情况下自动启用流模式来简化聊天模型的流，即使您没有显式调用流方法也是如此。当您使用非流式调用方法但仍希望流式传输整个应用程序（包括聊天模型的中间结果）时，这特别有用。
+> > [accordion] "Auto-streaming" chat models
+>>> > LangChain simplifies streaming from chat models by automatically enabling streaming mode in certain cases, even when you're not explicitly calling the streaming methods. This is particularly useful when you use the non-streaming invoke method but still want to stream the entire application, including intermediate results from the chat model.
 >>
->> 例如，在[LangGraph agents](/oss/javascript/langchain/agents)中，您可以在节点内调用`model.invoke()`，但如果运行在流模式下，LangChain将自动委托给流。
+> > In [LangGraph agents](/oss/javascript/langchain/agents), for example, you can call `model.invoke()` within nodes, but LangChain will automatically delegate to streaming if running in a streaming mode.
 >>
->> #### 它是如何工作的
+> > #### How it works
 >>
->> 当您使用`invoke()`聊天模式时，如果LangChain检测到您正在尝试流式传输整个应用程序，它会自动切换到内部流式传输模式。就使用 invoke 的代码而言，调用的结果将是相同的；但是，当聊天模型进行流式传输时，LangChain 将负责在 LangChain 的回调系统中调用 [⟦T97⟧](https://reference.langchain.com/javascript/langchain-core/callbacks/base/BaseCallbackHandler/handleLLMNewToken) 事件。
+> > When you `invoke()` a chat model, LangChain will automatically switch to an internal streaming mode if it detects that you are trying to stream the overall application.就使用 invoke 的代码而言，调用的结果将是相同的； however, while the chat model is being streamed, LangChain will take care of invoking [⟦T97⟧](https://reference.langchain.com/javascript/langchain-core/callbacks/base/BaseCallbackHandler/handleLLMNewToken) events in LangChain's callback system.
 >>
 >> 回调事件允许 LangGraph `stream()` 和 `streamEvents()` 实时显示聊天模型的输出。
 
-### 批次
+### Batch
 
-将一组独立请求批量发送到模型可以显着提高性能并降低成本，因为处理可以并行完成：
+Batching a collection of independent requests to a model can significantly improve performance and reduce costs, as the processing can be done in parallel:
 
 ```typescript Batch theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const responses = await model.batch([
@@ -542,7 +542,7 @@ sequenceDiagram
     M->>U: "SF: 72°F sunny, NYC: 68°F cloudy"
 ```
 
-要使您定义的工具可供模型使用，您必须使用 [⟦T104⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/bindTools) 绑定它们。在后续调用中，模型可以根据需要选择调用任何绑定的工具。一些模型提供程序提供内置工具（在服务器端执行的工具，例如网络搜索和代码解释器），可以通过模型或调用参数（例如[⟦T105⟧](/oss/javascript/integrations/chat/openai)、[⟦T106⟧](/oss/javascript/integrations/chat/anthropic)）启用。详情请查看相应的[provider reference](/oss/javascript/integrations/providers/overview)。
+要使您定义的工具可供模型使用，您必须使用 [⟦T104⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/bindTools) 绑定它们。在后续调用中，模型可以根据需要选择调用任何绑定的工具。一些模型提供程序提供内置工具（在服务器端执行的工具，例如网络搜索和代码解释器），可以通过模型或调用参数（例如[⟦T105⟧](/oss/javascript/integrations/chat/openai)、[⟦T106⟧](/oss/javascript/integrations/chat/anthropic)）启用。 Check the respective [provider reference](/oss/javascript/integrations/providers/overview) for details.
 
 > [!提示]
 >
@@ -578,11 +578,11 @@ for (const tool_call of toolCalls) {
 
 绑定用户定义的工具时，模型的响应包括执行工具的**请求**。当与[agent](/oss/javascript/langchain/agents)分开使用模型时，您可以执行请求的工具并将结果返回给模型以用于后续推理。使用[agent](/oss/javascript/langchain/agents)时，代理循环将为您处理工具执行循环。
 
-下面，我们展示了一些使用工具调用的常见方法。> [accordion] Tool execution loop
+下面，我们展示了一些使用工具调用的常见方法。> [accordion] 工具执行循环
 >
-> 当模型返回工具调用时，您需要执行工具并将结果传递回模型。这会创建一个对话循环，模型可以在其中使用工具结果生成最终响应。 LangChain 包括为您处理此编排的 [agent](/oss/javascript/langchain/agents) 抽象。
+> When a model returns tool calls, you need to execute the tools and pass the results back to the model.这会创建一个对话循环，模型可以在其中使用工具结果生成最终响应。 LangChain includes [agent](/oss/javascript/langchain/agents) abstractions that handle this orchestration for you.
 >
-> Here's a simple example of how to do this:
+> 以下是如何执行此操作的简单示例：
 >
 > ```typescript Tool execution loop theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > // Bind (potentially multiple) tools to the model
@@ -722,7 +722,7 @@ for (const tool_call of toolCalls) {
 >
 > 要了解结构化输出，请参阅[Structured output](/oss/javascript/langchain/structured-output)。
 
-> [tab] Zod
+> [标签] 佐德
 >
 > [zod schema](https://zod.dev/) 是定义输出模式的首选方法。请注意，当提供 zod 架构时，模型输出也将使用 zod 的解析方法针对该架构进行验证。
 >
@@ -748,7 +748,7 @@ for (const tool_call of toolCalls) {
 > // }
 > ```
 
-> [tab] JSON Schema
+> [选项卡] JSON 架构
 >
 > 为了最大程度地控制或互操作性，您可以提供原始 JSON 架构。
 >
@@ -787,7 +787,7 @@ for (const tool_call of toolCalls) {
 > console.log(response)  // {'title': 'Inception', 'year': 2010, ...}
 > ```
 
-> [tab] Standard Schema
+> [选项卡] 标准架构
 >
 > 还支持实现 [Standard Schema](https://standardschema.dev/) 规范的库中的任何模式。标准 Schema 对象在运行时通过 schema 的 `~standard.validate()` 方法进行验证。
 >
@@ -816,19 +816,19 @@ for (const tool_call of toolCalls) {
 > // }
 > ```> [!注意]
 >
-> **结构化输出的关键考虑因素：**
+> **Key considerations for structured output:**
 >
-> * **方法参数**：一些提供程序支持不同的方法（`'jsonSchema'`、`'functionCalling'`、`'jsonMode'`）
-> * **包含原始数据**：使用 [⟦T115⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput) 获取解析输出和原始数据 [⟦T116⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)
-> * **验证**：Zod 和 Standard Schema 对象提供自动验证，而 JSON Schema 需要手动验证
-> * **标准架构**：支持任何实现 [Standard Schema](https://standardschema.dev/) 规范的架构库，并在运行时进行验证
-> * **拒绝**：如果模型拒绝，结构化输出将抛出 `ModelRefusalError`，除非您设置 `includeRaw: true`。参见[Handle a model refusal](#handle-a-model-refusal)和[Structured output](/oss/javascript/langchain/structured-output#model-refusal)。
+> * **Method parameter**: Some providers support different methods (`'jsonSchema'`, `'functionCalling'`, `'jsonMode'`)
+> * **Include raw**: Use [⟦T115⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput) to get both the parsed output and the raw [⟦T116⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage)
+> * **Validation**: Zod and Standard Schema objects provide automatic validation, while JSON Schema requires manual validation
+> * **Standard Schema**: Any schema library implementing the [Standard Schema](https://standardschema.dev/) spec is supported and validated at runtime
+> * **Refusals**: If the model refuses, structured output throws `ModelRefusalError`, unless you set `includeRaw: true`. See [Handle a model refusal](#handle-a-model-refusal) and [Structured output](/oss/javascript/langchain/structured-output#model-refusal).
 >
-> 请参阅您的 [provider's integration page](/oss/javascript/integrations/providers/overview) 了解支持的方法和配置选项。
+> See your [provider's integration page](/oss/javascript/integrations/providers/overview) for supported methods and configuration options.
 
-> [accordion] 示例：消息输出以及已解析的结构
+> [accordion] Example: Message output alongside parsed structure
 >
-> 返回原始 [⟦T119⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 对象以及解析后的表示以访问响应元数据（例如 [token counts](#token-usage)）可能很有用。为此，请在调用 [⟦T121⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput) 时设置 [⟦T120⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput)：
+> It can be useful to return the raw [⟦T119⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) object alongside the parsed representation to access response metadata such as [token counts](#token-usage). To do this, set [⟦T120⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput) when calling [⟦T121⟧](https://reference.langchain.com/javascript/langchain-core/language_models/chat_models/BaseChatModel/withStructuredOutput):
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import * as z from "zod";
@@ -854,7 +854,7 @@ for (const tool_call of toolCalls) {
 > // }
 > ```
 
-> [accordion] 示例：嵌套结构
+> [accordion] Example: Nested structures
 >
 > 模式可以嵌套：
 >
@@ -877,7 +877,7 @@ for (const tool_call of toolCalls) {
 > const modelWithStructure = model.withStructuredOutput(MovieDetails);
 > ```
 
-### 处理模型拒绝提供商将拒绝（例如安全策略拒绝）报告为成功响应而不是错误。普通模型调用返回带有 [⟦T122⟧ content block](/oss/javascript/langchain/messages#content-block-reference) 的消息。 `withStructuredOutput` 从 `@langchain/core/errors` 抛出 [⟦T124⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError) 而不是解析错误。错误的 `rawMessage` 包含拒绝的响应。消息的`response_metadata.normalized_finish_reason`是`"refusal"`；参见[Finish reason](/oss/javascript/langchain/messages#finish-reason)。
+### Handle a model refusal提供商将拒绝（例如安全策略拒绝）报告为成功响应而不是错误。普通模型调用返回带有 [⟦T122⟧ content block](/oss/javascript/langchain/messages#content-block-reference) 的消息。 `withStructuredOutput` throws [⟦T124⟧](https://reference.langchain.com/javascript/langchain-core/errors/ModelRefusalError) from `@langchain/core/errors` instead of a parsing error. The error's `rawMessage` holds the refused response. The message's `response_metadata.normalized_finish_reason` is `"refusal"`;参见[Finish reason](/oss/javascript/langchain/messages#finish-reason)。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { ModelRefusalError } from "@langchain/core/errors";
@@ -902,7 +902,7 @@ const response = await modelWithStructure.invoke("Provide details about the movi
 const refusal = response.raw.contentBlocks.find((block) => block.type === "refusal");
 ```
 
-LangChain 检测OpenAI、Anthropic 和 Gemini (`@langchain/google`) 型号的拒绝。对于被阻止的提示，Gemini 不会发送任何消息。在这种情况下，无论有没有 `includeRaw`，`@langchain/google` 都会抛出错误而不是返回拒绝块。对于该错误，`ModelRefusalError.isInstance` 返回 `true`。对于代理，当您添加 [⟦T141⟧](/oss/javascript/langchain/middleware/built-in#model-refusal) 时，`createAgent` 中的 `responseFormat` 会抛出 `ModelRefusalError`。参见[Structured output](/oss/javascript/langchain/structured-output#model-refusal)和[Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal)。
+LangChain 检测OpenAI、Anthropic 和 Gemini (`@langchain/google`) 型号的拒绝。对于被阻止的提示，Gemini 不会发送任何消息。在这种情况下，无论有没有 `includeRaw`，`@langchain/google` 都会抛出错误而不是返回拒绝块。对于该错误，`ModelRefusalError.isInstance` 返回 `true`。对于代理，当您添加 [⟦T141⟧](/oss/javascript/langchain/middleware/built-in#model-refusal) 时，`createAgent` 中的 `responseFormat` 会抛出 `ModelRefusalError`。 See [Structured output](/oss/javascript/langchain/structured-output#model-refusal) and [Handle a refusal](/oss/javascript/langchain/middleware/built-in#handle-a-refusal).
 
 > [!注意]
 >
@@ -914,7 +914,7 @@ LangChain 检测OpenAI、Anthropic 和 Gemini (`@langchain/google`) 型号的拒
 
 ### 模型简介
 
-LangChain 聊天模型可以通过 `profile` 属性公开支持的特性和功能的字典：
+LangChain chat models can expose a dictionary of supported features and capabilities through a `profile` property:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 model.profile;
@@ -934,11 +934,11 @@ model.profile;
 1. [Summarization middleware](/oss/javascript/langchain/middleware/built-in#summarization)可以根据模型的上下文窗口大小触发摘要。
 2. `createAgent`中的[Structured output](/oss/javascript/langchain/structured-output)策略可以自动推断（例如，通过检查对本机结构化输出功能的支持）。
 3. 模型输入可以根据支持的[modalities](#multimodal)和最大输入令牌进行门控。
-4. [Deep Agents Code](/oss/deepagents/code) 将 [interactive model switcher](/oss/deepagents/code/providers#which-models-appear-in-the-switcher) 过滤到配置文件报告 `tool_calling` 支持和文本 I/O 的模型，并在选择器详细视图中显示上下文窗口大小和功能标志。> [手风琴] 修改个人资料数据
+4. [Deep Agents Code](/oss/deepagents/code) 将 [interactive model switcher](/oss/deepagents/code/providers#which-models-appear-in-the-switcher) 过滤到配置文件报告 `tool_calling` 支持和文本 I/O 的模型，并在选择器详细视图中显示上下文窗口大小和功能标志。> [accordion] Modify profile data
 >
 > 如果模型配置文件数据丢失、过时或不正确，则可以更改。
 >
-> **选项 1（快速修复）**
+> **Option 1 (quick fix)**
 >
 > 您可以使用任何有效的配置文件实例化聊天模型：
 >
@@ -949,10 +949,10 @@ model.profile;
 > structuredOutput: true,
 > // ...
 > };
-> const model = initChatModel("...", { profile: customProfile });
+> const model = await initChatModel("...", { profile: customProfile });
 > ```
 >
-> **选项 2（修复上游数据）**
+> **Option 2 (fix data upstream)**
 >
 > 数据的主要来源是[models.dev](https://models.dev/) 项目。这些数据与 LangChain [integration packages](/oss/javascript/integrations/providers/overview) 中的其他字段和覆盖合并，并随这些包一起提供。
 >
@@ -963,7 +963,7 @@ model.profile;
 
 > [!警告]
 >
-> 模型配置文件是测试版功能。配置文件的格式可能会发生变化。
+> Model profiles are a beta feature. The format of a profile is subject to change.
 
 ### 多式联运
 
@@ -1008,35 +1008,35 @@ for await (const chunk of stream) {
 const response = await model.invoke("Why do parrots have colorful feathers?");
 const reasoningSteps = response.contentBlocks.filter(b => b.type === "reasoning");
 console.log(reasoningSteps.map(step => step.reasoning).join(" "));
-```根据模型的不同，您有时可以指定推理中应投入的工作量。同样，您可以请求模型完全关闭推理。这可以采取分类推理“层”的形式（例如，`'low'`或`'high'`）或整数代币预算。
+```Depending on the model, you can sometimes specify the level of effort it should put into reasoning. Similarly, you can request that the model turn off reasoning entirely. This may take the form of categorical "tiers" of reasoning (e.g., `'low'` or `'high'`) or integer token budgets.
 
-有关详细信息，请参阅相应聊天模型的[integrations page](/oss/javascript/integrations/providers/overview)或[reference](https://reference.langchain.com/python/integrations/)。
+For details, see the [integrations page](/oss/javascript/integrations/providers/overview) or [reference](https://reference.langchain.com/python/integrations/) for your respective chat model.
 
 ### 本地模特
 
-LangChain 支持在您自己的硬件上本地运行模型。这对于以下场景很有用：数据隐私至关重要、您想要调用自定义模型，或者您想要避免使用基于云的模型时产生的成本。
+LangChain supports running models locally on your own hardware.这对于以下场景很有用：数据隐私至关重要、您想要调用自定义模型，或者您想要避免使用基于云的模型时产生的成本。
 
-[Ollama](/oss/javascript/integrations/chat/ollama) 是在本地运行聊天和嵌入模型的最简单方法之一。
+[Ollama](/oss/javascript/integrations/chat/ollama) is one of the easiest ways to run chat and embedding models locally.
 
 ### 提示缓存
 
-许多提供商提供即时缓存功能，以减少重复处理相同令牌的延迟和成本。您可以在三个级别上使用缓存：* **隐式提供程序缓存：** 如果请求命中缓存，提供程序会自动传递成本节省，无需配置。示例：[OpenAI](/oss/javascript/integrations/chat/openai) 和 [Gemini](/oss/javascript/integrations/chat/google_generative_ai)。
-* **提供程序级显式控制：** 提供程序允许您手动指示缓存点，以实现更好的控制或保证节省成本。这些反映了底层提供者/API 行为。示例：
+Many providers offer prompt caching features to reduce latency and cost on repeat processing of the same tokens.您可以在三个级别上使用缓存：* **Implicit provider caching:** providers automatically pass on cost savings if a request hits a cache, with no configuration required.示例：[OpenAI](/oss/javascript/integrations/chat/openai) 和 [Gemini](/oss/javascript/integrations/chat/google_generative_ai)。
+* **Provider-level explicit controls:** providers let you manually indicate cache points for greater control or to guarantee cost savings.这些反映了底层提供者/API 行为。示例：
   * [⟦T153⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI)（通过`prompt_cache_key`）
   * Anthropic 内容块 [⟦T155⟧](/oss/javascript/integrations/chat/anthropic#prompt-caching)
   * [Gemini](https://reference.langchain.com/python/langchain-google-genai)。
 
 > [!警告]
 >
-> 提示缓存通常仅在高于最小输入令牌阈值时才进行。详情请参阅[provider pages](/oss/javascript/integrations/chat)。
+> Prompt caching is often only engaged above a minimum input token threshold.详情请参阅[provider pages](/oss/javascript/integrations/chat)。
 
-缓存使用情况将反映在模型响应的[usage metadata](/oss/javascript/langchain/messages#token-usage)中。
+Cache usage will be reflected in the [usage metadata](/oss/javascript/langchain/messages#token-usage) of the model response.
 
 ### 服务器端工具使用
 
 一些提供商支持服务器端[tool-calling](#tool-calling)循环：模型可以与网络搜索、代码解释器和其他工具交互，并在单个对话轮中分析结果。
 
-如果模型调用服务器端工具，则响应消息的内容将包括表示工具的调用和结果的内容。访问响应的[content blocks](/oss/javascript/langchain/messages#standard-content-blocks)将返回服务器端工具调用并以与提供者无关的格式返回结果：
+如果模型调用服务器端工具，则响应消息的内容将包括表示工具的调用和结果的内容。 Accessing the [content blocks](/oss/javascript/langchain/messages#standard-content-blocks) of the response will return the server-side tool calls and results in a provider-agnostic format:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain";
@@ -1046,28 +1046,28 @@ const modelWithTools = model.bindTools([{ type: "web_search" }])
 
 const message = await modelWithTools.invoke("What was a positive news story from today?");
 console.log(message.contentBlocks);
-```这代表一个对话轮次；没有像客户端[tool-calling](#tool-calling)那样需要传入关联的[ToolMessage](/oss/javascript/langchain/messages#tool-message)对象。
+```这代表一个对话轮次； there are no associated [ToolMessage](/oss/javascript/langchain/messages#tool-message) objects that need to be passed in as in client-side [tool-calling](#tool-calling).
 
-请参阅您给定提供商的[integration page](/oss/javascript/integrations/chat)，了解可用工具和使用详细信息。
+See the [integration page](/oss/javascript/integrations/chat) for your given provider for available tools and usage details.
 
 ### 基本 URL 和代理设置
 
-您可以为实现 OpenAI 聊天完成 API 的提供商配置自定义基本 URL。
+You can configure a custom base URL for providers that implement the OpenAI Chat Completions API.
 
 > [!警告]
 >
-> `model_provider="openai"`（或直接使用`ChatOpenAI`）以官方OpenAI API 规范为目标。可能无法提取或保留来自路由器和代理的提供商特定字段。
+> `model_provider="openai"` (or direct `ChatOpenAI` usage) targets the official OpenAI API specification. Provider-specific fields from routers and proxies may not be extracted or preserved.
 >
-> 对于 OpenRouter 和 LiteLLM，更喜欢专用集成：
+> For OpenRouter and LiteLLM, prefer the dedicated integrations:
 >
 > * [OpenRouter via ⟦T158⟧](/oss/javascript/integrations/chat/openrouter) (`langchain-openrouter`)
 > * [LiteLLM via ⟦T160⟧ / ⟦T161⟧](/oss/javascript/integrations/chat) (`langchain-litellm`)
 >
-> Vercel AI Gateway 没有专门的集成。要通过`ChatOpenAI`连接，请参阅[Vercel AI Gateway](/oss/javascript/integrations/chat/vercel-ai-gateway)。
+> Vercel AI Gateway has no dedicated integration.要通过`ChatOpenAI`连接，请参阅[Vercel AI Gateway](/oss/javascript/integrations/chat/vercel-ai-gateway)。
 
 > [accordion] 自定义基本 URL
 >
-> 许多模型提供商提供OpenAI兼容的API（例如[Together AI](https://www.together.ai/)、[vLLM](https://github.com/vllm-project/vllm)）。您可以通过指定适当的 `baseUrl` 参数来将 `initChatModel` 与这些提供程序一起使用：
+> Many model providers offer OpenAI-compatible APIs (e.g., [Together AI](https://www.together.ai/), [vLLM](https://github.com/vllm-project/vllm)). You can use `initChatModel` with these providers by specifying the appropriate `baseUrl` parameter:
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > const model = await initChatModel("MODEL_NAME", {
@@ -1079,7 +1079,7 @@ console.log(message.contentBlocks);
 >
 >> [!注意]
 >>
->> 使用直接聊天模型类实例化时，参数名称可能因提供商而异。详情请查看相应的[reference](/oss/javascript/integrations/providers/overview)。
+> > When using direct chat model class instantiation, the parameter name may vary by provider.详情请查看相应的[reference](/oss/javascript/integrations/providers/overview)。
 
 ### 对数概率通过在初始化模型时设置 `logprobs` 参数，某些模型可以配置为返回表示给定标记的可能性的标记级对数概率：
 
@@ -1096,11 +1096,11 @@ responseMessage.response_metadata.logprobs.content.slice(0, 5);
 
 ### 代币使用
 
-许多模型提供程序返回令牌使用信息作为调用响应的一部分。如果可用，此信息将包含在相应模型生成的 [⟦T167⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) 对象中。有关更多详细信息，请参阅[messages](/oss/javascript/langchain/messages)指南。
+A number of model providers return token usage information as part of the invocation response. When available, this information will be included on the [⟦T167⟧](https://reference.langchain.com/javascript/langchain-core/messages/AIMessage) objects produced by the corresponding model.有关更多详细信息，请参阅[messages](/oss/javascript/langchain/messages)指南。
 
 ### 调用配置
 
-调用模型时，您可以使用 [⟦T169⟧](https://reference.langchain.com/javascript/langchain-core/runnables/RunnableConfig) 对象通过 `config` 参数传递其他配置。这提供了对执行行为、回调和元数据跟踪的运行时控制。
+When invoking a model, you can pass additional configuration through the `config` parameter using a [⟦T169⟧](https://reference.langchain.com/javascript/langchain-core/runnables/RunnableConfig) object. This provides run-time control over execution behavior, callbacks, and metadata tracking.
 
 常见的配置选项包括：
 
@@ -1116,30 +1116,30 @@ const response = await model.invoke(
 )
 ```
 
-这些配置值在以下情况下特别有用：
+These configuration values are particularly useful when:
 
 * 使用[LangSmith](/langsmith/observability)跟踪进行调试
 * 实现自定义日志记录或监控
 * 控制生产中的资源使用
-* 跟踪复杂管道中的调用> [accordion] 关键配置属性
+* 跟踪复杂管道中的调用> [accordion] Key configuration attributes
 >
 > **运行名称** `string`
 >
-> 在日志和跟踪中识别此特定调用。不被子调用继承。
+> 在日志和跟踪中识别此特定调用。 Not inherited by sub-calls.
 >
 > **标签** `string[]`
 >
-> 所有子调用继承的标签，用于调试工具中的过滤和组织。
+> Labels inherited by all sub-calls for filtering and organization in debugging tools.
 >
-> **元数据** `object`
+> **metadata** `object`
 >
 > 用于跟踪附加上下文的自定义键值对，由所有子调用继承。
 >
-> **最大并发** `number`
+> **maxConcurrency** `number`
 >
-> 控制使用`batch()`时的最大并行调用数。
+> Controls the maximum number of parallel calls when using `batch()`.
 >
-> **回调** `CallbackHandler[]`
+> **callbacks** `CallbackHandler[]`
 >
 > 用于在执行期间监视和响应事件的处理程序。
 >

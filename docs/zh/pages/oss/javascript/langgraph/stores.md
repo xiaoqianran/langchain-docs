@@ -2,11 +2,11 @@
 
 <!-- langchain-docs: Stores | https://docs.langchain.com/oss/javascript/langgraph/stores -->
 
-# 商店
+# Stores
 
 LangGraph 存储提供跨线程长期内存，补充了每线程检查指针持久性。
 
-存储让代理可以跨线程保存信息，包括用户偏好、积累的知识以及在一次对话之后仍能保存的事实。与 [checkpointers](/oss/javascript/langgraph/checkpointers) 不同的是，[checkpointers](/oss/javascript/langgraph/checkpointers) 保存了一个线程范围内的完整图状态，存储保存了可从任何线程访问的任意键值数据。
+存储让代理可以跨线程保存信息，包括用户偏好、积累的知识以及在一次对话之后仍能保存的事实。与[checkpointers](/oss/javascript/langgraph/checkpointers)不同的是，[checkpointers](/oss/javascript/langgraph/checkpointers)保存了一个线程范围内的完整图状态，存储保存了可从任何线程访问的任意键值数据。
 
 ![Model of shared state](https://mintcdn.com/langchain-5e9cc07a/dL5Sn6Cmy9pwtY0V/oss/images/shared_state.png?fit=max\&auto=format\&n=dL5Sn6Cmy9pwtY0V\&q=85\&s=354526fb48c5eb11b4b2684a2df40d6c)
 
@@ -25,7 +25,7 @@ LangGraph 存储提供跨线程长期内存，补充了每线程检查指针持�
 
 ## 基本用法
 
-以下代码片段单独显示了 [InMemoryStore](https://reference.langchain.com/javascript/langchain-core/stores/InMemoryStore)，而不使用 LangGraph：
+以下代码片段单独显示了[InMemoryStore](https://reference.langchain.com/javascript/langchain-core/stores/InMemoryStore)，而不使用LangGraph：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { InMemoryStore } from "@langchain/langgraph";
@@ -47,7 +47,7 @@ const memory = { food_preference: "I like pizza" };
 await memoryStore.put(namespaceForMemory, memoryId, memory);
 ```
 
-使用 `store.search` 方法从命名空间中读出内存，该方法以列表的形式返回给定用户的内存，直到 `limit` 参数（默认为 `10`）。对于`InMemoryStore`，项目按插入顺序返回，因此最近的内存位于列表的最后；其他后端可能会以不同的方式对内存进行排序（请参阅[Listing items in a namespace](#listing-items-in-a-namespace)）。
+使用 `store.search` 方法从命名空间中读出内存，该方法以列表的形式返回给定用户的内存，直到 `limit` 参数（默认为 `10`）。使用`InMemoryStore`，项目按插入顺序返回，因此最近的内存位于列表的最后；其他后端可能会以不同的方式对内存进行排序（请参阅[Listing items in a namespace](#listing-items-in-a-namespace)）。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const memories = await memoryStore.search(namespaceForMemory);
@@ -58,15 +58,18 @@ memories[memories.length - 1];
 //   key: '07e0caf4-1631-47b7-b15f-65515d4c1843',
 //   namespace: ['1', 'memories'],
 //   createdAt: '2024-10-02T17:22:31.590602+00:00',
-//   updatedAt: '2024-10-02T17:22:31.590605+00:00'
+//   updatedAt: '2024-10-02T17:22:31.590605+00:00',
+//   score: undefined
 // }
 ```
+
+`store.search` 返回 `SearchItem`，它使用可选的 `score` 扩展了 `Item`。
 
 它所具有的属性有：
 
 * `value`：该内存的值
 
-* `key`：该内存在该命名空间中的唯一键
+* `key`：该命名空间中该内存的唯一键
 
 * `namespace`：字符串元组，该内存类型的命名空间
 
@@ -74,24 +77,26 @@ memories[memories.length - 1];
   >
   > 虽然类型为`tuple`，但转换为 JSON 时可能会序列化为列表（例如，`['1', 'memories']`）。
 
-* `createdAt`：创建该内存的时间戳
+* `createdAt`：创建该内存的时间戳* `updatedAt`：此内存更新的时间戳
 
-* `updatedAt`：此内存更新的时间戳## 列出命名空间中的项目
+* `score`：与`query`的相关性传递给`store.search`； `undefined` 没有 `query`，没有配置语义搜索，或者没有嵌入的项目
 
-在没有 `query` 和 `filter` 的情况下调用 `store.search` 将返回存储在命名空间前缀下的项目，最多为 `limit`。当您不需要语义排名时，可以使用它来枚举名称空间中的所有内容。
+## Listing items in a namespace
+
+在没有 `query` 和 `filter` 的情况下调用 `store.search` 将返回存储在命名空间前缀下的项目，最多为 `limit`。当您不需要语义排名时，可以使用它来枚举命名空间中的所有内容。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // Return up to 100 items stored under ["alice", "memories"].
 const items = await store.search(["alice", "memories"], { limit: 100 });
 ```
 
-需要牢记的三种行为：
+Three behaviors to keep in mind:
 
 * **`namespace_prefix` 按前缀匹配，但不完全匹配。** `("alice",)` 还会返回 `("alice", "memories")`、`("alice", "preferences")` 等下的项目。要限制为单个级别，请传递完整的命名空间或在 `item.namespace` 上过滤客户端返回的项目。
 * **超过 `limit` 的结果将被静默截断。** 没有溢出信号 - 将 `limit` 设置为高于预期最大值，或使用 `offset` 进行分页。
-* **默认排序取决于商店后端。** `PostgresStore` 和 `AsyncPostgresStore` 返回按 `updated_at` 降序排序的结果（最近更新的最先）。 `InMemoryStore` 按插入顺序返回结果（最近插入的最后一个）。不要依赖跨实现的特定顺序；如果顺序很重要，请在`item.updated_at`上对客户端进行排序。
+* **默认排序取决于商店后端。** `PostgresStore` 和 `AsyncPostgresStore` 返回按 `updated_at` 降序排序的结果（最近更新的最先）。 `InMemoryStore` 按插入顺序返回结果（最近插入的最后一个）。不要依赖跨实现的特定顺序； sort client-side on `item.updated_at` if order matters.
 
-要对大型名称空间进行分页：
+To page through a large namespace:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const pageSize = 50;
@@ -104,16 +109,16 @@ while (true) {
   }
   offset += pageSize;
 }
-```
-
-要发现存在哪些命名空间（例如，在列出每个用户的记忆之前迭代每个用户），请使用 `store.listNamespaces`：
+```要发现存在哪些命名空间（例如，在列出每个用户的记忆之前迭代每个用户），请使用 `store.listNamespaces`：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // All namespaces that start with ["alice"], truncated to two levels deep.
 const namespaces = await store.listNamespaces({ prefix: ["alice"], maxDepth: 2 });
 ```
 
-## 语义搜索除了简单的检索之外，该商店还支持语义搜索，让您可以根据含义而不是精确匹配来查找记忆。要启用此功能，请使用嵌入模型配置商店：
+## 语义搜索
+
+除了简单的检索之外，该商店还支持语义搜索，让您可以根据含义而不是精确匹配来查找记忆。要启用此功能，请使用嵌入模型配置商店：
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { OpenAIEmbeddings } from "@langchain/openai";
@@ -164,7 +169,7 @@ await store.put(
 
 ## 在LangGraph中使用
 
-`memoryStore` 与检查指针协同工作：如上所述，检查指针将状态保存到线程，而 `memoryStore` 允许您存储任意信息以便*跨*线程访问。使用检查点和 `memoryStore` 编译图表，如下所示。
+`memoryStore` 与检查指针协同工作：如上所述，检查指针将状态保存到线程，而 `memoryStore` 允许您存储任意信息以便*跨*线程访问。使用检查指针和 `memoryStore` 编译图形，如下所示。
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { MemorySaver } from "@langchain/langgraph";
@@ -221,7 +226,7 @@ const updateMemory: GraphNode<typeof MessagesState> = async (state, runtime) => 
   // We create a new memory
   await runtime.store?.put(namespace, memoryId, { memory });
 };
-```您还可以从任何节点访问存储并使用`store.search`方法获取内存。内存以可以转换为字典的对象列表的形式返回。
+```You can also access the store from any node and use the `store.search` method to get memories. Memories are returned as a list of objects that can be converted to a dictionary.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 memories[memories.length - 1];
@@ -230,11 +235,12 @@ memories[memories.length - 1];
 //   key: '07e0caf4-1631-47b7-b15f-65515d4c1843',
 //   namespace: ['1', 'memories'],
 //   createdAt: '2024-10-02T17:22:31.590602+00:00',
-//   updatedAt: '2024-10-02T17:22:31.590605+00:00'
+//   updatedAt: '2024-10-02T17:22:31.590605+00:00',
+//   score: undefined
 // }
 ```
 
-您可以访问内存并在模型调用中使用它们。
+You access the memories and use them in model calls.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 const callModel: GraphNode<typeof MessagesState> = async (state, runtime) => {
@@ -255,7 +261,7 @@ const callModel: GraphNode<typeof MessagesState> = async (state, runtime) => {
 };
 ```
 
-如果你创建一个新线程，只要`user_id`相同，你仍然可以访问相同的内存。
+If you create a new thread, you can still access the same memories so long as the `user_id` is the same.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 // Invoke the graph
@@ -270,7 +276,7 @@ for await (const update of await graph.stream(
 }
 ```
 
-当您在本地使用LangSmith（例如，在[Studio](/langsmith/studio)）或[hosted](/langsmith/platform-setup)时，默认情况下可以使用基本存储，并且不需要在图形编译期间指定它。但是，要启用语义搜索，您**确实**需要在 `langgraph.json` 文件中配置索引设置。例如：
+当您在本地使用LangSmith（例如，在[Studio](/langsmith/studio)）或[hosted](/langsmith/platform-setup)时，默认情况下可以使用基本存储，并且不需要在图形编译期间指定它。 To enable semantic search, however, you **do** need to configure the indexing settings in your `langgraph.json` file.例如：
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 {
@@ -285,7 +291,7 @@ for await (const update of await graph.stream(
 }
 ```
 
-有关更多详细信息和配置选项，请参阅[deployment guide](/langsmith/semantic-search)。
+See the [deployment guide](/langsmith/semantic-search) for more details and configuration options.
 
 ### 后续步骤
 
@@ -294,6 +300,6 @@ for await (const update of await graph.stream(
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langgraph/stores.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

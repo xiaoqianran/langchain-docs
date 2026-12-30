@@ -774,7 +774,7 @@ Hi John Smith, the weather in San Francisco is always sunny!
 
 ### 模型之前
 
-访问[⟦T50⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model)中间件中的短期内存（状态）以在模型调用之前处理消息。
+访问 [⟦T50⟧](https://reference.langchain.com/python/langchain/agents/middleware/types/before_model) 中间件中的短期内存（状态）以在模型调用之前处理消息。
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 %%{
@@ -903,7 +903,7 @@ def validate_response(state: AgentState, runtime: Runtime) -> dict | None:
     """Remove messages containing sensitive words."""
     STOP_WORDS = ["password", "secret"]
     last_message = state["messages"][-1]
-    if any(word in last_message.content for word in STOP_WORDS):
+    if any(word in last_message.text for word in STOP_WORDS):
         return {"messages": [RemoveMessage(id=last_message.id)]}
     return None
 

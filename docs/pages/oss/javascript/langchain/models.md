@@ -984,7 +984,7 @@ Model profile data allow applications to work around model capabilities dynamica
 > structuredOutput: true,
 > // ...
 > };
-> const model = initChatModel("...", { profile: customProfile });
+> const model = await initChatModel("...", { profile: customProfile });
 > ```
 >
 > **Option 2 (fix data upstream)**

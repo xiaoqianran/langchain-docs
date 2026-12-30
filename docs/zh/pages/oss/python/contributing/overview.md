@@ -103,17 +103,17 @@ LangChain 帮助组建了生成人工智能领域最大的开发者社区，并�
 
 > [手风琴] 构建新的集成
 >
-> 任何人都可以构建和发布自己的LangChain集成包。新集成不被接受为 `langchain-ai` 存储库的 PR — 它们必须独立发布到 PyPI 或 npm。
+> 任何人都可以构建并发布自己的LangChain集成包。新集成不被接受为 `langchain-ai` 存储库的 PR — 它们必须独立发布到 PyPI 或 npm。
 >
 >>【卡牌】[LangChain](/oss/python/contributing/integrations-langchain)
 >>
 >> 构建 LangChain 集成指南
 >
->>【卡牌】[Deep Agents sandboxes](/oss/python/contributing/integrations-langchain)
+>>【卡牌】[Deep Agents sandboxes](/oss/python/contributing/implement-langchain#sandboxes)
 >>
 >> 构建沙盒集成指南
 
-## 问题和拉取请求要求您可以直接提交针对拼写错误和小修复的拉取请求，无需出现问题、事先获得维护者批准或分配。
+## 问题和拉取请求要求您可以直接提交针对拼写错误和小修复的拉取请求，无需出现问题、事先得到维护者批准或分配。
 
 > [!警告]
 >

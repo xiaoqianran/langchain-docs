@@ -13,12 +13,12 @@
 不同的错误需要不同的处理策略：|错误类型 |谁修的|战略|中间件或功能 |
 | - | - | - | - |
 |瞬时错误（网络问题、速率限制）|系统（自动）|使用指数退避重试 | [ModelRetryMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware)、[ToolRetryMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware) |
-| LLM 可恢复错误（工具故障、解析问题）|法学硕士 |转换为误差`ToolMessage`并让模型调整 | [ToolErrorMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_error/ToolErrorMiddleware) |
-|模特拒绝|系统或开发者|退回到另一个模型，然后捕获错误 | [ModelFallbackMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware)、[ModelRefusalMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware) |
+| LLM 可恢复错误（工具故障、解析问题）|法学硕士 |转换为误差`ToolMessage`并让模型调整| [ToolErrorMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_error/ToolErrorMiddleware) |
+|模特拒绝|系统或开发者| Fall back to another model, then catch the error | [ModelFallbackMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware)、[ModelRefusalMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware) |
 |用户可修复的错误（信息缺失、说明不明确）|人类 |按 `interrupt()` 暂停 | [Human-in-the-loop](/oss/python/deepagents/human-in-the-loop) |
 |供应商中断 |系统（自动）|退回到替代模型 | [ModelFallbackMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) |
 |过多的调用（失控循环）|系统（自动）|每次运行的模型和工具调用上限 | [ModelCallLimitMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_call_limit/ModelCallLimitMiddleware)、[ToolCallLimitMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_call_limit/ToolCallLimitMiddleware) |
-|意外错误 |开发商|让它们冒泡|无中间件；让异常传播 |
+|意外错误 |开发商 |让它们冒泡|无中间件；让异常传播 |
 
 以下部分通过代码示例介绍了每种策略。
 
@@ -52,7 +52,7 @@
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from langchain.agents import create_agent
-> from langchain.agents.middleware import ToolErrorMiddleware
+> from langchain.agents.middleware import ToolCallRequest, ToolErrorMiddleware
 >
 >
 > def on_error(exc: Exception, request: ToolCallRequest) -> str | None:
@@ -127,6 +127,9 @@
 > 让它们冒泡以进行调试。不要抓住你无法处理的东西。 [ToolErrorMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_error/ToolErrorMiddleware) 仅显示您明确返回内容的异常；其他一切都保持不变：
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from langchain.agents.middleware import ToolCallRequest
+>
+>
 > def on_error(exc: Exception, request: ToolCallRequest) -> str | None:
 >     if isinstance(exc, (ValueError, KeyError)):
 >         # Surface known, recoverable errors to the model
@@ -136,11 +139,12 @@
 
 ## 速率限制有两种互补的方法可以限制资源使用：控制模型提供程序的请求率，并限制每次运行的调用总数。
 
-### 提供商速率限制
+### Provider rate limiting
 
 聊天模型提供程序对给定时间段内可以进行的调用数量施加限制。要控制发出请求的速率，请使用 `rate_limiter` 初始化模型：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from deepagents import create_deep_agent
 from langchain.rate_limiters import InMemoryRateLimiter
 from langchain.chat_models import init_chat_model
 
@@ -158,7 +162,7 @@ model = init_chat_model(
 agent = create_deep_agent(model=model, tools=[search_tool])
 ```
 
-完整配置请参见[Rate limiting](/oss/python/langchain/models#rate-limiting)。
+For the full configuration, see [Rate limiting](/oss/python/langchain/models#rate-limiting).
 
 ### 通话限制
 
@@ -200,7 +204,7 @@ agent = create_deep_agent(
         ),
     ],
 )
-```将 [ToolRetryMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware) 范围限定于特定工具，而不是重试所有内容。失败的文件系统`read_file`不会从重试中受益，但超时的网络搜索可能会受益。完整配置请参见[ModelRetryMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware)。
+```Scope [ToolRetryMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware) to specific tools rather than retrying everything. A filesystem `read_file` that fails will not benefit from a retry, but a web search that times out probably will.完整配置请参见[ModelRetryMiddleware](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware)。
 
 > [!注意]
 >
@@ -227,7 +231,7 @@ agent = create_deep_agent(
 
 ### 模型拒绝
 
-提供者可以拒绝请求（例如根据安全策略），但仍然返回成功的响应。当模型拒绝时，Deep Agents提高[⟦T22⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)，因此运行不会像成功一样结束。 [⟦T23⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware) 在中间件之后运行，因此您传递的 [⟦T24⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先会在下一个模型上重试被拒绝的请求，并且仅当没有留下后备时才会引发运行。后备模型可以来自同一提供商或不同的提供商，并且它仍然可以拒绝相同的请求。
+提供者可以拒绝请求（例如根据安全策略），但仍然返回成功的响应。当模型拒绝时，Deep Agents提高[⟦T22⟧](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)，因此运行不会像成功一样结束。 [⟦T23⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware) 在中间件之后运行，因此您传递的 [⟦T24⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 首先会在下一个模型上重试被拒绝的请求，并且仅当没有留下后备时才会引发运行。 The fallback model can be from the same provider or a different one, and it can still refuse the same request.
 
 模型级 `with_fallbacks` 不会捕获拒绝，因为中间件在模型调用返回后检测到它们。请使用 [⟦T26⟧](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) 代替。当每个模型都拒绝时，在调用代理的地方捕获`ModelRefusalError`。拒绝的回复不会保存到线程中，因此您可以告诉用户并继续对话。对于此选项和其他选项，请参阅[Handle a refusal](/oss/python/langchain/middleware/built-in#handle-a-refusal)。有关子代理拒绝如何到达父代理的信息，请参阅[Model refusals](/oss/python/deepagents/subagents#model-refusals)。
 
@@ -245,7 +249,7 @@ agent = create_deep_agent(
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
-from langchain.agents.middleware import ToolErrorMiddleware
+from langchain.agents.middleware import ToolCallRequest, ToolErrorMiddleware
 
 
 def on_error(exc: Exception, request: ToolCallRequest) -> str | None:

@@ -1373,6 +1373,115 @@ On SmithDB-only self-hosted below v0.18, also pass the run's start time, as desc
 > >   -d "$(jq -n --arg run "$RUN_ID" --arg session "$SESSION_ID" '{"run_id": $run, "key": "user_feedback", "score": 1, "session_id": $session}')"
 > > ```
 
+#### Provide `session_id` and `start_time` when creating presigned feedback tokens
+
+[Presigned feedback tokens](/langsmith/presigned-feedback-tokens) let clients submit feedback without an API key. Pass the project UUID and the run's start time when you create a token. Without the project UUID, submitting feedback more than a few hours after the run can fail with HTTP 501. This applies to SmithDB-only self-hosted deployments, and to LangSmith Cloud from February 15, 2027.
+
+| Language | Create a token with | Project UUID | Start time | Minimum version |
+| - | - | - | - | - |
+| Python | `create_presigned_feedback_token`, `create_presigned_feedback_tokens` | `session_id` | `start_time` | `langsmith>=0.18.4` |
+| TypeScript | `client.createPresignedFeedbackToken` | `sessionId` | `startTime` | `langsmith>=0.16.3` |
+| cURL | `POST /api/v1/feedback/tokens` | `session_id` | `start_time` | None |
+
+If your Go or Java SDK version has no project UUID field for tokens, call the REST endpoint instead.
+
+Self-hosted LangSmith requires v0.19 or later. Earlier versions ignore the project UUID on tokens.
+
+> [tab] Python
+>
+> > [tab] Before
+> >
+> > ```python Before theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > from langsmith import Client
+> >
+> > client = Client()
+> > run_id = "<run-id>"
+> >
+> > token = client.create_presigned_feedback_token(
+> >     run_id,
+> >     feedback_key="user_score",
+> > )
+> > ```
+>
+> > [tab] After
+> >
+> > ```python After theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > from datetime import datetime
+> >
+> > from langsmith import Client
+> >
+> > client = Client()
+> > run_id = "<run-id>"
+> > session_id = "<session-id>"
+> > start_time = datetime.fromisoformat("2026-12-29T12:00:00+00:00")
+> >
+> > token = client.create_presigned_feedback_token(
+> >     run_id,
+> >     feedback_key="user_score",
+> >     session_id=session_id,
+> >     start_time=start_time,
+> > )
+> > ```
+
+> [tab] TypeScript
+>
+> > [tab] Before
+> >
+> > ```ts Before theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > import { Client } from "langsmith";
+> >
+> > const client = new Client();
+> > let runId = "<run-id>";
+> >
+> > const token = await client.createPresignedFeedbackToken(runId, "user_score");
+> > ```
+>
+> > [tab] After
+> >
+> > ```ts After theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > import { Client } from "langsmith";
+> >
+> > const client = new Client();
+> > let runId = "<run-id>";
+> > let sessionId = "<session-id>";
+> > let startTime = "2026-12-29T12:00:00Z";
+> >
+> > const token = await client.createPresignedFeedbackToken(runId, "user_score", {
+> >   sessionId,
+> >   startTime,
+> > });
+> > ```
+
+> [tab] cURL
+>
+> > [tab] Before
+> >
+> > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > RUN_ID="<run-id>"
+> >
+> > curl --fail-with-body -X POST "https://api.smith.langchain.com/api/v1/feedback/tokens" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" \
+> >   -H "Content-Type: application/json" \
+> >   -d "$(jq -n --arg run "$RUN_ID" '{"run_id": $run, "feedback_key": "user_score", "expires_in": {"hours": 3}}')"
+> > ```
+>
+> > [tab] After
+> >
+> > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > RUN_ID="<run-id>"
+> > SESSION_ID="<session-id>"
+> > START_TIME="2026-12-29T12:00:00Z"
+> >
+> > curl --fail-with-body -X POST "https://api.smith.langchain.com/api/v1/feedback/tokens" \
+> >   -H "x-api-key: $LANGSMITH_API_KEY" \
+> >   -H "Content-Type: application/json" \
+> >   -d "$(jq -n --arg run "$RUN_ID" --arg session "$SESSION_ID" --arg start "$START_TIME" '{"run_id": $run, "feedback_key": "user_score", "expires_in": {"hours": 3}, "session_id": $session, "start_time": $start}')"
+> > ```
+
+You cannot add a project UUID to an existing token. Create a new token instead.
+
+For expiration, feedback configs, and batch creation, see [Create a presigned feedback token](/langsmith/presigned-feedback-tokens#create-a-presigned-feedback-token).
+
 ## See also
 
 * [Retrieve runs](/langsmith/smithdb-sdk-migration-runs)

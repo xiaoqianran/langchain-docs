@@ -166,6 +166,7 @@ The below retrievers will search over an external index (e.g., constructed from 
 | [`EngramRetriever`](https://engram.ai/) | | | [`langchain-engram`](https://pypi.org/project/langchain-engram/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-engram/month)](https://pypi.org/project/langchain-engram/) |
 | [`Perigon`](https://perigon.io/docs/api/intro) | | | [`langchain-perigon`](https://pypi.org/project/langchain-perigon/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-perigon/month)](https://pypi.org/project/langchain-perigon/) |
 | [`Zotero`](https://github.com/TimBMK/langchain-zotero-retriever) | | | [`langchain-zotero-retriever`](https://pypi.org/project/langchain-zotero-retriever/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-zotero-retriever/month)](https://pypi.org/project/langchain-zotero-retriever/) |
+| [`ClaudeMemRetriever`](https://github.com/ajsai47/langchain-claude-mem#readme) | ✅ | ✅ | [`langchain-claude-mem`](https://pypi.org/project/langchain-claude-mem/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-claude-mem/month)](https://pypi.org/project/langchain-claude-mem/) |
 | [`OpenMemoryRetriever`](https://github.com/nullure/langchain-openmemory) | | | [`langchain-openmemory`](https://pypi.org/project/langchain-openmemory/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-openmemory/month)](https://pypi.org/project/langchain-openmemory/) |
 
 ***

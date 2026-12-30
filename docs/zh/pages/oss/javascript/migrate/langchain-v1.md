@@ -278,9 +278,9 @@ const agent = createReactAgent({
 
 ### 自定义状态
 
-自定义状态将字段添加到代理在运行过程中所执行的状态。如果这些字段属于可重用中间件，则在`createMiddleware`上设置`stateSchema`，如下所示。对于特定于一个代理的字段，将`stateSchema`直接传递到`createAgent`。
+Custom state adds fields to the state the agent carries through a run.如果这些字段属于可重用中间件，则在`createMiddleware`上设置`stateSchema`，如下所示。对于特定于一个代理的字段，将`stateSchema`直接传递到`createAgent`。
 
-对于新定义，更喜欢 LangGraph 的 [⟦T107⟧](/oss/javascript/langgraph/graph-api#state)。它接受 Zod 字段并支持自定义减速器。普通 Zod 对象也可以工作。将现有 `Annotation.Root` 模式转换为 `StateSchema` 或 Zod。
+对于新定义，更喜欢 LangGraph 的 [⟦T107⟧](/oss/javascript/langgraph/graph-api#state)。 It accepts Zod fields and supports custom reducers.普通 Zod 对象也可以工作。将现有 `Annotation.Root` 模式转换为 `StateSchema` 或 Zod。
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as z from "zod";
@@ -350,7 +350,7 @@ const agent = createReactAgent({
 
 ### 型号
 
-动态模型选择现在通过中间件进行。使用`wrapModelCall`根据状态或运行时上下文交换模型（和工具）。在 `createReactAgent` 中，这是通过传递给 `model` 参数的函数完成的。
+动态模型选择现在通过中间件进行。使用`wrapModelCall`根据状态或运行时上下文交换模型（和工具）。 In `createReactAgent`, this was done via a function passed to the `model` parameter.
 
 此功能已在 v1 中移植到中间件接口。
 
@@ -459,13 +459,13 @@ const agent = createReactAgent({
 
 #### 节点变化
 
-结构化输出过去是在与主代理不同的节点中生成的。现在情况已不再如此。结构化输出在主循环中生成（无需额外的 LLM 调用），从而降低成本和延迟。
+结构化输出过去是在与主代理不同的节点中生成的。现在情况已不再如此。 Structured output is generated in the main loop (no extra LLM call), reducing cost and latency.
 
 #### 工具和提供商策略
 
 在v1中，有两种策略：
 
-* `toolStrategy`使用人工工具调用来生成结构化输出
+* `toolStrategy` uses artificial tool calling to generate structured output
 * `providerStrategy` 使用提供商原生结构化输出生成
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -504,15 +504,15 @@ const agent = createReactAgent({
 
 #### 提示输出已删除
 
-`responseFormat` 中通过自定义指令提示的输出被删除，以支持上述策略。
+Prompted output via custom instructions in `responseFormat` is removed in favor of the above strategies.
 
 ### 流节点名称重命名
 
-当从代理流式传输事件时，节点名称从`"agent"`更改为`"model"`，以更好地反映节点的用途。
+When streaming events from agents, the node name was changed from `"agent"` to `"model"` to better reflect the node's purpose.
 
 ### 运行时上下文
 
-调用代理时，通过 `context` 配置参数传递静态只读配置。这取代了使用 `config.configurable` 的模式。
+When invoking an agent, pass static, read-only configuration via the `context` config argument.这取代了使用 `config.configurable` 的模式。
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, HumanMessage } from "langchain";
@@ -560,7 +560,7 @@ const result = await agent.invoke(
 * `ContentBlock` 下的新 TypeScript 类型用于强类型。
 * 通过 `LC_OUTPUT_VERSION=v1` 或 `outputVersion: "v1"` 将标准块可选序列化为 `content`。
 
-### 阅读标准化内容
+### Read standardized content
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { initChatModel } from "langchain";
@@ -591,7 +591,7 @@ for (const item of response.content as any[]) {
 }
 ```
 
-### 创建多模式消息
+### Create multimodal messages
 
 ```typescript v1 (new) theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { HumanMessage } from "langchain";
@@ -637,7 +637,7 @@ const imageBlock: ContentBlock.Multimodal.Image = {
 
 有关更多详细信息，请参阅内容块[reference](/oss/javascript/langchain/messages#content-block-reference)。
 
-### 序列化标准内容
+### Serialize standard content
 
 默认情况下，标准内容块**不会序列化**到 `content` 属性中。如果您需要访问 `content` 属性中的标准内容块（例如，向客户端发送消息时），您可以选择将它们序列化为 `content`。
 
@@ -655,22 +655,22 @@ const model = await initChatModel("gpt-5-nano", {
 
 > [!注意]
 >
-> 了解更多：[Messages](/oss/javascript/langchain/messages#message-content) 和 [Standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks)。有关输入示例，请参阅[Multimodal](/oss/javascript/langchain/messages#multimodal)。
+> Learn more: [Messages](/oss/javascript/langchain/messages#message-content) and [Standard content blocks](/oss/javascript/langchain/messages#standard-content-blocks). See [Multimodal](/oss/javascript/langchain/messages#multimodal) for input examples.
 
-***## 简化包
+***## Simplified package
 
 `langchain` 包命名空间经过简化，专注于代理构建块。旧功能已移至`@langchain/classic`。新包仅公开最有用和最相关的功能。
 
-### 出口
+### Exports
 
-v1 包包括：
+The v1 package includes:
 
-|模块|有什么可用的 |笔记|
+|模块| What's available |笔记|
 | - | - | - |
-|代理| `createAgent`、`AgentState` |核心代理创建功能 |
+|代理| `createAgent`, `AgentState` |核心代理创建功能 |
 |留言 |消息类型、内容块、`trimMessages` |从`@langchain/core`转口|
 |工具| `tool`，工具类 |从`@langchain/core`转口|
-|聊天模特| `initChatModel`、`BaseChatModel` |统一模型初始化|
+| Chat models | `initChatModel`、`BaseChatModel` |统一模型初始化 |
 
 ### `@langchain/classic`
 
@@ -710,73 +710,73 @@ import { ... } from "langchain/chains";
 
 ### 删除了 Node 18 支持
 
-所有 LangChain 包现在都需要 **Node.js 22 或更高版本**。 Node.js 18 于 2025 年 3 月达到 [end of life](https://nodejs.org/en/about/releases/)。
+所有 LangChain 软件包现在都需要 **Node.js 22 或更高版本**。 Node.js 18 于 2025 年 3 月达到 [end of life](https://nodejs.org/en/about/releases/)。
 
 ### 新构建输出所有 langchain 包的构建现在使用基于捆绑器的方法，而不是使用原始打字稿输出。如果您从 `dist/` 目录导入文件（不推荐），则需要更新导入以使用新的模块系统。
 
 ### 旧代码移至`@langchain/classic`
 
-标准接口和代理焦点之外的遗留功能已移至 [⟦T156⟧](https://www.npmjs.com/package/@langchain/classic) 包。请参阅 [Simplified package](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `@langchain/classic` 的内容的详细信息。
+标准接口和代理焦点之外的旧功能已移至 [⟦T156⟧](https://www.npmjs.com/package/@langchain/classic) 包。请参阅 [Simplified package](#simplified-package) 部分，了解有关核心 `langchain` 包中可用内容以及移至 `@langchain/classic` 的内容的详细信息。
 
 ### 删除已弃用的 API
 
-已被弃用并计划在 1.0 中删除的方法、函数和其他对象已被删除。> [accordion] 查看已删除的已弃用的 API
+已被弃用并计划在 1.0 中删除的方法、函数和其他对象已被删除。> [accordion] View removed deprecated APIs
 >
 > 以下已弃用的 API 已在 v1 中删除：
 >
-> #### 核心功能
+> #### Core functionality
 >
-> * `TraceGroup` - 使用 LangSmith 跟踪代替
+> * `TraceGroup` - Use LangSmith tracing instead
 > * `BaseDocumentLoader.loadAndSplit` - 使用 `.load()` 后跟文本分割器
 > * `RemoteRunnable` - 不再支持
 >
-> #### 提示
+> #### Prompts
 >
 > * `BasePromptTemplate.serialize` 和 `.deserialize` - 直接使用 JSON 序列化
 > * `ChatPromptTemplate.fromPromptMessages` - 使用`ChatPromptTemplate.fromMessages`
 >
-> #### 猎犬
+> #### Retrievers
 >
-> * `BaseRetrieverInterface.getRelevantDocuments` - 使用 `.invoke()` 代替
+> * `BaseRetrieverInterface.getRelevantDocuments` - Use `.invoke()` instead
 >
-> #### 运行对象
+> #### Runnables
 >
-> * `Runnable.bind` - 使用`.bindTools()`或其他特定绑定方法
-> * `Runnable.map` - 使用 `.batch()` 代替
+> * `Runnable.bind` - 使用 `.withConfig({...})` 作为运行时调用选项，或使用 `.bindTools()` 作为工具
+> * `Runnable.map` - Use `.batch()` instead
 > * `RunnableBatchOptions.maxConcurrency` - 在配置对象中使用`maxConcurrency`
 >
-> #### 聊天模型
+> #### Chat models
 >
-> * `BaseChatModel.predictMessages` - 使用 `.invoke()` 代替
-> * `BaseChatModel.predict` - 使用 `.invoke()` 代替
-> * `BaseChatModel.serialize` - 直接使用JSON序列化
+> * `BaseChatModel.predictMessages` - Use `.invoke()` instead
+> * `BaseChatModel.predict` - Use `.invoke()` instead
+> * `BaseChatModel.serialize` - Use JSON serialization directly
 > * `BaseChatModel.callPrompt` - 使用 `.invoke()` 代替
-> * `BaseChatModel.call` - 使用 `.invoke()` 代替
+> * `BaseChatModel.call` - Use `.invoke()` instead
 >
-> #### 法学硕士
+> #### LLMs
 >
 > * `BaseLLMParams.concurrency` - 在配置对象中使用`maxConcurrency`
 > * `BaseLLM.call` - 使用 `.invoke()` 代替
-> * `BaseLLM.predict` - 使用 `.invoke()` 代替
-> * `BaseLLM.predictMessages` - 使用 `.invoke()` 代替
+> * `BaseLLM.predict` - Use `.invoke()` instead
+> * `BaseLLM.predictMessages` - Use `.invoke()` instead
 > * `BaseLLM.serialize` - 直接使用JSON序列化
 >
-> #### 流媒体
+> #### Streaming
 >
 > * `createChatMessageChunkEncoderStream` - 直接使用`.stream()`方法
 >
-> #### 追踪
+> #### Tracing
 >
-> * `BaseTracer.runMap` - 使用 LangSmith 跟踪 API
-> * `getTracingCallbackHandler` - 使用 LangSmith 跟踪
-> * `getTracingV2CallbackHandler` - 使用 LangSmith 跟踪
-> * `LangChainTracerV1` - 使用 LangSmith 跟踪
+> * `BaseTracer.runMap` - Use LangSmith tracing APIs
+> * `getTracingCallbackHandler` - Use LangSmith tracing
+> * `getTracingV2CallbackHandler` - Use LangSmith tracing
+> * `LangChainTracerV1` - Use LangSmith tracing
 >> #### 内存和存储
 >
 > * `BaseListChatMessageHistory.addAIChatMessage` - 将 `.addMessage()` 与 `AIMessage` 一起使用
 > * `BaseStoreInterface` - 使用特定的商店实现
 >
-> #### 实用程序
+> #### Utilities
 >
 > * `getRuntimeEnvironmentSync` - 使用异步 `getRuntimeEnvironment()`
 
@@ -784,4 +784,4 @@ import { ... } from "langchain/chains";
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/migrate/langchain-v1.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/javascript/migrate/langchain-v1.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

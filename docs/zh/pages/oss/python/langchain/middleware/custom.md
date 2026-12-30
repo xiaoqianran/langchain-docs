@@ -37,7 +37,7 @@
 
 |钩|当它运行时 |
 | - | - |
-| `wrap_model_call` |各地型号调用 |
+| `wrap_model_call` |各地型号调用|
 | `wrap_tool_call` |围绕每个工具调用 |
 
 **示例：**
@@ -62,7 +62,7 @@
 >
 > @after_model
 > def log_response(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
->     print(f"Model returned: {state['messages'][-1].content}")
+>     print(f"Model returned: {state['messages'][-1].text}")
 >     return None
 > ```
 
@@ -89,7 +89,7 @@
 >         return None
 >
 >     def after_model(self, state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
->         print(f"Model returned: {state['messages'][-1].content}")
+>         print(f"Model returned: {state['messages'][-1].text}")
 >         return None
 > ```
 
@@ -385,7 +385,7 @@ class LoggingMiddleware(AgentMiddleware):
         return None
 
     def after_model(self, state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
-        print(f"Model returned: {state['messages'][-1].content}")
+        print(f"Model returned: {state['messages'][-1].text}")
         return None
 
     async def abefore_model(
@@ -398,7 +398,7 @@ class LoggingMiddleware(AgentMiddleware):
         self, state: AgentState, runtime: Runtime
     ) -> dict[str, Any] | None:
         # Async version of after_model
-        print(f"Model returned: {state['messages'][-1].content}")
+        print(f"Model returned: {state['messages'][-1].text}")
         return None
 
 
@@ -580,9 +580,15 @@ agent = create_agent(
 > @hook_config(can_jump_to=["end"])
 > def check_for_blocked(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
 >     last_message = state["messages"][-1]
->     if "BLOCKED" in last_message.content:
+>     if "BLOCKED" in last_message.text:
+>         # Reuse the message ID to replace the response in the agent state
 >         return {
->             "messages": [AIMessage("I cannot respond to that request.")],
+>             "messages": [
+>                 AIMessage(
+>                     id=last_message.id,
+>                     content="I cannot respond to that request.",
+>                 )
+>             ],
 >             "jump_to": "end"
 >         }
 >     return None
@@ -600,9 +606,15 @@ agent = create_agent(
 >     @hook_config(can_jump_to=["end"])
 >     def after_model(self, state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
 >         last_message = state["messages"][-1]
->         if "BLOCKED" in last_message.content:
+>         if "BLOCKED" in last_message.text:
+>             # Reuse the message ID to replace the response in the agent state
 >             return {
->                 "messages": [AIMessage("I cannot respond to that request.")],
+>                 "messages": [
+>                     AIMessage(
+>                         id=last_message.id,
+>                         content="I cannot respond to that request.",
+>                     )
+>                 ],
 >                 "jump_to": "end"
 >             }
 >         return None
@@ -612,7 +624,7 @@ agent = create_agent(
 
 > [!注意]
 >
-> 需要`langchain>=1.3.15`。默认情况下，中间件挂钩跨度跟踪其输入和输出。设置 `trace_policy` 来塑造他们录制的内容。 `TracePolicy`接受诸如`process_inputs`和`process_outputs`之类的可调用函数来转换跟踪值； `omit_payload` 完全放弃它。当完整的消息历史记录对中间件的功能没有提供信息时，这可以作为优化很有用。
+> 需要`langchain>=1.3.15`。中间件钩子跨度默认跟踪其输入和输出。设置 `trace_policy` 来塑造他们录制的内容。 `TracePolicy`接受诸如`process_inputs`和`process_outputs`之类的可调用函数来转换跟踪值； `omit_payload` 完全放弃它。当完整的消息历史记录对中间件的功能没有信息时，这可以作为一种有用的优化。
 
 要从中间件的跟踪中省略输入负载：
 
@@ -631,14 +643,14 @@ from langchain.agents.middleware import configure_trace_policy, TracePolicy, omi
 configure_trace_policy(TracePolicy(process_inputs=omit_payload))  # pass None to clear
 ```
 
-中间件自己的`trace_policy`会覆盖全局默认值。
+中间件自己的 `trace_policy` 会覆盖全局默认值。
 
 ## 最佳实践
 
 1. 集中中间件——每个中间件都应该做好一件事
 2. 优雅地处理错误——不要让中间件错误导致代理崩溃
 3. **使用适当的钩子类型**：
-   * 用于顺序逻辑的节点样式（日志记录、验证）
+   * 顺序逻辑的节点样式（日志记录、验证）
    * 控制流的环绕式（重试、回退、缓存）
 4. 清楚地记录任何自定义状态属性
 5. 集成前独立对中间件进行单元测试

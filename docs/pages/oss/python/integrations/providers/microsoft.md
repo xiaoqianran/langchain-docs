@@ -13,6 +13,8 @@ Browse LangChain Python integrations for [Microsoft Foundry](https://learn.micro
 > For new LangChain, LangGraph, or Deep Agents applications centered on [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/), start with [`langchain-azure-ai`](/oss/python/integrations/providers/azure_ai). It adds Foundry project endpoints, Azure credential integration, Agent Service, hosting, tools, Content Safety, retrieval, and Azure observability.
 >
 > For direct [Azure OpenAI v1 API](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle?tabs=python) model access, code that switches between OpenAI and Azure, traditional Azure OpenAI API versions, completion LLMs, or a smaller dependency surface, use the `langchain-openai` package.
+>
+> If you use a coding agent, the [Microsoft Foundry Skill](https://aka.ms/foundry-skill) can guide it through setting up a Foundry project, deploying models, and hosting LangGraph agents.
 
 ## Explore integrations
 
@@ -124,16 +126,28 @@ Hosted agents can call Foundry models and Toolbox tools with a dedicated Microso
 
 #### Host a LangGraph agent
 
-Run an existing compiled LangGraph graph locally with `langchain-azure-ai[hosting]`. From your configured project directory, point `langgraph.json` at the exported graph. Set the Foundry project endpoint and model deployment name, then start the Responses endpoint:
+Follow the [Microsoft Foundry Skill installation guide](https://aka.ms/foundry-skill) before using this prompt.
+
+Deploy an existing LangGraph agent to Microsoft Foundry.
+
+Use the Microsoft Foundry Skill to re-host this Python LangGraph agent on Microsoft Foundry over the Responses API. Keep its graph, tools, and model calls. Test it locally, then deploy it to my Foundry project and verify that the deployed agent responds.
+
+Run an existing compiled LangGraph graph locally with `langchain-azure-ai[hosting]`. From your configured project directory, point `langgraph.json` at the exported graph.
+
+Use Python 3.11 or later for local testing. Keep your graph's existing model configuration and supply the credentials it expects.
+Because the runner ignores `env` in `langgraph.json`, set the required variables in the shell that starts the runner or load them in your application.
+
+* **Foundry models:** Use an existing Foundry project and model deployment. Set `FOUNDRY_PROJECT_ENDPOINT` and `AZURE_AI_MODEL_DEPLOYMENT_NAME` if your graph reads them. If your graph uses Azure CLI credentials, run `az login`.
+* **External models:** Set the provider credentials and environment variables your graph already uses. Agents without Foundry dependencies can run locally without a Foundry project or model deployment.
+
+Install the hosting extra and start the Responses endpoint:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 pip install -U "langchain-azure-ai[hosting]"
-export FOUNDRY_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
-export AZURE_AI_MODEL_DEPLOYMENT_NAME="<model-deployment-name>"
 python -m langchain_azure_ai.agents.hosting.run --protocol responses
 ```
 
-To deploy, use `azd ai agent init` to initialize a hosted-agent project with the same hosting entry point in `azure.yaml`, `azd ai agent run` to test locally, and `azd deploy` to deploy. Run `azd provision` first only when you need to create the Foundry project or other Azure resources:
+Deployment requires an Azure subscription, a Foundry project, and the Foundry Project Manager role on the project. To deploy, use `azd ai agent init` to initialize a hosted-agent project, `azd ai agent run` to test locally, and `azd deploy` to deploy. Set `codeConfiguration.entryPoint` in `azure.yaml` to a Python launcher file such as `main.py`, not a `-m` module invocation. Run `azd provision` first only when you need to create the Foundry project or other Azure resources:
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 azd ext install azure.ai.agents

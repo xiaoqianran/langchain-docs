@@ -4,18 +4,18 @@
 
 ## 概述
 
-构建代理（或任何法学硕士申请）的困难部分是使它们足够可靠。虽然它们可能适用于原型，但在现实用例中经常会失败。
+构建代理（或任何法学硕士申请）的困难部分是使它们足够可靠。虽然它们可能适用于原型，但在现实世界的用例中经常会失败。
 
 ### 为什么代理会失败？
 
-当代理失败时，通常是因为代理内部的 LLM 调用采取了错误的操作/没有执行我们预期的操作。法学硕士因以下两个原因之一失败：
+当代理失败时，通常是因为代理内部的 LLM 调用采取了错误的操作/没有执行我们期望的操作。法学硕士因以下两个原因之一失败：
 
 1. 底层LLM能力不够
 2.“正确”的背景没有传递给法学硕士
 
 通常情况下，这实际上是导致代理商不可靠的第二个原因。
 
-**背景工程**是以正确的格式提供正确的信息和工具，以便法学硕士能够完成任务。这是人工智能工程师的首要工作。缺乏“正确”上下文是更可靠代理的首要障碍，LangChain 的代理抽象经过独特设计，旨在促进上下文工程。
+**情境工程**是以正确的格式提供正确的信息和工具，以便法学硕士能够完成任务。这是人工智能工程师的首要工作。缺乏“正确”上下文是更可靠代理的首要障碍，LangChain 的代理抽象经过独特设计，旨在促进上下文工程。
 
 > [!提示]
 >
@@ -50,7 +50,7 @@
 
 ### 数据来源在整个过程中，您的代理访问（读取/写入）不同的数据源：
 
-|数据来源|也称为 |范围 |示例 |
+|数据来源|也称为|范围 |示例 |
 | - | - | - | - |
 | **运行时上下文** |静态配置|对话范围 |用户 ID、API 密钥、数据库连接、权限、环境设置 |
 | **状态** |短期记忆 |对话范围 |当前消息、上传的文件、身份验证状态、工具结果 |
@@ -75,7 +75,7 @@ LangChain [middleware](/oss/javascript/langchain/middleware) 是使上下文工�
 >
 > 开发人员向法学硕士发出的基本指示。> [卡][Messages](#messages)
 >
-> 发送给法学硕士的消息（对话历史记录）的完整列表。
+> 发送给 LLM 的消息（对话历史记录）的完整列表。
 
 > [卡片][Tools](#tools)
 >
@@ -205,7 +205,7 @@ LangChain [middleware](/oss/javascript/langchain/middleware) 是使上下文工�
 > ```
 
 ### 消息消息构成发送给 LLM 的提示。
-管理消息内容至关重要，以确保法学硕士拥有正确的信息来做出良好的回应。
+管理消息内容至关重要，以确保法学硕士拥有正确的信息来做出良好回应。
 
 > [选项卡] 状态
 >
@@ -426,7 +426,7 @@ const searchOrders = tool(
 
 > [选项卡] 商店
 >
-> 根据用户偏好或商店中的功能标记过滤工具：
+> 根据用户偏好或商店中的功能标志过滤工具：
 >
 > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > import * as z from "zod";
@@ -505,9 +505,9 @@ const searchOrders = tool(
 > import { createMiddleware, initChatModel } from "langchain";
 >
 > // Initialize models once outside the middleware
-> const largeModel = initChatModel("claude-sonnet-4-6");
-> const standardModel = initChatModel("gpt-6.1-sol");
-> const efficientModel = initChatModel("gpt-5.4-mini");
+> const largeModel = await initChatModel("claude-sonnet-4-6");
+> const standardModel = await initChatModel("openai:gpt-6.1-sol");
+> const efficientModel = await initChatModel("gpt-5.4-mini");
 >
 > const stateBasedModel = createMiddleware({
 >   name: "StateBasedModel",
@@ -543,9 +543,9 @@ const searchOrders = tool(
 >
 > // Initialize available models once
 > const MODEL_MAP = {
->   "gpt-6.1-sol": initChatModel("gpt-6.1-sol"),
->   "gpt-5.4-mini": initChatModel("gpt-5.4-mini"),
->   "claude-sonnet": initChatModel("claude-sonnet-4-6"),
+>   "gpt-6.1-sol": await initChatModel("openai:gpt-6.1-sol"),
+>   "gpt-5.4-mini": await initChatModel("gpt-5.4-mini"),
+>   "claude-sonnet": await initChatModel("claude-sonnet-4-6"),
 > };
 >
 > const storeBasedModel = createMiddleware({
@@ -586,9 +586,9 @@ const searchOrders = tool(
 > });
 >
 > // Initialize models once outside the middleware
-> const premiumModel = initChatModel("claude-sonnet-4-6");
-> const standardModel = initChatModel("gpt-6.1-sol");
-> const budgetModel = initChatModel("gpt-5.4-mini");
+> const premiumModel = await initChatModel("claude-sonnet-4-6");
+> const standardModel = await initChatModel("openai:gpt-6.1-sol");
+> const budgetModel = await initChatModel("gpt-5.4-mini");
 >
 > const contextBasedModel = createMiddleware({
 >   name: "ContextBasedModel",
@@ -996,7 +996,7 @@ const agent = createAgent({
 2. 将它们替换为状态中的摘要消息（永久）
 3. 保持最近消息的上下文完整
 
-摘要对话历史记录会永久更新 - 将来的对话将看到摘要而不是原始消息。
+摘要对话历史记录会永久更新 - 未来的轮次将看到摘要而不是原始消息。
 
 > [!注意]
 >

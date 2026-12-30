@@ -4,17 +4,17 @@
 
 ## 概述
 
-记忆是一个记住先前交互信息的系统。对于人工智能代理来说，记忆至关重要，因为它可以让它们记住之前的交互、从反馈中学习并适应用户偏好。随着代理通过大量用户交互处理更复杂的任务，此功能对于效率和用户满意度变得至关重要。
+Memory is a system that remembers information about previous interactions. For AI agents, memory is crucial because it lets them remember previous interactions, learn from feedback, and adapt to user preferences.随着代理通过大量用户交互处理更复杂的任务，此功能对于效率和用户满意度变得至关重要。
 
-短期记忆可让您的应用程序记住单个线程或对话中先前的交互。
+Short term memory lets your application remember previous interactions within a single thread or conversation.
 
 > [!注意]
 >
-> 线程在会话中组织多个交互，类似于电子邮件在单个对话中对消息进行分组的方式。
+> A thread organizes multiple interactions in a session, similar to the way email groups messages in a single conversation.
 
-对话历史是短期记忆最常见的形式。长时间的对话对当今的法学硕士提出了挑战；完整的历史记录可能不适合法学硕士的上下文窗口，从而导致上下文丢失或错误。
+Conversation history is the most common form of short-term memory. Long conversations pose a challenge to today's LLMs; a full history may not fit inside an LLM's context window, resulting in a context loss or errors.
 
-即使您的模型支持完整的上下文长度，大多数法学硕士在长上下文中仍然表现不佳。他们会被陈旧或偏离主题的内容“分散注意力”，同时还要承受响应时间较慢和成本较高的问题。聊天模型使用[messages](/oss/javascript/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，导致消息列表随着时间的推移而变长。由于上下文窗口是有限的，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
+Even if your model supports the full context length, most LLMs still perform poorly over long contexts. They get "distracted" by stale or off-topic content, all while suffering from slower response times and higher costs.聊天模型使用[messages](/oss/javascript/langchain/messages)接受上下文，其中包括指令（系统消息）和输入（人类消息）。在聊天应用程序中，消息在人工输入和模型响应之间交替，导致消息列表随着时间的推移而变长。由于上下文窗口是有限的，许多应用程序可以从使用删除或“忘记”过时信息的技术中受益。
 
 > [!提示]
 >
@@ -321,11 +321,11 @@ response = result.messages.at(-1)?.content;
 console.log(response); // "You are Bob!"
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/8da7eeee-885f-4c76-a3e4-61461fe43d1b/r)
+> [card] [View example trace](https://smith.langchain.com/public/8da7eeee-885f-4c76-a3e4-61461fe43d1b/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
-### 生产中
+### In production
 
 在生产中，使用由数据库支持的检查指针：
 
@@ -375,33 +375,33 @@ const result = await agent.invoke({
 });
 ```
 
-## 常见模式启用 [short-term memory](#usage) 后，长时间对话可能会超出 LLM 的上下文窗口。常见的解决方案有：
+## Common patternsWith [short-term memory](#usage) enabled, long conversations can exceed the LLM's context window.常见的解决方案有：
 
 > [卡][Trim messages](#trim-messages)
 >
-> 删除前 N 条或后 N 条消息（在调用 LLM 之前）
+> Remove first or last N messages (before calling LLM)
 
 > [卡][Delete messages](#delete-messages)
 >
-> 从当前图形状态中删除消息而不更改早期检查点。
+> Remove messages from the current graph state without changing earlier checkpoints.
 
 > [卡][Summarize messages](#summarize-messages)
 >
-> 总结历史记录中较早的消息并将其替换为摘要
+> Summarize earlier messages in the history and replace them with a summary
 
-> 【卡牌】自定义策略
+> [card] Custom strategies
 >
-> 自定义策略（例如消息过滤等）
+> Custom strategies (e.g., message filtering, etc.)
 
-这允许代理在不超出 LLM 上下文窗口的情况下跟踪对话。
+This allows the agent to keep track of the conversation without exceeding the LLM's context window.
 
 ### 修剪消息
 
-大多数法学硕士都有最大支持的上下文窗口（以令牌计价）。
+Most LLMs have a maximum supported context window (denominated in tokens).
 
-决定何时截断消息的一种方法是计算消息历史记录中的标记，并在接近该限制时进行截断。如果您使用 LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的 `strategy`（例如，保留最后一个 `maxTokens`）。
+One way to decide when to truncate messages is to count the tokens in the message history and truncate whenever it approaches that limit.如果您使用 LangChain，则可以使用修剪消息实用程序并指定要从列表中保留的标记数量，以及用于处理边界的 `strategy`（例如，保留最后一个 `maxTokens`）。
 
-要修剪代理中的消息历史记录，请使用 [⟦T27⟧](https://reference.langchain.com/javascript/langchain/index/createMiddleware) 和 `beforeModel` 挂钩：
+To trim message history in an agent, use [⟦T27⟧](https://reference.langchain.com/javascript/langchain/index/createMiddleware) with a `beforeModel` hook:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { RemoveMessage } from "@langchain/core/messages";
@@ -442,7 +442,7 @@ const agent = createAgent({
 
 ### 删除消息
 
-您可以从图形状态中删除消息以管理消息历史记录。当您想要删除特定消息或清除整个消息历史记录时，这非常有用。
+You can delete messages from the graph state to manage the message history.当您想要删除特定消息或清除整个消息历史记录时，这非常有用。
 
 要从图形状态中删除消息，您可以使用`RemoveMessage`。为了使 `RemoveMessage` 工作，您需要使用带有 [⟦T31⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/messagesStateReducer) [reducer](/oss/javascript/langgraph/graph-api#reducers) 的状态密钥，如 `MessagesValue`。
 
@@ -550,7 +550,7 @@ for await (const event of streamC) {
 [["human", "what's my name?"], ["ai", "I don't know your name - you haven't told me!"]]
 ```
 
-### 总结消息
+### Summarize messages
 
 如上所示，修剪或删除消息的问题是您可能会因消息队列的剔除而丢失信息。
 因此，一些应用程序受益于使用聊天模型总结消息历史记录的更复杂的方法。
@@ -590,15 +590,15 @@ console.log(finalResponse.messages.at(-1)?.content);
 
 更多配置选项请参见[⟦T37⟧](/oss/javascript/langchain/middleware#summarization)。
 
-## 访问内存
+## Access memory
 
 您可以通过多种方式访问和修改代理的短期记忆（状态）：
 
 ### 工具#### 在工具中读取短期记忆
 
-使用 `runtime` 参数（键入为 `ToolRuntime`）访问工具中的短期内存（状态）。
+Access short term memory (state) in a tool using the `runtime` parameter (typed as `ToolRuntime`).
 
-`runtime` 参数在工具签名中隐藏（因此模型看不到它），但工具可以通过它访问状态。
+The `runtime` parameter is hidden from the tool signature (so the model doesn't see it), but the tool can access the state through it.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, tool, type ToolRuntime } from "langchain";
@@ -643,9 +643,9 @@ console.log(result.messages.at(-1)?.content);
 
 #### 从工具中写入短期记忆
 
-要在执行期间修改代理的短期记忆（状态），您可以直接从工具返回状态更新。
+To modify the agent's short-term memory (state) during execution, you can return state updates directly from the tools.
 
-这对于保留中间结果或使后续工具或提示可以访问信息非常有用。
+This is useful for persisting intermediate results or making information accessible to subsequent tools or prompts.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { tool, createAgent, ToolMessage, type ToolRuntime } from "langchain";
@@ -710,7 +710,7 @@ console.log(result.messages.at(-1)?.content);
 
 ### 提示
 
-访问中间件中的短期记忆（状态），以根据对话历史记录或自定义状态字段创建动态提示。
+Access short term memory (state) in middleware to create dynamic prompts based on conversation history or custom state fields.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import * as z from "zod";
@@ -889,11 +889,8 @@ import { REMOVE_ALL_MESSAGES } from "@langchain/langgraph";
 const validateResponse = createMiddleware({
   name: "ValidateResponse",
   afterModel: (state) => {
-    const lastMessage = state.messages.at(-1)?.content;
-    if (
-      typeof lastMessage === "string" &&
-      lastMessage.toLowerCase().includes("confidential")
-    ) {
+    const lastMessage = state.messages.at(-1)?.text;
+    if (lastMessage?.toLowerCase().includes("confidential")) {
       return {
         messages: [
           new RemoveMessage({ id: REMOVE_ALL_MESSAGES }),
@@ -913,6 +910,6 @@ const agent = createAgent({
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/short-term-memory.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

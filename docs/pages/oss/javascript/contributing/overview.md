@@ -110,9 +110,9 @@ LangChain has helped form the largest developer community in generative AI, and 
 > >
 > > Guide to building a LangChain integration
 >
-> > [card] [Deep Agents sandboxes](/oss/javascript/contributing/integrations-langchain)
+> > [card] [Deep Agents sandboxes](/oss/javascript/contributing/standard-tests-langchain#sandbox-integrations)
 > >
-> > Guide to building a sandbox integration
+> > Guide to testing a sandbox integration
 
 ## Issues and pull request requirements
 

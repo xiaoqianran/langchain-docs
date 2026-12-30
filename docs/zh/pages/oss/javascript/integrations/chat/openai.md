@@ -27,7 +27,7 @@
 ### 集成细节
 
 |班级 |套餐 |可串行化| [PY support](/oss/python/integrations/chat/openai) |下载 |版本 |
-| :- | :- | :-: | :-: | :-: | :-: |
+| :-| :-| :-: | :-: | :-: | :-: |
 | [⟦T55⟧](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI) | [⟦T56⟧](https://www.npmjs.com/package/@langchain/openai) | ✅ | ✅ | ![NPM - Downloads](https://img.shields.io/npm/dm/@langchain/openai?style=flat-square\&label=%20&) | ![NPM - Version](https://img.shields.io/npm/v/@langchain/openai?style=flat-square\&label=%20&) |
 
 ### 模型特点
@@ -556,7 +556,7 @@ await llm.invoke("Is deep research by OpenAI?");
 
 ChatOpenAI支持`computer-use-preview`模型，这是内置计算机使用工具的专用模型。要启用，请像传递另一个工具一样传递 [computer use tool](https://platform.openai.com/docs/guides/tools-computer-use)。
 
-目前供计算机使用的工具输出存在于`AIMessage.additional_kwargs.tool_outputs`中。要回复计算机使用工具调用，需要设置`additional_kwargs.type: "computer_call_output"`，同时创建相应的`ToolMessage`。
+目前供计算机使用的工具输出存在于`AIMessage.additional_kwargs.tool_outputs`中。要回复电脑使用工具调用，需要设置`additional_kwargs.type: "computer_call_output"`，同时创建对应的`ToolMessage`。
 
 更多详情请参阅[OpenAI documentation](https://platform.openai.com/docs/guides/tools-computer-use)。
 
@@ -582,7 +582,7 @@ const llm = new ChatOpenAI({ model: "computer-use-preview" })
       environment: "browser",
     },
   ])
-  .bind({ truncation: "auto" });
+  .withConfig({ truncation: "auto" });
 
 let message = await llm.invoke("Check the latest OpenAI news on bing.com.");
 const computerCall = findComputerCall(message);
@@ -624,7 +624,7 @@ const llm = new ChatOpenAI({
   useResponsesApi: true,
 });
 
-const llmWithTools = llm.bindToools([
+const llmWithTools = llm.bindTools([
   {
     type: "code_interpreter",
     // Creates a new container
@@ -1246,7 +1246,7 @@ public string Username { get; set; }
 `;
 
 // Can also be attached ahead of time
-// using `model.bind({ prediction: {...} })`;
+// using `model.withConfig({ prediction: {...} })`;
 await modelWithPredictions.invoke(
   [
     {

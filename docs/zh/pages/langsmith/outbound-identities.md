@@ -4,9 +4,11 @@
 
 # 出站身份
 
-让 LangSmith 使用它作为工作区签名的短期令牌（而不是存储的密钥）对您的云进行身份验证。
+让 LangSmith 使用它作为您的工作区签名的短期令牌（而不是存储的密钥）对您的云进行身份验证。
 
 出站身份是LangSmith将短期 OpenID Connect (OIDC) 令牌签名为的工作区记录。信任 LangSmith 身份主体的发行者的系统接受这些令牌来代替存储的密钥，或者将它们交换为自己的短期凭证。例如，Google Cloud [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation) 将它们交换为 Google 访问令牌。
+
+对于需要调用您的云本身的已部署代理，请参阅[Configure outbound workload identity for an agent](/langsmith/agent-workload-identity)。
 
 ## 代币声明
 
@@ -22,9 +24,7 @@
 >
 > 区域中的每个工作区共享 LangSmith 发行者。当您信任某个身份时，请始终固定确切的主题，并授予对该确切主题的访问权限，而不是授予发行者签名的每个主题。否则，您的云接受来自任何工作区的令牌。
 
-## 创建出站身份
-
-创建身份需要`workspaces:integrations:manage`权限。每次使用使用一个身份，例如每个导出目的地使用一个身份，因此每个身份都有自己的主题。
+## 创建出站身份创建身份需要`workspaces:integrations:manage`权限。每次使用使用一个身份，例如每个导出目的地使用一个身份，因此每个身份都有自己的主题。
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl --request POST \
@@ -37,7 +37,9 @@ curl --request POST \
     "audience": "langsmith-bulk-export",
     "allowed_urls": ["https://sts.googleapis.com"]
   }'
-```响应包括要信任的身份的 `id` 和 `subject`。
+```
+
+响应包括要信任的身份的 `id` 和 `subject`。
 
 * `allowed_urls` 可选。它限制 LangSmith 发送身份令牌的位置。要与 Google Cloud 交换令牌，请包含 `https://sts.googleapis.com`。
 * `allowed_agent_uuids` 为选配。它将身份限制为列出的代理。对于不作为代理运行的功能（例如批量导出），请将其保留为未设置。
@@ -82,6 +84,6 @@ Google 必须能够验证令牌。要么将发行者的`/.well-known/openid-conf
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时答案。
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/outbound-identities.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

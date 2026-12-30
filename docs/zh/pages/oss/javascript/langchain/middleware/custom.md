@@ -30,15 +30,15 @@
 | - | - |
 | `beforeAgent` |代理启动之前（每次调用一次）|
 | `beforeModel` |每次模型调用之前 |
-| `afterModel` |每次模型响应后 |
+| `afterModel` |每次模型响应后|
 | `afterAgent` |代理完成后（每次调用一次）|
 
 **环绕式钩子**围绕每个调用运行，让您可以控制执行：
 
 |钩|当它运行时 |
 | - | - |
-| `wrapModelCall` |各地型号调用 |
-| `wrapToolCall` |围绕每个工具调用|
+| `wrapModelCall` |各地型号调用|
+| `wrapToolCall` |围绕每个工具调用 |
 
 **示例：**
 
@@ -62,7 +62,7 @@ const createMessageLimitMiddleware = (maxMessages: number = 50) => {
     },
     afterModel: (state) => {
       const lastMessage = state.messages[state.messages.length - 1];
-      console.log(`Model returned: ${lastMessage.content}`);
+      console.log(`Model returned: ${lastMessage.text}`);
       return;
     },
   });
@@ -223,7 +223,7 @@ const loggingMiddleware = createMiddleware({
   },
   afterModel: (state) => {
     const lastMessage = state.messages[state.messages.length - 1];
-    console.log(`Model returned: ${lastMessage.content}`);
+    console.log(`Model returned: ${lastMessage.text}`);
     return;
   },
 });
@@ -319,14 +319,14 @@ console.log(result._internalFlag); // undefined
 
 ## 自定义上下文
 
-中间件可以定义自定义上下文架构来访问每个调用的元数据。与状态不同，上下文是只读的，并且在调用之间不会保留。这使得它非常适合：
+Middleware can define a custom context schema to access per-invocation metadata. Unlike state, context is read-only and not persisted between invocations.这使得它非常适合：
 
-* **用户信息**：传递在执行过程中不会改变的用户ID、角色或偏好
-* **配置覆盖**：提供每次调用设置，例如速率限制或功能标志
-* **租户/工作空间上下文**：包括多租户应用程序的组织特定数据
-* **请求元数据**：传递请求 ID、API 密钥或中间件所需的其他元数据
+* **User information**: Pass user ID, roles, or preferences that don't change during execution
+* **Configuration overrides**: Provide per-invocation settings like rate limits or feature flags
+* **Tenant/workspace context**: Include organization-specific data for multi-tenant applications
+* **Request metadata**: Pass request IDs, API keys, or other metadata needed by middleware
 
-使用 Zod 定义上下文模式并通过中间件挂钩中的 `runtime.context` 访问它。上下文架构中的必填字段将在 TypeScript 级别强制执行，确保您在调用 `agent.invoke()` 时必须提供它们。
+Define a context schema using Zod and access it via `runtime.context` in middleware hooks. Required fields in the context schema will be enforced at the TypeScript level, ensuring you must provide them when calling `agent.invoke()`.
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createAgent, createMiddleware, HumanMessage } from "langchain";
@@ -452,9 +452,16 @@ const agent = createAgent({
       beforeModel: {
         canJumpTo: ["end"],
         hook: (state) => {
-          if (state.messages.at(-1)?.content.includes("BLOCKED")) {
+          const lastMessage = state.messages.at(-1);
+          if (lastMessage?.text.includes("BLOCKED")) {
             return {
-              messages: [new AIMessage("I cannot respond to that request.")],
+              messages: [
+                // Reuse the message ID to replace the blocked message in the agent state
+                new AIMessage({
+                  id: lastMessage.id,
+                  content: "I cannot respond to that request.",
+                }),
+              ],
               jumpTo: "end" as const,
             };
           }
@@ -689,9 +696,9 @@ const dynamicModelMiddleware = createMiddleware({
 });
 ```
 
-### 动态选择工具在运行时选择相关工具以提高性能和准确性。本节介绍过滤预注册工具。有关注册在运行时发现的工具（例如，从 MCP 服务器），请参阅[Runtime tool registration](/oss/javascript/langchain/tools#dynamic-tool-selection)。
+### 动态选择工具在运行时选择相关工具以提高性能和准确性。 This section covers filtering pre-registered tools.有关注册在运行时发现的工具（例如，从 MCP 服务器），请参阅[Runtime tool registration](/oss/javascript/langchain/tools#dynamic-tool-selection)。
 
-**好处：**
+**Benefits:**
 
 * **更短的提示** - 通过仅公开相关工具来降低复杂性
 * **更高的准确性** - 模型从更少的选项中正确选择
@@ -717,7 +724,7 @@ const agent = createAgent({
 });
 ```
 
-### 工具调用监控
+### Tool call monitoring
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createMiddleware } from "langchain";
@@ -741,9 +748,9 @@ const toolMonitoringMiddleware = createMiddleware({
 
 ### 提示缓存 (Anthropic)
 
-使用`ModelRequest`中的`systemMessage`字段修改中间件中的系统消息。它包含一个 [⟦T95⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) 对象（即使代理是使用字符串 [⟦T96⟧](https://reference.langchain.com/javascript/langchain/index/CreateAgentParams/systemPrompt) 创建的）。
+Modify system messages in middleware using the `systemMessage` field in `ModelRequest`. It contains a [⟦T95⟧](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) object (even if the agent was created with a string [⟦T96⟧](https://reference.langchain.com/javascript/langchain/index/CreateAgentParams/systemPrompt)).
 
-**示例：链接中间件** - 不同的中间件可以使用不同的方法：
+**Example: Chaining middleware** - Different middleware can use different approaches:
 
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createMiddleware, SystemMessage, createAgent } from "langchain";
@@ -803,7 +810,7 @@ new SystemMessage({
 });
 ```
 
-使用 [⟦T97⟧](https://reference.langchain.com/javascript/langchain-core/utils/stream/concat) 保存由其他中间件创建的缓存控制元数据或结构化内容块。
+Use [⟦T97⟧](https://reference.langchain.com/javascript/langchain-core/utils/stream/concat) to preserve cache control metadata or structured content blocks created by other middleware.
 
 ## 其他资源
 
@@ -813,6 +820,6 @@ new SystemMessage({
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
+[Connect these docs](/use-these-docs) to your agent of choice via MCP for real-time answers.
 
 [Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/langchain/middleware/custom.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

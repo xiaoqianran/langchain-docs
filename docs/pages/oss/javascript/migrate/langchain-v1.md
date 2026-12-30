@@ -755,7 +755,7 @@ Methods, functions, and other objects that were already deprecated and slated fo
 >
 > #### Runnables
 >
-> * `Runnable.bind` - Use `.bindTools()` or other specific binding methods
+> * `Runnable.bind` - Use `.withConfig({...})` for runtime call options, or `.bindTools()` for tools
 > * `Runnable.map` - Use `.batch()` instead
 > * `RunnableBatchOptions.maxConcurrency` - Use `maxConcurrency` in the config object
 >

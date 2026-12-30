@@ -974,6 +974,7 @@ vector_store.similarity_search(
 | [`SingleStoreVectorStore`](https://docs.singlestore.com/cloud/developer-resources/functional-extensions/working-with-vector-data/) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-singlestore/month)](https://pypi.org/project/langchain-singlestore/) |
 | [`SQLServer`](https://learn.microsoft.com/en-us/azure/azure-sql/database/ai-artificial-intelligence-intelligent-applications?view=azuresql) | | | | | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-sqlserver/month)](https://pypi.org/project/langchain-sqlserver/) |
 | [`YDB`](https://ydb.tech/) | | | | | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ydb/month)](https://pypi.org/project/langchain-ydb/) |
+| [`SQLiteKcivec`](https://github.com/KimYuki3/kci-vec-src/tree/main/integrations/sqlite#langchain) | ✅ | ✅ | ✅ | ✅ | | ✅ | ❌ | ✅ | [  ![Downloads per month](https://static.pepy.tech/badge/sqlite-kcivec/month)](https://pypi.org/project/sqlite-kcivec/) |
 | [`BigtableVectorStore`](https://cloud.google.com/bigtable) | | | | | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-bigtable/month)](https://pypi.org/project/langchain-google-bigtable/) |
 | [`Intel's visual data management system (VDMS)`](https://github.com/IntelLabs/vdms) | | | | | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-vdms/month)](https://pypi.org/project/langchain-vdms/) |
 | [`Mariadb`](https://mariadb.com/docs/connectors/other/langchain-mariadb/api-reference) | | | | | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mariadb/month)](https://pypi.org/project/langchain-mariadb/) |
@@ -1019,6 +1020,7 @@ vector_store.similarity_search(
 | [`PolignVectorStore`](https://github.com/Polign/polign/tree/main/python/langchain-polign) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-polign/month)](https://pypi.org/project/langchain-polign/) |
 | [`LindormVectorStore`](https://help.aliyun.com/en/lindorm/user-guide/enable-vector-engine) | | | | | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lindorm-integration/month)](https://pypi.org/project/langchain-lindorm-integration/) |
 | [`ChronoVecVectorStore`](https://mchl-labs.github.io/chronovec/integrations/langchain) | | | | | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/chronovec/month)](https://pypi.org/project/chronovec/) |
+| [`WarmVectorStore`](https://github.com/writerslogic/warm/blob/main/integrations/python/README.md) | ✅ | ✅ | ✅ | ✅ | ✅ | | | | [  ![Downloads per month](https://static.pepy.tech/badge/warm-integrations/month)](https://pypi.org/project/warm-integrations/) |
 | [`FAISS`](https://github.com/facebookresearch/faiss) | | | | | | | | | N/A |
 | [`InMemoryVectorStore`](/oss/python/integrations/vectorstores/in_memory) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | N/A |
 

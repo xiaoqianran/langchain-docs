@@ -8,7 +8,7 @@
 
 [⟦T9⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter)桥接MCP服务器和LangChain代理：它发现服务器通告的工具并将其改编为标准LangChain工具。将工具从 `listTools()` 传递到 [⟦T11⟧](https://reference.langchain.com/javascript/langchain/index/createAgent)，就像传递任何其他 LangChain 工具一样。
 
-本页介绍了该桥的具体内容：识别 MCP 工具、控制其执行、处理其输出以及在调用期间服务器需要输入时进行响应。有关可运行的发现和代理示例，请参阅 [MCP quickstart](/oss/javascript/langchain/mcp)。
+本页介绍了该桥的具体内容：识别 MCP 工具、控制其执行、处理其输出以及在调用期间服务器需要输入时进行响应。有关可运行的发现和代理示例，请参阅[MCP quickstart](/oss/javascript/langchain/mcp)。
 
 ## 在代理中使用 MCP 工具
 
@@ -42,11 +42,13 @@ async function main(server: string) {
 >
 > 为此示例打开公共 LangSmith 运行。
 
-当代理可以调用​​其工具时（包括恢复中断的运行时），请保持适配器打开。当您使用完代理后，请致电`await adapter.close()`。
+当代理可以调用​​其工具时（包括恢复中断的运行时），请保持适配器打开。当您使用完代理后，请致电`await adapter.close()`。要公开工具子集，请在创建代理之前按精确的 `tool.name` 过滤发现的列表。例如，带有工具`get_event`和`get_events`的服务器密钥`calendar`适用于`calendar_get_event`和`calendar_get_events`。第一个的前缀匹配会选择两者。使用发现返回的名称，包括任何 [server prefix](/oss/javascript/langchain/mcp/connections#multiple-servers)。
 
-有关定义、绑定和使用 LangChain 工具的一般指南，请参阅 [Tools](/oss/javascript/langchain/tools)。有关多个 MCP 服务器及其命名空间工具目录，请参阅[Connections](/oss/javascript/langchain/mcp/connections#multiple-servers)。## 处理工具输出
+有关定义、绑定和使用 LangChain 工具的一般指南，请参阅 [Tools](/oss/javascript/langchain/tools)。有关多个 MCP 服务器及其命名空间工具目录，请参阅[Connections](/oss/javascript/langchain/mcp/connections#multiple-servers)。
 
-MCP 工具结果成为[⟦T16⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage) 对象，其中包含模型可以读取的内容、应用程序数据的工件以及指示成功或失败的状态。
+## 处理工具输出
+
+MCP 工具结果成为[⟦T22⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage) 对象，其中包含模型可以读取的内容、应用程序数据的工件以及指示成功或失败的状态。
 
 ### 多模式内容
 
@@ -98,7 +100,7 @@ async function accessMultimodalToolContent(serverUrl: string) {
 
 ### 结构化内容
 
-当工具返回结构化内容时，适配器将其作为工件附加到 [⟦T18⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)，而不是将其折叠到模型可见文本中。运行代理，然后从结果中的 [⟦T20⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage) 实例中读取 `artifact`：
+当工具返回结构化内容时，适配器将其作为工件附加到 [⟦T24⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage)，而不是将其折叠到模型可见文本中。运行代理，然后从结果中的 [⟦T26⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage) 实例中读取 `artifact`：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { MCPAdapter } from "@langchain/mcp-adapters";
@@ -136,13 +138,13 @@ async function readStructuredContent(serverUrl: string) {
 
 > [卡][View example trace](https://smith.langchain.com/public/7fd61a62-d5d8-41de-a28b-424daf2b95eb/r)
 >
-> 为此示例打开公共 LangSmith 运行。
-
-`artifact` 是 MCP 结果条目的数组。结构化内容出现在带有`type: "mcp_structured_content"`的条目中，其`data`字段保存工具结果的`structuredContent`。
+> 为此示例打开公共 LangSmith 运行。`artifact` 是 MCP 结果条目的数组。结构化内容出现在带有`type: "mcp_structured_content"`的条目中，其`data`字段保存工具结果的`structuredContent`。
 
 ### 错误
 
-当服务器在代理工具调用期间返回 `isError: true` 时，适配器将返回带有 `status: "error"` 的 [⟦T26⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage) 以及服务器的消息。该模型可以读取错误并重试。适配器抛出传输故障。当工具在 `createAgent` 内运行时，代理的默认错误处理也会将这些故障转换为错误工具消息。消息的`status`本身并不能区分原因：
+当服务器在代理工具调用期间返回 `isError: true` 时，适配器将返回带有 `status: "error"` 的 [⟦T32⟧](https://reference.langchain.com/javascript/langchain-core/messages/ToolMessage) 以及服务器的消息。该模型可以读取错误并重试。
+
+适配器抛出传输故障。当工具在 `createAgent` 内运行时，代理的默认错误处理也会将这些故障转换为错误工具消息。消息的`status`本身并不能区分原因：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { MCPAdapter } from "@langchain/mcp-adapters";
@@ -214,9 +216,9 @@ function isDestructive(tool: DynamicStructuredTool): boolean {
 }
 ```
 
-## 人机交互
+## 人机交互阅读注释可以让您根据服务器声明的内容来控制工具，而不是硬编码工具名称。 MCP 注释对工具进行分类，LangChain 的人机交互中间件强制执行审批策略。
 
-阅读注释可以让您根据服务器声明的内容来控制工具，而不是硬编码工具名称。 MCP 注释对工具进行分类，LangChain 的人机交互中间件强制执行审批策略。在工具发现期间从元数据中读取一次破坏性提示。然后为人机交互配置提供一个 `when` 谓词，用于接收每个待处理的工具调用并返回该调用是否需要批准：
+在工具发现期间从元数据中读取一次破坏性提示。然后为人机交互配置提供一个 `when` 谓词，用于接收每个待处理的工具调用并返回该调用是否需要批准：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { DynamicStructuredTool } from "@langchain/core/tools";
@@ -269,7 +271,7 @@ async function gateDestructiveTools(serverUrl: string) {
 
 > [!警告]
 >
-> `interruptOn` 键必须是适配器的工具名称，其中包含服务器前缀 (`crm_delete_file`)。无前缀的密钥永远不会匹配，因此该工具无需批准即可运行。
+> 使用 `listTools()` 返回的 `tool.name` 值作为 `interruptOn` 键。默认情况下，这些名称包含服务器前缀。如果密钥不匹配，该工具将在未经批准的情况下运行。
 
 当代理调用谓词门控的工具时，运行会暂停。批准调用以运行它，或拒绝它以跳过该工具并告诉模型：
 
@@ -287,13 +289,13 @@ const resumed = await agent.invoke(
 
 通过`request.toolCall.args`访问参数。
 
-仅当工具的类型和输入值得批准时，才将元数据分类和参数检查相结合来控制工具。有关完整的审批工作流程，请参阅[Human-in-the-loop](/oss/javascript/langchain/human-in-the-loop)。
+仅当工具的类型和输入值得批准时，才将元数据分类和参数检查相结合来控制工具。有关完整的审批工作流程，请参阅[Human-in-the-loop](/oss/javascript/langchain/human-in-the-loop)。## 工具执行期间的服务器请求
 
-## 工具执行期间的服务器请求
+大多数工具在通话过程中无需向客户询问任何信息即可完成。当服务器需要输入时，[⟦T51⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter)将[elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation)显示为LangGraph[⟦T52⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)。
 
-大多数工具在通话过程中无需向客户询问任何信息即可完成。当服务器需要输入时，[⟦T44⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter)将[elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation)显示为LangGraph[⟦T45⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)。
+### 引出
 
-### 引出[Elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation) 让 MCP 服务器在工具调用期间请求输入。适配器通过 LangGraph 中断暂停运行。您的应用程序向用户提出请求，并根据用户的回答继续运行。当通过其 MCP 端点公开的代理暂停时，代理服务器会以这种方式请求输入。欲了解更多信息，请参阅[Human-in-the-loop over MCP](/langsmith/server-mcp-elicitation)。
+[Elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation) 让 MCP 服务器在工具调用期间请求输入。适配器通过 LangGraph 中断暂停运行。您的应用程序向用户提出请求，并根据用户的回答继续运行。当通过其 MCP 端点公开的代理暂停时，代理服务器会以这种方式请求输入。欲了解更多信息，请参阅[Human-in-the-loop over MCP](/langsmith/server-mcp-elicitation)。
 
 将 [checkpointer](/oss/javascript/langchain/short-term-memory) 附加到代理，并在调用和恢复它时使用相同的 `thread_id`。
 
@@ -352,23 +354,23 @@ async function bookWithElicitation(serverUrl: string) {
 
 > [卡][View example trace](https://smith.langchain.com/public/048b765a-81da-4708-9d76-e06e3d8c4564/r)
 >
-> 为此示例打开公共 LangSmith 运行。
+> 为此示例打开公共 LangSmith 运行。`createMCPElicitationResume` addresses the answer to the interrupt that requested it.响应使用服务器的请求密钥。使用 `createMCPElicitationResume` 而不是裸露的 `{ responses }` 对象构建每个恢复值，这并没有说明它会响应哪个中断。
 
-`createMCPElicitationResume` 寻址请求它的中断的答案。响应使用服务器的请求密钥。使用 `createMCPElicitationResume` 而不是裸露的 `{ responses }` 对象构建每个恢复值，这并没有说明它会响应哪个中断。每个中断的`value`都是一个`MCPElicitationInterrupt`：`type: "mcp_elicitation"`、`server`、`tool`（服务器自己的工具名称，不带前缀）、`arguments`（有效工具参数）和`requests`。当同一代理也可以引发人机循环中断时，请检查`type`。
+每个中断的`value`都是一个`MCPElicitationInterrupt`：`type: "mcp_elicitation"`、`server`、`tool`（服务器自己的工具名称，不带前缀）、`arguments`（有效工具参数）和`requests`。当同一代理也可以引发人机循环中断时，请检查`type`。
 
-当多个呼叫同时暂停时，应答每个中断。将`createMCPElicitationResume`返回的对象合并为一个`Command({ resume })`，例如`Object.assign({}, ...paused.__interrupt__!.map((q) => createMCPElicitationResume(q, answers)))`，或者继续直到`__interrupt__`为空。仅响应第一个中断的简历会使其他中断暂停。
+当多个呼叫同时暂停时，应答每个中断。将`createMCPElicitationResume`返回的对象合并为一个`Command({ resume })`，例如`Object.assign({}, ...paused.__interrupt__!.map((q) => createMCPElicitationResume(q, answers)))`，或者继续直到`__interrupt__`为空。 A resume that answers only the first interrupt leaves the others paused.
 
 > [!注意]
 >
-> 恢复将从头开始重新运行该工具。在服务器请求输入之前执行的任何工作都可以重复。确保该工作可以安全地重复，而不会产生重复的副作用。
+> 恢复将从头开始重新运行该工具。 Any work performed before the server asks for input can repeat. Make that work safe to repeat without duplicating side effects.
 
 每个答案都使用以下操作之一：
 
 * **`accept`**：提供与请求架构匹配的表单`content`，或在没有`content`的情况下确认 URL 交互的完成。
 * **`decline`**：拒绝提供所要求的信息。
-* **`cancel`**：表示用户取消了交互。
+* **`cancel`**: Indicate that the user canceled the interaction.适配器将答案转发给服务器，服务器决定工具调用如何完成。
 
-适配器将答案转发给服务器，服务器决定工具调用如何完成。只有启发式才是这样回答的。适配器仅声明每次调用的启发功能，因此需要 [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) 或 [roots](https://modelcontextprotocol.io/specification/2025-06-18/client/roots) 的工具会失败并返回 `ToolException`，其中 `createAgent` 将作为错误 `ToolMessage` 返回到模型。参见[Sampling and roots](/oss/javascript/migrate/langchain-mcp-adapters#sampling-and-roots)。
+只有启发式才是这样回答的。适配器仅在每次调用时声明启发功能，因此需要 [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) 或 [roots](https://modelcontextprotocol.io/specification/2025-06-18/client/roots) 的工具会失败并返回 `ToolException`，其中 `createAgent` 作为错误 `ToolMessage` 返回到模型。参见[Sampling and roots](/oss/javascript/migrate/langchain-mcp-adapters#sampling-and-roots)。
 
 > [!注意]
 >

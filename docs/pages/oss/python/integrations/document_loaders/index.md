@@ -178,6 +178,7 @@ The below document loaders allow you to load data from common data formats.
 | [`SingleStoreLoader`](https://github.com/singlestore-labs/langchain-singlestore/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-singlestore/month)](https://pypi.org/project/langchain-singlestore/) |
 | [`SpidraLoader`](https://docs.spidra.io) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-spidra/month)](https://pypi.org/project/langchain-spidra/) |
 | [`YoutubeLoaderDL`](https://github.com/aqib0770/langchain-yt-dlp) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-yt-dlp/month)](https://pypi.org/project/langchain-yt-dlp/) |
+| [`DocChunkerLoader`](https://docchunker.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/docchunker/month)](https://pypi.org/project/docchunker/) |
 | [`AgentReaderLoader`](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agentreader/month)](https://pypi.org/project/langchain-agentreader/) |
 | [`CrwLoader`](https://fastcrw.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crw/month)](https://pypi.org/project/langchain-crw/) |
 | [`Google bigtable`](/oss/python/integrations/document_loaders/google_bigtable) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-bigtable/month)](https://pypi.org/project/langchain-google-bigtable/) |

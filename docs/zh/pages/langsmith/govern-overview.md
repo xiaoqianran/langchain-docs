@@ -20,6 +20,10 @@
 >
 > 管理用户、角色 (RBAC)、基于属性的访问 (ABAC) 和身份验证。
 
+> [卡][Agent Auth and identity](/langsmith/agent-auth-overview)
+>
+> 设置云和工具访问的代理身份和凭据。
+
 > [卡][Auditing & compliance](/langsmith/audit-logs)
 >
 > 审核日志、数据存储和隐私以及合规性控制。
@@ -40,6 +44,4 @@
 
 ***
 
-[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
-
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/govern-overview.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/govern-overview.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

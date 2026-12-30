@@ -38,6 +38,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > React stack and Python middleware for Deep Agents, LangGraph agents, FastAPI, and generative UI.
 
+> [card] [Lunary](/oss/javascript/integrations/providers/lunary)
+>
+> Lunary records LangChain model calls and chains as traces using Python and TypeScript callbacks.
+
 > [card] [OpenUI](/oss/javascript/langchain/frontend/integrations/openui)
 >
 > Render adaptive, agent-generated interfaces from LangGraph and Deep Agents using OpenUI.
@@ -54,6 +58,10 @@ Connect LangGraph agents to front ends and observability platforms.
 
 ## Chat models
 
+> [card] [Ainestra Cloud](https://docs.ainestracloud.com/clients/ide-sdk/)
+>
+> Unified API gateway (`https://api.ainestracloud.com/v1`) serving OpenAI Chat/Responses, Anthropic Messages, and Gemini models (Claude, GPT, DeepSeek, GLM, Kimi) under one API key, usable via `ChatOpenAI` and `ChatAnthropic`.
+
 > [card] [airub](https://airub.ru/docs/clients/langchain)
 >
 > OpenAI-compatible API (`https://api.airub.ru/v1`) with one key for GPT, Claude, Gemini and Grok models, available from Russia, via `ChatOpenAI`.
@@ -61,6 +69,14 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Anthropic](/oss/javascript/integrations/chat/anthropic)
 >
 > Claude models for advanced conversational AI and reasoning.
+
+> [card] [Anubis Router](https://anubisrouter.com/docs#frameworks)
+>
+> OpenAI- and Anthropic-compatible gateway for chat models from many labs, used through `ChatOpenAI` or `ChatAnthropic` with a custom base URL.
+
+> [card] [APIMODELS](https://apimodels.app)
+>
+> Unified OpenAI-compatible API gateway (`https://api.apimodels.app/v1`) for LLMs (`gpt-6-luna`, `claude-opus-5-5`), video (`seedance-2.0-mini`, `seedance-2.0-fast`, `kling-4.5`), and image (`nano-banana-3`) models via `ChatOpenAI`.
 
 > [card] [Azure OpenAI](/oss/javascript/integrations/chat/azure)
 >
@@ -118,6 +134,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > DeepSeek's advanced reasoning and coding models.
 
+> [card] [DropRouter](https://droprouter.com/docs/langchain)
+>
+> Prepaid multi-model API at `https://droprouter.com/v1`, used through `ChatOpenAI`.
+
 > [card] [EmpirioLabs AI](https://docs.empiriolabs.ai/integrations#langchain)
 >
 > Specialized AI model hosting for open, proprietary, and custom stacks, plus GPU Cloud and hosted AI agents.
@@ -125,6 +145,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Fake LLM](/oss/javascript/integrations/chat/fake)
 >
 > Mock chat model for testing and development purposes.
+
+> [card] [Flatkey](https://docs.flatkey.ai/guides/openai-sdk)
+>
+> AI infrastructure platform with one API key for image, video and text models. Use the text models via `ChatOpenAI` and the base URL `https://router.flatkey.ai/v1`.
 
 > [card] [GenMagic](https://genmagic.co/developers)
 >
@@ -142,6 +166,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Ultra-fast inference with Groq's specialized hardware.
 
+> [card] [Guts Verse](https://gutsverse.com/docs/sdks/langchain)
+>
+> OpenAI-compatible gateway (`https://api.gutsverse.com/v1`) for DeepSeek, Kimi, GLM and MiniMax models with prepaid pay-per-token billing, used through `ChatOpenAI`.
+
 > [card] [Helmcode](https://helmcode.com/docs/langchain?utm_source=langchain)
 >
 > OpenAI-compatible API (`https://api.helmcode.com/v1`) for GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen and Gemma, served in the EU with zero logs, via `ChatOpenAI`.
@@ -158,9 +186,17 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Multimodal chat model with structured output over an OpenAI-compatible API.
 
+> [card] [Lebrel](https://lebrel.ai/docs#langchain)
+>
+> OpenAI-compatible API (`https://attested.lebrel.ai/v1`) for an uncensored edition of DeepSeek V4.1 Flash and routed chat models, via `ChatOpenAI`.
+
 > [card] [Logits](https://logits.com/docs)
 >
 > OpenAI-compatible inference API (`https://api.logits.com/v1`) for DeepSeek V4.1 Flash, Kimi K3.1 Pro, and abliterated variants of both via `ChatOpenAI`.
+
+> [card] [MartLLM](https://martllm.com/docs/langchain?ref=agent:langchain-docs)
+>
+> OpenAI-compatible API (`https://api.martllm.com/v1`) for chat models from many labs on one key, ids like `deepseek/deepseek-v4-flash`, via `ChatOpenAI`.
 
 > [card] [Mistral](/oss/javascript/integrations/chat/mistral)
 >
@@ -182,9 +218,17 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > GPT models and OpenAI's comprehensive chat capabilities.
 
+> [card] [PopNow](https://popnow.ai/docs/chat)
+>
+> OpenAI-compatible API (`https://api.popnow.ai/v1`) for Claude, GPT, Gemini, DeepSeek, Grok, Kimi, GLM, and Mistral chat models billed per token in USD via `ChatOpenAI`.
+
 > [card] [RecallToolkit](https://recallmem.dev/guides/langchain)
 >
 > Tools for agents to search Recall memory, ask it a question about the user, and save a fact.
+
+> [card] [Scenepond](https://open.scenepond.ai/en/integrations/langchain)
+>
+> Pay-as-you-go OpenAI-compatible API gateway (`https://open.scenepond.ai/v1`) for DeepSeek and GPT chat/reasoning models via `ChatOpenAI`, plus asynchronous 4K image and voiced video tasks under one API key.
 
 > [card] [Scrokroad](https://scrokroad.com/docs/quickstart)
 >
@@ -198,17 +242,29 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > OpenAI-compatible LLM inference API (`https://api.sidehop.com/v1`) for open-weight models including DeepSeek V4.1 Flash, Kimi K3, GLM-5.3, gpt-oss-120b and Qwen4 via `ChatOpenAI`.
 
+> [card] [SparkRay](https://sparkray.ai/docs/integrations/langchain)
+>
+> OpenAI-compatible chat API (`https://api.sparkray.ai/v1`) for `ChatOpenAI`, plus image, video, and audio generation tools and hosted MCP with direct USD pay-as-you-go billing.
+
 > [card] [Tuning Engines](https://www.tuningengines.com/)
 >
 > Governed OpenAI-compatible endpoint for model access, policy checks, and usage accounting.
 
-> [card] [Uttapen](https://uttapen.ir/en/docs/integrations)
+> [card] [Uttapen](https://uttapen.com/en/docs/integrations)
 >
-> OpenAI-compatible gateway (`https://api.uttapen.ir/v1`) to 400+ models from OpenAI, Anthropic, Google, DeepSeek and more with one API key, via `ChatOpenAI`.
+> OpenAI-compatible gateway (`https://api.uttapen.com/v1`) to 400+ models from OpenAI, Anthropic, Google, DeepSeek and more with one API key, via `ChatOpenAI`.
 
 > [card] [Vercel AI Gateway](/oss/javascript/integrations/providers/vercel-ai-gateway)
 >
 > Access models from multiple providers through Vercel AI Gateway.
+
+> [card] [Voight](https://docs.voight.xyz/gateway/integrations/langchain)
+>
+> OpenAI-compatible gateway for models from Qwen, Z.ai, Google, Mistral, and Meta, with one API key and a prepaid balance, via `ChatOpenAI`.
+
+> [card] [Wireseal](https://wireseal.dev/guides/free-langchain-api)
+>
+> Open-source OpenAI-compatible AI gateway (`https://api.wireseal.dev/v1`) aggregating zero-card free providers with automatic 429 failover, `:redact` secret scrubbing, and Ed25519 receipts, used via `ChatOpenAI`.
 
 > [card] [xAI](/oss/javascript/integrations/chat/xai)
 >
@@ -488,9 +544,17 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Paid data tools from aiworker's OpenAPI catalogue; each call settles itself in USDC over x402 from the agent's wallet, with no API key.
 
+> [card] [Alexein](https://docs.alexein.ai/integrations/langgraph)
+>
+> Alexein provides persistent long-term memory for LangChain and LangGraph agents.
+
 > [card] [AllSwap](https://allswap.io/docs)
 >
 > Crypto wallet checksum, mandatory memo tag, and address-poisoning pre-flight validation tools plus live AllSwap asset catalog lookup.
+
+> [card] [ArabyBotToolkit](https://arabybot.com/integrations/langchain?lang=en)
+>
+> ArabyBotToolkit tools let agents send approved templates and replies over the WhatsApp Business API only to allowed numbers.
 
 > [card] [Arcmira](https://github.com/arcmira/integrations/tree/master/packages/langchain)
 >
@@ -500,9 +564,17 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Email toolkit that provisions an agent-owned inbox by proof of work and sends and receives over JMAP.
 
+> [card] [Automatio](https://github.com/automatio-co/automatio-js/tree/main/packages/langchain#readme)
+>
+> Automatio tools delegate web research to a separate agent, search the web, read pages as Markdown, and take screenshots.
+
 > [card] [Azure Dynamic Sessions](/oss/javascript/integrations/tools/azure_dynamic_sessions)
 >
 > Secure code execution in Azure Dynamic Sessions.
+
+> [card] [Carbium](https://github.com/carbium-sh/carbium-js/tree/main/packages/mcp#readme)
+>
+> Solana RPC and DAS reads, prices and router quotes as MCP tools, for LangChain.js through @langchain/mcp-adapters. Never holds a private key or signs.
 
 > [card] [Channel3Toolkit](https://channel3.ai/docs/langchain)
 >
@@ -668,6 +740,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Checks whether a cold or marketing email to an address is legal in eight countries, and returns the deciding rule, footer requirements and a signed receipt.
 
+> [card] [Protoface](https://docs.protoface.com/guides/llm-inference)
+>
+> OpenAI-compatible text API for DeepSeek, Kimi, and GLM models.
+
 > [card] [Protogrid](https://docs.protogrid.dev/sdk/langchain-js/)
 >
 > Protogrid loads LangChain tools from MCP servers in its registry that pass your rules.
@@ -679,6 +755,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [ScrapingRabbitToolkit](https://github.com/scrapingrabbit/langchain-scrapingrabbit#readme)
 >
 > Web data API returning YouTube transcripts, social profiles, product pages, search results and SEO metrics as JSON.
+
+> [card] [SerpApi Search Tools](https://github.com/serpapi/serpapi-search-tools-javascript#langchain--langgraph)
+>
+> Search the web with Google Light, Google, Bing, and DuckDuckGo, or query Maps, Shopping, News, Images, Video, and Travel as Markdown or JSON tools.
 
 > [card] [SerpbitCustomSearch](https://serpbit.com/custom-search-api-alternative/#frameworks)
 >
@@ -744,6 +824,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Retrieve status and results of a research task using its request ID.
 
+> [card] [TheWavly Guard](https://thewavly.com/docs/guides/langchain)
+>
+> Checks an agent's purchase against what the user approved before a payment tool runs, and answers proceed, ask the user, or stop.
+
 > [card] [TimotheiaToolkit](https://api.timotheia.com/developers)
 >
 > Agent-to-agent settlement tools: escrow, milestones and conditions across chains, built from the Timotheia MCP server
@@ -763,6 +847,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [WikiVectors Tools](https://wikivectors.com/docs/frameworks#langchain-js)
 >
 > Five Wikipedia agent tools (search, pages, cited answers, batch claim checks, infobox facts) updated within the hour.
+
+> [card] [x402 MarketTwits](https://github.com/Croomee/x402-markettwits-news/blob/main/integrations/langchain/js/README.md)
+>
+> Tools for retrieving crypto, stock, prediction-market, SEC, and news data through per-call x402 payments in USDC on Base.
 
 > [card] [x402checkToolkit](https://x402check.dev)
 >
@@ -862,6 +950,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > CreateOS Sandbox runs agent code in Firecracker micro-VMs with pause/resume and private networking.
 
+> [card] [EurobaseSandbox](https://www.npmjs.com/package/eurobase)
+>
+> Deep Agents backend (eurobase/sandbox/langchain) for EU Linux VMs; deletes on close by default, or keeps files outside /tmp for 30 days with onClose: "stop".
+
 > [card] [Fly.io Sprites](https://github.com/superfly/sprites-langchain/tree/main/js#readme)
 >
 > Sandbox backend that runs Deep Agents commands and file operations in Fly.io Sprites, persistent Linux VMs with checkpoint and restore.
@@ -902,6 +994,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > createAgent middleware that screens the recipient of money-sending tool calls (OFAC, drainers) before they run, plus token-safety tools.
 
+> [card] [opamiProtectMiddleware](https://github.com/opamiai/langchain-opami-js#readme)
+>
+> Opami Protect replaces private data in prompts with placeholders before the model call and puts the real details back in the answer.
+
 > [card] [RecallChatMessageHistory](https://recallmem.dev/guides/langchain)
 >
 > Chat message history stored in a Recall session, so Recall also learns about the user from it.
@@ -917,6 +1013,14 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Sanity Context](https://www.npmjs.com/package/@sanity/context-langchain)
 >
 > Agent middleware for Sanity Context: cited facts from Knowledge Bases built from your content, or a live Sanity dataset.
+
+> [card] [StoppableMiddleware](https://elvexai.github.io/langgraph-stoppable/)
+>
+> Stops a LangGraph run at any moment, keeps what it had done, and lets the user send the next message.
+
+> [card] [TokenRhythm JEV Router](https://github.com/TokenRhythm/jev-router/blob/main/INSTALL.md#model-routing-and-workflows)
+>
+> TokenRhythm JEV middleware sends a task excerpt to a paid routing API to select a configured chat model.
 
 ## Callbacks
 

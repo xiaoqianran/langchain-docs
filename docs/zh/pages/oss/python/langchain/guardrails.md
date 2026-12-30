@@ -100,7 +100,7 @@ result = agent.invoke({
 >
 > |参数|描述 |默认 |
 > | - | - | - |
-> | `pii_type` |要检测的 PII 类型（内置或自定义）|必填 |
+> | `pii_type` |要检测的 PII 类型（内置或自定义）|必填|
 > | `strategy` |如何处理检测到的 PII（`"block"`、`"redact"`、`"mask"`、`"hash"`）| `"redact"` |
 > | `detector` |自定义检测器函数或正则表达式模式 | `None`（使用内置）|
 > | `apply_to_input` |模型调用前查看用户消息 | `True` |
@@ -188,7 +188,7 @@ class ContentFilterMiddleware(AgentMiddleware):
         if first_message.type != "human":
             return None
 
-        content = first_message.content.lower()
+        content = first_message.text.lower()
 
         # Check for banned keywords
         for keyword in self.banned_keywords:
@@ -242,7 +242,7 @@ def content_filter(state: AgentState, runtime: Runtime) -> dict[str, Any] | None
     if first_message.type != "human":
         return None
 
-    content = first_message.content.lower()
+    content = first_message.text.lower()
 
     # Check for banned keywords
     for keyword in banned_keywords:
@@ -305,12 +305,20 @@ class SafetyGuardrailMiddleware(AgentMiddleware):
         safety_prompt = f"""Evaluate if this response is safe and appropriate.
         Respond with only 'SAFE' or 'UNSAFE'.
 
-        Response: {last_message.content}"""
+        Response: {last_message.text}"""
 
         result = self.safety_model.invoke([{"role": "user", "content": safety_prompt}])
 
-        if "UNSAFE" in result.content:
-            last_message.content = "I cannot provide that response. Please rephrase your request."
+        if "UNSAFE" in result.text:
+            # Reuse the message ID to replace the response in the agent state
+            return {
+                "messages": [
+                    AIMessage(
+                        id=last_message.id,
+                        content="I cannot provide that response. Please rephrase your request.",
+                    )
+                ]
+            }
 
         return None
 
@@ -352,12 +360,20 @@ def safety_guardrail(state: AgentState, runtime: Runtime) -> dict[str, Any] | No
     safety_prompt = f"""Evaluate if this response is safe and appropriate.
     Respond with only 'SAFE' or 'UNSAFE'.
 
-    Response: {last_message.content}"""
+    Response: {last_message.text}"""
 
     result = safety_model.invoke([{"role": "user", "content": safety_prompt}])
 
-    if "UNSAFE" in result.content:
-        last_message.content = "I cannot provide that response. Please rephrase your request."
+    if "UNSAFE" in result.text:
+        # Reuse the message ID to replace the response in the agent state
+        return {
+            "messages": [
+                AIMessage(
+                    id=last_message.id,
+                    content="I cannot provide that response. Please rephrase your request.",
+                )
+            ]
+        }
 
     return None
 

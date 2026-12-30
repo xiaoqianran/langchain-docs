@@ -24,7 +24,7 @@
 ### 集成细节
 
 |班级 |套餐 |可串行化| PY支持|下载 |版本 |
-| :- | :- | :-: | :-: | :-: | :-: |
+| :-| :-| :-: | :-: | :-: | :-: |
 | [⟦T24⟧](https://reference.langchain.com/javascript/langchain-google-vertexai/index/ChatVertexAI) | [⟦T25⟧](https://www.npmjs.com/package/@langchain/google-vertexai) | ✅ | ✅ | ![NPM - Downloads](https://img.shields.io/npm/dm/@langchain/google-vertexai?style=flat-square\&label=%20&) | ![NPM - Version](https://img.shields.io/npm/v/@langchain/google-vertexai?style=flat-square\&label=%20&) |
 
 ### 模型特点
@@ -271,7 +271,7 @@ await modelWithCachedContent.invoke("What is in the content?", {
 const modelWithBoundCachedContent = new ChatVertexAI({
   model: "gemini-4-hydrogen",
   location: "us-east5",
-}).bind({
+}).withConfig({
   cachedContent:
     "projects/PROJECT_NUMBER/locations/LOCATION/cachedContents/CACHE_ID",
 });

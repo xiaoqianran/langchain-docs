@@ -179,7 +179,7 @@ const contentFilterMiddleware = (bannedKeywords: string[]) => {
           return;
         }
 
-        const content = firstMessage.content.toString().toLowerCase();
+        const content = firstMessage.text.toLowerCase();
 
         // Check for banned keywords
         for (const keyword of keywords) {
@@ -227,9 +227,9 @@ Use "after agent" hooks to validate final outputs once before returning to the u
 ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createMiddleware, AIMessage, initChatModel } from "langchain";
 
-const safetyGuardrailMiddleware = () => {
-  const safetyModel = initChatModel("gpt-5.4-mini");
+const safetyModel = await initChatModel("gpt-5.4-mini");
 
+const safetyGuardrailMiddleware = () => {
   return createMiddleware({
     name: "SafetyGuardrailMiddleware",
     afterAgent: {
@@ -248,18 +248,20 @@ const safetyGuardrailMiddleware = () => {
         const safetyPrompt = `Evaluate if this response is safe and appropriate.
         Respond with only 'SAFE' or 'UNSAFE'.
 
-        Response: ${lastMessage.content.toString()}`;
+        Response: ${lastMessage.text}`;
 
         const result = await safetyModel.invoke([
           { role: "user", content: safetyPrompt }
         ]);
 
-        if (result.content.toString().includes("UNSAFE")) {
+        if (result.text.includes("UNSAFE")) {
           return {
             messages: [
-              new AIMessage(
-                "I cannot provide that response. Please rephrase your request."
-              )
+              // Reuse the message ID to replace the response in the agent state
+              new AIMessage({
+                id: lastMessage.id,
+                content: "I cannot provide that response. Please rephrase your request.",
+              })
             ],
             jumpTo: "end",
           };
