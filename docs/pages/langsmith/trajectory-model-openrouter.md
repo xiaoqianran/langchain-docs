@@ -10,7 +10,7 @@ To call raven-1 with your LangSmith account instead, see [Use raven-1 on LLM Gat
 
 > [!NOTE]
 >
-> raven-1 is in **[beta](/langsmith/release-stages)**. raven-1 is free until January 1, 2027, 00:00 UTC.
+> raven-1 is in **[beta](/langsmith/release-stages)**. raven-1 is free until January 1, 2027, 00:00 UTC. From January 1, 2027, 00:00 UTC until February 1, 2027, 00:00 UTC, raven-1 is 25% off on both per-request fees and input token charges.
 
 ## Before you begin
 

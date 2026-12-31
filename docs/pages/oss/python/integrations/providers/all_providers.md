@@ -402,6 +402,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Amazon product search, price history and live seller offers as tools, through the Asin API.
 
+> [card] [AskCrawlAnswer](https://www.askcrawl.com/integrations/langchain/)
+>
+> AskCrawlAnswer asks ChatGPT, Perplexity, Google AI Overviews, and other AI websites questions and returns answers, sources, and search queries.
+
 > [card] [AskJapanToolkit](https://github.com/ihouse-corp/langchain-askjapan#readme)
 >
 > Japanese company and postcode data queries and MARU Japan Hands service tools over MCP, maintained by iHouse Co., Ltd.
@@ -562,6 +566,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LLM gateway with LangChain chat model and embeddings integrations.
 
+> [card] [BrainMemoryMiddleware](https://brain.new/docs/tasks/local/python/langchain-memory.md)
+>
+> A LangChain app can recall a saved message in a new thread and open its source without adding the recalled quote to graph history.
+
 > [card] [BreachSpiderToolkit](https://github.com/Citedrelevance/langchain-breachspider#readme)
 >
 > Finds the CVEs that affect industrial and IT devices at their firmware version, with vendor fixes and advisories.
@@ -693,6 +701,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ChatNodecode](https://nodecode.ai/docs/cyber-langchain)
 >
 > Chat model for Nodecode Cyber v1, an uncensored DeepSeek V4.1 Flash for security work, over an OpenAI-compatible API.
+
+> [card] [ChatNodeHelix](https://github.com/MetatechID/langchain-nodehelix/blob/main/README.md)
+>
+> DeepSeek, GLM and Seed chat models through NodeHelix's OpenAI-compatible API.
 
 > [card] [ChatOptiQ](https://github.com/optiq-bot/langchain-optiq)
 >
@@ -942,6 +954,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Google and public LinkedIn data as structured JSON for search and agents.
 
+> [card] [CueHuman](https://cuehuman.ai/docs#langchain)
+>
+> CueHuman provides a client, tool, and approval gate for agents to request human decisions, data, or files by email or SMS.
+
 > [card] [CutoffGuardMiddleware](https://github.com/canblmz1/prefix-safe-json/blob/main/python/README.md)
 >
 > CutoffGuardMiddleware moves streamed tool calls without confirmed completion to `invalid_tool_calls` before tool execution.
@@ -1041,6 +1057,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [DomPruner](https://github.com/dong7812/dompruner-py)
 >
 > DOM AST pruning that loads web pages as compact Markdown with no API key.
+
+> [card] [Doc2MdLoader](https://github.com/tidybytetools/langchain-tidybytetools#readme)
+>
+> Document loaders that convert PDFs and HTML to clean Markdown and extract PDF tables, plus a Markdown splitter that keeps tables and code intact.
 
 > [card] [DocChunkerLoader](https://docchunker.com/docs/langchain)
 >
@@ -1822,6 +1842,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Checks each step of a LangGraph run against what was agreed, and stops the step that takes effect if a must term changed.
 
+> [card] [LangWatch](/oss/python/integrations/callbacks/langwatch)
+>
+> LangWatch records LangChain model calls, chains, and tool calls as traces using Python and TypeScript callback handlers.
+
 > [card] [LatAm Synth](https://github.com/jmendozapuche/langchain-latam-synth)
 >
 > Privacy-safe synthetic financial data generation for Latin American fintech applications.
@@ -1993,6 +2017,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [MaxAEOAsk](https://github.com/maxaeo/langchain-maxaeo#readme)
 >
 > Tools and a retriever that ask ChatGPT, Perplexity, Gemini and other AI apps through their web interfaces and return the answer and cited sources.
+
+> [card] [MekoMiddleware](https://docs.mekodata.ai/use-meko/connect/langchain/)
+>
+> MekoMiddleware searches shared Meko memories, conversations, and documents before each answer and records each exchange.
 
 > [card] [MembaseRetriever](https://github.com/unibaseio/membase/tree/main/integrations/langchain#readme)
 >
@@ -2834,6 +2862,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Observability, tracing, evaluation, and gateway routing for LangChain applications.
 
+> [card] [RetrievalRecorder](https://github.com/danielfullsite/memora-checks/tree/main/python#langchain)
+>
+> Records the documents a LangChain chain retrieves, so two versions can be compared question by question. Runs locally.
+
 > [card] [Revana](https://github.com/Aribk7/langchain-revana#readme)
 >
 > Revana serves Claude, Gemini, DeepSeek and other chat models from several labs behind one OpenAI-compatible API key, routed to the cheapest working provider.
@@ -3017,6 +3049,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SearchFragmentsToolkit](https://pypi.org/project/searchfragments/)
 >
 > Checks a document, claim or half-remembered reference against public sources and returns verdicts with sources. Free, no API key.
+
+> [card] [SearloSearchResults](https://searlo.tech/integrations/langchain)
+>
+> Live web, news, image, maps and shopping search results as clean JSON.
 
 > [card] [SeedanceToolkit](https://github.com/AceDataCloud/LangChain/tree/main/packages/seedance)
 >
@@ -3701,6 +3737,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [VernotCallbackHandler](https://github.com/cipherandrowhq/vernot-protocol/tree/main/kit/vernot-py#6-or-record-what-your-agent-framework-does-1-line)
 >
 > VernotCallbackHandler signs tool calls, results, and final answers with ML-DSA-44 in a hash-chained trail for offline verification.
+
+> [card] [VernotMiddleware](https://vernot.dev/langchain)
+>
+> Signs each LangChain agent tool call and result with a post-quantum key into a tamper-evident trail anyone can verify offline.
 
 > [card] [viaSocket](https://github.com/Walkover-Web-Solution/viasocket-apps/tree/main/python#langchain)
 >

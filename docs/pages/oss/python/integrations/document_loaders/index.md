@@ -238,6 +238,7 @@ The below document loaders allow you to load data from common data formats.
 | [`Google el carro for Oracle workloads`](https://github.com/googleapis/langchain-google-el-carro-python/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-el-carro/month)](https://pypi.org/project/langchain-google-el-carro/) |
 | [`CapslaneLoader`](https://capslane.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/capslane/month)](https://pypi.org/project/capslane/) |
 | [`PowerScaleDocumentLoader`](/oss/python/integrations/document_loaders/powerscale) | [  ![Downloads per month](https://static.pepy.tech/badge/powerscale-rag-connector/month)](https://pypi.org/project/powerscale-rag-connector/) |
+| [`Doc2MdLoader`](https://github.com/tidybytetools/langchain-tidybytetools#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-tidybytetools/month)](https://pypi.org/project/langchain-tidybytetools/) |
 | [`Web2MDLoader`](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/web2md-client/month)](https://pypi.org/project/web2md-client/) |
 | [`LangSmithLoader`](/oss/python/integrations/document_loaders/langsmith) | N/A |
 

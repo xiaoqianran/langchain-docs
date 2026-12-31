@@ -46,15 +46,15 @@ pip install -U langsmith langchain[openai] langchain-text-splitters bs4 requests
 ```
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npm i langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters cheerio
+npm i langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-yarn add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters cheerio
+yarn add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-pnpm add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters cheerio
+pnpm add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 ### Build the application
@@ -122,23 +122,20 @@ retriever = vectorstore.as_retriever(k=6)
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import * as cheerio from "cheerio";
 import { Document } from "@langchain/core/documents";
 import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
 import { OpenAIEmbeddings } from "@langchain/openai";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+import { DomUtils, parseDocument } from "htmlparser2";
 
 // Below is a minimal helper for demonstration purposes.
-async function loadWebPage(
-  url: string,
-  selector: string = "body",
-): Promise<Document[]> {
+async function loadWebPage(url: string): Promise<Document[]> {
   const response = await fetch(url);
-  const html = await response.text();
-  const $ = cheerio.load(html);
+  const html = parseDocument(await response.text());
+  const paragraphs = DomUtils.findAll((element) => element.name === "p", html);
   return [
     new Document({
-      pageContent: $(selector).text(),
+      pageContent: DomUtils.textContent(paragraphs),
       metadata: { source: url },
     }),
   ];
@@ -151,9 +148,7 @@ const urls = [
   "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
 ];
 
-const docs = (
-  await Promise.all(urls.map((url) => loadWebPage(url, "p")))
-).flat();
+const docs = (await Promise.all(urls.map((url) => loadWebPage(url)))).flat();
 
 const splitter = new RecursiveCharacterTextSplitter({
   chunkSize: 1000,
@@ -1000,27 +995,24 @@ View an example of the results in [this LangSmith experiment](https://smith.lang
 > ```
 >
 > ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import * as cheerio from "cheerio";
 > import { Document } from "@langchain/core/documents";
 > import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
 > import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
 > import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+> import { DomUtils, parseDocument } from "htmlparser2";
 > import { Client } from "langsmith";
 > import { evaluate, type EvaluationResult } from "langsmith/evaluation";
 > import { traceable } from "langsmith/traceable";
 > import { z } from "zod";
 >
 > // Below is a minimal helper for demonstration purposes.
-> async function loadWebPage(
->   url: string,
->   selector: string = "body",
-> ): Promise<Document[]> {
+> async function loadWebPage(url: string): Promise<Document[]> {
 >   const response = await fetch(url);
->   const html = await response.text();
->   const $ = cheerio.load(html);
+>   const html = parseDocument(await response.text());
+>   const paragraphs = DomUtils.findAll((element) => element.name === "p", html);
 >   return [
 >     new Document({
->       pageContent: $(selector).text(),
+>       pageContent: DomUtils.textContent(paragraphs),
 >       metadata: { source: url },
 >     }),
 >   ];
@@ -1033,9 +1025,7 @@ View an example of the results in [this LangSmith experiment](https://smith.lang
 >   "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
 > ];
 >
-> const docs = (
->   await Promise.all(urls.map((url) => loadWebPage(url, "p")))
-> ).flat();
+> const docs = (await Promise.all(urls.map((url) => loadWebPage(url)))).flat();
 >
 > const splitter = new RecursiveCharacterTextSplitter({
 >   chunkSize: 1000,

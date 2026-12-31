@@ -10,7 +10,7 @@ A direct call is different from a [trajectory model evaluator](/langsmith/online
 
 > [!NOTE]
 >
-> raven-1 is in **[beta](/langsmith/release-stages)**. raven-1 is free until January 1, 2027, 00:00 UTC. For LangSmith base rates, see [LangSmith pricing](https://www.langchain.com/pricing).
+> raven-1 is in **[beta](/langsmith/release-stages)**. raven-1 is free until January 1, 2027, 00:00 UTC. From January 1, 2027, 00:00 UTC until February 1, 2027, 00:00 UTC, raven-1 is 25% off on both per-request fees and input token charges. For LangSmith base rates, see [LangSmith pricing](https://www.langchain.com/pricing).
 
 ## Before you begin
 

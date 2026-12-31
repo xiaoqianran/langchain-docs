@@ -189,27 +189,28 @@ tool.metadata
 
 Every nested field is optional: a server may provide tool annotations, `_meta`, server identity, any combination of those, or none. `annotations` contains MCP hints such as `read_only_hint` and `destructive_hint`; `_meta` is opaque metadata supplied by the server; and `server` identifies the MCP implementation that advertised the tool.
 
-Read optional metadata defensively, so a missing field returns a default rather than failing:
+Read optional metadata defensively, so a missing field returns a default rather than failing. In the [MCP defaults](https://modelcontextprotocol.io/specification/latest/schema#toolannotations), `readOnlyHint` is `false` and `destructiveHint` is `true`, so a tool without hints counts as destructive:
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import BaseTool
 
 
 def is_destructive(tool: BaseTool) -> bool:
-    """Read the MCP destructive hint off the adapter's tool metadata."""
-    # Chain `.get` with defaults so a tool missing any nested field returns
-    # False rather than raising.
+    """Read the MCP hints off the adapter's tool metadata."""
+    # Chain `.get` with defaults so a tool missing any nested field does not
+    # raise. A missing hint gets the default that MCP defines for it.
     annotations = (
         (tool.metadata or {}).get("mcp", {}).get("tool", {}).get("annotations", {})
     )
-    return annotations.get("destructive_hint", False)
+    read_only = annotations.get("read_only_hint", False)
+    return not read_only and annotations.get("destructive_hint", True)
 ```
 
 ## Human-in-the-loop
 
 Reading annotations lets you gate a tool based on what the server declares about it, rather than hardcoding tool names. The MCP annotation classifies the tool and LangChain's human-in-the-loop middleware enforces the approval policy.
 
-Read the destructive hint from metadata once during tool discovery. Then give the human-in-the-loop configuration a `when` predicate that receives each pending tool call and returns whether the call needs approval:
+A tool needs approval unless the server sets `readOnlyHint` to `true` or `destructiveHint` to `false`. If a server sends no hints, the agent pauses on every tool call. Read the hints from metadata once during tool discovery. Then give the human-in-the-loop configuration a `when` predicate that receives each pending tool call and returns whether the call needs approval:
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents.middleware import HumanInTheLoopMiddleware
@@ -219,18 +220,20 @@ from langchain.tools.tool_node import ToolCallRequest
 
 
 def is_destructive(tool: BaseTool) -> bool:
-    """Read the MCP destructive hint off the adapter's tool metadata."""
+    """Read the MCP hints off the adapter's tool metadata."""
     annotations = (
         (tool.metadata or {}).get("mcp", {}).get("tool", {}).get("annotations", {})
     )
-    return annotations.get("destructive_hint", False)
+    # MCP counts a tool without hints as destructive.
+    read_only = annotations.get("read_only_hint", False)
+    return not read_only and annotations.get("destructive_hint", True)
 
 
 async def gate_destructive_tools(server):
     async with MCPAdapter(server) as adapter:
         tools = await adapter.list_tools()
 
-        # Read the destructive hint from metadata once, then let a callable
+        # Read the hints from metadata once, then let a callable
         # decide per call. One config covers whatever destructive tools a
         # server exposes, without hardcoding tool names.
         destructive = {tool.name for tool in tools if is_destructive(tool)}

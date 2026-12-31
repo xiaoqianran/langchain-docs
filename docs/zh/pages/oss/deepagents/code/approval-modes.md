@@ -120,10 +120,10 @@ mode = "yolo"
 当您不配置自动分类器时，Deep Agents代码会根据主模型的提供程序选择较低延迟的默认值：|主要型号提供商 |默认分类器 |
 | - | - |
 | Anthropic | `anthropic:claude-sonnet-5-5` |
-|谷歌人工智能 | `google_genai:gemini-4-hydrogen` |
-|谷歌顶点人工智能 | `google_vertexai:gemini-4-hydrogen` |
-| OpenAI | `openai:gpt-5.6-luna` |
-| OpenAI 法典 | `openai_codex:gpt-5.6-luna` |
+|谷歌人工智能 | `google_genai:gemini-3.8-flash` |
+|谷歌顶点人工智能 | `google_vertexai:gemini-3.8-flash` |
+| OpenAI | `openai:gpt-6-luna` |
+| OpenAI 法典 | `openai_codex:gpt-6-luna` |
 
 对于其他提供者，分类器使用主代理模型。您可以选择不同的模型来控制自动审核期间的成本和延迟。
 
@@ -134,7 +134,7 @@ mode = "yolo"
 > 运行 `/auto model` 打开交互式模型选择器并为当前会话选择分类器模型。要直接指定模型，请将其作为参数传递：
 >
 > ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> /auto model openai:gpt-5.6-luna
+> /auto model openai:gpt-6-luna
 > /auto model clear
 > ```
 >
@@ -143,7 +143,7 @@ mode = "yolo"
 > [选项卡] CLI 标志
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> dcode -y --auto-classifier-model openai:gpt-5.6-luna
+> dcode -y --auto-classifier-model openai:gpt-6-luna
 > ```
 >
 > `--auto-classifier-model` 仅在交互式 TUI 会话中接受。
@@ -151,7 +151,7 @@ mode = "yolo"
 > [选项卡] 环境变量
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> export DEEPAGENTS_CODE_AUTO_CLASSIFIER_MODEL="openai:gpt-5.6-luna"
+> export DEEPAGENTS_CODE_AUTO_CLASSIFIER_MODEL="openai:gpt-6-luna"
 > ```
 >
 >> [!警告]
@@ -162,14 +162,14 @@ mode = "yolo"
 >
 > ```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > [models]
-> auto_classifier = "openai:gpt-5.6-luna"
+> auto_classifier = "openai:gpt-6-luna"
 > ```> [手风琴] 优先顺序
 >
 > 1. **`/auto model` TUI 命令**：对当前会话立即生效。
 > 2. **`--auto-classifier-model` 标志**：在启动时设置分类器（仅限交互式 TUI 会话）。
 > 3. **`DEEPAGENTS_CODE_AUTO_CLASSIFIER_MODEL`环境变量**：启动时应用。
 > 4. **`[models].auto_classifier` in `config.toml`**：您的持久默认值。
-> 5. **提供程序默认**：当主模型使用受支持的提供程序时，使用上面列出的较低延迟模型。
+> 5. **提供商默认**：当主模型使用受支持的提供商时，使用上面列出的较低延迟模型。
 > 6. **继承**：对没有内置默认值的提供者使用主代理模型。
 >
 > 未设置的值会传递到下一个源。使用 `/auto model clear` 或空 CLI 标志显式清除分类器会选择主代理模型而不是提供程序默认模型。
@@ -178,7 +178,7 @@ mode = "yolo"
 
 ### 在出现副作用之前重新验证
 
-决策计划与线程、模式、批处理和精确门控调用绑定。缺失或无效的状态、模式竞赛或重播将退回到人工审核。例如，如果您在分类器审查正在进行时切换到手动，则之前的自动决策无法静默执行；而是打开正常的审批 UI。
+决策计划与线程、模式、批处理和精确门控调用绑定。丢失或无效的状态、模式竞赛或重播将退回到人工审核。例如，如果您在分类器审查正在进行时切换到手动，则之前的自动决策无法静默执行；而是打开正常的审批 UI。
 
 ### 了解范围和限制* 手动审批菜单可以为当前线程启用自动。阈值回退可以永久切换为手动或在启用自动的情况下执行一次性审核。
 * 活动模型不是独立的安全机构。 [MCP read-only annotations](/oss/deepagents/code/mcp-tools#read-only-tool-annotations-in-auto-mode) 被认为是经过深思熟虑的 beta 权衡。

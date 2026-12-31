@@ -124,10 +124,10 @@ When you do not configure an Auto classifier, Deep Agents Code selects a lower-l
 | Main model provider | Default classifier |
 | - | - |
 | Anthropic | `anthropic:claude-sonnet-5-5` |
-| Google AI | `google_genai:gemini-4-hydrogen` |
-| Google Vertex AI | `google_vertexai:gemini-4-hydrogen` |
-| OpenAI | `openai:gpt-5.6-luna` |
-| OpenAI Codex | `openai_codex:gpt-5.6-luna` |
+| Google AI | `google_genai:gemini-3.8-flash` |
+| Google Vertex AI | `google_vertexai:gemini-3.8-flash` |
+| OpenAI | `openai:gpt-6-luna` |
+| OpenAI Codex | `openai_codex:gpt-6-luna` |
 
 For other providers, the classifier uses the main agent model. You can select a different model to control cost and latency during Auto review.
 
@@ -138,7 +138,7 @@ Set the classifier model through any of these sources:
 > Run `/auto model` to open the interactive model picker and select a classifier model for the current session. To specify a model directly, pass it as an argument:
 >
 > ```txt theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> /auto model openai:gpt-5.6-luna
+> /auto model openai:gpt-6-luna
 > /auto model clear
 > ```
 >
@@ -147,7 +147,7 @@ Set the classifier model through any of these sources:
 > [tab] CLI flag
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> dcode -y --auto-classifier-model openai:gpt-5.6-luna
+> dcode -y --auto-classifier-model openai:gpt-6-luna
 > ```
 >
 > `--auto-classifier-model` is only accepted in interactive TUI sessions.
@@ -155,7 +155,7 @@ Set the classifier model through any of these sources:
 > [tab] Environment variable
 >
 > ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> export DEEPAGENTS_CODE_AUTO_CLASSIFIER_MODEL="openai:gpt-5.6-luna"
+> export DEEPAGENTS_CODE_AUTO_CLASSIFIER_MODEL="openai:gpt-6-luna"
 > ```
 >
 > > [!WARNING]
@@ -166,7 +166,7 @@ Set the classifier model through any of these sources:
 >
 > ```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > [models]
-> auto_classifier = "openai:gpt-5.6-luna"
+> auto_classifier = "openai:gpt-6-luna"
 > ```
 
 > [accordion] Precedence order

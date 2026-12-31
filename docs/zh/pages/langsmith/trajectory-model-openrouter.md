@@ -12,15 +12,15 @@
 
 > [!注意]
 >
-> raven-1 位于 **[beta](/langsmith/release-stages)**。 raven-1 在 UTC 时间 2027 年 1 月 1 日 00:00 之前免费。
+> raven-1 位于 **[beta](/langsmith/release-stages)**。 raven-1 在 2027 年 1 月 1 日 00:00 UTC 之前免费。从 2027 年 1 月 1 日 00:00 UTC 到 2027 年 2 月 1 日 00:00 UTC，raven-1 按请求费用和输入代币费用均享受 25% 的折扣。
 
 ## 开始之前
 
 您需要一个[OpenRouter](https://openrouter.ai)帐户和一个[OpenRouter API key](https://openrouter.ai/settings/keys)。 OpenRouter 将 raven-1 使用情况记入您的 OpenRouter 帐户。
 
-## 发送请求
+## 发送请求OpenRouter 通过其 [Decisions API](https://openrouter.ai/docs/guides/features/decisions) 为 raven-1 提供服务。将`model`、`state`、`questions`发送到`https://openrouter.ai/api/v1/decisions`端点，以`langchain/raven-1`为模型，`state`为轨迹，`questions`为您的问题。
 
-OpenRouter 通过其 [Decisions API](https://openrouter.ai/docs/guides/features/decisions) 为 raven-1 提供服务。将`model`、`state`、`questions`发送到`https://openrouter.ai/api/v1/decisions`端点，以`langchain/raven-1`为模型，`state`为轨迹，`questions`为您的问题。以下请求向 raven-1 询问有关 LangSmith 轨迹格式的轨迹的问题。将 `OPENROUTER_API_KEY` 设置为您的 OpenRouter API 密钥。 Python 示例使用 `requests` 包，TypeScript 示例使用内置 `fetch`：
+以下请求向 raven-1 询问有关 LangSmith 轨迹格式的轨迹的问题。将 `OPENROUTER_API_KEY` 设置为您的 OpenRouter API 密钥。 Python 示例使用 `requests` 包，TypeScript 示例使用内置 `fetch`：
 
 ```bash cURL theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 curl https://openrouter.ai/api/v1/decisions \
@@ -136,19 +136,19 @@ console.log(JSON.stringify(result.answers, null, 2));
 | - | - | - |
 | `noul` | `yes` 和 `no` |选修的。具有 `true` 和 `false` 描述的对象。 |
 | `choice` | `options` |必需的。将 2 到 16 个选项名称映射到其描述的对象。 |
-| `score` | `levels` |必需的。 2 到 16 级描述的列表，从低到低。每个级别的分数是其在列表中的位置。 |
+| `score` | `levels` |必需的。 2 到 16 级描述的列表，最低的在前。每个级别的分数是其在列表中的位置。 |
 
-## 阅读回复
+## 阅读回复OpenRouter 在与您的请求相同的问题 ID 下返回 raven-1 的答案。它还添加了自己的字段，例如`id`、`provider`，以及自己的`usage`会计。请参阅 OpenRouter 的 [Decisions API schema reference](https://openrouter.ai/docs/guides/features/decisions-schema)。
 
-OpenRouter 在与您的请求相同的问题 ID 下返回 raven-1 的答案。它还添加了自己的字段，例如`id`、`provider`，以及自己的`usage`会计。请参阅 OpenRouter 的 [Decisions API schema reference](https://openrouter.ai/docs/guides/features/decisions-schema)。
+`answers` 将您的请求中的每个问题 ID 映射到其答案：
 
-`answers` 将您的请求中的每个问题 ID 映射到其答案：* **`noul`**：`noul`，答案为真的概率。
+* **`noul`**：`noul`，答案为真的概率。
 * **`choice`**：`choice`，最可能的选项，每个选项都有`probabilities`，还有`confidence`。
 * **`score`**：`score`，预期的从零开始的级别索引，每个级别都有`probabilities`，`confidence`，以及将每个级别索引映射到其描述的`legend`。
 
 Noul 答案限制在 0.01 到 0.99 之间，概率、置信度和分数四舍五入到小数点后两位。
 
-每个答案还可以包括`evidence`，即轨迹中引用的段落列表。每个段落都有以下字段：
+每个答案还可以包括`evidence`，即轨迹引用的段落列表。每个段落都有以下字段：
 
 * **`text`**：引用的摘录。
 * **`score`**：该段落的证据分数。分数越高意味着证据越有力。
@@ -198,7 +198,7 @@ raven-1 读取以下内容块：
 
 发送聊天完成请求的`messages`列表或完整的请求正文。除 `messages` 之外的字段（例如 `model` 和 `tools`）将被忽略。
 
-|角色 |字段读取 |读作 |
+|角色 |字段读取 |读作|
 | - | - | - |
 | `system`、`developer` | `content`，作为字符串或 `text` 部分 |系统消息|
 | `user` | `content`，作为字符串或 `text`、`image_url`、`input_audio` 和 `file` 部分 |用户留言 |
@@ -218,7 +218,7 @@ raven-1 读取以下内容块：
 
 ### OpenAI 回应
 
-发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作 |
+发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作|
 | - | - | - |
 |顶级`instructions` |字符串 |系统消息|
 | `message`，或仅包含 `role` 和 `content` 的物品 | `role`（`user`、`assistant`、`system`或`developer`）和`content`，作为字符串或`input_text`、`output_text`、`text`，以及`refusal` 零件 |用户、代理或系统消息 |
@@ -232,7 +232,7 @@ raven-1 读取以下内容块：
 
 ### Anthropic 消息
 
-将 Anthropic 消息请求的 `messages` 作为列表发送，或者以带有 `messages` 和可选 `system` 的对象（例如完整的请求正文）发送。|字段或块 |读作 |
+将 Anthropic 消息请求的 `messages` 作为列表发送，或者以带有 `messages` 和可选 `system` 的对象（例如完整的请求正文）发送。|字段或块 |读作|
 | - | - |
 |顶级 `system`，作为字符串或 `text` 块 |系统消息|
 | `user` 和 `assistant` 消息，其中 `content` 作为字符串或块 |用户和代理消息 |
@@ -240,13 +240,13 @@ raven-1 读取以下内容块：
 | `thinking` |代理推理|
 | `tool_use`、`id`、`name` 和 `input` |工具调用 |
 | `tool_result`，其中 `tool_use_id` 和 `content` 作为字符串或块 |自带工具结果提示，新用户不转|
-|任何其他块，例如 `image`、`document` 或 `redacted_thinking` |其类型，如`[image]` |
+|任何其他块，例如 `image`、`document` 或 `redacted_thinking` |其类型，如`[image]`|
 
 证据源路径以消息索引开始，例如`[2, "content", 0, "content"]`，当`state`是对象时，首先是`"messages"`。字符串系统提示符中的源具有路径 `["system"]`，系统文本块中的源具有诸如 `["system", 0, "text"]` 的路径。非字符串工具参数（例如 `tool_use` 块的 `input` 中的数字）仅由路径引用，没有偏移量。
 
 ### ATIF
 
-发送 Harbor [Agent Trajectory Interchange Format](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) (ATIF) 导出，例如 `trajectory.json`，如 `state`。|步场|读作 |
+发送 Harbor [Agent Trajectory Interchange Format](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) (ATIF) 导出，例如 `trajectory.json`，如 `state`。|步场|读作|
 | - | - |
 | `source`（`system`、`user` 或 `agent`）|消息的作用|
 | `reasoning_content` |推理|
@@ -286,7 +286,7 @@ raven-1 按以下顺序检查 `state` 的形状并使用第一个匹配项：1. 
 
 raven-1 符合零数据保留 (ZDR) 标准。运行 raven-1 的基础设施不存储其处理的轨迹、问题或答案。 raven-1 由 LangChain 及其 [subprocessors](https://trust.langchain.com/subprocessors) 在美国托管，因此您发送到 raven-1 的数据将在美国处理。 OpenRouter 的 [data policies](https://openrouter.ai/docs/guides/privacy/data-collection) 也适用。
 
-有关 raven-1 存储、培训和合规性的信息，请参阅[raven-1 security](/langsmith/online-evaluations-trajectory-model-security)。
+有关 raven-1 存储、培训和合规性的信息，请参阅 [raven-1 security](/langsmith/online-evaluations-trajectory-model-security)。
 
 ## 另请参阅
 

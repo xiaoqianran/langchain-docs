@@ -29,7 +29,7 @@
 [models]
 default = "ollama:qwen3:4b"             # your intentional long-term preference
 recent = "google_genai:gemini-4-hydrogen"   # last /model switch (written automatically)
-auto_classifier = "openai:gpt-5.6-luna"  # optional: cheaper model for Auto approval review
+auto_classifier = "openai:gpt-6-luna"  # optional: cheaper model for Auto approval review
 ```
 
 `[models].default` 始终优先于 `[models].recent`。 `/model` 命令仅写入`[models].recent`，因此您配置的默认值永远不会被会话中切换覆盖。要删除默认值，请使用 `/model --default --clear` 或从配置文件中删除 `default` 键。`[models].auto_classifier` 设置 [Auto approval classifier](/oss/deepagents/code/approval-modes#select-a-classifier-model) 用于检查门控工具调用的模型。未设置时，Deep Agents Code 会为受支持的主模型提供程序选择较低延迟的默认值：Anthropic 为 Claude Sonnet、Google 为 Gemini Flash、OpenAI 为 GPT Luna。其他提供商继承了主代理模型。您可以在运行时使用 `--auto-classifier-model` 或 `/auto model` 覆盖它。请参阅 [Select a classifier model](/oss/deepagents/code/approval-modes#select-a-classifier-model) 了解确切的型号规格、完整优先级和安全说明。
@@ -151,7 +151,7 @@ cold_cache_min_delta_usd = 1.00
 
 #### 信任缓存策略的网关端点
 
-如果请求通过网关或代理而不是官方 API 到达提供商，则冷缓存警告将保持静默。声明端点受信任，断言它会原封不动地转发缓存设置并尊重提供者记录的保留：
+如果请求通过网关或代理而不是官方 API 到达提供商，则冷缓存警告将保持沉默。声明端点受信任，断言它会原封不动地转发缓存设置并尊重提供者记录的保留：
 
 ```toml title="~/.deepagents/config.toml" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 [warnings]
@@ -285,7 +285,7 @@ resume_after = "2025-06-01T00:00:00Z"
 > export DEEPAGENTS_CODE_GIT_ATTRIBUTION=false
 > ```
 
-环境变量会覆盖用户配置文件。禁用 Git 归因不会禁用 LangSmith 跟踪或阻止代理运行 Git 命令。
+环境变量覆盖用户配置文件。禁用 Git 归因不会禁用 LangSmith 跟踪或阻止代理运行 Git 命令。
 
 ## 提供商设置
 
@@ -426,7 +426,7 @@ max_retries = 4
 3.`[retries].max_retries`
 4. Deep Agents 代码默认（`5`）
 
-### 配置文件覆盖（高级）覆盖模型运行时配置文件中的字段以更改 Deep Agents 代码解释模型功能的方式。有关可覆盖字段的完整列表，请参阅[⟦T221⟧](https://reference.langchain.com/python/langchain-core/language_models/model_profile/ModelProfile)。最常见的用例是降低 `max_input_tokens` 以提前触发自动汇总 - 对于测试或限制上下文使用很有用：
+### 配置文件覆盖（高级）覆盖模型运行时配置文件中的字段以更改Deep Agents代码解释模型功能的方式。有关可覆盖字段的完整列表，请参阅[⟦T221⟧](https://reference.langchain.com/python/langchain-core/language_models/model_profile/ModelProfile)。最常见的用例是降低 `max_input_tokens` 以提前触发自动汇总 - 对于测试或限制上下文使用很有用：
 
 ```toml theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 # Apply to all models from this provider

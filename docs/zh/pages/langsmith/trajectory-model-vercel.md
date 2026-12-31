@@ -12,7 +12,7 @@
 
 > [!注意]
 >
-> raven-1 位于 **[beta](/langsmith/release-stages)**。 raven-1 在 UTC 时间 2027 年 1 月 1 日 00:00 之前免费。
+> raven-1 位于 **[beta](/langsmith/release-stages)**。 raven-1 在 2027 年 1 月 1 日 00:00 UTC 之前免费。从 2027 年 1 月 1 日 00:00 UTC 到 2027 年 2 月 1 日 00:00 UTC，raven-1 按请求费用和输入代币费用均享受 25% 的折扣。
 
 ## 开始之前
 
@@ -224,7 +224,7 @@ raven-1 读取以下内容块：
 
 发送聊天完成请求的`messages`列表或完整的请求正文。 `messages` 以外的字段（例如 `model` 和 `tools`）将被忽略。
 
-|角色 |字段读取 |读作 |
+|角色 |字段读取 |读作|
 | - | - | - |
 | `system`、`developer` | `content`，作为字符串或 `text` 部分 |系统消息|
 | `user` | `content`，作为字符串或 `text`、`image_url`、`input_audio` 和 `file` 部分 |用户留言 |
@@ -244,7 +244,7 @@ raven-1 读取以下内容块：
 
 ### OpenAI 回复
 
-发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受来自 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作 |
+发送输入项列表，或带有 `input` 和可选 `instructions` 的对象，例如完整的请求正文。字符串 `input` 被读取为一条用户消息。还接受来自 OpenAI Agents SDK for JavaScript (`result.history`) 的历史记录，包括 `function_call_result` 项目和`callId` 代替`call_id`。|项目 |字段读取 |读作|
 | - | - | - |
 |顶级`instructions` |字符串 |系统消息|
 | `message`，或仅包含 `role` 和 `content` 的商品 | `role`（`user`、`assistant`、`system`或`developer`）和`content`，作为字符串或`input_text`、`output_text`、`text`，以及`refusal` 零件 |用户、代理或系统消息 |
@@ -258,7 +258,7 @@ raven-1 读取以下内容块：
 
 ### Anthropic 消息
 
-将 Anthropic 消息请求的 `messages` 作为列表发送，或者以带有 `messages` 和可选 `system` 的对象（例如完整的请求正文）发送。|字段或块 |读作 |
+将 Anthropic 消息请求的 `messages` 作为列表发送，或者以带有 `messages` 和可选 `system` 的对象（例如完整的请求正文）发送。|字段或块 |读作|
 | - | - |
 |顶级 `system`，作为字符串或 `text` 块 |系统消息|
 | `user` 和 `assistant` 消息，其中 `content` 作为字符串或块 |用户和代理消息 |
@@ -272,7 +272,7 @@ raven-1 读取以下内容块：
 
 ### ATIF
 
-发送 Harbor [Agent Trajectory Interchange Format](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) (ATIF) 导出，例如 `trajectory.json`，如 `state`。|步场|读作 |
+发送 Harbor [Agent Trajectory Interchange Format](https://github.com/harbor-framework/harbor/blob/main/rfcs/0001-trajectory-format.md) (ATIF) 导出，例如 `trajectory.json`，如 `state`。|步场|读作|
 | - | - |
 | `source`（`system`、`user` 或 `agent`）|消息的作用|
 | `reasoning_content` |推理|

@@ -48,15 +48,15 @@ pip install -U langsmith langchain[openai] langchain-text-splitters bs4 requests
 ```
 
 ```bash npm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-npm i langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters cheerio
+npm i langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 ```bash yarn theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-yarn add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters cheerio
+yarn add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 ```bash pnpm theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-pnpm add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters cheerio
+pnpm add langsmith langchain @langchain/classic @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 ### 构建应用程序
@@ -122,23 +122,20 @@ retriever = vectorstore.as_retriever(k=6)
 ```
 
 ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-import * as cheerio from "cheerio";
 import { Document } from "@langchain/core/documents";
 import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
 import { OpenAIEmbeddings } from "@langchain/openai";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+import { DomUtils, parseDocument } from "htmlparser2";
 
 // Below is a minimal helper for demonstration purposes.
-async function loadWebPage(
-  url: string,
-  selector: string = "body",
-): Promise<Document[]> {
+async function loadWebPage(url: string): Promise<Document[]> {
   const response = await fetch(url);
-  const html = await response.text();
-  const $ = cheerio.load(html);
+  const html = parseDocument(await response.text());
+  const paragraphs = DomUtils.findAll((element) => element.name === "p", html);
   return [
     new Document({
-      pageContent: $(selector).text(),
+      pageContent: DomUtils.textContent(paragraphs),
       metadata: { source: url },
     }),
   ];
@@ -151,9 +148,7 @@ const urls = [
   "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
 ];
 
-const docs = (
-  await Promise.all(urls.map((url) => loadWebPage(url, "p")))
-).flat();
+const docs = (await Promise.all(urls.map((url) => loadWebPage(url)))).flat();
 
 const splitter = new RecursiveCharacterTextSplitter({
   chunkSize: 1000,
@@ -332,7 +327,7 @@ RAG 评估者将一个工件与另一个工件进行比较（响应、输入、�
    * **模式**：无参考答案；将问题与检索到的文档进行比较。
    * **评估者**：法学硕士作为检索相关性的法官。
 
-有关这些赋值器类型的更多信息，请参阅[Evaluate RAG applications](/langsmith/evaluation-approaches#evaluate-rag-applications)。
+有关这些赋值器类型的更多信息，请参阅 [Evaluate RAG applications](/langsmith/evaluation-approaches#evaluate-rag-applications)。
 
 ![Rag eval overview](https://mintcdn.com/langchain-5e9cc07a/Fr2lazPB4XVeEA7l/langsmith/images/rag-eval-overview.png?fit=max\&auto=format\&n=Fr2lazPB4XVeEA7l\&q=85\&s=6f303c2a284296b42e7d2d2e658f5171)
 
@@ -996,27 +991,24 @@ const experimentResults = await evaluate(targetFunc, {
 > ```
 >
 > ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> import * as cheerio from "cheerio";
 > import { Document } from "@langchain/core/documents";
 > import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
 > import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
 > import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+> import { DomUtils, parseDocument } from "htmlparser2";
 > import { Client } from "langsmith";
 > import { evaluate, type EvaluationResult } from "langsmith/evaluation";
 > import { traceable } from "langsmith/traceable";
 > import { z } from "zod";
 >
 > // Below is a minimal helper for demonstration purposes.
-> async function loadWebPage(
->   url: string,
->   selector: string = "body",
-> ): Promise<Document[]> {
+> async function loadWebPage(url: string): Promise<Document[]> {
 >   const response = await fetch(url);
->   const html = await response.text();
->   const $ = cheerio.load(html);
+>   const html = parseDocument(await response.text());
+>   const paragraphs = DomUtils.findAll((element) => element.name === "p", html);
 >   return [
 >     new Document({
->       pageContent: $(selector).text(),
+>       pageContent: DomUtils.textContent(paragraphs),
 >       metadata: { source: url },
 >     }),
 >   ];
@@ -1029,9 +1021,7 @@ const experimentResults = await evaluate(targetFunc, {
 >   "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
 > ];
 >
-> const docs = (
->   await Promise.all(urls.map((url) => loadWebPage(url, "p")))
-> ).flat();
+> const docs = (await Promise.all(urls.map((url) => loadWebPage(url)))).flat();
 >
 > const splitter = new RecursiveCharacterTextSplitter({
 >   chunkSize: 1000,

@@ -241,7 +241,7 @@ finally:
 
 > [卡][AgentCore Payments checkout](/oss/python/integrations/middleware/bedrock_agentcore_payments_checkout)
 >
-> 在买家批准的情况下让代理商接受银行卡付款（测试版）。
+> 在买方批准的情况下，让代理人接受银行卡付款。
 
 ## 沙箱
 

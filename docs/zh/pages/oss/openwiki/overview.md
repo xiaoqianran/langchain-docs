@@ -25,7 +25,7 @@ openwiki --init
 
 ## 模式
 
-OpenWiki 有两种模式：|模式|命令 |输出|使用时 |
+OpenWiki 有两种模式：|模式|命令|输出|使用时 |
 | - | - | - | - |
 | **代码**（默认）| `openwiki` / `openwiki code` |当前存储库中的`openwiki/` |您需要编码代理的存储库上下文和文档 |
 | **个人** | `openwiki personal` | `~/.openwiki/wiki` |您想要来自配置来源的本地个人大脑 |
@@ -62,7 +62,7 @@ OpenWiki 有两种模式：|模式|命令 |输出|使用时 |
 
 > [卡][Open Knowledge Format](/oss/openwiki/code-mode#open-knowledge-format)
 >
-> 发布 OKF v0.2 Markdown 捆绑包，其中包含前言、索引和链接概念。
+> 发布 OKF v0.3 Markdown 捆绑包，其中包含前言、索引和链接概念。
 
 > [卡][LangSmith tracing](/oss/openwiki/quickstart#trace-with-langsmith)
 >

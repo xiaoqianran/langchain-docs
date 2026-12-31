@@ -31,7 +31,7 @@ Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `
 >
 > 当您在 [LangSmith Agent Server](/langsmith/agent-server#persistence) 上部署时，会自动配置商店。使用 [LangSmith](/langsmith/observability) 跟踪来调试文件路径、权限拒绝和跨线程存储。按照[observability quickstart](/langsmith/observability-quickstart)进行设置。
 >
-> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监控您的痕迹、检测问题并提出修复建议。
+> 我们建议您还设置[LangSmith Engine](/langsmith/engine)，它可以监视您的痕迹、检测问题并提出修复建议。
 
 > [!提示]
 >
@@ -42,7 +42,7 @@ Deep Agents 通过`ls`、`read_file`、`write_file`、`edit_file`、`glob` 和 `
 以下是一些预构建的文件系统后端，您可以将它们快速与深度代理一起使用：|内置后端|描述 |
 | - | - |
 | [Default](#statebackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen")` 线程范围。代理的默认文件系统后端存储在`langgraph`状态。文件在线程内持续存在（通过检查点），并且不会跨线程共享。 |
-| [Local filesystem persistence](#filesystembackend-local-disk) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=FilesystemBackend(root_dir="/Users/nh/Desktop/"))` 这使深度代理可以访问本地计算机的文件系统。您可以指定代理有权访问的根目录。请注意，任何提供的 `root_dir` 必须是绝对路径。通常，包装在 [CompositeBackend](#compositebackend-router) 中，以将内部代理数据（卸载的工具结果、对话历史记录）与项目文件分开。 |
+| [Local filesystem persistence](#filesystembackend-local-disk) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=FilesystemBackend(root_dir="/Users/nh/Desktop/"))` 这使深度代理可以访问本地计算机的文件系统。您可以指定代理有权访问的根目录。请注意，任何提供的 `root_dir` 必须是绝对路径。通常，包装在[CompositeBackend](#compositebackend-router)中，以将内部代理数据（卸载的工具结果、对话历史记录）与项目文件分开。 |
 | [Durable store (LangGraph store)](#storebackend-langgraph-store) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=StoreBackend(namespace=lambda rt: (rt.server_info.user.identity,)), store=InMemoryStore())` 这使代理可以访问“跨线程持久化”的长期存储。这对于存储适用于代理多次执行的长期记忆或指令非常有用。 |
 | [Context Hub](#contexthubbackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=ContextHubBackend("my-agent"))` 将文件持久存储在 LangSmith Hub 存储库中，无需配置单独的 LangGraph 存储。 |
 | [Sandbox](/oss/javascript/deepagents/sandboxes) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=sandbox)` 在隔离环境中执行代码。沙箱提供文件系统工具以及用于运行 shell 命令的`execute`工具。从 LangSmith、AgentCore、Daytona 或其他 [sandbox integrations](/oss/javascript/integrations/sandboxes) 中进行选择。 || [Local shell](#localshellbackend-local-shell) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=LocalShellBackend(root_dir=".", env={"PATH": "/usr/bin:/bin"}))` 文件系统和 shell 直接在主机上执行。无隔离——仅在受控开发环境中使用。请参阅下面的[security considerations](#localshellbackend-local-shell)。 |
@@ -136,7 +136,7 @@ const agent2 = createDeepAgent({
 >
 > 1. 开启[Human-in-the-Loop (HITL) middleware](/oss/javascript/deepagents/human-in-the-loop)审核敏感操作。
 > 2. 从可访问的文件系统路径中排除机密（尤其是在 CI/CD 中）。
-> 3. 对于需要文件系统交互的生产环境使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
+> 3. 对于需要文件系统交互的生产环境，使用[sandbox backend](/oss/javascript/deepagents/sandboxes)。
 > 4. **始终** 将 `virtual_mode=True` 与 `root_dir` 一起使用以启用基于路径的访问限制（阻止 `..`、`~` 和根目录之外的绝对路径）。
 >
 > 请注意，即使设置了 `root_dir`，默认值 (`virtual_mode=False`) 也不提供安全性。
@@ -626,7 +626,7 @@ const staticBackend = new StoreBackend({
 
 **存储库结构：** 在 Context Hub 中，*代理存储库* 保存代理的顶级指令和配置（例如，`AGENTS.md`、`tools.json`）。它可以链接到一个或多个“技能库”，每个库都打包为可重用功能（例如，带有电子邮件格式或代码审查说明的`SKILL.md`）。当您传递`ContextHubBackend("my-agent")`时，后端将代理存储库挂载到文件系统根目录；链接的技能存储库显示为`/skills/`下的子目录。
 
-这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解原理。
+这意味着您的代理的上下文有意分布在存储库中：每个代理一个存储库，每个技能单独的存储库。这种分离使得技能可以在多个代理之间独立地进行版本控制、共享和重用。如果感觉这很支离破碎，请参阅[Linked repos](/langsmith/context-engineering-concepts#linked-repos)了解其基本原理。
 
 使用 `owner/name` 或 `name` 格式的存储库标识符构建它。
 
@@ -910,13 +910,15 @@ const agent = createDeepAgent({
 | `write` | `(filePath: string, content: string) => Promise<WriteResult>` |创建或覆盖文件。 |
 | `edit` | `(filePath: string, oldString: string, newString: string, replaceAll?: boolean) => Promise<EditResult>` |在现有文件中查找并替换。 |
 | `glob` | `(pattern: string, path?: string) => Promise<GlobResult>` |返回与全局模式匹配的路径。 |
-| `grep` | `(pattern: string, path?, glob?) => Promise<GrepResult>` |在文件内容中搜索文字字符串。 |
+| `grep` | `(pattern: string, path?, glob?, maxCount?, options?) => Promise<GrepResult>` |在文件内容中搜索文字字符串。在 `options` 中传递 `{ ignoreCase: true }` 进行不区分大小写的匹配。当您的 `grep` 支持该选项时，将 `supportsGrepIgnoreCase` 设置为 `true`。 |
 
-要同时支持 `execute` 工具（运行 shell 命令），请实现 [⟦T202⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
+> [!注意]
+>
+> `ignore_case` 工具选项和`grep` 上的`options.ignoreCase` 需要`deepagents>=1.17.3`。仅当后端将 `supportsGrepIgnoreCase` 设置为 `true` 时，该工具才提供 `ignore_case`。 `CompositeBackend` 始终提供它，但路由到没有该标志的后端的搜索仍然区分大小写。
 
-所有方法都必须返回带有可选 `error` 字段的结构化结果对象 - 不要抛出丢失文件或无效模式。
+要同时支持 `execute` 工具（运行 shell 命令），请实现 [⟦T215⟧](https://reference.langchain.com/javascript/deepagents/backends/SandboxBackendProtocol)，它使用 `execute` 方法扩展 `BackendProtocolV2`。
 
-> [accordion] 示例：S3 风格的后端骨架
+所有方法都必须返回带有可选 `error` 字段的结构化 Result 对象，不要抛出丢失文件或无效模式。> [accordion] 示例：S3 风格的后端骨架
 >
 > 该骨架将文件系统路径映射到对象键。使用存储客户端的列表、读取、搜索、上传和读取-修改-写入操作填写每个方法。
 >
@@ -933,6 +935,8 @@ const agent = createDeepAgent({
 > } from "deepagents";
 >
 > class S3Backend implements BackendProtocolV2 {
+>   readonly supportsGrepIgnoreCase = true;
+>
 >   constructor(private bucket: string, private prefix: string = "") {
 >     this.prefix = prefix.replace(/\/$/, "");
 >   }
@@ -953,7 +957,13 @@ const agent = createDeepAgent({
 >     ...
 >   }
 >
->   async grep(pattern: string, path?: string | null, glob?: string | null): Promise<GrepResult> {
+>   async grep(
+>     pattern: string,
+>     path?: string | null,
+>     glob?: string | null,
+>     maxCount?: number | null,
+>     options?: { ignoreCase?: boolean },
+>   ): Promise<GrepResult> {
 >     ...
 >   }
 >
@@ -971,7 +981,9 @@ const agent = createDeepAgent({
 > }
 > ```
 
-## 权限使用 [permissions](/oss/javascript/deepagents/permissions) 以声明方式控制代理可以读取或写入哪些文件和目录。权限适用于内置文件系统工具，并在调用后端之前进行评估。
+## 权限
+
+使用 [permissions](/oss/javascript/deepagents/permissions) 以声明方式控制代理可以读取或写入哪些文件和目录。权限适用于内置文件系统工具，并在调用后端之前进行评估。
 
 有关包括规则排序、子代理权限和复合后端交互在内的完整选项集，请参阅[permissions guide](/oss/javascript/deepagents/permissions)。
 
@@ -1033,10 +1045,22 @@ class PolicyWrapper implements BackendProtocolV2 {
     return this.denyPrefixes.some(p => path.startsWith(p));
   }
 
+  get supportsGrepIgnoreCase(): boolean {
+    return this.inner.supportsGrepIgnoreCase === true;
+  }
+
   ls(path: string): Promise<LsResult> { return this.inner.ls(path); }
   read(filePath: string, offset?: number, limit?: number): Promise<ReadResult> { return this.inner.read(filePath, offset, limit); }
   readRaw(filePath: string): Promise<ReadRawResult> { return this.inner.readRaw(filePath); }
-  grep(pattern: string, path?: string | null, glob?: string | null): Promise<GrepResult> { return this.inner.grep(pattern, path, glob); }
+  grep(
+    pattern: string,
+    path?: string | null,
+    glob?: string | null,
+    maxCount?: number | null,
+    options?: { ignoreCase?: boolean },
+  ): Promise<GrepResult> {
+    return this.inner.grep(pattern, path, glob, maxCount, options);
+  }
   glob(pattern: string, path?: string): Promise<GlobResult> { return this.inner.glob(pattern, path); }
 
   async write(filePath: string, content: string): Promise<WriteResult> {
@@ -1055,17 +1079,17 @@ class PolicyWrapper implements BackendProtocolV2 {
 
 > [!注意]
 >
-> 多模式文件支持（PDF、音频、视频）需要`deepagents>=1.9.0`。
+> 多模式文件支持（PDF、音频、视频）需要`deepagents>=1.9.0`。V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文件扩展名的MIME类型确定）时，它返回一个带有`Uint8Array`内容和相应的`mimeType`的`ReadResult`。文本文件返回`string`内容。
 
-V2 后端原生支持二进制文件。当`read()`遇到二进制文件（由文件扩展名的MIME类型确定）时，它返回一个带有`Uint8Array`内容和相应的`mimeType`的`ReadResult`。文本文件返回`string`内容。
+### 支持的 MIME 类型
 
-### 支持的 MIME 类型|类别 |扩展 | MIME 类型 |
+|类别 |扩展 | MIME 类型 |
 | - | - | - |
 |图片 | `.png`、`.jpg`/`.jpeg`、`.gif`、`.webp`、`.svg`、`.heic`、`.heif` | `image/png`、`image/jpeg`、`image/gif`、`image/webp`、`image/svg+xml`、`image/heic`、`image/heif` |
 |音频| `.mp3`、`.wav`、`.aiff`、`.aac`、`.ogg`、`.flac` | `audio/mpeg`、`audio/wav`、`audio/aiff`、`audio/aac`、`audio/ogg`、`audio/flac` |
 |视频 | `.mp4`、`.webm`、`.mpeg`/`.mpg`、`.mov`、`.avi`、`.flv`、`.wmv`、`.3gpp` | `video/mp4`、`video/webm`、`video/mpeg`、`video/quicktime`、`video/x-msvideo`、`video/x-flv`、`video/x-ms-wmv`、`video/3gpp` |
 |文件 | `.pdf`、`.ppt`、`.pptx` | `application/pdf`、`application/vnd.ms-powerpoint`、`application/vnd.openxmlformats-officedocument.presentationml.presentation` |
-|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等|
+|文字| `.txt`、`.html`、`.json`、`.js`、`.ts`、`.py`等 | `text/plain`、`text/html`、`application/json`等 |
 
 ### 读取二进制文件
 
@@ -1102,11 +1126,11 @@ type FileData =
       created_at: string;           // ISO 8601 timestamp
       modified_at: string;          // ISO 8601 timestamp
     };
-```
+```从状态或存储读取时，后端可能会遇到任一格式。框架透明地处理这两者。新写入默认为 v2 格式。在旧读者需要旧格式的滚动部署期间，将 `fileFormat: "v1"` 传递给后端构造函数（例如，`new StoreBackend({ fileFormat: "v1" })`）。
 
-从状态或存储读取时，后端可能会遇到任一格式。框架透明地处理这两者。新写入默认为 v2 格式。在旧读者需要旧格式的滚动部署期间，将 `fileFormat: "v1"` 传递给后端构造函数（例如，`new StoreBackend({ fileFormat: "v1" })`）。
+## 从后端工厂迁移
 
-## 从后端工厂迁移> [!警告]
+> [!警告]
 >
 > 自 `deepagents` 1.9.0 起，后端工厂模式已被 **弃用**。直接传递预先构造的后端实例而不是工厂函数。
 
@@ -1114,7 +1138,7 @@ type FileData =
 
 ### 发生了什么变化
 
-|之前（已弃用）|之后 |
+|之前（已弃用）|之后|
 | - | - |
 | `backend=lambda rt: StateBackend(rt)` | `backend=StateBackend()` |
 | `backend=lambda rt: StoreBackend(rt)` | `backend=StoreBackend(namespace=lambda rt: (rt.server_info.user.identity,))` |
@@ -1122,9 +1146,7 @@ type FileData =
 | `backend: (config) => new StateBackend(config)` | `backend: new StateBackend()` |
 | `backend: (config) => new StoreBackend(config)` | `backend: new StoreBackend()` |
 
-### 已弃用的 API
-
-|已弃用 |更换|
+### 已弃用的 API|已弃用 |更换|
 | - | - |
 | `BackendFactory`型 |直接传递后端实例 |
 | `BackendRuntime`接口 |后端在内部解析上下文 |
@@ -1170,23 +1192,26 @@ const agent = createDeepAgent({
     }) },
   ),
 });
-```## 协议参考
+```
+
+## 协议参考
 
 后端实现`BackendProtocolV2`。所有查询方法都返回带有`{ error?: string, ...data }`的结构化结果对象。
 
 ### 必需的方法
 
 * **`ls(path: string) → LsResult`**
-  * 列出指定目录中的文件和目录（非递归）。目录的路径中有一个尾随的 `/` 和 `is_dir=true`。如果有，请包括 `is_dir`、`size`、`modified_at`。
+  * 列出指定目录中的文件和目录（非递归）。目录的路径中有一个尾随的 `/` 和 `is_dir=true`。如果可用，请包括 `is_dir`、`size`、`modified_at`。
 
 * **`read(filePath: string, offset?: number, limit?: number) → ReadResult`**
-  * 读取文件内容。对于文本文件，内容按行偏移量/限制（默认偏移量 0，限制 500）分页。对于二进制文件，将返回完整的原始 `Uint8Array` 内容以及 `mimeType` 字段集。如果文件丢失，请返回`{ error: "File '/x' not found" }`。
-
-* **`readRaw(filePath: string) → ReadRawResult`**
+  * 读取文件内容。对于文本文件，内容按行偏移量/限制（默认偏移量 0，限制 500）分页。对于二进制文件，将返回完整的原始 `Uint8Array` 内容以及 `mimeType` 字段集。如果文件丢失，则返回`{ error: "File '/x' not found" }`。* **`readRaw(filePath: string) → ReadRawResult`**
   * 将文件内容读取为原始`FileData`。返回包含时间戳的完整文件数据。
 
-* **`grep(pattern: string, path?: string | null, glob?: string | null) → GrepResult`**
-  * 搜索文件内容以查找文字文本模式。二进制文件（由 MIME 类型确定）将被跳过。失败时，返回`{ error: "..." }`。
+* **`grep(pattern: string, path?: string | null, glob?: string | null, maxCount?: number | null, options?: { ignoreCase?: boolean }) → GrepResult`**
+  * 搜索文件内容以查找文字文本模式。二进制文件（由 MIME 类型确定）将被跳过。当设置`maxCount`并且结果超过它时，切片匹配上限并设置`truncated: true`。当`options.ignoreCase`为`true`且`supportsGrepIgnoreCase`为`true`时，不区分大小写进行匹配。失败时，返回`{ error: "..." }`。
+
+* **`supportsGrepIgnoreCase?: boolean`**
+  * 当 `grep` 尊重 `options.ignoreCase` 时，设置为 `true`。仅当该标志为 `true` 时，`grep` 工具才提供 `ignore_case`。需要`deepagents>=1.17.3`。
 
 * **`glob(pattern: string, path?: string) → GlobResult`**
   * 返回与 glob 模式匹配的文件作为 `FileInfo` 条目。
@@ -1197,18 +1222,18 @@ const agent = createDeepAgent({
 * **`edit(filePath: string, oldString: string, newString: string, replaceAll?: boolean) → EditResult`**
   * 强制`oldString`的唯一性，除非`replaceAll=true`。如果没有找到，则返回错误。成功时包含`occurrences`。
 
-### 可选方法* **`uploadFiles(files: Array<[string, Uint8Array]>) → FileUploadResponse[]`** - 上传多个文件（用于沙箱后端）。
+### 可选方法
+
+* **`uploadFiles(files: Array<[string, Uint8Array]>) → FileUploadResponse[]`** - 上传多个文件（用于沙箱后端）。
 * **`downloadFiles(paths: string[]) → FileDownloadResponse[]`** - 下载多个文件（用于沙箱后端）。
 
-### 结果类型
-
-|类型 |成功领域 |错误字段 |
+### 结果类型|类型 |成功领域 |错误字段 |
 | - | - | - |
 | `ReadResult` | `content?: string \| Uint8Array`、`mimeType?: string` | `error` |
 | `ReadRawResult` | `data?: FileData` | `error` |
 | `LsResult` | `files?: FileInfo[]` | `error` |
 | `GlobResult` | `files?: FileInfo[]` | `error` |
-| `GrepResult` | `matches?: GrepMatch[]` | `error` |
+| `GrepResult` | `matches?: GrepMatch[]`、`truncated?: boolean` | `error` |
 | `WriteResult` | `path?: string` | `error` |
 | `EditResult` | `path?: string`、`occurrences?: number` | `error` |
 
@@ -1232,9 +1257,9 @@ const agent = createDeepAgent({
 > | V1方法| V2方法|返回类型更改 |
 > | - | - | - |
 > | `lsInfo(path)` | `ls(path)` | `FileInfo[]` → `LsResult` |
-> | `read(filePath, offset, limit)` | `read(filePath, offset, limit)` | `string` → `ReadResult` |
+> | `read(filePath, offset, limit)` | `read(filePath, offset, limit)` | `string` → `ReadResult`​​ |
 > | `readRaw(filePath)` | `readRaw(filePath)` | `FileData` → `ReadRawResult` |
-> | `grepRaw(pattern, path, glob)` | `grep(pattern, path, glob)` | `GrepMatch[] \| string` → `GrepResult` |
+> | `grepRaw(pattern, path, glob)` | `grep(pattern, path, glob, maxCount?, options?)` | `GrepMatch[] \| string` → `GrepResult` |
 > | `globInfo(pattern, path)` | `glob(pattern, path)` | `FileInfo[]` → `GlobResult` |
 > | `write(...)` | `write(...)` |不变 (`WriteResult`) |
 > | `edit(...)` | `edit(...)` |不变 (`EditResult`) |
@@ -1267,11 +1292,11 @@ const agent = createDeepAgent({
 ## 另请参阅
 
 * [OpenWiki](/oss/openwiki/overview)：生成持久存储库 Markdown，代理通过文件系统工具读取
-* [Memory](/oss/javascript/deepagents/memory)：文件系统支持的长期存储器
+* [Memory](/oss/javascript/deepagents/memory)：文件系统支持的长期内存
 * [Sandboxes](/oss/javascript/deepagents/sandboxes)：隔离文件系统和 shell 执行
 
 ***
 
 [Connect these docs](/use-these-docs) 通过 MCP 发送给您选择的代理以获得实时解答。
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/backends.mdx) 或[file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/oss/deepagents/backends.mdx) 或 [file an issue](https://github.com/langchain-ai/docs/issues/new/choose)。

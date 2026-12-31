@@ -580,6 +580,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Product search across thousands of retailers, with each retailer's offer and live price.
 
+> [card] [chartreuseTools](https://chartreuse.dev/docs/agents/recipes/langchain-js/?utm_source=recipe-langchain)
+>
+> Seven LangChain tools that profile tabular data, suggest one of 218 chart types by data type, and return the chart's MIT-licensed source.
+
 > [card] [check402Tool](https://github.com/agent402-dev/agent402-toolkit/tree/main/packages/langchain-tools#readme)
 >
 > check402Tool checks x402 paid APIs with one request without a payment header and reports problems in the 402 response without signing or paying.
@@ -1023,6 +1027,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > TokenRhythm JEV middleware sends a task excerpt to a paid routing API to select a configured chat model.
 
 ## Callbacks
+
+> [card] [LangWatch](/oss/javascript/integrations/providers/langwatch)
+>
+> LangWatch records LangChain model calls, chains, and tool calls as traces using Python and TypeScript callback handlers.
 
 > [card] [OpenInference](https://arize.com/docs/ax/integrations/python-agent-frameworks/langchain/langchain-tracing)
 >

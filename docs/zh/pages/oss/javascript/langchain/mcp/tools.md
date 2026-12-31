@@ -8,7 +8,7 @@
 
 [⟦T9⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter)桥接MCP服务器和LangChain代理：它发现服务器通告的工具并将其改编为标准LangChain工具。将工具从 `listTools()` 传递到 [⟦T11⟧](https://reference.langchain.com/javascript/langchain/index/createAgent)，就像传递任何其他 LangChain 工具一样。
 
-本页介绍了该桥的具体内容：识别 MCP 工具、控制其执行、处理其输出以及在调用期间服务器需要输入时进行响应。有关可运行的发现和代理示例，请参阅[MCP quickstart](/oss/javascript/langchain/mcp)。
+本页介绍了该桥的具体内容：识别 MCP 工具、控制其执行、处理其输出以及在调用期间服务器需要输入时进行响应。有关可运行的发现和代理示例，请参阅 [MCP quickstart](/oss/javascript/langchain/mcp)。
 
 ## 在代理中使用 MCP 工具
 
@@ -94,7 +94,7 @@ async function accessMultimodalToolContent(serverUrl: string) {
 }
 ```
 
-> [卡][View example trace](https://smith.langchain.com/public/ee102fc2-5182-4535-a555-86a65863ccfe/r)
+> [卡片][View example trace](https://smith.langchain.com/public/ee102fc2-5182-4535-a555-86a65863ccfe/r)
 >
 > 为此示例打开公共 LangSmith 运行。
 
@@ -199,26 +199,27 @@ tool.metadata;
 
 `annotations`保存服务器的MCP工具注释，例如`readOnlyHint`和`destructiveHint`。服务器可能会省略它们，因此该字段可以是`undefined`。
 
-防御性地读取可选元数据，因此缺失的字段会返回默认值而不是失败：
-
-此示例以及来自 `@modelcontextprotocol/client` 的 [human-in-the-loop example](#human-in-the-loop) 导入类型；将其添加为直接依赖项。
+防御性地读取可选元数据，因此缺失的字段会返回默认值而不是失败。在[MCP defaults](https://modelcontextprotocol.io/specification/latest/schema#toolannotations)中，`readOnlyHint`是`false`，`destructiveHint`是`true`，所以没有提示的工具算作破坏性的：此示例以及来自 `@modelcontextprotocol/client` 的 [human-in-the-loop example](#human-in-the-loop) 导入类型；将其添加为直接依赖项。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { DynamicStructuredTool } from "@langchain/core/tools";
 import type { ToolAnnotations } from "@modelcontextprotocol/client";
 
-/** Read the MCP destructive hint from the adapter's tool metadata. */
+/** Read the MCP hints from the adapter's tool metadata. */
 function isDestructive(tool: DynamicStructuredTool): boolean {
-  // Use optional chaining and a default so a tool missing any field returns
-  // false rather than raising.
+  // Use optional chaining and defaults so a tool missing any field does not
+  // raise. A missing hint gets the default that MCP defines for it.
   const annotations = tool.metadata?.annotations as ToolAnnotations | undefined;
-  return annotations?.destructiveHint ?? false;
+  const readOnly = annotations?.readOnlyHint ?? false;
+  return !readOnly && (annotations?.destructiveHint ?? true);
 }
 ```
 
-## 人机交互阅读注释可以让您根据服务器声明的内容来控制工具，而不是硬编码工具名称。 MCP 注释对工具进行分类，LangChain 的人机交互中间件强制执行审批策略。
+## 人机交互
 
-在工具发现期间从元数据中读取一次破坏性提示。然后为人机交互配置提供一个 `when` 谓词，用于接收每个待处理的工具调用并返回该调用是否需要批准：
+阅读注释可以让您根据服务器声明的内容来控制工具，而不是硬编码工具名称。 MCP 注释对工具进行分类，LangChain 的人机交互中间件强制执行审批策略。
+
+除非服务器将 `readOnlyHint` 设置为 `true` 或 `destructiveHint` 为 `false`，否则工具需要批准。如果服务器不发送提示，则代理会在每次工具调用时暂停。在工具发现期间读取一次元数据中的提示。然后为人机交互配置提供一个 `when` 谓词，用于接收每个待处理的工具调用并返回该调用是否需要批准：
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { DynamicStructuredTool } from "@langchain/core/tools";
@@ -234,7 +235,9 @@ import {
 
 function isDestructive(tool: DynamicStructuredTool): boolean {
   const annotations = tool.metadata?.annotations as ToolAnnotations | undefined;
-  return annotations?.destructiveHint ?? false;
+  // MCP counts a tool without hints as destructive.
+  const readOnly = annotations?.readOnlyHint ?? false;
+  return !readOnly && (annotations?.destructiveHint ?? true);
 }
 
 async function gateDestructiveTools(serverUrl: string) {
@@ -243,7 +246,7 @@ async function gateDestructiveTools(serverUrl: string) {
   });
   const tools = await adapter.listTools();
 
-  // Read the hint once, then apply the same predicate to every tool call.
+  // Read the hints once, then apply the same predicate to every tool call.
   const destructive = new Set(
     tools.filter(isDestructive).map((tool) => tool.name),
   );
@@ -283,15 +286,15 @@ const resumed = await agent.invoke(
   new Command({ resume: { decisions: [{ type: "approve" }] } }),
   config
 );
-```
-
-谓词还可以检查调用的参数。这使得工具可以自由运行以实现安全输入，并仅在有风险的情况下暂停，例如针对受保护路径的 `delete_file` 调用。
+```谓词还可以检查调用的参数。这使得工具可以自由运行以实现安全输入，并仅在有风险的情况下暂停，例如针对受保护路径的 `delete_file` 调用。
 
 通过`request.toolCall.args`访问参数。
 
-仅当工具的类型和输入值得批准时，才将元数据分类和参数检查相结合来控制工具。有关完整的审批工作流程，请参阅[Human-in-the-loop](/oss/javascript/langchain/human-in-the-loop)。## 工具执行期间的服务器请求
+仅当工具的类型和输入值得批准时，才将元数据分类和参数检查相结合来控制工具。有关完整的审批工作流程，请参阅[Human-in-the-loop](/oss/javascript/langchain/human-in-the-loop)。
 
-大多数工具在通话过程中无需向客户询问任何信息即可完成。当服务器需要输入时，[⟦T51⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter)将[elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation)显示为LangGraph[⟦T52⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)。
+## 工具执行期间的服务器请求
+
+大多数工具在通话过程中无需向客户询问任何信息即可完成。当服务器需要输入时，[⟦T59⟧](https://reference.langchain.com/javascript/langchain-mcp-adapters/MCPAdapter)将[elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation)显示为LangGraph[⟦T60⟧](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt)。
 
 ### 引出
 
@@ -299,9 +302,7 @@ const resumed = await agent.invoke(
 
 将 [checkpointer](/oss/javascript/langchain/short-term-memory) 附加到代理，并在调用和恢复它时使用相同的 `thread_id`。
 
-此示例假设预订工具询问一个日期并暂停一次。将示例日期替换为用户的答案。
-
-中断驱动的诱导需要现代 MCP 服务器，并且默认启用。在服务器上设置`elicitation: false`以选择退出。对于旧服务器，请使用 `mode: "legacy"` 配置 `onElicitation` 处理程序。如果没有检查点，要求输入的工具会失败并出现错误 `ToolMessage`，而不是暂停。
+此示例假设预订工具询问一个日期并暂停一次。将示例日期替换为用户的答案。中断驱动的诱导需要现代 MCP 服务器，并且默认启用。在服务器上设置`elicitation: false`以选择退出。对于旧服务器，请使用 `mode: "legacy"` 配置 `onElicitation` 处理程序。如果没有检查点，要求输入的工具会失败并出现错误 `ToolMessage`，而不是暂停。
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { Command, MemorySaver } from "@langchain/langgraph";
@@ -354,23 +355,25 @@ async function bookWithElicitation(serverUrl: string) {
 
 > [卡][View example trace](https://smith.langchain.com/public/048b765a-81da-4708-9d76-e06e3d8c4564/r)
 >
-> 为此示例打开公共 LangSmith 运行。`createMCPElicitationResume` addresses the answer to the interrupt that requested it.响应使用服务器的请求密钥。使用 `createMCPElicitationResume` 而不是裸露的 `{ responses }` 对象构建每个恢复值，这并没有说明它会响应哪个中断。
+> 为此示例打开公共 LangSmith 运行。
+
+`createMCPElicitationResume` 寻址请求它的中断的答案。响应使用服务器的请求密钥。使用 `createMCPElicitationResume` 而不是裸露的 `{ responses }` 对象构建每个恢复值，这并没有说明它会响应哪个中断。
 
 每个中断的`value`都是一个`MCPElicitationInterrupt`：`type: "mcp_elicitation"`、`server`、`tool`（服务器自己的工具名称，不带前缀）、`arguments`（有效工具参数）和`requests`。当同一代理也可以引发人机循环中断时，请检查`type`。
 
-当多个呼叫同时暂停时，应答每个中断。将`createMCPElicitationResume`返回的对象合并为一个`Command({ resume })`，例如`Object.assign({}, ...paused.__interrupt__!.map((q) => createMCPElicitationResume(q, answers)))`，或者继续直到`__interrupt__`为空。 A resume that answers only the first interrupt leaves the others paused.
-
-> [!注意]
+当多个呼叫同时暂停时，应答每个中断。将`createMCPElicitationResume`返回的对象合并为一个`Command({ resume })`，例如`Object.assign({}, ...paused.__interrupt__!.map((q) => createMCPElicitationResume(q, answers)))`，或者继续直到`__interrupt__`为空。仅响应第一个中断的简历会使其他中断暂停。> [!注意]
 >
-> 恢复将从头开始重新运行该工具。 Any work performed before the server asks for input can repeat. Make that work safe to repeat without duplicating side effects.
+> 恢复将从头开始重新运行该工具。在服务器请求输入之前执行的任何工作都可以重复。确保该工作可以安全地重复，而不会产生重复的副作用。
 
 每个答案都使用以下操作之一：
 
 * **`accept`**：提供与请求架构匹配的表单`content`，或在没有`content`的情况下确认 URL 交互的完成。
 * **`decline`**：拒绝提供所要求的信息。
-* **`cancel`**: Indicate that the user canceled the interaction.适配器将答案转发给服务器，服务器决定工具调用如何完成。
+* **`cancel`**：表示用户取消了交互。
 
-只有启发式才是这样回答的。适配器仅在每次调用时声明启发功能，因此需要 [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) 或 [roots](https://modelcontextprotocol.io/specification/2025-06-18/client/roots) 的工具会失败并返回 `ToolException`，其中 `createAgent` 作为错误 `ToolMessage` 返回到模型。参见[Sampling and roots](/oss/javascript/migrate/langchain-mcp-adapters#sampling-and-roots)。
+适配器将答案转发给服务器，服务器决定工具调用如何完成。
+
+只有启发式才是这样回答的。适配器仅在每次调用时声明启发功能，因此需要 [sampling](https://modelcontextprotocol.io/specification/2025-06-18/client/sampling) 或 [roots](https://modelcontextprotocol.io/specification/2025-06-18/client/roots) 的工具会失败并返回 `ToolException`，其中 `createAgent` 将作为错误 `ToolMessage` 返回到模型。参见[Sampling and roots](/oss/javascript/migrate/langchain-mcp-adapters#sampling-and-roots)。
 
 > [!注意]
 >

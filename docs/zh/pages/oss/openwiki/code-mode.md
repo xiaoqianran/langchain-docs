@@ -52,7 +52,7 @@ OPENWIKI_PAGE_CONCURRENCY=4 openwiki --update
 
 ## 有根据的主张OpenWiki 通过跟踪事实页面背后的实质性命题，使代码 wiki 能够自我纠正，而不仅仅是上次生成 Markdown 文件时。声明涵盖了未来代理所依赖的事实：行为、职责、架构、数据流、不变量、故障语义、配置和安全边界。每个声明都指向确切的存储库证据，例如`repo://src/server.ts#L40-L82`，以及声明成立时 OpenWiki 观察到的证据版本。
 
-Markdown 保持干净。结构化索赔状态位于`openwiki/.claims/`下。页面完成保留已核对的索赔，将验证项目纳入 OKF 前言，并在标记页面作业完成之前证明完整的结果。接地声明适用于存储库代码维基和存储库证据。连接器派生的事实，包括仅限LangSmith的观察结果，不包含在声明中。更新很少协调索赔。页面工作人员提交需要注意的声明的决定（确认、修改、添加或撤回）。未受影响的索赔保留其稳定的标识符，并且不会通过模型往返其陈述和证据。主机驱动的运行通过可选的 `openwiki_inspect_page_claims` MCP 工具公开当前页面的完整声明集。
+Markdown 保持干净。结构化索赔状态位于`openwiki/.claims/`下。页面完成会保留已核对的索赔，将验证项目纳入 OKF 前端内容，并在标记页面作业完成之前证明完整的结果。接地声明适用于存储库代码维基和存储库证据。连接器派生的事实，包括仅LangSmith 的观察结果，不包含在声明中。更新很少协调索赔。页面工作人员提交需要注意的声明的决定（确认、修改、添加或撤回）。未受影响的索赔保留其稳定的标识符，并且不会通过模型往返其陈述和证据。主机驱动的运行通过可选的 `openwiki_inspect_page_claims` MCP 工具公开当前页面的完整声明集。
 
 ## 降价输出
 
@@ -60,23 +60,27 @@ OpenWiki 的持久输出是 Markdown (OKF)，而不是静态 HTML 站点。要�
 
 ## 开放知识格式
 
-OpenWiki 在代码和个人模式下发布 [Google Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) v0.2 包：* **概念** 是一个普通的 wiki Markdown 页面（一个主题文件）。每个概念都有 YAML 前面的内容和非空 `type`；其他标准字段是可选的
+OpenWiki 在代码和个人模式下发布 [Google Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) v0.3 包：
+
+> [!注意]
+>
+> OKF v0.3 需要 OpenWiki v0.10.0 或更高版本。 OpenWiki v0.4.0 到 v0.9.0 生成 v0.2 捆绑包。* **概念** 是一个普通的 wiki Markdown 页面（一个主题文件）。每个概念都有 YAML 前面的内容和非空 `type`；其他标准字段是可选的
 * 新的和新初始化的页面接收`generated: {by, at}`。在更新期间，任何正文变化（包括空白）都会使标记前进；未改变的正文会保留其先前的事件，而仅前部内容的更改不会推进它。生产者被标记为`openwiki/<version>`（或编码代理主机）
 * 存储库页面项目将索赔证据纳入`sources`。 OpenWiki 协调其确定性识别的条目，同时保留独立创作的来源
 * 仅在成功提交页面协调非空完整声明集、通过最终证据复查并保留声明 sidecar 后，存储库页面才会收到`verified: {by: openwiki/<version>, at: ...}`
-* `index.md`和`log.md`是**保留**脚手架文件，而不是概念。根索引声明 `okf_version: "0.2"`
-* 可选的 v0.2 来源、信任和生命周期系列（`sources`、`verified`、`status`、`stale_after`）在存在时进行验证。生产者定义的扩展字段在更新和迁移中保留
+* `index.md`和`log.md`是**保留**脚手架文件，而不是概念。根索引声明 `okf_version: "0.3"` 并在重新生成索引时保留现有的根前置键，例如 `title`、`description`、`license` 和扩展键* 可选的 v0.3 来源、信任和生命周期系列（`sources`、`verified`、`status`、`stale_after`）在存在时进行验证。生产者定义的扩展字段在更新和迁移中保留
+* Front-matter 修复接受仅日期 (`YYYY-MM-DD`) 时间戳、带有小写 `t` 或 `z` 或闰秒的 RFC 3339 日期时间，以及 `draft`、`stable` 和 `deprecated` 之外的任何 `status` 值。搜索将 `draft` 和 `stable` 之外的 `status` 值视为非当前值，并将其像 `deprecated` 一样排除
 * 概念文档之间的标准 Markdown 链接表达了关系
 
-## LangSmith 连接器**LangSmith** 连接器丰富了代码 wiki：它为您选择的项目提取最近的 LangSmith 跟踪（工具调用、结果和延迟），因此存储库文档反映了代码在运行时的行为方式，而不仅仅是源代码的内容。
+## LangSmith 连接器
+
+**LangSmith** 连接器丰富了代码 wiki：它为您选择的项目提取最近的 LangSmith 跟踪（工具调用、结果和延迟），因此存储库文档反映了代码在运行时的行为方式，而不仅仅是源代码的内容。
 
 在`openwiki --init`期间以代码模式进行配置。从源菜单中，添加 LangSmith，选择您的工作区区域（美国、欧盟或亚太地区），然后列出要记录的项目。 OpenWiki 编写了一个提交的 `openwiki/.langsmith.json` 来命名工作空间和项目（而不是密钥本身）。 API 密钥是从环境中读取的：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 OPENWIKI_LANGSMITH_API_KEY="<your-langsmith-key>"
-```
-
-在本地，设置向导可以将其保存到`~/.openwiki/.env`。在 CI 中，将其设置为存储库机密并将其导出以供运行。
+```在本地，设置向导可以将其保存到`~/.openwiki/.env`。在 CI 中，将其设置为存储库机密并将其导出以供运行。
 
 LangSmith 键是工作区和区域绑定的。要跨多个工作区记录项目，请为每个工作区添加一个条目，每个条目都有自己的密钥，名为 `OPENWIKI_LANGSMITH_API_KEY_2`、`OPENWIKI_LANGSMITH_API_KEY_3` 等。连接器与美国 (`api.smith.langchain.com`)、欧盟 (`eu.api.smith.langchain.com`) 和亚太地区 (`apac.api.smith.langchain.com`) 官方主机进行通信。
 
@@ -88,9 +92,9 @@ LangSmith 键是工作区和区域绑定的。要跨多个工作区记录项目�
 secrets/
 *.log
 !logs/keep.log
-```当 `.openwikiignore` 具有活动规则时，OpenWiki 会过滤文件系统发现并限制 shell 执行，以便忽略的路径不会运行。存储库代理使用受限文件系统工具，而不是任意主机 shell 命令或不受限制的存储库检查。
+```
 
-> [!注意]
+当 `.openwikiignore` 具有活动规则时，OpenWiki 会过滤文件系统发现并限制 shell 执行，以便忽略的路径不会运行。存储库代理使用受限文件系统工具，而不是任意主机 shell 命令或不受限制的存储库检查。> [!注意]
 >
 > 这是一个读取边界：忽略的路径永远不会在生成的文档中读取、扫描或复制。它并不保证某个主题永远不会被提及，因为代理仍然可以从其他允许的证据（例如测试、自述文件、提交消息或现有的 wiki）推断出被忽略的区域。
 
@@ -106,13 +110,13 @@ npm install mermaid jsdom
 
 当解析器存在时，OpenWiki 使用它。当它不存在时，OpenWiki 会退回到轻量级检查。无论哪种方式，图表生成都是有效的。
 
-## 自定义 wiki 简介编辑 `openwiki/INSTRUCTIONS.md` 来引导存储库文档的范围、优先级和首选写作约定（例如语气、术语以及要强调或跳过的内容）。 OpenWiki 在初始化和更新运行时读取此文件。您还可以在聊天中要求 OpenWiki 修改简介：
+## 自定义 wiki 简介
+
+编辑 `openwiki/INSTRUCTIONS.md` 来引导存储库文档的范围、优先级和首选写作约定（例如语气、术语以及要强调或跳过的内容）。 OpenWiki 在初始化和更新运行时读取此文件。您还可以在聊天中要求 OpenWiki 修改简介：
 
 ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 openwiki "Update openwiki/INSTRUCTIONS.md to prioritize the public API and skip internal tooling"
-```
-
-正常的 `--init` 和 `--update` 运行不会重写此文件。
+```正常的 `--init` 和 `--update` 运行不会重写此文件。
 
 ## 另请参阅
 

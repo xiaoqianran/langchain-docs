@@ -201,7 +201,7 @@ tool.metadata;
 
 `annotations` holds the server's MCP tool annotations, such as `readOnlyHint` and `destructiveHint`. A server may omit them, so the field can be `undefined`.
 
-Read optional metadata defensively, so a missing field returns a default rather than failing:
+Read optional metadata defensively, so a missing field returns a default rather than failing. In the [MCP defaults](https://modelcontextprotocol.io/specification/latest/schema#toolannotations), `readOnlyHint` is `false` and `destructiveHint` is `true`, so a tool without hints counts as destructive:
 
 This example and the [human-in-the-loop example](#human-in-the-loop) import types from `@modelcontextprotocol/client`; add it as a direct dependency.
 
@@ -209,12 +209,13 @@ This example and the [human-in-the-loop example](#human-in-the-loop) import type
 import type { DynamicStructuredTool } from "@langchain/core/tools";
 import type { ToolAnnotations } from "@modelcontextprotocol/client";
 
-/** Read the MCP destructive hint from the adapter's tool metadata. */
+/** Read the MCP hints from the adapter's tool metadata. */
 function isDestructive(tool: DynamicStructuredTool): boolean {
-  // Use optional chaining and a default so a tool missing any field returns
-  // false rather than raising.
+  // Use optional chaining and defaults so a tool missing any field does not
+  // raise. A missing hint gets the default that MCP defines for it.
   const annotations = tool.metadata?.annotations as ToolAnnotations | undefined;
-  return annotations?.destructiveHint ?? false;
+  const readOnly = annotations?.readOnlyHint ?? false;
+  return !readOnly && (annotations?.destructiveHint ?? true);
 }
 ```
 
@@ -222,7 +223,7 @@ function isDestructive(tool: DynamicStructuredTool): boolean {
 
 Reading annotations lets you gate a tool based on what the server declares about it, rather than hardcoding tool names. The MCP annotation classifies the tool and LangChain's human-in-the-loop middleware enforces the approval policy.
 
-Read the destructive hint from metadata once during tool discovery. Then give the human-in-the-loop configuration a `when` predicate that receives each pending tool call and returns whether the call needs approval:
+A tool needs approval unless the server sets `readOnlyHint` to `true` or `destructiveHint` to `false`. If a server sends no hints, the agent pauses on every tool call. Read the hints from metadata once during tool discovery. Then give the human-in-the-loop configuration a `when` predicate that receives each pending tool call and returns whether the call needs approval:
 
 ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import type { DynamicStructuredTool } from "@langchain/core/tools";
@@ -238,7 +239,9 @@ import {
 
 function isDestructive(tool: DynamicStructuredTool): boolean {
   const annotations = tool.metadata?.annotations as ToolAnnotations | undefined;
-  return annotations?.destructiveHint ?? false;
+  // MCP counts a tool without hints as destructive.
+  const readOnly = annotations?.readOnlyHint ?? false;
+  return !readOnly && (annotations?.destructiveHint ?? true);
 }
 
 async function gateDestructiveTools(serverUrl: string) {
@@ -247,7 +250,7 @@ async function gateDestructiveTools(serverUrl: string) {
   });
   const tools = await adapter.listTools();
 
-  // Read the hint once, then apply the same predicate to every tool call.
+  // Read the hints once, then apply the same predicate to every tool call.
   const destructive = new Set(
     tools.filter(isDestructive).map((tool) => tool.name),
   );

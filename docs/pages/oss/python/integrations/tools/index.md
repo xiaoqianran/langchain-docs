@@ -690,6 +690,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Claw Messenger`](https://www.clawmessenger.com/blog/langchain-imessage-integration) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-claw-messenger/month)](https://pypi.org/project/langchain-claw-messenger/) |
 | [`AproxPayProxyGetTool`](https://github.com/aproxpay/langchain-aproxpay) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-aproxpay/month)](https://pypi.org/project/langchain-aproxpay/) |
 | [`MagicHourToolkit`](https://docs.magichour.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-magic-hour/month)](https://pypi.org/project/langchain-magic-hour/) |
+| [`AskCrawlAnswer`](https://www.askcrawl.com/integrations/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-askcrawl/month)](https://pypi.org/project/langchain-askcrawl/) |
 | [`ApprovalRequiredTool`](https://useagentgate.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agentgate/month)](https://pypi.org/project/langchain-agentgate/) |
 | [`KeiroSearchTool`](https://github.com/Keirolabs-API/langchain-keiro) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-keiro/month)](https://pypi.org/project/langchain-keiro/) |
 | [`ILoveVideoEditorTool`](https://github.com/ilovevideoeditor/langchain-ilovevideoeditor) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ilovevideoeditor/month)](https://pypi.org/project/langchain-ilovevideoeditor/) |
@@ -737,6 +738,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`MinnsDBMemory`](https://github.com/Minns-ai/langgraph-minnsdb#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-minnsdb/month)](https://pypi.org/project/langgraph-minnsdb/) |
 | [`FarlookExtract`](https://github.com/farlookhq/langchain-farlook#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-farlook/month)](https://pypi.org/project/langchain-farlook/) |
 | [`FarlookSearch`](https://github.com/farlookhq/langchain-farlook#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-farlook/month)](https://pypi.org/project/langchain-farlook/) |
+| [`CueHuman`](https://cuehuman.ai/docs#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cuehuman/month)](https://pypi.org/project/langchain-cuehuman/) |
 | [`TempGuru`](https://tempguru.co/ai-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/tempguru/month)](https://pypi.org/project/tempguru/) |
 | [`SerpWizSearchRun`](https://github.com/serpwiz/langchain-serpwiz#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-serpwiz/month)](https://pypi.org/project/langchain-serpwiz/) |
 | [`MakeVTuberToolkit`](https://makevtuber.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-makevtuber/month)](https://pypi.org/project/langchain-makevtuber/) |
@@ -745,6 +747,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`FileverityToolkit`](https://fileverity.com/en/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-fileverity/month)](https://pypi.org/project/langchain-fileverity/) |
 | [`AskPullToolkit`](https://github.com/askpull/langchain-askpull) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-askpull/month)](https://pypi.org/project/langchain-askpull/) |
 | [`ReceiptEditToolkit`](https://receiptedit.com/developers) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-receiptedit/month)](https://pypi.org/project/langchain-receiptedit/) |
+| [`SearloSearchResults`](https://searlo.tech/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-searlo/month)](https://pypi.org/project/langchain-searlo/) |
 | [`ZuvoSignToolkit`](https://github.com/zuvosign/langchain-zuvosign#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-zuvosign/month)](https://pypi.org/project/langchain-zuvosign/) |
 | [`ScriptPacingLintToolkit`](https://sagacut.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-script-pacing-lint/month)](https://pypi.org/project/langchain-script-pacing-lint/) |
 | [`PortraitPhotoLintToolkit`](https://looksmaxscale.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-portrait-photo-lint/month)](https://pypi.org/project/langchain-portrait-photo-lint/) |

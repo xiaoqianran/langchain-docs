@@ -4,19 +4,19 @@
 
 # 工具
 
-Load MCP tools into LangChain agents, control their execution, and handle server results and requests.
+将MCP工具加载到LangChain代理中，控制其执行，并处理服务器结果和请求。
 
 > [!注意]
 >
-> The `langchain.mcp` namespace requires `langchain[mcp]>=1.4.0` and is in beta. API 可能会更改。
+> `langchain.mcp` 命名空间需要 `langchain[mcp]>=1.4.0` 并且处于测试阶段。 API 可能会更改。
 
-[⟦T11⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter) bridges MCP servers and LangChain agents: it discovers the tools a server advertises and adapts them into standard LangChain tools. Pass the tools from `list_tools()` to [⟦T13⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent) as you would any other LangChain tool.
+[⟦T11⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)桥接MCP服务器和LangChain代理：它发现服务器通告的工具并将其改编为标准LangChain工具。将工具从 `list_tools()` 传递到 [⟦T13⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)，就像传递任何其他 LangChain 工具一样。
 
-本页介绍了该桥的具体内容：识别 MCP 工具、控制其执行、处理其输出以及在调用期间服务器需要输入时进行响应。 For the runnable discovery-and-agent example, see the [MCP quickstart](/oss/python/langchain/mcp).
+本页介绍了该桥的具体内容：识别 MCP 工具、控制其执行、处理其输出以及在调用期间服务器需要输入时进行响应。有关可运行的发现和代理示例，请参阅 [MCP quickstart](/oss/python/langchain/mcp)。
 
 ## 在代理中使用 MCP 工具
 
-Discover the server's catalog with [⟦T14⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter/list_tools), then give the returned tools to [⟦T15⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent).从代理的角度来看，它们的行为类似于 LangChain 工具：模型选择一个工具，LangChain 调用它，并将生成的 [⟦T16⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) 返回给模型。
+使用[⟦T14⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter/list_tools)发现服务器的目录，然后将返回的工具交给[⟦T15⟧](https://reference.langchain.com/python/langchain/agents/factory/create_agent)。从代理的角度来看，它们的行为类似于 LangChain 工具：模型选择一个工具，LangChain 调用它，并将生成的 [⟦T16⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) 返回给模型。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -89,7 +89,7 @@ async def access_multimodal_tool_content(server) -> dict:
 
 ### 结构化内容
 
-当工具返回结构化内容时，适配器将其作为工件附加到 [⟦T25⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，而不是将其折叠到模型可见文本中。运行代理，然后从结果中的 [⟦T27⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) 实例中读取 `artifact`：
+当工具返回结构化内容时，适配器将其作为工件附加到[⟦T25⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage)，而不是将其折叠到模型可见文本中。运行代理，然后从结果中的 [⟦T27⟧](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) 实例中读取 `artifact`：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents import create_agent
@@ -185,27 +185,28 @@ tool.metadata
 # }
 ```每个嵌套字段都是可选的：服务器可以提供工具注释、`_meta`、服务器身份、这些的任意组合，或者不提供。 `annotations`包含`read_only_hint`、`destructive_hint`等MCP提示； `_meta`是服务器提供的不透明元数据； `server` 标识宣传该工具的 MCP 实现。
 
-防御性地读取可选元数据，因此缺失的字段会返回默认值而不是失败：
+防御性地读取可选元数据，因此缺失的字段会返回默认值而不是失败。在[MCP defaults](https://modelcontextprotocol.io/specification/latest/schema#toolannotations)中，`readOnlyHint`是`false`，`destructiveHint`是`true`，所以没有提示的工具算作破坏性的：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.tools import BaseTool
 
 
 def is_destructive(tool: BaseTool) -> bool:
-    """Read the MCP destructive hint off the adapter's tool metadata."""
-    # Chain `.get` with defaults so a tool missing any nested field returns
-    # False rather than raising.
+    """Read the MCP hints off the adapter's tool metadata."""
+    # Chain `.get` with defaults so a tool missing any nested field does not
+    # raise. A missing hint gets the default that MCP defines for it.
     annotations = (
         (tool.metadata or {}).get("mcp", {}).get("tool", {}).get("annotations", {})
     )
-    return annotations.get("destructive_hint", False)
+    read_only = annotations.get("read_only_hint", False)
+    return not read_only and annotations.get("destructive_hint", True)
 ```
 
 ## 人机交互
 
-阅读注释可以让您根据服务器声明的内容来控制工具，而不是硬编码工具名称。 MCP 注释对工具进行分类，LangChain 的人机循环中间件强制执行批准策略。
+阅读注释可以让您根据服务器声明的内容来控制工具，而不是硬编码工具名称。 MCP 注释对工具进行分类，LangChain 的人机交互中间件强制执行审批策略。
 
-在工具发现期间从元数据中读取一次破坏性提示。然后为人机交互配置提供一个 `when` 谓词，用于接收每个待处理的工具调用并返回该调用是否需要批准：
+除非服务器将 `readOnlyHint` 设置为 `true` 或 `destructiveHint` 为 `false`，否则工具需要批准。如果服务器不发送提示，则代理会在每次工具调用时暂停。在工具发现期间读取一次元数据中的提示。然后为人机交互配置提供一个 `when` 谓词，用于接收每个待处理的工具调用并返回该调用是否需要批准：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langchain.agents.middleware import HumanInTheLoopMiddleware
@@ -215,18 +216,20 @@ from langchain.tools.tool_node import ToolCallRequest
 
 
 def is_destructive(tool: BaseTool) -> bool:
-    """Read the MCP destructive hint off the adapter's tool metadata."""
+    """Read the MCP hints off the adapter's tool metadata."""
     annotations = (
         (tool.metadata or {}).get("mcp", {}).get("tool", {}).get("annotations", {})
     )
-    return annotations.get("destructive_hint", False)
+    # MCP counts a tool without hints as destructive.
+    read_only = annotations.get("read_only_hint", False)
+    return not read_only and annotations.get("destructive_hint", True)
 
 
 async def gate_destructive_tools(server):
     async with MCPAdapter(server) as adapter:
         tools = await adapter.list_tools()
 
-        # Read the destructive hint from metadata once, then let a callable
+        # Read the hints from metadata once, then let a callable
         # decide per call. One config covers whatever destructive tools a
         # server exposes, without hardcoding tool names.
         destructive = {tool.name for tool in tools if is_destructive(tool)}
@@ -246,9 +249,7 @@ async def gate_destructive_tools(server):
             middleware=[HumanInTheLoopMiddleware(interrupt_on=interrupt_on)],
             checkpointer=InMemorySaver(),
         )
-```
-
-当代理调用谓词门控的工具时，运行会暂停。批准调用以运行它，或拒绝它以跳过该工具并告诉模型：
+```当代理调用谓词门控的工具时，运行会暂停。批准调用以运行它，或拒绝它以跳过该工具并告诉模型：
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langgraph.types import Command
@@ -257,7 +258,9 @@ from langgraph.types import Command
 resumed = await agent.ainvoke(
     Command(resume={"decisions": [{"type": "approve"}]}), config
 )
-```谓词还可以检查调用的参数。这使得工具可以自由运行以实现安全输入，并仅在有风险的情况下暂停，例如针对受保护路径的 `delete_file` 调用。
+```
+
+谓词还可以检查调用的参数。这使得工具可以自由运行以实现安全输入，并仅在有风险的情况下暂停，例如针对受保护路径的 `delete_file` 调用。
 
 通过`request.tool_call["args"]`访问参数。
 
@@ -265,15 +268,13 @@ resumed = await agent.ainvoke(
 
 ## 工具执行期间的服务器请求
 
-大多数工具在通话过程中无需向客户询问任何信息即可完成。当服务器需要输入时，[⟦T53⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)将[elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation)表面为LangGraph[⟦T54⟧](https://reference.langchain.com/python/langgraph/types/interrupt)。
+大多数工具在通话过程中无需向客户询问任何信息即可完成。当服务器需要输入时，[⟦T61⟧](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter)将[elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation)显示为LangGraph[⟦T62⟧](https://reference.langchain.com/python/langgraph/types/interrupt)。
 
 ### 引出
 
 [Elicitation](https://modelcontextprotocol.io/specification/draft/client/elicitation) 让 MCP 服务器在工具调用期间请求输入。适配器通过 LangGraph 中断暂停运行。您的应用程序向用户提出请求，并根据用户的回答继续运行。当通过其 MCP 端点公开的代理暂停时，代理服务器会以这种方式请求输入。欲了解更多信息，请参阅[Human-in-the-loop over MCP](/langsmith/server-mcp-elicitation)。
 
-将 [checkpointer](/oss/python/langchain/short-term-memory) 附加到代理，并在调用和恢复它时使用相同的 `thread_id`。
-
-此示例假设预订工具询问一个日期并暂停一次。将示例日期替换为用户的答案。
+将 [checkpointer](/oss/python/langchain/short-term-memory) 附加到代理，并在调用和恢复它时使用相同的 `thread_id`。此示例假设预订工具询问一个日期并暂停一次。将示例日期替换为用户的答案。
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from typing import Any
@@ -308,9 +309,11 @@ async def book_with_elicitation(server) -> dict:
         return await agent.ainvoke(
             Command(resume={"responses": {question["key"]: answer}}), config
         )
-```默认情况下，诱导处于启用状态。适配器通告该功能并驱动中断循环。已经带有自己的启发处理程序的预构建客户端将受到尊重，而不是被覆盖。
+```
 
-使用`Command(resume={"responses": {key: answer}})`继续。中断负载和应答类型位于`langchain.mcp.elicitation`。
+默认情况下，诱导处于启用状态。适配器通告该功能并驱动中断循环。已经带有自己的启发处理程序的预构建客户端将受到尊重，而不是被覆盖。
+
+使用 `Command(resume={"responses": {key: answer}})` 继续。中断负载和应答类型位于`langchain.mcp.elicitation`。
 
 > [!注意]
 >
@@ -318,7 +321,7 @@ async def book_with_elicitation(server) -> dict:
 
 每个答案都使用以下操作之一：
 
-* **`accept`**：提供与请求架构匹配的表单`content`，或确认 URL 交互完成而无需 `content`。
+* **`accept`**：提供与请求架构匹配的表单`content`，或在没有`content`的情况下确认 URL 交互的完成。
 * **`decline`**：拒绝提供所要求的信息。
 * **`cancel`**：表示用户取消了交互。
 

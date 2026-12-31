@@ -6,13 +6,13 @@
 
 用于规划、子代理和文件系统上下文的代理工具，可作为 LangSmith 托管代理或 Deep Agents SDK 使用
 
-Deep Agents 是[agent harness](/oss/javascript/concepts/products#agent-harnesses-like-the-deep-agents-sdk)，适用于复杂、多步骤的工作。它在 LangChain 和 LangGraph 之上添加了规划、用于上下文的虚拟文件系统、子代理生成和长期内存。在流行的基准测试中，Deep Agents 与每个前沿模型的原生线束相比具有竞争力，而且通常成本更低。有关结果，请参阅[Benchmarks](/oss/javascript/deepagents/benchmarks)。
+Deep Agents 是[agent harness](/oss/javascript/concepts/products#agent-harnesses-like-the-deep-agents-sdk)，适用于复杂、多步骤的工作。它在 LangChain 和 LangGraph 之上添加了规划、用于上下文的虚拟文件系统、子代理生成和长期内存。在流行的基准测试中，Deep Agents 与每个前沿模型的原生线束具有竞争力，而且通常成本更低。有关结果，请参阅[Benchmarks](/oss/javascript/deepagents/benchmarks)。
 
 从[LangSmith Managed Agents](/langsmith/javascript/managed-agents-overview)开始运行生产代理，而无需管理基础设施。或者，为了在使用相同 Deep Agents 线束时获得最大灵活性，请自行使用 [Deep Agents SDK](#self-host-with-the-sdk) 和主机代理，或运行自定义 [Agent Server](/langsmith/agent-server)。
 
 > [!提示]
 >
-> [⟦T10⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
+> [⟦T10⟧](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) 技能可帮助您的编码代理在 Deep Agents、LangGraph 和 LangChain 之间进行选择，并使用其当前的 API。要安装它，请参阅[LangSmith skills](/langsmith/skills)。
 
 ## 选择如何运行Deep Agents
 
@@ -20,12 +20,12 @@ Deep Agents 是[agent harness](/oss/javascript/concepts/products#agent-harnesses
 >
 > 使用托管部署基础架构构建深度代理，以执行复杂、长时间运行的任务。 LangSmith 运行线束、代理服务器、沙箱和计划。> [卡][Deep Agents SDK](#self-host-with-the-sdk)
 >
-> 相同的深层代理具有最大的灵活性。您自己托管代理，或者当您需要对运行时进行更多控制时运行自定义代理服务器。
+> 相同的深度代理利用具有最大的灵活性。您自己托管代理，或者当您需要对运行时进行更多控制时运行自定义代理服务器。
 
 Deep Agents 包括以下功能：
 
 * **在环境中采取行动**：通过工具采取行动，读写文件，执行代码
-* **连接到您的数据**：在正确的时刻加载记忆、技能和领域知识
+* **连接到您的数据**：在适当的时刻加载记忆、技能和领域知识
 * **管理不断增长的环境**：总结历史并在长期运行中卸载大量结果
 * **并行化任务**：委托给在隔离上下文窗口中运行的通用或专用子代理
 * **留在循环中**：在关键决策点暂停以供人工批准
@@ -119,7 +119,7 @@ Deep Agents 是["agent harness"](/oss/javascript/concepts/products#agent-harness
 
 有关定义自定义工具、使用 MCP 服务器以及内置线束工具的完整列表的更多信息，请参阅[Tools](/oss/javascript/deepagents/tools)。
 
-### 虚拟文件系统访问该工具提供了一个可配置的虚拟文件系统，可以由不同的 [pluggable backends](/oss/javascript/deepagents/backends) 支持：内存状态、本地磁盘、LangGraph 存储、复合路由或具有 [permission rules](/oss/javascript/deepagents/permissions) 用于读写访问的自定义后端。
+### 虚拟文件系统访问该工具提供了一个可配置的虚拟文件系统，可以由不同的[pluggable backends](/oss/javascript/deepagents/backends)支持：内存状态、本地磁盘、LangGraph存储、复合路由或具有[permission rules](/oss/javascript/deepagents/permissions)用于读写访问的自定义后端。
 
 后端支持以下文件系统操作：
 
@@ -130,7 +130,7 @@ Deep Agents 是["agent harness"](/oss/javascript/concepts/products#agent-harness
 | `write_file` |创建新文件 |
 | `edit_file` |在文件中执行精确的字符串替换（使用全局替换模式）|
 | `glob` |查找匹配模式的文件（例如，`**/*.py`）|
-| `grep` |使用多种输出模式搜索文件内容（仅文件、带上下文的内容或计数）|
+| `grep` |使用多种输出模式搜索文件内容（仅文件、带有上下文的内容或计数）。通过`ignore_case`（`deepagents>=1.17.3`）支持不区分大小写的匹配。 |
 | `execute` |在环境中运行 shell 命令（仅适用于[sandbox backends](/oss/javascript/deepagents/sandboxes)）|> [accordion] 支持的多模式文件扩展名
 >
 > |类型 |扩展 |
@@ -159,7 +159,7 @@ Deep Agents 是["agent harness"](/oss/javascript/concepts/products#agent-harness
 > });
 > ```
 >
-> 通过 `excludedMiddleware` 移除 [⟦T49⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware) 本身被故意拒绝——[Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack) 中需要脚手架。使用 `excludedTools` 仅隐藏模型可见的工具表面并将中间件保留在适当的位置。要删除 `task` 工具，请参阅[Running without subagents](/oss/javascript/deepagents/subagents#running-without-subagents)。
+> 通过 `excludedMiddleware` 移除 [⟦T51⟧](https://reference.langchain.com/javascript/deepagents/middleware/createFilesystemMiddleware) 本身被故意拒绝——它需要在 [Deep Agents stack](/oss/javascript/deepagents/customization#deep-agents-stack) 中搭建脚手架。使用 `excludedTools` 仅隐藏模型可见的工具表面并将中间件保留在适当的位置。要删除 `task` 工具，请参阅[Running without subagents](/oss/javascript/deepagents/subagents#running-without-subagents)。
 
 虚拟文件系统由其他几个工具功能使用，例如技能、内存、代码执行和上下文管理。
 您还可以在为 Deep Agents 构建自定义工具和中间件时使用文件系统。
@@ -185,13 +185,13 @@ Deep Agents 是["agent harness"](/oss/javascript/concepts/products#agent-harness
 ### 代码执行
 
 Deep Agents支持两种方式执行代码：* [Sandbox backends](/oss/javascript/deepagents/sandboxes) 在隔离环境中公开用于 shell 命令的 `execute` 工具。
-* [Interpreters](/oss/javascript/deepagents/interpreters) 添加一个 `eval` 工具，在作用域 QuickJS 运行时中运行 JavaScript。
+* [Interpreters](/oss/javascript/deepagents/interpreters) 添加一个 `eval` 工具，该工具可在限定范围的 QuickJS 运行时中运行 JavaScript。
 
 当代理需要安装依赖项、运行测试、调用 CLI 或使用操作系统文件系统时，请使用沙箱后端。沙箱后端实现`SandboxBackendProtocolV2`；当检测到时，该工具会将 `execute` 工具添加到代理的可用工具中。
 
 当代理需要轻量级可编程层用于循环、批处理、确定性数据转换或编程工具调用时，请使用解释器。解释器不提供 shell 访问、软件包安装或文件系统和网络访问。
 
-有关沙箱设置、提供程序和文件传输 API，请参阅 [Sandboxes](/oss/javascript/deepagents/sandboxes)。关于QuickJS运行时和编程工具调用，请参见[Interpreters](/oss/javascript/deepagents/interpreters)。
+有关沙箱设置、提供程序和文件传输 API，请参阅 [Sandboxes](/oss/javascript/deepagents/sandboxes)。对于 QuickJS 运行时和编程工具调用，请参阅[Interpreters](/oss/javascript/deepagents/interpreters)。
 
 ### 流媒体
 
@@ -212,11 +212,11 @@ Deep Agents支持两种方式执行代码：* [Sandbox backends](/oss/javascript
 
 Deep Agents 以渐进式披露的方式加载技能：代理在启动时读取`SKILL.md` frontmatter，然后仅在任务需要时才读取完整的技能内容。这使得启动上下文保持紧凑，同时仍然可以按需提供丰富的功能。
 
-有关更多信息，请参阅[Skills](/oss/javascript/deepagents/skills)。
+欲了解更多信息，请参阅[Skills](/oss/javascript/deepagents/skills)。
 
 ＃＃＃ 记忆记忆为您的深层代理提供跨对话的持久上下文，例如编码风格、偏好、约定和项目指南。
 
-内存使用您在创建代理时通过 `memory` 参数传递的[⟦T71⟧ files](https://agents.md/)。与技能不同，内存文件始终会加载，内容存储在配置的后端（`StateBackend`、`StoreBackend`或`FilesystemBackend`）中。
+内存使用您在创建代理时通过 `memory` 参数传递的[⟦T73⟧ files](https://agents.md/)。与技能不同的是，内存文件始终会加载，内容存储在配置的后端（`StateBackend`、`StoreBackend`或`FilesystemBackend`）中。
 
 代理还可以根据交互和反馈更新记忆，因此偏好和模式可以继续下去，而无需在每个线程中重述它们。
 
@@ -241,7 +241,7 @@ Deep Agents 以渐进式披露的方式加载技能：代理在启动时读取`S
 
 当模型是 `ChatAnthropic` 实例时，例如从 `anthropic:` 模型字符串创建的模型或基岩模型（Claude 或 Nova），默认情况下会启用提示缓存。无需配置。`langsmith:anthropic/...`模型字符串使用`ChatOpenAI`，因此`ChatAnthropic`缓存中间件不适用。手动配置请参见[Use prompt caching](/langsmith/llm-gateway-api-formats#use-prompt-caching)。
 
-对于其他提供商，请参阅 [Middleware integrations](/oss/javascript/integrations/middleware) 了解可用的特定于提供商的缓存中间件。
+对于其他提供程序，请参阅 [Middleware integrations](/oss/javascript/integrations/middleware) 了解可用的特定于提供程序的缓存中间件。
 
 ## 代表团
 
@@ -262,7 +262,7 @@ Deep Agents 以渐进式披露的方式加载技能：代理在启动时读取`S
 * 能力较差的模型受益于明确的问责工具
 * 从代理状态传输进度的 UI（参见 [Todo list](/oss/javascript/deepagents/frontend/todo-list)）
 
-将 [⟦T84⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) 传递给中间件参数，为代理提供一个 `write_todos` 工具，用于在执行期间维护结构化任务列表。
+将 [⟦T86⟧](https://reference.langchain.com/javascript/langchain/index/todoListMiddleware) 传递给中间件参数，为代理提供一个 `write_todos` 工具，用于在执行期间维护结构化任务列表。
 
 ```ts Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { createDeepAgent } from "deepagents";
@@ -358,13 +358,13 @@ const agent = await createDeepAgent({
 ### 子代理
 
 该工具包括一个内置的`task`工具，可让主代理为隔离、长时间运行、多步骤或并行任务创建临时子代理。
-有两种子代理类型可用：同步子代理（默认）阻止主管直到它们返回单个报告，并且 [async subagents](/oss/javascript/deepagents/async-subagents) 并行运行并通过启动、检查、更新和取消工具支持飞行中控制。
+有两种子代理类型可用：同步子代理（默认）阻止主管，直到它们返回单个报告，并且[async subagents](/oss/javascript/deepagents/async-subagents)并行运行并通过启动、检查、更新和取消工具支持飞行中控制。
 
 子代理执行提供：* **隔离或继承的上下文**：默认情况下，每次调用都会创建一个具有自己的上下文（`mode: "isolated"`）的新代理实例。使用 `mode: "fork"` 继承父级的完整对话历史记录。参见[Forked subagents](/oss/javascript/deepagents/subagents#forked-subagents)。
 * **自主执行**：子代理独立运行直到完成。
 * **单次切换**：它将一份最终报告返回给主代理。
-* **可配置策略**：使用[default ⟦T92⟧ subagent](/oss/javascript/deepagents/subagents#default-subagent)（默认启用）或定义[custom subagents](/oss/javascript/deepagents/subagents#custom-subagents)。
-* **无状态消息传递**：子代理是无状态的，不能发回多条消息。
+* **可配置策略**：使用[default ⟦T94⟧ subagent](/oss/javascript/deepagents/subagents#default-subagent)（默认启用）或定义[custom subagents](/oss/javascript/deepagents/subagents#custom-subagents)。
+* **无状态消息传送**：子代理是无状态的，不能发回多条消息。
 * **上下文和令牌效率**：繁重的子任务工作保持隔离并被压缩为紧凑的结果。
 
 有关更多信息，请参阅[Subagents](/oss/javascript/deepagents/subagents)。要删除 `task` 工具，请参阅[Running without subagents](/oss/javascript/deepagents/subagents#running-without-subagents)。
