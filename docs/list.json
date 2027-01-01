@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T16:51:49.189Z",
+  "fetchedAt": "2027-01-01T16:58:49.514Z",
   "method": "llms-full-split",
   "sources": {
     "llmsTxt": "https://docs.langchain.com/llms.txt",
@@ -4498,7 +4498,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "online-evaluations-trajectory-model",
-      "bytes": 13950
+      "bytes": 14119
     },
     {
       "rel": "langsmith/online-evaluations-trajectory-model-security.md",
@@ -13264,7 +13264,7 @@
       "track": "langsmith",
       "trackName": "LangSmith",
       "group": "trajectory-model-llm-gateway",
-      "bytes": 22666
+      "bytes": 22839
     },
     {
       "rel": "langsmith/trajectory-model-openrouter.md",

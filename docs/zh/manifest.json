@@ -8564,8 +8564,8 @@
       "translatedAt": "2026-12-22T16:18:56.847Z"
     },
     "langsmith/online-evaluations-trajectory-model.md": {
-      "hash": "cab6cbd36f37205914e845a00f5a6d3e105a45b0",
-      "translatedAt": "2026-12-31T16:51:53.182Z"
+      "hash": "47f20ebdc571e4d47666a2670609a456844db39c",
+      "translatedAt": "2027-01-01T16:58:54.839Z"
     },
     "langsmith/smith-api/datasets/list-dataset-versions.md": {
       "hash": "60b4d6009592d8b8885d4fdeca2e64e2d280692b",
@@ -8588,8 +8588,8 @@
       "translatedAt": "2026-12-16T19:12:48.970Z"
     },
     "langsmith/trajectory-model-llm-gateway.md": {
-      "hash": "b481e9b77a3920fd06bf47ab538d4f4b15de746b",
-      "translatedAt": "2026-12-31T16:51:54.921Z"
+      "hash": "44c9c3da3e36c472d22470379557f9f3042bf48f",
+      "translatedAt": "2027-01-01T16:58:58.177Z"
     },
     "langsmith/trajectory-model-openrouter.md": {
       "hash": "3b40a0817d15642321fb80e2ad2578f9b5e3e260",
@@ -8728,10 +8728,10 @@
       "translatedAt": "2026-12-30T16:40:39.854Z"
     }
   },
-  "updatedAt": "2026-12-31T16:53:12.072Z",
+  "updatedAt": "2027-01-01T16:58:58.177Z",
   "stats": {
-    "translated": 25,
-    "skipped": 1902,
+    "translated": 2,
+    "skipped": 1925,
     "failed": 0,
     "total": 1927
   }
